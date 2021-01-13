@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">clubomania</string>
+    <string name="title_activity_main">clubomania</string>
+    <string name="package_name">com.epameinondas.theodoropoulos.clubomania</string>
+    <string name="custom_url_scheme">com.epameinondas.theodoropoulos.clubomania</string>
+</resources>
