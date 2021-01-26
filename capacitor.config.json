@@ -1,6 +1,6 @@
 {
-  "appId": "com.epameinondas.theodoropoulos.clubomania",
-  "appName": "clubomania",
+  "appId": "com.epameinondas.theodoropoulos.club_e",
+  "appName": "club_e",
   "bundledWebRuntime": false,
   "npmClient": "npm",
   "webDir": "www",
