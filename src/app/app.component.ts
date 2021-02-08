@@ -1,15 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 
 import { Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
+import { Plugins, Capacitor } from '@capacitor/core';
+import { AuthService } from './auth/auth.service';
+import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private platform: Platform,
     private splashScreen: SplashScreen,
@@ -18,10 +22,42 @@ export class AppComponent {
     this.initializeApp();
   }
 
+  ngOnInit() {
+    console.log('userIsAuthneticated ngonint 1')
+ 
+    // this.authSub = this.authService.userIsAuthneticated.subscribe(isAuth => {
+    //   if(!isAuth && this.previousAuthState !== isAuth)
+    //   {
+    //     this.router.navigateByUrl('/auth'); //opote einai false dhladh dne yparxei user tha kanei navigate
+
+    //   }
+    //   this.previousAuthState = isAuth;
+    //   console.log('userIsAuthneticated ngonint')
+    // });
+  }
+
+  ngOnDestroy()
+  {
+    // if(this.authSub)
+    // {
+    //   this.authSub.unsubscribe();
+    // }
+  }
+
+
+
   initializeApp() {
-    this.platform.ready().then(() => {
-      this.statusBar.styleDefault();
-      this.splashScreen.hide();
-    });
+ //   this.platform // me tis epiloges pou exei mporeis na deis to dimension
+  //  this. platform.is('Android') // mporei na deis se ti platforma trexei to app sou
+  this.platform.ready().then(() => {
+
+    // if(Capacitor.isPluginAvailable('SplashScreen'))
+    // {
+    //   Plugins.SplashScreen.hide();// automatically shows when the application boots
+    // }
+
+    this.statusBar.styleDefault();
+    this.splashScreen.hide();
+  });
   }
 }

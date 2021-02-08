@@ -3,7 +3,16 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  domain: '/club-e/',
+  api: {
+    getCustomsOffices: {
+      customsOffices : 'customs-office',
+    },
+    getDataSource: {
+        datasource: 'datasource'
+    }
+  }
 };
 
 /*

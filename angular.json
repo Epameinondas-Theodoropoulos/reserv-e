@@ -77,6 +77,10 @@
             "browserTarget": "app:build"
           },
           "configurations": {
+            "proxy-mock": {
+              "browserTarget": "app:build",
+              "proxyConfig": "proxy-mock.conf.json"
+            },
             "production": {
               "browserTarget": "app:build:production"
             },

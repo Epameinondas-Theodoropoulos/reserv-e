@@ -1,0 +1,13 @@
+{
+  "appId": "com.epameinondas.theodoropoulos.club_e",
+  "appName": "club_e",
+  "bundledWebRuntime": false,
+  "npmClient": "npm",
+  "webDir": "www",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  },
+  "cordova": {}
+}
