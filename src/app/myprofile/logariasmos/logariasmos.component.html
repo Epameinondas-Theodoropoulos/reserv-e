@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button *ngIf="level > 0"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <h6>Ο λογαριασμός μου</h6>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content padding>
+  <!-- List of Input Items -->
+<ion-list>
+  <ion-item>
+    <ion-label position="stacked">Email</ion-label>
+    <ion-input inputmode="email" type="email" clearInput value="nondas90@gmail.com"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Ονομα</ion-label>
+    <ion-input inputmode="text" clearInput value="Επαμεινωνδας"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Επιθετο</ion-label>
+    <ion-input inputmode="text" clearInput value="Θεοδωροπουλος"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Τηλεφωνο</ion-label>
+    <ion-input inputmode="numeric" type="number" value="6970665991"></ion-input>
+  </ion-item>
+</ion-list>
+
+<!-- Open another modal from code -->
+<ion-button class="ion-text-start" expand="full" color="light" (click)="goChangePassword()">
+  <ion-icon name="arrow-forward" slot="end"></ion-icon>
+  Αλλαγή κωδικού
+</ion-button>
+  
+</ion-content>
+

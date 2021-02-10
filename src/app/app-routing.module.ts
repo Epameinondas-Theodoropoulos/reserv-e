@@ -3,7 +3,7 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './auth/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'home', pathMatch: 'full'},
+  { path: '', redirectTo: 'auth', pathMatch: 'full'},
   { path: 'auth', loadChildren: () => import('./auth/auth.module').then( m => m.AuthPageModule)},
   {
     path: 'home',
@@ -12,7 +12,9 @@ const routes: Routes = [
   },
   {
     path: 'myprofile',
-    loadChildren: () => import('./my-profile/myprofile/myprofile.module').then( m => m.MyprofilePageModule)
+    loadChildren: () => import('./myprofile/myprofile.module').then( m => m.MyprofilePageModule),
+    canLoad: [AuthGuard]
+    //canActivate: [] // mporei na fortwsei to module. 
   },
 
 ];

@@ -6,6 +6,9 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { AuthPage } from './auth.page';
+import { MyprofilePageModule } from '../myprofile/myprofile.module';
+import { SharedModule } from '../shared/shared.module';
+import { MyprofilePage } from '../myprofile/myprofile.page';
 
 
 
@@ -21,9 +24,11 @@ const routes: Routes = [
     CommonModule,
     FormsModule,
     IonicModule,
-    RouterModule.forChild(routes)
-    
+    RouterModule.forChild(routes),
+    SharedModule,
+    MyprofilePageModule,
   ],
-  declarations: [AuthPage]
+  declarations: [AuthPage],
+  entryComponents:[]
 })
 export class AuthPageModule {}

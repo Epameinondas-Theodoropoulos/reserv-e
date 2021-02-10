@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { IonRouterOutlet, ModalController } from '@ionic/angular';
+import { MyprofilePage } from '../myprofile/myprofile.page';
+import { ModalBaseComponent } from '../shared/components/modal-base/modal-base.component';
 
 @Component({
   selector: 'app-home',
@@ -7,6 +10,21 @@ import { Component } from '@angular/core';
 })
 export class HomePage {
 
-  constructor() {}
+  constructor(
+    private modalController: ModalController,
+    private routerOutlet: IonRouterOutlet
+  ) {}
+
+  async presentModal() {
+    const modal = await this.modalController.create({
+      presentingElement: this.routerOutlet.nativeEl,
+      component: ModalBaseComponent,
+      componentProps: {
+        rootPage: MyprofilePage,
+      },
+    });
+
+    await modal.present();
+  }
 
 }

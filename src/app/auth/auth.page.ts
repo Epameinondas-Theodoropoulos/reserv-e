@@ -10,9 +10,11 @@ import {
   keyframes,
   group
 } from "@angular/animations";
-import { LoadingController, AlertController } from "@ionic/angular";
+import { LoadingController, AlertController, ModalController, IonRouterOutlet } from "@ionic/angular";
 import { NgForm } from "@angular/forms";
 import { Observable } from 'rxjs';
+import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
+import { MyprofilePage } from "../myprofile/myprofile.page";
 
 @Component({
   selector: "app-auth",
@@ -112,7 +114,9 @@ export class AuthPage implements OnInit {
     private authService: AuthService,
     private router: Router,
     private loadingCtrl: LoadingController,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private modalController: ModalController,
+    private routerOutlet: IonRouterOutlet
   ) {}
 
   ngOnInit() {}
@@ -215,6 +219,22 @@ export class AuthPage implements OnInit {
 
   onSwitchAuthMode() {
     this.isLogin = !this.isLogin;
+  }
+
+  presentModal() {
+    const modal = this.modalController.create({
+      presentingElement: this.routerOutlet.nativeEl,
+      component: ModalBaseComponent,
+      componentProps: {
+        rootPage: MyprofilePage
+      },
+      keyboardClose: true
+    })
+    //await modal.present();
+    .then(modalctrl => {
+      modalctrl.present();
+    })
+   
   }
 
   //terma xehoristo apo to animation. Vazeis oti theleis esy .
