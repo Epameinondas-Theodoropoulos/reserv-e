@@ -17,6 +17,9 @@ const routes: Routes = [
     //canActivate: [] // mporei na fortwsei to module. 
   },
 
+  // {path: '404', component: NotFoundComponent},
+  // {path: '**', redirectTo: '/404'}
+
 ];
 
 @NgModule({

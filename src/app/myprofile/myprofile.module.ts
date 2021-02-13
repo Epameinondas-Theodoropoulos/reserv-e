@@ -8,15 +8,19 @@ import { IonicModule } from '@ionic/angular';
 
 import { MyprofilePage } from './myprofile.page';
 import { LogariasmosComponent } from './logariasmos/logariasmos.component';
+import { ChangePasswordComponent } from './logariasmos/change-password/change-password.component';
+import { MyprofilePageRoutingModule } from './myprofile-routing.module';
+import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    //MyprofilePageRoutingModule
+    MyprofilePageRoutingModule,
+    SharedModule
   ],
-  declarations: [MyprofilePage, LogariasmosComponent],
-  entryComponents:[MyprofilePage, LogariasmosComponent]
+  declarations: [MyprofilePage, LogariasmosComponent, ChangePasswordComponent],
+  entryComponents:[LogariasmosComponent, ChangePasswordComponent]
 })
 export class MyprofilePageModule {}

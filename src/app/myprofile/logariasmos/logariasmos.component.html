@@ -1,6 +1,10 @@
 <ion-header>
   <ion-toolbar color="primary">
+    
     <ion-buttons slot="start">
+      <ion-button (click)="close()" *ngIf="level === 0">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
       <ion-back-button *ngIf="level > 0"></ion-back-button>
     </ion-buttons>
     <ion-title>
@@ -12,7 +16,7 @@
 
 <ion-content padding>
   <!-- List of Input Items -->
-<ion-list>
+<ion-list *ngIf="level === 0">
   <ion-item>
     <ion-label position="stacked">Email</ion-label>
     <ion-input inputmode="email" type="email" clearInput value="nondas90@gmail.com"></ion-input>
@@ -32,10 +36,12 @@
 </ion-list>
 
 <!-- Open another modal from code -->
-<ion-button class="ion-text-start" expand="full" color="light" (click)="goChangePassword()">
+<ion-button class="ion-text-start" expand="full" color="light" (click)="goChangePassword()" *ngIf="level === 0">
   <ion-icon name="arrow-forward" slot="end"></ion-icon>
   Αλλαγή κωδικού
 </ion-button>
+
+<app-change-password *ngIf="level === 1"></app-change-password>
   
 </ion-content>
 

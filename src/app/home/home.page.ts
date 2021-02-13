@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { IonRouterOutlet, ModalController } from '@ionic/angular';
+import { Router } from '@angular/router';
+import { IonRouterOutlet, ModalController, NavController } from '@ionic/angular';
 import { MyprofilePage } from '../myprofile/myprofile.page';
 import { ModalBaseComponent } from '../shared/components/modal-base/modal-base.component';
 
@@ -12,19 +13,14 @@ export class HomePage {
 
   constructor(
     private modalController: ModalController,
-    private routerOutlet: IonRouterOutlet
+    private routerOutlet: IonRouterOutlet,
+    private router: Router,
+    private navCtrl: NavController,
   ) {}
 
-  async presentModal() {
-    const modal = await this.modalController.create({
-      presentingElement: this.routerOutlet.nativeEl,
-      component: ModalBaseComponent,
-      componentProps: {
-        rootPage: MyprofilePage,
-      },
-    });
-
-    await modal.present();
+  navigate() {
+    this.navCtrl.navigateForward('/myprofile');
+    // this.router.navigateByUrl('/myprofile', {})
   }
 
 }

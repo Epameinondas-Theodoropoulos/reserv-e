@@ -10,7 +10,7 @@ import {
   keyframes,
   group
 } from "@angular/animations";
-import { LoadingController, AlertController, ModalController, IonRouterOutlet } from "@ionic/angular";
+import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController } from "@ionic/angular";
 import { NgForm } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
@@ -116,7 +116,8 @@ export class AuthPage implements OnInit {
     private loadingCtrl: LoadingController,
     private alertCtrl: AlertController,
     private modalController: ModalController,
-    private routerOutlet: IonRouterOutlet
+    private routerOutlet: IonRouterOutlet,
+    private navCtrl: NavController,
   ) {}
 
   ngOnInit() {}
@@ -221,20 +222,8 @@ export class AuthPage implements OnInit {
     this.isLogin = !this.isLogin;
   }
 
-  presentModal() {
-    const modal = this.modalController.create({
-      presentingElement: this.routerOutlet.nativeEl,
-      component: ModalBaseComponent,
-      componentProps: {
-        rootPage: MyprofilePage
-      },
-      keyboardClose: true
-    })
-    //await modal.present();
-    .then(modalctrl => {
-      modalctrl.present();
-    })
-   
+  goProfile() {
+    this.navCtrl.navigateForward('/myprofile', {animationDirection: 'forward'});
   }
 
   //terma xehoristo apo to animation. Vazeis oti theleis esy .

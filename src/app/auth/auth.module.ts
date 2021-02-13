@@ -26,7 +26,7 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes),
     SharedModule,
-    MyprofilePageModule,
+    // MyprofilePageModule,
   ],
   declarations: [AuthPage],
   entryComponents:[]
