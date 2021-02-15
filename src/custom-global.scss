@@ -1,3 +1,21 @@
 ion-button {
     text-transform:none!important;
 }
+
+ion-action-sheet {
+        .newPerioxi,  .newPerioxi ion-icon{
+            color: rgb(0, 255, 85)!important;
+        }
+
+        .newPerioxi2 {
+            
+        }
+        // --background: #df1515 !important;
+}
+
+.change-address-shipping-modal{
+    --height:40%;
+    --width: 100%;
+    align-items: flex-end;
+  }
+

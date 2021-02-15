@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { AuthService, AuthResponseData } from "./auth.service";
-import { Router } from "@angular/router";
+import { NavigationExtras, Router } from "@angular/router";
 import {
   trigger,
   state,
@@ -10,11 +10,14 @@ import {
   keyframes,
   group
 } from "@angular/animations";
-import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController } from "@ionic/angular";
+import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton } from "@ionic/angular";
 import { NgForm } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
 import { MyprofilePage } from "../myprofile/myprofile.page";
+import { ModalpagePage } from "./modalpage/modalpage.page";
+import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
+// import { ModalpagePage } from "../ModalPage/modalpage.page";
 
 @Component({
   selector: "app-auth",
@@ -110,17 +113,101 @@ import { MyprofilePage } from "../myprofile/myprofile.page";
 export class AuthPage implements OnInit {
   isLoading = false;
   isLogin = true;
+  buttonSelection: string = 'Δυτικός Τομέας Αθηνών';
+  @ViewChild('one') d1:ElementRef;
+  action: any;
+
   constructor(
     private authService: AuthService,
     private router: Router,
     private loadingCtrl: LoadingController,
     private alertCtrl: AlertController,
-    private modalController: ModalController,
+    private modalCtrl: ModalController,
     private routerOutlet: IonRouterOutlet,
     private navCtrl: NavController,
+    private actionSheetController: ActionSheetController,
+
+    // private radioCtrl: IonRadio
   ) {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    //Tha prepei na kanei authenticate me to pou mpainei sthn selida 
+    // etsi wste na mporei na dei kateutheian thn anazitisi 
+    // this.authenticate(email, password);
+  }
+
+  //HTMLIonRadioGroupElement
+  /*
+  perioxes(btn: ElementRef, radioGroup:any) {
+    
+    this.action = this.actionSheetController.create({
+      header: 'Διάλεξε Περιοχή',
+      backdropDismiss: true,
+      cssClass: 'actionSheetClass',
+      buttons: [
+        {text: 'Πρόσθεσε νέα περιοχή', cssClass:'newPerioxi', icon: 'add-outline'},
+        {text: 'Cancel', role: 'cancel',icon:'close-circle-outline' },
+        {text: 'Δυτικός Τομέας Αθηνών', cssClass:'newPerioxi2',  handler: () =>{
+          console.log(btn.nativeElement);
+          console.log(radioGroup.el);
+          console.log(this.d1.nativeElement.insertAdjacentHTML('beforeend','<div class="two">two</div>'))
+          this.handler('Δυτικός Τομέας Αθηνών')
+          debugger;
+          // this.buttonSelection = '<span>Δυτικός Τομέας Αθηνών</span>';
+        }},
+        {text: 'Κεντρικός Τομέας Αθηνών', handler: this.handler.bind(this)},
+        {text: 'Νότιος Τομέας Αθηνών',  },
+        
+      ]
+    }).then((actionSheetElm: HTMLIonActionSheetElement) => {
+      // debugger;
+      actionSheetElm.present();
+    })
+  }
+
+  handler(text: any): any {
+    console.log(this.action)
+    debugger;
+    this.buttonSelection = text;
+  }
+*/
+  
+perioxes(){
+    this.modalCtrl.create({
+      component: ModalpagePage,
+      componentProps: {
+        title: 'Billing Address',
+        radioValue: this.buttonSelection
+      },
+      showBackdrop: true,
+      mode:"md",
+      cssClass: 'change-address-shipping-modal'
+    }).then(presentModel => {
+      presentModel.onWillDismiss().then((data) => {
+        console.log(data);
+        this.buttonSelection = data.data;
+        // debugger;
+      })
+      presentModel.present();
+
+    });
+  }
+
+  navigateHome() {
+    // let navigationExtras: NavigationExtras = {
+    //   state: {
+    //     searchSelection: this.buttonSelection
+    //   }
+    // };
+    // this.router.navigate(['/home'], navigationExtras)
+
+    let navigationOptions: NavigationOptions = {
+      state: {
+        searchSelection: this.buttonSelection
+      }
+    };
+    this.navCtrl.navigateForward('/home', navigationOptions);
+  }
 
   onSubmit(form: NgForm) {
     // debugger;
@@ -221,7 +308,7 @@ export class AuthPage implements OnInit {
   onSwitchAuthMode() {
     this.isLogin = !this.isLogin;
   }
-
+  loader = true;
   goProfile() {
     this.navCtrl.navigateForward('/myprofile', {animationDirection: 'forward'});
   }

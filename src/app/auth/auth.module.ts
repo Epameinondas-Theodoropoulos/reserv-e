@@ -9,6 +9,8 @@ import { AuthPage } from './auth.page';
 import { MyprofilePageModule } from '../myprofile/myprofile.module';
 import { SharedModule } from '../shared/shared.module';
 import { MyprofilePage } from '../myprofile/myprofile.page';
+import { ModalpagePageModule } from './modalpage/modalpage.module';
+import { ModalpagePage } from './modalpage/modalpage.page';
 
 
 
@@ -27,8 +29,9 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     SharedModule,
     // MyprofilePageModule,
+    ModalpagePageModule
   ],
   declarations: [AuthPage],
-  entryComponents:[]
+  entryComponents: [ModalpagePage],
 })
 export class AuthPageModule {}
