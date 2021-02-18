@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+			<ion-back-button defaultHref="/home" [routerAnimation]="enterAnimation"></ion-back-button>
+		</ion-buttons>
+    <ion-searchbar searchIcon="''" inputmode="search" placeholder="Αναζητηστε club ή ρακομελαδικο"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-radio-group value="club">
+      <ion-list-header>
+        <ion-label>Διάλεξε τύπο μαγαζιού</ion-label>
+      </ion-list-header>
+  
+      <ion-item>
+        <ion-label>Club</ion-label>
+        <ion-radio slot="start" value="club" (click)="setSearch('club')"></ion-radio>
+      </ion-item>
+  
+      <ion-item>
+        <ion-label>Ρακομελάδικα</ion-label>
+        <ion-radio slot="start" value="rak" (click)="setSearch('rak')"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+  </ion-list>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Πρόσφατες αναζητήσεις</ion-label>
+    </ion-list-header>
+
+    <ion-item button (click)="goSearch('Μυλος')">
+      <ion-icon slot="start" name="search-outline"></ion-icon>
+      <ion-label>Μυλος</ion-label>
+    </ion-item>
+
+    <ion-item button (click)="goSearch('Αιγαλερακι')">
+      <ion-icon slot="start" name="search-outline"></ion-icon>
+      <ion-label>Αιγαλερακι</ion-label>
+    </ion-item>
+
+    <ion-item button (click)="goSearch('Voodoo')">
+      <ion-icon slot="start" name="search-outline"></ion-icon>
+      <ion-label>Voodoo</ion-label>
+    </ion-item>
+
+  </ion-list>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Προτασεις</ion-label>
+    </ion-list-header>
+    Ενω γραφει πανω θα του εμφανιζει τις προτασεις<br>
+
+    Αν πατησει κατι απο τις 'Προσφατες αναζητησεις' θα του εμφανισει τα μαγαζια με αυτο το ονομα <br>
+
+    Οταν πατησει επανω σε ενα μαγαζι θα παει στο Page του μαγαζιου. Στο back θα ερχεται παλι στην αναζητηση<br>
+
+    </ion-list>
+
+</ion-content>

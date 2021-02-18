@@ -15,8 +15,10 @@ import { NgForm } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
 import { MyprofilePage } from "../myprofile/myprofile.page";
-import { ModalpagePage } from "./modalpage/modalpage.page";
+// import { ModalpagePage } from "./modalpage/modalpage.page";
+import { ModalpagePage } from "../shared/pages/modalpage/modalpage.page";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
+import { StorageService } from "../shared/services/storage.service";
 // import { ModalpagePage } from "../ModalPage/modalpage.page";
 
 @Component({
@@ -126,6 +128,7 @@ export class AuthPage implements OnInit {
     private routerOutlet: IonRouterOutlet,
     private navCtrl: NavController,
     private actionSheetController: ActionSheetController,
+    private storage: StorageService
 
     // private radioCtrl: IonRadio
   ) {}
@@ -182,11 +185,11 @@ perioxes(){
       showBackdrop: true,
       mode:"md",
       cssClass: 'change-address-shipping-modal'
-    }).then(presentModel => {
+    }).then((presentModel: HTMLIonModalElement) => {
       presentModel.onWillDismiss().then((data) => {
         console.log(data);
-        this.buttonSelection = data.data;
-        // debugger;
+        this.buttonSelection = data.data ? data.data : this.buttonSelection ;
+        debugger;
       })
       presentModel.present();
 
@@ -201,6 +204,7 @@ perioxes(){
     // };
     // this.router.navigate(['/home'], navigationExtras)
 
+    this.storage.set('searchSelection', this.buttonSelection);
     let navigationOptions: NavigationOptions = {
       state: {
         searchSelection: this.buttonSelection

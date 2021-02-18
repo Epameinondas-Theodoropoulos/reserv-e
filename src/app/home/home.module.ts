@@ -7,6 +7,10 @@ import { HomePage } from './home.page';
 import { HomePageRoutingModule } from './home-routing.module';
 import { SharedModule } from '../shared/shared.module';
 import { MyprofilePageModule } from '../myprofile/myprofile.module';
+import { DetailsPage } from '../details/details.page';
+import { NativePageTransitions } from '@ionic-native/native-page-transitions/ngx';
+import { enterAnimation2 } from '../shared/animation';
+import { ModalpagePage } from '../shared/pages/modalpage/modalpage.page';
 
 
 @NgModule({
@@ -17,7 +21,8 @@ import { MyprofilePageModule } from '../myprofile/myprofile.module';
     HomePageRoutingModule,
     SharedModule
   ],
-  declarations: [HomePage],
-  entryComponents:[]
+  declarations: [HomePage, ],
+  entryComponents:[ModalpagePage],
+  providers: [NativePageTransitions]
 })
 export class HomePageModule {}

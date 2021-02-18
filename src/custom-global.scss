@@ -1,4 +1,4 @@
-ion-button {
+ion-button, ion-label {
     text-transform:none!important;
 }
 
@@ -18,4 +18,11 @@ ion-action-sheet {
     --width: 100%;
     align-items: flex-end;
   }
+
+  ion-searchbar {
+      //gia na efarmostei stos ios an allazxw mode tha prepei na parw tis 2 classes gia to ios
+    .searchbar-input.sc-ion-searchbar-md  {
+        font-size: 12px;
+    }
+}
 

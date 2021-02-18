@@ -14,7 +14,7 @@ export class ChangePasswordComponent implements OnInit {
   ngOnInit() {
     console.log(this.nav)
     console.log(this.level)
-    debugger;
+    // debugger;
   }
 
 }

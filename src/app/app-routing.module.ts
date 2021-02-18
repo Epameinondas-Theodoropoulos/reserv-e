@@ -16,6 +16,16 @@ const routes: Routes = [
     canLoad: [AuthGuard]
     //canActivate: [] // mporei na fortwsei to module. 
   },
+  {
+    path: "details/:id",
+    loadChildren: () =>
+      import("./details/details.module").then(m => m.DetailsPageModule)
+  },
+  {
+    path: 'search',
+    loadChildren: () => import('./search/search.module').then( m => m.SearchPageModule)
+  },
+
 
 
   // {path: '404', component: NotFoundComponent},

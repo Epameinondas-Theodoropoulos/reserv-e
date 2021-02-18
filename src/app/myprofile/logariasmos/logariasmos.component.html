@@ -5,7 +5,12 @@
       <ion-button (click)="close()" *ngIf="level === 0">
         <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
       </ion-button>
-      <ion-back-button *ngIf="level > 0"></ion-back-button>
+      <!--
+        enallaktiki 
+        <ion-button (click)="goRoot()" *ngIf="level > 0">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button> -->
+      <ion-back-button *ngIf="level > 0" [routerAnimation]="leavingAnimation"></ion-back-button>
     </ion-buttons>
     <ion-title>
       <h6>Ο λογαριασμός μου</h6>
