@@ -1,5 +1,5 @@
-<ion-header [translucent]="true">
-  <ion-toolbar color="primary">
+<ion-header [translucent]="true" mode="md">
+  <ion-toolbar color="primary" >
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/auth" icon="arrow-back-outline" mode="md">
       </ion-back-button>
@@ -18,7 +18,10 @@
 </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true"   [scrollEvents]="true"
+(ionScrollStart)="logScrollStart($event)"
+(ionScroll)="logScrolling($event)"
+(ionScrollEnd)="logScrollEnd($event)">
 
   <h5>Κάνε κράτηση ξανά</h5>
   <ion-slides pager="true" [options]="slideOpts">
@@ -65,31 +68,36 @@
 			</ion-label>
 		</ion-item>
 	</ion-list> -->
-<!-- Segment with default selection -->
-<ion-segment (ionChange)="segmentChanged($event)" [(ngModel)]="selectedSegment"  (swipe)='swipeEvent($event)'>
-  <ion-segment-button value="clubs" >
-    <ion-label>Clubs</ion-label>
-  </ion-segment-button>
-  <ion-segment-button value="rakadika">
-    <ion-label>Ρακάδικα</ion-label>
-  </ion-segment-button>
-</ion-segment>
+
+  <!-- to stick mas dinei to efe pou otan ftasei stin korifi tou kinitou kollaei ekei pera-->
+  <ion-item-divider id="storesTab" color="light" sticky>
+    <ion-segment  (ionChange)="segmentChanged($event)" [(ngModel)]="selectedSegment"  mode="md">
+      <ion-segment-button value="clubs" >
+        <ion-label>Clubs</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="rakadika">
+        <ion-label>Ρακάδικα</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-item-divider>
 
 	<!--Put segment content here-->
 	<div [ngSwitch]="selectedSegment">
-		<!--Camera selection stuff-->
 		<div *ngSwitchCase="'clubs'">
 			<br>
-                <ion-note>clubs stuff here...</ion-note>
-                <app-stores [store]="'clubs'"></app-stores>
+      <!-- <ion-note>clubs stuff here...</ion-note> -->
+      <app-stores [storesRating]="storesRating" [Stores]="getTabStores('clubs')"></app-stores>
     </div>
-        <!--Bookmark selection stuff-->
 		<div *ngSwitchCase="'rakadika'">
 			<br>
-                <ion-note>rakadika stuff here...</ion-note>
-                <app-stores [store]="'rakadika'"></app-stores>
-                <br>
+        <!-- <ion-note>rakadika stuff here...</ion-note> -->
+        <app-stores [storesRating]="storesRating" [Stores]="getTabStores('rakadika')"></app-stores>
     </div>
   </div>
-
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed" *ngIf="stores.length > 0" (click)="showFiltra()">
+    <ion-fab-button>
+      <ion-icon name="options-outline"></ion-icon>
+      <ion-label >Φίλτρα</ion-label>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

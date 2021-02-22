@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnimationController, IonRouterOutlet, ModalController, NavController, Animation, createAnimation, IonSlides } from '@ionic/angular';
+import { AnimationController, IonRouterOutlet, ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment } from '@ionic/angular';
 import { MyprofilePage } from '../myprofile/myprofile.page';
 import { ModalBaseComponent } from '../shared/components/modal-base/modal-base.component';
 import { Item } from '../shared/models/item.model';
@@ -11,6 +11,10 @@ import { AnimationOptions, NavigationOptions } from '@ionic/angular/providers/na
 import { DetailsPage } from '../details/details.page';
 import { ModalpagePage } from '../shared/pages/modalpage/modalpage.page';
 import { enter_leavingAnimation } from '../shared/animation';
+import { StoresService } from '../shared/services/stores.service';
+import { Store } from '../shared/models/store.model';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { FiltersModalPage } from './filters-modal/filters-modal.page';
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
@@ -38,7 +42,7 @@ export class HomePage implements OnInit {
   };
 
   selectedSegment: string = 'clubs';
-
+  @ViewChild('segment') segment: IonSegment;
 
 
   @ViewChild('slideWithNav3', { static: false }) slideWithNav3: IonSlides;
@@ -60,6 +64,8 @@ slideOptsThree = {
     private itemsService: ItemsService,
     private nativePageTransitions: NativePageTransitions,
     private animationCtrl: AnimationController,
+    private storesService: StoresService,
+    private rd: Renderer2
     
   ) {
     //Item object for Nature
@@ -125,16 +131,60 @@ slideOptsThree = {
     });
   }
 
-  ngOnInit() {
-    this.items = this.itemsService.getItems();
+  stores: Store[];
+  averageRatings: number;
+  diaskedasi: number;
+  exipiretisi: number;
+  xwros: number;
+  storesRating: number[]=[];
 
+  ngOnInit() {
+    console.log("Home on int")
+    this.items = this.itemsService.getItems();
+    this.stores = [];
+    this.storesService.fetchStores().subscribe(stores => {
+      this.stores = stores;
+      this.stores.forEach(store => {
+        this.averageRatings = 0;
+        if(store.ratings) {
+          store.ratings.forEach(rating => {
+            this.diaskedasi = 0;
+            this.exipiretisi = 0;
+            this.xwros = 0;
+            rating.stars.forEach(star => {
+              this.diaskedasi+=star.diskedasi;
+              this.exipiretisi+=star.exipiretisi;
+              this.xwros+=star.xwros;
+            });
+            let avgDias = this.diaskedasi/rating.stars.length;
+            let avgExi = this.exipiretisi/rating.stars.length;
+            let avgXwrs = this.xwros/rating.stars.length;
+            let avgRate = (avgDias+avgExi+avgXwrs)/3;
+            this.averageRatings+=avgRate;
+            // debugger;
+          });
+          let strRating = this.averageRatings/store.ratings.length;
+          this.storesRating.push(strRating);
+        } else {
+          this.storesRating.push(0);
+        }
+        // debugger;
+      })
+    })
+  }
+
+  ionViewDidEnter() {
+    console.log('Home DidEnter')
   }
 
   ionViewDidLoad() {
+    console.log("Home Did load")
+
     // Fired only when a view is stored in memory. This event is NOT fired on entering a view that is already cached. It’s a nice place for init related tasks.
   }
 
   ionViewWillEnter() {
+    console.log("Home will enter")
     this.storage.get('searchSelection')
     .then((searchSelection) => {
       this.searchSelection = searchSelection;
@@ -265,12 +315,11 @@ slideOptsThree = {
     this.modalCtrl.create({
       component: ModalpagePage,
       componentProps: {
-        title: 'Billing Address',
         radioValue: this.buttonSelection
       },
       showBackdrop: true,
       mode:"md",
-      cssClass: 'change-address-shipping-modal'
+      cssClass: 'global-modal'
     }).then(presentModel => {
       presentModel.onWillDismiss().then((data) => {
         console.log(data);
@@ -291,15 +340,43 @@ slideOptsThree = {
     // this.selectedSegment = ev.detail.value;
   }
 
-  swipeEvent($e) {
-    console.log($e.deltaX+", "+$e.deltaY);
-    if($e.deltaX > 0){
-      console.log("Swipe from Left to Right");
-      // this.pages = "pageB";
-    }else{
-      console.log("Swipe from Right to Left");
-      // this.pages = "pageA";
-    }
-}
+
+  logScrollStart(event) {
+    // debugger;
+  }
+
+  logScrolling(event) {
+    // debugger;
+  }
+
+  logScrollEnd(event) {
+    //slot="fixed"
+  }
+
+  getTabStores(tab: string) {
+    return this.stores.filter(store => store.type === tab);
+  }
+
+  showFiltra(){
+    console.log('Filtra')
+    this.modalCtrl.create({
+      component: FiltersModalPage,
+      // componentProps: {
+      //   radioValue: this.buttonSelection
+      // },
+      showBackdrop: true,
+      mode:"md",
+      id: 'mod',
+      cssClass: 'global-modal-filter'
+    }).then(presentModal => {
+      presentModal.onWillDismiss().then((data) => {
+        console.log(data);
+        // this.buttonSelection = data.data ? data.data : this.buttonSelection ;
+        // debugger;
+      })
+      presentModal.present();
+
+    });
+  }
 
 }

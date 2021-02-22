@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar >
+    <ion-title class="ion-text-center">
+      Τι ψάχνεις;
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-icon (click)="onClick()"name="close-circle-outline"></ion-icon>
+    </ion-buttons>
+
+  </ion-toolbar>
+
+  <ion-segment  [(ngModel)]="selectedSegment"  mode="ios">
+    <ion-segment-button value="music" >
+      <ion-label>Μουσική</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="choices">
+      <ion-label>Επιλογές</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ion-header>
+
+<ion-content>
+	<div [ngSwitch]="selectedSegment">
+		<div *ngSwitchCase="'music'">
+			<br>
+      <ion-item *ngFor="let music of musics">
+        <ion-label>{{music.label}}</ion-label>
+        <ion-checkbox slot="start" color="success" (ionChange)="change(music)" [(ngModel)]="music.isChecked"></ion-checkbox>
+      </ion-item>
+
+    </div>
+		<div *ngSwitchCase="'choices'">
+			<br>
+        <ion-note>Επιλογές stuff here...</ion-note>
+
+    </div>
+  </div>
+  <ion-button (click)="efarmogi()">
+    Εφαρμογή
+  </ion-button>
+</ion-content>

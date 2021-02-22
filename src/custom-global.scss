@@ -13,16 +13,35 @@ ion-action-sheet {
         // --background: #df1515 !important;
 }
 
-.change-address-shipping-modal{
+//to modal den tha rxetai mexri epanw
+.global-modal{
     --height:40%;
     --width: 100%;
     align-items: flex-end;
-  }
+}
 
-  ion-searchbar {
+.global-modal-filter {
+    --width: 100%;
+    align-items: flex-end;
+}
+
+ion-searchbar {
       //gia na efarmostei stos ios an allazxw mode tha prepei na parw tis 2 classes gia to ios
     .searchbar-input.sc-ion-searchbar-md  {
         font-size: 12px;
     }
 }
+
+/*
+* Kwdikas gia na fyge h scrollbar
+*/
+ion-content {
+    // overwrite inline styles
+    // --offset-bottom: auto!important;
+    // --overflow: hidden;
+    // overflow: auto;
+    // &::-webkit-scrollbar {
+    //   display: none;
+    // }
+  }
 

@@ -11,6 +11,8 @@ import { DetailsPage } from '../details/details.page';
 import { NativePageTransitions } from '@ionic-native/native-page-transitions/ngx';
 import { enterAnimation2 } from '../shared/animation';
 import { ModalpagePage } from '../shared/pages/modalpage/modalpage.page';
+import { FiltersModalPage } from './filters-modal/filters-modal.page';
+import { FiltersModalPageModule } from './filters-modal/filters-modal.module';
 
 
 @NgModule({
@@ -19,10 +21,11 @@ import { ModalpagePage } from '../shared/pages/modalpage/modalpage.page';
     FormsModule,
     IonicModule,
     HomePageRoutingModule,
-    SharedModule
+    SharedModule,
+    FiltersModalPageModule
   ],
   declarations: [HomePage, ],
-  entryComponents:[ModalpagePage],
+  entryComponents:[ModalpagePage, FiltersModalPage],
   providers: [NativePageTransitions]
 })
 export class HomePageModule {}

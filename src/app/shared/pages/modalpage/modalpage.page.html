@@ -3,7 +3,11 @@
     <ion-title>
       Διάλεξε Περιοχή
     </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onSelected(radioValue)">Close</ion-button>
+    </ion-buttons>
   </ion-toolbar>
+
 </ion-header>
 
 <ion-content>
@@ -29,9 +33,9 @@
     </ion-item>
   </ion-radio-group>
   <ion-item>
-  <ion-button>
+  <ion-button (click)="newPerioxi()">
     <ion-icon name="add-outline" slot="start"></ion-icon>
-    <span >Πρόσθεσε νέα διεύθυνση</span>
+    <span >Πρόσθεσε νέα περιοχή</span>
   </ion-button>
   </ion-item>
 

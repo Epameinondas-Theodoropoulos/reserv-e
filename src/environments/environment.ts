@@ -5,13 +5,8 @@
 export const environment = {
   production: false,
   domain: '/club-e/',
-  api: {
-    getCustomsOffices: {
-      customsOffices : 'customs-office',
-    },
-    getDataSource: {
-        datasource: 'datasource'
-    }
+  endpoints: {
+
   }
 };
 

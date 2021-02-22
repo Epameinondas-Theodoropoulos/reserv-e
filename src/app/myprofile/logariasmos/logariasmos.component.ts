@@ -32,7 +32,7 @@ export class LogariasmosComponent implements OnInit {
 
   goRoot() {
     console.log(this.level);
-    debugger;
+    // debugger;
     // this.nav.popToRoot({animationBuilder: leavingAnimation});
     this.nav.pop({animationBuilder: leavingAnimation});
   }

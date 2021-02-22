@@ -9,19 +9,21 @@ import { ModalController } from '@ionic/angular';
 export class ModalpagePage implements OnInit {
 
   // @Input() currentModal: ModalController;
-  @Input() title: string;
   @Input() radioValue: string;
 
   constructor(private modalCtrl: ModalController) { }
 
   ngOnInit() {
-    console.log(this.title)
     
   }
 
   onSelected(id: any) {
     // debugger;
     this.modalCtrl.dismiss(id.value);
+  }
+
+  newPerioxi() {
+    console.log('new Perioxi')
   }
 
 }

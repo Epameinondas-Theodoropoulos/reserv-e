@@ -1,16 +1,24 @@
+import { Deals } from "./deals.model";
+import { Informations } from "./informations.model";
+import { MinimumReservation } from "./minimumReservation.model";
+import { Offers } from "./offers.model";
+import { Parties } from "./parties.model";
+import { Ratings } from "./ratings.model";
+import { Schedule } from "./schedule.model";
+
 export interface Store {
     id: number,
+    type:string,
     name: string,
+    perioxi: string,
+    musicType: string[],
     icon: string,
     banner: string,
-    ratings: {
-        stars: number,
-        peopleNum: number
-    },
-    minimumOrder: string,
-    party: boolean,
-    deals: boolean,
-    offer: boolean,
-    description: string,
-    program: string[]
+    ratings?: Ratings[],
+    minimumReservation: MinimumReservation,
+    parties_lives?: Parties[],
+    deals: Deals[],
+    offers?: Offers[],
+    informations: Informations,
+    cancelation: Schedule[]
 }
