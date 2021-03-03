@@ -5,7 +5,7 @@
     </ion-title>
 
     <ion-buttons slot="end">
-      <ion-icon (click)="onClick()"name="close-circle-outline"></ion-icon>
+      <ion-icon (click)="closeFilters()"name="close-circle-outline"></ion-icon>
     </ion-buttons>
 
   </ion-toolbar>
@@ -26,17 +26,108 @@
 			<br>
       <ion-item *ngFor="let music of musics">
         <ion-label>{{music.label}}</ion-label>
-        <ion-checkbox slot="start" color="success" (ionChange)="change(music)" [(ngModel)]="music.isChecked"></ion-checkbox>
+        <ion-checkbox slot="start" color="success" (ionChange)="changeMusicFilters(music)" [(ngModel)]="music.isChecked"></ion-checkbox>
       </ion-item>
 
     </div>
 		<div *ngSwitchCase="'choices'">
 			<br>
-        <ion-note>Επιλογές stuff here...</ion-note>
-
+        <ion-radio-group [value]="classificationValue.value">
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <h4>Ταξινόμηση</h4>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="6">
+              <ion-item class="noBottomBorder">
+                <ion-label>{{classificationValues[0].label}}</ion-label>
+                <ion-radio #pf slot="start" [value]="classificationValues[0].value" (click)="radioValueGroup(pf, classificationValues[0].label)"></ion-radio>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+              <ion-item class="noBottomBorder">
+                <ion-label>{{classificationValues[1].label}}</ion-label>
+                <ion-radio #mn slot="start" [value]="classificationValues[1].value" (click)="radioValueGroup(mn, classificationValues[1].label)"></ion-radio>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="6">
+              <ion-item class="noBottomBorder">
+                <ion-label>{{classificationValues[2].label}}</ion-label>
+                <ion-radio #di slot="start" [value]="classificationValues[2].value" (click)="radioValueGroup(di, classificationValues[2].label)"></ion-radio>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+              <ion-item class="noBottomBorder">
+                <ion-label>{{classificationValues[3].label}}</ion-label>
+                <ion-radio #gr slot="start" [value]="classificationValues[3].value" (click)="radioValueGroup(gr, classificationValues[3].label)"></ion-radio>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-radio-group>
+        <br>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <h4>Φίλτρα</h4>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <ion-item class="noBottomBorder">
+                <ion-label>{{deals.label}}</ion-label>
+                <ion-checkbox slot="start" color="success" (ionChange)="changeOptionsFilters(deals)" [(ngModel)]="deals.isChecked"></ion-checkbox>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <ion-item class="noBottomBorder">
+                <ion-label>{{prosfores.label}}</ion-label>
+                <ion-checkbox slot="start" color="success" (ionChange)="changeOptionsFilters(prosfores)" [(ngModel)]="prosfores.isChecked"></ion-checkbox>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="6">
+              <ion-item class="noBottomBorder">
+                <ion-label>{{party.label}}</ion-label>
+                <ion-checkbox slot="start" color="success" (ionChange)="changeOptionsFilters(party)" [(ngModel)]="party.isChecked"></ion-checkbox>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6" *ngIf="party.isChecked">
+              <ion-item class="noBottomBorder">
+                <ion-select [value]="partyDaySelection" placeholder="Διάλεξε ημέρα" (ionChange)="selectChange($event)" multiple="true">
+                  <ion-select-option *ngFor="let day of selectOptions" value="{{day.value}}">{{day.label}}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
     </div>
   </div>
-  <ion-button (click)="efarmogi()">
-    Εφαρμογή
-  </ion-button>
 </ion-content>
+
+<ion-footer>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <ion-button (click)="reset()" [disabled]="checkDisabled()">
+          Επαναφορά
+        </ion-button>
+      </ion-col>
+      <ion-col size="6">
+        <ion-button (click)="efarmogi()">
+          Εφαρμογή
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-footer>

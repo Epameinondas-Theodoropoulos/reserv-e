@@ -14,11 +14,13 @@ export interface Store {
     musicType: string[],
     icon: string,
     banner: string,
+    apostasi: number,
     ratings?: Ratings[],
     minimumReservation: MinimumReservation,
     parties_lives?: Parties[],
     deals: Deals[],
     offers?: Offers[],
+    optionsFilters: string[]
     informations: Informations,
     cancelation: Schedule[]
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { AnimationController, IonNav, IonRouterOutlet, ModalController } from '@ionic/angular';
-import {leaveModalAnimation as leaveAnimation}  from '../shared/animation';
+import { AnimationController, IonNav, IonRouterOutlet, ModalController, NavController } from '@ionic/angular';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../shared/animation';
 import { ModalBaseComponent } from '../shared/components/modal-base/modal-base.component';
 import { LogariasmosComponent } from './logariasmos/logariasmos.component';
@@ -13,13 +14,13 @@ import { LogariasmosComponent } from './logariasmos/logariasmos.component';
 export class MyprofilePage implements OnInit {
 
   level = 0;
-  // nextPage = MyprofilePage;
 
   constructor(
     private modalController: ModalController, 
     // private nav: IonNav,
     private routerOutlet: IonRouterOutlet,
-    private animationCtrl: AnimationController
+    private animationCtrl: AnimationController,
+    private navCtrl: NavController,
     ) {}
 
   ngOnInit() {
@@ -50,27 +51,26 @@ export class MyprofilePage implements OnInit {
 
     // enterAnimation.bind(this);
     // leaveAnimation.bind(this.animationCtrl);
-    const modal = this.modalController.create({
-      presentingElement: this.routerOutlet.nativeEl,
-      enterAnimation: enterAnimation.bind(this),
-      leaveAnimation: leaveAnimation.bind(this),
-      component: ModalBaseComponent,
-      componentProps: {
-        rootPage: LogariasmosComponent
-      },
-      keyboardClose: true
-    })
-    //await modal.present();
-    .then((modalctrl : HTMLIonModalElement) => {
-      modalctrl.present();
-    })
-    // const nextSection = LogariasmosComponent;
-    // this.nav.push(nextSection, { level: this.level + 1 });
-  }
+    // const modal = this.modalController.create({
+    //   presentingElement: this.routerOutlet.nativeEl,
+    //   enterAnimation: enterAnimation.bind(this),
+    //   leaveAnimation: leaveAnimation.bind(this),
+    //   component: ModalBaseComponent,
+    //   componentProps: {
+    //     rootPage: LogariasmosComponent
+    //   },
+    //   keyboardClose: true
+    // })
+    // .then((modalctrl : HTMLIonModalElement) => {
+    //   modalctrl.present();
+    // })
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation
+    }
+    // debugger;
+    this.navCtrl.navigateForward('/myprofile/logariasmos2', animations);
 
-  // goRoot() {
-  //   this.nav.popToRoot();
-  // }
+  }
 
   close() {
     this.modalController.dismiss();

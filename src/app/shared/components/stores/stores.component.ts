@@ -13,10 +13,11 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   @Input('storeType') storeType: string;
   @Input('Stores') Stores: Store[];
   @Input('storesRating') storesRating: number[];
+  @Input('storeLoading') storeLoading: boolean;
   stores: Store[];
   isLoading: boolean = false;
   refresh: boolean = false;
-
+  parties_lives: string;
 
   constructor(
     private storesService: StoresService
@@ -24,10 +25,14 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   ngOnInit() {
     console.log('Stores Oninit')
-    // this.stores = this.storesService.stores;
   }
 
-
+  reducer(acc:string , item:any) {
+    if(acc === '') {
+      return acc + item.day;
+    }
+    return acc + '-'+item.day;
+  }
 
   ngAfterViewInit() {
     console.log('Stores AfterViewInit')
@@ -38,7 +43,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
     console.log('Stores AfterContentInit')
   }
   ngAfterViewChecked() {
-    console.log('Stores AfterViewChecked')
+    // console.log('Stores AfterViewChecked')
     this.isLoading = true;
     // this.stores = [];
         // this.initRegularPostsSubscription = this.postsService.fetchPosts(false).subscribe(() => {

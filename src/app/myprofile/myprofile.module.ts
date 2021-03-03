@@ -20,7 +20,7 @@ import { SharedModule } from '../shared/shared.module';
     MyprofilePageRoutingModule,
     SharedModule
   ],
-  declarations: [MyprofilePage, LogariasmosComponent, ChangePasswordComponent],
-  entryComponents:[LogariasmosComponent, ChangePasswordComponent]
+  declarations: [MyprofilePage, LogariasmosComponent, ],
+  entryComponents:[LogariasmosComponent, ]
 })
 export class MyprofilePageModule {}

@@ -7,7 +7,7 @@
   <ion-buttons >
     <ion-button #perioxesBtn expand="full" fill="outline" text-left (click)="perioxes()" mode="md">
       <ion-icon name="chevron-down-outline" slot="end"></ion-icon>
-      <span class="ion-text-left">{{buttonSelection}}</span>
+      <span class="ion-text-left">{{searchSelection}}</span>
     </ion-button>
   </ion-buttons>
   <ion-buttons slot="end" (click)="goSearch()">
@@ -22,6 +22,29 @@
 (ionScrollStart)="logScrollStart($event)"
 (ionScroll)="logScrolling($event)"
 (ionScrollEnd)="logScrollEnd($event)">
+  <ion-refresher
+    slot="fixed"
+    (ionRefresh)="doRefresh($event)"
+    [disabled]="false"
+  >
+    <ion-refresher-content
+      pullingIcon ="bubbles"
+      refreshingSpinner="bubbles"
+    >
+    </ion-refresher-content>
+  </ion-refresher>
+  
+  <ion-item-divider  id="filterElements" mode="md" sticky *ngIf="filtersNames.length > 0">
+    <ion-slides pager="false" [options]="slideOpts" >
+      <ion-slide *ngFor="let filter of filtersNames; let i = index" >
+          <ion-chip outline color="dark" mode="md" (click)="deleteFilter(filter)" >
+            <ion-label >{{filter.filter}}</ion-label>
+            <ion-icon name="close-circle" ></ion-icon>
+          </ion-chip>
+      </ion-slide>
+    </ion-slides>
+  </ion-item-divider>
+
 
   <h5>Κάνε κράτηση ξανά</h5>
   <ion-slides pager="true" [options]="slideOpts">
@@ -83,21 +106,25 @@
 
 	<!--Put segment content here-->
 	<div [ngSwitch]="selectedSegment">
+    <div class="ion-text-center">
+      <h5>Βρήκαμε {{this.storesFiltered.length > 0 ? this.storesFiltered.length : stores.length}} μαγαζιά</h5>
+    </div>
 		<div *ngSwitchCase="'clubs'">
 			<br>
       <!-- <ion-note>clubs stuff here...</ion-note> -->
-      <app-stores [storesRating]="storesRating" [Stores]="getTabStores('clubs')"></app-stores>
+      <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [Stores]="getTabStores('clubs')"></app-stores>
     </div>
 		<div *ngSwitchCase="'rakadika'">
 			<br>
         <!-- <ion-note>rakadika stuff here...</ion-note> -->
-        <app-stores [storesRating]="storesRating" [Stores]="getTabStores('rakadika')"></app-stores>
+        <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [Stores]="getTabStores('rakadika')"></app-stores>
     </div>
   </div>
   <ion-fab vertical="bottom" horizontal="center" slot="fixed" *ngIf="stores.length > 0" (click)="showFiltra()">
     <ion-fab-button>
       <ion-icon name="options-outline"></ion-icon>
       <ion-label >Φίλτρα</ion-label>
+      <ion-badge *ngIf="numOfFilters > 0" color="tertiary">{{numOfFilters}}</ion-badge>
     </ion-fab-button>
   </ion-fab>
 </ion-content>

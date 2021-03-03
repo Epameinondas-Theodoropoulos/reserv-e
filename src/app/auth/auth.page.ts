@@ -138,42 +138,6 @@ export class AuthPage implements OnInit {
     // etsi wste na mporei na dei kateutheian thn anazitisi 
     // this.authenticate(email, password);
   }
-
-  //HTMLIonRadioGroupElement
-  /*
-  perioxes(btn: ElementRef, radioGroup:any) {
-    
-    this.action = this.actionSheetController.create({
-      header: 'Διάλεξε Περιοχή',
-      backdropDismiss: true,
-      cssClass: 'actionSheetClass',
-      buttons: [
-        {text: 'Πρόσθεσε νέα περιοχή', cssClass:'newPerioxi', icon: 'add-outline'},
-        {text: 'Cancel', role: 'cancel',icon:'close-circle-outline' },
-        {text: 'Δυτικός Τομέας Αθηνών', cssClass:'newPerioxi2',  handler: () =>{
-          console.log(btn.nativeElement);
-          console.log(radioGroup.el);
-          console.log(this.d1.nativeElement.insertAdjacentHTML('beforeend','<div class="two">two</div>'))
-          this.handler('Δυτικός Τομέας Αθηνών')
-          debugger;
-          // this.buttonSelection = '<span>Δυτικός Τομέας Αθηνών</span>';
-        }},
-        {text: 'Κεντρικός Τομέας Αθηνών', handler: this.handler.bind(this)},
-        {text: 'Νότιος Τομέας Αθηνών',  },
-        
-      ]
-    }).then((actionSheetElm: HTMLIonActionSheetElement) => {
-      // debugger;
-      actionSheetElm.present();
-    })
-  }
-
-  handler(text: any): any {
-    console.log(this.action)
-    debugger;
-    this.buttonSelection = text;
-  }
-*/
   
 perioxes(){
     this.modalCtrl.create({

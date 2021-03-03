@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AnimationController, IonRouterOutlet, ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment } from '@ionic/angular';
 import { MyprofilePage } from '../myprofile/myprofile.page';
@@ -15,6 +15,7 @@ import { StoresService } from '../shared/services/stores.service';
 import { Store } from '../shared/models/store.model';
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
+import * as _ from 'lodash';
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
@@ -42,10 +43,20 @@ export class HomePage implements OnInit {
   };
 
   selectedSegment: string = 'clubs';
-  @ViewChild('segment') segment: IonSegment;
-
-
   @ViewChild('slideWithNav3', { static: false }) slideWithNav3: IonSlides;
+  refresh: boolean = false;
+  stores: Store[];
+  storesFiltered: Store[];
+  classifiStores: Store[];
+  averageRatings: number;
+  diaskedasi: number;
+  exipiretisi: number;
+  xwros: number;
+  storesRating: number[]=[];
+  numOfFilters: number = 0;
+  filtersNames: any[] = [];
+  storeLoading: boolean = true;
+  suggested: Store[]; //Magazia pou exoun plirwsei gia na fainontai panw panw. Analoga me to filtro tha fainontai kai ta analoga
 
   sliderThree: any;
 //Configuration for each Slider
@@ -65,7 +76,8 @@ slideOptsThree = {
     private nativePageTransitions: NativePageTransitions,
     private animationCtrl: AnimationController,
     private storesService: StoresService,
-    private rd: Renderer2
+    private rd: Renderer2,
+    private elementRef: ElementRef
     
   ) {
     //Item object for Nature
@@ -131,19 +143,19 @@ slideOptsThree = {
     });
   }
 
-  stores: Store[];
-  averageRatings: number;
-  diaskedasi: number;
-  exipiretisi: number;
-  xwros: number;
-  storesRating: number[]=[];
+
 
   ngOnInit() {
     console.log("Home on int")
     this.items = this.itemsService.getItems();
     this.stores = [];
-    this.storesService.fetchStores().subscribe(stores => {
+    this.storesFiltered = [];
+    this.classifiStores = [];
+    
+    this.storesService.storesObs.subscribe(stores => {
+      
       this.stores = stores;
+      // this.storesFiltered = stores;
       this.stores.forEach(store => {
         this.averageRatings = 0;
         if(store.ratings) {
@@ -173,6 +185,7 @@ slideOptsThree = {
     })
   }
 
+
   ionViewDidEnter() {
     console.log('Home DidEnter')
   }
@@ -185,6 +198,13 @@ slideOptsThree = {
 
   ionViewWillEnter() {
     console.log("Home will enter")
+
+    this.storage.remove('filtersData');
+    this.storeLoading = true;
+    this.storesService.fetchStores().subscribe(resp => {
+      this.storeLoading = false;
+      console.log('fetchStores called');
+    })
     this.storage.get('searchSelection')
     .then((searchSelection) => {
       this.searchSelection = searchSelection;
@@ -202,7 +222,6 @@ slideOptsThree = {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation
     }
-    // debugger;
     this.navCtrl.navigateForward('/search', animations);
   }
 
@@ -319,7 +338,7 @@ slideOptsThree = {
       },
       showBackdrop: true,
       mode:"md",
-      cssClass: 'global-modal'
+      cssClass: 'change-address-shipping-modal'
     }).then(presentModel => {
       presentModel.onWillDismiss().then((data) => {
         console.log(data);
@@ -352,9 +371,20 @@ slideOptsThree = {
   logScrollEnd(event) {
     //slot="fixed"
   }
+  
 
   getTabStores(tab: string) {
-    return this.stores.filter(store => store.type === tab);
+    let tabStores: Store[] = [];
+    
+    if(this.classifiStores.length > 0 ) {
+      tabStores = this.classifiStores;
+    }
+    else if(this.storesFiltered.length > 0 ) {
+      tabStores = this.storesFiltered;
+    } else {
+      tabStores = this.stores;
+    }
+    return tabStores.filter(store => store.type === tab);
   }
 
   showFiltra(){
@@ -362,20 +392,148 @@ slideOptsThree = {
     this.modalCtrl.create({
       component: FiltersModalPage,
       // componentProps: {
-      //   radioValue: this.buttonSelection
       // },
       showBackdrop: true,
       mode:"md",
-      id: 'mod',
-      cssClass: 'global-modal-filter'
     }).then(presentModal => {
-      presentModal.onWillDismiss().then((data) => {
-        console.log(data);
-        // this.buttonSelection = data.data ? data.data : this.buttonSelection ;
-        // debugger;
-      })
+      presentModal.onWillDismiss().then(this.filterProcessing.bind(this)).finally(() => {
+        this.storeLoading = false
+      });
       presentModal.present();
 
+    });
+  }
+
+  filterProcessing(filterData) {
+    const data = filterData.data;
+    this.storeLoading = true;
+    let myTabs = this.elementRef.nativeElement.querySelector("#storesTab");
+    if(data && data.numOfFilters > 0) {
+      myTabs.style.top = '41px'; // gia na einai katw apo ta filtra
+      this.numOfFilters = data.numOfFilters;
+      this.filtersNames = [];
+      
+      if( data.musicFilters.length > 0) {
+        this.storesFiltered = this.stores.filter(store => data.musicFilters.some( music => store.musicType.includes(music)));
+        data.musicFilters.forEach(music => {
+          this.filtersNames.push({label: 'musicFilters', filter: music});
+        });
+      }
+
+      if(data.optionsFilters.filters.length > 0) {
+        if(this.storesFiltered.length > 0) {
+          this.storesFiltered = this.storesFiltered.filter(store => data.optionsFilters.filters.some(filter => store.optionsFilters.includes(filter)));
+        } else {
+          this.storesFiltered = this.stores.filter(store => data.optionsFilters.filters.some(filter => store.optionsFilters.includes(filter)));
+        }
+        data.optionsFilters.filters.forEach(filter => {
+          this.filtersNames.push({label: 'optionsFilters.filters', filter: filter});
+        });
+        
+      }
+      
+      if(data.optionsFilters.partyDaySelection.length > 0) {
+        let checkStores:Store[] = [];
+        if(this.storesFiltered.length > 0) {
+          checkStores = this.storesFiltered;
+        } else {
+          checkStores = this.stores;
+        }
+        this.storesFiltered = checkStores.filter(store => data.optionsFilters.partyDaySelection.some(days => {
+          if(store.parties_lives) {
+            let partiesArray = store.parties_lives.map(party => party.day);
+            return partiesArray.includes(days);
+          }
+          return false;
+        }));
+        data.optionsFilters.partyDaySelection.forEach(day => {
+          this.filtersNames.push({label: 'optionsFilters.partyDaySelection', filter: day});
+        });
+      }
+
+      if(data.classification.value !== 'predefined') {
+        debugger;
+        let classifiStores:Store[] = [];
+        if(this.storesFiltered.length > 0) {
+          classifiStores = _.cloneDeep(this.storesFiltered);
+        } else {
+          classifiStores = _.cloneDeep(this.stores);
+        }
+        if(data.classification.value === 'minimum') {
+          this.classifiStores = _.sortBy(classifiStores, (minimum) => {
+            return minimum.minimumReservation.timiBoukaliou/minimum.minimumReservation.atoma;
+          });
+          debugger;
+        } else if(data.classification.value === 'distance') {
+          // this.classifiStores = classifiStores.sort((a,b) => a.apostasi - b.apostasi);
+          this.classifiStores = _.sortBy(classifiStores, 'apostasi');
+        } else if(data.classification.value === 'grade') {
+          //ylopoisi apo back end
+        }
+        debugger;
+        this.filtersNames.push({label: 'classification', filter: data.classification.label});
+      } else {
+        this.classifiStores = [];
+      }
+
+      
+    } else {
+      this.numOfFilters = 0;
+      this.filtersNames = [];
+      this.storesFiltered = [];
+      this.classifiStores = [];
+      myTabs.style.top = '0px'; // gia na epanerxetai sthn kanoniki tou thesi
+    }
+  }
+
+  deleteFilter(filter) {
+    
+    this.numOfFilters--;
+    const index = this.filtersNames.indexOf(filter);
+    this.filtersNames.splice(index,1);
+    this.storage.get('filtersData')
+    .then((filtersData) => {
+      if(filtersData) {
+        filtersData['numOfFilters']--;
+        let label = filter.label;
+        let lastIndex = filter.label.lastIndexOf('.');
+        if(lastIndex > -1) {
+          label = filter.label.slice(0, lastIndex);
+          let subLabel = filter.label.slice(lastIndex+1, filter.label.lnegth);
+          let index = (filtersData[label])[subLabel].indexOf(filter.filter);
+          (filtersData[label])[subLabel].splice(index,1);
+        } else if(label === 'classification') {
+            filtersData[label] = {value: 'predefined', label: 'Προκαθορισμενο'}
+        } else {
+          let index = filtersData[label].indexOf(filter.filter);
+          filtersData[label].splice(index,1);
+        }
+        //Xanapernaei ta ananeomena gia na ta vrei otan anoixei to filter modal
+        this.storage.set('filtersData', filtersData);
+        if(this.filtersNames.length > 0) {
+          this.filterProcessing({data: filtersData});
+        } else {
+          this.filterProcessing({data: null});
+        }
+        this.storeLoading = false;
+      }
+    })
+  }
+
+
+  doRefresh(event) {
+    console.log("Begin async operation");
+    this.refresh = true;
+    this.storesService.fetchStores().subscribe(stores => {
+      console.log("Refresh Start");
+
+      event.target.complete();
+
+      // App logic to determine if all data is loaded
+      // and disable the infinite scroll
+      if (stores.length === 6) {
+        //event.target.disabled = true;
+      }
     });
   }
 

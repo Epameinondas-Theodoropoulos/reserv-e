@@ -14,3 +14,22 @@ ion-buttons {
 ion-button {
     width: 100%;
 }
+
+/*
+* Vgazei thn grammi katw apo to item
+*/
+.noBottomBorder {
+    --inner-border-width: 0;
+}
+
+ion-item {
+    font-size: 12px;
+    ion-checkbox {
+        --size: 14px;
+    }
+    ion-radio {
+        width: 18px;
+        height: 18px;
+        margin-inline-end: 20px;
+    }
+}

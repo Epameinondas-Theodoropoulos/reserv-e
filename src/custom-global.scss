@@ -14,16 +14,12 @@ ion-action-sheet {
 }
 
 //to modal den tha rxetai mexri epanw
-.global-modal{
+.change-address-shipping-modal{
     --height:40%;
     --width: 100%;
     align-items: flex-end;
 }
 
-.global-modal-filter {
-    --width: 100%;
-    align-items: flex-end;
-}
 
 ion-searchbar {
       //gia na efarmostei stos ios an allazxw mode tha prepei na parw tis 2 classes gia to ios
@@ -44,4 +40,5 @@ ion-content {
     //   display: none;
     // }
   }
+  
 

@@ -9,11 +9,11 @@ import { leavingAnimation } from '../shared/animation';
 })
 export class SearchPage implements OnInit {
 
-  enterAnimation: AnimationBuilder;
+  leavingAnimation: AnimationBuilder;
   constructor() { }
 
   ngOnInit() {
-    this.enterAnimation = leavingAnimation;
+    this.leavingAnimation = leavingAnimation;
     this.setSearch('club');
   }
 

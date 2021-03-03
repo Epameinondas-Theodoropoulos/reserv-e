@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { IonNav, IonNavLink } from '@ionic/angular';
+import { AnimationBuilder, IonNav, IonNavLink, ModalController } from '@ionic/angular';
+import { leavingAnimation } from '../../../shared/animation';
 
 @Component({
   selector: 'app-change-password',
@@ -8,13 +9,22 @@ import { IonNav, IonNavLink } from '@ionic/angular';
 })
 export class ChangePasswordComponent implements OnInit {
 
-  level: number;
-  constructor(private nav: IonNav) { }
+  level: number = 0;
+  leavingAnimation:AnimationBuilder = null;
+
+  constructor(private nav: IonNav,private modalController: ModalController) { }
 
   ngOnInit() {
+    if(this.level > 0 ) {
+      this.leavingAnimation = leavingAnimation;
+    }
     console.log(this.nav)
     console.log(this.level)
     // debugger;
+  }
+
+  close() {
+    this.modalController.dismiss();
   }
 
 }
