@@ -222,7 +222,7 @@ slideOptsThree = {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation
     }
-    this.navCtrl.navigateForward('/search', animations);
+    this.navCtrl.navigateForward('/home/search', animations);
   }
 
   public openItem(itemId: number): void {
