@@ -6,7 +6,7 @@ import { StoresService } from "src/app/shared/services/stores.service";
 
 @Injectable()
 export class SearchService {
-    recentSearches: string[] = ['Mylos', 'Αιγαλερακι', 'Voodoo'];
+    recentSearches: string[] = ['Mylos', 'Αιγαλερακι', 'Voodoo', 'Δεκαράκι', 'Καφενες'];
     private _recentSearches = new BehaviorSubject<string[]>([]);
 
     constructor(private storesService: StoresService) {}
