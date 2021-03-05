@@ -49,6 +49,10 @@ const routes: Routes = [
     path: '**',
     redirectTo: '/home/clubs'
   },
+  {
+    path: 'store',
+    loadChildren: () => import('./store/store.module').then( m => m.StorePageModule)
+  },
 
 
 ];
