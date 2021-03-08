@@ -1,4 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { NavController } from '@ionic/angular';
+import { switchMap, take } from 'rxjs/operators';
+import { AuthService } from 'src/app/auth/auth.service';
+import { Store } from 'src/app/shared/models/store.model';
+import { StoresService } from 'src/app/shared/services/stores.service';
 
 @Component({
   selector: 'app-store',
@@ -7,9 +13,124 @@ import { Component, OnInit } from '@angular/core';
 })
 export class StorePage implements OnInit {
 
-  constructor() { }
+  isLoading: boolean;
+  storeDetails: Store;
+  averageRatings: number;
+  diaskedasi: number;
+  exipiretisi: number;
+  xwros: number;
+  storesRating: number;
+  slideOpts = {
+    initialSlide: 0,
+    slidesPerView: 1.5,
+    speed: 400
+  };
+  favouriteflag = false;
+  segmentPartyDay: string;
+
+  constructor(    
+    private route: ActivatedRoute,
+    private navCtrl: NavController,
+    private authService: AuthService,
+    private storeService: StoresService) { }
 
   ngOnInit() {
+    this.route.paramMap.subscribe({
+      next: (paramMap) => {
+        if (!paramMap.has("storeId")) {
+          this.navCtrl.navigateBack("/home");
+          return;
+        }
+        this.isLoading = true;
+        {
+      //   this.authService.token
+      //     .pipe(
+      //       take(1),
+      //       switchMap(token => {
+      //         return this.postsService.fetchPostById(
+      //           paramMap.get("postId")
+      //         );
+      //       }),
+      //     )
+      //     .subscribe(memberData => {
+      //       this.isLoading = false;
+      //     });
+      // });
+        }
+  
+      this.storeService.fetchStore( Number(paramMap.get("storeId"))).subscribe(storeDetails => {
+        this.storeDetails = storeDetails;
+        this.segmentPartyDay = storeDetails.parties_lives ? storeDetails.parties_lives[0].day : null;
+        this.isLoading = false;
+
+        this.averageRatings = 0;
+        if(storeDetails.ratings) {
+          storeDetails.ratings.forEach(rating => {
+            this.diaskedasi = 0;
+            this.exipiretisi = 0;
+            this.xwros = 0;
+            rating.stars.forEach(star => {
+              this.diaskedasi+=star.diskedasi;
+              this.exipiretisi+=star.exipiretisi;
+              this.xwros+=star.xwros;
+            });
+            let avgDias = this.diaskedasi/rating.stars.length;
+            let avgExi = this.exipiretisi/rating.stars.length;
+            let avgXwrs = this.xwros/rating.stars.length;
+            let avgRate = (avgDias+avgExi+avgXwrs)/3;
+            this.averageRatings+=avgRate;
+            // debugger;
+          });
+          let strRating = this.averageRatings/storeDetails.ratings.length;
+          this.storesRating = strRating;
+        } else {
+          this.storesRating = 0;
+        }
+        // debugger;
+      })
+      },
+      error: (err: any) => {
+        console.log(err)
+      }
+    });
+
+  }
+
+  favourite() {
+    console.log('Favourite')
+    this.favouriteflag = !this.favouriteflag;
+  }
+
+  goInfo() {
+    console.log('Go Info')
+
+  }
+
+  kleiseXana() {
+
+  }
+
+  segmentChanged(event) {
+    this.segmentPartyDay = event.detail.value;
+  }
+
+  widthClass() {
+    const len = this.storeDetails.parties_lives.length;
+    if( len === 7)  {
+      return 'width7';
+    } else if ( len === 6) {
+      return 'width6';
+    }  else if ( len === 5) {
+      return 'width5';
+    }  else if ( len === 4) {
+      return 'width4';
+    }  else if ( len === 3) {
+      return 'width3';
+    }  else if ( len === 2) {
+      return 'width2';
+    }  else if ( len === 1) {
+      return 'width1';
+    } 
   }
 
 }

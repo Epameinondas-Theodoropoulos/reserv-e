@@ -1,0 +1,187 @@
+ion-toolbar {
+    --min-height: 150px;
+    ion-buttons {
+        margin-top: calc(100% - 460px);
+    }
+
+    @media only screen and (min-width: 414px) {
+        ion-buttons {
+            margin-top: calc(100% - 520px);
+        }
+    }
+
+    @media only screen and (min-width: 480px) {
+        ion-buttons {
+            margin-top: calc(100% - 560px);
+        }
+    }
+
+    @media only screen and (min-width: 768px) {
+        ion-buttons {
+            margin-top: calc(100% - 860px);
+        }
+    }
+    
+    @media only screen and (min-width: 1024px) {
+        ion-buttons {
+            margin-top: calc(100% - 1120px);
+        }
+    }
+}
+
+.name{
+    font-size: 1.5em;
+}
+
+ion-thumbnail {
+    --border-radius: 50%;
+}
+
+
+.informations {
+    margin-top: 10px;
+    font-size: 0.8em;
+    line-height: 20px;
+
+    .informations-child1 {
+        flex-basis: 35%;
+        flex-shrink: 0;
+    }
+
+    .informations-child2 {
+        flex-basis: 50%;
+        flex-shrink: 0;
+    }
+}
+
+.icon {
+    display: inline-block;
+    color: #ffC977;
+}
+   
+
+.ratingColor {
+    color: #ffC977;
+}
+
+.titlos {
+    margin-top: 10px;
+    // --background: rgb(215, 215, 255);
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+#slidesItem {
+    --background: rgb(215, 215, 255);
+    height: 160px;
+    padding-left: 14px;
+    padding-right: 14px;
+    ion-slides{
+        margin: 0;
+        height: 90%;
+
+        ion-slide {
+            width: 220px !important;
+            ion-card {
+                height: 90%;
+                width: 100%;
+                ion-card-header {
+                    height: 100%;
+                }
+                ion-card-title {
+                    font-size: 0.8em;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    ion-note {
+                        font-size: 0.9em;
+                    }
+                }
+            }
+        }
+        @media only screen and (min-width: 768px), only screen and (min-width: 414px) {
+            ion-slide {
+                width: 250px !important;
+            }
+        }
+    }
+}
+
+#slidesItem::part(native) {
+    height: 100%;
+}
+
+#segmentItem {
+    ion-segment {
+        margin-left: 2vw;
+        // width: 60%;
+        ion-segment-button {
+            font-size: 0.5em;
+            max-width: 35px;
+            min-width: auto;
+        }
+        
+    }
+}
+
+.width7 {
+    width: 100%
+}
+
+.width6 {
+    width: 73%
+}
+
+.width5 {
+    width: 60%
+}
+
+.width4 {
+    width: 50%
+}
+
+.width3 {
+    width: 40%
+}
+
+.width2 {
+    width: 27%
+}
+
+.width1 {
+    width: 14%
+}
+
+
+
+#party {
+    --background: rgb(215, 215, 255);
+    height: 200px;
+    padding-left: 14px;
+    padding-right: 14px;
+    ion-card {
+
+        ion-card-header {
+            ion-card-title {
+                font-size: 1.2em;
+            }
+        }
+       
+        ion-card-content {
+            height: 100px;
+            ion-text {
+                font-size: 0.9em;
+                color: black;
+            }
+            ion-img {
+                height: 80%;
+                width: 100%;
+            }
+
+        }
+    }
+}
+
+#party::part(native) {
+    height: 100%;
+}

@@ -20,7 +20,7 @@ export interface Store {
     parties_lives?: Parties[],
     deals: Deals[],
     offers?: Offers[],
-    optionsFilters: string[]
+    optionsFilters: string[],
     informations: Informations,
     cancelation: Schedule[]
 }

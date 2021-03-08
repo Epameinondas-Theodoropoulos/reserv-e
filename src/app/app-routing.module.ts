@@ -20,7 +20,11 @@ const routes: Routes = [
     path: "details/:id",
     loadChildren: () =>
       import("./details/details.module").then(m => m.DetailsPageModule)
+  },  {
+    path: 'calendar',
+    loadChildren: () => import('./shared/pages/calendar/calendar.module').then( m => m.CalendarPageModule)
   },
+
 
 
 

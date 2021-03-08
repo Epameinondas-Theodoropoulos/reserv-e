@@ -41,20 +41,18 @@ const routes: Routes = [
     
   },
   {
+    path: 'store/:storeId',
+    loadChildren: () => import('./store/store.module').then( m => m.StorePageModule)
+  },
+  {
     path: '',
-    redirectTo: '/home/clubs',
+    redirectTo: '/home',
     pathMatch: 'full'
   },
   {
     path: '**',
-    redirectTo: '/home/clubs'
+    redirectTo: '/home'
   },
-  {
-    path: 'store',
-    loadChildren: () => import('./store/store.module').then( m => m.StorePageModule)
-  },
-
-
 ];
 
 @NgModule({
