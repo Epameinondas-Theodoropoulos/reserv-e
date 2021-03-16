@@ -42,6 +42,11 @@
           <br>
           <ion-text class="text">Ελάχιστη</ion-text>
         </div>
+        <div class="informations-child3">
+          <ion-icon name="navigate-outline"></ion-icon>
+          <br>
+          <ion-text class="text">Οδηγίες</ion-text>
+        </div>
       </ion-item>
       <ion-item class="titlos">
         <h5>Κλείσε ξανά</h5>
@@ -131,7 +136,7 @@
         </ion-segment>
       </ion-item>
 
-      <ion-item *ngIf="storeDetails.parties_lives" id="party">
+      <ion-item *ngIf="storeDetails.parties_lives" id="partyItem">
         <div *ngFor="let party of storeDetails.parties_lives; let i = index">
           <ion-card *ngIf="party.day === segmentPartyDay">
             <ion-card-header>
@@ -151,8 +156,11 @@
         </div>
       </ion-item>
 
-      <ion-item>
-
+      <ion-item id="calendarItem">
+        <ion-button (click)="openCalendar()">
+          <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
+          <ion-label>Διάλεξε Ημερομηνία</ion-label>
+        </ion-button>
       </ion-item>
     </ion-list>
   </div>

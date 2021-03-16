@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { ModalController, NavController } from '@ionic/angular';
 import { switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { Store } from 'src/app/shared/models/store.model';
 import { StoresService } from 'src/app/shared/services/stores.service';
+import { CalendarModal, CalendarModalOptions } from 'ion2-calendar';
+import { CalendarPage } from 'src/app/shared/pages/calendar/calendar.page';
 
 @Component({
   selector: 'app-store',
@@ -32,7 +34,8 @@ export class StorePage implements OnInit {
     private route: ActivatedRoute,
     private navCtrl: NavController,
     private authService: AuthService,
-    private storeService: StoresService) { }
+    private storeService: StoresService, 
+    private modalCtrl: ModalController) { }
 
   ngOnInit() {
     this.route.paramMap.subscribe({
@@ -112,6 +115,48 @@ export class StorePage implements OnInit {
 
   segmentChanged(event) {
     this.segmentPartyDay = event.detail.value;
+  }
+
+  addDays(date, days) {
+    const copy = new Date(Number(date))
+    copy.setDate(date.getDate() + days)
+    return copy
+  }
+
+  openCalendar() {
+    let from = new Date();
+    let to = this.addDays(from,31);
+    debugger;
+    const options: CalendarModalOptions = {
+      title: 'Επιλέξτε ημέρα',
+      color:'dark',
+      disableWeeks: [0,4],
+      closeIcon: true,
+      doneIcon: true,
+      pickMode: 'single',
+      weekdays: ['Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ','Κυρ'],
+      from: from,
+      to: to,
+    };
+
+    console.log('Open Calendar')
+    this.modalCtrl.create({
+      component: CalendarModal,
+      componentProps: {
+        options,
+        year: 2021
+      },
+      showBackdrop: true,
+      mode:"md",
+    }).then(presentModal => {
+      presentModal.onWillDismiss().then(data => {
+        console.log('Calendar data: ')
+        console.log(data)
+        console.log('-------------------------')
+      })
+      presentModal.present();
+
+    });
   }
 
   widthClass() {

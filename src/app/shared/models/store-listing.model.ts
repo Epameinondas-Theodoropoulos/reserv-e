@@ -5,7 +5,7 @@ export class StoreListingModel {
         public name: string,
         public perioxi: string,
         public musicType: string[],
-        public icon: string,
+        public icon: string, //tha einai number
         public apostasi: number,
         public averageRating: number,
         public minimum: number, // timi mpoukali/atoma
