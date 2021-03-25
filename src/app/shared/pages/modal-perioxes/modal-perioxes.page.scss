@@ -1,0 +1,32 @@
+ion-buttons {
+    ion-icon {
+        font-size: 1.5em;
+    }
+}
+
+
+ion-item {
+    .front {
+        z-index: 999;
+    }
+    // ion-label {
+    //     z-index: 999;
+    // }
+    // ion-icon{
+    //     z-index: 999;
+    // }
+}
+
+.subMeroi-list {
+    margin-left: 50px;
+}
+
+.subPerioxes-list {
+    // --background: green;
+    // transition: transform 2s ease-in-out;
+}
+
+.subPerioxes-list-active {
+    // --background: red;
+    // transform: translateY(--height);
+}

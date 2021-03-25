@@ -4,18 +4,25 @@
       <ion-back-button defaultHref="/auth" icon="arrow-back-outline" mode="md">
       </ion-back-button>
     </ion-buttons>
-  <ion-buttons >
-    <ion-button #perioxesBtn expand="full" fill="outline" text-left (click)="perioxes()" mode="md">
-      <ion-icon name="chevron-down-outline" slot="end"></ion-icon>
-      <span class="ion-text-left">{{searchSelection}}</span>
-    </ion-button>
-  </ion-buttons>
-  <ion-buttons slot="end" (click)="goSearch()">
-    <ion-button expand="full">
-      <ion-icon name="search-outline"></ion-icon>
-    </ion-button>
-  </ion-buttons>
-</ion-toolbar>
+    <ion-buttons id="perioxesBtn" slot="end">
+      <ion-button expand="full" fill="clear" text-left (click)="perioxes()" mode="md">
+        <ion-icon *ngIf="!open" name="caret-down-outline"  slot="end"></ion-icon>
+        <ion-icon *ngIf="open" name="caret-up-outline" slot="end"></ion-icon>
+        <span class="ion-text-left">{{perioxi}}</span>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end" (click)="goSearch()">
+      <ion-button expand="full">
+        <ion-icon name="search-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end" (click)="showFiltra()">
+      <ion-button>
+        <ion-icon name="options-outline"></ion-icon>
+        <ion-badge *ngIf="numOfFilters > 0" color="tertiary">{{numOfFilters}}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true"   [scrollEvents]="true"
@@ -25,12 +32,10 @@
   <ion-refresher
     slot="fixed"
     (ionRefresh)="doRefresh($event)"
-    [disabled]="false"
-  >
+    [disabled]="false">
     <ion-refresher-content
       pullingIcon ="bubbles"
-      refreshingSpinner="bubbles"
-    >
+      refreshingSpinner="bubbles">
     </ion-refresher-content>
   </ion-refresher>
   
@@ -53,10 +58,8 @@
         <ion-img (click)="kratisiXana(src)" [src]="src"></ion-img>
       </ion-button>
     </ion-slide>
-
-
   </ion-slides>
-<br>
+  <br>
   <!-- <h5>Slider at bottom</h5>
 
   <ion-grid>
@@ -83,48 +86,27 @@
       </ion-col>
     </ion-row>
   </ion-grid> -->
-  <!-- <ion-list lines="none">
-		<ion-item *ngFor="let item of items" detail="true" (click)="openItem(item.id)">
-			<ion-label class="ion-text-wrap">
-				<h3>{{ item.title }}</h3>
-				<p>{{ item.description }}</p>
-			</ion-label>
-		</ion-item>
-	</ion-list> -->
 
-  <!-- to stick mas dinei to efe pou otan ftasei stin korifi tou kinitou kollaei ekei pera-->
-  <ion-item-divider id="storesTab" color="light" sticky>
-    <ion-segment  (ionChange)="segmentChanged($event)" [(ngModel)]="selectedSegment"  mode="md">
-      <ion-segment-button value="clubs" >
-        <ion-label>Clubs</ion-label>
-      </ion-segment-button>
-      <ion-segment-button value="rakadika">
-        <ion-label>Ρακάδικα</ion-label>
-      </ion-segment-button>
-    </ion-segment>
-  </ion-item-divider>
-
-	<!--Put segment content here-->
-	<div [ngSwitch]="selectedSegment">
-    <div class="ion-text-center">
-      <h5>Βρήκαμε {{this.storesFiltered.length > 0 ? this.storesFiltered.length : stores.length}} μαγαζιά</h5>
-    </div>
-		<div *ngSwitchCase="'clubs'">
-			<br>
-      <!-- <ion-note>clubs stuff here...</ion-note> -->
-      <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [Stores]="getTabStores('clubs')"></app-stores>
-    </div>
-		<div *ngSwitchCase="'rakadika'">
-			<br>
-        <!-- <ion-note>rakadika stuff here...</ion-note> -->
-        <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [Stores]="getTabStores('rakadika')"></app-stores>
-    </div>
-  </div>
-  <ion-fab vertical="bottom" horizontal="center" slot="fixed" *ngIf="stores.length > 0" (click)="showFiltra()">
-    <ion-fab-button>
+  <!-- to sticky mas dinei to efe pou otan ftasei stin korifi tou kinitou kollaei ekei pera-->
+  <ion-item-divider id="storesTab" color="light" >
+    <ion-text slot="start">
+      Clubs
+    </ion-text>
+    <ion-button expand="block" slot="end" (click)="showFiltra()">
       <ion-icon name="options-outline"></ion-icon>
       <ion-label >Φίλτρα</ion-label>
       <ion-badge *ngIf="numOfFilters > 0" color="tertiary">{{numOfFilters}}</ion-badge>
-    </ion-fab-button>
-  </ion-fab>
+    </ion-button>
+  </ion-item-divider>
+
+	<div>
+    <div class="ion-text-start found">
+      <h5>Βρήκαμε {{this.storesFiltered.length > 0 ? this.storesFiltered.length : stores.length}} μαγαζιά</h5>
+    </div>
+		<div>
+			<br>
+      <!-- <ion-note>clubs stuff here...</ion-note> -->
+      <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [Stores]="getTabStores()"></app-stores>
+    </div>
+  </div>
 </ion-content>

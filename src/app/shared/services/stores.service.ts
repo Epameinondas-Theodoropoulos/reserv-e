@@ -159873,18 +159873,17 @@ export class StoresService {
         return this._stores.asObservable();
       }
     
-    public fetchStores(): Observable<Store[]> {
+    public fetchStores(type: string): Observable<Store[]> {
         return of(this.stores).pipe(
             delay(2000),
             map(stores => {
-                const storeData: Store[] = stores;
+                const storeData: Store[] = stores.filter(store => store.type === type);
                 return storeData;
             }),
             tap(storeData =>{
-                // debugger;
                 this._stores.next(storeData);
             })
-            );
+        );
     }
 
     public fetchStore(storeId: number): Store {

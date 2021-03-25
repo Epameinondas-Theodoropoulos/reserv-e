@@ -1,18 +1,32 @@
 ion-slides {
   height: 15%;
-  // div.swiper-pagination.swiper-pagination-bullets {
-  //   bottom: 5px !important; //den exei leitourgisei
-  // }
+  ion-button {
+    width: 100%;
+  }
 }
 
-
-ion-button {
-  width: 100%;
+ion-badge {
+  margin-left: 5px;
 }
+
 
 #storesTab {
-  --padding-start: 0; //gia android
-  --inner-padding-end: 0; //gia ios
+  // --padding-start: 0; //gia android
+  // --inner-padding-end: 0; //gia ios
+  --padding-start: 3vw;
+  --padding-end: 3vw;
+  ion-button {
+    --background: #e0d4ff;
+    --color: rgb(0, 0, 0);
+  }
+
+  ion-text {
+    font-size: 1.5em;
+  }
+}
+
+.found {
+  padding-left: 3vw;
 }
 
 #filterElements {
@@ -69,6 +83,8 @@ ion-fab-button {
     font-size: 10px;
   }
 }
+
+
 
 
 

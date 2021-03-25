@@ -1,53 +1,55 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <!-- Vazoume to menu mesw html -->
+<ion-header mode="md">
+  <ion-toolbar color="primary" >
     <ion-buttons slot="start">
-      <ion-button expand="full" (click)="goProfile()">
-        <ion-icon name="person-outline"></ion-icon>
+      <ion-button (click)="goProfile()">
+        <ion-icon name="menu-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-    <ion-title> {{ isLogin ? 'Login' : 'Signup' }} </ion-title>
+    <ion-img [src]="logo"></ion-img>
+    <ion-buttons id="perioxesBtn" slot="end">
+      <ion-button expand="full" fill="clear" text-left (click)="perioxes()" mode="md">
+        <ion-icon *ngIf="!open" name="caret-down-outline"  slot="end"></ion-icon>
+        <ion-icon *ngIf="open" name="caret-up-outline" slot="end"></ion-icon>
+        <span class="ion-text-left perioxi-text">{{ (perioxi.length>20)? (perioxi | slice:0:20)+'...':(perioxi) }}</span>
+      </ion-button>
+    </ion-buttons>
+    <ion-toggle id="themeToggle" slot="end" (ionChange)="changeTheme($event)" slot="end"></ion-toggle>
   </ion-toolbar>
 </ion-header>
 
-<ion-content padding>
+<ion-content>
 
-
-  <div #one>
-
-  </div>
-
-  <ion-grid style="height: 100%">
+  <!-- <ion-grid style="height: 100%">
     <ion-row class="ion-justify-content-center ion-align-items-center">
       LOGO
     </ion-row>
     <ion-row class="ion-justify-content-center ion-align-items-center" style="height: 50%; flex-direction: row; flex-wrap: wrap;">
-      <div class="tomeas" >
-        <ion-label position="floating">Περιοχη</ion-label>
-        <ion-button #perioxesBtn expand="full" fill="outline" text-left (click)="perioxes()">
-          <ion-icon name="chevron-down-outline" slot="end"></ion-icon>
-          <span class="ion-text-left">{{buttonSelection}}</span>
-        </ion-button>
-      </div>
-      <div>
+      <ion-button (click)="navigateHome()">
+        Κλείσε τραπέζι τώρα
+      </ion-button>
+    </ion-row>
+  </ion-grid> -->
 
-      </div>
-      <!-- <div>
-        <ion-button>
-          Κλείσε τραπέζι τώρα
-        </ion-button>
-      </div> -->
-      </ion-row>
-      <ion-row class="ion-justify-content-center ion-align-items-center" style="height: 50%; flex-direction: row; flex-wrap: wrap;">
-        <ion-button (click)="navigateHome()">
-          Κλείσε τραπέζι τώρα
-        </ion-button>
-      </ion-row>
-    </ion-grid>
-    <ion-button expand="full" fill="outline">
-      <ion-icon name="chevron-down-outline" slot="end"></ion-icon>
-      Full Button
-    </ion-button>
+  <ion-list>
+    <ion-card #clubs class="imageList" (click)="navigateHome('clubs')">
+      <ion-card-header class="ion-text-center">
+        Clubs
+      </ion-card-header>
+    </ion-card>
+
+    <ion-card #mpouzoukia class="imageList" (click)="navigateHome('mpouzoukia')">
+      <ion-card-header class="ion-text-center">
+        <ion-text>Μπουζούκια</ion-text>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-card #rakadika class="imageList" (click)="navigateHome('rakadika')">
+      <ion-card-header class="ion-text-center">
+        Ρακάδικα
+      </ion-card-header>
+    </ion-card>
+  </ion-list>
+    
   
   <form #f="ngForm" (ngSubmit)="onSubmit(f)" *ngIf="false">
   <ion-grid>

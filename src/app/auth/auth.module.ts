@@ -12,7 +12,9 @@ import { MyprofilePage } from '../myprofile/myprofile.page';
 // import { ModalpagePageModule } from './modalpage/modalpage.module';
 // import { ModalpagePage } from './modalpage/modalpage.page';
 // import { ModalpagePageModule } from '../shared/pages/modalpage/modalpage.module';
-import { ModalpagePage } from "../shared/pages/modalpage/modalpage.page";
+import { ModalPerioxesPage } from "../shared/pages/modal-perioxes/modal-perioxes.page";
+// geolocation and native-geocoder
+
 
 
 
@@ -30,10 +32,8 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes),
     SharedModule,
-    // MyprofilePageModule,
-    // ModalpagePageModule
   ],
   declarations: [AuthPage],
-  entryComponents: [ModalpagePage],
+  entryComponents: [ModalPerioxesPage],
 })
 export class AuthPageModule {}

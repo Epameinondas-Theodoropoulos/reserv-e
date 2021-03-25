@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar text-center>
+    <ion-title>
+      Διάλεξε Περιοχή
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-icon (click)="closeModalPerioxes()" name="close-circle-outline"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <ion-nav 
+  [root]="rootPage" 
+  [rootParams]="
+  {
+    currentLevelSubject: currentLevelSubject, 
+    checkUnCheckAllLevel1Subject: checkUnCheckAllLevel1Subject, 
+    sentCheckAllsubPerioxesEvent: sentCheckAllsubPerioxesEvent
+  }" ></ion-nav>
+
+</ion-content>
+
+<ion-footer *ngIf="currentLevel > 0 ">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" *ngIf="currentLevel === 1">
+        <ion-button  expand="full" (click)="checkUnCheckAllLevel1()" [disabled]="checkUnCheckAllFlagLevel1">
+          <!-- {{checkUnCheckAllFlagLevel1 ? 'Επαναφορά1' : 'Επιλογή Όλων1'}} -->
+          Επαναφορά1
+        </ion-button>
+
+      </ion-col>
+      <ion-col size="6" *ngIf="currentLevel === 1">
+        <ion-button expand="full" (click)="efarmogi()">
+          Εφαρμογή
+        </ion-button>
+      </ion-col>
+      <!-- <ion-col size="12" *ngIf="currentLevel === 2">
+        <ion-button *ngIf="currentLevel === 2" expand="full" (click)="checkUnCheckAllLevel2()">
+          {{checkUnCheckAllFlagLevel2 ? 'Επαναφορά2' : 'Επιλογή Όλων2'}}
+        </ion-button>
+      </ion-col> -->
+    </ion-row>
+  </ion-grid>
+</ion-footer>

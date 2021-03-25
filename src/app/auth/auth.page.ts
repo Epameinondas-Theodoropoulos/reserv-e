@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnInit, Renderer2, ViewChild } from "@angular/core";
 import { AuthService, AuthResponseData } from "./auth.service";
 import { NavigationExtras, Router } from "@angular/router";
 import {
@@ -10,16 +10,21 @@ import {
   keyframes,
   group
 } from "@angular/animations";
-import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton } from "@ionic/angular";
+import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton, IonToggle, IonCard, AnimationController } from "@ionic/angular";
 import { NgForm } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
 import { MyprofilePage } from "../myprofile/myprofile.page";
 // import { ModalpagePage } from "./modalpage/modalpage.page";
-import { ModalpagePage } from "../shared/pages/modalpage/modalpage.page";
+import { ModalPerioxesPage, Perioxes } from "../shared/pages/modal-perioxes/modal-perioxes.page";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { StorageService } from "../shared/services/storage.service";
+import { LocationService } from "../shared/services/location.service";
 // import { ModalpagePage } from "../ModalPage/modalpage.page";
+import { enteringAnimation, leavingAnimation } from 'src/app/shared/animation';
+import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../shared/animation';
+import {enterModalAnimation as enterAnimation}  from '../shared/animation';
+// import { Perioxes, PerioxesComponent } from "../shared/components/perioxes/perioxes.component";
 
 @Component({
   selector: "app-auth",
@@ -112,12 +117,22 @@ import { StorageService } from "../shared/services/storage.service";
     ])
   ]*/
 })
-export class AuthPage implements OnInit {
+export class AuthPage implements OnInit, AfterViewInit {
   isLoading = false;
   isLogin = true;
   buttonSelection: string = 'Δυτικός Τομέας Αθηνών';
-  @ViewChild('one') d1:ElementRef;
   action: any;
+  addre: string;
+  address: string[];
+  perioxi: string = 'Αθήνα';
+  open: boolean;
+  @ViewChild('clubs') clubs;
+  @ViewChild('mpouzoukia') mpouzoukia;
+  @ViewChild('rakadika') rakadika;
+  clubsimg = '../../assets/img/clubs/club-image.jpg';
+  mpouzoukiaimg = '../../assets/img/clubs/mpouzoukia.jpg';
+  rakadikaimg = '../../assets/img/clubs/rakadika.jpg';
+  logo = '../../assets/img/reserve.jpg'
 
   constructor(
     private authService: AuthService,
@@ -128,39 +143,146 @@ export class AuthPage implements OnInit {
     private routerOutlet: IonRouterOutlet,
     private navCtrl: NavController,
     private actionSheetController: ActionSheetController,
-    private storage: StorageService
-
+    private storage: StorageService,
+    private locationService: LocationService,
+    private renderer: Renderer2,
     // private radioCtrl: IonRadio
   ) {}
 
   ngOnInit() {
+    this.open = false;
+    // this.locationService.getCurrentCoordinates(); // Pairnei tis sintetagmenes kai thn perioxi pou einai kapoios
+    this.locationService.addr().subscribe(perioxi => {
+      // latitude: 37.422017
+      // longitude: -122.0840703
+      // countryCode: "US"
+      // countryName: "United States"
+      // postalCode: "94043"
+      // administrativeArea: "California"
+      // subAdministrativeArea: "Santa Clara County"
+      // locality: "Mountain View"
+      // subLocality: ""
+      // thoroughfare: "Amphitheatre Parkway"
+      // subThoroughfare: "1600"
+      // areasOfInterest: Array(1)
+      //   0: "1600"
+
+      // latitude: 38.0270498
+      // longitude: 23.6974923
+      // countryCode: "GR"
+      // countryName: "Greece"
+      // postalCode: "131 21"
+      // administrativeArea: ""
+      // subAdministrativeArea: ""
+      // locality: "Ilion"
+      // subLocality: ""
+      // thoroughfare: "Thivon"
+      // subThoroughfare: "457"
+      // areasOfInterest: Array(1)
+      //   0: "457"  
+
+      // latitude: 38.042057199999995
+      // longitude: 23.6849554
+      // countryCode: "GR"
+      // countryName: "Greece"
+      // postalCode: "132 31"
+      // administrativeArea: ""
+      // subAdministrativeArea: ""
+      // locality: "Petroupoli"
+      // subLocality: ""
+      // thoroughfare: "25is Martiou"
+      // subThoroughfare: "87"
+      // areasOfInterest: Array(1)
+      //   0: "87" 
+
+      debugger;
+      this.perioxi = perioxi;
+      this.storage.set('map_perioxi', this.perioxi);
+      // this.addre = addr;
+      // this.address = Object.keys(addr);
+    })
+
     //Tha prepei na kanei authenticate me to pou mpainei sthn selida 
     // etsi wste na mporei na dei kateutheian thn anazitisi 
     // this.authenticate(email, password);
+}
+
+ionViewWillEnter() {
+// debugger;
+}
+
+
+changeTheme(event) {
+  if(event.detail.checked){
+    this.renderer.setAttribute(document.body, 'data-theme', 'dark')
   }
+  else{
+    this.renderer.setAttribute(document.body, 'data-theme', 'light')
+  }
+}
+
+
+ngAfterViewInit() {
+  this.renderer.setAttribute(this.clubs.el, 'style', 'background-image: url('+ this.clubsimg +')')
+  this.renderer.setAttribute(this.mpouzoukia.el, 'style', 'background-image: url('+ this.mpouzoukiaimg +')')
+  this.renderer.setAttribute(this.rakadika.el, 'style', 'background-image: url('+ this.rakadikaimg +')')
+  console.log(this.mpouzoukia.el)
+
+}
+
   
 perioxes(){
-    this.modalCtrl.create({
-      component: ModalpagePage,
-      componentProps: {
-        title: 'Billing Address',
-        radioValue: this.buttonSelection
-      },
-      showBackdrop: true,
-      mode:"md",
-      cssClass: 'change-address-shipping-modal'
-    }).then((presentModel: HTMLIonModalElement) => {
-      presentModel.onWillDismiss().then((data) => {
-        console.log(data);
-        this.buttonSelection = data.data ? data.data : this.buttonSelection ;
-        debugger;
-      })
-      presentModel.present();
+    this.open = true;
+    // this.modalCtrl.create({
+    //   component: ModalPerioxesPage,
+    //   componentProps: {
+    //     radioValue: this.buttonSelection
+    //   },
+    //   showBackdrop: true,
+    //   mode:"md",
+    //   // cssClass: 'change-address-shipping-modal'
+    // }).then((presentModel: HTMLIonModalElement) => {
+    //   presentModel.onWillDismiss().then((data) => {
+    //     console.log(data);
+    //     this.open = false;
+    //     this.buttonSelection = data.data ? data.data : this.buttonSelection ;
+    //     // debugger;
+    //   })
+    //   presentModel.present();
+    // });
 
-    });
+    this.modalCtrl.create({
+      component: ModalPerioxesPage,
+      componentProps: {
+        // rootPage: PerioxesComponent
+        map_perioxi: this.perioxi
+      },
+      keyboardClose: true
+    })
+    .then((modalEl: HTMLIonModalElement) => {
+      modalEl.onWillDismiss().then((data) => {
+        debugger;
+        this.open = false;
+        if(data.data) {
+          debugger;
+          if(data.data.perioxiData) {
+            this.perioxi = data.data.perioxiData.perioxi;
+            //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
+          }
+        } else {
+          this.storage.get('map_perioxi').then(map_perioxi => {
+            debugger;
+            this.perioxi = map_perioxi;
+          })
+        }
+      })
+      modalEl.present();
+    })
+
   }
 
-  navigateHome() {
+
+  navigateHome(storeType: string) {
     // let navigationExtras: NavigationExtras = {
     //   state: {
     //     searchSelection: this.buttonSelection
@@ -169,6 +291,8 @@ perioxes(){
     // this.router.navigate(['/home'], navigationExtras)
 
     this.storage.set('searchSelection', this.buttonSelection);
+    this.storage.set('storeType', storeType);
+    this.storage.set('map_perioxi', this.perioxi) // pros to paron to exw edw gia na douleuei
     let navigationOptions: NavigationOptions = {
       state: {
         searchSelection: this.buttonSelection

@@ -4,12 +4,11 @@ import { AnimationController, IonRouterOutlet, ModalController, NavController, A
 import { MyprofilePage } from '../myprofile/myprofile.page';
 import { ModalBaseComponent } from '../shared/components/modal-base/modal-base.component';
 import { Item } from '../shared/models/item.model';
-import { ItemsService } from '../shared/services/items.service';
 import { StorageService } from '../shared/services/storage.service';
 import { NativePageTransitions, NativeTransitionOptions } from '@ionic-native/native-page-transitions/ngx';
 import { AnimationOptions, NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { DetailsPage } from '../details/details.page';
-import { ModalpagePage } from '../shared/pages/modalpage/modalpage.page';
+// import { DetailsPage } from '../details/details.page';
+import { ModalPerioxesPage } from '../shared/pages/modal-perioxes/modal-perioxes.page';
 import { enter_leavingAnimation } from '../shared/animation';
 import { StoresService } from '../shared/services/stores.service';
 import { Store } from '../shared/models/store.model';
@@ -24,7 +23,6 @@ import * as _ from 'lodash';
 export class HomePage implements OnInit {
 
   searchSelection: string;
-  public items: Array<Item>;
   buttonSelection: string = 'Δυτικός Τομέας Αθηνών';
   clubsImages: string[] = [
     '../../assets/img/clubs/1.jpg',
@@ -57,6 +55,9 @@ export class HomePage implements OnInit {
   filtersNames: any[] = [];
   storeLoading: boolean = true;
   suggested: Store[]; //Magazia pou exoun plirwsei gia na fainontai panw panw. Analoga me to filtro tha fainontai kai ta analoga
+  storeType: string;
+  open: boolean;
+  perioxi: string ;
 
   sliderThree: any;
 //Configuration for each Slider
@@ -72,7 +73,6 @@ slideOptsThree = {
     private navCtrl: NavController,
     private route: ActivatedRoute,
     private storage: StorageService,
-    private itemsService: ItemsService,
     private nativePageTransitions: NativePageTransitions,
     private animationCtrl: AnimationController,
     private storesService: StoresService,
@@ -147,10 +147,10 @@ slideOptsThree = {
 
   ngOnInit() {
     console.log("Home on int")
-    this.items = this.itemsService.getItems();
     this.stores = [];
     this.storesFiltered = [];
     this.classifiStores = [];
+    this.open = false;
     
     this.storesService.storesObs.subscribe(stores => {
       
@@ -201,14 +201,24 @@ slideOptsThree = {
 
     this.storage.remove('filtersData');
     this.storeLoading = true;
-    this.storesService.fetchStores().subscribe(resp => {
-      this.storeLoading = false;
-      console.log('fetchStores called');
-    })
+
     this.storage.get('searchSelection')
     .then((searchSelection) => {
       this.searchSelection = searchSelection;
     });
+
+    this.storage.get('storeType').then((storeType) => {
+      return this.storeType = storeType;
+    }).then((type) => {
+      this.storesService.fetchStores(type).subscribe(resp => {
+        this.storeLoading = false;
+        console.log('fetchStores called');
+      })
+    })
+
+    this.storage.get('perioxi').then((perioxi) => {
+      this.perioxi = perioxi;
+    })
   }
 
 
@@ -295,44 +305,45 @@ slideOptsThree = {
     this.navCtrl.navigateForward(["details", itemId],animations);
   }
 
-  async presentModal(itemId: number) {
-    const enterAnimation = (baseEl: any) => {
-      const backdropAnimation = this.animationCtrl.create()
-        .addElement(baseEl.querySelector('ion-backdrop')!)
-        .fromTo('opacity', '0.01', 'var(--backdrop-opacity)');
+  // async presentModal(itemId: number) {
+  //   const enterAnimation = (baseEl: any) => {
+  //     const backdropAnimation = this.animationCtrl.create()
+  //       .addElement(baseEl.querySelector('ion-backdrop')!)
+  //       .fromTo('opacity', '0.01', 'var(--backdrop-opacity)');
 
-      const wrapperAnimation = this.animationCtrl.create()
-        .addElement(baseEl.querySelector('.modal-wrapper')!)
-        .keyframes([
-          { offset: 0, opacity: '0.99', transform: 'translateX(100%)' },
-          { offset: 1, opacity: '1', transform: 'translateX(0px)' }
-        ]);
+  //     const wrapperAnimation = this.animationCtrl.create()
+  //       .addElement(baseEl.querySelector('.modal-wrapper')!)
+  //       .keyframes([
+  //         { offset: 0, opacity: '0.99', transform: 'translateX(100%)' },
+  //         { offset: 1, opacity: '1', transform: 'translateX(0px)' }
+  //       ]);
 
-      return this.animationCtrl.create()
-        .addElement(baseEl)
-        .easing('ease-out')
-        .duration(500)
-        .addAnimation([backdropAnimation, wrapperAnimation]);
-    }
+  //     return this.animationCtrl.create()
+  //       .addElement(baseEl)
+  //       .easing('ease-out')
+  //       .duration(500)
+  //       .addAnimation([backdropAnimation, wrapperAnimation]);
+  //   }
 
-    const leaveAnimation = (baseEl: any) => {
-      return enterAnimation(baseEl).direction('reverse');
-    }
+  //   const leaveAnimation = (baseEl: any) => {
+  //     return enterAnimation(baseEl).direction('reverse');
+  //   }
 
-    const modal = await this.modalCtrl.create({
-      component: DetailsPage,
-      componentProps: {
-        itemId: itemId
-      },
-      enterAnimation,
-      leaveAnimation
-    });
-    return await modal.present();
-  }
+  //   const modal = await this.modalCtrl.create({
+  //     component: DetailsPage,
+  //     componentProps: {
+  //       itemId: itemId
+  //     },
+  //     enterAnimation,
+  //     leaveAnimation
+  //   });
+  //   return await modal.present();
+  // }
 
   perioxes(){
+    this.open = true;
     this.modalCtrl.create({
-      component: ModalpagePage,
+      component: ModalPerioxesPage,
       componentProps: {
         radioValue: this.buttonSelection
       },
@@ -341,6 +352,7 @@ slideOptsThree = {
       cssClass: 'change-address-shipping-modal'
     }).then(presentModel => {
       presentModel.onWillDismiss().then((data) => {
+        this.open = false;
         console.log(data);
         this.buttonSelection = data.data ? data.data : this.buttonSelection ;
         // debugger;
@@ -373,7 +385,7 @@ slideOptsThree = {
   }
   
 
-  getTabStores(tab: string) {
+  getTabStores() {
     let tabStores: Store[] = [];
     
     if(this.classifiStores.length > 0 ) {
@@ -384,7 +396,8 @@ slideOptsThree = {
     } else {
       tabStores = this.stores;
     }
-    return tabStores.filter(store => store.type === tab);
+    // debugger;
+    return tabStores.filter(store => store.type === this.storeType);
   }
 
   showFiltra(){
@@ -407,9 +420,9 @@ slideOptsThree = {
   filterProcessing(filterData) {
     const data = filterData.data;
     this.storeLoading = true;
-    let myTabs = this.elementRef.nativeElement.querySelector("#storesTab");
+    //let myTabs = this.elementRef.nativeElement.querySelector("#storesTab");
     if(data && data.numOfFilters > 0) {
-      myTabs.style.top = '41px'; // gia na einai katw apo ta filtra
+     // myTabs.style.top = '41px'; // gia na einai katw apo ta filtra
       this.numOfFilters = data.numOfFilters;
       this.filtersNames = [];
       
@@ -482,7 +495,7 @@ slideOptsThree = {
       this.filtersNames = [];
       this.storesFiltered = [];
       this.classifiStores = [];
-      myTabs.style.top = '0px'; // gia na epanerxetai sthn kanoniki tou thesi
+     // myTabs.style.top = '0px'; // gia na epanerxetai sthn kanoniki tou thesi
     }
   }
 
@@ -524,7 +537,7 @@ slideOptsThree = {
   doRefresh(event) {
     console.log("Begin async operation");
     this.refresh = true;
-    this.storesService.fetchStores().subscribe(stores => {
+    this.storesService.fetchStores(this.storeType).subscribe(stores => {
       console.log("Refresh Start");
 
       event.target.complete();

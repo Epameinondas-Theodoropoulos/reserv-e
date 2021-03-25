@@ -1,0 +1,15 @@
+.backItem {
+    ion-icon {
+        margin-right: 3vw;
+    }
+}
+ion-item {
+    ion-text {
+        z-index: 999;
+        margin: 0;
+    }
+    ion-icon{
+        z-index: 999;
+    }
+}
+

@@ -4,7 +4,8 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
-import { ModalpagePage } from './modalpage.page';
+import { ModalPerioxesPage } from './modal-perioxes.page';
+// import { PerioxesComponent } from '../../components/perioxes/perioxes.component';
 
 @NgModule({
   imports: [
@@ -12,6 +13,9 @@ import { ModalpagePage } from './modalpage.page';
     FormsModule,
     IonicModule,
   ],
-  declarations: [ModalpagePage]
+  declarations: [
+    ModalPerioxesPage, 
+    // PerioxesComponent
+  ],
 })
-export class ModalpagePageModule {}
+export class ModalPerioxesPageModule {}

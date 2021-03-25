@@ -1,12 +1,6 @@
 
 <div *ngIf="!storeLoading">
   <ion-card *ngFor="let store of Stores; let i = index">
-    <!-- <ion-button
-      class="viewBtn"
-      fill="outline"
-      (click)="onClickStore(store)"
-      >View rwar rwafdasdfasdf</ion-button
-    > -->
     <ion-card-header>
       <ion-thumbnail>
         <img  [src]="store.icon">
@@ -54,17 +48,6 @@
     </ion-infinite-scroll-content>
   </ion-infinite-scroll> -->
   
-  <br>
-  <ion-footer>
-    <div class="ion-text-center">
-      <h5>Βρήκαμε # κλειστά μαγαζιά</h5>
-      <ion-note>Μπορείς να δείς μόνο τον κατάλογο τους</ion-note>
-    </div>
-    Δεν εχει νοημα. Θα μπορει να κλεισει για αλλες ημερες. Οποτε δεν μας ενδιαφερει εδω. Μας ενδιαφερει μεσα στο μαγαζι οταν θα μπει 
-    και στην ημερομηνια που θα βαλει για να τα γκριζαρουμε. 
-  </ion-footer>
-  <br>
-  <br>
   <br>
   <br>
 </div>

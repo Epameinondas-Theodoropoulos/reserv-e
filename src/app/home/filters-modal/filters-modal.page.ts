@@ -82,6 +82,7 @@ export class FiltersModalPage implements OnInit {
         this.musicFilters.push(music.label);
       } 
     } else {
+      debugger;
       const index = this.musicFilters.indexOf(music.label);
       
       if(index > -1) {
@@ -123,17 +124,22 @@ export class FiltersModalPage implements OnInit {
     } else {
       let classtificationNumber = this.classificationValue.value.includes('predefine') ? 0 : 1;
       let numOfFilters = this.musicFilters.length + this.optionsFilters.length + this.partyDaySelection.length + classtificationNumber ;
-      const data = {
-        musicFilters: this.musicFilters,
-        optionsFilters: {
-          filters: this.optionsFilters,
-          partyDaySelection: this.partyDaySelection
-        },
-        classification: this.classificationValue,
-        numOfFilters: numOfFilters
+      if(numOfFilters > 0) {
+        const data = {
+          musicFilters: this.musicFilters,
+          optionsFilters: {
+            filters: this.optionsFilters,
+            partyDaySelection: this.partyDaySelection
+          },
+          classification: this.classificationValue,
+          numOfFilters: numOfFilters
+        }
+        this.storage.set('filtersData', data);
+        this.modalCtrl.dismiss(data);
+      } else {
+        this.modalCtrl.dismiss();
       }
-      this.storage.set('filtersData', data);
-      this.modalCtrl.dismiss(data);
+
     }
 
   }

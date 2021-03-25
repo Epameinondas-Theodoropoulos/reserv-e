@@ -7,6 +7,7 @@ import { Plugins, Capacitor } from '@capacitor/core';
 import { AuthService } from './auth/auth.service';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { StorageService } from './shared/services/storage.service';
 
 @Component({
   selector: 'app-root',
@@ -17,14 +18,16 @@ export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private platform: Platform,
     private splashScreen: SplashScreen,
-    private statusBar: StatusBar
+    private statusBar: StatusBar,
+    private storage: StorageService,
   ) {
     this.initializeApp();
   }
 
   ngOnInit() {
     console.log('userIsAuthneticated ngonint 1')
- 
+    this.storage.remove('perioxiData');
+    this.storage.remove('filtersData');
     // this.authSub = this.authService.userIsAuthneticated.subscribe(isAuth => {
     //   if(!isAuth && this.previousAuthState !== isAuth)
     //   {
