@@ -24,7 +24,6 @@ import { LocationService } from "../shared/services/location.service";
 import { enteringAnimation, leavingAnimation } from 'src/app/shared/animation';
 import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../shared/animation';
-// import { Perioxes, PerioxesComponent } from "../shared/components/perioxes/perioxes.component";
 
 @Component({
   selector: "app-auth",
@@ -120,11 +119,10 @@ import {enterModalAnimation as enterAnimation}  from '../shared/animation';
 export class AuthPage implements OnInit, AfterViewInit {
   isLoading = false;
   isLogin = true;
-  buttonSelection: string = 'Δυτικός Τομέας Αθηνών';
   action: any;
   addre: string;
   address: string[];
-  perioxi: string = 'Αθήνα';
+  perioxi: string = 'Θεσσαλονίκη';
   open: boolean;
   @ViewChild('clubs') clubs;
   @ViewChild('mpouzoukia') mpouzoukia;
@@ -232,46 +230,25 @@ ngAfterViewInit() {
 
   
 perioxes(){
-    this.open = true;
-    // this.modalCtrl.create({
-    //   component: ModalPerioxesPage,
-    //   componentProps: {
-    //     radioValue: this.buttonSelection
-    //   },
-    //   showBackdrop: true,
-    //   mode:"md",
-    //   // cssClass: 'change-address-shipping-modal'
-    // }).then((presentModel: HTMLIonModalElement) => {
-    //   presentModel.onWillDismiss().then((data) => {
-    //     console.log(data);
-    //     this.open = false;
-    //     this.buttonSelection = data.data ? data.data : this.buttonSelection ;
-    //     // debugger;
-    //   })
-    //   presentModel.present();
-    // });
-
     this.modalCtrl.create({
       component: ModalPerioxesPage,
       componentProps: {
-        // rootPage: PerioxesComponent
         map_perioxi: this.perioxi
       },
+      showBackdrop: true,
       keyboardClose: true
     })
     .then((modalEl: HTMLIonModalElement) => {
       modalEl.onWillDismiss().then((data) => {
-        debugger;
         this.open = false;
         if(data.data) {
-          debugger;
           if(data.data.perioxiData) {
             this.perioxi = data.data.perioxiData.perioxi;
             //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
           }
         } else {
+          debugger;
           this.storage.get('map_perioxi').then(map_perioxi => {
-            debugger;
             this.perioxi = map_perioxi;
           })
         }
@@ -285,17 +262,14 @@ perioxes(){
   navigateHome(storeType: string) {
     // let navigationExtras: NavigationExtras = {
     //   state: {
-    //     searchSelection: this.buttonSelection
     //   }
     // };
     // this.router.navigate(['/home'], navigationExtras)
 
-    this.storage.set('searchSelection', this.buttonSelection);
     this.storage.set('storeType', storeType);
     this.storage.set('map_perioxi', this.perioxi) // pros to paron to exw edw gia na douleuei
     let navigationOptions: NavigationOptions = {
       state: {
-        searchSelection: this.buttonSelection
       }
     };
     this.navCtrl.navigateForward('/home', navigationOptions);

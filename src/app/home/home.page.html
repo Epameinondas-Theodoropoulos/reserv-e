@@ -4,11 +4,14 @@
       <ion-back-button defaultHref="/auth" icon="arrow-back-outline" mode="md">
       </ion-back-button>
     </ion-buttons>
+    <ion-title slot="start">
+      {{storeTypeText()}}
+    </ion-title>
     <ion-buttons id="perioxesBtn" slot="end">
       <ion-button expand="full" fill="clear" text-left (click)="perioxes()" mode="md">
         <ion-icon *ngIf="!open" name="caret-down-outline"  slot="end"></ion-icon>
         <ion-icon *ngIf="open" name="caret-up-outline" slot="end"></ion-icon>
-        <span class="ion-text-left">{{perioxi}}</span>
+        <span class="ion-text-left perioxi-text">{{ (perioxi.length>20)? (perioxi | slice:0:20)+'...':(perioxi) }}</span>
       </ion-button>
     </ion-buttons>
     <ion-buttons slot="end" (click)="goSearch()">
@@ -60,6 +63,7 @@
     </ion-slide>
   </ion-slides>
   <br>
+
   <!-- <h5>Slider at bottom</h5>
 
   <ion-grid>
@@ -88,15 +92,24 @@
   </ion-grid> -->
 
   <!-- to sticky mas dinei to efe pou otan ftasei stin korifi tou kinitou kollaei ekei pera-->
-  <ion-item-divider id="storesTab" color="light" >
+  <ion-item-divider id="storesTab" color="light" *ngIf="subPerioxes.length > 0" >
     <ion-text slot="start">
-      Clubs
+      Αποτελέσματα για: 
+      <span > 
+        <ion-text class="subPerioxes-text" *ngFor="let subPerioxi of subPerioxes">
+          {{subPerioxi.subPerioxi}}
+          <span *ngIf="subPerioxi.subMeroi">
+            (
+            <ion-text class="subMeroi-text" *ngFor="let subMeros of subPerioxi.subMeroi">
+              {{subMeros}},
+            </ion-text>
+            )
+          </span>
+          ,
+        </ion-text>
+      </span>
     </ion-text>
-    <ion-button expand="block" slot="end" (click)="showFiltra()">
-      <ion-icon name="options-outline"></ion-icon>
-      <ion-label >Φίλτρα</ion-label>
-      <ion-badge *ngIf="numOfFilters > 0" color="tertiary">{{numOfFilters}}</ion-badge>
-    </ion-button>
+
   </ion-item-divider>
 
 	<div>

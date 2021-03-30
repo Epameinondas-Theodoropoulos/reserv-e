@@ -22,8 +22,6 @@ import * as _ from 'lodash';
 })
 export class HomePage implements OnInit {
 
-  searchSelection: string;
-  buttonSelection: string = 'Δυτικός Τομέας Αθηνών';
   clubsImages: string[] = [
     '../../assets/img/clubs/1.jpg',
     '../../assets/img/clubs/2.jpg',
@@ -57,14 +55,9 @@ export class HomePage implements OnInit {
   suggested: Store[]; //Magazia pou exoun plirwsei gia na fainontai panw panw. Analoga me to filtro tha fainontai kai ta analoga
   storeType: string;
   open: boolean;
-  perioxi: string ;
-
-  sliderThree: any;
-//Configuration for each Slider
-slideOptsThree = {
-  initialSlide: 0,
-  slidesPerView: 3
-};
+  perioxi: string = '';
+  subPerioxes = [];
+  subMeroi: string[] = [];
 
   constructor(
     private modalCtrl: ModalController,
@@ -80,9 +73,7 @@ slideOptsThree = {
     private elementRef: ElementRef
     
   ) {
-    //Item object for Nature
 
-    //Item object for Fashion
     this.sliderThree =
     {
       isBeginningSlide: true,
@@ -106,6 +97,13 @@ slideOptsThree = {
       ]
     };
   }
+
+  sliderThree: any;
+  //Configuration for each Slider
+  slideOptsThree = {
+    initialSlide: 0,
+    slidesPerView: 3
+  };
 
   //Move to Next slide
   slideNext(object, slideView) {
@@ -202,10 +200,9 @@ slideOptsThree = {
     this.storage.remove('filtersData');
     this.storeLoading = true;
 
-    this.storage.get('searchSelection')
-    .then((searchSelection) => {
-      this.searchSelection = searchSelection;
-    });
+    this.storage.get('map_perioxi').then((perioxi) => {
+      this.perioxi = perioxi;
+    })
 
     this.storage.get('storeType').then((storeType) => {
       return this.storeType = storeType;
@@ -216,11 +213,18 @@ slideOptsThree = {
       })
     })
 
-    this.storage.get('perioxi').then((perioxi) => {
-      this.perioxi = perioxi;
-    })
+
   }
 
+  storeTypeText() {
+    if(this.storeType === 'clubs') {
+      return 'Clubs';
+    } else if(this.storeType === 'mpouzoukia') {
+      return 'Μπουζούκια';
+    } else if(this.storeType === 'rakadika') {
+      return 'Ρακάδικα';
+    }
+  }
 
 
   navigate() {
@@ -235,140 +239,42 @@ slideOptsThree = {
     this.navCtrl.navigateForward('/home/search', animations);
   }
 
-  public openItem(itemId: number): void {
-
-    let enterAnimation2 = (baseEl: HTMLElement, opts?: any): Animation => {
-      
-      // const wrapperAnimation = createAnimation()
-      // .addElement(opts.enteringEl)
-      // .keyframes([
-      //   { offset: 0, opacity: '0.99', transform: 'translateX(100%)' },
-      //   { offset: 1, opacity: '1', transform: 'translateX(0px)' }
-      // ]);
-      // const enter = createAnimation()
-      // .addElement(opts.enteringEl)
-      // .easing('ease-out')
-      // .duration(500)
-      // .addAnimation([wrapperAnimation]);
-      if(opts.direction === 'forward') {
-        const wrapperAnimation = createAnimation()
-        .addElement(opts.enteringEl)
-        .keyframes([
-          { offset: 0, opacity: '0.99', transform: 'translateX(100%)' },
-          { offset: 1, opacity: '1', transform: 'translateX(0px)' }
-        ]);
-
-        return createAnimation()
-          .addElement(opts.enteringEl)
-          .easing('ease-out')
-          .duration(500)
-          .addAnimation([wrapperAnimation]);
-        // return enter;
-      } else if (opts.direction === 'back') {
-        // // Fade in the previous page
-        // const rootAnimation = createAnimation()
-        // .addElement(opts.enteringEl)
-        // .duration(500)
-        // .easing('ease-out')
-        // .fromTo('opacity', 0, 1);
-
-        // // Fade out the current top page
-        // const leavingAnim = createAnimation()
-        // .addElement(opts.leavingEl)
-        // .duration(500)
-        // .easing('ease-out')
-        // .fromTo('opacity', 1, 0);
-
-        // // Chain both animations
-        // return createAnimation().addAnimation([rootAnimation, leavingAnim]);
-        // debugger;
-        const wrapperAnimation = createAnimation()
-        .addElement(opts.leavingEl)
-        .keyframes([
-          { offset: 0, opacity: '1', transform: 'translateX(0px)' },
-          { offset: 1, opacity: '0', transform: 'translateX(100%)' }
-        ]);
-
-        return createAnimation()
-          .addElement(opts.leavingEl)
-          .easing('ease-in')
-          .duration(500)
-          .addAnimation([wrapperAnimation]);
-        // return enter.direction('reverse');
-      }
-    }
-
-    let animations: NavigationOptions = {
-      animation: enterAnimation2
-    }
-
-    this.navCtrl.navigateForward(["details", itemId],animations);
-  }
-
-  // async presentModal(itemId: number) {
-  //   const enterAnimation = (baseEl: any) => {
-  //     const backdropAnimation = this.animationCtrl.create()
-  //       .addElement(baseEl.querySelector('ion-backdrop')!)
-  //       .fromTo('opacity', '0.01', 'var(--backdrop-opacity)');
-
-  //     const wrapperAnimation = this.animationCtrl.create()
-  //       .addElement(baseEl.querySelector('.modal-wrapper')!)
-  //       .keyframes([
-  //         { offset: 0, opacity: '0.99', transform: 'translateX(100%)' },
-  //         { offset: 1, opacity: '1', transform: 'translateX(0px)' }
-  //       ]);
-
-  //     return this.animationCtrl.create()
-  //       .addElement(baseEl)
-  //       .easing('ease-out')
-  //       .duration(500)
-  //       .addAnimation([backdropAnimation, wrapperAnimation]);
-  //   }
-
-  //   const leaveAnimation = (baseEl: any) => {
-  //     return enterAnimation(baseEl).direction('reverse');
-  //   }
-
-  //   const modal = await this.modalCtrl.create({
-  //     component: DetailsPage,
-  //     componentProps: {
-  //       itemId: itemId
-  //     },
-  //     enterAnimation,
-  //     leaveAnimation
-  //   });
-  //   return await modal.present();
-  // }
-
   perioxes(){
     this.open = true;
     this.modalCtrl.create({
       component: ModalPerioxesPage,
       componentProps: {
-        radioValue: this.buttonSelection
+        map_perioxi: this.perioxi
       },
       showBackdrop: true,
-      mode:"md",
-      cssClass: 'change-address-shipping-modal'
-    }).then(presentModel => {
-      presentModel.onWillDismiss().then((data) => {
+      keyboardClose: true
+    })
+    .then((modalEl: HTMLIonModalElement) => {
+      modalEl.onWillDismiss().then((data) => {
         this.open = false;
-        console.log(data);
-        this.buttonSelection = data.data ? data.data : this.buttonSelection ;
-        // debugger;
+        if(data.data) {
+          if(data.data.perioxiData) {
+            this.perioxi = data.data.perioxiData.perioxi;
+            if(data.data.perioxiData.subPerioxes) {
+              this.subPerioxes = data.data.perioxiData.subPerioxes;
+            } else {
+              this.subPerioxes = []
+            }
+            //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
+          }
+        } else {
+          this.storage.get('map_perioxi').then(map_perioxi => {
+            this.perioxi = map_perioxi;
+          })
+          this.subPerioxes = []
+        }
       })
-      presentModel.present();
-
-    });
+      modalEl.present();
+    })
   }
 
   kratisiXana(src: string) {
     console.log(src);
-  }
-
-  segmentChanged(ev: any) {
-    console.log('Segment changed', ev);
-    // this.selectedSegment = ev.detail.value;
   }
 
 
@@ -396,7 +302,6 @@ slideOptsThree = {
     } else {
       tabStores = this.stores;
     }
-    // debugger;
     return tabStores.filter(store => store.type === this.storeType);
   }
 

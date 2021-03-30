@@ -15,13 +15,16 @@ ion-badge {
   // --inner-padding-end: 0; //gia ios
   --padding-start: 3vw;
   --padding-end: 3vw;
-  ion-button {
-    --background: #e0d4ff;
-    --color: rgb(0, 0, 0);
-  }
 
   ion-text {
     font-size: 1.5em;
+  }
+
+  .subPerioxes-text {
+    font-size: 0.7em;
+    .subMeroi-text {
+      font-size: 0.7em;
+    }
   }
 }
 

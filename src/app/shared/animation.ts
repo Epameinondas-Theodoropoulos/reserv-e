@@ -143,3 +143,52 @@ export  const enterAnimation2 = (baseEl: HTMLElement, opts?: any): Animation => 
         return createAnimation().addAnimation([rootAnimation, leavingAnim]);
     }
   }
+
+
+// animation gia kwdika mesa se synartisi. to arrwo_down itan ena #id sto html kai to arrow_forwrad
+      // if(arrow_down && this.perioxes[index].open) {
+    //   debugger;
+    //   let anA = this.animationCtrl.create()
+    //   .addElement(arrow_down.el)
+    //   .keyframes([
+    //     { offset: 0, transform: 'rotate(0deg)' },
+    //     { offset: 1, transform: 'rotate(-90deg)' }
+    //   ])
+    //   this.animationCtrl.create()
+    //   .duration(500)
+    //   .addAnimation([anA])
+    //   .play();
+    //   this.firstTime = false;
+    // } else if(arrow_forward && !this.perioxes[index].open ){
+    //   debugger;
+    //   let anA = this.animationCtrl.create()
+    //   .addElement(arrow_forward.el)
+    //   .keyframes([
+    //     { offset: 0, transform: 'rotate(-90deg)' },
+    //     { offset: 1, transform: 'rotate(0deg)' }
+    //   ])
+    //   this.animationCtrl.create()
+    //   .duration(500)
+    //   .addAnimation([anA])
+    //   .play();
+    // } 
+
+
+    //aniamation me tropo javascript
+    // douleuei kai auto
+    // let animation = (baseEl: HTMLElement, opts?: any): Animation => {
+    //   debugger;
+    //     const wrapperAnimation = createAnimation()
+    //       .addElement(baseEl)
+    //     .keyframes([
+    //       { offset: 0, transform: 'rotate(0deg)' },
+    //       { offset: 1, transform: 'rotate(-90deg)' }
+    //     ]);
+    
+    //     return createAnimation()
+    //        .addElement(baseEl)
+    //       .easing('ease-in')
+    //       .duration(300)
+    //       .addAnimation([wrapperAnimation]);
+    // }
+    // animation(mytest.el).play()

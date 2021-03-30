@@ -4,29 +4,150 @@ ion-buttons {
     }
 }
 
+.subMeroi-list-position {
+  margin-left: 50px;
+}
 
+.subPerioxes-list-position {
+  margin-left: 57px;
+}
+
+/**** Transformation for add icon ****/
 ion-item {
     .front {
         z-index: 999;
+        transition: all 0.3s ease-in-out;
     }
-    // ion-label {
-    //     z-index: 999;
-    // }
-    // ion-icon{
-    //     z-index: 999;
-    // }
 }
 
-.subMeroi-list {
-    margin-left: 50px;
+.plus-active {
+  transform:rotate(0deg);
+}
+
+.plus {
+  transform:rotate(-45deg);
+}
+/**** End ****/
+
+
+/**** Transformation for Arrow ****/
+.baseTransition {
+    transition: all 0.3s ease-in-out;
+}
+
+.rotate1 {
+  transform:rotate(-90deg);
+}
+
+.rotate2 {
+  transform:rotate(0deg);
+}
+/**** End ****/
+
+
+/**** Transition for SubPerioxes ****/
+
+.test {
+  transform: scaleY(0);
+}
+.subPerioxes-list-active {
+  animation: subper1 0.5s ease-in;
+  animation-fill-mode: both; //the target will retain the computed values set by the last keyframe encountered during execution
 }
 
 .subPerioxes-list {
-    // --background: green;
-    // transition: transform 2s ease-in-out;
+  animation: subper2 0.5s ease-out;
+  animation-fill-mode: both; //the target will retain the computed values set by the last keyframe encountered during execution
 }
 
-.subPerioxes-list-active {
-    // --background: red;
-    // transform: translateY(--height);
+@keyframes subper1 {
+  from {
+    height: 0;
+    transform: scaleY(0);
+  }
+
+  to {
+    height: 100%;
+    transform: scaleY(1);
+  }
 }
+
+@keyframes subper2 {
+  from {
+    height: 100%;
+    transform: scaleY(1);
+  }
+
+  to {
+    height: 0;
+    transform: scaleY(0);
+  }
+}
+/**** End ****/
+
+
+
+
+
+
+
+
+
+
+
+//----------------------------------------//
+#accordion section, #accordion .pointer, #accordion h1, #accordion p {
+    -webkit-transition: all 0.5s ease-in-out;
+    -moz-transition: all 0.5s ease-in-out;
+    -ms-transition: all 0.5s ease-in-out;
+    transition: all 0.5s ease-in-out;
+  }
+  #accordion {
+    margin-bottom:30px;
+  }
+  #accordion h1 {
+    line-height:1.2;
+    font-size:20px;
+    background-color:rgba(121, 60, 60, 0.3);
+    margin:0;
+    padding: 10px 10px 10px 30px;
+  }
+  
+  #accordion h1 a {
+    color:black;
+  }
+  #accordion section {
+    overflow:hidden;
+    height:220px;
+    border:1px #333 solid;
+  }
+  #accordion p {
+    padding:0 10px;
+    color:black;
+  }
+  #accordion section.ac_hidden p:not(.pointer) {
+    color:#fff;
+  }
+  
+  #accordion section.ac_hidden {
+    height:44px;
+  }
+  #accordion .pointer {
+    padding:0;
+    margin:10px 0 0 6px;
+    line-height:20px;
+    width:13px;
+    position:absolute;
+  }
+  #accordion section:not(.ac_hidden) h1 {
+    background-color:rgba(255,0,0,0.7);
+  }
+  
+  #accordion section:not(.ac_hidden) .pointer {
+    display:block;
+    -webkit-transform:rotate(90deg);
+    -moz-transform:rotate(90deg);
+    -o-transform:rotate(90deg);
+    transform:rotate(90deg);
+    padding:0;
+  }

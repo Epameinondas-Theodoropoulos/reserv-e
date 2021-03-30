@@ -6,13 +6,13 @@
       </ion-button>
     </ion-buttons>
     <ion-img [src]="logo"></ion-img>
-    <ion-buttons id="perioxesBtn" slot="end">
+    <!-- <ion-buttons id="perioxesBtn" slot="end">
       <ion-button expand="full" fill="clear" text-left (click)="perioxes()" mode="md">
         <ion-icon *ngIf="!open" name="caret-down-outline"  slot="end"></ion-icon>
         <ion-icon *ngIf="open" name="caret-up-outline" slot="end"></ion-icon>
         <span class="ion-text-left perioxi-text">{{ (perioxi.length>20)? (perioxi | slice:0:20)+'...':(perioxi) }}</span>
       </ion-button>
-    </ion-buttons>
+    </ion-buttons> -->
     <ion-toggle id="themeToggle" slot="end" (ionChange)="changeTheme($event)" slot="end"></ion-toggle>
   </ion-toolbar>
 </ion-header>

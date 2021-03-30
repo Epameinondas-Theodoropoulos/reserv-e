@@ -17,57 +17,66 @@
 </ion-header>
 
 <ion-content>
-
-  <ion-list *ngFor="let perioxi of perioxes; let i = index;" class="accordion-list" >
-    <ion-item (click)="toggleSection(i)" [ngClass]="{'section-active': perioxi.open, 'section': !perioxi.open}">
-      <ion-icon slot="end" name="arrow-forward" *ngIf="!perioxi.open"></ion-icon>
-      <ion-icon slot="end" name="arrow-down" *ngIf="perioxi.open"></ion-icon>
-      <ion-label>
-        {{ perioxi.onoma }}
-      </ion-label>
-    </ion-item>
-    <div *ngIf="perioxi.subPerioxes && perioxi.open" [ngClass]="{'subPerioxes-list-active': perioxi.open, 'subPerioxes-list': !perioxi.open}">
-      <ion-list *ngFor="let subPerioxi of perioxi.subPerioxes; let y = index;" >
-        <ion-item   [ngClass]="{'subPerioxes-active': subPerioxi.open, 'subPerioxi': !subPerioxi.open}">
-          <div slot="start">
-            <ion-checkbox (ionChange)="changeSubPerioxes(subPerioxi)" [indeterminate]="subPerioxi.indeterPerioxes" color="success" [(ngModel)]="subPerioxi.isChecked"></ion-checkbox>
-          </div>
-            <ion-label class="front" >{{subPerioxi.onoma}}</ion-label>
-            <span  slot="end" *ngIf="subPerioxi.subMeroi; else exist" (click)="toggleSubPerioxes(i,y)">
-              <ion-icon class="front" name="add" *ngIf="!subPerioxi.open "></ion-icon>
-              <ion-icon class="front" name="close" *ngIf="subPerioxi.open "></ion-icon>
-            </span>
-            <ng-template #exist></ng-template>
+  <ion-radio-group [value]="radioValue">
+    <ion-list   *ngFor="let perioxi of perioxes; let i = index;" class="accordion-list" >
+      
+        <ion-item (click)="toggleSection(i,subperioxes)" [ngClass]="{'section-active': perioxi.open, 'section': !perioxi.open}">
+          <ion-radio slot="start" [value]="perioxi.onoma"></ion-radio>
+          <ion-icon  slot="end" *ngIf="perioxi.subPerioxes" class="baseTransition" [ngClass]="{'rotate1': !perioxi.open, 'rotate2': perioxi.open}" name="arrow-down" ></ion-icon>
+          <ion-label >
+            {{ perioxi.onoma }}
+          </ion-label>
         </ion-item>
-        
-        <div *ngIf="subPerioxi.subMeroi && subPerioxi.open">
-          <ion-list *ngFor="let subMeros of subPerioxi.subMeroi; let z = index;" class="subMeroi-list">
-            <ion-item  >
-              <div slot="start">
-                <ion-checkbox (ionChange)="changeSubMeroi(subMeros, subPerioxi)" color="success" [(ngModel)]="subMeros.isChecked"></ion-checkbox>
-              </div>
-                <ion-label  >{{subMeros.onoma}}</ion-label>
-            </ion-item>
-          </ion-list>
-        </div>
+      
 
-      </ion-list>
-    </div>
-  </ion-list>
+      <!-- <div *ngIf="perioxi.subPerioxes && perioxi.open" [ngClass]="{'subPerioxes-list-active': perioxi.open, 'subPerioxes-list': !perioxi.open}"> -->
+      <div #subperioxes [ngClass]="{'subPerioxes-list-active': perioxi.subPerioxes && perioxi.open, 'subPerioxes-list': perioxi.subPerioxes && !perioxi.open}">
+        <ion-list class="subPerioxes-list-position"  *ngFor="let subPerioxi of perioxi.subPerioxes; let y = index;" >
+          <ion-item   [ngClass]="{'subPerioxes-active': subPerioxi.open, 'subPerioxi': !subPerioxi.open}">
+            <div slot="start">
+              <ion-checkbox (ionChange)="changeSubPerioxes(subPerioxi)" [indeterminate]="subPerioxi.indeterPerioxes" color="success" [(ngModel)]="subPerioxi.isChecked"></ion-checkbox>
+            </div>
+              <ion-label class="front" >{{subPerioxi.onoma}}</ion-label>
+              <span  slot="end" *ngIf="subPerioxi.subMeroi; else exist" (click)="toggleSubPerioxes(i,y)">
+                <!-- <ion-icon class="front" name="add" *ngIf="!subPerioxi.open "></ion-icon>
+                <ion-icon class="front" name="close" *ngIf="subPerioxi.open "></ion-icon> -->
+                <ion-icon class="front" name="close" [ngClass]="{'plus-active': subPerioxi.open, 'plus': !subPerioxi.open }"></ion-icon>
+              </span>
+              <ng-template #exist></ng-template>
+          </ion-item>
+          
+          <div *ngIf="subPerioxi.subMeroi && subPerioxi.open">
+            <ion-list *ngFor="let subMeros of subPerioxi.subMeroi; let z = index;" class="subMeroi-list-position">
+              <ion-item  >
+                <div slot="start">
+                  <ion-checkbox (ionChange)="changeSubMeroi(subMeros, subPerioxi)" color="success" [(ngModel)]="subMeros.isChecked"></ion-checkbox>
+                </div>
+                  <ion-label  >{{subMeros.onoma}}</ion-label>
+              </ion-item>
+            </ion-list>
+          </div>
 
-
+        </ion-list>
+      </div>
+    
+    </ion-list>
+  </ion-radio-group>
 </ion-content>
 
 <ion-footer >
   <ion-grid >
     <ion-row *ngIf="openOptions">
-      <ion-col size="6" >
-        <ion-button  expand="full" (click)="checkAll()">
+      <ion-col size="6"*ngIf="!singleEfarmogi" >
+        <ion-button   expand="full" (click)="checkAll()">
           {{ checking ? 'Επαναφορά' : 'Επιλογή Όλων' }}
         </ion-button>
-
       </ion-col>
-      <ion-col size="6" >
+      <ion-col size="6" *ngIf="!singleEfarmogi">
+        <ion-button expand="full" (click)="efarmogi()">
+          Εφαρμογή
+        </ion-button>
+      </ion-col>
+      <ion-col size="12" *ngIf="singleEfarmogi">
         <ion-button expand="full" (click)="efarmogi()">
           Εφαρμογή
         </ion-button>
