@@ -4,51 +4,54 @@ import { HomePage } from './home.page';
 
 const routes: Routes = [
   {
-    path: '',
+    path: 'tabs',
     component: HomePage,
     children: [
       {
-        path: 'clubs',
-        children: [
-          {
-            path: '',
-            loadChildren: () => import('./clubs/clubs.module').then( m => m.ClubsPageModule)
-          }
-        ],
+        path: "stores-tab",
+        loadChildren: () => import('./stores-tab/stores-tab.module').then( m => m.StoresTabPageModule)
       },
       {
-        path: 'rakadika',
-        children: [
-          {
-            path: '',
-            loadChildren: () => import('./rakadika/rakadika.module').then( m => m.RakadikaPageModule)
-          }
-        ],
-        
+        path: "reservations-tab",
+        loadChildren: () => import('./reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule)
       },
-
+      {
+        path: "profile-tab",
+        loadChildren: () => import('./profile-tab/profile-tab.module').then( m => m.ProfileTabPageModule)
+      },
+      {
+        path: "notifications-tab",
+        loadChildren: () => import('./notifications-tab/notifications-tab.module').then( m => m.NotificationsTabPageModule)
+      },
+      {
+        path: '',
+        redirectTo: '/home/tabs/stores-tab',
+        pathMatch: 'full'
+      }, 
+      {
+        path: '**',
+        redirectTo: '/home/tabs/stores-tab',
+      }
     ]
   },
   {
-    path: 'search',
-    loadChildren: () => import('./search/search.module').then( m => m.SearchPageModule)
-    // children: [
-    //   {
-    //     path: '',
-    //     loadChildren: () => import('./search/search.module').then( m => m.SearchPageModule)
-    //   }
-    // ]
-    
-  },
-  {
     path: '',
-    redirectTo: '/home/clubs',
+    redirectTo: '/home/tabs/stores-tab',
     pathMatch: 'full'
   },
   {
     path: '**',
-    redirectTo: '/home/clubs'
+    redirectTo: '/home/tabs/stores-tab'
   },
+  {
+    path: 'reservations-tab',
+    loadChildren: () => import('./reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule)
+  },
+  {
+    path: 'notifications-tab',
+    loadChildren: () => import('./notifications-tab/notifications-tab.module').then( m => m.NotificationsTabPageModule)
+  },
+
 
 
 ];

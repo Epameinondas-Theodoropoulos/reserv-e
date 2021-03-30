@@ -4,7 +4,7 @@ import { Subscription } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
 import { Store } from 'src/app/shared/models/store.model';
 import { StoresService } from 'src/app/shared/services/stores.service';
-import { leavingAnimation } from '../../shared/animation';
+import { leavingAnimation } from '../../../shared/animation';
 import { SearchService } from './search.service';
 
 @Component({

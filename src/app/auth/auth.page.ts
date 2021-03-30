@@ -272,7 +272,7 @@ perioxes(){
       state: {
       }
     };
-    this.navCtrl.navigateForward('/home', navigationOptions);
+    this.navCtrl.navigateForward('/home/tabs/stores', navigationOptions);
   }
 
   onSubmit(form: NgForm) {

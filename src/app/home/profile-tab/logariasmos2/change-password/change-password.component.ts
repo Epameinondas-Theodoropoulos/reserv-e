@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AnimationBuilder, IonNav, IonNavLink, ModalController } from '@ionic/angular';
-import { leavingAnimation } from '../../../shared/animation';
+import { leavingAnimation } from '../../../../shared/animation';
 
 @Component({
   selector: 'app-change-password',

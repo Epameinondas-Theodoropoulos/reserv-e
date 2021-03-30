@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/auth" icon="arrow-back-outline" mode="md">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      Epameinondas Theodorpoulos
+      <!-- <ion-img src="../assets/img/drink.jpg" ></ion-img> -->
+      <ion-thumbnail slot="start">
+        <img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y">
+      </ion-thumbnail>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+
+  <ion-list>
+    <ion-list-header>Οι Πληροφορίες μου</ion-list-header>
+
+    <ion-item detail (click)="goLogariasmos()">
+      <ion-label> Ο Λογαριασμος μου </ion-label>
+    </ion-item>
+
+    <ion-item detail (click)="goLogariasmos()">
+      <ion-label> Αγαπημένα </ion-label>
+    </ion-item>
+
+    <ion-item detail (click)="goLogariasmos()">
+      <ion-label> Οι Αξιολογήσεις μου </ion-label>
+    </ion-item>
+
+    <ion-item detail (click)="goLogariasmos()">
+      <ion-label> Οι Πόντοι μου </ion-label>
+    </ion-item>
+
+    <ion-item detail (click)="goLogariasmos()">
+      <ion-label> Αποσυνδεση </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

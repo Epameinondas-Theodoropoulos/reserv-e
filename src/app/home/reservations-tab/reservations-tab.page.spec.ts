@@ -1,19 +1,19 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { RakadikaPage } from './rakadika.page';
+import { ReservationsTabPage } from './reservations-tab.page';
 
-describe('RakadikaPage', () => {
-  let component: RakadikaPage;
-  let fixture: ComponentFixture<RakadikaPage>;
+describe('ReservationsTabPage', () => {
+  let component: ReservationsTabPage;
+  let fixture: ComponentFixture<ReservationsTabPage>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ RakadikaPage ],
+      declarations: [ ReservationsTabPage ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(RakadikaPage);
+    fixture = TestBed.createComponent(ReservationsTabPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

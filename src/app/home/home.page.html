@@ -1,125 +1,24 @@
-<ion-header [translucent]="true" mode="md">
-  <ion-toolbar color="primary" >
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/auth" icon="arrow-back-outline" mode="md">
-      </ion-back-button>
-    </ion-buttons>
-    <ion-title slot="start">
-      {{storeTypeText()}}
-    </ion-title>
-    <ion-buttons id="perioxesBtn" slot="end">
-      <ion-button expand="full" fill="clear" text-left (click)="perioxes()" mode="md">
-        <ion-icon *ngIf="!open" name="caret-down-outline"  slot="end"></ion-icon>
-        <ion-icon *ngIf="open" name="caret-up-outline" slot="end"></ion-icon>
-        <span class="ion-text-left perioxi-text">{{ (perioxi.length>20)? (perioxi | slice:0:20)+'...':(perioxi) }}</span>
-      </ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end" (click)="goSearch()">
-      <ion-button expand="full">
-        <ion-icon name="search-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end" (click)="showFiltra()">
-      <ion-button>
-        <ion-icon name="options-outline"></ion-icon>
-        <ion-badge *ngIf="numOfFilters > 0" color="tertiary">{{numOfFilters}}</ion-badge>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
+<ion-tabs #tabs  (ionTabsWillChange)="transition($event)">
+  <ion-tab-bar slot="bottom" >
+    <ion-tab-button #tab1 tab='stores-tab'>
+      <ion-label>Μαγαζιά</ion-label>
+      <ion-icon name="storefront"></ion-icon>
+    </ion-tab-button>
+    <ion-tab-button tab="reservations-tab">
+      <ion-label>Κρατήσεις</ion-label>
+      <ion-icon name="book"></ion-icon>
+    </ion-tab-button>
+    <ion-tab-button tab='profile-tab'>
+      <ion-label>Προφίλ</ion-label>
+      <ion-icon name="person"></ion-icon>
+    </ion-tab-button>
+    <ion-tab-button tab="notifications-tab">
+      <ion-label>Ειδοποιήσεις</ion-label>
+      <ion-icon name="notifications"></ion-icon>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>
 
-<ion-content [fullscreen]="true"   [scrollEvents]="true"
-(ionScrollStart)="logScrollStart($event)"
-(ionScroll)="logScrolling($event)"
-(ionScrollEnd)="logScrollEnd($event)">
-  <ion-refresher
-    slot="fixed"
-    (ionRefresh)="doRefresh($event)"
-    [disabled]="false">
-    <ion-refresher-content
-      pullingIcon ="bubbles"
-      refreshingSpinner="bubbles">
-    </ion-refresher-content>
-  </ion-refresher>
-  
-  <ion-item-divider  id="filterElements" mode="md" sticky *ngIf="filtersNames.length > 0">
-    <ion-slides pager="false" [options]="slideOpts" >
-      <ion-slide *ngFor="let filter of filtersNames; let i = index" >
-          <ion-chip outline color="dark" mode="md" (click)="deleteFilter(filter)" >
-            <ion-label >{{filter.filter}}</ion-label>
-            <ion-icon name="close-circle" ></ion-icon>
-          </ion-chip>
-      </ion-slide>
-    </ion-slides>
-  </ion-item-divider>
-
-
-  <h5>Κάνε κράτηση ξανά</h5>
-  <ion-slides pager="true" [options]="slideOpts">
-    <ion-slide *ngFor="let src of clubsImages; let i = index" >
-      <ion-button >
-        <ion-img (click)="kratisiXana(src)" [src]="src"></ion-img>
-      </ion-button>
-    </ion-slide>
-  </ion-slides>
-  <br>
-
-  <!-- <h5>Slider at bottom</h5>
-
-  <ion-grid>
-    <ion-row>
-      <ion-col size="1">
-        <span class="slider-nav arrow-prev" (click)="slidePrev(sliderThree,slideWithNav3)">
-          <div class="prev-icon-custom custon-nav" [class.disabled]="sliderThree.isBeginningSlide"></div>
-        </span>
-      </ion-col>
-      <ion-col size="10">
-
-        <ion-slides pager="false" [options]="slideOptsThree" #slideWithNav3
-          (ionSlideDidChange)="SlideDidChange(sliderThree,slideWithNav3)">
-          <ion-slide *ngFor="let s of sliderThree.slidesItems">
-            <img src="https://i.picsum.photos/id/{{s.id}}/300/200.jpg">
-          </ion-slide>
-        </ion-slides>
-
-      </ion-col>
-      <ion-col size="1">
-        <span class="slider-nav arrow-next" (click)="slideNext(sliderThree,slideWithNav3)">
-          <div class="next-icon-custom custon-nav" [class.disabled]="sliderThree.isEndSlide"></div>
-        </span>
-      </ion-col>
-    </ion-row>
-  </ion-grid> -->
-
-  <!-- to sticky mas dinei to efe pou otan ftasei stin korifi tou kinitou kollaei ekei pera-->
-  <ion-item-divider id="storesTab" color="light" *ngIf="subPerioxes.length > 0" >
-    <ion-text slot="start">
-      Αποτελέσματα για: 
-      <span > 
-        <ion-text class="subPerioxes-text" *ngFor="let subPerioxi of subPerioxes">
-          {{subPerioxi.subPerioxi}}
-          <span *ngIf="subPerioxi.subMeroi">
-            (
-            <ion-text class="subMeroi-text" *ngFor="let subMeros of subPerioxi.subMeroi">
-              {{subMeros}},
-            </ion-text>
-            )
-          </span>
-          ,
-        </ion-text>
-      </span>
-    </ion-text>
-
-  </ion-item-divider>
-
-	<div>
-    <div class="ion-text-start found">
-      <h5>Βρήκαμε {{this.storesFiltered.length > 0 ? this.storesFiltered.length : stores.length}} μαγαζιά</h5>
-    </div>
-		<div>
-			<br>
-      <!-- <ion-note>clubs stuff here...</ion-note> -->
-      <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [Stores]="getTabStores()"></app-stores>
-    </div>
-  </div>
-</ion-content>
+<!-- (click)="transition($event,'stores-tab')" -->
+<!-- (click)="transition($event,'profile-tab')" -->
+<!-- (ionTabsWillChange)="transition($event)" -->

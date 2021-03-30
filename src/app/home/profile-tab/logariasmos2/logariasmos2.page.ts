@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { AnimationBuilder, AnimationController, IonRouterOutlet, ModalController } from '@ionic/angular';
-import { ModalBaseComponent } from '../../shared/components/modal-base/modal-base.component';
-import {leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../shared/animation';
-import {enterModalAnimation as enterAnimation}  from '../../shared/animation';
+import { ModalBaseComponent } from '../../../shared/components/modal-base/modal-base.component';
+import {leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../../shared/animation';
+import {enterModalAnimation as enterAnimation}  from '../../../shared/animation';
 import { ChangePasswordComponent } from './change-password/change-password.component';
 
 @Component({
