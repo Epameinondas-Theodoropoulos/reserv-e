@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Renderer2 } from '@angular/core';
 
 import { Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
@@ -20,9 +20,14 @@ export class AppComponent implements OnInit, OnDestroy {
     private splashScreen: SplashScreen,
     private statusBar: StatusBar,
     private storage: StorageService,
+    private renderer: Renderer2,
   ) {
     this.initializeApp();
   }
+
+  hide: boolean = false;
+  darkmode: boolean = false;
+  language: string = 'Αλλαγή σε Αγγλικά' 
 
   ngOnInit() {
     console.log('userIsAuthneticated ngonint 1')
@@ -62,5 +67,24 @@ export class AppComponent implements OnInit, OnDestroy {
     this.statusBar.styleDefault();
     this.splashScreen.hide();
   });
+  }
+
+  changeTheme(event) {
+    if(event.detail.checked){
+      this.renderer.setAttribute(document.body, 'data-theme', 'dark')
+    }
+    else{
+      this.renderer.setAttribute(document.body, 'data-theme', 'light')
+    }
+
+    this.darkmode = !this.darkmode;
+  }
+
+  changeLanguage(event) {
+    if(event.detail.checked) {
+      this.language = 'Change to Greek'
+    } else {
+      this.language = 'Αλλαγή σε Αγγλικά'
+    }
   }
 }

@@ -11,7 +11,7 @@
   </ion-toolbar>
 
   <ion-segment  [(ngModel)]="selectedSegment"  mode="ios">
-    <ion-segment-button value="music" >
+    <ion-segment-button value="music" *ngIf="storeType === 'clubs'" >
       <ion-label>Μουσική</ion-label>
     </ion-segment-button>
     <ion-segment-button value="choices">
@@ -86,24 +86,35 @@
               </ion-item>
             </ion-col>
           </ion-row>
-          <ion-row>
+          <!-- <ion-row>
             <ion-col>
               <ion-item class="noBottomBorder">
                 <ion-label>{{prosfores.label}}</ion-label>
                 <ion-checkbox slot="start" color="success" (ionChange)="changeOptionsFilters(prosfores)" [(ngModel)]="prosfores.isChecked"></ion-checkbox>
               </ion-item>
             </ion-col>
-          </ion-row>
+          </ion-row> -->
           <ion-row>
             <ion-col size="6">
-              <ion-item class="noBottomBorder">
+              <ion-item class="noBottomBorder" *ngIf="storeType === 'clubs'">
                 <ion-label>{{party.label}}</ion-label>
                 <ion-checkbox slot="start" color="success" (ionChange)="changeOptionsFilters(party)" [(ngModel)]="party.isChecked"></ion-checkbox>
               </ion-item>
+              <ion-item class="noBottomBorder" *ngIf="storeType !== 'clubs'">
+                <ion-label>{{live.label}}</ion-label>
+                <ion-checkbox slot="start" color="success" (ionChange)="changeOptionsFilters(live)" [(ngModel)]="live.isChecked"></ion-checkbox>
+              </ion-item>
             </ion-col>
-            <ion-col size="6" *ngIf="party.isChecked">
+            <ion-col size="6" *ngIf="party.isChecked && storeType === 'clubs'" >
               <ion-item class="noBottomBorder">
                 <ion-select [value]="partyDaySelection" placeholder="Διάλεξε ημέρα" (ionChange)="selectChange($event)" multiple="true">
+                  <ion-select-option *ngFor="let day of selectOptions" value="{{day.value}}">{{day.label}}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6" *ngIf="live.isChecked && storeType !== 'clubs'">
+              <ion-item class="noBottomBorder">
+                <ion-select [value]="liveDaySelection" placeholder="Διάλεξε ημέρα" (ionChange)="selectChange($event)" multiple="true">
                   <ion-select-option *ngFor="let day of selectOptions" value="{{day.value}}">{{day.label}}</ion-select-option>
                 </ion-select>
               </ion-item>

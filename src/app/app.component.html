@@ -1,35 +1,68 @@
 <ion-app>
-  <ion-menu side="start" menuId="m1"> 
+  <ion-menu side="start" menuId="m1" contentId="main-content"> 
     <ion-header>
       <ion-toolbar>
         <ion-title>
-          Club-e
+          Reserv-e
         </ion-title>
-        <ion-buttons slot="primary">
-          <ion-button >
-            <ion-icon name="close"></ion-icon>
-          </ion-button>
-        </ion-buttons>
       </ion-toolbar>
     </ion-header>
 
     <ion-content>
         <ion-list>
-          <ion-menu-toggle>
-              <ion-item lines="none" routerLink="/"  > <!--no lines between the items-->
-                <ion-icon name="business" slot="start"></ion-icon>
-                <ion-label>Discover Places</ion-label>
-              </ion-item>
-          </ion-menu-toggle>
-          <ion-menu-toggle>
-            <ion-item lines="none" routerLink="/">
-                <ion-icon name="checkbox-outline" slot="start"></ion-icon>
-                <ion-label>Your Bookings</ion-label>
+          <ion-menu-toggle [autoHide]="hide" menu="m1">
+
+            <ion-item lines="none" routerLink="/" detail > <!--no lines between the items-->
+              <ion-icon name="business" slot="start"></ion-icon>
+              <ion-label>Προσωπικά Δεδομένα</ion-label>
             </ion-item>
+
+            <ion-item lines="none" routerLink="/" detail>
+              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+              <ion-label>Σχετικά</ion-label>
+            </ion-item>
+
+            <ion-item lines="none" routerLink="/" detail>
+              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+              <ion-label>Επικοινωνία</ion-label>
+            </ion-item>
+
+            <ion-item lines="none" routerLink="/" detail>
+              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+              <ion-label>Ελληνικά</ion-label>
+            </ion-item>
+
+            <ion-item lines="none" routerLink="/" detail>
+              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+              <ion-label>Αναφορά Προβλήματος</ion-label>
+            </ion-item>
+
+            <ion-item lines="none" routerLink="/" detail>
+              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+              <ion-label>Βαθμολόγησέ μας</ion-label>
+            </ion-item>
+
+            <ion-item lines="none" routerLink="/" detail>
+              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+              <ion-label>Αποσύνδεση</ion-label>
+            </ion-item>
+            
           </ion-menu-toggle>
+          
+          <ion-item lines="none">
+            <ion-icon name="moon" slot="start" class="change-margin"></ion-icon>
+            <ion-label>Αλλαγή σε {{darkmode? 'Light Mode' : 'Dark Mode'}}</ion-label>
+            <ion-toggle id="themeToggle"  (ionChange)="changeTheme($event)" ></ion-toggle>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-icon name="flag" slot="start" class="change-margin"></ion-icon>
+            <ion-label>{{language}}</ion-label>
+            <ion-toggle id="themeToggle"  (ionChange)="changeLanguage($event)" ></ion-toggle>
+          </ion-item>
+
         </ion-list>
     </ion-content>
   </ion-menu>
   <!-- Vazoume to main attribute edw pera. I ionic tha psaxei gia ayto to attribute otan tha anoixei to menu-->
-  <ion-router-outlet main></ion-router-outlet>
+  <ion-router-outlet id="main-content"></ion-router-outlet>
 </ion-app>

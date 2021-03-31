@@ -351,27 +351,26 @@ export class StoresTabPage implements OnInit {
         
       }
       
-      if(data.optionsFilters.partyDaySelection.length > 0) {
+      if(data.optionsFilters.daySelection.length > 0) {
         let checkStores:Store[] = [];
         if(this.storesFiltered.length > 0) {
           checkStores = this.storesFiltered;
         } else {
           checkStores = this.stores;
         }
-        this.storesFiltered = checkStores.filter(store => data.optionsFilters.partyDaySelection.some(days => {
+        this.storesFiltered = checkStores.filter(store => data.optionsFilters.daySelection.some(days => {
           if(store.parties_lives) {
-            let partiesArray = store.parties_lives.map(party => party.day);
+            let partiesArray = store.parties_lives.map(party_live => party_live.day);
             return partiesArray.includes(days);
           }
           return false;
         }));
-        data.optionsFilters.partyDaySelection.forEach(day => {
-          this.filtersNames.push({label: 'optionsFilters.partyDaySelection', filter: day});
+        data.optionsFilters.daySelection.forEach(day => {
+          this.filtersNames.push({label: 'optionsFilters.daySelection', filter: day});
         });
       }
 
       if(data.classification.value !== 'predefined') {
-        debugger;
         let classifiStores:Store[] = [];
         if(this.storesFiltered.length > 0) {
           classifiStores = _.cloneDeep(this.storesFiltered);
@@ -382,14 +381,12 @@ export class StoresTabPage implements OnInit {
           this.classifiStores = _.sortBy(classifiStores, (minimum) => {
             return minimum.minimumReservation.timiBoukaliou/minimum.minimumReservation.atoma;
           });
-          debugger;
         } else if(data.classification.value === 'distance') {
           // this.classifiStores = classifiStores.sort((a,b) => a.apostasi - b.apostasi);
           this.classifiStores = _.sortBy(classifiStores, 'apostasi');
         } else if(data.classification.value === 'grade') {
           //ylopoisi apo back end
         }
-        debugger;
         this.filtersNames.push({label: 'classification', filter: data.classification.label});
       } else {
         this.classifiStores = [];

@@ -9,13 +9,9 @@ const routes: Routes = [
     path: 'home',
     loadChildren: () => import('./home/home.module').then( m => m.HomePageModule),
     canLoad: [AuthGuard]
+    //canActivate: [] // mporei na fortwsei to module.
   },
-  {
-    path: 'myprofile',
-    loadChildren: () => import('./myprofile/myprofile.module').then( m => m.MyprofilePageModule),
-    canLoad: [AuthGuard]
-    //canActivate: [] // mporei na fortwsei to module. 
-  },
+
 
   // {path: '404', component: NotFoundComponent},
   // {path: '**', redirectTo: '/404'}

@@ -14,13 +14,10 @@ import { LoadingController, AlertController, ModalController, IonRouterOutlet, N
 import { NgForm } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
-import { MyprofilePage } from "../myprofile/myprofile.page";
-// import { ModalpagePage } from "./modalpage/modalpage.page";
 import { ModalPerioxesPage, Perioxes } from "../shared/pages/modal-perioxes/modal-perioxes.page";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { StorageService } from "../shared/services/storage.service";
 import { LocationService } from "../shared/services/location.service";
-// import { ModalpagePage } from "../ModalPage/modalpage.page";
 import { enteringAnimation, leavingAnimation } from 'src/app/shared/animation';
 import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../shared/animation';

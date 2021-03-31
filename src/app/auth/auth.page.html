@@ -1,9 +1,10 @@
 <ion-header mode="md">
   <ion-toolbar color="primary" >
     <ion-buttons slot="start">
-      <ion-button (click)="goProfile()">
+      <ion-menu-button></ion-menu-button>
+      <!-- <ion-button (click)="goProfile()">
         <ion-icon name="menu-outline"></ion-icon>
-      </ion-button>
+      </ion-button> -->
     </ion-buttons>
     <ion-img [src]="logo"></ion-img>
     <!-- <ion-buttons id="perioxesBtn" slot="end">
@@ -13,7 +14,7 @@
         <span class="ion-text-left perioxi-text">{{ (perioxi.length>20)? (perioxi | slice:0:20)+'...':(perioxi) }}</span>
       </ion-button>
     </ion-buttons> -->
-    <ion-toggle id="themeToggle" slot="end" (ionChange)="changeTheme($event)" slot="end"></ion-toggle>
+    <!-- <ion-toggle id="themeToggle" slot="end" (ionChange)="changeTheme($event)" ></ion-toggle> -->
   </ion-toolbar>
 </ion-header>
 
