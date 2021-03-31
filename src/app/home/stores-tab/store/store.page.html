@@ -1,0 +1,167 @@
+<ion-header>
+  <ion-toolbar mode="ios">
+    <ion-buttons slot="start" mode="md">
+			<ion-back-button defaultHref="/home" mode="md"></ion-back-button>
+		</ion-buttons>
+    <ion-buttons slot="end" mode="md">
+      <ion-button expand="full" (click)="favourite()">
+        <ion-icon [name]="!favouriteflag ? 'heart-outline' : 'heart'"></ion-icon>
+      </ion-button>
+      <ion-button expand="full" (click)="goInfo()">
+        <ion-icon  name="information-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title *ngIf="!isLoading">
+      <ion-img [src]="storeDetails.banner"></ion-img>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="!isLoading">
+
+    <ion-list lines="none">
+      <ion-item >
+        <ion-label class="name">
+          {{storeDetails.name}} - {{storeDetails.perioxi}}
+        </ion-label>
+        <ion-thumbnail>
+          <img  [src]="storeDetails.icon">
+        </ion-thumbnail>
+      </ion-item>
+
+      <ion-item class="informations">
+        <div  class="informations-child1" >
+          <ion-icon name="star" class="icon"></ion-icon> 
+          <ion-text class="text"><b class="ratingColor">{{storesRating | number:'1.1-1'}}</b>  <b> ({{storeDetails.ratings? storeDetails.ratings.length : 0}})</b></ion-text>
+          <br>
+          <ion-text class="text">Αξιολόγηση</ion-text>
+        </div>
+        <div  class="informations-child2">
+          <ion-text class="text"> <b>1 μπουκάλι {{storeDetails.minimumReservation.timiBoukaliou}}€ / {{storeDetails.minimumReservation.atoma}} ατομα </b> </ion-text>
+          <br>
+          <ion-text class="text">Ελάχιστη</ion-text>
+        </div>
+        <div class="informations-child3">
+          <ion-icon name="navigate-outline"></ion-icon>
+          <br>
+          <ion-text class="text">Οδηγίες</ion-text>
+        </div>
+      </ion-item>
+      <ion-item class="titlos">
+        <h5>Κλείσε ξανά</h5>
+      </ion-item>
+      <ion-item id="slidesItem">
+
+        <ion-slides pager="false" [options]="slideOpts">
+          <ion-slide>
+            <ion-card>
+              <ion-card-header>
+                <ion-card-title> 
+                  <div>
+                    <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
+                    <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
+                  </div>
+                  <br>
+                  
+                  <ion-text>1 μπουκάλι Johnie Walker x <b>80€</b> </ion-text>
+                  <ion-text>1 μπουκάλι Serkova x <b>80€</b> </ion-text>
+                  <ion-text>1 μπουκάλι Johnie Walker x <b>80€</b> </ion-text>
+                  <ion-note> Λεπτομέρειες </ion-note>
+                  <!-- <ion-note> +προιόντα </ion-note> -->
+                  <br>
+
+                  <div>
+                    <ion-icon name="cash-outline" style="display: inline-block;"></ion-icon>
+                    <ion-label style="display: inline-block;" ><b>Σύνολο: 240€</b></ion-label>
+                  </div>
+
+                </ion-card-title>
+              </ion-card-header>
+            </ion-card>
+          </ion-slide>
+          <ion-slide >
+            <ion-card>
+              <ion-card-header>
+                <ion-card-title> 
+                  <ion-text class="text">Test 1</ion-text> <br>
+                  <ion-text class="text">Test 2</ion-text> <br>
+                  <ion-text class="text">Test 3</ion-text>
+                </ion-card-title>
+              </ion-card-header>
+            </ion-card>
+          </ion-slide>
+          <ion-slide >
+            <ion-card>
+              <ion-card-header>
+                <ion-card-title> 
+                  <ion-text class="text">Test 1</ion-text> <br>
+                  <ion-text class="text">Test 2</ion-text> <br>
+                  <ion-text class="text">Test 3</ion-text>
+                </ion-card-title>
+              </ion-card-header>
+            </ion-card>
+          </ion-slide>
+          <ion-slide >
+            <ion-card>
+              <ion-card-header>
+                <ion-card-title> 
+                  <ion-text class="text">Test 1</ion-text> <br>
+                  <ion-text class="text">Test 2</ion-text> <br>
+                  <ion-text class="text">Test 3</ion-text>
+                </ion-card-title>
+              </ion-card-header>
+            </ion-card>
+          </ion-slide>
+          <ion-slide >
+            <ion-card>
+              <ion-card-header>
+                <ion-card-title> 
+                  <ion-text class="text">Test 1</ion-text> <br>
+                  <ion-text class="text">Test 2</ion-text> <br>
+                  <ion-text class="text">Test 3</ion-text>
+                </ion-card-title>
+              </ion-card-header>
+            </ion-card>
+          </ion-slide>
+        </ion-slides>
+      </ion-item>
+
+      <ion-item *ngIf="storeDetails.parties_lives" class="titlos" id="segmentItem">
+        <h5>Party</h5>
+        <ion-segment [ngClass]="widthClass()" mode="ios" (ionChange)="segmentChanged($event)" [value]="storeDetails.parties_lives[0].day" >
+          <ion-segment-button [value]="party.day" *ngFor="let party of storeDetails.parties_lives; let i = index">
+            <ion-label>{{party.day}}</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </ion-item>
+
+      <ion-item *ngIf="storeDetails.parties_lives" id="partyItem">
+        <div *ngFor="let party of storeDetails.parties_lives; let i = index">
+          <ion-card *ngIf="party.day === segmentPartyDay">
+            <ion-card-header>
+              <ion-card-title class="ion-text-center"> 
+                  <ion-label ><b>{{party.description}}</b></ion-label>
+                <br>
+  
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-img [src]="storeDetails.banner"></ion-img>
+              <div>
+                <ion-text><b>Προσφορά: 1+1 μπουκάλι 90€ / 4 άτομα</b></ion-text>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </div>
+      </ion-item>
+
+      <!-- <ion-item id="calendarItem">
+        <ion-button (click)="openCalendar()">
+          <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
+          <ion-label>Διάλεξε Ημερομηνία</ion-label>
+        </ion-button>
+      </ion-item> -->
+    </ion-list>
+  </div>
+</ion-content>

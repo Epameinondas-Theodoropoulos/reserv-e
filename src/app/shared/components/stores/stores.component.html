@@ -1,6 +1,6 @@
 
 <div *ngIf="!storeLoading">
-  <ion-card *ngFor="let store of Stores; let i = index">
+  <ion-card *ngFor="let store of Stores; let i = index" (click)="onClickStore(store)" button>
     <ion-card-header>
       <ion-thumbnail>
         <img  [src]="store.icon">

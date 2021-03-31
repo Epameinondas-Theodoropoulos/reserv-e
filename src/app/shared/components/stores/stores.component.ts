@@ -1,4 +1,7 @@
 import { AfterContentInit, AfterViewChecked, AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { NavController } from '@ionic/angular';
+import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
+import { enter_leavingAnimation } from '../../animation';
 import { MinimumReservation } from '../../models/minimumReservation.model';
 import { Store } from '../../models/store.model';
 import { StoresService } from '../../services/stores.service';
@@ -20,7 +23,8 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   parties_lives: string;
 
   constructor(
-    private storesService: StoresService
+    private storesService: StoresService,
+    private navCtrl: NavController 
   ) { }
 
   ngOnInit() {
@@ -54,6 +58,12 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   onClickStore(store: Store) {
     console.log("clicked store");
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation
+    }
+
+    this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', store.id], animations);
+
   }
 
   //   // fortwnei siga siga to infinitive scroll

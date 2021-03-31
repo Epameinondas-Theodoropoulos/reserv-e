@@ -9,7 +9,7 @@ export class StoresService {
     
     stores: Store[] = [
         {
-            id: Math.random(),
+            id: 1,
             type: 'clubs',
             name: 'Mylos',
             perioxi: 'Petroupoli',
@@ -199,7 +199,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 2,
             type: 'clubs',
             name: 'Jojo',
             perioxi: 'Petroupoli',
@@ -379,7 +379,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 3,
             type: 'clubs',
             name: 'Voodoo',
             perioxi: 'Petroupoli',
@@ -490,7 +490,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 4,
             type: 'clubs',
             name: 'Dirty Blonde',
             perioxi: 'Petroupoli',
@@ -654,7 +654,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 5,
             type: 'clubs',
             name: 'Why Sleep',
             perioxi: 'Petroupoli',
@@ -824,7 +824,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 6,
             type: 'clubs',
             name: 'Kolasi',
             perioxi: 'Μπουρναζι',
@@ -972,7 +972,7 @@ export class StoresService {
             ]
         },
         {
-            id: Math.random(),
+            id: 7,
             type: 'clubs',
             name: 'Mylos',
             perioxi: 'Petroupoli',
@@ -1162,7 +1162,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 8,
             type: 'clubs',
             name: 'Jojo',
             perioxi: 'Petroupoli',
@@ -1342,7 +1342,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 9,
             type: 'clubs',
             name: 'Voodoo',
             perioxi: 'Petroupoli',
@@ -1453,7 +1453,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 10,
             type: 'clubs',
             name: 'Dirty Blonde',
             perioxi: 'Petroupoli',
@@ -1617,7 +1617,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 11,
             type: 'clubs',
             name: 'Why Sleep',
             perioxi: 'Petroupoli',
@@ -1787,7 +1787,7 @@ export class StoresService {
                 }
             ]
         },        {
-            id: Math.random(),
+            id: 12,
             type: 'clubs',
             name: 'Kolasi',
             perioxi: 'Μπουρναζι',
@@ -159886,8 +159886,15 @@ export class StoresService {
         );
     }
 
-    public fetchStore(storeId: number): Store {
-        return this.stores.find(store => store.id === storeId);
+    public fetchStore(storeId: number): Observable<Store> {
+        const store =  this.stores.find(store => store.id === storeId);
+        return of(store).pipe(
+            delay(2000),
+            map(store => {
+                let storeDetails: Store = store;
+                return storeDetails;
+            })
+        );
     }
 
 }
