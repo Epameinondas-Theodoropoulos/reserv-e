@@ -34,6 +34,11 @@ const routes: Routes = [
       }
     ]
   },
+
+  {
+    path: 'stores-tab/store/:storeId',
+    loadChildren: () => import('./stores-tab/store/store.module').then( m => m.StorePageModule)
+  },
   {
     path: '',
     redirectTo: '/home/tabs/stores-tab',
@@ -43,14 +48,7 @@ const routes: Routes = [
     path: '**',
     redirectTo: '/home/tabs/stores-tab'
   },
-  {
-    path: 'reservations-tab',
-    loadChildren: () => import('./reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule)
-  },
-  {
-    path: 'notifications-tab',
-    loadChildren: () => import('./notifications-tab/notifications-tab.module').then( m => m.NotificationsTabPageModule)
-  },
+
 
 
 

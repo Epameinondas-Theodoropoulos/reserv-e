@@ -31,6 +31,7 @@ ion-toolbar {
 
 .name{
     font-size: 1.5em;
+    flex-basis: 50%;
 }
 
 ion-thumbnail {
@@ -39,38 +40,48 @@ ion-thumbnail {
 
 
 .informations {
+    padding-left: 14px;
+    padding-right: 14px;
+    --border-width: 2px;
+    --border-color: #aa93c1;
+    --ripple-color: rgb(233, 215, 250);
     margin-top: 10px;
-    font-size: 0.8em;
-    line-height: 20px;
-
-    .informations-child1 {
-        flex-basis: 30%;
-        flex-shrink: 0;
+    font-size: 1em;
+    ion-icon {
+        font-size: 1.4em;
+        margin-inline-end: 9px;
     }
-
-    .informations-child2 {
-        flex-basis: 50%;
-        flex-shrink: 0;
+    .icon {
+        margin-bottom: 15px;
+        color: #ffC977;
     }
-
-    .informations-child3 {
-        flex-basis: 20%;
-        flex-shrink: 0;
-        ion-icon {
-            width: 4em;
-            height: 1.5em;
-        }
+    ion-text {
+        flex-basis: 20%; 
     }
 }
 
-.icon {
-    display: inline-block;
-    color: #ffC977;
+.map {
+    --detail-icon-font-size: 3em;
+    .map-text {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        font-size: 1em;
+        width: 80%;
+    }
+    .map-icon {
+        font-size: 4em;
+        margin-inline-end: 12px;
+    }
 }
-   
+
 
 .ratingColor {
     color: #ffC977;
+}
+
+.native::part(native) {
+    padding-left: 0;
 }
 
 .titlos {
@@ -78,6 +89,8 @@ ion-thumbnail {
     // --background: rgb(215, 215, 255);
     padding-left: 14px;
     padding-right: 14px;
+
+    
 }
 
 #slidesItem {
@@ -118,6 +131,25 @@ ion-thumbnail {
 
 #slidesItem::part(native) {
     height: 100%;
+}
+
+.program-list {
+    width: 100%;
+    ion-item {
+        font-size: 0.6em;
+        ion-label {
+            margin-right: 0;
+            flex: none;
+        }
+        ion-button, ion-badge {
+            font-size: 8px;
+        }
+    }
+
+    // ion-item::part(native) {
+    //     justify-content: flex-start;
+    // }
+    
 }
 
 #segmentItem {
@@ -205,4 +237,8 @@ ion-thumbnail {
     justify-content: center;
     align-items: center;
     flex-direction: column;
+}
+
+.reservation-button {
+    width: 100%;
 }

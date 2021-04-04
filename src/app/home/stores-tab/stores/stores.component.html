@@ -11,7 +11,16 @@
         <ion-icon name="star" class="icon"></ion-icon> 
         <ion-text class="text">{{storesRating[i] | number:'1.1-1'}}  ({{store.ratings? store.ratings.length : 0}})</ion-text>
         <br>
-        <ion-text class="text">Ελάχιστη 1 μπουκάλι {{store.minimumReservation.timiBoukaliou}}€/{{store.minimumReservation.atoma}} άτομα</ion-text>
+        <!-- Tha deixnei tin timi gia tin torini imera. An den exei timi gia thn imera tha vgazei to keimeno -->
+          <ion-text class="text" *ngFor="let storeChedule of storesScheduling; let schIndex = index">
+            <span *ngIf="schIndex === i && storeChedule.day">
+              Ελάχιστη 1 μπουκάλι {{storeChedule.minimumReservation.timiBoukaliou}}€/{{storeChedule.minimumReservation.atoma}} άτομα
+            </span>
+            <span *ngIf="schIndex === i && !storeChedule.day" #noopen>
+              Κάνε click για να δεις το πρόγραμμα και τις τιμές για να κλείσεις για τις επόμενες ημέρες.
+            </span>
+          </ion-text>
+
       </ion-card-title>
       
     </ion-card-header>

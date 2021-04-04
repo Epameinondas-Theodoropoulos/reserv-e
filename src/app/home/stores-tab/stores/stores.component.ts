@@ -1,10 +1,11 @@
 import { AfterContentInit, AfterViewChecked, AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
-import { enter_leavingAnimation } from '../../animation';
-import { MinimumReservation } from '../../models/minimumReservation.model';
-import { Store } from '../../models/store.model';
-import { StoresService } from '../../services/stores.service';
+import { enter_leavingAnimation } from '../../../shared/animation';
+import { MinimumReservation } from '../../../shared/models/minimumReservation.model';
+import { Schedule } from '../../../shared/models/schedule.model';
+import { Store } from '../../../shared/models/store.model';
+import { StoresService } from '../../../shared/services/stores.service';
 
 @Component({
   selector: 'app-stores',
@@ -17,10 +18,12 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   @Input('Stores') Stores: Store[];
   @Input('storesRating') storesRating: number[];
   @Input('storeLoading') storeLoading: boolean;
+  @Input('storesScheduling') storesScheduling: Schedule[];
   stores: Store[];
   isLoading: boolean = false;
   refresh: boolean = false;
   parties_lives: string;
+
 
   constructor(
     private storesService: StoresService,
@@ -29,6 +32,8 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   ngOnInit() {
     console.log('Stores Oninit')
+
+
   }
 
   reducer(acc:string , item:any) {
@@ -40,6 +45,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   ngAfterViewInit() {
     console.log('Stores AfterViewInit')
+
    
   }
 
@@ -54,6 +60,10 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
     //   this.isLoading = false;
        
     //  });
+
+    
+
+
   }
 
   onClickStore(store: Store) {
@@ -62,7 +72,8 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
       animation: enter_leavingAnimation
     }
 
-    this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', store.id], animations);
+    // this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
+    this.navCtrl.navigateForward(['/', 'home', 'stores-tab', 'store', store.id], animations);
 
   }
 

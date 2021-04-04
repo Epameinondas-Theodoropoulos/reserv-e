@@ -1,5 +1,5 @@
-<ion-tabs #tabs  (ionTabsWillChange)="transition($event)">
-  <ion-tab-bar slot="bottom" >
+<ion-tabs #tabs   >
+  <ion-tab-bar #tabBar slot="bottom"  >
     <ion-tab-button #tab1 tab='stores-tab'>
       <ion-label>Μαγαζιά</ion-label>
       <ion-icon name="storefront"></ion-icon>
@@ -18,7 +18,3 @@
     </ion-tab-button>
   </ion-tab-bar>
 </ion-tabs>
-
-<!-- (click)="transition($event,'stores-tab')" -->
-<!-- (click)="transition($event,'profile-tab')" -->
-<!-- (ionTabsWillChange)="transition($event)" -->

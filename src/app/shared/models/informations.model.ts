@@ -1,10 +1,10 @@
-import { Location } from "./location.model";
+import { Address } from "./address.model";
 import { Schedule } from "./schedule.model";
 
 export class Informations {
     constructor(
         public id: string,
-        public location: Location,
+        public address: Address,
         public weeklySchedule: Schedule[],
         public description: string,
     ){}

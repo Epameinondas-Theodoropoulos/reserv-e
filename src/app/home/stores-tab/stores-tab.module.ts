@@ -9,6 +9,7 @@ import { ModalPerioxesPage } from '../../shared/pages/modal-perioxes/modal-perio
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { FiltersModalPageModule } from './filters-modal/filters-modal.module';
 import { RouterModule, Routes } from '@angular/router';
+import { StoresComponent } from './stores/stores.component';
 
 const routes: Routes = [
   {
@@ -19,10 +20,10 @@ const routes: Routes = [
     path: 'search',
     loadChildren: () => import('./search/search.module').then( m => m.SearchPageModule)
   },
-  {
-    path: 'store/:storeId',
-    loadChildren: () => import('./store/store.module').then( m => m.StorePageModule)
-  }
+  // {
+  //   path: 'store/:storeId',
+  //   loadChildren: () => import('./store/store.module').then( m => m.StorePageModule)
+  // }
 ];
 
 @NgModule({
@@ -34,7 +35,7 @@ const routes: Routes = [
     SharedModule,
     FiltersModalPageModule
   ],
-  declarations: [StoresTabPage, ],
+  declarations: [StoresTabPage, StoresComponent],
   entryComponents:[ModalPerioxesPage, FiltersModalPage],
   providers: [NativePageTransitions]
 })

@@ -7,6 +7,7 @@ import { Store } from 'src/app/shared/models/store.model';
 import { StoresService } from 'src/app/shared/services/stores.service';
 // import { CalendarModal, CalendarModalOptions } from 'ion2-calendar';
 import { CalendarPage } from 'src/app/shared/pages/calendar/calendar.page';
+import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Component({
   selector: 'app-store',
@@ -29,19 +30,33 @@ export class StorePage implements OnInit {
   };
   favouriteflag = false;
   segmentPartyDay: string;
+  storeType: string;
+
+  days = [
+    {id: 'Mon', value:'Δευτέρα'},
+    {id: 'Tus', value:'Τρίτη'},
+    {id: 'Wen', value:'Τετάρτη'},
+    {id: 'Thu', value:'Πέμπτη'},
+    {id: 'Fri', value:'Παρασκευή'},
+    {id: 'Sat', value:'Σάββατο'},
+    {id: 'Sun', value: 'Κυριακή'}
+  ]; 
 
   constructor(    
     private route: ActivatedRoute,
     private navCtrl: NavController,
     private authService: AuthService,
     private storeService: StoresService, 
-    private modalCtrl: ModalController) { }
+    private modalCtrl: ModalController,
+    private storage: StorageService) { }
 
   ngOnInit() {
-    debugger;
+
+    this.storage.get('storeType').then((storeType) => {
+      this.storeType = storeType;
+    });
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-        debugger;
         if (!paramMap.has("storeId")) {
           this.navCtrl.navigateBack("/home");
           return;
@@ -101,6 +116,10 @@ export class StorePage implements OnInit {
 
   }
 
+  ionViewWillEnter() {
+    console.log('Will enter')
+  }
+
   favourite() {
     console.log('Favourite')
     this.favouriteflag = !this.favouriteflag;
@@ -115,17 +134,22 @@ export class StorePage implements OnInit {
 
   }
 
-  segmentChanged(event) {
-    this.segmentPartyDay = event.detail.value;
+  goInside() {
+    
   }
 
+  // segmentChanged(event) {
+  //   this.segmentPartyDay = event.detail.value;
+  // }
+
+  /*
   addDays(date, days) {
     const copy = new Date(Number(date))
     copy.setDate(date.getDate() + days)
     return copy
   }
 
-  /*
+  
   openCalendar() {
     let from = new Date();
     let to = this.addDays(from,31);
@@ -163,23 +187,23 @@ export class StorePage implements OnInit {
   }
   */
 
-  widthClass() {
-    const len = this.storeDetails.parties_lives.length;
-    if( len === 7)  {
-      return 'width7';
-    } else if ( len === 6) {
-      return 'width6';
-    }  else if ( len === 5) {
-      return 'width5';
-    }  else if ( len === 4) {
-      return 'width4';
-    }  else if ( len === 3) {
-      return 'width3';
-    }  else if ( len === 2) {
-      return 'width2';
-    }  else if ( len === 1) {
-      return 'width1';
-    } 
-  }
+  // widthClass() {
+  //   const len = this.storeDetails.parties_lives.length;
+  //   if( len === 7)  {
+  //     return 'width7';
+  //   } else if ( len === 6) {
+  //     return 'width6';
+  //   }  else if ( len === 5) {
+  //     return 'width5';
+  //   }  else if ( len === 4) {
+  //     return 'width4';
+  //   }  else if ( len === 3) {
+  //     return 'width3';
+  //   }  else if ( len === 2) {
+  //     return 'width2';
+  //   }  else if ( len === 1) {
+  //     return 'width1';
+  //   } 
+  // }
 
 }

@@ -13,6 +13,7 @@ import { StoresService } from '../../shared/services/stores.service';
 import { Store } from '../../shared/models/store.model';
 import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
+import { Schedule } from 'src/app/shared/models/schedule.model';
 @Component({
   selector: 'app-stores-tab',
   templateUrl: 'stores-tab.page.html',
@@ -58,6 +59,17 @@ export class StoresTabPage implements OnInit {
   subMeroi: string[] = [];
   @ViewChild('tabss') tabss : IonTabs;
   @ViewChild('tab1') tab1 : IonTabButton;
+  storesScheduling = [];
+  days = [
+    {id: 'Mon', value:'Δευτέρα', number: 1},
+    {id: 'Tus', value:'Τρίτη', number: 2},
+    {id: 'Wen', value:'Τετάρτη', number: 3},
+    {id: 'Thu', value:'Πέμπτη', number: 4},
+    {id: 'Fri', value:'Παρασκευή', number: 5},
+    {id: 'Sat', value:'Σάββατο', number: 6},
+    {id: 'Sun', value: 'Κυριακή', number: 0}
+  ]; 
+  currentDay: string;
 
   constructor(
     private modalCtrl: ModalController,
@@ -149,6 +161,11 @@ export class StoresTabPage implements OnInit {
     this.storesFiltered = [];
     this.classifiStores = [];
     this.open = false;
+
+    let dat = new Date(Date.now())
+    console.log(dat.getDay())
+    let itemDay = this.days.find(day => day.number === dat.getDay());
+    this.currentDay = itemDay.id;
     
     this.storesService.storesObs.subscribe(stores => {
       
@@ -180,6 +197,18 @@ export class StoresTabPage implements OnInit {
         }
         // debugger;
       })
+
+
+      
+        this.stores.forEach(store => {
+          let scedule = store.informations.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+          if(scedule) {
+            this.storesScheduling.push(scedule)
+          } else {
+            this.storesScheduling.push({})
+          }
+  
+        })
     })
   }
 
@@ -199,6 +228,7 @@ export class StoresTabPage implements OnInit {
     console.log("Home will enter")
 
     this.storage.remove('filtersData');
+    this.storage.remove('perioxiData');
     this.storeLoading = true;
 
     this.storage.get('map_perioxi').then((perioxi) => {
