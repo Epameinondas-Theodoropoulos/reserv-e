@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ModalController, NavController } from '@ionic/angular';
+import { IonContent, IonToolbar, ModalController, NavController, Platform } from '@ionic/angular';
 import { switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { Store } from 'src/app/shared/models/store.model';
@@ -8,6 +8,7 @@ import { StoresService } from 'src/app/shared/services/stores.service';
 // import { CalendarModal, CalendarModalOptions } from 'ion2-calendar';
 import { CalendarPage } from 'src/app/shared/pages/calendar/calendar.page';
 import { StorageService } from 'src/app/shared/services/storage.service';
+
 
 @Component({
   selector: 'app-store',
@@ -31,6 +32,16 @@ export class StorePage implements OnInit {
   favouriteflag = false;
   segmentPartyDay: string;
   storeType: string;
+  currentHeaderHeight: number;
+  findDay;
+  screenInFour: number = 1;
+
+  @ViewChild("header") header;
+  @ViewChild("toolbar") toolbar;
+  @ViewChild("toolbarButtons") toolbarButtons;
+  @ViewChild("toolbarButton1") toolbarButton1;
+  @ViewChild("toolbarButton2") toolbarButton2;
+  @ViewChild(IonContent) content: IonContent;
 
   days = [
     {id: 'Mon', value:'Δευτέρα'},
@@ -48,10 +59,13 @@ export class StorePage implements OnInit {
     private authService: AuthService,
     private storeService: StoresService, 
     private modalCtrl: ModalController,
-    private storage: StorageService) { }
+    private storage: StorageService,
+    private renderer2: Renderer2,
+    private platform: Platform,) { }
 
   ngOnInit() {
 
+    
     this.storage.get('storeType').then((storeType) => {
       this.storeType = storeType;
     });
@@ -116,8 +130,100 @@ export class StorePage implements OnInit {
 
   }
 
+  logScrollStart(event) {
+    // debugger;
+  }
+
+  ratings() {
+  }
+
+  showTitle: boolean = false;
+
+  logScrolling(event) {
+    this.content.getScrollElement().then(elem => {
+      if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
+        this.screenInFour = (elem.scrollHeight-elem.clientHeight)/4;
+        
+        if(event.detail.scrollTop >= this.screenInFour) {
+          
+          // this.renderer2.setStyle(this.header.el, 'top', '-'+ (this.currentHeaderHeightCurrent - this.originalHeaderHeight) +'px');
+          console.log('this.currentHeaderHeight:'+this.currentHeaderHeight+' - ' + 'this.originalHeaderHeight: ' + this.originalHeaderHeight +' = ' + (this.currentHeaderHeight - this.originalHeaderHeight))
+          this.renderer2.setStyle(this.header.el, 'height', this.originalHeaderHeight + 'px');
+          // debugger;
+          if(this.header.el.offsetHeight <= this.originalHeaderHeight) {
+            this.renderer2.removeStyle(this.toolbar.el, 'background-image');
+            this.renderer2.removeClass(this.toolbar.el, 'toolbar-background');
+            this.renderer2.setStyle(this.toolbar.el, 'background-color', 'rgb(215, 215, 255)');
+            this.showTitle = true;
+           
+          }
+          
+        } else if (event.detail.scrollTop < (this.screenInFour+(this.screenInFour/2))) {
+          // this.renderer2.setStyle(this.header.el, 'top', '0px');
+          this.showTitle = false;
+          this.renderer2.addClass(this.toolbar.el, 'toolbar-background');
+          this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
+          this.renderer2.setStyle(this.header.el, 'height', this.currentHeaderHeight + 'px');
+        }
+      }
+    })
+  }
+
+  logScrollEnd(event) {
+    //slot="fixed"
+  }
+
   ionViewWillEnter() {
     console.log('Will enter')
+    let deviceWidth = window.screen.width;
+    let deviceHeight = window.screen.height;
+    let devicePixelAspectRation = window.devicePixelRatio;
+  
+    console.log('Width: ' + deviceWidth);
+    console.log('Height: ' + deviceHeight);
+    console.log('Pixel Aspect Ratio: ' + devicePixelAspectRation);
+  }
+
+  originalHeaderHeight: number;
+
+  ionViewDidEnter() {
+    this.originalHeaderHeight = this.header.el.offsetHeight; //to offsetheigt deixnei thn apostasi apo to apo panw antikeimeno. Edw pera apo thn arxi tiw siskeuis
+    this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
+
+    this.content.getScrollElement().then(elem => {
+      let deviceHeight = window.screen.height; // device height
+      let contentHeight = elem.clientHeight; //IonContent height
+      let deviceTopStartIonContent  = deviceHeight-contentHeight;  // the height between device top and the start of IonContent
+      
+      if(elem.offsetTop < 0) {
+        this.currentHeaderHeight = (3*(deviceTopStartIonContent  - elem.offsetTop)) 
+        console.log('(3*(' + deviceTopStartIonContent  +'-' + elem.offsetTop + ') = headerHeight: ' + this.currentHeaderHeight +'px')
+      } else {
+        if(deviceTopStartIonContent  > 80) {
+          this.currentHeaderHeight = ((2*deviceTopStartIonContent ) + elem.offsetTop)
+          console.log('2*' + deviceTopStartIonContent  +'+' + elem.offsetTop + ' = headerHeight: ' + this.currentHeaderHeight +'px')
+        } else {
+          this.currentHeaderHeight = ((3*deviceTopStartIonContent ) + elem.offsetTop)
+          console.log('3*' + deviceTopStartIonContent  +'+' + elem.offsetTop + ' = headerHeight: ' + this.currentHeaderHeight +'px')
+        }
+        
+        
+      }
+
+      // console.log(elem.offsetHeight)
+      // console.log(elem.offsetTop)
+      // console.log(elem.scrollHeight)
+      
+      if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
+        this.renderer2.setStyle(this.header.el, 'transition', '0.4s ease-in-out');
+      } else {
+        console.log('tablet - ipad')
+      }
+      
+      this.renderer2.setStyle(this.header.el, 'height', this.currentHeaderHeight +'px');
+      this.renderer2.setStyle(this.toolbarButton1.el, 'height', this.originalHeaderHeight +'px');
+      this.renderer2.setStyle(this.toolbarButton2.el, 'height', this.originalHeaderHeight +'px');
+    })
   }
 
   favourite() {
@@ -138,72 +244,10 @@ export class StorePage implements OnInit {
     
   }
 
-  // segmentChanged(event) {
-  //   this.segmentPartyDay = event.detail.value;
-  // }
-
-  /*
-  addDays(date, days) {
-    const copy = new Date(Number(date))
-    copy.setDate(date.getDate() + days)
-    return copy
+  checkDay(scheduleDay) {
+    this.findDay = this.days.find(day => day.id === scheduleDay)
+    return this.findDay;
   }
 
-  
-  openCalendar() {
-    let from = new Date();
-    let to = this.addDays(from,31);
-    debugger;
-    const options: CalendarModalOptions = {
-      title: 'Επιλέξτε ημέρα',
-      color:'dark',
-      disableWeeks: [0,4],
-      closeIcon: true,
-      doneIcon: true,
-      pickMode: 'single',
-      weekdays: ['Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ','Κυρ'],
-      from: from,
-      to: to,
-    };
-
-    console.log('Open Calendar')
-    this.modalCtrl.create({
-      component: CalendarModal,
-      componentProps: {
-        options,
-        year: 2021
-      },
-      showBackdrop: true,
-      mode:"md",
-    }).then(presentModal => {
-      presentModal.onWillDismiss().then(data => {
-        console.log('Calendar data: ')
-        console.log(data)
-        console.log('-------------------------')
-      })
-      presentModal.present();
-
-    });
-  }
-  */
-
-  // widthClass() {
-  //   const len = this.storeDetails.parties_lives.length;
-  //   if( len === 7)  {
-  //     return 'width7';
-  //   } else if ( len === 6) {
-  //     return 'width6';
-  //   }  else if ( len === 5) {
-  //     return 'width5';
-  //   }  else if ( len === 4) {
-  //     return 'width4';
-  //   }  else if ( len === 3) {
-  //     return 'width3';
-  //   }  else if ( len === 2) {
-  //     return 'width2';
-  //   }  else if ( len === 1) {
-  //     return 'width1';
-  //   } 
-  // }
 
 }

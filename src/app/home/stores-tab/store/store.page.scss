@@ -1,33 +1,60 @@
-ion-toolbar {
-    --min-height: 150px;
-    ion-buttons {
-        margin-top: calc(100% - 460px);
-    }
-
-    @media only screen and (min-width: 414px) {
-        ion-buttons {
-            margin-top: calc(100% - 520px);
-        }
-    }
-
-    @media only screen and (min-width: 480px) {
-        ion-buttons {
-            margin-top: calc(100% - 560px);
-        }
-    }
-
-    @media only screen and (min-width: 768px) {
-        ion-buttons {
-            margin-top: calc(100% - 860px);
-        }
-    }
+.toolbar-background {
     
-    @media only screen and (min-width: 1024px) {
-        ion-buttons {
-            margin-top: calc(100% - 1120px);
-        }
-    }
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
 }
+
+ion-toolbar {
+
+    --background: none; //gia na doulepsei i eikona
+    // gia na doulepsei swsta to animation gia to header
+    height: 100%; //android
+    --min-height: 100%; //ios
+
+    ion-buttons {
+        align-self: flex-start;
+    }
+
+
+    // ion-buttons {
+    //     margin-top: calc(100% - 430px);
+    // }
+
+    // @media only screen and (min-width: 360px) {
+    //     ion-buttons {
+    //         margin-top: calc(100% - 460px);
+    //     }
+    // }
+
+    // @media only screen and (min-width: 414px) {
+    //     ion-buttons {
+    //         margin-top: calc(100% - 520px);
+    //     }
+        
+    // }
+
+    // @media only screen and (min-width: 480px) {
+    //     ion-buttons {
+    //         margin-top: calc(100% - 560px);
+    //     }
+    // }
+
+    // @media only screen and (min-width: 768px) {
+    //     ion-buttons {
+    //         margin-top: calc(100% - 860px);
+    //     }
+    // }
+    
+    // @media only screen and (min-width: 1024px) {
+    //     ion-buttons {
+    //         margin-top: calc(100% - 1120px);
+    //     }
+    // }
+
+   
+}
+
 
 .name{
     font-size: 1.5em;
@@ -107,16 +134,23 @@ ion-thumbnail {
             ion-card {
                 height: 90%;
                 width: 100%;
-                ion-card-header {
+                .card-informations {
+                    padding: 10px;
                     height: 100%;
-                }
-                ion-card-title {
                     font-size: 0.8em;
                     display: flex;
                     flex-direction: column;
                     align-items: flex-start;
+
+                    .card-informations-people {
+                        align-self: center;
+                    }
+                    ion-text {
+                        align-self: center;
+                    }
                     ion-note {
-                        font-size: 0.9em;
+                        font-size: 0.95em;
+                        align-self: center;
                     }
                 }
             }
@@ -133,37 +167,27 @@ ion-thumbnail {
     height: 100%;
 }
 
-.program-list {
-    width: 100%;
-    ion-item {
-        font-size: 0.6em;
+.row-list {
+    ion-label,ion-button,ion-badge {
+        font-size: 0.55em;
+    }
+    ion-chip {
+        height: fit-content;
         ion-label {
-            margin-right: 0;
-            flex: none;
-        }
-        ion-button, ion-badge {
-            font-size: 8px;
-        }
+            font-size: 0.55em;
+          }
+      
+          ion-icon {
+            font-size: 0.55em;
+          }
     }
 
-    // ion-item::part(native) {
-    //     justify-content: flex-start;
-    // }
-    
-}
-
-#segmentItem {
-    ion-segment {
-        margin-left: 2vw;
-        // width: 60%;
-        ion-segment-button {
-            font-size: 0.5em;
-            max-width: 35px;
-            min-width: auto;
-        }
+    .reservation {
         
     }
+
 }
+
 
 .width7 {
     width: 100%
@@ -193,52 +217,6 @@ ion-thumbnail {
     width: 14%
 }
 
-
-
-#partyItem {
-    --background: rgb(215, 215, 255);
-    height: 200px;
-    padding-left: 14px;
-    padding-right: 14px;
-    ion-card {
-
-        ion-card-header {
-            ion-card-title {
-                font-size: 1.2em;
-            }
-        }
-       
-        ion-card-content {
-            height: 100px;
-            ion-text {
-                font-size: 0.9em;
-                color: black;
-            }
-            ion-img {
-                height: 80%;
-                width: 100%;
-            }
-
-        }
-    }
-}
-
-#partyItem::part(native) {
-    height: 100%;
-}
-
-#calendarItem {
-    margin-top: 10px;
-}
-
-
-#calendarItem::part(native) {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-
 .reservation-button {
-    width: 100%;
+    margin: 0;
 }

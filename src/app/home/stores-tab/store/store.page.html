@@ -1,26 +1,30 @@
-<ion-header>
-  <ion-toolbar mode="ios">
-    <ion-buttons slot="start" mode="md">
+<!-- class="baseTransition" [ngClass]="{ 'height0': toolbarAnimation < screenInThree , 'height1': toolbarAnimation >= screenInThree}" -->
+<ion-header #header  mode="md">
+  <ion-toolbar  #toolbar class="toolbar-background" >
+    <ion-buttons  slot="start" mode="md">
 			<ion-back-button defaultHref="/home" mode="md"></ion-back-button>
 		</ion-buttons>
-    <ion-buttons slot="end" mode="md">
-      <ion-button expand="full" (click)="favourite()">
+    <ion-title *ngIf="showTitle" slot="start" >
+      {{storeDetails.name}}
+    </ion-title>
+    <ion-buttons #toolbarButtons slot="end" mode="md" >
+      <ion-button #toolbarButton1 expand="full" (click)="favourite()">
         <ion-icon [name]="!favouriteflag ? 'heart-outline' : 'heart'"></ion-icon>
       </ion-button>
-      <ion-button expand="full" (click)="goInfo()">
+      <ion-button #toolbarButton2 expand="full" (click)="goInfo()">
         <ion-icon  name="information-circle-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-    <!-- Otan katevei peripou apo thn mesi kai katew tha mikrainei to banner epanw gia na fainetai ligo perissotero i othoni. Otan xana anevainei tha megalwnei pali -->
-    <ion-title *ngIf="!isLoading">
-      <ion-img [src]="storeDetails.banner"></ion-img> 
-    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <div *ngIf="!isLoading">
 
+<ion-content [scrollEvents]="true"  fullscreen="true"
+(ionScrollStart)="logScrollStart($event)"
+(ionScroll)="logScrolling($event)"
+(ionScrollEnd)="logScrollEnd($event)">
+
+  <div *ngIf="!isLoading">
     <ion-list lines="none">
 
       <ion-item >
@@ -32,7 +36,7 @@
         </ion-thumbnail>
       </ion-item>
 
-      <ion-item class="informations" button detail>
+      <ion-item class="informations" button detail (click)="ratings()">
         <ion-icon slot="start" name="star" class="icon"></ion-icon> 
         <ion-label >Αξιολόγηση</ion-label>
         <ion-text  ><b class="ratingColor">{{storesRating | number:'1.1-1'}}</b>  <b> ({{storeDetails.ratings? storeDetails.ratings.length : 0}})</b></ion-text>
@@ -72,76 +76,102 @@
         <ion-label slot="start" > Κλείστε Ξανά</ion-label>
       </ion-item>
       <ion-item id="slidesItem">
-
         <ion-slides pager="false" [options]="slideOpts">
           <ion-slide>
             <ion-card>
-              <ion-card-header>
-                <ion-card-title> 
-                  <div>
-                    <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
-                    <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
-                  </div>
-                  <br>
-                  
-                  <ion-text>1 μπουκάλι Johnie Walker x <b>80€</b> </ion-text>
-                  <ion-text>1 μπουκάλι Serkova x <b>80€</b> </ion-text>
-                  <ion-text>1 μπουκάλι Johnie Walker x <b>80€</b> </ion-text>
-                  <ion-note> Λεπτομέρειες </ion-note>
-                  <!-- <ion-note> +προιόντα </ion-note> -->
-                  <br>
+              <div class="card-informations">
+                <div class="card-informations-people">
+                  <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
+                  <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
+                </div>
+                <ion-text *ngFor="let previousReservation of [1,2,3,4,5,6] | slice:0:5; let i = index"> 
+                  {{i}} μπουκάλι Johnie Walker x <b>80€</b> <br>
+                </ion-text>
 
-                  <!-- <div>
-                    <ion-icon name="cash-outline" style="display: inline-block;"></ion-icon>
-                    <ion-label style="display: inline-block;" ><b>Σύνολο: 240€</b></ion-label>
-                  </div> -->
+                <ion-note> Λεπτομέρειες </ion-note>
+                
+              </div>
+            </ion-card>
+          </ion-slide>
+          <ion-slide >
+            <ion-card>
+              <!-- prepei na ftiaxtei to platos analoga to width tis siskebis -->
+              <div class="card-informations">
+                <div class="card-informations-people">
+                  <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
+                  <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
+                </div>
+                <ion-text *ngFor="let previousReservation of [1,2,3,4,5,6] | slice:0:5; let i = index"> 
+                  {{i}} μπουκάλι Johnie Walker x <b>80€</b> <br>
+                </ion-text>
 
-                </ion-card-title>
-              </ion-card-header>
+                <ion-note> Λεπτομέρειες </ion-note>
+                
+              </div>
             </ion-card>
           </ion-slide>
           <ion-slide >
             <ion-card>
-              <ion-card-header>
-                <ion-card-title> 
-                  <ion-text class="text">Test 1</ion-text> <br>
-                  <ion-text class="text">Test 2</ion-text> <br>
-                  <ion-text class="text">Test 3</ion-text>
-                </ion-card-title>
-              </ion-card-header>
+              <div class="card-informations">
+                <div class="card-informations-people">
+                  <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
+                  <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
+                </div>
+                <ion-text *ngFor="let previousReservation of [1,2,3,4,5,6] | slice:0:5; let i = index"> 
+                  {{i}} μπουκάλι Johnie Walker x <b>80€</b> <br>
+                </ion-text>
+
+                <ion-note> Λεπτομέρειες </ion-note>
+                
+              </div>
             </ion-card>
           </ion-slide>
           <ion-slide >
             <ion-card>
-              <ion-card-header>
-                <ion-card-title> 
-                  <ion-text class="text">Test 1</ion-text> <br>
-                  <ion-text class="text">Test 2</ion-text> <br>
-                  <ion-text class="text">Test 3</ion-text>
-                </ion-card-title>
-              </ion-card-header>
+              <div class="card-informations">
+                <div class="card-informations-people">
+                  <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
+                  <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
+                </div>
+                <ion-text *ngFor="let previousReservation of [1,2,3,4,5,6] | slice:0:5; let i = index"> 
+                  {{i}} μπουκάλι Johnie Walker x <b>80€</b> <br>
+                </ion-text>
+
+                <ion-note> Λεπτομέρειες </ion-note>
+                
+              </div>
             </ion-card>
           </ion-slide>
           <ion-slide >
             <ion-card>
-              <ion-card-header>
-                <ion-card-title> 
-                  <ion-text class="text">Test 1</ion-text> <br>
-                  <ion-text class="text">Test 2</ion-text> <br>
-                  <ion-text class="text">Test 3</ion-text>
-                </ion-card-title>
-              </ion-card-header>
+              <div class="card-informations">
+                <div class="card-informations-people">
+                  <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
+                  <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
+                </div>
+                <ion-text *ngFor="let previousReservation of [1,2,3,4,5,6] | slice:0:5; let i = index"> 
+                  {{i}} μπουκάλι Johnie Walker x <b>80€</b> <br>
+                </ion-text>
+
+                <ion-note> Λεπτομέρειες </ion-note>
+                
+              </div>
             </ion-card>
           </ion-slide>
           <ion-slide >
             <ion-card>
-              <ion-card-header>
-                <ion-card-title> 
-                  <ion-text class="text">Test 1</ion-text> <br>
-                  <ion-text class="text">Test 2</ion-text> <br>
-                  <ion-text class="text">Test 3</ion-text>
-                </ion-card-title>
-              </ion-card-header>
+              <div class="card-informations">
+                <div class="card-informations-people">
+                  <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
+                  <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
+                </div>
+                <ion-text *ngFor="let previousReservation of [1,2,3,4,5,6] | slice:0:5; let i = index"> 
+                  {{i}} μπουκάλι Johnie Walker x <b>80€</b> <br>
+                </ion-text>
+
+                <ion-note> Λεπτομέρειες </ion-note>
+                
+              </div>
             </ion-card>
           </ion-slide>
         </ion-slides>
@@ -151,38 +181,63 @@
         <ion-label slot="start" >Πρόγραμμα</ion-label>
       </ion-item>
       <ion-item >
-        <ion-list class="program-list">
-          <ion-item *ngFor="let day of days; let i = index">
+        <ion-grid>
+          <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeDetails.informations.weeklySchedule" >
 
-            <ion-label slot="start" > {{day.value}} </ion-label>
+              <ion-col  size="2" *ngIf="checkDay(weeklySchedule.day)"> 
+                <div>
+                  <ion-label  > {{findDay.value}} </ion-label>
+                </div>
+                
+              </ion-col>
+  
+              <ion-col  size="4" *ngIf="checkDay(weeklySchedule.day)" >  
+                <div>
+                  <ion-button  size="small" *ngIf="storeDetails.deals.length > 0">Reserv-e Deals</ion-button>
+                </div>
+               
+              </ion-col>
+  
+              <ion-col  size="3" *ngIf="checkDay(weeklySchedule.day)" > 
+                <div  *ngIf="storeDetails.parties_lives.length > 0">
+                  <!-- 3 of 4 -->
+                  <span *ngFor="let parties_lives of storeDetails.parties_lives">
+                    <!-- <ion-badge color="tertiary" *ngIf="parties_lives.day === weeklySchedule.day">
+                      <ion-icon name="musical-note-outline"></ion-icon>
+                      {{storeType !== 'clubs'? 'Live' : 'Party'}}
+                    </ion-badge> -->
+                    <ion-chip  color="tertiary" *ngIf="parties_lives.day === weeklySchedule.day">
+                      <ion-icon name="wine"></ion-icon>
+                      <ion-label>{{storeType !== 'clubs'? 'Live' : 'Party'}}</ion-label>
+                    </ion-chip>
+                  </span>
+                </div>
+              </ion-col>
+  
+              <ion-col  size="3" *ngIf="checkDay(weeklySchedule.day)" > 
+                <div>
+                  <!-- 4 of 4 -->
+                  <ion-chip class="reservation" color="success">
+                    <ion-label>{{weeklySchedule.minimumReservation.timiBoukaliou}}€ / {{weeklySchedule.minimumReservation.atoma}} άτομα</ion-label>
+                  </ion-chip>
+                  <!-- <ion-badge  color="dark" > 
+                    
+                    {{weeklySchedule.minimumReservation.timiBoukaliou}}€ / {{weeklySchedule.minimumReservation.atoma}} άτομα
+                </ion-badge> -->
+                </div>
 
-            <ion-button  *ngIf="storeDetails.deals.length > 0">Reserv-e Deals</ion-button>
-            <div slot="end" *ngIf="storeDetails.parties_lives.length > 0">
-              <span *ngFor="let parties_lives of storeDetails.parties_lives">
-                <ion-icon *ngIf="parties_lives.day === day.id" name="musical-note-outline"></ion-icon>
-                <ion-text *ngIf="parties_lives.day === day.id">
-                  {{storeType !== 'clubs'? 'Live' : 'Party'}}
-                </ion-text>
-              </span>
-            </div>
-
-
-            <ion-badge slot="end" color="dark" *ngFor="let weeklySchedule of storeDetails.informations.weeklySchedule"> 
-              <span *ngIf="weeklySchedule.day === day.id">
-                {{weeklySchedule.minimumReservation.timiBoukaliou}}€/{{weeklySchedule.minimumReservation.atoma}} άτομα
-              </span>
-            </ion-badge>
-
-          </ion-item>
-        </ion-list>
+              </ion-col>
+          </ion-row>
+        </ion-grid>
       </ion-item>
 
-      <ion-item>
-        <ion-button expand="full" (click)="goInside()" class="reservation-button"> 
-          Κάνε κράτηση τώρα
-        </ion-button>
-      </ion-item>
 
     </ion-list>
   </div>
 </ion-content>
+
+<ion-footer>
+  <ion-button expand="full" (click)="goInside()" class="reservation-button"> 
+    Κάνε κράτηση τώρα
+  </ion-button>
+</ion-footer>

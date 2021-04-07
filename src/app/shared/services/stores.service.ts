@@ -81,11 +81,11 @@ export class StoresService {
                     day: 'Mon',
                     description: '1 Spasta Ελληνικη Βραδια',
                 },
-                {
-                    id: '2',
-                    day: 'Fri',
-                    description: '2 Spasta Ελληνικη Βραδια',
-                },
+                // {
+                //     id: '2',
+                //     day: 'Fri',
+                //     description: '2 Spasta Ελληνικη Βραδια',
+                // },
                 {
                     id: '3',
                     day: 'Sat',
