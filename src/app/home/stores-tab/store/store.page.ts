@@ -8,6 +8,9 @@ import { StoresService } from 'src/app/shared/services/stores.service';
 // import { CalendarModal, CalendarModalOptions } from 'ion2-calendar';
 import { CalendarPage } from 'src/app/shared/pages/calendar/calendar.page';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { DealModalPage } from './deal-modal/deal-modal.page';
+import { Deals } from 'src/app/shared/models/deals.model';
+import { Parties } from 'src/app/shared/models/parties.model';
 
 
 @Component({
@@ -30,11 +33,12 @@ export class StorePage implements OnInit {
     speed: 400
   };
   favouriteflag = false;
-  segmentPartyDay: string;
   storeType: string;
   currentHeaderHeight: number;
   findDay;
   screenInFour: number = 1;
+  originalHeaderHeight: number;
+  parties_livesBooleanArr = []
 
   @ViewChild("header") header;
   @ViewChild("toolbar") toolbar;
@@ -43,14 +47,16 @@ export class StorePage implements OnInit {
   @ViewChild("toolbarButton2") toolbarButton2;
   @ViewChild(IonContent) content: IonContent;
 
+  //id 0 = Sun , 1 = Mon etc.
   days = [
-    {id: 'Mon', value:'Δευτέρα'},
-    {id: 'Tus', value:'Τρίτη'},
-    {id: 'Wen', value:'Τετάρτη'},
-    {id: 'Thu', value:'Πέμπτη'},
-    {id: 'Fri', value:'Παρασκευή'},
-    {id: 'Sat', value:'Σάββατο'},
-    {id: 'Sun', value: 'Κυριακή'}
+    {id: '0', value: 'Κυριακή'},
+    {id: '1', value:'Δευτέρα'},
+    {id: '2', value:'Τρίτη'},
+    {id: '3', value:'Τετάρτη'},
+    {id: '4', value:'Πέμπτη'},
+    {id: '5', value:'Παρασκευή'},
+    {id: '6', value:'Σάββατο'},
+    
   ]; 
 
   constructor(    
@@ -75,7 +81,7 @@ export class StorePage implements OnInit {
           this.navCtrl.navigateBack("/home");
           return;
         }
-        this.isLoading = true;
+
         {
       //   this.authService.token
       //     .pipe(
@@ -94,7 +100,9 @@ export class StorePage implements OnInit {
   
       this.storeService.fetchStore( Number(paramMap.get("storeId"))).subscribe(storeDetails => {
         this.storeDetails = storeDetails;
-        this.segmentPartyDay = storeDetails.parties_lives ? storeDetails.parties_lives[0].day : null;
+        // storeDetails.parties_lives.forEach(party => {
+        //   storeDetails.informations.weeklySchedule
+        // })
         this.isLoading = false;
 
         this.averageRatings = 0;
@@ -132,9 +140,6 @@ export class StorePage implements OnInit {
 
   logScrollStart(event) {
     // debugger;
-  }
-
-  ratings() {
   }
 
   showTitle: boolean = false;
@@ -182,11 +187,6 @@ export class StorePage implements OnInit {
     console.log('Width: ' + deviceWidth);
     console.log('Height: ' + deviceHeight);
     console.log('Pixel Aspect Ratio: ' + devicePixelAspectRation);
-  }
-
-  originalHeaderHeight: number;
-
-  ionViewDidEnter() {
     this.originalHeaderHeight = this.header.el.offsetHeight; //to offsetheigt deixnei thn apostasi apo to apo panw antikeimeno. Edw pera apo thn arxi tiw siskeuis
     this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
 
@@ -209,10 +209,6 @@ export class StorePage implements OnInit {
         
         
       }
-
-      // console.log(elem.offsetHeight)
-      // console.log(elem.offsetTop)
-      // console.log(elem.scrollHeight)
       
       if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
         this.renderer2.setStyle(this.header.el, 'transition', '0.4s ease-in-out');
@@ -226,6 +222,14 @@ export class StorePage implements OnInit {
     })
   }
 
+
+
+  ionViewDidEnter() {
+
+
+
+  }
+
   favourite() {
     console.log('Favourite')
     this.favouriteflag = !this.favouriteflag;
@@ -233,14 +237,31 @@ export class StorePage implements OnInit {
 
   goInfo() {
     console.log('Go Info')
-
   }
+
+  ratings() {
+  }
+
 
   kleiseXana() {
 
   }
 
-  goInside() {
+  showDeal(deals: Deals[], party: Parties) {
+    this.modalCtrl.create({
+      component: DealModalPage,
+      componentProps: {
+        deals: deals,
+        party: party,
+        findDay: this.findDay
+      },
+      cssClass: 'store-deal-modal'
+    }).then((modalEl: HTMLIonModalElement) => {
+      modalEl.present();
+    })
+  }
+
+  reservationNow() {
     
   }
 

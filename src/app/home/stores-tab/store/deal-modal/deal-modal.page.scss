@@ -1,0 +1,46 @@
+
+ion-header {
+    ion-toolbar {
+        ion-title {
+            font-size: 1em;
+        }
+    }
+}
+
+#slidesItem {
+    height: 100%;
+    ion-slides{
+        height: 100%;
+        background: #6a4c6e;
+        --bullet-background-active: rgb(19, 19, 19);
+        ion-slide {
+            // width: 300px !important;
+            ion-card {
+                height: 55%;
+                width: 100%;
+                ion-card-header {
+                    ion-card-title {
+                        font-size: 1em;
+                    }
+                }
+                ion-card-content {
+                    height: 55%;
+                    display: flex;
+                    justify-content: space-between;
+                    // padding-bottom: 0;
+                    ion-chip {
+                        font-size: 0.8em;
+                        align-self: flex-end;
+                    }
+
+                    ion-button {
+                        font-size: 0.8em;
+                        align-self: flex-end;
+                        --background: #2dd33eb3;
+                    }
+                }
+            }
+        }
+    }
+
+}

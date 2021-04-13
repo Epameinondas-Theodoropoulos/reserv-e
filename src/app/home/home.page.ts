@@ -1,14 +1,9 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { AnimationController,  ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment, IonTabs, IonTabButton, IonRouterOutlet, IonTabBar } from '@ionic/angular';
-
-import { Item } from '../shared/models/item.model';
 import { StorageService } from '../shared/services/storage.service';
 import { enter_leavingAnimation } from '../shared/animation';
 import { StoresService } from '../shared/services/stores.service';
-import { Store } from '../shared/models/store.model';
-
-
 import * as _ from 'lodash';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { RouteView, StackEvent } from '@ionic/angular/directives/navigation/stack-utils';

@@ -9,7 +9,7 @@ import { ModalPerioxesPage } from '../../shared/pages/modal-perioxes/modal-perio
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { FiltersModalPageModule } from './filters-modal/filters-modal.module';
 import { RouterModule, Routes } from '@angular/router';
-import { StoresComponent } from './stores/stores.component';
+import { StoresComponent } from '../../shared/components/stores/stores.component';
 
 const routes: Routes = [
   {
@@ -35,8 +35,8 @@ const routes: Routes = [
     SharedModule,
     FiltersModalPageModule
   ],
-  declarations: [StoresTabPage, StoresComponent],
+  declarations: [StoresTabPage],
   entryComponents:[ModalPerioxesPage, FiltersModalPage],
-  providers: [NativePageTransitions]
+  providers: [NativePageTransitions],
 })
 export class StoresTabPageModule {}

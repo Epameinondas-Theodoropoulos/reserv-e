@@ -1,11 +1,11 @@
 import { AfterContentInit, AfterViewChecked, AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
-import { enter_leavingAnimation } from '../../../shared/animation';
-import { MinimumReservation } from '../../../shared/models/minimumReservation.model';
-import { Schedule } from '../../../shared/models/schedule.model';
-import { Store } from '../../../shared/models/store.model';
-import { StoresService } from '../../../shared/services/stores.service';
+import { enter_leavingAnimation } from '../../animation';
+import { MinimumReservation } from '../../models/minimumReservation.model';
+import { Schedule } from '../../models/schedule.model';
+import { Store } from '../../models/store.model';
+import { StoresService } from '../../services/stores.service';
 
 @Component({
   selector: 'app-stores',
@@ -14,11 +14,24 @@ import { StoresService } from '../../../shared/services/stores.service';
 })
 export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked, AfterContentInit {
 
-  @Input('storeType') storeType: string;
   @Input('Stores') Stores: Store[];
   @Input('storesRating') storesRating: number[];
   @Input('storeLoading') storeLoading: boolean;
   @Input('storesScheduling') storesScheduling: Schedule[];
+  @Input('currentDay') currentDay: string;
+  @Input('filteredFlag') filteredFlag: boolean;
+
+  days = [
+    {id: '0', value: 'Κυριακή', number: 0},
+    {id: '1', value:'Δευτέρα', number: 1},
+    {id: '2', value:'Τρίτη', number: 2},
+    {id: '3', value:'Τετάρτη', number: 3},
+    {id: '4', value:'Πέμπτη', number: 4},
+    {id: '5', value:'Παρασκευή', number: 5},
+    {id: '6', value:'Σάββατο', number: 6},
+    
+  ]; 
+  
   stores: Store[];
   isLoading: boolean = false;
   refresh: boolean = false;
@@ -32,15 +45,15 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   ngOnInit() {
     console.log('Stores Oninit')
-
+    console.log(this.storesScheduling)
 
   }
 
   reducer(acc:string , item:any) {
     if(acc === '') {
-      return acc + item.day;
+      return acc + item;
     }
-    return acc + '-'+item.day;
+    return acc + '-'+item;
   }
 
   ngAfterViewInit() {

@@ -14,6 +14,7 @@ import { Store } from '../../shared/models/store.model';
 import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { Schedule } from 'src/app/shared/models/schedule.model';
+import { scheduled } from 'rxjs';
 @Component({
   selector: 'app-stores-tab',
   templateUrl: 'stores-tab.page.html',
@@ -60,16 +61,19 @@ export class StoresTabPage implements OnInit {
   @ViewChild('tabss') tabss : IonTabs;
   @ViewChild('tab1') tab1 : IonTabButton;
   storesScheduling = [];
+  filterStoresScheduling = [];
   days = [
-    {id: 'Mon', value:'Δευτέρα', number: 1},
-    {id: 'Tus', value:'Τρίτη', number: 2},
-    {id: 'Wen', value:'Τετάρτη', number: 3},
-    {id: 'Thu', value:'Πέμπτη', number: 4},
-    {id: 'Fri', value:'Παρασκευή', number: 5},
-    {id: 'Sat', value:'Σάββατο', number: 6},
-    {id: 'Sun', value: 'Κυριακή', number: 0}
+    {id: '0', value: 'Κυριακή', number: 0},
+    {id: '1', value:'Δευτέρα', number: 1},
+    {id: '2', value:'Τρίτη', number: 2},
+    {id: '3', value:'Τετάρτη', number: 3},
+    {id: '4', value:'Πέμπτη', number: 4},
+    {id: '5', value:'Παρασκευή', number: 5},
+    {id: '6', value:'Σάββατο', number: 6},
+    
   ]; 
   currentDay: string;
+  filteredFlag: boolean;
 
   constructor(
     private modalCtrl: ModalController,
@@ -161,16 +165,18 @@ export class StoresTabPage implements OnInit {
     this.storesFiltered = [];
     this.classifiStores = [];
     this.open = false;
+    this.filteredFlag = false;
+    this.filterStoresScheduling = [];
 
     let dat = new Date(Date.now())
     console.log(dat.getDay())
     let itemDay = this.days.find(day => day.number === dat.getDay());
     this.currentDay = itemDay.id;
+    this.storage.set('currentDay', this.currentDay);
     
     this.storesService.storesObs.subscribe(stores => {
       
       this.stores = stores;
-      // this.storesFiltered = stores;
       this.stores.forEach(store => {
         this.averageRatings = 0;
         if(store.ratings) {
@@ -201,7 +207,7 @@ export class StoresTabPage implements OnInit {
 
       
         this.stores.forEach(store => {
-          let scedule = store.informations.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+          let scedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
           if(scedule) {
             this.storesScheduling.push(scedule)
           } else {
@@ -308,20 +314,6 @@ export class StoresTabPage implements OnInit {
     console.log(src);
   }
 
-
-  logScrollStart(event) {
-    // debugger;
-  }
-
-  logScrolling(event) {
-    // debugger;
-  }
-
-  logScrollEnd(event) {
-    //slot="fixed"
-  }
-  
-
   getTabStores() {
     let tabStores: Store[] = [];
     
@@ -334,6 +326,27 @@ export class StoresTabPage implements OnInit {
       tabStores = this.stores;
     }
     return tabStores.filter(store => store.type === this.storeType);
+  }
+
+  getFilteredFlag() {
+    if(this.filterStoresScheduling.length > 0 ) {
+      return true;
+    }
+
+    return false;
+  }
+
+  getScheduling() {
+    let scheduling: Schedule[] = [];
+    if(this.filterStoresScheduling.length > 0 ) {
+      scheduling = this.filterStoresScheduling;
+      this.filteredFlag = true;
+    } else {
+      scheduling = this.storesScheduling;
+      this.filteredFlag = false;
+    }
+
+    return scheduling;
   }
 
   showFiltra(){
@@ -369,36 +382,96 @@ export class StoresTabPage implements OnInit {
         });
       }
 
-      if(data.optionsFilters.filters.length > 0) {
-        if(this.storesFiltered.length > 0) {
-          this.storesFiltered = this.storesFiltered.filter(store => data.optionsFilters.filters.some(filter => store.optionsFilters.includes(filter)));
-        } else {
-          this.storesFiltered = this.stores.filter(store => data.optionsFilters.filters.some(filter => store.optionsFilters.includes(filter)));
-        }
-        data.optionsFilters.filters.forEach(filter => {
-          this.filtersNames.push({label: 'optionsFilters.filters', filter: filter});
-        });
-        
-      }
-      
-      if(data.optionsFilters.daySelection.length > 0) {
+      const day:string = data.optionsFilters.daySelection;
+      if(day !== '') {
+        this.filterStoresScheduling = [];
         let checkStores:Store[] = [];
         if(this.storesFiltered.length > 0) {
           checkStores = this.storesFiltered;
         } else {
           checkStores = this.stores;
         }
-        this.storesFiltered = checkStores.filter(store => data.optionsFilters.daySelection.some(days => {
-          if(store.parties_lives) {
-            let partiesArray = store.parties_lives.map(party_live => party_live.day);
-            return partiesArray.includes(days);
+
+        this.storesFiltered = checkStores.filter(store => { 
+          let schedule = store.weeklySchedule.find(schedule => schedule.day === day);
+          if(schedule) {
+            this.filterStoresScheduling.push(schedule)
           }
-          return false;
-        }));
-        data.optionsFilters.daySelection.forEach(day => {
-          this.filtersNames.push({label: 'optionsFilters.daySelection', filter: day});
+          return schedule;
+        });
+
+        this.filtersNames.push({label: 'optionsFilters.daySelection', filter: this.days[day].value});
+       
+      }
+
+      
+      if (data.optionsFilters.filters.length > 0) { // Deals Parties
+        if(this.storesFiltered.length > 0) {
+          this.filterStoresScheduling = [];
+          debugger;
+          this.storesFiltered = this.storesFiltered.filter(store => {
+            let optionsSchedule = store.weeklySchedule.find(schedule => {
+              if(schedule.day === day) {
+                if(data.optionsFilters.filters.length === 2) {
+                  return !!schedule.deals && !!schedule.parties_lives;
+                } else {
+                  if(data.optionsFilters.filters.includes('Parties')) {
+                    return !!schedule.parties_lives ;
+                  } else if (data.optionsFilters.filters.includes('Deals')) {
+                    return !!schedule.deals;
+                  }
+                }
+              } else {
+                return false;
+              }
+
+            })
+
+            if(optionsSchedule) {
+              this.filterStoresScheduling.push(optionsSchedule);
+            }
+
+
+            return optionsSchedule;
+          })
+
+        } else {
+          debugger;
+          this.storesFiltered = this.stores.filter(store => {
+            let optionsSchedule = store.weeklySchedule.find(schedule => {
+
+              if(schedule.day === day) {
+                if(data.optionsFilters.filters.length === 2) {
+                  return !!schedule.deals && !!schedule.parties_lives;
+                } else {
+                  if(data.optionsFilters.filters.includes('Parties')) {
+                    return !!schedule.parties_lives ;
+                  } else if (data.optionsFilters.filters.includes('Deals')) {
+                    return !!schedule.deals;
+                  }
+                }
+              } else {
+                return false;
+              }
+
+            })
+
+            if(optionsSchedule) {
+              this.filterStoresScheduling.push(optionsSchedule);
+            }
+
+            return optionsSchedule;
+          })
+        }
+
+        data.optionsFilters.filters.forEach(filter => {
+          this.filtersNames.push({label: 'optionsFilters.filters', filter: filter});
         });
       }
+
+      console.log(this.filterStoresScheduling)
+      console.log(this.storesFiltered)
+      debugger;
 
       if(data.classification.value !== 'predefined') {
         let classifiStores:Store[] = [];
@@ -421,13 +494,13 @@ export class StoresTabPage implements OnInit {
       } else {
         this.classifiStores = [];
       }
-
       
     } else {
       this.numOfFilters = 0;
       this.filtersNames = [];
       this.storesFiltered = [];
       this.classifiStores = [];
+      this.filterStoresScheduling = [];
      // myTabs.style.top = '0px'; // gia na epanerxetai sthn kanoniki tou thesi
     }
   }
@@ -446,8 +519,13 @@ export class StoresTabPage implements OnInit {
         if(lastIndex > -1) {
           label = filter.label.slice(0, lastIndex);
           let subLabel = filter.label.slice(lastIndex+1, filter.label.lnegth);
-          let index = (filtersData[label])[subLabel].indexOf(filter.filter);
-          (filtersData[label])[subLabel].splice(index,1);
+          if(subLabel === 'daySelection') {
+            (filtersData[label])[subLabel] = '';
+          } else {
+            let index = (filtersData[label])[subLabel].indexOf(filter.filter);
+            (filtersData[label])[subLabel].splice(index,1);
+          }
+
         } else if(label === 'classification') {
             filtersData[label] = {value: 'predefined', label: 'Προκαθορισμενο'}
         } else {

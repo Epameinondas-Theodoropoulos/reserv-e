@@ -1,3 +1,8 @@
+.content-padding {
+    --padding-end: 14px;
+    --padding-start: 14px;
+}
+
 ion-segment {
     margin-top: 9px;
     margin-bottom: 9px;
@@ -22,8 +27,13 @@ ion-button {
     --inner-border-width: 0;
 }
 
+// .padding {
+//     padding-left: 14px;
+//     padding-right: 14px;
+// }
+
 ion-item {
-    font-size: 12px;
+    font-size: 0.65em;
     ion-checkbox {
         --size: 14px;
     }
@@ -32,4 +42,8 @@ ion-item {
         height: 18px;
         margin-inline-end: 20px;
     }
+}
+
+ion-item::part(native) {
+    padding: 0;
 }

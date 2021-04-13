@@ -6,6 +6,7 @@ export class Address {
     public number: number,
     public postcode: number,
     public location: Location,
+    public perioxi: string,
     ){}
 
 }

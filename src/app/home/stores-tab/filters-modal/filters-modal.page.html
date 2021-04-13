@@ -20,7 +20,7 @@
   </ion-segment>
 </ion-header>
 
-<ion-content>
+<ion-content class="content-padding">
 	<div [ngSwitch]="selectedSegment">
 		<div *ngSwitchCase="'music'">
 			<br>
@@ -78,13 +78,41 @@
               </ion-item>
             </ion-col>
           </ion-row>
-          <ion-row>
-            <ion-col>
-              <ion-item class="noBottomBorder">
-                <ion-label>{{deals.label}}</ion-label>
-                <ion-checkbox slot="start" color="success" (ionChange)="changeOptionsFilters(deals)" [(ngModel)]="deals.isChecked"></ion-checkbox>
+          <ion-row >
+            <ion-col size="12">
+              <ion-item class="noBottomBorder" >
+                <ion-label>Διάλεξε ημέρα</ion-label>
+                <ion-select [value]="radioDaySelection" (ionChange)="filtersDayChange($event)" >
+                  <ion-select-option *ngFor="let day of selectOptions" value="{{day.value}}">{{day.label}}</ion-select-option>
+                </ion-select>
               </ion-item>
             </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="6">
+              <!-- Deals me vasi tin hmera  -->
+              <ion-item class="noBottomBorder">
+                <ion-label>{{deals.label}}</ion-label>
+                <ion-checkbox slot="start" [disabled]="radioDaySelection === ''" color="success" (ionChange)="changeOptionsFilters(deals)" [(ngModel)]="deals.isChecked"></ion-checkbox>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+              <ion-item class="noBottomBorder" *ngIf="storeType === 'clubs'">
+                <ion-label>{{party.label}}</ion-label>
+                <ion-checkbox slot="start" [disabled]="radioDaySelection === ''" color="success" (ionChange)="changeOptionsFilters(party)" [(ngModel)]="party.isChecked"></ion-checkbox>
+              </ion-item>
+              <ion-item class="noBottomBorder" *ngIf="storeType !== 'clubs'">
+                <ion-label>{{live.label}}</ion-label>
+                <ion-checkbox slot="start" [disabled]="radioDaySelection === ''" color="success" (ionChange)="changeOptionsFilters(live)" [(ngModel)]="live.isChecked"></ion-checkbox>
+              </ion-item>
+            </ion-col>
+            <!-- <ion-col size="6" *ngIf="deals.isChecked">
+              <ion-item class="noBottomBorder">
+                <ion-select [value]="dealsDaySelection" placeholder="Διάλεξε ημέρα" (ionChange)="selectDealsDayChange($event)" multiple="true">
+                  <ion-select-option *ngFor="let day of selectOptions" value="{{day.value}}">{{day.label}}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col> -->
           </ion-row>
           <!-- <ion-row>
             <ion-col>
@@ -94,7 +122,7 @@
               </ion-item>
             </ion-col>
           </ion-row> -->
-          <ion-row>
+          <!-- <ion-row>
             <ion-col size="6">
               <ion-item class="noBottomBorder" *ngIf="storeType === 'clubs'">
                 <ion-label>{{party.label}}</ion-label>
@@ -119,7 +147,7 @@
                 </ion-select>
               </ion-item>
             </ion-col>
-          </ion-row>
+          </ion-row> -->
         </ion-grid>
     </div>
   </div>

@@ -3,28 +3,16 @@
     <ion-buttons slot="start">
 			<ion-back-button defaultHref="/home" [routerAnimation]="leavingAnimation" mode="md"></ion-back-button>
 		</ion-buttons>
-    <ion-searchbar #bar mode="md" (ionFocus)="onFocus($event)" (ionClear)="onClear()" (ionInput)="searchingFirsts($event)" searchIcon="''" inputmode="search" debounce="500" placeholder="Αναζητηστε club ή ρακομελαδικο"></ion-searchbar>
+    <ion-searchbar #bar mode="md" (ionFocus)="onFocus($event)" (ionClear)="onClear()" (ionInput)="searchingFirsts($event)" searchIcon="''" inputmode="search" debounce="500" placeholder="Αναζητήστε club"></ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
   <div *ngIf="!searchValue && !loading && allStores.length === 0; else all">
     <ion-list >
-      <ion-radio-group [value]="type">
-        <ion-list-header>
-          <ion-label><b>Διάλεξε τύπο μαγαζιού</b></ion-label>
-        </ion-list-header>
-    
-        <ion-item>
-          <ion-label>Club</ion-label>
-          <ion-radio slot="start" value="clubs" (click)="setSearchType('clubs')"></ion-radio>
-        </ion-item>
-    
-        <ion-item>
-          <ion-label>Ρακομελάδικα</ion-label>
-          <ion-radio slot="start" value="rak" (click)="setSearchType('rak')"></ion-radio>
-        </ion-item>
-      </ion-radio-group>
+      <ion-list-header>
+        <ion-label><b>Αναζήτησε το {{storeType}} που θέλεις</b></ion-label>
+      </ion-list-header>
     </ion-list>
   
     <ion-list>
@@ -61,7 +49,7 @@
   </div>
 
   <div *ngIf="allStores.length > 0">
-    <app-stores [storeLoading]="loading" [storesRating]="storesRating" [Stores]="allStores"></app-stores>
+    <app-stores [storeLoading]="loading" [storesRating]="storesRating" [Stores]="allStores" [filteredFlag]="filteredFlag" [storesScheduling]="storesScheduling"></app-stores>
   
   </div>
 

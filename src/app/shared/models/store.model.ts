@@ -7,21 +7,18 @@ import { Parties } from "./parties.model";
 import { Ratings } from "./ratings.model";
 import { Schedule } from "./schedule.model";
 
-export interface Store {
-    id: number,
-    type:string,
-    name: string,
-    perioxi: string,
-    musicType: string[],
-    icon: string,
-    banner: string,
-    apostasi: number,
-    ratings?: Ratings[],
-    
-    parties_lives?: Parties[],
-    deals: Deals[],
-    offers?: Offers[],
-    optionsFilters: string[]
-    informations: Informations,
-    cancelation: CancelSchedule[]
+export class Store {
+    constructor(
+    public id: number,
+    public type:string,
+    public name: string,
+    public weeklySchedule: Schedule[],
+    public musicType: string[],
+    public icon: string,
+    public banner: string,
+    public apostasi: number,
+    public optionsFilters: string[],
+    public informations: Informations,
+    public ratings?: Ratings[],
+    ){}
 }

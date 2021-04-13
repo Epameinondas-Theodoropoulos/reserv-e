@@ -28,10 +28,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true"   [scrollEvents]="true"
-(ionScrollStart)="logScrollStart($event)"
-(ionScroll)="logScrolling($event)"
-(ionScrollEnd)="logScrollEnd($event)">
+<ion-content [fullscreen]="true">
   <ion-refresher
     slot="fixed"
     (ionRefresh)="doRefresh($event)"
@@ -114,12 +111,11 @@
 
 	<div>
     <div class="ion-text-start found">
-      <h5>Βρήκαμε {{this.storesFiltered.length > 0 ? this.storesFiltered.length : stores.length}} μαγαζιά</h5>
+      <h5>Βρήκαμε {{this.storesFiltered.length > 0 ? this.storesFiltered.length : stores.length}}  {{this.storesFiltered.length > 0 ? this.storesFiltered.length > 1 ? 'μαγαζιά': 'μαγαζι' : stores.length > 1 ? 'μαγαζιά': 'μαγαζι'}}</h5>
     </div>
 		<div>
 			<br>
-      <!-- <ion-note>clubs stuff here...</ion-note> -->
-      <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [Stores]="getTabStores()" [storesScheduling]="storesScheduling"></app-stores>
+      <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [currentDay]="currentDay" [filteredFlag]="getFilteredFlag()" [Stores]="getTabStores()" [storesScheduling]="getScheduling()"></app-stores>
     </div>
   </div>
 </ion-content>

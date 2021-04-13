@@ -29,7 +29,7 @@
 
       <ion-item >
         <ion-label slot="start" class="name">
-          {{storeDetails.name}} - {{storeDetails.perioxi}}
+          {{storeDetails.name}} - {{storeDetails.informations.address.perioxi}}
         </ion-label>
         <ion-thumbnail slot="end">
           <img  [src]="storeDetails.icon">
@@ -65,7 +65,7 @@
         <ion-icon class="map-icon" slot="start" name="map-outline"></ion-icon>
         <div class="map-text">
           <ion-label class="map-label1" >{{storeDetails.informations.address.streetName}} {{storeDetails.informations.address.number}},</ion-label>
-          <ion-label class="map-label2">{{storeDetails.perioxi}}  </ion-label>
+          <ion-label class="map-label2">{{storeDetails.informations.address.perioxi}}  </ion-label>
           <ion-label class="map-label3">{{storeDetails.informations.address.postcode}}</ion-label>
         </div>
 
@@ -182,7 +182,7 @@
       </ion-item>
       <ion-item >
         <ion-grid>
-          <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeDetails.informations.weeklySchedule" >
+          <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeDetails.weeklySchedule" >
 
               <ion-col  size="2" *ngIf="checkDay(weeklySchedule.day)"> 
                 <div>
@@ -191,22 +191,17 @@
                 
               </ion-col>
   
-              <ion-col  size="4" *ngIf="checkDay(weeklySchedule.day)" >  
-                <div>
-                  <ion-button  size="small" *ngIf="storeDetails.deals.length > 0">Reserv-e Deals</ion-button>
+              <ion-col  size="4"  >  
+                <div *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.deals">
+                  <ion-button *ngIf="findDay.id === weeklySchedule.day" (click)="showDeal(weeklySchedule.deals, weeklySchedule.parties_lives)" class="deal-button" size="small"  >Reserv-e Deals</ion-button>
                 </div>
                
               </ion-col>
   
-              <ion-col  size="3" *ngIf="checkDay(weeklySchedule.day)" > 
-                <div  *ngIf="storeDetails.parties_lives.length > 0">
-                  <!-- 3 of 4 -->
-                  <span *ngFor="let parties_lives of storeDetails.parties_lives">
-                    <!-- <ion-badge color="tertiary" *ngIf="parties_lives.day === weeklySchedule.day">
-                      <ion-icon name="musical-note-outline"></ion-icon>
-                      {{storeType !== 'clubs'? 'Live' : 'Party'}}
-                    </ion-badge> -->
-                    <ion-chip  color="tertiary" *ngIf="parties_lives.day === weeklySchedule.day">
+              <ion-col  size="3" > 
+                <div  *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.parties_lives">
+                  <span *ngIf="findDay.id === weeklySchedule.day">
+                    <ion-chip  color="tertiary" >
                       <ion-icon name="wine"></ion-icon>
                       <ion-label>{{storeType !== 'clubs'? 'Live' : 'Party'}}</ion-label>
                     </ion-chip>
@@ -214,16 +209,11 @@
                 </div>
               </ion-col>
   
-              <ion-col  size="3" *ngIf="checkDay(weeklySchedule.day)" > 
+              <ion-col  size="3" > 
                 <div>
-                  <!-- 4 of 4 -->
                   <ion-chip class="reservation" color="success">
                     <ion-label>{{weeklySchedule.minimumReservation.timiBoukaliou}}€ / {{weeklySchedule.minimumReservation.atoma}} άτομα</ion-label>
                   </ion-chip>
-                  <!-- <ion-badge  color="dark" > 
-                    
-                    {{weeklySchedule.minimumReservation.timiBoukaliou}}€ / {{weeklySchedule.minimumReservation.atoma}} άτομα
-                </ion-badge> -->
                 </div>
 
               </ion-col>
@@ -237,7 +227,7 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button expand="full" (click)="goInside()" class="reservation-button"> 
+  <ion-button expand="full" (click)="reservationNow()" class="reservation-button"> 
     Κάνε κράτηση τώρα
   </ion-button>
 </ion-footer>

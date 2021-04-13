@@ -20,7 +20,7 @@ export class SearchService {
     searchWithLetters(letters: string, type: string) {
         return of(this.storesService.stores).pipe(
             delay(1000),
-            map(stores => {
+            map((stores: Store[]) => {
                 const storeData: Store[] = stores.filter(function (store) {
                     if(store.name.toLowerCase().includes(letters.toLowerCase()) && this.count < 4 && store.type === type) {
                         this.count++;
@@ -36,7 +36,7 @@ export class SearchService {
     searchAllStores(value: string, type: string) {
         return of(this.storesService.stores).pipe(
             delay(1000),
-            map(stores => {
+            map((stores: Store[]) => {
                 const storeData: Store[] = stores.filter( (store) => {
                     if(store.name.toLowerCase().includes(value.toLowerCase()) && store.type === type) {
                         return true;

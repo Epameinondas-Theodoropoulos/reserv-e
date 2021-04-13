@@ -9,6 +9,7 @@ import { SearchPageRoutingModule } from './search-routing.module';
 import { SearchPage } from './search.page';
 import { SearchService } from './search.service';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { StoresComponent } from '../../../shared/components/stores/stores.component';
 
 @NgModule({
   imports: [
@@ -16,9 +17,10 @@ import { SharedModule } from 'src/app/shared/shared.module';
     FormsModule,
     IonicModule,
     SharedModule,
-    SearchPageRoutingModule
+    SearchPageRoutingModule,
   ],
-  declarations: [SearchPage,],
-  providers: [SearchService]
+  declarations: [SearchPage],
+  providers: [SearchService],
+  // entryComponents: [StoresComponent]
 })
 export class SearchPageModule {}

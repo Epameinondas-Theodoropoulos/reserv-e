@@ -3,6 +3,7 @@ import { AnimationBuilder, createAnimation, Animation, IonSearchbar } from '@ion
 import { Subscription } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
 import { Store } from 'src/app/shared/models/store.model';
+import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
 import { leavingAnimation } from '../../../shared/animation';
 import { SearchService } from './search.service';
@@ -15,7 +16,6 @@ import { SearchService } from './search.service';
 export class SearchPage implements OnInit, OnDestroy {
 
   leavingAnimation: AnimationBuilder;
-  type: string;
   searchValue: string;
   protaseis: Store[];
   recentSearchValues: string[];
@@ -29,18 +29,30 @@ export class SearchPage implements OnInit, OnDestroy {
   recentSearches: string[];
   @ViewChild('bar') searchbar: IonSearchbar;
   clear: boolean = false;
+  storeType: string;
+  storesScheduling = [];
+  filteredFlag: string[];
   searchAllStoresSubscription: Subscription;
   recentSearchSubscription: Subscription;
   searchWithLettersSubscription: Subscription;
-  constructor(private storeService: StoresService, private searchService: SearchService) {}
+  currentDay: string;
+  constructor(private storeService: StoresService, private searchService: SearchService, private storage: StorageService) {}
 
   ngOnInit() {
     this.leavingAnimation = leavingAnimation;
-    this.setSearchType('clubs');
     this.searchValue = null;
     this.recentSearches = [];
     this.protaseis = [];
     this.allStores = [];
+    this.filteredFlag = [];
+    
+    this.storage.get('currentDay').then(currentDay => {
+      if(currentDay) {
+        this.currentDay = currentDay;
+      }
+    })
+
+    this.storage.get('storeType').then(storeType => this.storeType = storeType)
     
     this.recentSearchSubscription = this.searchService.recentSearchesObs.subscribe(recentSearches => {
       this.recentSearches = recentSearches;
@@ -53,10 +65,6 @@ export class SearchPage implements OnInit, OnDestroy {
       console.log('Load Recent Searches')
       this.loading = false;
     })
-  }
-
-  setSearchType(searchItem: string) {
-    this.type = searchItem;
   }
 
   setSearch(value: string) {
@@ -87,7 +95,7 @@ export class SearchPage implements OnInit, OnDestroy {
         this.searchValue = event.target.value.trim();
         if(this.searchValue && this.searchValue !== '') {
           this.loading = true;
-          this.searchWithLettersSubscription = this.searchService.searchWithLetters(this.searchValue, this.type).subscribe(storeData => {
+          this.searchWithLettersSubscription = this.searchService.searchWithLetters(this.searchValue, this.storeType).subscribe(storeData => {
             this.protaseis = storeData;
             this.loading = false;
           })
@@ -106,8 +114,9 @@ export class SearchPage implements OnInit, OnDestroy {
     .subscribe(resp => {
       console.log('Load new recent search values')
     })
-    this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.type).subscribe(storeData => {
+    this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.storeType).subscribe(storeData => {
       this.loading = false;
+    
       this.allStores = storeData;
       this.allStores.forEach(store => {
         this.averageRatings = 0;
@@ -133,6 +142,18 @@ export class SearchPage implements OnInit, OnDestroy {
           this.storesRating.push(0);
         }
       })
+
+      this.allStores.forEach(store => {
+        let scedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+        debugger;
+        if(scedule) {
+          this.storesScheduling.push(scedule)
+        } else {
+          this.storesScheduling.push({})
+        }
+
+      })
+
     })
   }
 

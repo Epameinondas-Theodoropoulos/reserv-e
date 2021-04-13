@@ -5,6 +5,7 @@ export class Ratings {
         public id: string,
         public onoma: string,
         public stars: Stars[],
-        public description: string
+        public description: string,
+        public date: Date
     ){}
 }

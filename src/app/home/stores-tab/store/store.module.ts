@@ -9,6 +9,8 @@ import { StorePageRoutingModule } from './store-routing.module';
 import { StorePage } from './store.page';
 import { CalendarPage } from 'src/app/shared/pages/calendar/calendar.page';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { DealModalPageModule } from './deal-modal/deal-modal.module';
+import { DealModalPage } from './deal-modal/deal-modal.page';
 
 @NgModule({
   imports: [
@@ -16,9 +18,10 @@ import { SharedModule } from 'src/app/shared/shared.module';
     FormsModule,
     IonicModule,
     StorePageRoutingModule,
-    SharedModule
+    SharedModule,
+    DealModalPageModule
   ],
   declarations: [StorePage],
-  entryComponents: [CalendarPage]
+  entryComponents: [CalendarPage, DealModalPage]
 })
 export class StorePageModule {}
