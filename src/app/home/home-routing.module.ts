@@ -3,54 +3,44 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomePage } from './home.page';
 
 const routes: Routes = [
+  // {
+  //   path: '',
+  //   component: HomePage,
+
+  // },
+
   {
     path: 'tabs',
     component: HomePage,
     children: [
       {
-        path: "stores-tab",
-        loadChildren: () => import('./stores-tab/stores-tab.module').then( m => m.StoresTabPageModule)
+        path: 'home-choices',
+        loadChildren: () => import('./home-choices/home-choices.module').then( m => m.HomeChoicesPageModule)
       },
       {
         path: "reservations-tab",
-        loadChildren: () => import('./reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule)
+        loadChildren: () => import('../generic-tabs/reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule)
       },
       {
         path: "profile-tab",
-        loadChildren: () => import('./profile-tab/profile-tab.module').then( m => m.ProfileTabPageModule)
+        loadChildren: () => import('../generic-tabs/profile-tab/profile-tab.module').then( m => m.ProfileTabPageModule)
       },
       {
         path: "notifications-tab",
-        loadChildren: () => import('./notifications-tab/notifications-tab.module').then( m => m.NotificationsTabPageModule)
+        loadChildren: () => import('../generic-tabs/notifications-tab/notifications-tab.module').then( m => m.NotificationsTabPageModule)
       },
       {
         path: '',
-        redirectTo: '/home/tabs/stores-tab',
+        redirectTo: 'tabs/home-choices',
         pathMatch: 'full'
-      }, 
-      {
-        path: '**',
-        redirectTo: '/home/tabs/stores-tab',
       }
     ]
-  },
-
-  {
-    path: 'stores-tab/store/:storeId',
-    loadChildren: () => import('./stores-tab/store/store.module').then( m => m.StorePageModule)
-  },
-  {
-    path: '',
-    redirectTo: '/home/tabs/stores-tab',
-    pathMatch: 'full'
-  },
-  {
-    path: '**',
-    redirectTo: '/home/tabs/stores-tab'
-  },
-
-
-
+},
+{
+  path: '',
+  redirectTo: 'tabs/home-choices',
+  pathMatch: 'full'
+}
 
 ];
 

@@ -1,6 +1,6 @@
-import { Component, OnInit, OnDestroy, Renderer2 } from '@angular/core';
+import { Component, OnInit, OnDestroy, Renderer2, ViewChild } from '@angular/core';
 
-import { Platform } from '@ionic/angular';
+import { IonTabButton, NavController, Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { Plugins, Capacitor } from '@capacitor/core';
@@ -21,11 +21,11 @@ export class AppComponent implements OnInit, OnDestroy {
     private statusBar: StatusBar,
     private storage: StorageService,
     private renderer: Renderer2,
+    private navCtrl: NavController
   ) {
     this.initializeApp();
   }
-
-  hide: boolean = false;
+  
   darkmode: boolean = false;
   language: string = 'Αλλαγή σε Αγγλικά' 
 
@@ -87,4 +87,5 @@ export class AppComponent implements OnInit, OnDestroy {
       this.language = 'Αλλαγή σε Αγγλικά'
     }
   }
+
 }

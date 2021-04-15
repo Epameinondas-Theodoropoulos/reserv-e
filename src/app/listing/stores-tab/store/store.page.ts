@@ -5,8 +5,6 @@ import { switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { Store } from 'src/app/shared/models/store.model';
 import { StoresService } from 'src/app/shared/services/stores.service';
-// import { CalendarModal, CalendarModalOptions } from 'ion2-calendar';
-import { CalendarPage } from 'src/app/shared/pages/calendar/calendar.page';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { DealModalPage } from './deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
@@ -78,7 +76,7 @@ export class StorePage implements OnInit {
     this.route.paramMap.subscribe({
       next: (paramMap) => {
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/home");
+          this.navCtrl.navigateBack("/listing");
           return;
         }
 
@@ -100,9 +98,6 @@ export class StorePage implements OnInit {
   
       this.storeService.fetchStore( Number(paramMap.get("storeId"))).subscribe(storeDetails => {
         this.storeDetails = storeDetails;
-        // storeDetails.parties_lives.forEach(party => {
-        //   storeDetails.informations.weeklySchedule
-        // })
         this.isLoading = false;
 
         this.averageRatings = 0;
@@ -191,34 +186,48 @@ export class StorePage implements OnInit {
     this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
 
     this.content.getScrollElement().then(elem => {
-      let deviceHeight = window.screen.height; // device height
-      let contentHeight = elem.clientHeight; //IonContent height
-      let deviceTopStartIonContent  = deviceHeight-contentHeight;  // the height between device top and the start of IonContent
       
-      if(elem.offsetTop < 0) {
-        this.currentHeaderHeight = (3*(deviceTopStartIonContent  - elem.offsetTop)) 
-        console.log('(3*(' + deviceTopStartIonContent  +'-' + elem.offsetTop + ') = headerHeight: ' + this.currentHeaderHeight +'px')
-      } else {
-        if(deviceTopStartIonContent  > 80) {
-          this.currentHeaderHeight = ((2*deviceTopStartIonContent ) + elem.offsetTop)
-          console.log('2*' + deviceTopStartIonContent  +'+' + elem.offsetTop + ' = headerHeight: ' + this.currentHeaderHeight +'px')
+      this.storage.get('tabBarHeight').then(tabBarHeight => {
+
+        let deviceHeight:number = window.screen.height; // device height
+        let contentHeight:number = elem.clientHeight; //IonContent height
+        if(tabBarHeight) {
+          contentHeight = contentHeight+tabBarHeight;
+        }
+
+        let deviceTopStartIonContent  = deviceHeight-(contentHeight);  // the height between device top and the start of IonContent
+
+        if(elem.offsetTop < 0) {
+          this.currentHeaderHeight = (3*(deviceTopStartIonContent  - elem.offsetTop)) 
+          console.log('(3*(' + deviceTopStartIonContent  +'-' + elem.offsetTop + ') = headerHeight: ' + this.currentHeaderHeight +'px')
         } else {
-          this.currentHeaderHeight = ((3*deviceTopStartIonContent ) + elem.offsetTop)
-          console.log('3*' + deviceTopStartIonContent  +'+' + elem.offsetTop + ' = headerHeight: ' + this.currentHeaderHeight +'px')
+          if(deviceTopStartIonContent  > 80) {
+            this.currentHeaderHeight = ((2*deviceTopStartIonContent ) + elem.offsetTop)
+            console.log('2*' + deviceTopStartIonContent  +'+' + elem.offsetTop + ' = headerHeight: ' + this.currentHeaderHeight +'px')
+          } else {
+            this.currentHeaderHeight = ((3*deviceTopStartIonContent ) + elem.offsetTop)
+            console.log('3*' + deviceTopStartIonContent  +'+' + elem.offsetTop + ' = headerHeight: ' + this.currentHeaderHeight +'px')
+          }
+          
+          
+        }
+  
+        
+        
+        if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
+          this.renderer2.setStyle(this.header.el, 'transition', '0.4s ease-in-out');
+        } else {
+          console.log('tablet - ipad')
         }
         
-        
-      }
-      
-      if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
-        this.renderer2.setStyle(this.header.el, 'transition', '0.4s ease-in-out');
-      } else {
-        console.log('tablet - ipad')
-      }
-      
-      this.renderer2.setStyle(this.header.el, 'height', this.currentHeaderHeight +'px');
-      this.renderer2.setStyle(this.toolbarButton1.el, 'height', this.originalHeaderHeight +'px');
-      this.renderer2.setStyle(this.toolbarButton2.el, 'height', this.originalHeaderHeight +'px');
+        this.renderer2.setStyle(this.header.el, 'height', this.currentHeaderHeight +'px');
+        this.renderer2.setStyle(this.toolbarButton1.el, 'height', this.originalHeaderHeight +'px');
+        this.renderer2.setStyle(this.toolbarButton2.el, 'height', this.originalHeaderHeight +'px');
+
+      });
+
+
+
     })
   }
 
@@ -269,6 +278,5 @@ export class StorePage implements OnInit {
     this.findDay = this.days.find(day => day.id === scheduleDay)
     return this.findDay;
   }
-
 
 }

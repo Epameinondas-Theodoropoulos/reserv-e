@@ -351,7 +351,7 @@ export class StoresService {
                     day: '4',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        timiBoukaliou: 81,
                         atoma: 4
                     },
                     deals: [                

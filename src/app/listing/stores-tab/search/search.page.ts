@@ -31,7 +31,7 @@ export class SearchPage implements OnInit, OnDestroy {
   clear: boolean = false;
   storeType: string;
   storesScheduling = [];
-  filteredFlag: string[];
+  filteredFlag: boolean;
   searchAllStoresSubscription: Subscription;
   recentSearchSubscription: Subscription;
   searchWithLettersSubscription: Subscription;
@@ -44,7 +44,7 @@ export class SearchPage implements OnInit, OnDestroy {
     this.recentSearches = [];
     this.protaseis = [];
     this.allStores = [];
-    this.filteredFlag = [];
+    this.filteredFlag = false;
     
     this.storage.get('currentDay').then(currentDay => {
       if(currentDay) {
@@ -145,7 +145,6 @@ export class SearchPage implements OnInit, OnDestroy {
 
       this.allStores.forEach(store => {
         let scedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-        debugger;
         if(scedule) {
           this.storesScheduling.push(scedule)
         } else {

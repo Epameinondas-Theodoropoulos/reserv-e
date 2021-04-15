@@ -20,10 +20,10 @@ const routes: Routes = [
     path: 'search',
     loadChildren: () => import('./search/search.module').then( m => m.SearchPageModule)
   },
-  // {
-  //   path: 'store/:storeId',
-  //   loadChildren: () => import('./store/store.module').then( m => m.StorePageModule)
-  // }
+  {
+    path: 'store/:storeId',
+    loadChildren: () => import('./store/store.module').then( m => m.StorePageModule)
+  }
 ];
 
 @NgModule({

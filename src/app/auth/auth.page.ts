@@ -26,100 +26,14 @@ import {enterModalAnimation as enterAnimation}  from '../shared/animation';
   selector: "app-auth",
   templateUrl: "./auth.page.html",
   styleUrls: ["./auth.page.scss"],
-  /*animations: [
-    trigger("divState", [
-      //theloume na exoume dyo state kai theloume na exoume animation anamesa se auta ta 2 state
-      // kai ayto einai simantiko. Metavaineiw apo to ena state sto allo
-      // Sto prwto argument pername to onoma tou state
-      // STo deutero argumnet to style tou state autou
-      state(
-        "normal",
-        style({
-          "background-color": "red",
-          transform: "translateX(0)" //exei thn default thesi tou kai den metakineitai pouthena apo aristera or dexia
-        })
-      ),
-      state(
-        "highlighted",
-        style({
-          "background-color": "blue",
-          transform: "translateX(100px)" //to pame 100pixel dexia
-        })
-      ),
-      //mas epitrepei na perigrapsoume pws tha einai to transition apo to ena state sto allo
-      // San prwto argument pairnei to arxiko state  me ena velos pou deixnei sto allo state pou paei
-      // Sto deutero leme to animation.
-      // Me to poion aplo tropo, vazoume ena noumero kai leme posa millseconds tha parei
-      transition("normal <=> highlighted", animate(300))
-      // transition('highlighted => normal',animate(800))
-      // anti na to grpasoume deuterh fora , gia to IDIO timimeng apla bazoume velos kai sta dyo
-      // gia na deixnei thn metavash kai sta 2
-    ]),
-
-    //theloume na doume ti tha kanei kata thn diarkeia ths metavaseis.Na valoume ena allo animation
-    // se auto to shmeio tou xronou . Opote ftiaxnoume ena kainourgio div kai vazoume to state mas
-    trigger("wildState", [
-      state(
-        "normal",
-        style({
-          "background-color": "red",
-          transform: "translateX(0) scale(1)", //to scale einai gia na exei to kanoniko megethos
-          borderRadius: 0
-        })
-      ),
-      state(
-        "highlighted",
-        style({
-          "background-color": "blue",
-          transform: "translateX(100px) scale(1)",
-          borderRadius: 0
-        })
-      ),
-      state(
-        "shrunken",
-        style({
-          "background-color": "green",
-          transform: "translateX(0px) scale(0.5)",
-          borderRadius: 0
-        })
-      ),
-      transition("normal => highlighted", animate(300)),
-      transition("highlighted => normal", animate(800)),
-      // me to asteraki leme oti : Apo kai pros opoiodipote state tha efarmoseis ayto to animation
-      // dhladh na ginei to prasino tetragwnaki
-      //edw orizoume ena style kata thn diarkeia tou animation
-      //  transition('shrunken <=> *',animate(500, style({
-      //     borderRadius: '50px'
-      //       })
-      //     )
-      //  ),
-      //des thn diafora apo ayto to sto comment me to auto twra pio katw. Exei sxesh me thn topothetisi tou style
-      transition("shrunken <=> *", [
-        //vlepoume katheuian allagi na ginetia porotkali
-        style({
-          "background-color": "orange"
-        }),
-        //tha parei ena deuteropleto mexri na ginei kylos gia ta border
-        animate(
-          1000,
-          style({
-            borderRadius: "50px"
-          })
-        ),
-        //ekteleitai afou exoun allazei ta border. kai apo orange ginetai prasino tetragwnaki
-        //me metavasi misou deuterolpetoy kai phgaine sto state pou patithike na paei
-        animate(500)
-      ])
-    ])
-  ]*/
 })
-export class AuthPage implements OnInit, AfterViewInit {
+export class AuthPage implements OnInit {
   isLoading = false;
   isLogin = true;
   action: any;
   addre: string;
   address: string[];
-  perioxi: string = 'Θεσσαλονίκη';
+  perioxi: string = 'Αθήνα';
   open: boolean;
   @ViewChild('clubs') clubs;
   @ViewChild('mpouzoukia') mpouzoukia;
@@ -145,57 +59,7 @@ export class AuthPage implements OnInit, AfterViewInit {
   ) {}
 
   ngOnInit() {
-    this.open = false;
-    // this.locationService.getCurrentCoordinates(); // Pairnei tis sintetagmenes kai thn perioxi pou einai kapoios
-    this.locationService.addr().subscribe(perioxi => {
-      // latitude: 37.422017
-      // longitude: -122.0840703
-      // countryCode: "US"
-      // countryName: "United States"
-      // postalCode: "94043"
-      // administrativeArea: "California"
-      // subAdministrativeArea: "Santa Clara County"
-      // locality: "Mountain View"
-      // subLocality: ""
-      // thoroughfare: "Amphitheatre Parkway"
-      // subThoroughfare: "1600"
-      // areasOfInterest: Array(1)
-      //   0: "1600"
 
-      // latitude: 38.0270498
-      // longitude: 23.6974923
-      // countryCode: "GR"
-      // countryName: "Greece"
-      // postalCode: "131 21"
-      // administrativeArea: ""
-      // subAdministrativeArea: ""
-      // locality: "Ilion"
-      // subLocality: ""
-      // thoroughfare: "Thivon"
-      // subThoroughfare: "457"
-      // areasOfInterest: Array(1)
-      //   0: "457"  
-
-      // latitude: 38.042057199999995
-      // longitude: 23.6849554
-      // countryCode: "GR"
-      // countryName: "Greece"
-      // postalCode: "132 31"
-      // administrativeArea: ""
-      // subAdministrativeArea: ""
-      // locality: "Petroupoli"
-      // subLocality: ""
-      // thoroughfare: "25is Martiou"
-      // subThoroughfare: "87"
-      // areasOfInterest: Array(1)
-      //   0: "87" 
-
-      debugger;
-      this.perioxi = perioxi;
-      this.storage.set('map_perioxi', this.perioxi);
-      // this.addre = addr;
-      // this.address = Object.keys(addr);
-    })
 
     //Tha prepei na kanei authenticate me to pou mpainei sthn selida 
     // etsi wste na mporei na dei kateutheian thn anazitisi 
@@ -205,72 +69,6 @@ export class AuthPage implements OnInit, AfterViewInit {
 ionViewWillEnter() {
 // debugger;
 }
-
-
-changeTheme(event) {
-  if(event.detail.checked){
-    this.renderer.setAttribute(document.body, 'data-theme', 'dark')
-  }
-  else{
-    this.renderer.setAttribute(document.body, 'data-theme', 'light')
-  }
-}
-
-
-ngAfterViewInit() {
-  this.renderer.setAttribute(this.clubs.el, 'style', 'background-image: url('+ this.clubsimg +')')
-  this.renderer.setAttribute(this.mpouzoukia.el, 'style', 'background-image: url('+ this.mpouzoukiaimg +')')
-  this.renderer.setAttribute(this.rakadika.el, 'style', 'background-image: url('+ this.rakadikaimg +')')
-  console.log(this.mpouzoukia.el)
-
-}
-
-  
-perioxes(){
-    this.modalCtrl.create({
-      component: ModalPerioxesPage,
-      componentProps: {
-        map_perioxi: this.perioxi
-      },
-      showBackdrop: true,
-      keyboardClose: true
-    })
-    .then((modalEl: HTMLIonModalElement) => {
-      modalEl.onWillDismiss().then((data) => {
-        this.open = false;
-        if(data.data) {
-          if(data.data.perioxiData) {
-            this.perioxi = data.data.perioxiData.perioxi;
-            //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
-          }
-        } else {
-          debugger;
-          this.storage.get('map_perioxi').then(map_perioxi => {
-            this.perioxi = map_perioxi;
-          })
-        }
-      })
-      modalEl.present();
-    })
-
-  }
-
-
-  navigateHome(storeType: string) {
-    // let navigationExtras: NavigationExtras = {
-    //   state: {
-    //   }
-    // };
-    // this.router.navigate(['/home'], navigationExtras)
-
-    this.storage.set('storeType', storeType);
-    this.storage.set('map_perioxi', this.perioxi) // pros to paron to exw edw gia na douleuei
-    let navigationOptions: NavigationOptions = {
-      state: {
-      }
-    };
-    this.navCtrl.navigateForward('/home/tabs/stores', navigationOptions);
-  }
 
   onSubmit(form: NgForm) {
     // debugger;
@@ -371,35 +169,6 @@ perioxes(){
   onSwitchAuthMode() {
     this.isLogin = !this.isLogin;
   }
+
   loader = true;
-  goProfile() {
-    this.navCtrl.navigateForward('/myprofile', {animationDirection: 'forward'});
-  }
-
-  //terma xehoristo apo to animation. Vazeis oti theleis esy .
-  //Alla tha to xrisimopoiohsoume mesa sto trigger gia tiw diaforetikes times pou mporei na parei
-  state = "normal";
-  wildState = "normal";
-
-  onAnimate() {
-    this.state == "normal"
-      ? (this.state = "highlighted")
-      : (this.state = "normal");
-
-    this.wildState == "normal"
-      ? (this.wildState = "highlighted")
-      : (this.wildState = "normal");
-  }
-
-  onShrink() {
-    this.wildState = "shrunken";
-  }
-
-  animationStarted(event) {
-    console.log("Started");
-  }
-
-  animationEnded(event) {
-    console.log("Ended");
-  }
 }

@@ -1,0 +1,58 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+import { ListingPage } from './listing.page';
+
+const routes: Routes = [
+  {
+    path: 'tabs',
+    component: ListingPage,
+    children: [
+      {
+        path: "stores-tab",
+        loadChildren: () => import('./stores-tab/stores-tab.module').then( m => m.StoresTabPageModule)
+      },
+      {
+        path: "reservations-tab",
+        loadChildren: () => import('../generic-tabs/reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule)
+      },
+      {
+        path: "profile-tab",
+        loadChildren: () => import('../generic-tabs/profile-tab/profile-tab.module').then( m => m.ProfileTabPageModule)
+      },
+      {
+        path: "notifications-tab",
+        loadChildren: () => import('../generic-tabs/notifications-tab/notifications-tab.module').then( m => m.NotificationsTabPageModule)
+      },
+      {
+        path: '',
+        redirectTo: 'tabs/stores-tab',
+        pathMatch: 'full'
+      }, 
+      {
+        path: '**',
+        redirectTo: 'tabs/stores-tab',
+      }
+    ]
+  },
+  //gia na fygei to tab me ton tropo pou to exoume twra
+  // {
+  //   path: 'stores-tab/store/:storeId',
+  //   loadChildren: () => import('./stores-tab/store/store.module').then( m => m.StorePageModule)
+  // },
+  {
+    path: '',
+    redirectTo: 'tabs/stores-tab',
+    pathMatch: 'full'
+  },
+  {
+    path: '**',
+    redirectTo: 'tabs/stores-tab'
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+})
+export class ListingPageRoutingModule {}

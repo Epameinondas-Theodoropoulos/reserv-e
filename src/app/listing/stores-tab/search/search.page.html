@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-			<ion-back-button defaultHref="/home" [routerAnimation]="leavingAnimation" mode="md"></ion-back-button>
+			<ion-back-button defaultHref="/listing" [routerAnimation]="leavingAnimation" mode="md" icon="close"></ion-back-button>
 		</ion-buttons>
     <ion-searchbar #bar mode="md" (ionFocus)="onFocus($event)" (ionClear)="onClear()" (ionInput)="searchingFirsts($event)" searchIcon="''" inputmode="search" debounce="500" placeholder="Αναζητήστε club"></ion-searchbar>
   </ion-toolbar>

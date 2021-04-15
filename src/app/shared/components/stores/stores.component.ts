@@ -85,8 +85,8 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
       animation: enter_leavingAnimation
     }
 
-    // this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
-    this.navCtrl.navigateForward(['/', 'home', 'stores-tab', 'store', store.id], animations);
+    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
+    // this.navCtrl.navigateForward(['/', 'listing', 'stores-tab', 'store', store.id], animations);
 
   }
 

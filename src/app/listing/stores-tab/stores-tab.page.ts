@@ -160,7 +160,7 @@ export class StoresTabPage implements OnInit {
 
 
   ngOnInit() {
-    console.log("Home on int")
+    console.log("StoreTab on int")
     this.stores = [];
     this.storesFiltered = [];
     this.classifiStores = [];
@@ -220,18 +220,18 @@ export class StoresTabPage implements OnInit {
 
 
   ionViewDidEnter() {
-    console.log('Home DidEnter')
+    console.log('StoreTab DidEnter')
     
   }
 
   ionViewDidLoad() {
-    console.log("Home Did load")
+    console.log("StoreTab Did load")
 
     // Fired only when a view is stored in memory. This event is NOT fired on entering a view that is already cached. It’s a nice place for init related tasks.
   }
 
   ionViewWillEnter() {
-    console.log("Home will enter")
+    console.log("StoreTab will enter")
 
     this.storage.remove('filtersData');
     this.storage.remove('perioxiData');
@@ -273,7 +273,7 @@ export class StoresTabPage implements OnInit {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation
     }
-    this.navCtrl.navigateForward('/home/tabs/stores-tab/search', animations);
+    this.navCtrl.navigateForward('/listing/tabs/stores-tab/search', animations);
   }
 
   perioxes(){
@@ -369,13 +369,12 @@ export class StoresTabPage implements OnInit {
   filterProcessing(filterData) {
     const data = filterData.data;
     this.storeLoading = true;
-    //let myTabs = this.elementRef.nativeElement.querySelector("#storesTab");
     if(data && data.numOfFilters > 0) {
-     // myTabs.style.top = '41px'; // gia na einai katw apo ta filtra
       this.numOfFilters = data.numOfFilters;
       this.filtersNames = [];
       
       if( data.musicFilters.length > 0) {
+        this.filterStoresScheduling = [];
         this.storesFiltered = this.stores.filter(store => data.musicFilters.some( music => store.musicType.includes(music)));
         data.musicFilters.forEach(music => {
           this.filtersNames.push({label: 'musicFilters', filter: music});
@@ -501,7 +500,6 @@ export class StoresTabPage implements OnInit {
       this.storesFiltered = [];
       this.classifiStores = [];
       this.filterStoresScheduling = [];
-     // myTabs.style.top = '0px'; // gia na epanerxetai sthn kanoniki tou thesi
     }
   }
 
