@@ -1,0 +1,53 @@
+<ion-header  mode="md" *ngIf="!isLoading">
+  <ion-toolbar  color="primary">
+    <ion-buttons  slot="start" mode="md">
+			<ion-back-button [defaultHref]="'/listing/tabs/stores-tab/store/'+ storeDetails.id" mode="md" (click)="deleteStoreDetails()"></ion-back-button>
+		</ion-buttons>
+    <ion-title> {{storeDetails.name}} </ion-title>
+    <ion-title slot="end" *ngIf="schedule"> {{schedule.minimumReservation.timiBoukaliou}}€/{{schedule.minimumReservation.atoma}} άτομα </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="!isLoading">
+  <ion-list lines="none">
+    <ion-item class="counters"> 
+      <ion-icon slot="start" name="people-circle"></ion-icon>
+      <ion-label>Άτομα</ion-label>
+      <div class="counter" slot="end">
+        <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
+          <ion-icon slot="icon-only" size="large"   name="remove-circle-outline" ></ion-icon>
+        </ion-button>
+        
+        <ion-label>{{peopleNum}}</ion-label>
+
+        <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
+          <ion-icon slot="icon-only" size="large" name="add-circle-outline" ></ion-icon>
+        </ion-button>
+        
+      </div>
+    </ion-item>
+
+    <ion-item *ngIf="storeType !== 'rakadika'" class="counters">
+      <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
+      <ion-label>Μπουκάλια</ion-label>
+      <div class="counter" slot="end">
+        <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusBottle')">
+          <ion-icon slot="icon-only" size="large"   name="remove-circle-outline" ></ion-icon>
+        </ion-button>
+
+        <ion-label>{{bottlesNum}}</ion-label>
+
+        <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusBottle')">
+          <ion-icon slot="icon-only" size="large" name="add-circle-outline" ></ion-icon>
+        </ion-button>
+
+      </div>
+    </ion-item>
+
+    <ion-item lines="full">  
+      <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
+    </ion-item>
+  
+  </ion-list>
+</ion-content>

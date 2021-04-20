@@ -1,8 +1,8 @@
 <!-- class="baseTransition" [ngClass]="{ 'height0': toolbarAnimation < screenInThree , 'height1': toolbarAnimation >= screenInThree}" -->
-<ion-header #header  mode="md">
+<ion-header #header  mode="md" *ngIf="!isLoading">
   <ion-toolbar  #toolbar class="toolbar-background" >
     <ion-buttons  slot="start" mode="md">
-			<ion-back-button defaultHref="/listing/tabs/stores-tab" mode="md"></ion-back-button>
+			<ion-back-button defaultHref="/listing/tabs/stores-tab" mode="md" (click)="deleteTabHeight()"></ion-back-button>
 		</ion-buttons>
     <ion-title *ngIf="showTitle" slot="start" >
       {{storeDetails.name}}
@@ -22,9 +22,10 @@
 <ion-content [scrollEvents]="true"  fullscreen="true"
 (ionScrollStart)="logScrollStart($event)"
 (ionScroll)="logScrolling($event)"
-(ionScrollEnd)="logScrollEnd($event)">
+(ionScrollEnd)="logScrollEnd($event)"
+*ngIf="!isLoading">
 
-  <div *ngIf="!isLoading">
+  <div >
     <ion-list lines="none">
 
       <ion-item >

@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title *ngIf="party"> {{findDay.value}}: {{party.description}} </ion-title>
-    <ion-title *ngIf="!party" > Οι προσφορές της {{findDay.value}}ς </ion-title>
+    <ion-title *ngIf="partiesLives"> {{findDay.value}}: {{partiesLives.description}} </ion-title>
+    <ion-title *ngIf="!partiesLives" > Οι προσφορές της {{findDay.value}}ς </ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="close()">
         <ion-icon name="close-circle-outline" ></ion-icon>      

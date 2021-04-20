@@ -5,7 +5,8 @@ import { enter_leavingAnimation } from '../../animation';
 import { MinimumReservation } from '../../models/minimumReservation.model';
 import { Schedule } from '../../models/schedule.model';
 import { Store } from '../../models/store.model';
-import { StoresService } from '../../services/stores.service';
+import { StorageService } from '../../services/storage.service';
+import { Days, StoresService } from '../../services/stores.service';
 
 @Component({
   selector: 'app-stores',
@@ -21,16 +22,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   @Input('currentDay') currentDay: string;
   @Input('filteredFlag') filteredFlag: boolean;
 
-  days = [
-    {id: '0', value: 'Κυριακή', number: 0},
-    {id: '1', value:'Δευτέρα', number: 1},
-    {id: '2', value:'Τρίτη', number: 2},
-    {id: '3', value:'Τετάρτη', number: 3},
-    {id: '4', value:'Πέμπτη', number: 4},
-    {id: '5', value:'Παρασκευή', number: 5},
-    {id: '6', value:'Σάββατο', number: 6},
-    
-  ]; 
+  days: Days[] = [] ;
   
   stores: Store[];
   isLoading: boolean = false;
@@ -40,11 +32,13 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   constructor(
     private storesService: StoresService,
-    private navCtrl: NavController 
+    private navCtrl: NavController,
+    private storage: StorageService 
   ) { }
 
   ngOnInit() {
     console.log('Stores Oninit')
+    this.days = this.storesService.days;
     console.log(this.storesScheduling)
 
   }
@@ -79,15 +73,15 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   }
 
-  onClickStore(store: Store) {
+  onClickStore(store: Store, index: number) {
     console.log("clicked store");
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation
     }
 
-    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
-    // this.navCtrl.navigateForward(['/', 'listing', 'stores-tab', 'store', store.id], animations);
+    // this.storage.set('storeSchedule', this.storesScheduling[index]);
 
+    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
   }
 
   //   // fortwnei siga siga to infinitive scroll

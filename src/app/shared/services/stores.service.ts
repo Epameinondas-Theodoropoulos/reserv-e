@@ -4,9 +4,25 @@ import { delay, map, tap } from "rxjs/operators";
 import { Schedule } from "../models/schedule.model";
 import { Store } from "../models/store.model";
 
+export interface Days {
+    id: string, 
+    value: string, 
+    number: number
+}
+
 @Injectable({ providedIn: "root" })
 export class StoresService {
 
+days:Days[] = [
+        {id: '0', value: 'Κυριακή', number: 0},
+        {id: '1', value:'Δευτέρα', number: 1},
+        {id: '2', value:'Τρίτη', number: 2},
+        {id: '3', value:'Τετάρτη', number: 3},
+        {id: '4', value:'Πέμπτη', number: 4},
+        {id: '5', value:'Παρασκευή', number: 5},
+        {id: '6', value:'Σάββατο', number: 6},
+        
+      ]; 
     
     stores: Store[] = [
         {
@@ -110,7 +126,7 @@ export class StoresService {
                     day: '4',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 60,
+                        timiBoukaliou: 62,
                         atoma: 6
                     },
                     parties_lives:                 {

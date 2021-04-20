@@ -1,6 +1,6 @@
 import { Deals } from "./deals.model";
 import { MinimumReservation } from "./minimumReservation.model";
-import { Parties } from "./parties.model";
+import { PartiesLives } from "./parties.model";
 
 export class Schedule {
     constructor(
@@ -8,6 +8,6 @@ export class Schedule {
         public hours: string,
         public minimumReservation: MinimumReservation,
         public deals?: Deals[],
-        public parties_lives?: Parties,
+        public parties_lives?: PartiesLives,
     ){}
 }

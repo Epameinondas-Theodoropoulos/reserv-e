@@ -1,9 +1,4 @@
-import { CancelSchedule } from "./cancelSchedule.model";
-import { Deals } from "./deals.model";
 import { Informations } from "./informations.model";
-import { MinimumReservation } from "./minimumReservation.model";
-import { Offers } from "./offers.model";
-import { Parties } from "./parties.model";
 import { Ratings } from "./ratings.model";
 import { Schedule } from "./schedule.model";
 

@@ -49,8 +49,8 @@ export class ListingPage implements OnInit {
     .subscribe(e => {
       // console.log(e)
       console.log('Listing NavigationEnd'+this.previous)
-      this.storage.remove('tabBarHeight');
       
+      // debugger;
       const url: string = e['url'];
       if(url.includes('stores-tab/store/') || url === '/auth' ) {
         this.showTabs = false;

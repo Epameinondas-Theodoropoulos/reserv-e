@@ -9,7 +9,7 @@ import { AnimationOptions, NavigationOptions } from '@ionic/angular/providers/na
 // import { DetailsPage } from '../details/details.page';
 import { ModalPerioxesPage } from '../../shared/pages/modal-perioxes/modal-perioxes.page';
 import { enter_leavingAnimation } from '../../shared/animation';
-import { StoresService } from '../../shared/services/stores.service';
+import { Days, StoresService } from '../../shared/services/stores.service';
 import { Store } from '../../shared/models/store.model';
 import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
@@ -62,16 +62,7 @@ export class StoresTabPage implements OnInit {
   @ViewChild('tab1') tab1 : IonTabButton;
   storesScheduling = [];
   filterStoresScheduling = [];
-  days = [
-    {id: '0', value: 'Κυριακή', number: 0},
-    {id: '1', value:'Δευτέρα', number: 1},
-    {id: '2', value:'Τρίτη', number: 2},
-    {id: '3', value:'Τετάρτη', number: 3},
-    {id: '4', value:'Πέμπτη', number: 4},
-    {id: '5', value:'Παρασκευή', number: 5},
-    {id: '6', value:'Σάββατο', number: 6},
-    
-  ]; 
+  days: Days[] = [];
   currentDay: string;
   filteredFlag: boolean;
 
@@ -161,6 +152,7 @@ export class StoresTabPage implements OnInit {
 
   ngOnInit() {
     console.log("StoreTab on int")
+    this.days = this.storesService.days;
     this.stores = [];
     this.storesFiltered = [];
     this.classifiStores = [];

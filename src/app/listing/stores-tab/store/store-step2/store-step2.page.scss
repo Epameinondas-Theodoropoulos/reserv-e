@@ -1,0 +1,42 @@
+ion-list {
+    ion-item {
+        margin-top: 10px;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+.counters {
+
+    --border-width: 2px;
+    --border-color: #aa93c1;
+    
+    .wine-icon {
+        font-size: 1.5em;
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+
+    .counter {
+        display: flex;
+        --ripple-color: rgb(199, 154, 241);
+
+        ion-label {
+            align-self: center;
+        }
+    }
+
+    .native::part(native) {
+        padding-left: 0;
+    }
+    
+    .titlos {
+        margin-top: 10px;
+        // --background: rgb(215, 215, 255);
+        padding-left: 14px;
+        padding-right: 14px;
+    
+        
+    }
+}
+

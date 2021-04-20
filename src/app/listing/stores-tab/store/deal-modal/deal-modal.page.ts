@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { Deals } from 'src/app/shared/models/deals.model';
-import { Parties } from 'src/app/shared/models/parties.model';
+import { PartiesLives } from 'src/app/shared/models/parties.model';
 
 @Component({
   selector: 'app-deal-modal',
@@ -11,7 +11,7 @@ import { Parties } from 'src/app/shared/models/parties.model';
 export class DealModalPage implements OnInit {
 
   @Input() deals: Deals[];
-  @Input() party: Parties;
+  @Input() partiesLives: PartiesLives;
   @Input() findDay;
   viewEntered: boolean = false;
 
@@ -26,7 +26,7 @@ export class DealModalPage implements OnInit {
   constructor(private modalCtrl: ModalController ) { }
 
   ngOnInit() {
-    console.log(this.party)
+    console.log(this.partiesLives)
   }
 
   close() {

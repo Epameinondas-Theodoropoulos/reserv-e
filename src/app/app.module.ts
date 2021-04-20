@@ -13,11 +13,14 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 // import { NativePageTransitions } from '@ionic-native/native-page-transitions/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { NativeGeocoder } from '@ionic-native/native-geocoder/ngx';
+import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { fas } from '@fortawesome/free-solid-svg-icons';
+import { far } from '@fortawesome/free-regular-svg-icons';
 
 @NgModule({
   declarations: [AppComponent, ],
   entryComponents: [],
-  imports: [ HttpClientModule, BrowserAnimationsModule, BrowserModule, IonicModule.forRoot(), AppRoutingModule,],
+  imports: [ HttpClientModule, BrowserAnimationsModule, BrowserModule, IonicModule.forRoot(), FontAwesomeModule, AppRoutingModule,],
   providers: [
     StatusBar,
     SplashScreen,
@@ -28,4 +31,8 @@ import { NativeGeocoder } from '@ionic-native/native-geocoder/ngx';
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule {}
+export class AppModule {
+  constructor(library: FaIconLibrary) {
+    library.addIconPacks(fas, far);
+  }
+}

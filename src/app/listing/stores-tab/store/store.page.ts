@@ -4,11 +4,13 @@ import { IonContent, IonToolbar, ModalController, NavController, Platform } from
 import { switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { Store } from 'src/app/shared/models/store.model';
-import { StoresService } from 'src/app/shared/services/stores.service';
+import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { DealModalPage } from './deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
-import { Parties } from 'src/app/shared/models/parties.model';
+import { PartiesLives } from 'src/app/shared/models/parties.model';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { enter_leavingAnimation } from 'src/app/shared/animation';
 
 
 @Component({
@@ -36,7 +38,8 @@ export class StorePage implements OnInit {
   findDay;
   screenInFour: number = 1;
   originalHeaderHeight: number;
-  parties_livesBooleanArr = []
+  parties_livesBooleanArr = [];
+  storeId: string;
 
   @ViewChild("header") header;
   @ViewChild("toolbar") toolbar;
@@ -45,17 +48,8 @@ export class StorePage implements OnInit {
   @ViewChild("toolbarButton2") toolbarButton2;
   @ViewChild(IonContent) content: IonContent;
 
-  //id 0 = Sun , 1 = Mon etc.
-  days = [
-    {id: '0', value: 'Κυριακή'},
-    {id: '1', value:'Δευτέρα'},
-    {id: '2', value:'Τρίτη'},
-    {id: '3', value:'Τετάρτη'},
-    {id: '4', value:'Πέμπτη'},
-    {id: '5', value:'Παρασκευή'},
-    {id: '6', value:'Σάββατο'},
-    
-  ]; 
+
+  days: Days[] = [];
 
   constructor(    
     private route: ActivatedRoute,
@@ -69,7 +63,7 @@ export class StorePage implements OnInit {
 
   ngOnInit() {
 
-    
+    this.days = this.storeService.days;
     this.storage.get('storeType').then((storeType) => {
       this.storeType = storeType;
     });
@@ -79,6 +73,8 @@ export class StorePage implements OnInit {
           this.navCtrl.navigateBack("/listing");
           return;
         }
+        
+        this.storeId = paramMap.get("storeId");
 
         {
       //   this.authService.token
@@ -96,34 +92,39 @@ export class StorePage implements OnInit {
       // });
         }
   
+        this.isLoading = true;
+        debugger;
       this.storeService.fetchStore( Number(paramMap.get("storeId"))).subscribe(storeDetails => {
-        this.storeDetails = storeDetails;
-        this.isLoading = false;
-
-        this.averageRatings = 0;
-        if(storeDetails.ratings) {
-          storeDetails.ratings.forEach(rating => {
-            this.diaskedasi = 0;
-            this.exipiretisi = 0;
-            this.xwros = 0;
-            rating.stars.forEach(star => {
-              this.diaskedasi+=star.diskedasi;
-              this.exipiretisi+=star.exipiretisi;
-              this.xwros+=star.xwros;
+        if(storeDetails) {
+          this.storeDetails = storeDetails;
+          this.isLoading = false;
+  
+          this.averageRatings = 0;
+          if(storeDetails.ratings) {
+            storeDetails.ratings.forEach(rating => {
+              this.diaskedasi = 0;
+              this.exipiretisi = 0;
+              this.xwros = 0;
+              rating.stars.forEach(star => {
+                this.diaskedasi+=star.diskedasi;
+                this.exipiretisi+=star.exipiretisi;
+                this.xwros+=star.xwros;
+              });
+              let avgDias = this.diaskedasi/rating.stars.length;
+              let avgExi = this.exipiretisi/rating.stars.length;
+              let avgXwrs = this.xwros/rating.stars.length;
+              let avgRate = (avgDias+avgExi+avgXwrs)/3;
+              this.averageRatings+=avgRate;
+              // debugger;
             });
-            let avgDias = this.diaskedasi/rating.stars.length;
-            let avgExi = this.exipiretisi/rating.stars.length;
-            let avgXwrs = this.xwros/rating.stars.length;
-            let avgRate = (avgDias+avgExi+avgXwrs)/3;
-            this.averageRatings+=avgRate;
-            // debugger;
-          });
-          let strRating = this.averageRatings/storeDetails.ratings.length;
-          this.storesRating = strRating;
-        } else {
-          this.storesRating = 0;
+            let strRating = this.averageRatings/storeDetails.ratings.length;
+            this.storesRating = strRating;
+          } else {
+            this.storesRating = 0;
+          }
+          // debugger;
         }
-        // debugger;
+
       })
       },
       error: (err: any) => {
@@ -179,9 +180,10 @@ export class StorePage implements OnInit {
     let deviceHeight = window.screen.height;
     let devicePixelAspectRation = window.devicePixelRatio;
   
-    console.log('Width: ' + deviceWidth);
-    console.log('Height: ' + deviceHeight);
-    console.log('Pixel Aspect Ratio: ' + devicePixelAspectRation);
+    // console.log('Width: ' + deviceWidth);
+    // console.log('Height: ' + deviceHeight);
+    // console.log('Pixel Aspect Ratio: ' + devicePixelAspectRation);
+    
     this.originalHeaderHeight = this.header.el.offsetHeight; //to offsetheigt deixnei thn apostasi apo to apo panw antikeimeno. Edw pera apo thn arxi tiw siskeuis
     this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
 
@@ -192,10 +194,16 @@ export class StorePage implements OnInit {
         let deviceHeight:number = window.screen.height; // device height
         let contentHeight:number = elem.clientHeight; //IonContent height
         if(tabBarHeight) {
+          let old = contentHeight
           contentHeight = contentHeight+tabBarHeight;
+          console.log('contentHeight: ' + old + ' + tabBarHeight: ' + tabBarHeight + ' = ' + contentHeight);
+        } else {
+          console.log('contentHeight: ' + contentHeight );
         }
-
+        
         let deviceTopStartIonContent  = deviceHeight-(contentHeight);  // the height between device top and the start of IonContent
+        console.log('deviceTopStartIonContent: ' + deviceTopStartIonContent);
+        console.log('elem.offsetTop: ' + elem.offsetTop);
 
         if(elem.offsetTop < 0) {
           this.currentHeaderHeight = (3*(deviceTopStartIonContent  - elem.offsetTop)) 
@@ -256,12 +264,12 @@ export class StorePage implements OnInit {
 
   }
 
-  showDeal(deals: Deals[], party: Parties) {
+  showDeal(deals: Deals[], partiesLives: PartiesLives) {
     this.modalCtrl.create({
       component: DealModalPage,
       componentProps: {
         deals: deals,
-        party: party,
+        partiesLives: partiesLives,
         findDay: this.findDay
       },
       cssClass: 'store-deal-modal'
@@ -271,12 +279,25 @@ export class StorePage implements OnInit {
   }
 
   reservationNow() {
-    
+
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation
+    }
+
+    this.storage.set('storeDetails', this.storeDetails);
+
+    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step2'], animations);
   }
 
   checkDay(scheduleDay) {
     this.findDay = this.days.find(day => day.id === scheduleDay)
     return this.findDay;
+  }
+
+  
+  deleteTabHeight() {
+    this.storage.remove('tabBarHeight');
+    // this.storage.remove('storeSchedule');
   }
 
 }

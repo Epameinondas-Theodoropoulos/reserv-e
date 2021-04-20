@@ -26,6 +26,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.initializeApp();
   }
   
+  hide: boolean = false;
   darkmode: boolean = false;
   language: string = 'Αλλαγή σε Αγγλικά' 
 

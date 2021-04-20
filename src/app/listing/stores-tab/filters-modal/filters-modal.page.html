@@ -82,6 +82,7 @@
             <ion-col size="12">
               <ion-item class="noBottomBorder" >
                 <ion-label>Διάλεξε ημέρα</ion-label>
+                <!-- ion-picker gia enallaktiko -->
                 <ion-select [value]="radioDaySelection" (ionChange)="filtersDayChange($event)" >
                   <ion-select-option *ngFor="let day of selectOptions" value="{{day.value}}">{{day.label}}</ion-select-option>
                 </ion-select>
