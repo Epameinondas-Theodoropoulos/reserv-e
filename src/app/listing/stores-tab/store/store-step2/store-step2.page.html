@@ -4,8 +4,8 @@
 			<ion-back-button [defaultHref]="'/listing/tabs/stores-tab/store/'+ storeDetails.id" mode="md" (click)="deleteStoreDetails()"></ion-back-button>
 		</ion-buttons>
     <ion-title> {{storeDetails.name}} </ion-title>
-    <ion-title slot="end" *ngIf="schedule"> {{schedule.minimumReservation.timiBoukaliou}}€/{{schedule.minimumReservation.atoma}} άτομα </ion-title>
-
+    <ion-title slot="end" *ngIf="schedule && storeType !== 'rakadika'"> {{schedule.minimumReservation.price}}€/{{schedule.minimumReservation.atoma}} άτομα </ion-title>
+    
   </ion-toolbar>
 </ion-header>
 
@@ -28,7 +28,7 @@
       </div>
     </ion-item>
 
-    <ion-item *ngIf="storeType !== 'rakadika'" class="counters">
+    <ion-item *ngIf="storeType !== 'rakadika'" class="counters bottom-line">
       <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
       <ion-label>Μπουκάλια</ion-label>
       <div class="counter" slot="end">
@@ -48,6 +48,93 @@
     <ion-item lines="full">  
       <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
     </ion-item>
+
+  <ng-template
+    #headerTemplate
+    >
+    <div class="header">
+      <div class="header-day">
+        Κυρ
+      </div>
+      <div class="header-day">
+        Δευ
+      </div>
+      <div class="header-day">
+        Τρι
+      </div>
+      <div class="header-day">
+        Τετ
+      </div>
+      <div class="header-day">
+        Πεμ
+      </div>
+      <div class="header-day">
+        Παρ
+      </div>
+      <div class="header-day">
+        Σαβ
+      </div>
+    </div>
+    </ng-template>
+
+
+    <ng-template
+    #mydefaultTemplate
+    let-day="day"
+    let-openDay="openDay"
+    let-locale="locale"
+    let-tooltipPlacement="tooltipPlacement"
+    let-highlightDay="highlightDay"
+    let-unhighlightDay="unhighlightDay"
+    let-eventClicked="eventClicked"
+    let-tooltipTemplate="tooltipTemplate"
+    let-tooltipAppendToBody="tooltipAppendToBody">
+    <div class="cal-cell-top">
+      <!-- <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{ day.badgeTotal }}</span> -->
+      <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span>
+    </div>
+    <div class="cal-events" *ngIf="day.events.length > 0">
+      <div
+        class="cal-event"
+        *ngFor="let event of day.events"
+        [style.backgroundColor]="event.color?.primary"
+        [ngClass]="event?.cssClass"
+        (mouseenter)="highlightDay.emit({event: event})"
+        (mouseleave)="unhighlightDay.emit({event: event})"
+
+        mwlDraggable
+        [class.cal-draggable]="event.draggable"
+        dragActiveClass="cal-drag-active"
+        [dropData]="{event: event, draggedFrom: day}"
+        [dragAxis]="{x: event.draggable, y: event.draggable}"
+        (mwlClick)="eventClicked.emit({ event: event })">
+      </div>
+    </div>
+  </ng-template>
+
+    <ion-item class="angular-calendar" >
+      <mwl-calendar-month-view 
+      (beforeViewRender)="beforeMonthViewRender($event)"
+      (eventClicked)="eventClicked($event.event)"
+      class="month-calendar"
+      [viewDate]="viewDate"
+      [activeDayIsOpen]="activeDayIsOpen"
+      [headerTemplate]="headerTemplate"
+      [events]="calendarEvents"
+      [cellTemplate]="mydefaultTemplate"
+      
+    >
+    </mwl-calendar-month-view>
+    </ion-item>
+
   
   </ion-list>
 </ion-content>
+
+
+
+
+
+
+
+

@@ -9,6 +9,8 @@ import { StoreStep2PageRoutingModule } from './store-step2-routing.module';
 import { StoreStep2Page } from './store-step2.page';
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 @NgModule({
   imports: [
@@ -16,7 +18,8 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     FormsModule,
     IonicModule,
     FontAwesomeModule,
-    StoreStep2PageRoutingModule
+    StoreStep2PageRoutingModule,
+    CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
   ],
   declarations: [StoreStep2Page]
 })

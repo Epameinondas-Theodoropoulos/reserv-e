@@ -1,3 +1,48 @@
+@import "../node_modules/angular-calendar/css/angular-calendar.css";
+
+    mwl-calendar-month-view {
+        .cal-month-view {
+            // background-color: rgb(180, 121, 204);
+        }
+
+        .cal-month-view .cal-cell-row {
+            flex-wrap: wrap;
+
+        }
+
+        .cal-month-view .cal-day-cell {
+            min-height: 0px !important;
+        }
+
+        .cal-month-view .cal-day-cell:focus {
+            outline-color: black;
+            outline-style: auto;
+            outline-width: 1px;
+        }
+
+
+
+
+        .cal-month-view .cal-cell-top {
+            min-height: 0px !important;
+        }
+
+        .cal-month-view .cal-day-cell.cal-today .cal-day-number {
+            font-size: 1.2em; 
+        }
+
+        .cal-month-view .cal-days .cal-cell-row {
+            background-color: transparent;
+        }
+
+        .cal-month-view .bg-pink,
+        .cal-week-view .cal-day-columns .bg-pink,
+        .cal-day-view .bg-pink {
+        background-color: hotpink !important;
+        }
+    
+    }
+
 ion-button, ion-label {
     text-transform:none!important;
 }

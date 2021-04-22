@@ -473,7 +473,7 @@ export class StoresTabPage implements OnInit {
         }
         if(data.classification.value === 'minimum') {
           this.classifiStores = _.sortBy(classifiStores, (minimum) => {
-            return minimum.minimumReservation.timiBoukaliou/minimum.minimumReservation.atoma;
+            return minimum.minimumReservation.price/minimum.minimumReservation.atoma;
           });
         } else if(data.classification.value === 'distance') {
           // this.classifiStores = classifiStores.sort((a,b) => a.apostasi - b.apostasi);

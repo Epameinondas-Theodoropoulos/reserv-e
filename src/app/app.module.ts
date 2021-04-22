@@ -17,10 +17,11 @@ import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontaweso
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 
+
 @NgModule({
   declarations: [AppComponent, ],
   entryComponents: [],
-  imports: [ HttpClientModule, BrowserAnimationsModule, BrowserModule, IonicModule.forRoot(), FontAwesomeModule, AppRoutingModule,],
+  imports: [ HttpClientModule, BrowserAnimationsModule, BrowserModule, IonicModule.forRoot(), FontAwesomeModule, AppRoutingModule, ],
   providers: [
     StatusBar,
     SplashScreen,

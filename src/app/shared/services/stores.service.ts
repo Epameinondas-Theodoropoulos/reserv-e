@@ -3,24 +3,26 @@ import { BehaviorSubject, Observable, of } from "rxjs";
 import { delay, map, tap } from "rxjs/operators";
 import { Schedule } from "../models/schedule.model";
 import { Store } from "../models/store.model";
+import RRule, { Weekday } from 'rrule';
 
 export interface Days {
     id: string, 
     value: string, 
-    number: number
+    number: number,
+    rruleDay: Weekday
 }
 
 @Injectable({ providedIn: "root" })
 export class StoresService {
 
 days:Days[] = [
-        {id: '0', value: 'Κυριακή', number: 0},
-        {id: '1', value:'Δευτέρα', number: 1},
-        {id: '2', value:'Τρίτη', number: 2},
-        {id: '3', value:'Τετάρτη', number: 3},
-        {id: '4', value:'Πέμπτη', number: 4},
-        {id: '5', value:'Παρασκευή', number: 5},
-        {id: '6', value:'Σάββατο', number: 6},
+        {id: '0', value: 'Κυριακή', number: 0, rruleDay: RRule.SU},
+        {id: '1', value:'Δευτέρα', number: 1, rruleDay: RRule.MO},
+        {id: '2', value:'Τρίτη', number: 2, rruleDay: RRule.TU},
+        {id: '3', value:'Τετάρτη', number: 3, rruleDay: RRule.WE},
+        {id: '4', value:'Πέμπτη', number: 4, rruleDay: RRule.TH},
+        {id: '5', value:'Παρασκευή', number: 5, rruleDay: RRule.FR},
+        {id: '6', value:'Σάββατο', number: 6, rruleDay: RRule.SA},
         
       ]; 
     
@@ -101,7 +103,7 @@ days:Days[] = [
                     day: '1',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 50,
+                        price: 50,
                         atoma: 6
                     },
                     deals: [{
@@ -126,7 +128,7 @@ days:Days[] = [
                     day: '4',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 62,
+                        price: 62,
                         atoma: 6
                     },
                     parties_lives:                 {
@@ -138,7 +140,7 @@ days:Days[] = [
                     day: '6',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 6
                     },
                     parties_lives:                 {
@@ -150,7 +152,7 @@ days:Days[] = [
                     day: '0',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 6
                     },
                 },
@@ -248,7 +250,7 @@ days:Days[] = [
                     day: '1',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 60,
+                        price: 60,
                         atoma: 5
                     },
                 },
@@ -256,7 +258,7 @@ days:Days[] = [
                     day: '4',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 60,
+                        price: 66,
                         atoma: 5
                     },
                     deals: [                
@@ -271,7 +273,7 @@ days:Days[] = [
                     day: '2',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 60,
+                        price: 60,
                         atoma: 5
                     },
                     deals: [                
@@ -291,7 +293,7 @@ days:Days[] = [
                     day: '5',
                     hours: '23:00 - 09:00',
                     minimumReservation: {
-                        timiBoukaliou: 100,
+                        price: 100,
                         atoma: 3
                     },
                     parties_lives:                 {
@@ -303,7 +305,7 @@ days:Days[] = [
                     day: '0',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 90,
+                        price: 90,
                         atoma: 5
                     },
                     deals: [                {
@@ -351,7 +353,7 @@ days:Days[] = [
                     day: '1',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 90,
+                        price: 90,
                         atoma: 4
                     },
                     deals: [                
@@ -367,7 +369,7 @@ days:Days[] = [
                     day: '4',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 81,
+                        price: 81,
                         atoma: 4
                     },
                     deals: [                
@@ -382,7 +384,7 @@ days:Days[] = [
                     day: '6',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 70,
+                        price: 70,
                         atoma: 4
                     },
                     deals: [
@@ -398,7 +400,7 @@ days:Days[] = [
                     day: '5',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 60,
+                        price: 60,
                         atoma: 4
                     },
                     deals: [
@@ -414,7 +416,7 @@ days:Days[] = [
                     day: '0',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 90,
+                        price: 90,
                         atoma: 4
                     },
                 },
@@ -514,7 +516,7 @@ days:Days[] = [
                     day: '1',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 50,
+                        price: 50,
                         atoma: 8
                     },
 
@@ -523,7 +525,7 @@ days:Days[] = [
                     day: '4',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 60,
+                        price: 60,
                         atoma: 8
                     },
 
@@ -532,7 +534,7 @@ days:Days[] = [
                     day: '5',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 70,
+                        price: 70,
                         atoma: 8
                     },
                     deals: [
@@ -559,7 +561,7 @@ days:Days[] = [
                     day: '0',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 40,
+                        price: 40,
                         atoma: 8
                     },
 
@@ -659,7 +661,7 @@ days:Days[] = [
                     day: '1',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 6
                     },
                     parties_lives:                 
@@ -672,7 +674,7 @@ days:Days[] = [
                     day: '4',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 4
                     },
                     parties_lives:                 
@@ -685,7 +687,7 @@ days:Days[] = [
                     day: '5',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 8
                     },
                     deals: [
@@ -706,7 +708,7 @@ days:Days[] = [
                     day: '0',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 90,
+                        price: 90,
                         atoma: 6
                     },
                     deals: [
@@ -818,7 +820,7 @@ days:Days[] = [
                     day: '1',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 6
                     },
                 },
@@ -826,7 +828,7 @@ days:Days[] = [
                     day: '4',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 6
                     },
                 },
@@ -834,7 +836,7 @@ days:Days[] = [
                     day: '3',
                     hours: '23:00 - 08:10',
                     minimumReservation: {
-                        timiBoukaliou: 85,
+                        price: 85,
                         atoma: 6
                     },
                     deals: [                
@@ -850,7 +852,7 @@ days:Days[] = [
                     day: '5',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 6
                     },
                 },
@@ -858,7 +860,7 @@ days:Days[] = [
                     day: '0',
                     hours: '23:00 - 08:00',
                     minimumReservation: {
-                        timiBoukaliou: 80,
+                        price: 80,
                         atoma: 6
                     },
                     deals: [

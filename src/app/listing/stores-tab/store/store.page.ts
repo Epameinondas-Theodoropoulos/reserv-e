@@ -93,7 +93,7 @@ export class StorePage implements OnInit {
         }
   
         this.isLoading = true;
-        debugger;
+        // debugger;
       this.storeService.fetchStore( Number(paramMap.get("storeId"))).subscribe(storeDetails => {
         if(storeDetails) {
           this.storeDetails = storeDetails;

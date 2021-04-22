@@ -1,6 +1,6 @@
 export class MinimumReservation {
     constructor(
-        public timiBoukaliou: number,
+        public price: number,
         public atoma: number
     ){}
 }

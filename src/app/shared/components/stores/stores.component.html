@@ -14,7 +14,7 @@
         <!-- Tha deixnei tin timi gia tin torini imera. An den exei timi gia thn imera tha vgazei to keimeno -->
           <ion-text class="text" *ngFor="let storeChedule of storesScheduling; let schIndex = index">
             <span *ngIf="schIndex === i && storeChedule.day">
-              Ελάχιστη 1 μπουκάλι {{storeChedule.minimumReservation.timiBoukaliou}}€/{{storeChedule.minimumReservation.atoma}} άτομα
+              Ελάχιστη 1 μπουκάλι {{storeChedule.minimumReservation.price}}€/{{storeChedule.minimumReservation.atoma}} άτομα
             </span>
             <span *ngIf="schIndex === i && !storeChedule.day" #noopen>
               Κάνε click για να δεις το πρόγραμμα και τις τιμές για να κλείσεις για τις επόμενες ημέρες.
