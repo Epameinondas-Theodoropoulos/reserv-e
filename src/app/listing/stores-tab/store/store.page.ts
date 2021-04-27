@@ -1,6 +1,6 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { IonContent, IonToolbar, ModalController, NavController, Platform } from '@ionic/angular';
+import { IonContent, IonToolbar, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
 import { switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { Store } from 'src/app/shared/models/store.model';
@@ -59,7 +59,9 @@ export class StorePage implements OnInit {
     private modalCtrl: ModalController,
     private storage: StorageService,
     private renderer2: Renderer2,
-    private platform: Platform,) { }
+    private platform: Platform,
+    private menuCtrl: MenuController
+    ) { }
 
   ngOnInit() {
 
@@ -281,7 +283,7 @@ export class StorePage implements OnInit {
   reservationNow() {
 
     let animations: NavigationOptions = {
-      animation: enter_leavingAnimation
+     animation: enter_leavingAnimation
     }
 
     this.storage.set('storeDetails', this.storeDetails);

@@ -16,13 +16,13 @@
       <ion-label>Άτομα</ion-label>
       <div class="counter" slot="end">
         <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
-          <ion-icon slot="icon-only" size="large"   name="remove-circle-outline" ></ion-icon>
+          <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
         </ion-button>
         
         <ion-label>{{peopleNum}}</ion-label>
 
         <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
-          <ion-icon slot="icon-only" size="large" name="add-circle-outline" ></ion-icon>
+          <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
         </ion-button>
         
       </div>
@@ -33,20 +33,24 @@
       <ion-label>Μπουκάλια</ion-label>
       <div class="counter" slot="end">
         <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusBottle')">
-          <ion-icon slot="icon-only" size="large"   name="remove-circle-outline" ></ion-icon>
+          <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
         </ion-button>
 
         <ion-label>{{bottlesNum}}</ion-label>
 
         <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusBottle')">
-          <ion-icon slot="icon-only" size="large" name="add-circle-outline" ></ion-icon>
+          <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
         </ion-button>
 
       </div>
     </ion-item>
 
     <ion-item lines="full">  
-      <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
+      <div class="chooce">
+        <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
+        <ion-note  slot="end">Κάντε click στις τελείες για να δεις τα party και τα deals</ion-note>
+      </div>
+
     </ion-item>
 
   <ng-template
@@ -91,7 +95,16 @@
     let-tooltipAppendToBody="tooltipAppendToBody">
     <div class="cal-cell-top">
       <!-- <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{ day.badgeTotal }}</span> -->
-      <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span>
+        <div class="custom-cell-item1">
+          <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
+        </div>
+        <div class="custom-cell-item2">
+          <ion-text class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</ion-text>
+        </div>
+      <!-- <span>{{ day.date | date:'MMM':'el'}}</span>
+      <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</span> -->
+      <!-- <span>{{ day.date | calendarDate:'monthViewTitle':'el' | date:'MMM' }}</span> -->
+      
     </div>
     <div class="cal-events" *ngIf="day.events.length > 0">
       <div
@@ -123,16 +136,67 @@
       [events]="calendarEvents"
       [cellTemplate]="mydefaultTemplate"
       
-    >
-    </mwl-calendar-month-view>
+      
+      >
+      </mwl-calendar-month-view>
+
     </ion-item>
+
+    <ion-item-group class="points">
+      <ion-item class="points-item">
+        <div class="points-inner" >
+          <ion-label>Deals</ion-label>
+          <div class="deal-points">
+    
+          </div>
+        </div>
+      </ion-item>
+  
+      <ion-item class="points-item">
+        <div class="points-inner">
+          <ion-label>Party</ion-label>
+          <div class="party-points">
+    
+          </div>
+        </div>
+      </ion-item>
+    </ion-item-group>
+
+    <ion-item *ngIf="storeType === 'rakadika'">
+      <!-- <ion-item> -->
+      <ion-label>Διάλεξε ώρα</ion-label>
+      <!-- <ion-slides [options]="slideOpts">
+        <ion-slide *ngFor="let num of [1,2,3,4,5,6,7,8,9,10,11,12]; let i = index" >
+          <ion-text> {{num}} </ion-text>
+        </ion-slide>
+      </ion-slides> -->
+      <!-- <ion-datetime value="1990-02-19" placeholder="Select Date" #datetimePicker (ionChange)="writeValue($event.detail.value)"></ion-datetime> -->
+      <ion-datetime (click)="writeValue($event.detail.value)" placeholder="Select Date" #datetimePicker [pickerOptions]="customPickerOptions" monthValues="6,7,8" dayValues="01,02,03,04,05,06,08,09,10, 11, 12, 13, 14" displayFormat="DD/MMM"></ion-datetime>
+    </ion-item >
+
+    <ion-item *ngIf="storeType === 'mpouzoukia'">
+      <!-- <ion-item> -->
+      <ion-icon slot="start" name="school-outline"></ion-icon>      
+      <ion-label>Φοιτητικό Πάσο</ion-label>
+      <ion-checkbox slot="end" ></ion-checkbox>
+      <div slot="end">
+        <ion-button color="dark" shape="round" fill="clear" >
+          <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon> 
+        </ion-button>
+      </div>
+        
+    </ion-item >
 
   
   </ion-list>
 </ion-content>
 
 
-
+<ion-footer>
+  <ion-button expand="full" (click)="continueStep3()" class="step3-button"> 
+    Συνέχεια
+  </ion-button>
+</ion-footer>
 
 
 

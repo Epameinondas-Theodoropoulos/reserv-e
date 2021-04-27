@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, Injectable, OnInit, Renderer2, TemplateRef } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Injectable, OnInit, Renderer2, TemplateRef, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, ModalController } from '@ionic/angular';
+import { NavController, ModalController, MenuController, PickerController, IonDatetime } from '@ionic/angular';
 import { ignoreElements, map } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { MinimumReservation } from 'src/app/shared/models/minimumReservation.model';
@@ -42,6 +42,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DealModalPage } from '../deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
+import { StoreStep2Service } from './store-step2.service';
 
 const colors: any = {
   red: {
@@ -56,6 +57,12 @@ const colors: any = {
     primary: '#e3bc08',
     secondary: '#FDF1BA',
   },
+  green: {
+    primary: '#2dd36f'
+  },
+  purple: {
+    primary: '#5260ff'
+  }
 };
 
 interface Film {
@@ -82,15 +89,16 @@ function getTimezoneOffsetString(date: Date): string {
   ).padStart(2, '0');
   const minutesOffset = String(Math.abs(timezoneOffset % 60)).padEnd(2, '0');
   const direction = timezoneOffset > 0 ? '-' : '+';
-
+    debugger;
   return `T00:00:00${direction}${hoursOffset}:${minutesOffset}`;
 }
 
 @Injectable()
 export class MyCalendarUtils extends CalendarUtils {
   getMonthView(args: GetMonthViewArgs): MonthView {
+    
     args.viewStart = args.viewDate;// subWeeks(startOfMonth(args.viewDate), 2);
-    args.viewEnd =  addMonths(args.viewDate, 1)//addWeeks(endOfWeek(args.viewDate) , 3);
+    args.viewEnd =  addWeeks(endOfWeek(args.viewDate) , 3.6);//addMonths(args.viewDate, 1)//  //prepei na stelnetai apo to backend na to rithmizoume emeis poso tha einai anoixto
     return super.getMonthView(args);
   }
 }
@@ -104,6 +112,7 @@ export class MyCalendarUtils extends CalendarUtils {
       provide: CalendarUtils,
       useClass: MyCalendarUtils,
     },
+    
   ],
 })
 export class StoreStep2Page implements OnInit {
@@ -123,6 +132,27 @@ export class StoreStep2Page implements OnInit {
   events$: Observable<CalendarEvent<{ film: Film }>[]>;
   deals$: Observable<CalendarEvent<{ deals: Deals }>>;
   viewPeriod: ViewPeriod;
+  duration;
+  
+  @ViewChild('datetimePicker', { read: ElementRef, static: false}) private pickerDate: IonDatetime;
+  customPickerOptions;
+
+  clubsImages: string[] = [
+    '../../../../assets/img/clubs/1.jpg',
+    '../../../../assets/img/clubs/2.jpg',
+    '../../../../assets/img/clubs/3.jpg',
+    '../../../../assets/img/clubs/4.jpg',
+    '../../../../assets/img/clubs/5.jpg',
+    '../../../../assets/img/clubs/6.jpg',
+    '../../../../assets/img/clubs/7.jpg',
+    '../../../../assets/img/clubs/8.jpg',
+  ];
+  slideOpts = {
+    initialSlide: 0,
+    slidesPerView: 4,
+    speed: 400,
+    direction: 'vertical'
+  };
 
   constructor(
     private route: ActivatedRoute,
@@ -133,12 +163,64 @@ export class StoreStep2Page implements OnInit {
     private storage: StorageService,
     private renderer2: Renderer2,
     private http: HttpClient,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private menuCtrl: MenuController,
+    private storeStep2Service: StoreStep2Service,
+    private picker: PickerController
   ) { }
 
+  writeValue(value: any) { 
+    // console.log('Picked', value);
+    console.log(this.pickerDate)
+    debugger;
+}
+
   ngOnInit() {
-    console.log(this.viewDate)
-    this.fetchEvents();
+
+    // this.picker.create({
+    //   columns: ,
+    //   buttons: [
+    //     {
+    //       text: 'Save',
+    //       handler: () => console.log('Clicked Save!')
+    //     }
+    //   ]
+    // })
+    this.customPickerOptions = {
+      columns: [{
+        name: 'Mycolumn',
+        options: [
+          {
+            text: 'my1',
+            value: 1
+          },
+          {
+            text: 'my2',
+            value: 2
+          },
+          {
+            text: 'my3',
+            value: 3
+          },
+          {
+            text: 'my4',
+            value: 4
+          },
+        ]
+      }],
+      buttons: [{
+        text: 'Save',
+        handler: () => console.log('Clicked Save!')
+      }, {
+        text: 'Log',
+        handler: () => {
+          console.log('Clicked Log. Do not Dismiss.');
+          return false;
+        }
+      }]
+    }
+    // debugger;
+    // this.fetchEvents();
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;
@@ -163,161 +245,145 @@ export class StoreStep2Page implements OnInit {
 
   }
 
+  ionViewWillEnter()
+  {
+    // debugger;
+  //  this.menuCtrl.enable(false, 'm1');
+   
+  //  this.menuCtrl.isEnabled('m1').then(resp => {
+  //   console.log(resp)
+  //   debugger;
+  //  })
+
+
+   
+  }
 
 
   calendarEvents: CalendarEvent[] = [];
 
-  // updateCalendarEvents(
-  //   viewRender:CalendarMonthViewBeforeRenderEvent
-  // ): void {
-  //   if (
-  //     !this.viewPeriod 
-  //     // ||
-  //     // !moment(this.viewPeriod.start).isSame(viewRender.period.start) ||
-  //     // !moment(this.viewPeriod.end).isSame(viewRender.period.end)
-  //   ) {
-  //     this.viewPeriod = viewRender.period;
-  //     this.calendarEvents = [];
-
-  //     this.recurringEvents.forEach((event) => {
-  //       // const rule: RRule = new RRule({
-  //       //   ...event.rrule,
-  //       //   dtstart: moment(viewRender.period.start).startOf('day').toDate(),
-  //       //   until: moment(viewRender.period.end).endOf('day').toDate(),
-  //       // });
-  //       const { title, color } = event;
-
-  //       // rule.all().forEach((date) => {
-  //       //   this.calendarEvents.push({
-  //       //     title,
-  //       //     color,
-  //       //     start: moment(date).toDate(),
-  //       //   });
-  //       // });
-
-  //     });
-      
-  //   }
-  // }
-
-
-
   beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
-
-    
-
-    let recurringEvents: RecurringEvent[] = [
-      // {
-      //   title: 'Recurs on the 5th of each month',
-      //   color: colors.yellow,
-      //   rrule: {
-      //     freq: RRule.MONTHLY,
-      //     bymonthday: 4,
-      //   },
-      // },
-      // {
-      //   title: 'Recurs yearly on the 10th of the current month',
-      //   color: colors.blue,
-      //   rrule: {
-      //     freq: RRule.YEARLY,
-      //     // bymonth: this.viewDate.getMonth() + 1,
-      //     bymonthday: 21,
-      //   },
-      // },
-      {
-        title: 'Recurs weekly on mondays',
-        color: colors.red,
-        rrule: {
-          freq: RRule.WEEKLY,
-          byweekday: RRule.TU,
-        },
-      },
-    ];
-
-    // console.log("["+this.viewPeriod)
-    // console.log(this.viewDate.getMonth()+"]")
-
-    if(!this.viewPeriod ) {
-      this.viewPeriod = renderEvent.period;
-      this.calendarEvents = [];
-
-      this.storeDetails.weeklySchedule.forEach(schedule => {
-      
-        if(schedule.deals) {
-          let day = this.days.find(day => day.id === schedule.day);
-          
-          let recurringEvent: RecurringEvent = {
-            color: colors.blue,
-            title: 'Τα deals για σήμερα είναι ' + schedule.deals.length ,
-            rrule: {
-              freq: RRule.WEEKLY,
-              byweekday: [day.rruleDay]
+    this.storeStep2Service.getPeriodFromAdmin().subscribe(duration => {
+      this.duration = duration;
+      // if(duration === 'month') {
+      //   renderEvent.period. addMonths(this.viewDate, 1);
+      // }
+      if(!this.viewPeriod ) {
+        console.log(this.duration)
+        // debugger;
+        this.viewPeriod = renderEvent.period;
+        this.calendarEvents = [];
+  
+        this.storeDetails.weeklySchedule.forEach(schedule => {
+          let scheduleDay = this.days.find(day => day.id === schedule.day);
+  
+          if(schedule.deals) {
+            
+            let recurringEvent: RecurringEvent = {
+              color: colors.green,
+              title: 'Τα deals για σήμερα είναι ' + schedule.deals.length ,
+              rrule: {
+                freq: RRule.WEEKLY,
+                byweekday: [scheduleDay.rruleDay]
+              }
             }
+    
+            const rule: RRule = new RRule({
+              ...recurringEvent.rrule,
+              dtstart: addHours(renderEvent.period.start, 3),
+              until:  endOfDay(renderEvent.period.end)
+            });
+            
+            const { title, color } = recurringEvent;
+      
+            rule.all().forEach((date) => {
+              this.calendarEvents.push({
+                title,
+                color,
+                start: date,
+                id: 'deal'
+              });
+            });
           }
   
-          const rule: RRule = new RRule({
-            ...recurringEvent.rrule,
-            dtstart: addHours(renderEvent.period.start, 3),
-            until:  endOfDay(renderEvent.period.end)
-          });
-          
-          const { title, color } = recurringEvent;
-    
-          rule.all().forEach((date) => {
-            this.calendarEvents.push({
-              title,
-              color,
-              start: date,
+          if(schedule.parties_lives) {
+  
+            let recurringEvent: RecurringEvent = {
+              color: colors.purple,
+              title: 'Έχουμε Party',
+              rrule: {
+                freq: RRule.WEEKLY,
+                byweekday: [scheduleDay.rruleDay]
+              }
+            }
+  
+            const rule: RRule = new RRule({
+              ...recurringEvent.rrule,
+              dtstart: addHours(renderEvent.period.start, 3),
+              until:  endOfDay(renderEvent.period.end)
             });
-          });
+  
+            const { title, color } = recurringEvent;
+  
+  
+            rule.all().forEach((date) => {
+              this.calendarEvents.push({
+                title,
+                color,
+                start: date,
+                id: 'party'
+              });
+            });
+  
+  
+          }
+  
+  
+        })
+    
+        // recurringEvents.forEach((event) => {
+        //   const rule: RRule = new RRule({
+        //     ...event.rrule,
+        //     dtstart: addHours(renderEvent.period.start, 3),//new Date(Date.UTC(2021, 3, 18, 12, 0, 1)) douleuei swsta
+        //     until:  endOfDay(renderEvent.period.end),
+        //     tzid: 'Europe/Athens'
+        //   });
+        //   const { title, color } = event;
+          
+        //   rule.all().forEach((date) => {
+        //     debugger;
+        //     this.calendarEvents.push({
+        //       title,
+        //       color,
+        //       start: date,
+        //     });
+        //   });
+    
+        // });
+
+        this.cdr.detectChanges();
+      }
+      const scheduleDays = this.storeDetails.weeklySchedule.map(schedule => {
+        let scheduleDay = this.days.find(day => day.id === schedule.day);
+        return scheduleDay;
+      });
+  
+  
+      renderEvent.body.forEach((day) => {
+        const dayOfMonth = day.date.getDay();
+        let openDay = scheduleDays.find(day => day.number === dayOfMonth);
+        if(openDay) {
+          day.inMonth = true;
+        } else {
+          day.inMonth = false;
         }
-
-
-      })
   
-      // console.log(startOfDay(renderEvent.period.start))
-      // console.log(startOfWeek( this.viewDate))
-      // console.log(new Date(Date.UTC(2021, 3, 17, 23, 59, 1)))
-      // debugger;
-      // recurringEvents.forEach((event) => {
-      //   const rule: RRule = new RRule({
-      //     ...event.rrule,
-      //     dtstart: addHours(renderEvent.period.start, 3),//new Date(Date.UTC(2021, 3, 18, 12, 0, 1)) douleuei swsta
-      //     until:  endOfDay(renderEvent.period.end),
-      //     tzid: 'Europe/Athens'
-      //   });
-      //   const { title, color } = event;
-        
-      //   console.log(rule.toText());
-      //   console.log(rule.toString());
-      //   rule.all((d,len) => {
-      //     console.log(d, len);
-      //     return true
-      //   })
-      //   debugger;
-      //   rule.all().forEach((date) => {
-      //     debugger;
-      //     this.calendarEvents.push({
-      //       title,
-      //       color,
-      //       start: date,
-      //     });
-      //   });
-  
-      // });
-      this.cdr.detectChanges();
-    }
+      });
+    })
 
 
-    renderEvent.body.forEach((day) => {
-      const dayOfMonth = day.date.getDate();
-      if(!day.inMonth) {
-        day.inMonth = true;
-      }
-      if (dayOfMonth > 20 && dayOfMonth < 23) {
-        // day.cssClass = 'bg-pink';
-      }
-    });
+
+    
   }
 
   minusClick(minusName: string) {
@@ -416,21 +482,30 @@ export class StoreStep2Page implements OnInit {
   }
 
   eventClicked(event: CalendarEvent<any>): void {
-    const eventDay = event.start.getDay();
-    const schedule = this.storeDetails.weeklySchedule.find(storeSchedule =>  parseInt(storeSchedule.day) === eventDay);
-    const findDay = this.days.find(day => parseInt(day.id) === eventDay);
-    // debugger;
-    this.modalCtrl.create({
-      component: DealModalPage,
-      componentProps: {
-        deals: schedule.deals,
-        partiesLives: schedule.parties_lives,
-        findDay: findDay
-      },
-      cssClass: 'store-deal-modal'
-    }).then((modalEl: HTMLIonModalElement) => {
-      modalEl.present();
-    })
+    if(event.id === 'deal') {
+      const eventDay = event.start.getDay();
+      const schedule = this.storeDetails.weeklySchedule.find(storeSchedule =>  parseInt(storeSchedule.day) === eventDay);
+      const findDay = this.days.find(day => parseInt(day.id) === eventDay);
+      
+      this.modalCtrl.create({
+        component: DealModalPage,
+        componentProps: {
+          deals: schedule.deals,
+          partiesLives: schedule.parties_lives,
+          findDay: findDay
+        },
+        cssClass: 'store-deal-modal'
+      }).then((modalEl: HTMLIonModalElement) => {
+        modalEl.present();
+      });
+    }
+
+  }
+
+
+
+  continueStep3() {
+
   }
 
 

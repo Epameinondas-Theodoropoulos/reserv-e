@@ -2,7 +2,6 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Renderer2, Vie
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { AnimationController,  ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment, IonTabs, IonTabButton, IonRouterOutlet, IonTabBar, ActionSheetController, AlertController, LoadingController } from '@ionic/angular';
 import { StorageService } from '../shared/services/storage.service';
-import { enter_leavingAnimation } from '../shared/animation';
 import { StoresService } from '../shared/services/stores.service';
 import * as _ from 'lodash';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';

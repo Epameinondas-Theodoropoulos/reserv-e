@@ -17,7 +17,11 @@ import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontaweso
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 
+import { LOCALE_ID } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localeEl from '@angular/common/locales/el';
 
+registerLocaleData(localeEl, 'el')
 @NgModule({
   declarations: [AppComponent, ],
   entryComponents: [],
@@ -28,6 +32,7 @@ import { far } from '@fortawesome/free-regular-svg-icons';
     Geolocation,
     NativeGeocoder,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    { provide: LOCALE_ID, useValue: "el" }
     
   ],
   bootstrap: [AppComponent]

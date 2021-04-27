@@ -18,9 +18,6 @@ import { ModalPerioxesPage, Perioxes } from "../shared/pages/modal-perioxes/moda
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { StorageService } from "../shared/services/storage.service";
 import { LocationService } from "../shared/services/location.service";
-import { enteringAnimation, leavingAnimation } from 'src/app/shared/animation';
-import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../shared/animation';
-import {enterModalAnimation as enterAnimation}  from '../shared/animation';
 
 @Component({
   selector: "app-auth",
