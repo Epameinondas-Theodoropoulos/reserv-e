@@ -1,28 +1,152 @@
+import { HttpHeaders } from "@angular/common/http";
+import { isNgTemplate } from "@angular/compiler";
 import { Inject, Injectable } from "@angular/core";
-import { BehaviorSubject, of } from "rxjs";
+import { BehaviorSubject, Observable, of } from "rxjs";
 import { delay, map, tap } from "rxjs/operators";
+import { storeTypeIdEnum } from "src/app/shared/models/enums.model";
+import { listingStores } from "src/app/shared/models/listingStores.model";
+import { RecentSearch } from "src/app/shared/models/recentSearch.model";
 import { Store } from "src/app/shared/models/store.model";
+import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
 import { StoresService } from "src/app/shared/services/stores.service";
+import { environment } from "src/environments/environment";
 
+// const headers_object = new HttpHeaders().set("Authorization", "Bearer " + token);
+// const option: IRequestOptions = {
+//     headers : headers_object
+// }
+// sthn efarmogi stin douleia
 @Injectable()
 export class SearchService {
-    recentSearches: string[] = ['Mylos', 'Αιγαλερακι', 'Voodoo', 'Δεκαράκι', 'Καφενες'];
-    private _recentSearches = new BehaviorSubject<string[]>([]);
+    // recentSearches: RecentSearch[] = [
+    //     {
+    //       id: 1,
+    //       searchtext: 'Mylos'  
+    //     },
+    //     {
+    //         id: 1,
+    //         searchtext: 'Αιγαλερακι'  
+    //       },
+    //       {
+    //         id: 1,
+    //         searchtext: 'Voodoo'  
+    //       },
+    //       {
+    //         id: 1,
+    //         searchtext: 'Δεκαράκι'  
+    //       },
+    //       {
+    //         id: 1,
+    //         searchtext: 'Καφενες'  
+    //       }
+    // ]
+    private _recentSearches = new BehaviorSubject<RecentSearch[]>([]);
 
-    constructor(private storesService: StoresService) {}
+    constructor(private storesService: StoresService, private appHttpClient: ApplicationHttpClient) {}
 
-
+    listingStores: listingStores[] = [
+        {
+            id: 1,
+            name: 'Mylos',
+            city: 'Αθήνα',
+            stars: 5,
+            starsCount: 5,
+            hasParties: false,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 61,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: true
+        },
+        {
+            id: 2,
+            name: 'Jojo',
+            city: 'Αθήνα',
+            stars: 2,
+            starsCount: 7,
+            hasParties: true,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 62,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: false
+        },
+        {
+            id: 3,
+            name: 'Voodoo',
+            city: 'Αθήνα',
+            stars: 3.5,
+            starsCount: 34,
+            hasParties: true,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 63,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: true
+        },
+        {
+            id: 4,
+            name: 'Dirty Blonde',
+            city: 'Αθήνα',
+            stars: 5,
+            starsCount: 453,
+            hasParties: false,
+            hasDeals: false,
+            attachmentId: 7,
+            minimumReservationPrice: 64,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: true
+        },
+        {
+            id: 5,
+            name: 'Why Sleep',
+            city: 'Αθήνα',
+            stars: 5,
+            starsCount: 6787,
+            hasParties: false,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 65,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: false
+        },
+        {
+            id: 6,
+            name: 'Kolasi',
+            city: 'Αθήνα',
+            stars: 5,
+            starsCount: 123,
+            hasParties: true,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 66,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: true
+        }
+    ]
 
     get recentSearchesObs() {
         return this._recentSearches.asObservable();
       }
 
-    searchWithLetters(letters: string, type: string) {
-        return of(this.storesService.stores).pipe(
+      //thelw pliroforia idia me aytun pou einai sto listing.
+    searchWithLetters(letters: string, storetype: string): Observable<listingStores[]> {
+        const request = {
+            storeType: storetype,
+            letters: letters
+        }
+        // return this.appHttpClient.post(environment.endpoints.search.searchWithLetters, request)
+        return of(this.listingStores).pipe(
             delay(1000),
-            map((stores: Store[]) => {
-                const storeData: Store[] = stores.filter(function (store) {
-                    if(store.name.toLowerCase().includes(letters.toLowerCase()) && this.count < 4 && store.type === type) {
+            map((stores: listingStores[]) => {
+                const storeData: listingStores[] = stores.filter(function (store) {
+                    if(store.name.toLowerCase().includes(letters.toLowerCase()) && this.count < 4 && store.storeType === storeTypeIdEnum[storetype]) {
                         this.count++;
                         return true;
                     }
@@ -30,15 +154,16 @@ export class SearchService {
                 }, {count: 0} );
                 return storeData;
             })
-            );
+        );
     }
 
-    searchAllStores(value: string, type: string) {
-        return of(this.storesService.stores).pipe(
+    searchAllStores(value: string, type: string): Observable<listingStores[]> {
+        // return this.appHttpClient.get(environment.endpoints.search.searchAllStores);
+        return of(this.listingStores).pipe(
             delay(1000),
-            map((stores: Store[]) => {
-                const storeData: Store[] = stores.filter( (store) => {
-                    if(store.name.toLowerCase().includes(value.toLowerCase()) && store.type === type) {
+            map((stores: listingStores[]) => {
+                const storeData: listingStores[] = stores.filter( (store) => {
+                    if(store.name.toLowerCase().includes(value.toLowerCase()) && store.storeType === storeTypeIdEnum[type]) {
                         return true;
                     }
                     return false;
@@ -49,8 +174,25 @@ export class SearchService {
     }
 
     recentSearch() {
-        return of(this.recentSearches).pipe(
-            delay(1000),
+        const token = environment.token;
+        const headers_object = new HttpHeaders().set("Authorization", "Bearer " + token);
+        const option: IRequestOptions = {
+            headers : headers_object
+        }
+        return this.appHttpClient.get(environment.endpoints.search.searchresults, option)
+        // return of(this.recentSearches)
+        .pipe(
+            map((recentSearches: any) => {
+                debugger;
+                let searches: RecentSearch[] = [];
+                recentSearches.forEach(item => {
+                    searches.push({
+                        id: item.id,
+                        searchtext: item.searchtext
+                    })
+                });
+                return searches;
+            }),
             tap(recentSearches => {
                 this._recentSearches.next(recentSearches);
             })
@@ -58,14 +200,29 @@ export class SearchService {
     }
 
     setRecentSearch(recentSearch: string) {
-        return of(recentSearch).pipe(
-            delay(1000),
+        const token = environment.token;
+        const headers_object = new HttpHeaders().set("Authorization", "Bearer " + token);
+        const option: IRequestOptions = {
+            headers : headers_object
+        }
+        const request = {
+            searchtext: recentSearch
+        }
+        return this.appHttpClient.post(environment.endpoints.search.searchresults, request, option)
+        .pipe(
+            map((recentSearch: any) => {
+                let search: RecentSearch = {
+                        id: recentSearch.id,
+                        searchtext: recentSearch.searchtext,
+                    
+                };
+                return search;
+            }),
             tap(recentSearch => {
-                if(!this.recentSearches.includes(recentSearch)) {
-                    this.recentSearches.pop();
-                    this.recentSearches.unshift(recentSearch);
-                    this._recentSearches.next(this.recentSearches);
-                }
+                let newRecentSearches = this._recentSearches.getValue();
+                newRecentSearches.pop();
+                newRecentSearches.unshift(recentSearch);
+                this._recentSearches.next(newRecentSearches);
             })
         );
     }

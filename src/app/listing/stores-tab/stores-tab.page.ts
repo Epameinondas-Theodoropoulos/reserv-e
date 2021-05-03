@@ -15,6 +15,13 @@ import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { Schedule } from 'src/app/shared/models/schedule.model';
 import { scheduled } from 'rxjs';
+import { listingStores } from 'src/app/shared/models/listingStores.model';
+import { ListingReq } from 'src/app/shared/models/listingReq.model';
+import { classificationEnum, storeTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DatePipe } from '@angular/common'
+import { StoreTabService } from './store-tab.service';
+import {OverlayEventDetail} from '@ionic/core'; 
+import { musicFilters } from "src/app/shared/models/music-filters.model";
 @Component({
   selector: 'app-stores-tab',
   templateUrl: 'stores-tab.page.html',
@@ -42,6 +49,8 @@ export class StoresTabPage implements OnInit {
   @ViewChild('slideWithNav3', { static: false }) slideWithNav3: IonSlides;
   refresh: boolean = false;
   stores: Store[];
+  listingStores: listingStores[];
+  listingStoresFiltered: listingStores[];
   storesFiltered: Store[];
   classifiStores: Store[];
   averageRatings: number;
@@ -63,7 +72,8 @@ export class StoresTabPage implements OnInit {
   storesScheduling = [];
   filterStoresScheduling = [];
   days: Days[] = [];
-  currentDay: string;
+  currentDay: number;
+  currentDate: string;
   filteredFlag: boolean;
 
   constructor(
@@ -78,6 +88,9 @@ export class StoresTabPage implements OnInit {
     private storesService: StoresService,
     private rd: Renderer2,
     private elementRef: ElementRef,
+    private datepipe: DatePipe,
+    private storeTabService: StoreTabService,
+    
     
   ) {
 
@@ -153,6 +166,8 @@ export class StoresTabPage implements OnInit {
   ngOnInit() {
     console.log("StoreTab on int")
     this.days = this.storesService.days;
+    this.listingStores = [];
+    this.listingStoresFiltered = [];
     this.stores = [];
     this.storesFiltered = [];
     this.classifiStores = [];
@@ -161,52 +176,56 @@ export class StoresTabPage implements OnInit {
     this.filterStoresScheduling = [];
 
     let dat = new Date(Date.now())
-    console.log(dat.getDay())
-    let itemDay = this.days.find(day => day.number === dat.getDay());
+    this.currentDate = this.datepipe.transform(dat, 'yyyy-MM-dd');
+    let itemDay = this.days.find(day => day.id === dat.getDay());
     this.currentDay = itemDay.id;
     this.storage.set('currentDay', this.currentDay);
+
+    this.storeTabService.listingStoresObs.subscribe(listingStores => {
+      this.listingStores = listingStores;
+    })
     
     this.storesService.storesObs.subscribe(stores => {
       
-      this.stores = stores;
-      this.stores.forEach(store => {
-        this.averageRatings = 0;
-        if(store.ratings) {
-          store.ratings.forEach(rating => {
-            this.diaskedasi = 0;
-            this.exipiretisi = 0;
-            this.xwros = 0;
-            rating.stars.forEach(star => {
-              this.diaskedasi+=star.diskedasi;
-              this.exipiretisi+=star.exipiretisi;
-              this.xwros+=star.xwros;
-            });
-            let avgDias = this.diaskedasi/rating.stars.length;
-            let avgExi = this.exipiretisi/rating.stars.length;
-            let avgXwrs = this.xwros/rating.stars.length;
-            let avgRate = (avgDias+avgExi+avgXwrs)/3;
-            this.averageRatings+=avgRate;
-            // debugger;
-          });
-          let strRating = this.averageRatings/store.ratings.length;
-          this.storesRating.push(strRating);
-        } else {
-          this.storesRating.push(0);
-        }
-        // debugger;
-      })
+      // this.stores = stores;
+      // this.stores.forEach(store => {
+      //   this.averageRatings = 0;
+      //   if(store.ratings) {
+      //     store.ratings.forEach(rating => {
+      //       this.diaskedasi = 0;
+      //       this.exipiretisi = 0;
+      //       this.xwros = 0;
+      //       rating.stars.forEach(star => {
+      //         this.diaskedasi+=star.diskedasi;
+      //         this.exipiretisi+=star.exipiretisi;
+      //         this.xwros+=star.xwros;
+      //       });
+      //       let avgDias = this.diaskedasi/rating.stars.length;
+      //       let avgExi = this.exipiretisi/rating.stars.length;
+      //       let avgXwrs = this.xwros/rating.stars.length;
+      //       let avgRate = (avgDias+avgExi+avgXwrs)/3;
+      //       this.averageRatings+=avgRate;
+      //       // debugger;
+      //     });
+      //     let strRating = this.averageRatings/store.ratings.length;
+      //     this.storesRating.push(strRating);
+      //   } else {
+      //     this.storesRating.push(0);
+      //   }
+      //   // debugger;
+      // })
 
 
       
-        this.stores.forEach(store => {
-          let scedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-          if(scedule) {
-            this.storesScheduling.push(scedule)
-          } else {
-            this.storesScheduling.push({})
-          }
+      //   this.stores.forEach(store => {
+      //     let scedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+      //     if(scedule) {
+      //       this.storesScheduling.push(scedule)
+      //     } else {
+      //       this.storesScheduling.push({})
+      //     }
   
-        })
+      //   })
     })
   }
 
@@ -225,6 +244,7 @@ export class StoresTabPage implements OnInit {
   ionViewWillEnter() {
     console.log("StoreTab will enter")
 
+
     this.storage.remove('filtersData');
     this.storage.remove('perioxiData');
     this.storeLoading = true;
@@ -236,10 +256,17 @@ export class StoresTabPage implements OnInit {
     this.storage.get('storeType').then((storeType) => {
       return this.storeType = storeType;
     }).then((type) => {
-      this.storesService.fetchStores(type).subscribe(resp => {
-        this.storeLoading = false;
+
+      this.storesService.fetchStores('clubs').subscribe(resp => {
+        // this.storeLoading = false;
         console.log('fetchStores called');
       })
+
+      // debugger;
+      this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, type).subscribe(resp => {
+        this.storeLoading = false;
+        console.log('fetchListingStores called');
+      });
     })
 
 
@@ -270,58 +297,73 @@ export class StoresTabPage implements OnInit {
 
   perioxes(){
     this.open = true;
-    this.modalCtrl.create({
-      component: ModalPerioxesPage,
-      componentProps: {
-        map_perioxi: this.perioxi
-      },
-      showBackdrop: true,
-      keyboardClose: true
-    })
-    .then((modalEl: HTMLIonModalElement) => {
-      modalEl.onWillDismiss().then((data) => {
-        this.open = false;
-        if(data.data) {
-          if(data.data.perioxiData) {
-            this.perioxi = data.data.perioxiData.perioxi;
-            if(data.data.perioxiData.subPerioxes) {
-              this.subPerioxes = data.data.perioxiData.subPerioxes;
-            } else {
-              this.subPerioxes = []
-            }
-            //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
-          }
-        } else {
-          this.storage.get('map_perioxi').then(map_perioxi => {
-            this.perioxi = map_perioxi;
-          })
-          this.subPerioxes = []
-        }
+    this.storage.get('perioxesList')
+    .then(perioxesList => {
+      this.modalCtrl.create({
+        component: ModalPerioxesPage,
+        componentProps: {
+          map_perioxi: this.perioxi,
+          perioxesList: perioxesList
+        },
+        showBackdrop: true,
+        keyboardClose: true
       })
-      modalEl.present();
+      .then((modalEl: HTMLIonModalElement) => {
+        modalEl.onWillDismiss().then((data) => {
+          this.open = false;
+          if(data.data) {
+            if(data.data.perioxiData) {
+              this.perioxi = data.data.perioxiData.perioxi;
+              if(data.data.perioxiData.subPerioxes) {
+                this.subPerioxes = data.data.perioxiData.subPerioxes;
+              } else {
+                this.subPerioxes = []
+              }
+              //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
+            }
+          } else {
+            this.storage.get('map_perioxi').then(map_perioxi => {
+              this.perioxi = map_perioxi;
+            })
+            this.subPerioxes = []
+          }
+        })
+        modalEl.present();
+      })
     })
+
   }
 
   kratisiXana(src: string) {
     console.log(src);
   }
 
-  getTabStores() {
-    let tabStores: Store[] = [];
-    
-    if(this.classifiStores.length > 0 ) {
-      tabStores = this.classifiStores;
-    }
-    else if(this.storesFiltered.length > 0 ) {
-      tabStores = this.storesFiltered;
+  getListingStores() {
+    if(this.listingStoresFiltered.length > 0) {
+      return this.listingStoresFiltered;
     } else {
-      tabStores = this.stores;
+      return this.listingStores;
     }
-    return tabStores.filter(store => store.type === this.storeType);
+  }
+
+  getTabStores() {
+    // let tabStores: Store[] = [];
+    
+    // if(this.classifiStores.length > 0 ) {
+    //   tabStores = this.classifiStores;
+    // }
+    // else if(this.storesFiltered.length > 0 ) {
+    //   tabStores = this.storesFiltered;
+    // } else {
+    //   tabStores = this.stores;
+    // }
+    // return tabStores.filter(store => store.type === this.storeType);
   }
 
   getFilteredFlag() {
-    if(this.filterStoresScheduling.length > 0 ) {
+
+    // if(this.filterStoresScheduling.length > 0 ) {
+      if(this.listingStoresFiltered.length > 0) {
       return true;
     }
 
@@ -329,29 +371,37 @@ export class StoresTabPage implements OnInit {
   }
 
   getScheduling() {
-    let scheduling: Schedule[] = [];
-    if(this.filterStoresScheduling.length > 0 ) {
-      scheduling = this.filterStoresScheduling;
-      this.filteredFlag = true;
-    } else {
-      scheduling = this.storesScheduling;
-      this.filteredFlag = false;
-    }
+    // let scheduling: Schedule[] = [];
+    // if(this.filterStoresScheduling.length > 0 ) {
+    //   scheduling = this.filterStoresScheduling;
+    //   this.filteredFlag = true;
+    // } else {
+    //   scheduling = this.storesScheduling;
+    //   this.filteredFlag = false;
+    // }
 
-    return scheduling;
+    // return scheduling;
   }
 
   showFiltra(){
     console.log('Filtra')
     this.modalCtrl.create({
       component: FiltersModalPage,
-      // componentProps: {
-      // },
       showBackdrop: true,
       mode:"md",
     }).then(presentModal => {
-      presentModal.onWillDismiss().then(this.filterProcessing.bind(this)).finally(() => {
-        this.storeLoading = false
+      presentModal.onWillDismiss()
+      .then((detail: OverlayEventDetail) => {
+         return this.filterProcessing(detail);
+      })
+      .then(listingStoresFiltered => {
+        console.log(listingStoresFiltered)
+        if(this.numOfFilters > 0) {
+          this.listingStoresFiltered = listingStoresFiltered;
+        }
+      })
+      .finally(() => {
+        this.storeLoading = false;
       });
       presentModal.present();
 
@@ -362,129 +412,161 @@ export class StoresTabPage implements OnInit {
     const data = filterData.data;
     this.storeLoading = true;
     if(data && data.numOfFilters > 0) {
+
       this.numOfFilters = data.numOfFilters;
       this.filtersNames = [];
-      
+
       if( data.musicFilters.length > 0) {
-        this.filterStoresScheduling = [];
-        this.storesFiltered = this.stores.filter(store => data.musicFilters.some( music => store.musicType.includes(music)));
         data.musicFilters.forEach(music => {
-          this.filtersNames.push({label: 'musicFilters', filter: music});
+          this.filtersNames.push({label: 'musicFilters', filter: music.music});
         });
       }
 
-      const day:string = data.optionsFilters.daySelection;
-      if(day !== '') {
-        this.filterStoresScheduling = [];
-        let checkStores:Store[] = [];
-        if(this.storesFiltered.length > 0) {
-          checkStores = this.storesFiltered;
-        } else {
-          checkStores = this.stores;
-        }
-
-        this.storesFiltered = checkStores.filter(store => { 
-          let schedule = store.weeklySchedule.find(schedule => schedule.day === day);
-          if(schedule) {
-            this.filterStoresScheduling.push(schedule)
-          }
-          return schedule;
-        });
-
+      const day:number = data.optionsFilters.daySelection;
+      if(day !== null) {
         this.filtersNames.push({label: 'optionsFilters.daySelection', filter: this.days[day].value});
-       
       }
+
+      if (data.optionsFilters.filters.length > 0) { 
+      data.optionsFilters.filters.forEach(filter => {
+        this.filtersNames.push({label: 'optionsFilters.filters', filter: filter});
+      });
+    }
+
+    if(data.classification.value !== classificationEnum.default) {
+      this.filtersNames.push({label: 'classification', filter: data.classification.label});
+    } else {
+      this.classifiStores = [];
+    }
+
+    const hasDeals = data.optionsFilters.filters.find(filter => filter === 'Deals');
+    const hasParties = data.optionsFilters.filters.find(filter => filter === 'Parties');
+    const musicIds = data.musicFilters.map(musicFilter => musicFilter.id); //περιμενω να μου πουν τι θα γινει με αυτο 
+    const sortBy = data.classification.value;
+    this.currentDay = day !== null ? day : this.currentDay;
+    // debugger;
+    return this.storeTabService.getFilteredListing(this.currentDate, this.currentDay, this.storeType, hasDeals, hasParties, musicIds, sortBy).toPromise();
+      
+      // if( data.musicFilters.length > 0) {
+      //   // this.filterStoresScheduling = [];
+      //   // this.storesFiltered = this.stores.filter(store => data.musicFilters.some( music => store.musicType.includes(music)));
+      //   data.musicFilters.forEach(music => {
+      //     this.filtersNames.push({label: 'musicFilters', filter: music.music});
+      //   });
+      // }
+
+      // // const day:number = data.optionsFilters.daySelection;
+      // if(day !== null) {
+      //   // this.filterStoresScheduling = [];
+      //   // let checkStores:Store[] = [];
+      //   // if(this.storesFiltered.length > 0) {
+      //   //   checkStores = this.storesFiltered;
+      //   // } else {
+      //   //   checkStores = this.stores;
+      //   // }
+
+      //   // this.storesFiltered = checkStores.filter(store => { 
+      //   //   let schedule = store.weeklySchedule.find(schedule => schedule.day === day);
+      //   //   if(schedule) {
+      //   //     this.filterStoresScheduling.push(schedule)
+      //   //   }
+      //   //   return schedule;
+      //   // });
+
+      //   // this.filtersNames.push({label: 'optionsFilters.daySelection', filter: this.days[day].value});
+       
+      // }
 
       
-      if (data.optionsFilters.filters.length > 0) { // Deals Parties
-        if(this.storesFiltered.length > 0) {
-          this.filterStoresScheduling = [];
-          debugger;
-          this.storesFiltered = this.storesFiltered.filter(store => {
-            let optionsSchedule = store.weeklySchedule.find(schedule => {
-              if(schedule.day === day) {
-                if(data.optionsFilters.filters.length === 2) {
-                  return !!schedule.deals && !!schedule.parties_lives;
-                } else {
-                  if(data.optionsFilters.filters.includes('Parties')) {
-                    return !!schedule.parties_lives ;
-                  } else if (data.optionsFilters.filters.includes('Deals')) {
-                    return !!schedule.deals;
-                  }
-                }
-              } else {
-                return false;
-              }
+      // if (data.optionsFilters.filters.length > 0) { // Deals Parties
+      //   // if(this.storesFiltered.length > 0) {
+      //   //   this.filterStoresScheduling = [];
+      //   //   debugger;
+      //   //   this.storesFiltered = this.storesFiltered.filter(store => {
+      //   //     let optionsSchedule = store.weeklySchedule.find(schedule => {
+      //   //       if(schedule.day === day) {
+      //   //         if(data.optionsFilters.filters.length === 2) {
+      //   //           return !!schedule.deals && !!schedule.parties_lives;
+      //   //         } else {
+      //   //           if(data.optionsFilters.filters.includes('Parties')) {
+      //   //             return !!schedule.parties_lives ;
+      //   //           } else if (data.optionsFilters.filters.includes('Deals')) {
+      //   //             return !!schedule.deals;
+      //   //           }
+      //   //         }
+      //   //       } else {
+      //   //         return false;
+      //   //       }
 
-            })
+      //   //     })
 
-            if(optionsSchedule) {
-              this.filterStoresScheduling.push(optionsSchedule);
-            }
+      //   //     if(optionsSchedule) {
+      //   //       this.filterStoresScheduling.push(optionsSchedule);
+      //   //     }
 
 
-            return optionsSchedule;
-          })
+      //   //     return optionsSchedule;
+      //   //   })
 
-        } else {
-          debugger;
-          this.storesFiltered = this.stores.filter(store => {
-            let optionsSchedule = store.weeklySchedule.find(schedule => {
+      //   // } else {
+      //   //   debugger;
+      //   //   this.storesFiltered = this.stores.filter(store => {
+      //   //     let optionsSchedule = store.weeklySchedule.find(schedule => {
 
-              if(schedule.day === day) {
-                if(data.optionsFilters.filters.length === 2) {
-                  return !!schedule.deals && !!schedule.parties_lives;
-                } else {
-                  if(data.optionsFilters.filters.includes('Parties')) {
-                    return !!schedule.parties_lives ;
-                  } else if (data.optionsFilters.filters.includes('Deals')) {
-                    return !!schedule.deals;
-                  }
-                }
-              } else {
-                return false;
-              }
+      //   //       if(schedule.day === day) {
+      //   //         if(data.optionsFilters.filters.length === 2) {
+      //   //           return !!schedule.deals && !!schedule.parties_lives;
+      //   //         } else {
+      //   //           if(data.optionsFilters.filters.includes('Parties')) {
+      //   //             return !!schedule.parties_lives ;
+      //   //           } else if (data.optionsFilters.filters.includes('Deals')) {
+      //   //             return !!schedule.deals;
+      //   //           }
+      //   //         }
+      //   //       } else {
+      //   //         return false;
+      //   //       }
 
-            })
+      //   //     })
 
-            if(optionsSchedule) {
-              this.filterStoresScheduling.push(optionsSchedule);
-            }
+      //   //     if(optionsSchedule) {
+      //   //       this.filterStoresScheduling.push(optionsSchedule);
+      //   //     }
 
-            return optionsSchedule;
-          })
-        }
+      //   //     return optionsSchedule;
+      //   //   })
+      //   // }
 
-        data.optionsFilters.filters.forEach(filter => {
-          this.filtersNames.push({label: 'optionsFilters.filters', filter: filter});
-        });
-      }
+      //   data.optionsFilters.filters.forEach(filter => {
+      //     this.filtersNames.push({label: 'optionsFilters.filters', filter: filter});
+      //   });
+      // }
 
-      console.log(this.filterStoresScheduling)
-      console.log(this.storesFiltered)
-      debugger;
+      // console.log(this.filterStoresScheduling)
+      // console.log(this.storesFiltered)
+      // debugger;
 
-      if(data.classification.value !== 'predefined') {
-        let classifiStores:Store[] = [];
-        if(this.storesFiltered.length > 0) {
-          classifiStores = _.cloneDeep(this.storesFiltered);
-        } else {
-          classifiStores = _.cloneDeep(this.stores);
-        }
-        if(data.classification.value === 'minimum') {
-          this.classifiStores = _.sortBy(classifiStores, (minimum) => {
-            return minimum.minimumReservation.price/minimum.minimumReservation.atoma;
-          });
-        } else if(data.classification.value === 'distance') {
-          // this.classifiStores = classifiStores.sort((a,b) => a.apostasi - b.apostasi);
-          this.classifiStores = _.sortBy(classifiStores, 'apostasi');
-        } else if(data.classification.value === 'grade') {
-          //ylopoisi apo back end
-        }
-        this.filtersNames.push({label: 'classification', filter: data.classification.label});
-      } else {
-        this.classifiStores = [];
-      }
+      // if(data.classification.value !== classificationEnum.default) {
+      //   // let classifiStores:Store[] = [];
+      //   // if(this.storesFiltered.length > 0) {
+      //   //   classifiStores = _.cloneDeep(this.storesFiltered);
+      //   // } else {
+      //   //   classifiStores = _.cloneDeep(this.stores);
+      //   // }
+      //   // if(data.classification.value === 'minimum') {
+      //   //   this.classifiStores = _.sortBy(classifiStores, (minimum) => {
+      //   //     return minimum.minimumReservation.price/minimum.minimumReservation.atoma;
+      //   //   });
+      //   // } else if(data.classification.value === 'distance') {
+      //   //   // this.classifiStores = classifiStores.sort((a,b) => a.apostasi - b.apostasi);
+      //   //   this.classifiStores = _.sortBy(classifiStores, 'apostasi');
+      //   // } else if(data.classification.value === 'grade') {
+      //   //   //ylopoisi apo back end
+      //   // }
+      //   this.filtersNames.push({label: 'classification', filter: data.classification.label});
+      // } else {
+      //   this.classifiStores = [];
+      // }
       
     } else {
       this.numOfFilters = 0;
@@ -492,6 +574,12 @@ export class StoresTabPage implements OnInit {
       this.storesFiltered = [];
       this.classifiStores = [];
       this.filterStoresScheduling = [];
+      this.listingStoresFiltered = [];
+      this.storeLoading = true;
+      let dat = new Date(Date.now())
+      let itemDay = this.days.find(day => day.id === dat.getDay());
+      this.currentDay = itemDay.id;
+      return this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType).toPromise();
     }
   }
 
@@ -517,19 +605,30 @@ export class StoresTabPage implements OnInit {
           }
 
         } else if(label === 'classification') {
-            filtersData[label] = {value: 'predefined', label: 'Προκαθορισμενο'}
+            filtersData[label] = {value: classificationEnum.default, label: 'Προκαθορισμενο'}
         } else {
-          let index = filtersData[label].indexOf(filter.filter);
+          let musicFilters: musicFilters[] = filtersData[label];
+          let item = musicFilters.find(musicFilter => musicFilter.music === filter.filter);
+          const index = musicFilters.indexOf(item);
           filtersData[label].splice(index,1);
         }
         //Xanapernaei ta ananeomena gia na ta vrei otan anoixei to filter modal
         this.storage.set('filtersData', filtersData);
         if(this.filtersNames.length > 0) {
-          this.filterProcessing({data: filtersData});
+          this.filterProcessing({data: filtersData})
+          .then(listingStoresFiltered => {
+            if(this.numOfFilters > 0) {
+              this.listingStoresFiltered = listingStoresFiltered;
+            }
+            this.storeLoading = false;
+          });
         } else {
-          this.filterProcessing({data: null});
+          this.filterProcessing({data: null})          
+          .then(listingStoresFiltered => {
+            this.storeLoading = false;
+          });
         }
-        this.storeLoading = false;
+        
       }
     })
   }
@@ -538,16 +637,12 @@ export class StoresTabPage implements OnInit {
   doRefresh(event) {
     console.log("Begin async operation");
     this.refresh = true;
-    this.storesService.fetchStores(this.storeType).subscribe(stores => {
-      console.log("Refresh Start");
-
+    this.storeLoading = true;
+    this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType).subscribe(resp => {
+      this.storeLoading = false;
       event.target.complete();
-
-      // App logic to determine if all data is loaded
-      // and disable the infinite scroll
-      if (stores.length === 6) {
-        //event.target.disabled = true;
-      }
+      debugger;
+      console.log('fetchListingStores called');
     });
   }
 

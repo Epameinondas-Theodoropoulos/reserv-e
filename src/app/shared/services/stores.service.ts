@@ -4,27 +4,123 @@ import { delay, map, tap } from "rxjs/operators";
 import { Schedule } from "../models/schedule.model";
 import { Store } from "../models/store.model";
 import RRule, { Weekday } from 'rrule';
+import { ApplicationHttpClient } from "./base-data.service";
+import { environment } from "src/environments/environment";
+import { listingStores } from "../models/listingStores.model";
+
+import { storeTypeIdEnum } from "../models/enums.model";
 
 export interface Days {
-    id: string, 
+    id: number, 
     value: string, 
-    number: number,
     rruleDay: Weekday
 }
 
 @Injectable({ providedIn: "root" })
 export class StoresService {
 
-days:Days[] = [
-        {id: '0', value: 'Κυριακή', number: 0, rruleDay: RRule.SU},
-        {id: '1', value:'Δευτέρα', number: 1, rruleDay: RRule.MO},
-        {id: '2', value:'Τρίτη', number: 2, rruleDay: RRule.TU},
-        {id: '3', value:'Τετάρτη', number: 3, rruleDay: RRule.WE},
-        {id: '4', value:'Πέμπτη', number: 4, rruleDay: RRule.TH},
-        {id: '5', value:'Παρασκευή', number: 5, rruleDay: RRule.FR},
-        {id: '6', value:'Σάββατο', number: 6, rruleDay: RRule.SA},
+    constructor(
+        private appHttpClient: ApplicationHttpClient
+    ) {}
+
+    days:Days[] = [
+        {id: 0, value: 'Κυριακή',rruleDay: RRule.SU},
+        {id: 1, value:'Δευτέρα', rruleDay: RRule.MO},
+        {id: 2, value:'Τρίτη', rruleDay: RRule.TU},
+        {id: 3, value:'Τετάρτη', rruleDay: RRule.WE},
+        {id: 4, value:'Πέμπτη', rruleDay: RRule.TH},
+        {id: 5, value:'Παρασκευή', rruleDay: RRule.FR},
+        {id: 6, value:'Σάββατο', rruleDay: RRule.SA},
         
       ]; 
+
+      listingStores: listingStores[] = [
+        {
+            id: 1,
+            name: 'Mylos',
+            city: 'Αθήνα',
+            stars: 5,
+            starsCount: 5,
+            hasParties: false,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 61,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: true
+        },
+        {
+            id: 2,
+            name: 'Jojo',
+            city: 'Αθήνα',
+            stars: 2,
+            starsCount: 7,
+            hasParties: true,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 62,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: false
+        },
+        {
+            id: 3,
+            name: 'Voodoo',
+            city: 'Αθήνα',
+            stars: 3.5,
+            starsCount: 34,
+            hasParties: true,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 63,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: true
+        },
+        {
+            id: 4,
+            name: 'Dirty Blonde',
+            city: 'Αθήνα',
+            stars: 5,
+            starsCount: 453,
+            hasParties: false,
+            hasDeals: false,
+            attachmentId: 7,
+            minimumReservationPrice: 64,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: true
+        },
+        {
+            id: 5,
+            name: 'Why Sleep',
+            city: 'Αθήνα',
+            stars: 5,
+            starsCount: 6787,
+            hasParties: false,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 65,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: false
+        },
+        {
+            id: 6,
+            name: 'Kolasi',
+            city: 'Αθήνα',
+            stars: 5,
+            starsCount: 123,
+            hasParties: true,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 66,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: true
+        }
+    ]
+
     
     stores: Store[] = [
         {
@@ -100,7 +196,7 @@ days:Days[] = [
             ],
             weeklySchedule: [
                 {
-                    day: '1',
+                    day: 1,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 50,
@@ -125,7 +221,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '4',
+                    day: 4,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 62,
@@ -137,7 +233,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '6',
+                    day: 6,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -149,7 +245,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '0',
+                    day: 0,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -247,7 +343,7 @@ days:Days[] = [
             ],
             weeklySchedule: [
                 {
-                    day: '1',
+                    day: 1,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 60,
@@ -255,7 +351,7 @@ days:Days[] = [
                     },
                 },
                 {
-                    day: '4',
+                    day: 4,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 66,
@@ -270,7 +366,7 @@ days:Days[] = [
                     }],
                 },
                 {
-                    day: '2',
+                    day: 2,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 60,
@@ -290,7 +386,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '5',
+                    day: 5,
                     hours: '23:00 - 09:00',
                     minimumReservation: {
                         price: 100,
@@ -302,7 +398,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '0',
+                    day: 0,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 90,
@@ -350,7 +446,7 @@ days:Days[] = [
             optionsFilters: ['Deals', 'Προσφορά'],
             weeklySchedule: [
                 {
-                    day: '1',
+                    day: 1,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 90,
@@ -366,7 +462,7 @@ days:Days[] = [
 
                 },
                 {
-                    day: '4',
+                    day: 4,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 81,
@@ -381,7 +477,7 @@ days:Days[] = [
                     }],
                 },
                 {
-                    day: '6',
+                    day: 6,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 70,
@@ -397,7 +493,7 @@ days:Days[] = [
                     ],
                 },
                 {
-                    day: '5',
+                    day: 5,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 60,
@@ -413,7 +509,7 @@ days:Days[] = [
                     ],
                 },
                 {
-                    day: '0',
+                    day: 0,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 90,
@@ -513,7 +609,7 @@ days:Days[] = [
 
             weeklySchedule: [
                 {
-                    day: '1',
+                    day: 1,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 50,
@@ -522,7 +618,7 @@ days:Days[] = [
 
                 },
                 {
-                    day: '4',
+                    day: 4,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 60,
@@ -531,7 +627,7 @@ days:Days[] = [
 
                 },
                 {
-                    day: '5',
+                    day: 5,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 70,
@@ -558,7 +654,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '0',
+                    day: 0,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 40,
@@ -658,7 +754,7 @@ days:Days[] = [
             ],             
             weeklySchedule: [
                 {
-                    day: '1',
+                    day: 1,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -671,7 +767,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '4',
+                    day: 4,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -684,7 +780,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '5',
+                    day: 5,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -705,7 +801,7 @@ days:Days[] = [
                     }
                 },
                 {
-                    day: '0',
+                    day: 0,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 90,
@@ -817,7 +913,7 @@ days:Days[] = [
             ],
             weeklySchedule: [
                 {
-                    day: '1',
+                    day: 1,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -825,7 +921,7 @@ days:Days[] = [
                     },
                 },
                 {
-                    day: '4',
+                    day: 4,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -833,7 +929,7 @@ days:Days[] = [
                     },
                 },
                 {
-                    day: '3',
+                    day: 3,
                     hours: '23:00 - 08:10',
                     minimumReservation: {
                         price: 85,
@@ -849,7 +945,7 @@ days:Days[] = [
 
                 },
                 {
-                    day: '5',
+                    day: 5,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -857,7 +953,7 @@ days:Days[] = [
                     },
                 },
                 {
-                    day: '0',
+                    day: 0,
                     hours: '23:00 - 08:00',
                     minimumReservation: {
                         price: 80,
@@ -894,13 +990,14 @@ days:Days[] = [
     ]
     private _stores = new BehaviorSubject<Store[]>([]);
 
+
     get storesObs() {
         return this._stores.asObservable();
-      }
+    }
     
-    public fetchStores(type: string): Observable<Store[]> {
+    fetchStores(type): Observable<any> {
         return of(this.stores).pipe(
-            delay(2000),
+            delay(1000),
             map(stores => {
                 const storeData: Store[] = stores.filter(store => store.type === type);
                 return storeData;
@@ -911,7 +1008,7 @@ days:Days[] = [
         );
     }
 
-    public fetchStore(storeId: number): Observable<Store> {
+    fetchStore(storeId: number): Observable<Store> {
         const store =  this.stores.find(store => store.id === storeId);
         return of(store).pipe(
             // delay(500),
@@ -920,6 +1017,10 @@ days:Days[] = [
                 return storeDetails;
             })
         );
+    }
+
+    getIcon(attachmentId: number) {
+        return this.appHttpClient.getAttachments(environment.endpoints.listing.attachment + '/' + attachmentId);
     }
 
 }

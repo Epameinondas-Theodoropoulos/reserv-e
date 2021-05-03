@@ -121,7 +121,7 @@ export class StoreStep2Page implements OnInit {
   isLoading: boolean;
   dayMinimum: MinimumReservation;
   days: Days[]= []; 
-  currentDay: string;
+  currentDay: Number;
   schedule: Schedule;
   peopleNum: number;
   bottlesNum: number;
@@ -227,7 +227,7 @@ export class StoreStep2Page implements OnInit {
     this.days = this.storesService.days;
     let dat = new Date(Date.now());
 
-    let itemDay = this.days.find(day => day.number === dat.getDay());
+    let itemDay = this.days.find(day => day.id === dat.getDay());
     this.currentDay = itemDay.id;
     this.storage.get('storeDetails').then(storeDetails => {
       this.storeDetails = storeDetails;
@@ -371,7 +371,7 @@ export class StoreStep2Page implements OnInit {
   
       renderEvent.body.forEach((day) => {
         const dayOfMonth = day.date.getDay();
-        let openDay = scheduleDays.find(day => day.number === dayOfMonth);
+        let openDay = scheduleDays.find(day => day.id === dayOfMonth);
         if(openDay) {
           day.inMonth = true;
         } else {
@@ -484,8 +484,8 @@ export class StoreStep2Page implements OnInit {
   eventClicked(event: CalendarEvent<any>): void {
     if(event.id === 'deal') {
       const eventDay = event.start.getDay();
-      const schedule = this.storeDetails.weeklySchedule.find(storeSchedule =>  parseInt(storeSchedule.day) === eventDay);
-      const findDay = this.days.find(day => parseInt(day.id) === eventDay);
+      const schedule = this.storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
+      const findDay = this.days.find(day => day.id === eventDay);
       
       this.modalCtrl.create({
         component: DealModalPage,

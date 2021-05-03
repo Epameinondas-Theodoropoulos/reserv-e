@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { StoresTabPage } from './stores-tab.page';
@@ -10,6 +10,7 @@ import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { FiltersModalPageModule } from './filters-modal/filters-modal.module';
 import { RouterModule, Routes } from '@angular/router';
 import { StoresComponent } from '../../shared/components/stores/stores.component';
+import { StoreTabService } from './store-tab.service';
 
 const routes: Routes = [
   {
@@ -31,12 +32,14 @@ const routes: Routes = [
     CommonModule,
     FormsModule,
     IonicModule,
-    RouterModule.forChild(routes),
     SharedModule,
-    FiltersModalPageModule
+    RouterModule.forChild(routes),
+    FiltersModalPageModule,
+    
+    
   ],
   declarations: [StoresTabPage],
   entryComponents:[ModalPerioxesPage, FiltersModalPage],
-  providers: [NativePageTransitions],
+  providers: [NativePageTransitions, DatePipe],
 })
 export class StoresTabPageModule {}

@@ -11,7 +11,7 @@
   <div *ngIf="!searchValue && !loading && allStores.length === 0; else all">
     <ion-list >
       <ion-list-header>
-        <ion-label><b>Αναζήτησε το {{storeType}} που θέλεις</b></ion-label>
+        <ion-label><b>Αναζήτησε τα {{storeType}} που θέλεις</b></ion-label>
       </ion-list-header>
     </ion-list>
   
@@ -22,7 +22,7 @@
   
       <ion-item button (click)="setSearch(recentSearch)" *ngFor="let recentSearch of recentSearches">
         <ion-icon slot="start" name="search-outline"></ion-icon>
-        <ion-label>{{recentSearch}}</ion-label>
+        <ion-label>{{recentSearch.searchtext}}</ion-label>
       </ion-item>
   
     </ion-list>
@@ -35,7 +35,7 @@
 
       <ion-item button (click)="goToStore(store)" *ngFor="let store of protaseis; let i = index">
         <ion-thumbnail>
-          <img  [src]="store.icon">
+          <img  [src]="getIcon(store.attachmentId)">
         </ion-thumbnail>
         <ion-label>{{store.name}}</ion-label>
       </ion-item>
@@ -49,7 +49,7 @@
   </div>
 
   <div *ngIf="allStores.length > 0">
-    <app-stores [storeLoading]="loading" [storesRating]="storesRating" [Stores]="allStores" [filteredFlag]="filteredFlag" [storesScheduling]="storesScheduling"></app-stores>
+    <app-stores [storeLoading]="loading" [ListingStores]="allStores"  [filteredFlag]="filteredFlag" ></app-stores>
   
   </div>
 

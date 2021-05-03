@@ -4,7 +4,7 @@ import { ModalBaseComponent } from './components/modal-base/modal-base.component
 import { IonicModule } from '@ionic/angular';
 import { ModalPerioxesPageModule } from './pages/modal-perioxes/modal-perioxes.module';
 import { StoresComponent } from './components/stores/stores.component';
-import { CalendarPageModule } from './pages/calendar/calendar.module';
+import { ApplicationHttpClient } from './services/base-data.service';
 
 
 
@@ -14,8 +14,8 @@ import { CalendarPageModule } from './pages/calendar/calendar.module';
     CommonModule,
     IonicModule,
     ModalPerioxesPageModule,
-    CalendarPageModule
   ],
-  exports: [ModalBaseComponent, StoresComponent]
+  exports: [ModalBaseComponent, StoresComponent],
+  providers: [ApplicationHttpClient]
 })
 export class SharedModule { }

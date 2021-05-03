@@ -4,14 +4,18 @@ import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 import { Item } from "../models/item.model";
 import { BehaviorSubject, Observable, of, Subject } from "rxjs";
-import { delay } from "rxjs/operators";
+import { delay, map, tap } from "rxjs/operators";
+import { ApplicationHttpClient } from "./base-data.service";
+import { environment } from "src/environments/environment";
+import { StorageService } from "./storage.service";
 
 @Injectable({ providedIn: "root" })
 export class LocationService {
 
     latitude: any = 0; //latitude
     longitude: any = 0; //longitude
-    address = new Subject<string>();
+    _address = new Subject<string>();
+    _position = new Subject<NativeGeocoderResult>();
     private geolocation: Geolocation = new Geolocation();
     private nativeGeocoder: NativeGeocoder = new NativeGeocoder();
     options = {
@@ -20,8 +24,17 @@ export class LocationService {
         maximumAge: 3600
       };
 
-    addr() {
-        return this.address.asObservable();
+      constructor(
+        private appHttpClient: ApplicationHttpClient,
+        private storage: StorageService,
+    ) {}
+
+    get address() {
+        return this._address.asObservable();
+    }
+
+    get position() {
+        return this._position.asObservable();
     }
 
         // use geolocation to get user's device coordinates
@@ -45,19 +58,21 @@ export class LocationService {
         maxResults: 5
     };
 
-    obs: Observable<string>;
+
     // get address using coordinates
     getAddress(lat,long){
         debugger;
        return this.nativeGeocoder.reverseGeocode(lat, long, this.nativeGeocoderOptions)
         .then((res: NativeGeocoderResult[]) => {
             debugger;
+           this._position.next(res[0]);
+
         // let addr = this.pretifyAddress(res[0]);
-            const locality = res[0].locality;
-            // this.obs = 
-            return this.getPerioxi(locality).subscribe(perioxi => {
+
+            return this.getPerioxi(res[0])
+            .subscribe(perioxi => {
                 debugger;
-                this.address.next(perioxi);
+                this._address.next(perioxi);
             });
         }).catch((error: any) => {
             alert('Error getting location 2'+ JSON.stringify(error));
@@ -65,8 +80,169 @@ export class LocationService {
         });
     }
 
-    getPerioxi(locality: string) {
-        return of('Αθηνα').pipe(delay(2000));
+    _perioxes = [
+        {
+          id: 1,
+          onoma: 'Αθήνα',
+          subPerioxes: [
+            {
+                id: 1.1,
+              onoma: 'Ανατολική Αττική'
+            },
+            {
+                id: 1.2,
+              onoma: 'Κέντρο'
+            },
+            {
+                id: 1.3,
+              onoma: 'Δυτικά Προάστια',
+              subMeroi: [
+                {
+                    id: 1.31,
+                  onoma: 'Ίλιον'
+                },
+                {
+                    id: 1.32,
+                  onoma: 'Πετρούπολη'
+                },
+                {
+                    id: 1.33,
+                  onoma: 'Αιγάλεω'
+                },
+                {
+                    id: 1.34,
+                  onoma: 'Χαιδάρι'
+                },
+                {
+                    id: 1.35,
+                  onoma: 'Καματερό'
+                },
+                {
+                    id: 1.36,
+                  onoma: 'Άγιοι Ανάργυροι'
+                },
+              ]
+            },
+            {
+                id: 1.4,
+              onoma: 'Νότια Προάστια'
+            },
+            {
+                id: 1.5,
+              onoma: 'Μεσόγεια'
+            },
+            {
+                id: 1.6,
+              onoma: 'Πειραιάς και Περίχωρα'
+            },
+            {
+                id: 1.7,
+              onoma: 'Βόρεια Προάστια',
+              subMeroi: [
+                {
+                    id: 1.71,
+                  onoma: 'Κηφησιά'
+                },
+                {
+                    id: 1.72,
+                  onoma: 'Άνοιξη'
+                },
+                {
+                    id: 1.73,
+                  onoma: 'Χαλάνδρι'
+                },
+              ]
+            },
+            {
+                id: 1.8,
+              onoma: 'Βορειοδυτικά Προάστια'
+            },
+          ]
+        },
+        {
+            id: 2,
+          onoma: 'Θεσσαλονίκη',
+          subPerioxes: [
+            {
+                id: 2.1,
+              onoma: 'Ανατολική Θεσσαλονίκη',
+              subMeroi: [
+                {
+                    id: 2.11,
+                  onoma: 'Ανάληψη'
+                },
+                {
+                    id: 2.12,
+                  onoma: 'Χαριλάου'
+                },
+                {
+                    id: 2.13,
+                  onoma: 'Καλαμαριά'
+                },
+                {
+                    id: 2.14,
+                  onoma: 'Τούμπα'
+                },
+              ]
+            },
+            {
+                id: 2.2,
+              onoma: 'Δυτική Θεσσαλονίκη',
+              subMeroi: [
+                {
+                    id: 2.21,
+                  onoma: 'Διαβατά'
+                },
+                {
+                    id: 2.22,
+                  onoma: 'ΑνάΕύοσμοςληψη'
+                },
+                {
+                    id: 2.23,
+                  onoma: 'Νεάπολη'
+                },
+              ]
+            },
+            {
+                id: 2.3,
+              onoma: 'Κεντρική Θεσσαλονίκη'
+            },
+            {
+                id: 2.4,
+              onoma: 'Περίχωρα Θεσσαλονίκης'
+            },
+            {
+                id: 2.5,
+              onoma: 'Υπόλοιπο Νομού Θεσσαλονίκης'
+            },
+          ]
+        },
+        {
+            id: 3,
+          onoma: 'Πάτρα'
+        }
+    ]
+
+    perioxes = {
+        currentCityId: 1,
+        currentCity: 'Αθήνα',
+        perioxes: this._perioxes
+    }
+
+
+
+    getPerioxi(position: NativeGeocoderResult) {
+        // return this.appHttpClient.post(environment.endpoints.shared.position,position);
+        return of(this.perioxes)
+        .pipe(
+            delay(2000),
+            tap(perioxes => {
+                this.storage.set('perioxesList', perioxes.perioxes)
+            }),
+            map(perioxes => {
+                return perioxes.currentCity;
+            })
+        );
     }
 
     

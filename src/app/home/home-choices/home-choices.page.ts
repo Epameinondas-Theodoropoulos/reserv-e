@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { AuthService } from 'src/app/auth/auth.service';
+import { storeTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
@@ -45,7 +46,7 @@ export class HomeChoicesPage implements OnInit {
   ngOnInit() {
     this.open = false;
     // this.locationService.getCurrentCoordinates(); // Pairnei tis sintetagmenes kai thn perioxi pou einai kapoios
-    this.locationService.addr().subscribe(perioxi => {
+    this.locationService.address.subscribe(perioxi => {
       // latitude: 37.422017
       // longitude: -122.0840703
       // countryCode: "US"
@@ -90,7 +91,7 @@ export class HomeChoicesPage implements OnInit {
 
       debugger;
       this.perioxi = perioxi;
-      this.storage.set('map_perioxi', this.perioxi);
+      // this.storage.set('map_perioxi', this.perioxi);
       // this.addre = addr;
       // this.address = Object.keys(addr);
     })
@@ -111,9 +112,9 @@ export class HomeChoicesPage implements OnInit {
     //   }
     // };
     // this.router.navigate(['/home'], navigationExtras)
-
+    // storeTypeIdEnum[storeType]
     this.storage.set('storeType', storeType);
-    this.storage.set('map_perioxi', this.perioxi) // pros to paron to exw edw gia na douleuei
+    // this.storage.set('map_perioxi', this.perioxi) // pros to paron to exw edw gia na douleuei
     let navigationOptions: NavigationOptions = {
       state: {
       }

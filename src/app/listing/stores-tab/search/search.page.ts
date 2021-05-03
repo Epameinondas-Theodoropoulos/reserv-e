@@ -1,11 +1,14 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AnimationBuilder, createAnimation, Animation, IonSearchbar } from '@ionic/angular';
+import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavController } from '@ionic/angular';
+import {  NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
+import { listingStores } from 'src/app/shared/models/listingStores.model';
+import { RecentSearch } from 'src/app/shared/models/recentSearch.model';
 import { Store } from 'src/app/shared/models/store.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { StoresService } from 'src/app/shared/services/stores.service';
-import { leavingAnimation } from '../../../shared/animation';
+import { Days, StoresService } from 'src/app/shared/services/stores.service';
+import { enter_leavingAnimation, leavingAnimation } from '../../../shared/animation';
 import { SearchService } from './search.service';
 
 @Component({
@@ -17,26 +20,26 @@ export class SearchPage implements OnInit, OnDestroy {
 
   leavingAnimation: AnimationBuilder;
   searchValue: string;
-  protaseis: Store[];
+  protaseis: listingStores[];
   recentSearchValues: string[];
   loading: boolean;
-  allStores: Store[];
-  storesRating: number[]=[];
-  averageRatings: number;
-  diaskedasi: number;
-  exipiretisi: number;
-  xwros: number;
-  recentSearches: string[];
+  allStores: listingStores[]
+  recentSearches: RecentSearch[];
   @ViewChild('bar') searchbar: IonSearchbar;
   clear: boolean = false;
   storeType: string;
-  storesScheduling = [];
   filteredFlag: boolean;
   searchAllStoresSubscription: Subscription;
   recentSearchSubscription: Subscription;
   searchWithLettersSubscription: Subscription;
-  currentDay: string;
-  constructor(private storeService: StoresService, private searchService: SearchService, private storage: StorageService) {}
+  currentDay: number;
+  days: Days[];
+  constructor(
+    private storesService: StoresService, 
+    private searchService: SearchService, 
+    private storage: StorageService,
+    private navCtrl: NavController,
+    ) {}
 
   ngOnInit() {
     this.leavingAnimation = leavingAnimation;
@@ -45,6 +48,7 @@ export class SearchPage implements OnInit, OnDestroy {
     this.protaseis = [];
     this.allStores = [];
     this.filteredFlag = false;
+    this.days = this.storesService.days;
     
     this.storage.get('currentDay').then(currentDay => {
       if(currentDay) {
@@ -77,8 +81,7 @@ export class SearchPage implements OnInit, OnDestroy {
     this.searchValue = null;
     this.protaseis = [];
     this.allStores = [];
-    this.averageRatings = 0;
-    this.storesRating = [];
+
     this.clear = true;
   }
 
@@ -118,46 +121,22 @@ export class SearchPage implements OnInit, OnDestroy {
       this.loading = false;
     
       this.allStores = storeData;
-      this.allStores.forEach(store => {
-        this.averageRatings = 0;
-        if(store.ratings) {
-          store.ratings.forEach(rating => {
-            this.diaskedasi = 0;
-            this.exipiretisi = 0;
-            this.xwros = 0;
-            rating.stars.forEach(star => {
-              this.diaskedasi+=star.diskedasi;
-              this.exipiretisi+=star.exipiretisi;
-              this.xwros+=star.xwros;
-            });
-            let avgDias = this.diaskedasi/rating.stars.length;
-            let avgExi = this.exipiretisi/rating.stars.length;
-            let avgXwrs = this.xwros/rating.stars.length;
-            let avgRate = (avgDias+avgExi+avgXwrs)/3;
-            this.averageRatings+=avgRate;
-          });
-          let strRating = this.averageRatings/store.ratings.length;
-          this.storesRating.push(strRating);
-        } else {
-          this.storesRating.push(0);
-        }
-      })
-
-      this.allStores.forEach(store => {
-        let scedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-        if(scedule) {
-          this.storesScheduling.push(scedule)
-        } else {
-          this.storesScheduling.push({})
-        }
-
-      })
 
     })
   }
 
-  goToStore(store: Store) {
+  goToStore(store: listingStores) {
     console.log('Go to store')
+
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation
+    }
+
+    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', store.id], animations);
+  }
+
+  getIcon(attachmentId: number) {
+    return this.storesService.getIcon(attachmentId);
   }
 
   ngOnDestroy() {

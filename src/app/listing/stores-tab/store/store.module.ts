@@ -7,7 +7,6 @@ import { IonicModule } from '@ionic/angular';
 import { StorePageRoutingModule } from './store-routing.module';
 
 import { StorePage } from './store.page';
-import { CalendarPage } from 'src/app/shared/pages/calendar/calendar.page';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { DealModalPageModule } from './deal-modal/deal-modal.module';
 import { DealModalPage } from './deal-modal/deal-modal.page';
@@ -22,6 +21,6 @@ import { DealModalPage } from './deal-modal/deal-modal.page';
     DealModalPageModule
   ],
   declarations: [StorePage],
-  entryComponents: [CalendarPage, DealModalPage]
+  entryComponents: [DealModalPage]
 })
 export class StorePageModule {}

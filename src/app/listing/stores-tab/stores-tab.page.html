@@ -110,12 +110,20 @@
   </ion-item-divider>
 
 	<div>
-    <div class="ion-text-start found">
-      <h5>Βρήκαμε {{this.storesFiltered.length > 0 ? this.storesFiltered.length : stores.length}}  {{this.storesFiltered.length > 0 ? this.storesFiltered.length > 1 ? 'μαγαζιά': 'μαγαζι' : stores.length > 1 ? 'μαγαζιά': 'μαγαζι'}}</h5>
+    <div class="ion-text-start found" *ngIf="!storeLoading">
+      <h5>Βρήκαμε {{listingStoresFiltered.length > 0 ? listingStoresFiltered.length : listingStores.length}}  {{listingStoresFiltered.length > 0 ? listingStoresFiltered.length > 1 ? 'μαγαζιά': 'μαγαζι' : listingStores.length > 1 ? 'μαγαζιά': 'μαγαζι'}}</h5>
+    </div>
+    <div class="ion-text-start found" *ngIf="storeLoading">
+      <ion-skeleton-text></ion-skeleton-text>
     </div>
 		<div>
 			<br>
-      <app-stores [storeLoading]="storeLoading" [storesRating]="storesRating" [currentDay]="currentDay" [filteredFlag]="getFilteredFlag()" [Stores]="getTabStores()" [storesScheduling]="getScheduling()"></app-stores>
+      <app-stores 
+      [storeLoading]="storeLoading" 
+      [filteredFlag]="getFilteredFlag()" 
+      [ListingStores]="getListingStores()"
+      [day]="currentDay"
+      ></app-stores>
     </div>
   </div>
 </ion-content>

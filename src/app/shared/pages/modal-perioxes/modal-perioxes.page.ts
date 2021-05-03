@@ -9,11 +9,13 @@ import { of, Subject } from 'rxjs';
 import { delay } from 'rxjs/operators';
 
 export interface subMeroi {
+  id: number;
   onoma: string;
   isChecked: boolean;
 }
 
 export interface subPerioxes {
+  id: number;
   onoma: string;
   subMeroi?: subMeroi[] ;
   isChecked: boolean;
@@ -22,6 +24,7 @@ export interface subPerioxes {
 }
 
 export interface Perioxes {
+  id: number;
   onoma: string;
   subPerioxes?: subPerioxes[]
   isChecked: boolean;
@@ -349,7 +352,8 @@ export class ModalPerioxesPage implements OnInit {
 
   subPerioxesArr: subPerioxes[] = [];
   subMeroiArr: subMeroi[] = [];
-  map_perioxi: string;
+  @Input() map_perioxi: string;
+  @Input() perioxesList = [];
   firstTime: boolean = true;
   radioValue = 'Θεσσαλονίκη';
 
@@ -374,6 +378,7 @@ export class ModalPerioxesPage implements OnInit {
         meroiFlag = true;
       }
       let subPerioxi:subPerioxes = {
+        id: _subPerioxi.id,
         onoma: _subPerioxi.onoma,
         isChecked: false,
         open: false,
@@ -392,6 +397,7 @@ export class ModalPerioxesPage implements OnInit {
   transformSubMeroi(_subMeroi) {
     let subMeroi: subMeroi[] = _subMeroi.map(_subMeros => {
       let subMeros:subMeroi = {
+        id: _subMeros.id,
         onoma: _subMeros.onoma,
         isChecked: false
       };
@@ -401,15 +407,19 @@ export class ModalPerioxesPage implements OnInit {
   }
 
   ionViewWillEnter() {
+    
     this.storage.get('perioxiData').then((data) => {
-      this.getPerioxes().subscribe( perioxes => {
 
-        let mapPerioxes = perioxes.map<Perioxes>(_perioxi => {
+
+      // this.getPerioxes().subscribe( perioxes => {
+
+        let mapPerioxes = this.perioxesList.map<Perioxes>(_perioxi => {
           let subPerioxesFlag = false;
           if(_perioxi.subPerioxes) {
             subPerioxesFlag = true;
           }
           let perioxi: Perioxes = {
+            id: _perioxi.id,
             onoma: _perioxi.onoma,
             isChecked: false,
             open: false,
@@ -459,7 +469,9 @@ export class ModalPerioxesPage implements OnInit {
             }
           }
         }
-      })
+
+
+      // })
     })
 
   }
@@ -467,7 +479,7 @@ export class ModalPerioxesPage implements OnInit {
 
   getPerioxes() {
     return of(this._perioxes).pipe(
-      delay(10)
+      delay(500)
     )
   }
 

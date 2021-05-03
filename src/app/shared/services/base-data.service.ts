@@ -42,7 +42,6 @@ export class ApplicationHttpClient {
      * @returns {Observable<T>}
      */
     public post<T>(endPoint: string, params: Object, options?: IRequestOptions): Observable<T> {
-        debugger;
         return this.http.post<T>(this.api + endPoint, params, options);
     }
 
@@ -69,6 +68,18 @@ export class ApplicationHttpClient {
 
     public deleteWithParams<T>(endPoint: string, params: Object): Observable<T> {
         return this.http.request<T>('delete', this.api + endPoint, { body: params });
+    }
+
+    public transformParams(object: Object): HttpParams {
+        let params = new HttpParams();
+        Object.keys(object).forEach(key => {
+            params = params.append(key, object[key])
+        });
+        return params;
+    }
+
+    public getAttachments(endPoint: string) {
+        return this.api + endPoint;
     }
 
 }

@@ -2,6 +2,7 @@ import { AfterContentInit, AfterViewChecked, AfterViewInit, Component, Input, On
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { enter_leavingAnimation } from '../../animation';
+import { listingStores } from '../../models/listingStores.model';
 import { MinimumReservation } from '../../models/minimumReservation.model';
 import { Schedule } from '../../models/schedule.model';
 import { Store } from '../../models/store.model';
@@ -15,17 +16,15 @@ import { Days, StoresService } from '../../services/stores.service';
 })
 export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked, AfterContentInit {
 
-  @Input('Stores') Stores: Store[];
-  @Input('storesRating') storesRating: number[];
-  @Input('storeLoading') storeLoading: boolean;
-  @Input('storesScheduling') storesScheduling: Schedule[];
-  @Input('currentDay') currentDay: string;
+
+  @Input('ListingStores') ListingStores: listingStores[];
+  @Input('storeLoading') storeLoading: boolean = true;
   @Input('filteredFlag') filteredFlag: boolean;
+  @Input('day') day: number;
 
   days: Days[] = [] ;
   
   stores: Store[];
-  isLoading: boolean = false;
   refresh: boolean = false;
   parties_lives: string;
 
@@ -39,7 +38,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   ngOnInit() {
     console.log('Stores Oninit')
     this.days = this.storesService.days;
-    console.log(this.storesScheduling)
+    console.log(this.ListingStores[0])
 
   }
 
@@ -61,7 +60,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   }
   ngAfterViewChecked() {
     // console.log('Stores AfterViewChecked')
-    this.isLoading = true;
+
     // this.stores = [];
         // this.initRegularPostsSubscription = this.postsService.fetchPosts(false).subscribe(() => {
     //   this.isLoading = false;
@@ -73,13 +72,11 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   }
 
-  onClickStore(store: Store, index: number) {
+  onClickStore(store: listingStores) {
     console.log("clicked store");
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation
     }
-
-    // this.storage.set('storeSchedule', this.storesScheduling[index]);
 
     this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
   }
@@ -95,10 +92,14 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
       // App logic to determine if all data is loaded
       // and disable the infinite scroll
-      if (this.Stores.length === 5) {
-        event.target.disabled = true;
-      }
+      // if (this.Stores.length === 5) {
+      //   event.target.disabled = true;
+      // }
     // });
+  }
+
+  getIcon(attachmentId: number) {
+    return this.storesService.getIcon(attachmentId);
   }
 
 }

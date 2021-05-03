@@ -1,9 +1,9 @@
 
-<div *ngIf="!storeLoading">
+<!-- <div *ngIf="!storeLoading">
   <ion-card *ngFor="let store of Stores; let i = index" (click)="onClickStore(store, i)" button>
     <ion-card-header>
       <ion-thumbnail>
-        <img  [src]="store.icon">
+        <img  [src]="getIcon(7)">
       </ion-thumbnail>
       <ion-card-title> 
         <ion-text class="text"> <b>{{ store.name }} - {{store.informations.address.perioxi}}</b></ion-text>
@@ -11,7 +11,7 @@
         <ion-icon name="star" class="icon"></ion-icon> 
         <ion-text class="text">{{storesRating[i] | number:'1.1-1'}}  ({{store.ratings? store.ratings.length : 0}})</ion-text>
         <br>
-        <!-- Tha deixnei tin timi gia tin torini imera. An den exei timi gia thn imera tha vgazei to keimeno -->
+        <!- - Tha deixnei tin timi gia tin torini imera. An den exei timi gia thn imera tha vgazei to keimeno - ->
           <ion-text class="text" *ngFor="let storeChedule of storesScheduling; let schIndex = index">
             <span *ngIf="schIndex === i && storeChedule.day">
               Ελάχιστη 1 μπουκάλι {{storeChedule.minimumReservation.price}}€/{{storeChedule.minimumReservation.atoma}} άτομα
@@ -37,7 +37,7 @@
         <ion-chip color="tertiary" *ngIf="schIndex === i && storeChedule.parties_lives; else noParty">
           <ion-icon name="accessibility-outline"></ion-icon>
           <ion-text>
-            <!-- {{store.weeklySchedule.reduce(reducer, '')}} -->
+            <!- - {{store.weeklySchedule.reduce(reducer, '')}} - ->
             Party
             
           </ion-text>
@@ -59,23 +59,85 @@
           <ion-icon  name="alert-outline"></ion-icon>
           <ion-label  >Κανένα Deal</ion-label>
         </ion-chip>
-  
-        <!-- <ion-chip color="danger" *ngIf="storeChedule.offers">
-          <ion-icon  name="checkbox-outline"></ion-icon>
-          <ion-label  >Προσφορά</ion-label>
-        </ion-chip> -->
+
       </ng-container>
 
     </ion-card-content>
   </ion-card>
   
-  <!-- <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)">
+  <!- - <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)">
     <ion-infinite-scroll-content
       loadingSpinner="bubbles"
       loadingText="Loading more data..."
     >
     </ion-infinite-scroll-content>
-  </ion-infinite-scroll> -->
+  </ion-infinite-scroll> - ->
+  
+  <br>
+  <br>
+</div> -->
+
+<div *ngIf="!storeLoading">
+  <ion-card *ngFor="let store of ListingStores; let i = index" (click)="onClickStore(store)" button>
+    <ion-card-header>
+      <ion-thumbnail>
+        <img  [src]="getIcon(store.attachmentId)">
+      </ion-thumbnail>
+      <ion-card-title> 
+        <ion-text class="text"> <b>{{ store.name }} - {{store.city}}</b></ion-text>
+        <br>
+        <ion-icon name="star" class="icon"></ion-icon> 
+        <ion-text class="text">{{store.stars | number:'1.1-1'}}  ({{store.starsCount}})</ion-text>
+        <br>
+          <ion-text class="text" >
+            <span *ngIf="store.isOpen">
+              Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα
+            </span>
+            <span *ngIf="!store.isOpen" #noopen>
+              Κάνε click για να δεις το πρόγραμμα και τις τιμές για να κλείσεις για τις επόμενες ημέρες.
+            </span>
+          </ion-text>
+
+      </ion-card-title>
+      
+    </ion-card-header>
+    
+    <ion-card-content>
+
+        <ion-chip color="danger" >
+          <ion-label *ngIf="!filteredFlag" >Σήμερα </ion-label>
+          <ion-label *ngIf="filteredFlag" >{{days[day].value}} </ion-label>
+          <ion-icon name="caret-forward-outline"></ion-icon>
+        </ion-chip>
+
+        <ion-chip color="tertiary" *ngIf="store.hasParties; else noParty">
+          <ion-icon name="accessibility-outline"></ion-icon>
+          <ion-text>
+
+            Party
+            
+          </ion-text>
+        </ion-chip>
+
+        <ion-chip #noParty color="tertiary" *ngIf="!store.hasParties">
+          <ion-icon  name="man-outline"></ion-icon>
+          <ion-text>
+            Κανένα party
+          </ion-text>
+        </ion-chip>
+        
+        <ion-chip color="success" *ngIf="store.hasDeals; else noDeal">
+          <ion-icon  name="checkmark"></ion-icon>
+          <ion-label  >Deals</ion-label>
+        </ion-chip>
+
+        <ion-chip #noDeal color="success" *ngIf="!store.hasDeals">
+          <ion-icon  name="alert-outline"></ion-icon>
+          <ion-label  >Κανένα Deal</ion-label>
+        </ion-chip>
+
+    </ion-card-content>
+  </ion-card>
   
   <br>
   <br>

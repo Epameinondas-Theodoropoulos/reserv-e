@@ -181,7 +181,7 @@ export class StorePage implements OnInit {
     let deviceWidth = window.screen.width;
     let deviceHeight = window.screen.height;
     let devicePixelAspectRation = window.devicePixelRatio;
-  
+    // this.platform // me tis epiloges pou exei mporeis na deis to dimension
     // console.log('Width: ' + deviceWidth);
     // console.log('Height: ' + deviceHeight);
     // console.log('Pixel Aspect Ratio: ' + devicePixelAspectRation);

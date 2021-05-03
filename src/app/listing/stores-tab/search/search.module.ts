@@ -21,6 +21,5 @@ import { StoresComponent } from '../../../shared/components/stores/stores.compon
   ],
   declarations: [SearchPage],
   providers: [SearchService],
-  // entryComponents: [StoresComponent]
 })
 export class SearchPageModule {}

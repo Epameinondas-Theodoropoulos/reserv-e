@@ -5,6 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 
 import { FiltersModalPage } from './filters-modal.page';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { ApplicationHttpClient } from 'src/app/shared/services/base-data.service';
 
 @NgModule({
   imports: [
@@ -12,6 +14,7 @@ import { FiltersModalPage } from './filters-modal.page';
     FormsModule,
     IonicModule,
   ],
-  declarations: [FiltersModalPage]
+  declarations: [FiltersModalPage],
+  providers: [ ]
 })
 export class FiltersModalPageModule {}
