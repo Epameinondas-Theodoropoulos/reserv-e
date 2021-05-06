@@ -3,6 +3,7 @@ import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavControll
 import {  NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
+import { ErrorCodes } from 'src/app/shared/models/enums.model';
 import { listingStores } from 'src/app/shared/models/listingStores.model';
 import { RecentSearch } from 'src/app/shared/models/recentSearch.model';
 import { Store } from 'src/app/shared/models/store.model';
@@ -58,7 +59,8 @@ export class SearchPage implements OnInit, OnDestroy {
 
     this.storage.get('storeType').then(storeType => this.storeType = storeType)
     
-    this.recentSearchSubscription = this.searchService.recentSearchesObs.subscribe(recentSearches => {
+    this.recentSearchSubscription = this.searchService.recentSearchesObs
+    .subscribe(recentSearches => {
       this.recentSearches = recentSearches;
     })
   }
@@ -66,8 +68,15 @@ export class SearchPage implements OnInit, OnDestroy {
   ionViewWillEnter() {
     this.loading = true;
     this.searchService.recentSearch().subscribe(resp => {
+      debugger;
       console.log('Load Recent Searches')
       this.loading = false;
+    },error => {
+      if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
+        this.loading = false;
+        debugger;
+      }
+     
     })
   }
 
@@ -116,6 +125,10 @@ export class SearchPage implements OnInit, OnDestroy {
     this.searchService.setRecentSearch(this.searchValue)
     .subscribe(resp => {
       console.log('Load new recent search values')
+    }, error => {
+      if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
+        debugger;
+      }
     })
     this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.storeType).subscribe(storeData => {
       this.loading = false;

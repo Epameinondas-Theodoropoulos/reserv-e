@@ -2,7 +2,6 @@ import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { IonContent, IonToolbar, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
 import { switchMap, take } from 'rxjs/operators';
-import { AuthService } from 'src/app/auth/auth.service';
 import { Store } from 'src/app/shared/models/store.model';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -11,6 +10,7 @@ import { Deals } from 'src/app/shared/models/deals.model';
 import { PartiesLives } from 'src/app/shared/models/parties.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 
 
 @Component({
@@ -54,7 +54,7 @@ export class StorePage implements OnInit {
   constructor(    
     private route: ActivatedRoute,
     private navCtrl: NavController,
-    private authService: AuthService,
+    private authService: AuthModalService,
     private storeService: StoresService, 
     private modalCtrl: ModalController,
     private storage: StorageService,

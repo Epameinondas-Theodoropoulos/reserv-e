@@ -1,9 +1,10 @@
 import { HttpHeaders } from "@angular/common/http";
 import { isNgTemplate } from "@angular/compiler";
 import { Inject, Injectable } from "@angular/core";
-import { BehaviorSubject, Observable, of } from "rxjs";
-import { delay, map, tap } from "rxjs/operators";
-import { storeTypeIdEnum } from "src/app/shared/models/enums.model";
+import { BehaviorSubject, Observable, of, throwError } from "rxjs";
+import { delay, map, switchMap, take, tap } from "rxjs/operators";
+import { AuthModalService } from "src/app/auth-modal/auth-modal.service";
+import { ErrorCodes, storeTypeIdEnum } from "src/app/shared/models/enums.model";
 import { listingStores } from "src/app/shared/models/listingStores.model";
 import { RecentSearch } from "src/app/shared/models/recentSearch.model";
 import { Store } from "src/app/shared/models/store.model";
@@ -42,7 +43,7 @@ export class SearchService {
     // ]
     private _recentSearches = new BehaviorSubject<RecentSearch[]>([]);
 
-    constructor(private storesService: StoresService, private appHttpClient: ApplicationHttpClient) {}
+    constructor(private storesService: StoresService, private appHttpClient: ApplicationHttpClient, private authService: AuthModalService) {}
 
     listingStores: listingStores[] = [
         {
@@ -158,6 +159,7 @@ export class SearchService {
     }
 
     searchAllStores(value: string, type: string): Observable<listingStores[]> {
+        debugger;
         // return this.appHttpClient.get(environment.endpoints.search.searchAllStores);
         return of(this.listingStores).pipe(
             delay(1000),
@@ -174,14 +176,16 @@ export class SearchService {
     }
 
     recentSearch() {
-        const token = environment.token;
-        const headers_object = new HttpHeaders().set("Authorization", "Bearer " + token);
-        const option: IRequestOptions = {
-            headers : headers_object
-        }
-        return this.appHttpClient.get(environment.endpoints.search.searchresults, option)
-        // return of(this.recentSearches)
+        return this.authService.userId
         .pipe(
+            take(1),
+            switchMap(userId => {
+                if(!userId) {
+                    debugger;
+                    return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+                }
+                return this.appHttpClient.get(environment.endpoints.search.searchresults);
+            }),
             map((recentSearches: any) => {
                 debugger;
                 let searches: RecentSearch[] = [];
@@ -194,22 +198,44 @@ export class SearchService {
                 return searches;
             }),
             tap(recentSearches => {
+                debugger;
                 this._recentSearches.next(recentSearches);
             })
         )
+        // return this.appHttpClient.get(environment.endpoints.search.searchresults)
+        // .pipe(
+        //     map((recentSearches: any) => {
+        //         debugger;
+        //         let searches: RecentSearch[] = [];
+        //         recentSearches.forEach(item => {
+        //             searches.push({
+        //                 id: item.id,
+        //                 searchtext: item.searchtext
+        //             })
+        //         });
+        //         return searches;
+        //     }),
+        //     tap(recentSearches => {
+        //         this._recentSearches.next(recentSearches);
+        //     })
+        // )
     }
 
     setRecentSearch(recentSearch: string) {
-        const token = environment.token;
-        const headers_object = new HttpHeaders().set("Authorization", "Bearer " + token);
-        const option: IRequestOptions = {
-            headers : headers_object
-        }
-        const request = {
-            searchtext: recentSearch
-        }
-        return this.appHttpClient.post(environment.endpoints.search.searchresults, request, option)
+
+        return this.authService.userId
         .pipe(
+            take(1),
+            switchMap(userId => {
+                if(!userId) {
+                    debugger;
+                    return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+                }
+                const request = {
+                    searchtext: recentSearch
+                }
+                return this.appHttpClient.post(environment.endpoints.search.searchresults, request);
+            }),
             map((recentSearch: any) => {
                 let search: RecentSearch = {
                         id: recentSearch.id,
@@ -224,6 +250,28 @@ export class SearchService {
                 newRecentSearches.unshift(recentSearch);
                 this._recentSearches.next(newRecentSearches);
             })
-        );
+        )
+
+
+        // const request = {
+        //     searchtext: recentSearch
+        // }
+        // return this.appHttpClient.post(environment.endpoints.search.searchresults, request)
+        // .pipe(
+        //     map((recentSearch: any) => {
+        //         let search: RecentSearch = {
+        //                 id: recentSearch.id,
+        //                 searchtext: recentSearch.searchtext,
+                    
+        //         };
+        //         return search;
+        //     }),
+        //     tap(recentSearch => {
+        //         let newRecentSearches = this._recentSearches.getValue();
+        //         newRecentSearches.pop();
+        //         newRecentSearches.unshift(recentSearch);
+        //         this._recentSearches.next(newRecentSearches);
+        //     })
+        // );
     }
 }

@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AnimationController, IonNav, IonRouterOutlet, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { of } from 'rxjs';
+import { switchMap, take } from 'rxjs/operators';
+import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../../shared/animation';
 
@@ -16,6 +19,7 @@ export class ProfileTabPage implements OnInit {
 
   constructor(
     private modalController: ModalController, 
+    private authService: AuthModalService,
     // private nav: IonNav,
     private routerOutlet: IonRouterOutlet,
     private animationCtrl: AnimationController,
@@ -25,6 +29,9 @@ export class ProfileTabPage implements OnInit {
     ) {}
 
   ngOnInit() {
+
+
+
    
   }
 
@@ -52,6 +59,11 @@ export class ProfileTabPage implements OnInit {
 
     this.navCtrl.navigateForward(['logariasmos2'], animations);
 
+  }
+
+  logout() {
+    this.authService.logout();
+    
   }
 
 }

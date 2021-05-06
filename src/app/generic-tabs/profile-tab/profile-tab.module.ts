@@ -13,7 +13,8 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    component: ProfileTabPage
+    component: ProfileTabPage,
+    
   },
   {
     path: 'logariasmos2',
@@ -27,7 +28,7 @@ const routes: Routes = [
     FormsModule,
     IonicModule,
     RouterModule.forChild(routes),
-    SharedModule
+    SharedModule,
   ],
   declarations: [ProfileTabPage ],
   entryComponents:[ ]

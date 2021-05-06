@@ -1,16 +1,19 @@
 import { Component, OnInit, OnDestroy, Renderer2, ViewChild } from '@angular/core';
 
-import { IonTabButton, NavController, Platform } from '@ionic/angular';
+import { IonTabButton, ModalController, NavController, Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { Plugins, Capacitor } from '@capacitor/core';
-import { AuthService } from './auth/auth.service';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { StorageService } from './shared/services/storage.service';
 import { SharedDataService } from './shared/services/shared-data.service';
 import { LocationService } from './shared/services/location.service';
 import { map, switchMap } from 'rxjs/operators';
+import { AuthModalService } from './auth-modal/auth-modal.service';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { enter_leavingAnimation, leavingAnimation } from './shared/animation';
+import { AuthModalPage } from './auth-modal/auth-modal.page';
 
 @Component({
   selector: 'app-root',
@@ -20,17 +23,22 @@ import { map, switchMap } from 'rxjs/operators';
 export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private platform: Platform,
+    private authService: AuthModalService,
     private splashScreen: SplashScreen,
     private statusBar: StatusBar,
     private storage: StorageService,
     private renderer: Renderer2,
     private navCtrl: NavController,
     private sharedDataService: SharedDataService,
-    private locationService: LocationService
+    private locationService: LocationService,
+    private router: Router,
+    private modalCtrl: ModalController,
   ) {
     this.initializeApp();
   }
   
+  private authSub: Subscription;
+  private previousAuthState = false;
   hide: boolean = false;
   darkmode: boolean = false;
   language: string = 'Αλλαγή σε Αγγλικά' 
@@ -42,23 +50,44 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('map_perioxi');
     this.storage.remove('currentDay');
     this.storage.remove('perioxesList');
-    // this.authSub = this.authService.userIsAuthneticated.subscribe(isAuth => {
-    //   if(!isAuth && this.previousAuthState !== isAuth)
-    //   {
-    //     this.router.navigateByUrl('/auth'); //opote einai false dhladh dne yparxei user tha kanei navigate
+    
+    this.authSub = this.authService.userIsAuthneticated.subscribe(isAuth => {
+      if(!isAuth && this.previousAuthState !== isAuth)
+      {
+        
+         //opote einai false dhladh dne yparxei user tha kanei navigate. mpainei sto logout
+        this.navCtrl.navigateRoot(['tabs/home-choices']).then(resp => {
+          this.modalCtrl.create({
+            component: AuthModalPage,
+            componentProps: {
+                isModal: true
+            }
+        }).then((modalEl: HTMLIonModalElement) => {
+              modalEl.onWillDismiss().then(authenticate => {
+              debugger;
+              if(authenticate.data) {
+                
 
-    //   }
-    //   this.previousAuthState = isAuth;
-    //   console.log('userIsAuthneticated ngonint')
-    // });
+              } 
+            });
+            debugger;
+            modalEl.present();
+        })
+        })
+
+      }
+
+      this.previousAuthState = isAuth;
+      console.log('userIsAuthneticated ngonint')
+    });
   }
 
   ngOnDestroy()
   {
-    // if(this.authSub)
-    // {
-    //   this.authSub.unsubscribe();
-    // }
+    if(this.authSub)
+    {
+      this.authSub.unsubscribe();
+    }
   }
 
 

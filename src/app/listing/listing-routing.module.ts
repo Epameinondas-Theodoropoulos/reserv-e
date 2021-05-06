@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { ProfileTabGuard } from '../generic-tabs/profile-tab/profile-tab.guard';
 
 import { ListingPage } from './listing.page';
 
@@ -18,7 +19,8 @@ const routes: Routes = [
       },
       {
         path: "profile-tab",
-        loadChildren: () => import('../generic-tabs/profile-tab/profile-tab.module').then( m => m.ProfileTabPageModule)
+        loadChildren: () => import('../generic-tabs/profile-tab/profile-tab.module').then( m => m.ProfileTabPageModule),
+        canActivate: [ProfileTabGuard]
       },
       {
         path: "notifications-tab",

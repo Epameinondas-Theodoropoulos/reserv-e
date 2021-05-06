@@ -328,6 +328,7 @@ export class StoresTabPage implements OnInit {
             this.subPerioxes = []
           }
         })
+        debugger;
         modalEl.present();
       })
     })

@@ -125,7 +125,6 @@ export class StoreTabService {
         //         this._listingStores.next(stores)
         //     })
         // )
-
         return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
         .pipe (
             tap(stores =>{

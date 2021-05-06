@@ -7,6 +7,8 @@ import { HomePage } from './home.page';
 import { HomePageRoutingModule } from './home-routing.module';
 import { SharedModule } from '../shared/shared.module';
 import { enterAnimation2 } from '../shared/animation';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+
 
 
 @NgModule({
@@ -16,9 +18,10 @@ import { enterAnimation2 } from '../shared/animation';
     IonicModule,
     HomePageRoutingModule,
     SharedModule,
+    
   ],
   declarations: [HomePage ],
   entryComponents:[],
-  providers: []
+  providers: [  ]
 })
 export class HomePageModule {}

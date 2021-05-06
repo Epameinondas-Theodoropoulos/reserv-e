@@ -15,6 +15,8 @@ import { ListingPage } from './listing.page';
     IonicModule,
     ListingPageRoutingModule
   ],
-  declarations: [ListingPage]
+  declarations: [ListingPage],
+  providers: [],
+  entryComponents: []
 })
 export class ListingPageModule {}

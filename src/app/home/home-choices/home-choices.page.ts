@@ -2,7 +2,7 @@ import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { AuthService } from 'src/app/auth/auth.service';
+import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 import { storeTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -25,7 +25,7 @@ export class HomeChoicesPage implements OnInit {
   logo = '../../assets/img/reserve.jpg'
 
   constructor(
-    private authService: AuthService,
+    private authService: AuthModalService,
     private router: Router,
     private loadingCtrl: LoadingController,
     private alertCtrl: AlertController,

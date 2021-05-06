@@ -10,3 +10,9 @@ export enum storeTypeIdEnum {
     rakadika = 2,
     mpouzoukia = 3
 }
+
+export enum ErrorCodes {
+    USR_01 = 'USR_01',
+    OPTIONAL_AUTHORISATION = 'OPTIONAL_AUTHORISATION',
+    UNAUTHORIZED_USER = 'UNAUTHORIZED_USER'
+}

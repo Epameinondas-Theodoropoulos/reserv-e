@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, ElementRef, Injectable, OnInit, Renderer2
 import { ActivatedRoute } from '@angular/router';
 import { NavController, ModalController, MenuController, PickerController, IonDatetime } from '@ionic/angular';
 import { ignoreElements, map } from 'rxjs/operators';
-import { AuthService } from 'src/app/auth/auth.service';
 import { MinimumReservation } from 'src/app/shared/models/minimumReservation.model';
 import { Schedule } from 'src/app/shared/models/schedule.model';
 import { Store } from 'src/app/shared/models/store.model';
@@ -43,6 +42,7 @@ import { Observable } from 'rxjs';
 import { DealModalPage } from '../deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { StoreStep2Service } from './store-step2.service';
+import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 
 const colors: any = {
   red: {
@@ -157,7 +157,7 @@ export class StoreStep2Page implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private navCtrl: NavController,
-    private authService: AuthService,
+    private authService: AuthModalService,
     private storesService: StoresService, 
     private modalCtrl: ModalController,
     private storage: StorageService,

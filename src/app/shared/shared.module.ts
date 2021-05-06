@@ -5,6 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { ModalPerioxesPageModule } from './pages/modal-perioxes/modal-perioxes.module';
 import { StoresComponent } from './components/stores/stores.component';
 import { ApplicationHttpClient } from './services/base-data.service';
+import { AuthModalPageModule } from '../auth-modal/auth-modal.module';
 
 
 
@@ -14,6 +15,8 @@ import { ApplicationHttpClient } from './services/base-data.service';
     CommonModule,
     IonicModule,
     ModalPerioxesPageModule,
+    AuthModalPageModule,
+
   ],
   exports: [ModalBaseComponent, StoresComponent],
   providers: [ApplicationHttpClient]

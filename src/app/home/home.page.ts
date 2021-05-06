@@ -8,8 +8,8 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { RouteView, StackEvent } from '@ionic/angular/directives/navigation/stack-utils';
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { AuthService } from '../auth/auth.service';
 import { LocationService } from '../shared/services/location.service';
+import { AuthModalService } from '../auth-modal/auth-modal.service';
 
 @Component({
   selector: 'app-home',
@@ -21,16 +21,10 @@ export class HomePage implements OnInit {
 
   perioxi: string = 'Αθήνα';
   open: boolean;
-  @ViewChild('clubs') clubs;
-  @ViewChild('mpouzoukia') mpouzoukia;
-  @ViewChild('rakadika') rakadika;
-  clubsimg = '../../assets/img/clubs/club-image.jpg';
-  mpouzoukiaimg = '../../assets/img/clubs/mpouzoukia.jpg';
-  rakadikaimg = '../../assets/img/clubs/rakadika.jpg';
   logo = '../../assets/img/reserve.jpg'
 
   constructor(
-    private authService: AuthService,
+    private authService: AuthModalService,
     private router: Router,
     private loadingCtrl: LoadingController,
     private alertCtrl: AlertController,
