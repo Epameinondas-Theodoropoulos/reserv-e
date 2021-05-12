@@ -17,8 +17,9 @@ export const environment = {
     listing: {
       storeListing: 'listing',
       attachment: 'attachment',
-      
-      filteresStoreListing: 'filteredListing'
+      recentReservations: 'listing/reservation/recent',
+      filteresStoreListing: 'filteredListing',
+      musics: 'appmusiccategory/list/active'
     },
     search: {
       searchWithLetters: 'searchWithLetters',

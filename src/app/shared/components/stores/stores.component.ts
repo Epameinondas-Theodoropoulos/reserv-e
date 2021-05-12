@@ -2,7 +2,7 @@ import { AfterContentInit, AfterViewChecked, AfterViewInit, Component, Input, On
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { enter_leavingAnimation } from '../../animation';
-import { listingStores } from '../../models/listingStores.model';
+import { ListingStores } from '../../models/listingStores.model';
 import { MinimumReservation } from '../../models/minimumReservation.model';
 import { Schedule } from '../../models/schedule.model';
 import { Store } from '../../models/store.model';
@@ -17,7 +17,7 @@ import { Days, StoresService } from '../../services/stores.service';
 export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked, AfterContentInit {
 
 
-  @Input('ListingStores') ListingStores: listingStores[];
+  @Input('ListingStores') ListingStores: ListingStores[];
   @Input('storeLoading') storeLoading: boolean = true;
   @Input('filteredFlag') filteredFlag: boolean;
   @Input('day') day: number;
@@ -72,7 +72,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
 
   }
 
-  onClickStore(store: listingStores) {
+  onClickStore(store: ListingStores) {
     console.log("clicked store");
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation

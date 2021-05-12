@@ -1,10 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnimationController, IonNav, IonRouterOutlet, ModalController, NavController } from '@ionic/angular';
+import { AnimationController, IonNav, IonRefresher, IonRouterOutlet, LoadingController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { of } from 'rxjs';
 import { switchMap, take } from 'rxjs/operators';
 import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
+import { AuthService } from 'src/app/auth/auth.service';
+import { StorageService } from 'src/app/shared/services/storage.service';
 import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../../shared/animation';
 
@@ -13,19 +15,22 @@ import {enterModalAnimation as enterAnimation}  from '../../shared/animation';
   templateUrl: './profile-tab.page.html',
   styleUrls: ['./profile-tab.page.scss'],
 })
-export class ProfileTabPage implements OnInit {
+export class ProfileTabPage implements OnInit, OnDestroy {
 
   level = 0;
 
   constructor(
     private modalController: ModalController, 
     private authService: AuthModalService,
+    private authServiceOld: AuthService,
     // private nav: IonNav,
     private routerOutlet: IonRouterOutlet,
     private animationCtrl: AnimationController,
     private navCtrl: NavController,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private loadingCtrl: LoadingController,
+    private storage: StorageService
     ) {}
 
   ngOnInit() {
@@ -61,9 +66,47 @@ export class ProfileTabPage implements OnInit {
 
   }
 
-  logout() {
-    this.authService.logout();
+  ionViewWillEnter() {
+    debugger;
+    //arketa mpakalikos tropos// alla den exw vrei kati allo pros to paron
+    this.storage.get('authData').then(authData => {
+      if(!authData) {
+        const options: NavigationOptions = {
+          replaceUrl: true
+        }
+        this.navCtrl.navigateForward('/auth', options);
+      }
+    })
+  }
+
+  logout(event: CustomEvent) {
+
+    this.loadingCtrl
+    .create({ keyboardClose: true, message: "Αποσύνδεση..." })
+    .then(loadingel => {
+      debugger;
+
+      loadingel.present();
+      setTimeout(() => {
+        this.authServiceOld.logout().then(resp => {
+          debugger;
+          loadingel.dismiss();
+        })
+      }, 900)
+    })
+
+    // this.authService.logout();
+    // this.navCtrl.
+    // debugger;
     
+  }
+
+  ngOnDestroy() {
+    debugger;
+  }
+
+  ionViewWillLeave() {
+    debugger;
   }
 
 }

@@ -51,15 +51,26 @@
   </ion-item-divider>
 
 
-  <h5>Κάνε κράτηση ξανά</h5>
-  <ion-slides pager="true" [options]="slideOpts">
-    <ion-slide *ngFor="let src of clubsImages; let i = index" >
-      <ion-button >
-        <ion-img (click)="kratisiXana(src)" [src]="src"></ion-img>
-      </ion-button>
+  <div class="recent-reservations" *ngIf="!recentReservationsLoading">
+    <h5 *ngIf="recentReservations.length > 0">Κάνε κράτηση ξανά</h5>
+    <ion-text *ngIf="recentReservations.length === 0"> Δες την λίστα με τα μαγαζία για να κάνεις τις πρώτες σου κρατήσεις </ion-text>
+    <ion-slides  [options]="slideOpts" *ngIf="recentReservations.length > 0">
+      <ion-slide *ngFor="let reservation of recentReservations; let i = index" >
+        <ion-button >
+          <img  (click)="kratisiXana(reservation)" [src]="getIcon(reservation.attachmentId)">
+          <!-- <ion-img (click)="kratisiXana(reservation)" [src]="src"></ion-img> -->
+        </ion-button>
+      </ion-slide>
+    </ion-slides>
+  </div>
+
+  <br>
+  <h5 *ngIf="recentReservationsLoading"><ion-skeleton-text animated class="text"></ion-skeleton-text></h5>
+  <ion-slides *ngIf="recentReservationsLoading"  [options]="slideOpts">
+    <ion-slide *ngFor="let num of [1,2,3,4]; let i = index" >
+      <ion-skeleton-text animated class="text"></ion-skeleton-text>
     </ion-slide>
   </ion-slides>
-  <br>
 
   <!-- <h5>Slider at bottom</h5>
 

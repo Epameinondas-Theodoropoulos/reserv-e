@@ -20,7 +20,7 @@ import { far } from '@fortawesome/free-regular-svg-icons';
 import { LOCALE_ID } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localeEl from '@angular/common/locales/el';
-import { TokenInterceptor } from './auth-modal/token.interceptor';
+import { TokenInterceptor } from './auth/token.interceptor';
 
 registerLocaleData(localeEl, 'el')
 @NgModule({

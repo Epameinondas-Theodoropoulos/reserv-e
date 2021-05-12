@@ -1,6 +1,6 @@
 import { storeTypeIdEnum } from "./enums.model";
 
-export interface listingStores {
+export interface ListingStores {
     id: number;
     name: string;
     city: string;

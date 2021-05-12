@@ -3,9 +3,10 @@ import { isNgTemplate } from "@angular/compiler";
 import { Inject, Injectable } from "@angular/core";
 import { BehaviorSubject, Observable, of, throwError } from "rxjs";
 import { delay, map, switchMap, take, tap } from "rxjs/operators";
-import { AuthModalService } from "src/app/auth-modal/auth-modal.service";
+// import { AuthModalService } from "src/app/auth-modal/auth-modal.service";
+import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes, storeTypeIdEnum } from "src/app/shared/models/enums.model";
-import { listingStores } from "src/app/shared/models/listingStores.model";
+import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentSearch } from "src/app/shared/models/recentSearch.model";
 import { Store } from "src/app/shared/models/store.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
@@ -43,9 +44,9 @@ export class SearchService {
     // ]
     private _recentSearches = new BehaviorSubject<RecentSearch[]>([]);
 
-    constructor(private storesService: StoresService, private appHttpClient: ApplicationHttpClient, private authService: AuthModalService) {}
+    constructor(private storesService: StoresService, private appHttpClient: ApplicationHttpClient, private authService: AuthService) {}
 
-    listingStores: listingStores[] = [
+    listingStores: ListingStores[] = [
         {
             id: 1,
             name: 'Mylos',
@@ -137,7 +138,7 @@ export class SearchService {
       }
 
       //thelw pliroforia idia me aytun pou einai sto listing.
-    searchWithLetters(letters: string, storetype: string): Observable<listingStores[]> {
+    searchWithLetters(letters: string, storetype: string): Observable<ListingStores[]> {
         const request = {
             storeType: storetype,
             letters: letters
@@ -145,8 +146,8 @@ export class SearchService {
         // return this.appHttpClient.post(environment.endpoints.search.searchWithLetters, request)
         return of(this.listingStores).pipe(
             delay(1000),
-            map((stores: listingStores[]) => {
-                const storeData: listingStores[] = stores.filter(function (store) {
+            map((stores: ListingStores[]) => {
+                const storeData: ListingStores[] = stores.filter(function (store) {
                     if(store.name.toLowerCase().includes(letters.toLowerCase()) && this.count < 4 && store.storeType === storeTypeIdEnum[storetype]) {
                         this.count++;
                         return true;
@@ -158,13 +159,13 @@ export class SearchService {
         );
     }
 
-    searchAllStores(value: string, type: string): Observable<listingStores[]> {
+    searchAllStores(value: string, type: string): Observable<ListingStores[]> {
         debugger;
         // return this.appHttpClient.get(environment.endpoints.search.searchAllStores);
         return of(this.listingStores).pipe(
             delay(1000),
-            map((stores: listingStores[]) => {
-                const storeData: listingStores[] = stores.filter( (store) => {
+            map((stores: ListingStores[]) => {
+                const storeData: ListingStores[] = stores.filter( (store) => {
                     if(store.name.toLowerCase().includes(value.toLowerCase()) && store.storeType === storeTypeIdEnum[type]) {
                         return true;
                     }
@@ -176,13 +177,14 @@ export class SearchService {
     }
 
     recentSearch() {
+
         return this.authService.userId
         .pipe(
             take(1),
             switchMap(userId => {
                 if(!userId) {
                     debugger;
-                    return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+                    return throwError(ErrorCodes.OPTIONAL_AUTHORISATION); //an den einai authnticated den fernei ta results
                 }
                 return this.appHttpClient.get(environment.endpoints.search.searchresults);
             }),
@@ -202,23 +204,6 @@ export class SearchService {
                 this._recentSearches.next(recentSearches);
             })
         )
-        // return this.appHttpClient.get(environment.endpoints.search.searchresults)
-        // .pipe(
-        //     map((recentSearches: any) => {
-        //         debugger;
-        //         let searches: RecentSearch[] = [];
-        //         recentSearches.forEach(item => {
-        //             searches.push({
-        //                 id: item.id,
-        //                 searchtext: item.searchtext
-        //             })
-        //         });
-        //         return searches;
-        //     }),
-        //     tap(recentSearches => {
-        //         this._recentSearches.next(recentSearches);
-        //     })
-        // )
     }
 
     setRecentSearch(recentSearch: string) {
@@ -251,27 +236,5 @@ export class SearchService {
                 this._recentSearches.next(newRecentSearches);
             })
         )
-
-
-        // const request = {
-        //     searchtext: recentSearch
-        // }
-        // return this.appHttpClient.post(environment.endpoints.search.searchresults, request)
-        // .pipe(
-        //     map((recentSearch: any) => {
-        //         let search: RecentSearch = {
-        //                 id: recentSearch.id,
-        //                 searchtext: recentSearch.searchtext,
-                    
-        //         };
-        //         return search;
-        //     }),
-        //     tap(recentSearch => {
-        //         let newRecentSearches = this._recentSearches.getValue();
-        //         newRecentSearches.pop();
-        //         newRecentSearches.unshift(recentSearch);
-        //         this._recentSearches.next(newRecentSearches);
-        //     })
-        // );
     }
 }

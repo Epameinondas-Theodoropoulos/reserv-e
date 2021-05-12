@@ -15,13 +15,14 @@ import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { Schedule } from 'src/app/shared/models/schedule.model';
 import { scheduled } from 'rxjs';
-import { listingStores } from 'src/app/shared/models/listingStores.model';
+import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { ListingReq } from 'src/app/shared/models/listingReq.model';
-import { classificationEnum, storeTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { classificationEnum, ErrorCodes, storeTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { DatePipe } from '@angular/common'
 import { StoreTabService } from './store-tab.service';
 import {OverlayEventDetail} from '@ionic/core'; 
 import { musicFilters } from "src/app/shared/models/music-filters.model";
+import { RecentReservations } from 'src/app/shared/models/RecentReservations.model';
 @Component({
   selector: 'app-stores-tab',
   templateUrl: 'stores-tab.page.html',
@@ -49,8 +50,8 @@ export class StoresTabPage implements OnInit {
   @ViewChild('slideWithNav3', { static: false }) slideWithNav3: IonSlides;
   refresh: boolean = false;
   stores: Store[];
-  listingStores: listingStores[];
-  listingStoresFiltered: listingStores[];
+  listingStores: ListingStores[];
+  listingStoresFiltered: ListingStores[];
   storesFiltered: Store[];
   classifiStores: Store[];
   averageRatings: number;
@@ -60,7 +61,7 @@ export class StoresTabPage implements OnInit {
   storesRating: number[]=[];
   numOfFilters: number = 0;
   filtersNames: any[] = [];
-  storeLoading: boolean = true;
+  storeLoading: boolean;
   suggested: Store[]; //Magazia pou exoun plirwsei gia na fainontai panw panw. Analoga me to filtro tha fainontai kai ta analoga
   storeType: string;
   open: boolean;
@@ -75,6 +76,8 @@ export class StoresTabPage implements OnInit {
   currentDay: number;
   currentDate: string;
   filteredFlag: boolean;
+  recentReservations: RecentReservations[];
+  recentReservationsLoading: boolean;
 
   constructor(
     private modalCtrl: ModalController,
@@ -184,6 +187,10 @@ export class StoresTabPage implements OnInit {
     this.storeTabService.listingStoresObs.subscribe(listingStores => {
       this.listingStores = listingStores;
     })
+
+    this.storeTabService.recentReservationsObs.subscribe(recentReservations => {
+      this.recentReservations = recentReservations;
+    })
     
     this.storesService.storesObs.subscribe(stores => {
       
@@ -267,6 +274,17 @@ export class StoresTabPage implements OnInit {
         this.storeLoading = false;
         console.log('fetchListingStores called');
       });
+    })
+
+    this.recentReservationsLoading = true;
+    this.storeTabService.fetchRecentReservations().subscribe(resp => {
+      this.recentReservationsLoading = false;
+    },error => {
+      if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
+        this.recentReservationsLoading = false;
+        debugger;
+      }
+     
     })
 
 
@@ -632,6 +650,10 @@ export class StoresTabPage implements OnInit {
         
       }
     })
+  }
+
+  getIcon(attachmentId: number) {
+    return this.storesService.getIcon(attachmentId);
   }
 
 

@@ -4,7 +4,7 @@ import {  NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
 import { ErrorCodes } from 'src/app/shared/models/enums.model';
-import { listingStores } from 'src/app/shared/models/listingStores.model';
+import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { RecentSearch } from 'src/app/shared/models/recentSearch.model';
 import { Store } from 'src/app/shared/models/store.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -21,10 +21,10 @@ export class SearchPage implements OnInit, OnDestroy {
 
   leavingAnimation: AnimationBuilder;
   searchValue: string;
-  protaseis: listingStores[];
+  protaseis: ListingStores[];
   recentSearchValues: string[];
   loading: boolean;
-  allStores: listingStores[]
+  allStores: ListingStores[]
   recentSearches: RecentSearch[];
   @ViewChild('bar') searchbar: IonSearchbar;
   clear: boolean = false;
@@ -138,7 +138,7 @@ export class SearchPage implements OnInit, OnDestroy {
     })
   }
 
-  goToStore(store: listingStores) {
+  goToStore(store: ListingStores) {
     console.log('Go to store')
 
     let animations: NavigationOptions = {

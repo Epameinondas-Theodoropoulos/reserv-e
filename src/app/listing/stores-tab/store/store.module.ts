@@ -10,6 +10,7 @@ import { StorePage } from './store.page';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { DealModalPageModule } from './deal-modal/deal-modal.module';
 import { DealModalPage } from './deal-modal/deal-modal.page';
+import { StoreStep2Guard } from './store-step2/store-step2.guard';
 
 @NgModule({
   imports: [
@@ -21,6 +22,7 @@ import { DealModalPage } from './deal-modal/deal-modal.page';
     DealModalPageModule
   ],
   declarations: [StorePage],
-  entryComponents: [DealModalPage]
+  entryComponents: [DealModalPage],
+  providers: []
 })
 export class StorePageModule {}

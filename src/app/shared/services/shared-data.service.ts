@@ -45,15 +45,30 @@ export class SharedDataService {
   
 
     private fetchMusic(): Observable<any> {
-        // return this.appHttpClient.get(environment.endpoints.listing.musics);
-        return of(this.musics)
+        
+        // return of(this.musics)
+        // .pipe(
+        //   delay(500),
+        //     map(musics => {
+        //        let musicFilters: musicFilters [] = [];
+        //        musics.forEach(music => {
+        //         musicFilters.push({
+        //           music: music.music,
+        //           isChecked: false,
+        //           id: music.id
+        //         })
+        //        })
+        //        return musicFilters;
+        //     })
+        // )
+
+        return this.appHttpClient.get(environment.endpoints.listing.musics)
         .pipe(
-          delay(500),
-            map(musics => {
+            map((musics: {name: string, id: number }[]) => {
                let musicFilters: musicFilters [] = [];
                musics.forEach(music => {
                 musicFilters.push({
-                  music: music.music,
+                  music: music.name,
                   isChecked: false,
                   id: music.id
                 })

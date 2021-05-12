@@ -1,20 +1,26 @@
+import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, Observable, of } from "rxjs";
-import { delay, tap } from "rxjs/operators";
+import { BehaviorSubject, Observable, of, throwError } from "rxjs";
+import { delay, switchMap, take, tap } from "rxjs/operators";
+import { AuthModalService } from "src/app/auth-modal/auth-modal.service";
+import { AuthService } from "src/app/auth/auth.service";
+import { ErrorCodes } from "src/app/shared/models/enums.model";
 import { ListingReq } from "src/app/shared/models/listingReq.model";
-import { listingStores } from "src/app/shared/models/listingStores.model";
-import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
+import { ListingStores } from "src/app/shared/models/listingStores.model";
+import { RecentReservations } from "src/app/shared/models/RecentReservations.model";
+import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
 
 @Injectable({ providedIn: "root" })
 export class StoreTabService {
 
     constructor(
-        private appHttpClient: ApplicationHttpClient
+        private appHttpClient: ApplicationHttpClient,
+        private authService: AuthService
     ) {}
 
 
-    listingStores: listingStores[] = [
+    listingStores: ListingStores[] = [
         {
             id: 1,
             name: 'Mylos',
@@ -101,8 +107,9 @@ export class StoreTabService {
         }
     ]
 
-    private _listingStores = new BehaviorSubject<listingStores[]>([]);
-    private _filteredListingStores = new BehaviorSubject<listingStores[]>([]);
+    private _listingStores = new BehaviorSubject<ListingStores[]>([]);
+    private _filteredListingStores = new BehaviorSubject<ListingStores[]>([]);
+    private _recentReservations = new BehaviorSubject<RecentReservations[]>([]);
 
     get listingStoresObs() {
         return this._listingStores.asObservable();
@@ -112,19 +119,17 @@ export class StoreTabService {
         return this._filteredListingStores.asObservable();
     }
 
+    get recentReservationsObs() {
+        return this._recentReservations.asObservable();
+    }
+
     fetchListingStores(currentDate: string, currentDay: number, type: string): Observable<any> {
         const request: ListingReq = {
             currentDate: currentDate,
             daysOfWeek: currentDay,
             // storeType: type
         }
-        // return of(this.listingStores)
-        // .pipe(
-        //     delay(1000),
-        //     tap(stores => {
-        //         this._listingStores.next(stores)
-        //     })
-        // )
+
         return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
         .pipe (
             tap(stores =>{
@@ -144,7 +149,7 @@ export class StoreTabService {
     //     );
     // }
 
-    getFilteredListing(currentDate: string, daysOfWeek: number, type: string, hasDeals: boolean, hasParties: boolean, musicIds: number[], sortBy: number): Observable<listingStores[]> {
+    getFilteredListing(currentDate: string, daysOfWeek: number, type: string, hasDeals: boolean, hasParties: boolean, musicIds: number[], sortBy: number): Observable<ListingStores[]> {
         const request: ListingReq = {
             currentDate: currentDate,
             daysOfWeek: daysOfWeek,
@@ -168,4 +173,44 @@ export class StoreTabService {
             delay(1000)
         );
     }
+
+    fetchRecentReservations(): Observable<any> {
+
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                debugger;
+                if(!userId) {
+                    // debugger;
+                    return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+                }   
+                return this.appHttpClient.get(environment.endpoints.listing.recentReservations);
+                // return of(this.mockRecentReservations);
+            }),
+            tap(recentReservations =>{
+                // debugger;
+                this._recentReservations.next(recentReservations);
+            })
+        )
+
+    }
+
+    mockRecentReservations: RecentReservations[] = [
+        {
+            id: 1,
+            attachmentId: 7,
+            name: 'Mylos'
+        },        
+        {
+            id: 1,
+            attachmentId: 8,
+            name: 'Voodoo'
+        },
+        {
+            id: 1,
+            attachmentId: 9,
+            name: 'Boutique'
+        },
+    ]
 }

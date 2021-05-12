@@ -6,7 +6,7 @@ import { Store } from "../models/store.model";
 import RRule, { Weekday } from 'rrule';
 import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
-import { listingStores } from "../models/listingStores.model";
+import { ListingStores } from "../models/listingStores.model";
 
 import { storeTypeIdEnum } from "../models/enums.model";
 
@@ -34,7 +34,7 @@ export class StoresService {
         
       ]; 
 
-      listingStores: listingStores[] = [
+      listingStores: ListingStores[] = [
         {
             id: 1,
             name: 'Mylos',
@@ -131,7 +131,7 @@ export class StoresService {
             icon: '../../assets/img/clubs/1.jpg',
             banner: '../../assets/img/clubs/1.jpg',
             apostasi: 2,
-            optionsFilters: ['Deals', 'Προσφορά', 'Parties'],
+            optionsFilters: ['Deals',  'Parties'],
             ratings: [
                 {
                     id: '1',

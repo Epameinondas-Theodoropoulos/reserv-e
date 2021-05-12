@@ -1,10 +1,10 @@
 import { Component, OnInit, OnDestroy, Renderer2, ViewChild } from '@angular/core';
 
-import { IonTabButton, ModalController, NavController, Platform } from '@ionic/angular';
+import { IonTabButton, LoadingController, ModalController, NavController, Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { Plugins, Capacitor } from '@capacitor/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { StorageService } from './shared/services/storage.service';
 import { SharedDataService } from './shared/services/shared-data.service';
@@ -13,7 +13,8 @@ import { map, switchMap } from 'rxjs/operators';
 import { AuthModalService } from './auth-modal/auth-modal.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from './shared/animation';
-import { AuthModalPage } from './auth-modal/auth-modal.page';
+// import { AuthModalPage } from './auth-modal/auth-modal.page';
+import { AuthService } from './auth/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -24,6 +25,7 @@ export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private platform: Platform,
     private authService: AuthModalService,
+    private authServiceOld: AuthService,
     private splashScreen: SplashScreen,
     private statusBar: StatusBar,
     private storage: StorageService,
@@ -33,6 +35,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private locationService: LocationService,
     private router: Router,
     private modalCtrl: ModalController,
+    private route: ActivatedRoute,
+    private loadingCtrl: LoadingController
   ) {
     this.initializeApp();
   }
@@ -50,33 +54,46 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('map_perioxi');
     this.storage.remove('currentDay');
     this.storage.remove('perioxesList');
+    this.storage.remove('step2');
+    this.storage.set('auth-page', false);
     
-    this.authSub = this.authService.userIsAuthneticated.subscribe(isAuth => {
+    this.authSub = this.authServiceOld.userIsAuthneticated.subscribe(isAuth => {
       if(!isAuth && this.previousAuthState !== isAuth)
       {
         
          //opote einai false dhladh dne yparxei user tha kanei navigate. mpainei sto logout
-        this.navCtrl.navigateRoot(['tabs/home-choices']).then(resp => {
-          this.modalCtrl.create({
-            component: AuthModalPage,
-            componentProps: {
-                isModal: true
-            }
-        }).then((modalEl: HTMLIonModalElement) => {
-              modalEl.onWillDismiss().then(authenticate => {
-              debugger;
-              if(authenticate.data) {
-                
+         const options: NavigationOptions = {
+          replaceUrl: true
+        }
+        // this.router.getCurrentNavigation()
+        // this.route.
+        // this.router.createUrlTree(['/auth'], {replaceUrl: true});
+         this.navCtrl.navigateRoot('auth', options);
 
-              } 
-            });
-            debugger;
-            modalEl.present();
-        })
-        })
+        //  this.loadingCtrl
+        //  .create({ keyboardClose: true, message: "Αποσύνδεση..." })
+        //  .then(loadingel => {
+        //    loadingel.present().then(resp => {
+        //     this.navCtrl.navigateRoot('auth', options)
+        //    });
+           
+        //  })
+        
+        //  this.router.navigateByUrl('/auth', {replaceUrl: true})
+        // .then(resp => {
+        //   this.modalCtrl.create({
+        //     component: AuthModalPage
+        // }).then((modalEl: HTMLIonModalElement) => {
+        //       modalEl.onWillDismiss().then(authenticate => {
+        //       debugger;
+        //     });
+        //     debugger;
+        //     modalEl.present();
+        // })
+        // })
 
       }
-
+      debugger;
       this.previousAuthState = isAuth;
       console.log('userIsAuthneticated ngonint')
     });
@@ -133,6 +150,22 @@ export class AppComponent implements OnInit, OnDestroy {
     } else {
       this.language = 'Αλλαγή σε Αγγλικά'
     }
+  }
+
+  logout() {
+    this.loadingCtrl
+    .create({ keyboardClose: true, message: "Αποσύνδεση..." })
+    .then(loadingel => {
+      debugger;
+
+      loadingel.present();
+      setTimeout(() => {
+        this.authServiceOld.logout().then(resp => {
+          debugger;
+          loadingel.dismiss();
+        })
+      }, 900);
+    });
   }
 
 }

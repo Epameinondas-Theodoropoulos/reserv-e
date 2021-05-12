@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+// import { AuthGuard } from '../auth-modal/auth.guard';
 import { ProfileTabGuard } from '../generic-tabs/profile-tab/profile-tab.guard';
+import { ReservationsTabGuard } from '../generic-tabs/reservations-tab/reservations-tab.guard';
 
 import { ListingPage } from './listing.page';
 
@@ -11,16 +13,18 @@ const routes: Routes = [
     children: [
       {
         path: "stores-tab",
-        loadChildren: () => import('./stores-tab/stores-tab.module').then( m => m.StoresTabPageModule)
+        loadChildren: () => import('./stores-tab/stores-tab.module').then( m => m.StoresTabPageModule),
+        // canLoad: [AuthGuard]
       },
       {
         path: "reservations-tab",
-        loadChildren: () => import('../generic-tabs/reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule)
+        loadChildren: () => import('../generic-tabs/reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule),
+        canLoad: [ReservationsTabGuard]
       },
       {
         path: "profile-tab",
         loadChildren: () => import('../generic-tabs/profile-tab/profile-tab.module').then( m => m.ProfileTabPageModule),
-        canActivate: [ProfileTabGuard]
+        canLoad: [ProfileTabGuard]
       },
       {
         path: "notifications-tab",
