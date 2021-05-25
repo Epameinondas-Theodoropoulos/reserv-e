@@ -1,14 +1,41 @@
 ion-list {
-    ion-item {
+    .item-padding {
         margin-top: 10px;
         padding-left: 14px;
         padding-right: 14px;
     }
+    .group-counters {
+        margin-top: 10px;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .group-counters {
+        .bottom-line {
+            border-bottom: 2px solid #aa93c1;
+            border-left: 2px solid #aa93c1;
+            border-right: 2px solid #aa93c1;
+        }
+        
+        .top-line {
+            border-top: 2px solid #aa93c1;
+            border-left: 2px solid #aa93c1;
+            border-right: 2px solid #aa93c1;
+        }
+    }
 }
 
-.bottom-line::part(native) {
-    border-bottom: 2px solid #aa93c1;
-}
+// .bottom-line::part(native) {
+//     border-bottom: 2px solid #aa93c1;
+//     border-left: 2px solid #aa93c1;
+//     border-right: 2px solid #aa93c1;
+// }
+
+// .top-line::part(native) {
+//     border-top: 2px solid #aa93c1;
+//     border-left: 2px solid #aa93c1;
+//     border-right: 2px solid #aa93c1;
+// }
 
 .counters {
     // --border-width: 2px;
@@ -129,6 +156,12 @@ ion-slides {
     ion-slide {
         height: 30px !important;
     }
+}
+
+.select-time {
+    --border-width: 2px;
+    --border-color: #aa93c1;
+    --ripple-color: rgb(233, 215, 250);
 }
 
 

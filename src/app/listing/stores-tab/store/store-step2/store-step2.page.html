@@ -4,48 +4,53 @@
 			<ion-back-button [defaultHref]="'/listing/tabs/stores-tab/store/'+ storeDetails.id" mode="md" (click)="deleteStoreDetails()"></ion-back-button>
 		</ion-buttons>
     <ion-title> {{storeDetails.name}} </ion-title>
-    <ion-title slot="end" *ngIf="schedule && storeType !== 'rakadika'"> {{schedule.minimumReservation.price}}€/{{schedule.minimumReservation.atoma}} άτομα </ion-title>
+    <ion-title slot="end" *ngIf="schedule && storeType !== 2"> 
+      {{ bottlesNum }} x {{schedule.price}}€/{{schedule.person}} άτομα 
+    </ion-title>
     
   </ion-toolbar>
 </ion-header>
 
 <ion-content *ngIf="!isLoading">
   <ion-list lines="none">
-    <ion-item class="counters"> 
-      <ion-icon slot="start" name="people-circle"></ion-icon>
-      <ion-label>Άτομα</ion-label>
-      <div class="counter" slot="end">
-        <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
-          <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
-        </ion-button>
-        
-        <ion-label>{{peopleNum}}</ion-label>
+    <ion-item-group class="group-counters">
+      <ion-item class="counters top-line"> 
+        <ion-icon slot="start" name="people-circle"></ion-icon>
+        <ion-label>Άτομα</ion-label>
+        <div class="counter" slot="end">
+          <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
+            <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
+          </ion-button>
+          
+          <ion-label>{{peopleNum}}</ion-label>
+  
+          <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
+            <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
+          </ion-button>
+          
+        </div>
+      </ion-item>
+  
+      <ion-item *ngIf="storeType !== 2" class="counters bottom-line">
+        <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
+        <ion-label>Μπουκάλια</ion-label>
+        <div class="counter" slot="end">
+          <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusBottle')">
+            <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
+          </ion-button>
+  
+          <ion-label>{{bottlesNum}}</ion-label>
+  
+          <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusBottle')">
+            <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
+          </ion-button>
+  
+        </div>
+      </ion-item>
+    </ion-item-group>
 
-        <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
-          <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
-        </ion-button>
-        
-      </div>
-    </ion-item>
 
-    <ion-item *ngIf="storeType !== 'rakadika'" class="counters bottom-line">
-      <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
-      <ion-label>Μπουκάλια</ion-label>
-      <div class="counter" slot="end">
-        <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusBottle')">
-          <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
-        </ion-button>
-
-        <ion-label>{{bottlesNum}}</ion-label>
-
-        <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusBottle')">
-          <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
-        </ion-button>
-
-      </div>
-    </ion-item>
-
-    <ion-item lines="full">  
+    <ion-item lines="full" class="item-padding">  
       <div class="chooce">
         <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
         <ion-note  slot="end">Κάντε click στις τελείες για να δεις τα party και τα deals</ion-note>
@@ -93,7 +98,7 @@
     let-eventClicked="eventClicked"
     let-tooltipTemplate="tooltipTemplate"
     let-tooltipAppendToBody="tooltipAppendToBody">
-    <div class="cal-cell-top">
+    <div class="cal-cell-top" >
       <!-- <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{ day.badgeTotal }}</span> -->
         <div class="custom-cell-item1">
           <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
@@ -125,10 +130,11 @@
     </div>
   </ng-template>
 
-    <ion-item class="angular-calendar" >
+    <ion-item class="angular-calendar item-padding" >
       <mwl-calendar-month-view 
       (beforeViewRender)="beforeMonthViewRender($event)"
       (eventClicked)="eventClicked($event.event)"
+      (dayClicked)="selectedDay($event)"
       class="month-calendar"
       [viewDate]="viewDate"
       [activeDayIsOpen]="activeDayIsOpen"
@@ -162,7 +168,7 @@
       </ion-item>
     </ion-item-group>
 
-    <ion-item *ngIf="storeType === 'rakadika'">
+    <ion-item class="select-time item-padding">
       <!-- <ion-item> -->
       <ion-label>Διάλεξε ώρα</ion-label>
       <!-- <ion-slides [options]="slideOpts">
@@ -171,10 +177,28 @@
         </ion-slide>
       </ion-slides> -->
       <!-- <ion-datetime value="1990-02-19" placeholder="Select Date" #datetimePicker (ionChange)="writeValue($event.detail.value)"></ion-datetime> -->
-      <ion-datetime (click)="writeValue($event.detail.value)" placeholder="Select Date" #datetimePicker [pickerOptions]="customPickerOptions" monthValues="6,7,8" dayValues="01,02,03,04,05,06,08,09,10, 11, 12, 13, 14" displayFormat="DD/MMM"></ion-datetime>
+      <ion-datetime 
+      (ionChange)="writeValue($event.detail.value)" 
+      placeholder="Select Date" 
+      #datetimePicker 
+      
+      pickerFormat="HH:mm:ss" 
+      displayFormat="HH:mm"
+      minuteValues="0,30"
+      cancelText="Ακύρωση"
+      doneText="ΟΚ"
+      keyboardClose="false"
+      >
+    </ion-datetime>
     </ion-item >
 
-    <ion-item *ngIf="storeType === 'mpouzoukia'">
+    <ion-item class="select-time item-padding">
+      <ion-label>Διάλεξε ώρα</ion-label>
+      <ion-button size="large" (click)="showPicker()" fill="clear">
+      </ion-button>
+    </ion-item>
+
+    <ion-item *ngIf="storeType === 3" class="item">
       <!-- <ion-item> -->
       <ion-icon slot="start" name="school-outline"></ion-icon>      
       <ion-label>Φοιτητικό Πάσο</ion-label>
@@ -189,11 +213,14 @@
 
   
   </ion-list>
+  <br>
+  <br>
+  <br>
 </ion-content>
 
 
 <ion-footer>
-  <ion-button expand="full" (click)="continueStep3()" class="step3-button"> 
+  <ion-button expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!reservationDay || !reservationDay.inMonth" > 
     Συνέχεια
   </ion-button>
 </ion-footer>

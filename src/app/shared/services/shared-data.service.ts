@@ -5,6 +5,7 @@ import { delay, map, tap } from "rxjs/operators";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
 import { musicFilters } from "../models/music-filters.model";
+import { Music } from "../models/Music.model";
 import { LocationService } from "./location.service";
 
 @Injectable({ providedIn: "root" })
@@ -45,26 +46,10 @@ export class SharedDataService {
   
 
     private fetchMusic(): Observable<any> {
-        
-        // return of(this.musics)
-        // .pipe(
-        //   delay(500),
-        //     map(musics => {
-        //        let musicFilters: musicFilters [] = [];
-        //        musics.forEach(music => {
-        //         musicFilters.push({
-        //           music: music.music,
-        //           isChecked: false,
-        //           id: music.id
-        //         })
-        //        })
-        //        return musicFilters;
-        //     })
-        // )
 
         return this.appHttpClient.get(environment.endpoints.listing.musics)
         .pipe(
-            map((musics: {name: string, id: number }[]) => {
+            map((musics: Music[]) => {
                let musicFilters: musicFilters [] = [];
                musics.forEach(music => {
                 musicFilters.push({

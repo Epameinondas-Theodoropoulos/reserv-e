@@ -231,18 +231,25 @@ export class LocationService {
 
 
 
-    getPerioxi(position: NativeGeocoderResult) {
-        // return this.appHttpClient.post(environment.endpoints.shared.position,position);
-        return of(this.perioxes)
-        .pipe(
-            delay(2000),
-            tap(perioxes => {
-                this.storage.set('perioxesList', perioxes.perioxes)
-            }),
-            map(perioxes => {
-                return perioxes.currentCity;
-            })
-        );
+    getPerioxi(position?: NativeGeocoderResult) {
+      let temp = {
+        "postalCode": 14231,
+        "latitude": 38.042057199999995,
+        "longitude": 23.6849554,
+        "countryCode": "GR",
+        "locality": "Petroupoli"
+      }
+      return this.appHttpClient.post(environment.endpoints.listing.areas, temp)
+      .pipe(
+        tap((cities: any) => {
+          // debugger;
+            this.storage.set('perioxesList', cities.cities)
+        }),
+          map((perioxes: any) => {
+            // debugger;
+            return perioxes.currentCity;
+        })
+      );
     }
 
     

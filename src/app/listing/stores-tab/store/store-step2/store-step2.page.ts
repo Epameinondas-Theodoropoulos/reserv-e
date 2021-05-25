@@ -43,6 +43,12 @@ import { DealModalPage } from '../deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { StoreStep2Service } from './store-step2.service';
 import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
+import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
+import { ListingStore } from 'src/app/shared/models/ListingStore.model';
+import { Counters } from 'src/app/shared/models/enums.model';
+import { PickerOptions } from "@ionic/core";
+import { PickerColumnOption, PickerColumn } from "@ionic/core";
+import { StoreTabService } from '../../store-tab.service';
 
 const colors: any = {
   red: {
@@ -65,12 +71,6 @@ const colors: any = {
   }
 };
 
-interface Film {
-  id: number;
-  title: string;
-  release_date: string;
-}
-
 interface RecurringEvent {
   title: string;
   color: any;
@@ -89,7 +89,6 @@ function getTimezoneOffsetString(date: Date): string {
   ).padStart(2, '0');
   const minutesOffset = String(Math.abs(timezoneOffset % 60)).padEnd(2, '0');
   const direction = timezoneOffset > 0 ? '-' : '+';
-    debugger;
   return `T00:00:00${direction}${hoursOffset}:${minutesOffset}`;
 }
 
@@ -117,24 +116,33 @@ export class MyCalendarUtils extends CalendarUtils {
 })
 export class StoreStep2Page implements OnInit {
 
-  storeDetails: Store;
+  storeDetails: ListingStore;
   isLoading: boolean;
   dayMinimum: MinimumReservation;
   days: Days[]= []; 
   currentDay: Number;
-  schedule: Schedule;
+  schedule: ListingSchedule;
   peopleNum: number;
   bottlesNum: number;
-  storeType: string;
+  storeType: number;
   viewDate: Date = new Date();
   activeDayIsOpen: boolean = false;
   view: CalendarView = CalendarView.Month;
-  events$: Observable<CalendarEvent<{ film: Film }>[]>;
   deals$: Observable<CalendarEvent<{ deals: Deals }>>;
   viewPeriod: ViewPeriod;
   duration;
+  titlePrice: number;
+  reservationDay = null;
+  currentSelectedHours: any = {};
+  currentSelectedMinutes: any = {};
+  hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
+  minutes: string[] = ['00', '30'];
+  discounts: string[] = ['1', '20', '30', '40']
+  calendarEvents: CalendarEvent[] = [];
+  storeWithTimes;
+  storeWithTimesSchedule;
   
-  @ViewChild('datetimePicker', { read: ElementRef, static: false}) private pickerDate: IonDatetime;
+  @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   customPickerOptions;
 
   clubsImages: string[] = [
@@ -166,77 +174,53 @@ export class StoreStep2Page implements OnInit {
     private cdr: ChangeDetectorRef,
     private menuCtrl: MenuController,
     private storeStep2Service: StoreStep2Service,
-    private picker: PickerController
+    private pickerController: PickerController,
+    private storeTabService: StoreTabService
   ) { }
 
-  writeValue(value: any) { 
-    // console.log('Picked', value);
-    console.log(this.pickerDate)
-    debugger;
-}
+
 
   ngOnInit() {
-
-    // this.picker.create({
-    //   columns: ,
-    //   buttons: [
-    //     {
-    //       text: 'Save',
-    //       handler: () => console.log('Clicked Save!')
-    //     }
-    //   ]
-    // })
-    this.customPickerOptions = {
-      columns: [{
-        name: 'Mycolumn',
-        options: [
-          {
-            text: 'my1',
-            value: 1
-          },
-          {
-            text: 'my2',
-            value: 2
-          },
-          {
-            text: 'my3',
-            value: 3
-          },
-          {
-            text: 'my4',
-            value: 4
-          },
-        ]
-      }],
-      buttons: [{
-        text: 'Save',
-        handler: () => console.log('Clicked Save!')
-      }, {
-        text: 'Log',
-        handler: () => {
-          console.log('Clicked Log. Do not Dismiss.');
-          return false;
-        }
-      }]
-    }
-    // debugger;
     // this.fetchEvents();
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;
     this.days = this.storesService.days;
     let dat = new Date(Date.now());
+    
 
     let itemDay = this.days.find(day => day.id === dat.getDay());
     this.currentDay = itemDay.id;
+    /***
+     * SOS SOS SOS 
+     * Clubs: 
+     *        Thelw to weekly schedule, to onoma tou magaziou kai to id tou
+     * Mpouzkia: 
+     *        Idia me club + an prosferei foitiko pas gia ekptwsi i oxi
+     * Rakadika:  
+     *        Idia me club + tis wres pou yparxoun diathesimes (12 wro 0,30 lepta) kai tis prosfores gia thn kathe wra ( tha einai ekptosi an dinei kapoia)/
+     *        tha prostehtie sto weekly schedule mono gia ta rakadika
+     */
     this.storage.get('storeDetails').then(storeDetails => {
       this.storeDetails = storeDetails;
       this.schedule = storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-
+      if(this.schedule) {
+        this.titlePrice = this.schedule.price;
+      }
+      
       
       
       this.isLoading = false;
     });
+
+    this.storeTabService.fetchStepStoreDetails(1).subscribe(store => {
+      this.storeWithTimes = store;
+      this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+      if(this.storeWithTimesSchedule) {
+        debugger;
+        // this.titlePrice = this.schedule.price;
+      }
+    })
 
     this.storage.get('storeType').then(storeType => {
       this.storeType = storeType;
@@ -255,12 +239,185 @@ export class StoreStep2Page implements OnInit {
   //   debugger;
   //  })
 
-
+    this.pickerDate.value= new Date(Date.now()).toISOString()
    
   }
 
 
-  calendarEvents: CalendarEvent[] = [];
+  writeValue(value) { 
+    // "2021-05-18T21:30:37.019+03:00
+    // console.log('Picked', value);
+    let date = new Date(value);
+    let time = date.toLocaleTimeString();
+}
+
+
+
+async showPicker() {
+  let options: PickerOptions = {
+    buttons: [
+      {
+        text: "Ακύρωση",
+        role: 'cancel',
+        handler: (resp) => {
+          debugger;
+        }
+      },
+      {
+        text:'ΟΚ',
+        handler:(value:any) => {
+          debugger;
+          console.log(value);
+        }
+      }
+    ],
+    columns:this.getPickerColumns(true)
+  //   [{
+  //     name:'Hours',
+  //     options:this.getHours()
+  //   },
+  //   {
+  //     name:'Minutes',
+  //     options:this.getMinutes()
+  //   },
+  //   {
+  //     name:'Discounts',
+  //     options:this.getDiscounts()
+  //   },
+  // ]
+  };
+
+  let picker: HTMLIonPickerElement = await this.pickerController.create(options);
+  picker.addEventListener('ionPickerColChange', async (event: any) => {
+    console.log(event)
+    const data = event.detail;
+    const colSelectedIndex = data.selectedIndex;
+    const colOptions = data.options;
+
+    //take the value for the columnt with name: data.name
+    const changeData: any = {};
+    changeData[data.name] = {
+      value: colOptions[colSelectedIndex].value
+    };
+    console.log(changeData);
+    if(data.name === 'Hours') {
+      this.currentSelectedHours[data.name] = changeData[data.name];
+      console.log(this.currentSelectedHours);
+    } else if (data.name === 'Minutes') {
+      this.currentSelectedMinutes[data.name] = changeData[data.name];
+      console.log(this.currentSelectedMinutes);
+    }
+
+
+
+    const columns = this.getPickerColumns(false);
+    picker.columns = columns;
+    debugger;
+  })
+  picker.present();
+  // picker.dismiss().then(resp => {
+  //   debugger;
+  // })
+}
+
+getPickerColumns(begin: boolean) {
+  const pickerColumns: PickerColumn[] = [];
+  let hours: PickerColumnOption[] = this.getHours();
+  let minutes: PickerColumnOption[] = this.getMinutes();
+  let discounts: PickerColumnOption[] = this.getDiscounts();
+
+  let selectedHoursIndex = 0;
+  let selectedMinutesIndex = 0;
+
+  if(begin) {
+    discounts = discounts.slice(0,1);
+    debugger;
+  } else {
+    debugger;
+    //thelwsi sindiasmo wra leptwn gia na vriskei an yparxei discount kai na to emfanizei. den emfanizei swsta ta minutes
+    // epish allazei tiw ra otan thn epilegeis. 
+    this.storeWithTimesSchedule.times.forEach(times => {
+      if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value) {
+        debugger;
+        selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
+        selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
+        discounts = [
+          {
+            text: times.discount+'%',
+            value: times.discount,
+          }
+        ]
+        debugger;
+      }
+      debugger;
+    });
+    // if(this.currentSelectedMinutes.Minutes && this.currentSelectedMinutes.Minutes.value === '30') {
+    //   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
+    //   discounts = discounts.filter(elm => elm.value === '30');
+    // } else {
+    //   discounts = discounts.slice(0,1);
+    // }
+    
+  }
+
+
+  pickerColumns.push({
+    name: 'Hours',
+    options: hours,
+    selectedIndex: selectedHoursIndex
+  })
+
+  pickerColumns.push({
+    name: 'Minutes',
+    options: minutes,
+    selectedIndex: selectedMinutesIndex
+  })
+
+  pickerColumns.push({
+    name: 'Discounts',
+    options: discounts
+  })
+  debugger;
+  return pickerColumns;
+}
+
+
+getHours() {
+  let options = [];
+  this.hours.forEach(element => {
+    options.push({
+      text: element,
+      value: element
+    })
+  });
+
+  return options;
+}
+
+getMinutes() {
+  let options = [];
+  this.minutes.forEach(element => {
+    options.push({
+      text: element,
+      value: element
+    })
+  });
+
+  return options;
+}
+
+getDiscounts() {
+  let options: PickerColumnOption[] = [];
+  this.discounts.forEach(element => {
+    options.push({
+      text: element+'%',
+      value: element,
+      disabled: element === '20%'? true:false,
+    })
+  });
+
+  return options;
+}
 
   beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
     this.storeStep2Service.getPeriodFromAdmin().subscribe(duration => {
@@ -274,9 +431,12 @@ export class StoreStep2Page implements OnInit {
         this.viewPeriod = renderEvent.period;
         this.calendarEvents = [];
   
-        this.storeDetails.weeklySchedule.forEach(schedule => {
+        this.storeDetails.weeklySchedule.forEach((schedule: ListingSchedule) => {
           let scheduleDay = this.days.find(day => day.id === schedule.day);
-  
+          // debugger;
+          /**
+           * Search for deals and show them with green circle
+           */
           if(schedule.deals) {
             
             let recurringEvent: RecurringEvent = {
@@ -305,8 +465,12 @@ export class StoreStep2Page implements OnInit {
               });
             });
           }
+
+           /**
+           * Search for lives-parties and show them with purple circle
+           */
   
-          if(schedule.parties_lives) {
+          if(schedule.hasEvent) {
   
             let recurringEvent: RecurringEvent = {
               color: colors.purple,
@@ -387,99 +551,91 @@ export class StoreStep2Page implements OnInit {
   }
 
   minusClick(minusName: string) {
-    if(minusName === 'minusPeople') {
+    if(minusName === Counters.MinusPeople) {
       if(this.peopleNum > 0) {
-        this.peopleNum--;
+        // if the scedule has been identified then the minimum people is 1
+        if( this.peopleNum === 1 && this.schedule){
+          this.peopleNum = 1;
+        } else {
+          this.peopleNum--;
+        }
+        
+        if(this.schedule && (this.peopleNum % this.schedule.person === 0)) {
+          debugger;
+          // const tempBottleNum = Math.floor(this.peopleNum/this.schedule.person);
+          // this.bottlesNum = tempBottleNum === 0 ? 1 : tempBottleNum;
+        }
       }
     } else {
       if(this.bottlesNum > 0) {
-        this.bottlesNum--;
+         // if the scedule has been identified then the minimum bottle is 1
+        if(this.bottlesNum === 1 && this.schedule) {
+          this.bottlesNum = 1;
+        } else {
+          this.bottlesNum--;
+        }
+        
+        //if reduce the bottles and the people number is more, then make the people number the apporpiate for these bottles
+        if( this.schedule && ((this.bottlesNum*this.schedule.person) < this.peopleNum) ) {
+          this.peopleNum = this.bottlesNum*this.schedule.person;
+        }
       }
     }
+  //diathesimotita kathe fora pou afairei 
+
   }
 
   plusClick(plusName: string) {
-    if(plusName === 'plusPeople') {
-      this.peopleNum++;
-    } else {
+    //people number is restricted to 5 times the person per bottles
+    if(plusName === Counters.PlusPeople) {
+      if(this.schedule && this.peopleNum < 5*this.schedule.person) {
+        this.peopleNum++;
+              // if is 1 person more that the capcity then take the right amount of bottles for this number
+        if(this.schedule && (this.peopleNum % this.schedule.person === 1)) {
+          debugger;
+          this.bottlesNum = Math.ceil(this.peopleNum/this.schedule.person);
+        }
+      } else if(!this.schedule){
+        this.peopleNum++;
+      }
+     
+
+    } else if(plusName === Counters.PlusBottle){
       this.bottlesNum++;
     }
+
+  //diathesimotita kathe fora pou prosthetei 
+  }
+
+  selectedDay(selected) {
+    debugger;
+    this.reservationDay = selected.day;
+    if(selected.day.inMonth) {
+      //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma 
+      this.schedule = this.storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
+      if(this.bottlesNum === 0) {
+        this.bottlesNum = 1;
+      } else {
+        
+      }
+      if(this.peopleNum === 0) {
+         this.peopleNum = 1;
+      } else {
+        if((this.bottlesNum*this.schedule.person) < this.peopleNum) {
+          this.bottlesNum = Math.ceil(this.peopleNum/this.schedule.person);
+        }
+        
+      }
+    } else {
+      this.schedule = null;
+    }
+    
   }
 
   deleteStoreDetails() {
     this.storage.remove('storeDetails');
   }
 
-
-  fetchEvents(): void {
-    const getStart: any = {
-      month: startOfWeek,
-    }[this.view];
-
-    let nextMonth = addMonths(this.viewDate, 1);
-    const getEnd: any = {
-      month: endOfWeek(nextMonth)//addWeeks(endOfWeek(this.viewDate) , 4),
-    }[this.view];
-    //  debugger;
-    console.log(getStart(this.viewDate))
-    console.log('-----------------------------------')
-    
-    console.log(getEnd)
-    console.log('-----------------------------------')
-    // debugger;
-    const params = new HttpParams()
-      .set(
-        'primary_release_date.gte',
-        format(getStart(this.viewDate), 'yyyy-MM-dd')
-      )
-      .set(
-        'primary_release_date.lte',
-        format(getEnd, 'yyyy-MM-dd')
-      )
-      .set('api_key', '0ec33936a68018857d727958dca1424f');
-
-    this.events$ = this.http
-      .get('https://api.themoviedb.org/3/discover/movie', { params })
-      .pipe(
-        map(({ results }: { results: Film[] }) => {
-          return results.map((film: Film) => {
-            // debugger;
-            return {
-              title: film.title,
-              start: new Date(
-                film.release_date + getTimezoneOffsetString(this.viewDate)
-              ),
-              color: colors.yellow,
-              allDay: true,
-              meta: {
-                film,
-              },
-            };
-          });
-        })
-      );
-  }
-
-
-  dayClicked({
-    date,
-    events,
-  }: {
-    date: Date;
-    events: CalendarEvent<{ film: Film }>[];
-  }): void {
-    if (isSameMonth(date, this.viewDate)) {
-      if (
-        (isSameDay(this.viewDate, date) && this.activeDayIsOpen === true) ||
-        events.length === 0
-      ) {
-        this.activeDayIsOpen = false;
-      } else {
-        this.activeDayIsOpen = true;
-        this.viewDate = date;
-      }
-    }
-  }
 
   eventClicked(event: CalendarEvent<any>): void {
     if(event.id === 'deal') {
@@ -491,7 +647,8 @@ export class StoreStep2Page implements OnInit {
         component: DealModalPage,
         componentProps: {
           deals: schedule.deals,
-          partiesLives: schedule.parties_lives,
+          eventName: schedule.eventName,
+          hasEvent: schedule.hasEvent,
           findDay: findDay
         },
         cssClass: 'store-deal-modal'
@@ -501,8 +658,6 @@ export class StoreStep2Page implements OnInit {
     }
 
   }
-
-
 
   continueStep3() {
 

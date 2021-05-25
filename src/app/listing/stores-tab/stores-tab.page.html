@@ -65,8 +65,8 @@
   </div>
 
   <br>
-  <h5 *ngIf="recentReservationsLoading"><ion-skeleton-text animated class="text"></ion-skeleton-text></h5>
-  <ion-slides *ngIf="recentReservationsLoading"  [options]="slideOpts">
+  <h5 *ngIf="recentReservationsLoadingSkeleton"><ion-skeleton-text animated class="text"></ion-skeleton-text></h5>
+  <ion-slides *ngIf="recentReservationsLoadingSkeleton"  [options]="slideOpts">
     <ion-slide *ngFor="let num of [1,2,3,4]; let i = index" >
       <ion-skeleton-text animated class="text"></ion-skeleton-text>
     </ion-slide>
@@ -100,16 +100,16 @@
   </ion-grid> -->
 
   <!-- to sticky mas dinei to efe pou otan ftasei stin korifi tou kinitou kollaei ekei pera-->
-  <ion-item-divider id="storesTab" color="light" *ngIf="subPerioxes.length > 0" >
+  <ion-item-divider id="storesTab" color="light" *ngIf="areas.length > 0" >
     <ion-text slot="start">
       Αποτελέσματα για: 
       <span > 
-        <ion-text class="subPerioxes-text" *ngFor="let subPerioxi of subPerioxes">
-          {{subPerioxi.subPerioxi}}
-          <span *ngIf="subPerioxi.subMeroi">
+        <ion-text class="subPerioxes-text" *ngFor="let area of areas">
+          {{area.area}}
+          <span *ngIf="area.subAreas">
             (
-            <ion-text class="subMeroi-text" *ngFor="let subMeros of subPerioxi.subMeroi">
-              {{subMeros}},
+            <ion-text class="subMeroi-text" *ngFor="let subArea of area.subAreas">
+              {{subArea}},
             </ion-text>
             )
           </span>
@@ -122,7 +122,7 @@
 
 	<div>
     <div class="ion-text-start found" *ngIf="!storeLoading">
-      <h5>Βρήκαμε {{listingStoresFiltered.length > 0 ? listingStoresFiltered.length : listingStores.length}}  {{listingStoresFiltered.length > 0 ? listingStoresFiltered.length > 1 ? 'μαγαζιά': 'μαγαζι' : listingStores.length > 1 ? 'μαγαζιά': 'μαγαζι'}}</h5>
+      <h5>Βρήκαμε {{listingStoresFiltered.length > 0 ? listingStoresFiltered.length : listingStores.length}}  {{listingStoresFiltered.length > 0 ? listingStoresFiltered.length > 1 ? 'μαγαζιά': 'μαγαζι' : listingStores.length > 1 || listingStores.length === 0 ? 'μαγαζιά': 'μαγαζι'}}</h5>
     </div>
     <div class="ion-text-start found" *ngIf="storeLoading">
       <ion-skeleton-text></ion-skeleton-text>

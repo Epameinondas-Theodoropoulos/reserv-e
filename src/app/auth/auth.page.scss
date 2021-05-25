@@ -28,8 +28,19 @@ ion-content {
     padding-bottom: 5px;
 }
 
-ion-title {
-    font-size: 0.8em;
+ion-toolbar {
+    ion-title, .close {
+        font-size: 0.9em;
+    }
+
+    
+}
+
+.register {
+    justify-content: center;
+    ion-button {
+        font-size: 0.8em;
+    }
 }
 
 // .imageList {

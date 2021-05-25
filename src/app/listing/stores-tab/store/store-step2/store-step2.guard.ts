@@ -31,12 +31,10 @@ export class StoreStep2Guard implements CanLoad {
   {
     
     console.log('Store Step2 Guard')
-    debugger;
     return this.authService.userIsAuthneticated
     .pipe(
       take(1),
       switchMap(isAuthneticated => {
-        debugger;
         if(!isAuthneticated)
         {
 
@@ -75,8 +73,10 @@ export class StoreStep2Guard implements CanLoad {
           const options: NavigationOptions = {
             replaceUrl: true,
           }
-          this.storage.set('step2', this.router.url);
-          debugger;
+          this.storage.set('redirection', {
+            page: 'step2',
+            url: this.router.url
+          });
           this.navCtrl.navigateForward('/auth', options)
         }
       })

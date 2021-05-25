@@ -1,0 +1,17 @@
+import { LastReservation } from "./LastReservation.model";
+import { ListingAddress } from "./ListingAddress.model";
+import { ListingSchedule } from "./ListingSchedule.model";
+
+export interface ListingStore {
+    id: number;
+    name: string;
+    stars: number;
+    starsCount: number;
+    attachmentId: number;
+    storeType: number;
+    bannerId: number;
+    isFavourite: boolean;
+    lastReservations: LastReservation[];
+    weeklySchedule: ListingSchedule[];
+    address: ListingAddress;
+}

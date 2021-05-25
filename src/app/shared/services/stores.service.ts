@@ -8,7 +8,8 @@ import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
 import { ListingStores } from "../models/listingStores.model";
 
-import { storeTypeIdEnum } from "../models/enums.model";
+import { StoreTypeIdEnum } from "../models/enums.model";
+import { ListingStore } from "../models/ListingStore.model";
 
 export interface Days {
     id: number, 
@@ -121,6 +122,8 @@ export class StoresService {
         }
     ]
 
+
+
     
     stores: Store[] = [
         {
@@ -203,13 +206,13 @@ export class StoresService {
                         atoma: 6
                     },
                     deals: [{
-                        id: '1',
+                        id: 1,
                         description: 'Με 3 μπουκαλια δωρο 1 μπασκετα με υποβρυχεια',
                         maxPeople: 20,
                         price: 240
                     },
                     {
-                        id: '2',
+                        id: 2,
                         description: 'Με 3 μπουκαλια δωρο 2 μπασκετες με υποβρυχεια',
                         maxPeople: 20,
                         price: 240
@@ -359,7 +362,7 @@ export class StoresService {
                     },
                     deals: [                
                         {
-                        id: '1',
+                        id: 1,
                         description: 'Με 3 μπουκαλια δωρο 1 μπασκετα με υποβρυχεια',
                         maxPeople: 20,
                         price: 240
@@ -374,7 +377,7 @@ export class StoresService {
                     },
                     deals: [                
                         {
-                        id: '1',
+                        id: 1,
                         description: 'Με 3 μπουκαλια δωρο 1 μπουκάλι ακόμη',
                         maxPeople: 20,
                         price: 240
@@ -405,13 +408,13 @@ export class StoresService {
                         atoma: 5
                     },
                     deals: [                {
-                        id: '1',
+                        id: 1,
                         description: 'Με 3 μπουκαλια δωρο 1 μπασκετα με υποβρυχεια',
                         maxPeople: 20,
                         price: 240
                     },
                     {
-                        id: '2',
+                        id: 2,
                         description: 'Με 3 μπουκαλια δωρο 2 γύρες σφηνάκια',
                         maxPeople: 20,
                         price: 220
@@ -454,7 +457,7 @@ export class StoresService {
                     },
                     deals: [                
                         {
-                        id: '1',
+                        id: 1,
                         description: 'Με 3 μπουκαλια δωρο 1 μπασκετα με υποβρυχεια',
                         maxPeople: 20,
                         price: 240
@@ -470,7 +473,7 @@ export class StoresService {
                     },
                     deals: [                
                         {
-                        id: '1',
+                        id: 1,
                         description: 'Με 3 μπουκαλια δωρο 2 γύρες σφηνάκια',
                         maxPeople: 20,
                         price: 220
@@ -485,7 +488,7 @@ export class StoresService {
                     },
                     deals: [
                         {
-                            id: '3',
+                            id: 3,
                             description: 'Με 3 μπουκαλια δωρο 1 μπασκετα με υποβρυχεια',
                             maxPeople: 20,
                             price: 240
@@ -501,7 +504,7 @@ export class StoresService {
                     },
                     deals: [
                         {
-                            id: '4',
+                            id: 4,
                             description: 'Με 3 μπουκαλια δωρο 1 μπουκάλι ακόμη',
                             maxPeople: 20,
                             price: 240
@@ -635,13 +638,13 @@ export class StoresService {
                     },
                     deals: [
                         {
-                            id: '1',
+                            id: 1,
                             description: 'Με 3 μπουκαλια δωρο 1 μπασκετα με υποβρυχεια',
                             maxPeople: 20,
                             price: 240
                         },
                         {
-                            id: '2',
+                            id: 2,
                             description: 'Με 3 μπουκαλια δωρο 2 γύρες σφηνάκια',
                             maxPeople: 20,
                             price: 220
@@ -788,7 +791,7 @@ export class StoresService {
                     },
                     deals: [
                         {
-                            id: '2',
+                            id: 2,
                             description: 'Με 3 μπουκαλια δωρο 2 γύρες σφηνάκια',
                             maxPeople: 20,
                             price: 220
@@ -809,7 +812,7 @@ export class StoresService {
                     },
                     deals: [
                         {
-                            id: '1',
+                            id: 1,
                             description: 'Με 3 μπουκαλια δωρο 1 μπασκετα με υποβρυχεια',
                             maxPeople: 20,
                             price: 240
@@ -937,7 +940,7 @@ export class StoresService {
                     },
                     deals: [                
                         {
-                        id: '1',
+                        id: 1,
                         description: 'Με 3 μπουκαλια δωρο 5 μπασκετα με υποβρυχεια',
                         maxPeople: 12,
                         price: 240
@@ -961,7 +964,7 @@ export class StoresService {
                     },
                     deals: [
                         {
-                            id: '2',
+                            id: 2,
                             description: 'Με 3 μπουκαλια δωρο 2 γύρες σφηνάκια',
                             maxPeople: 20,
                             price: 220
@@ -1009,6 +1012,8 @@ export class StoresService {
     }
 
     fetchStore(storeId: number): Observable<Store> {
+        // this.appHttpClient.get(environment.endpoints.listing.storeListing + '/' + storeId)
+        // .pipe()
         const store =  this.stores.find(store => store.id === storeId);
         return of(store).pipe(
             // delay(500),

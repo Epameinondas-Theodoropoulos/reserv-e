@@ -1,8 +1,8 @@
-import { classificationEnum, storeTypeIdEnum } from "./enums.model";
+import { classificationEnum, StoreTypeIdEnum } from "./enums.model";
 
 
 export interface ListingReq {
-    storeType?: string;
+    storeType: StoreTypeIdEnum;
     currentDate: string;
     daysOfWeek: number;
     cityIds?: number[];

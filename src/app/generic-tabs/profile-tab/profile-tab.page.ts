@@ -79,26 +79,18 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     })
   }
 
-  logout(event: CustomEvent) {
+  logout() {
 
     this.loadingCtrl
     .create({ keyboardClose: true, message: "Αποσύνδεση..." })
     .then(loadingel => {
-      debugger;
-
       loadingel.present();
-      setTimeout(() => {
-        this.authServiceOld.logout().then(resp => {
+        this.authServiceOld.logout().subscribe(resp => {
           debugger;
           loadingel.dismiss();
         })
-      }, 900)
     })
 
-    // this.authService.logout();
-    // this.navCtrl.
-    // debugger;
-    
   }
 
   ngOnDestroy() {

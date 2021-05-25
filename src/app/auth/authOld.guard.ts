@@ -36,13 +36,11 @@ export class AuthGuardOld implements CanLoad {
     //   this.router.navigateByUrl('/auth');
     // }
     // return this.authService.userIsAuthneticated;
-    debugger;
     // return this.authService.autoLogin('AuthGuard');
 
     return this.storage.get('auth-page').then(login => {
       let obs: Observable<boolean>;
       if(login) {
-        debugger;
         obs = this.authService.autoLogin('AuthGuard');
       } else {
         obs = this.authService.userIsAuthneticated
@@ -50,10 +48,8 @@ export class AuthGuardOld implements CanLoad {
           take(1),
           //ftiaxame to autologin , opote prosthetoume thn swtichMap kai kanoume ton elegxo na doume an mporei na kanei autologin
           switchMap(isAuthneticated => {
-            debugger;
             if(!isAuthneticated)
             {
-    
               return this.authService.autoLogin();
             }
             else {
@@ -65,7 +61,6 @@ export class AuthGuardOld implements CanLoad {
           tap(isAuthneticated => {
             if(!isAuthneticated)
             {
-                debugger;
                 const options: NavigationOptions = {
                   replaceUrl: true
                 }

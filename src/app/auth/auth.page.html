@@ -4,13 +4,14 @@
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>
-      Συνδεθείτε στον Λογαριασμό σας
+      Συνδεθείτε
     </ion-title>
     <ion-buttons slot="end" >
-      <ion-back-button icon="close-circle-outline" (click)="close()" defaultHref="/home">
-        >
-      </ion-back-button>
-      <!-- <ion-icon (click)="close()" name="close-circle-outline"></ion-icon> -->
+      <ion-button class="close"  (click)="close()" >
+        
+        Παράλειψη
+      </ion-button>
+      
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -38,79 +39,27 @@
     </div>
 
     <ion-button type="submit" expand="block" [disabled]="!credentials.valid">Σύνδεση</ion-button>
-    <ion-button type="button" expand="block" color="light" fill="clear">Not yet a member? Sign up!</ion-button>
+    
 
     <ion-button type="button" expand="block" color="tertiary">
       <ion-icon name="logo-google" slot="start"></ion-icon>
-      Sign in with Google
+      Σύνδεση με Google
     </ion-button>
     <ion-button type="button" expand="block" color="tertiary">
-      <ion-icon name="logo-apple" slot="start"></ion-icon>
-      Sign in with Apple
+      <ion-icon name="logo-facebook" slot="start"></ion-icon>
+      Σύνδεση με Facebook
     </ion-button>
 
   </form>
     
-  
-  <!-- <form #f="ngForm" (ngSubmit)="onSubmit(f)" *ngIf="true">
-  <ion-grid>
-    <ion-row>
-      <ion-col size-sm="6" offset-sm="3">
-        <ion-list>
-
-          <ion-item>
-            <ion-label position="floating">E-Mail</ion-label>
-            <ion-input                 
-            type="email"
-            ngModel
-            name="email"
-            required
-            email
-            #emailCtrl="ngModel">
-          </ion-input>
-          </ion-item>
-          <ion-item *ngIf="!emailCtrl.valid && emailCtrl.touched" lines="none">
-              <ion-label>Should be a valid email address.</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label position="floating">Password</ion-label>
-            <ion-input 
-            type="password" 
-            ngModel 
-            name="password" 
-            required 
-            minlength="6" 
-            #passwordCtrl="ngModel"
-            ></ion-input>
-          </ion-item>
-          <ion-item *ngIf="!passwordCtrl.valid && passwordCtrl.touched" lines="none">
-            <ion-label>Should at least be 6 characters long.</ion-label>
-        </ion-item>
-        </ion-list>
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col size-sm="6" offset-sm="3">
-
-        <ion-button 
-        color="primary" 
-        fill="clear" 
-        expand="full" 
-        type="button"
-        (click)="onSwitchAuthMode()">
-          Switch to {{ isLogin ? 'Signup' : 'Login'}}
-        </ion-button>
-        <ion-button
-          type="submit"
-          
-          expand="block"
-          [disabled]="!f.valid"
-          >
-          {{ isLogin ? 'Login' : 'Signup' }}
-        </ion-button>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
-</form> -->
 
 </ion-content>
+
+<ion-footer mode="md">
+  <ion-toolbar color="dark" >
+    <ion-buttons class="register">
+      <ion-button (click)="goRegister()" type="button" expand="block" color="light" fill="clear" >Δεν έχετε λογαριασμό; Μπείτε στην παρέα μας εδώ!</ion-button>
+    </ion-buttons>
+    </ion-toolbar>
+ 
+</ion-footer>

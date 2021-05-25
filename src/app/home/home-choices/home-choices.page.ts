@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
-import { storeTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
@@ -113,7 +113,10 @@ export class HomeChoicesPage implements OnInit {
     // };
     // this.router.navigate(['/home'], navigationExtras)
     // storeTypeIdEnum[storeType]
-    this.storage.set('storeType', storeType);
+    if(storeType === 'clubs') {
+      this.storage.set('storeType', StoreTypeIdEnum[storeType]);
+    }
+    
     // this.storage.set('map_perioxi', this.perioxi) // pros to paron to exw edw gia na douleuei
     let navigationOptions: NavigationOptions = {
       state: {

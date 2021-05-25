@@ -1,4 +1,4 @@
-import { storeTypeIdEnum } from "./enums.model";
+import { StoreTypeIdEnum } from "./enums.model";
 
 export interface ListingStores {
     id: number;
@@ -11,6 +11,6 @@ export interface ListingStores {
     attachmentId: number;
     minimumReservationPrice: number;
     minimumReservationPersons: number;
-    storeType: storeTypeIdEnum;
+    storeType: StoreTypeIdEnum;
     isOpen: boolean;
 }

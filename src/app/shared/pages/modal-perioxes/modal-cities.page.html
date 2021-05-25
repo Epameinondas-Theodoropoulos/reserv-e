@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar text-center>
+    <ion-title>
+      Διάλεξε Περιοχή
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-icon (click)="closeModalPerioxes()" name="close-circle-outline"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+  <ion-radio-group [value]="radioValue">
+    <ion-list   *ngFor="let city of Cities; let i = index;" class="accordion-list" >
+      
+        <ion-item (click)="toggleSection(i,subperioxes)" [ngClass]="{'section-active': city.open, 'section': !city.open}">
+          <ion-radio slot="start" [value]="city.name"></ion-radio>
+          <ion-icon  slot="end" *ngIf="city.areas" class="baseTransition" [ngClass]="{'rotate1': !city.open, 'rotate2': city.open}" name="arrow-down" ></ion-icon>
+          <ion-label >
+            {{ city.name }}
+          </ion-label>
+        </ion-item>
+      
+
+      <!-- <div *ngIf="perioxi.subPerioxes && perioxi.open" [ngClass]="{'subPerioxes-list-active': perioxi.open, 'subPerioxes-list': !perioxi.open}"> -->
+      <div #subperioxes [ngClass]="{'subPerioxes-list-active': city.areas && city.open, 'subPerioxes-list': city.areas && !city.open}">
+        <ion-list class="subPerioxes-list-position"  *ngFor="let area of city.areas; let y = index;" >
+          <ion-item   [ngClass]="{'subPerioxes-active': area.open, 'subPerioxi': !area.open}">
+            <div slot="start">
+              <ion-checkbox (ionChange)="changeSubPerioxes(area)" [indeterminate]="area.indeterPerioxes" color="success" [(ngModel)]="area.isChecked"></ion-checkbox>
+            </div>
+              <ion-label class="front" >{{area.name}}</ion-label>
+              <span  slot="end" *ngIf="area.subareas; else exist" (click)="toggleSubPerioxes(i,y)">
+                <!-- <ion-icon class="front" name="add" *ngIf="!subPerioxi.open "></ion-icon>
+                <ion-icon class="front" name="close" *ngIf="subPerioxi.open "></ion-icon> -->
+                <ion-icon class="front" name="close" [ngClass]="{'plus-active': area.open, 'plus': !area.open }"></ion-icon>
+              </span>
+              <ng-template #exist></ng-template>
+          </ion-item>
+          
+          <div *ngIf="area.subareas && area.open">
+            <ion-list *ngFor="let subArea of area.subareas; let z = index;" class="subMeroi-list-position">
+              <ion-item  >
+                <div slot="start">
+                  <ion-checkbox (ionChange)="changeSubMeroi(subArea, area)" color="success" [(ngModel)]="area.isChecked"></ion-checkbox>
+                </div>
+                  <ion-label  >{{subArea.name}}</ion-label>
+              </ion-item>
+            </ion-list>
+          </div>
+
+        </ion-list>
+      </div>
+    
+    </ion-list>
+  </ion-radio-group>
+</ion-content>
+
+<ion-footer >
+  <ion-grid >
+    <ion-row *ngIf="openOptions">
+      <ion-col size="6"*ngIf="!singleEfarmogi" >
+        <ion-button   expand="full" (click)="checkAll()">
+          {{ checking ? 'Επαναφορά' : 'Επιλογή Όλων' }}
+        </ion-button>
+      </ion-col>
+      <ion-col size="6" *ngIf="!singleEfarmogi">
+        <ion-button expand="full" (click)="efarmogi()">
+          Εφαρμογή
+        </ion-button>
+      </ion-col>
+      <ion-col size="12" *ngIf="singleEfarmogi">
+        <ion-button expand="full" (click)="efarmogi()">
+          Εφαρμογή
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-footer>

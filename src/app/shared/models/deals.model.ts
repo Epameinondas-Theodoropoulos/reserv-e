@@ -1,6 +1,6 @@
 export class Deals {
     constructor(
-        public id: string,
+        public id: number,
         public price: number,
         public description: string,
         public maxPeople: number

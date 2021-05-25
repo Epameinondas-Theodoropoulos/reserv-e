@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { StoresTabPage } from './stores-tab.page';
 import { SharedModule } from '../../shared/shared.module';
 import { NativePageTransitions } from '@ionic-native/native-page-transitions/ngx';
-import { ModalPerioxesPage } from '../../shared/pages/modal-perioxes/modal-perioxes.page';
+import { ModalCitiesPage } from '../../shared/pages/modal-perioxes/modal-cities.page';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { FiltersModalPageModule } from './filters-modal/filters-modal.module';
 import { RouterModule, Routes } from '@angular/router';
@@ -39,7 +39,7 @@ const routes: Routes = [
     
   ],
   declarations: [StoresTabPage],
-  entryComponents:[ModalPerioxesPage, FiltersModalPage],
+  entryComponents:[ModalCitiesPage, FiltersModalPage],
   providers: [NativePageTransitions, DatePipe],
 })
 export class StoresTabPageModule {}

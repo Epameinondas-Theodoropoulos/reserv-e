@@ -1,8 +1,47 @@
+#toolbar {
+    transition: 0.4s ease-in;
+}
+
 .toolbar-background {
     
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
+}
+
+@media only screen and (min-width: 360px) and(min-height: 640px)  {
+    #header {
+           height: 20vh;
+       
+   }
+}
+
+@media only screen and (min-width: 360px) and (min-height: 700px)  {
+    #header {
+           height: 18vh;
+       
+   }
+}
+
+@media only screen and (min-width: 384px) and (min-height: 640px)  {
+    #header {
+           height: 20vh;
+       
+   }
+}
+
+@media only screen and (min-width: 411px)  {
+    #header {
+           height: 21vh;
+       
+   }
+}
+
+@media only screen and (min-width: 414px)  {
+     #header {
+            height: 22vh;
+        
+    }
 }
 
 ion-toolbar {
@@ -16,7 +55,14 @@ ion-toolbar {
         align-self: flex-start;
     }
 
+    #favInfobtn {
+        height: 48px;
+    }
 
+    #headerTitle {
+        opacity: 0;
+        transition: 0.4s ease-in-out;
+    }
     // ion-buttons {
     //     margin-top: calc(100% - 430px);
     // }
@@ -26,32 +72,6 @@ ion-toolbar {
     //         margin-top: calc(100% - 460px);
     //     }
     // }
-
-    // @media only screen and (min-width: 414px) {
-    //     ion-buttons {
-    //         margin-top: calc(100% - 520px);
-    //     }
-        
-    // }
-
-    // @media only screen and (min-width: 480px) {
-    //     ion-buttons {
-    //         margin-top: calc(100% - 560px);
-    //     }
-    // }
-
-    // @media only screen and (min-width: 768px) {
-    //     ion-buttons {
-    //         margin-top: calc(100% - 860px);
-    //     }
-    // }
-    
-    // @media only screen and (min-width: 1024px) {
-    //     ion-buttons {
-    //         margin-top: calc(100% - 1120px);
-    //     }
-    // }
-
    
 }
 
@@ -85,6 +105,9 @@ ion-thumbnail {
     ion-text {
         flex-basis: 20%; 
     }
+    .text-rating {
+        flex-basis: 30%;
+    }
 }
 
 .map {
@@ -93,7 +116,7 @@ ion-thumbnail {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-evenly;
-        font-size: 1em;
+        font-size: 0.9em;
         width: 80%;
     }
     .map-icon {

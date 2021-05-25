@@ -54,7 +54,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('map_perioxi');
     this.storage.remove('currentDay');
     this.storage.remove('perioxesList');
-    this.storage.remove('step2');
+    this.storage.remove('redirection');
     this.storage.set('auth-page', false);
     
     this.authSub = this.authServiceOld.userIsAuthneticated.subscribe(isAuth => {
@@ -68,6 +68,7 @@ export class AppComponent implements OnInit, OnDestroy {
         // this.router.getCurrentNavigation()
         // this.route.
         // this.router.createUrlTree(['/auth'], {replaceUrl: true});
+        debugger;
          this.navCtrl.navigateRoot('auth', options);
 
         //  this.loadingCtrl
@@ -93,7 +94,6 @@ export class AppComponent implements OnInit, OnDestroy {
         // })
 
       }
-      debugger;
       this.previousAuthState = isAuth;
       console.log('userIsAuthneticated ngonint')
     });
@@ -120,8 +120,9 @@ export class AppComponent implements OnInit, OnDestroy {
     //   Plugins.SplashScreen.hide();// automatically shows when the application boots
     // }
     // this.locationService.getCurrentCoordinates();
+    this.locationService.getPerioxi().subscribe();
     this.storage.set('perioxesList', this.locationService.perioxes.perioxes);
-    this.storage.set('map_perioxi', 'Αθήνα'); //prosorino
+    this.storage.set('map_perioxi', 'Αττικής'); //prosorino
     this.locationService.position
     .subscribe(perioxi => {
       // this.storage.set('map_perioxi', perioxi);
@@ -156,15 +157,10 @@ export class AppComponent implements OnInit, OnDestroy {
     this.loadingCtrl
     .create({ keyboardClose: true, message: "Αποσύνδεση..." })
     .then(loadingel => {
-      debugger;
-
       loadingel.present();
-      setTimeout(() => {
-        this.authServiceOld.logout().then(resp => {
-          debugger;
+        this.authServiceOld.logout().subscribe(resp => {
           loadingel.dismiss();
         })
-      }, 900);
     });
   }
 

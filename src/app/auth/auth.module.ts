@@ -8,17 +8,15 @@ import { IonicModule } from '@ionic/angular';
 import { AuthPage } from './auth.page';
 import { SharedModule } from '../shared/shared.module';
 
-import { ModalPerioxesPage } from "../shared/pages/modal-perioxes/modal-perioxes.page";
-// geolocation and native-geocoder
-
-
-
-
 const routes: Routes = [
   {
     path: '',
     component: AuthPage
-  }
+  },
+  {
+    path: 'register',
+    loadChildren: () => import('./register/register.module').then( m => m.RegisterPageModule)
+  },
 ];
 
 @NgModule({
@@ -30,6 +28,5 @@ const routes: Routes = [
     ReactiveFormsModule
   ],
   declarations: [AuthPage],
-  // entryComponents: [ModalPerioxesPage],
 })
 export class AuthPageModule {}

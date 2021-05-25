@@ -1,7 +1,7 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, IonToolbar, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
-import { switchMap, take } from 'rxjs/operators';
+import { catchError, switchMap, take } from 'rxjs/operators';
 import { Store } from 'src/app/shared/models/store.model';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -11,6 +11,9 @@ import { PartiesLives } from 'src/app/shared/models/parties.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
 import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
+import { StoreTabService } from '../store-tab.service';
+import { ListingStore } from 'src/app/shared/models/ListingStore.model';
+import { ErrorCodes } from 'src/app/shared/models/enums.model';
 
 
 @Component({
@@ -22,6 +25,7 @@ export class StorePage implements OnInit {
 
   isLoading: boolean;
   storeDetails: Store;
+  storeListingDetails: ListingStore;
   averageRatings: number;
   diaskedasi: number;
   exipiretisi: number;
@@ -46,6 +50,8 @@ export class StorePage implements OnInit {
   @ViewChild("toolbarButtons") toolbarButtons;
   @ViewChild("toolbarButton1") toolbarButton1;
   @ViewChild("toolbarButton2") toolbarButton2;
+  @ViewChild("ionBackButton") ionBackButton;
+  @ViewChild("headerTitle") headerTitle;
   @ViewChild(IonContent) content: IonContent;
 
 
@@ -55,17 +61,20 @@ export class StorePage implements OnInit {
     private route: ActivatedRoute,
     private navCtrl: NavController,
     private authService: AuthModalService,
-    private storeService: StoresService, 
+    private storesService: StoresService, 
     private modalCtrl: ModalController,
     private storage: StorageService,
     private renderer2: Renderer2,
     private platform: Platform,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private storeTabService: StoreTabService,
+    private router: Router
+    
     ) { }
 
   ngOnInit() {
 
-    this.days = this.storeService.days;
+    this.days = this.storesService.days;
     this.storage.get('storeType').then((storeType) => {
       this.storeType = storeType;
     });
@@ -77,57 +86,55 @@ export class StorePage implements OnInit {
         }
         
         this.storeId = paramMap.get("storeId");
-
-        {
-      //   this.authService.token
-      //     .pipe(
-      //       take(1),
-      //       switchMap(token => {
-      //         return this.postsService.fetchPostById(
-      //           paramMap.get("postId")
-      //         );
-      //       }),
-      //     )
-      //     .subscribe(memberData => {
-      //       this.isLoading = false;
-      //     });
-      // });
-        }
   
         this.isLoading = true;
         // debugger;
-      this.storeService.fetchStore( Number(paramMap.get("storeId"))).subscribe(storeDetails => {
-        if(storeDetails) {
-          this.storeDetails = storeDetails;
-          this.isLoading = false;
-  
-          this.averageRatings = 0;
-          if(storeDetails.ratings) {
-            storeDetails.ratings.forEach(rating => {
-              this.diaskedasi = 0;
-              this.exipiretisi = 0;
-              this.xwros = 0;
-              rating.stars.forEach(star => {
-                this.diaskedasi+=star.diskedasi;
-                this.exipiretisi+=star.exipiretisi;
-                this.xwros+=star.xwros;
+        this.storesService.fetchStore( Number(paramMap.get("storeId"))).subscribe(storeDetails => {
+          if(storeDetails) {
+            this.storeDetails = storeDetails;
+            // this.isLoading = false;
+    
+            this.averageRatings = 0;
+            if(storeDetails.ratings) {
+              storeDetails.ratings.forEach(rating => {
+                this.diaskedasi = 0;
+                this.exipiretisi = 0;
+                this.xwros = 0;
+                rating.stars.forEach(star => {
+                  this.diaskedasi+=star.diskedasi;
+                  this.exipiretisi+=star.exipiretisi;
+                  this.xwros+=star.xwros;
+                });
+                let avgDias = this.diaskedasi/rating.stars.length;
+                let avgExi = this.exipiretisi/rating.stars.length;
+                let avgXwrs = this.xwros/rating.stars.length;
+                let avgRate = (avgDias+avgExi+avgXwrs)/3;
+                this.averageRatings+=avgRate;
+                // debugger;
               });
-              let avgDias = this.diaskedasi/rating.stars.length;
-              let avgExi = this.exipiretisi/rating.stars.length;
-              let avgXwrs = this.xwros/rating.stars.length;
-              let avgRate = (avgDias+avgExi+avgXwrs)/3;
-              this.averageRatings+=avgRate;
-              // debugger;
-            });
-            let strRating = this.averageRatings/storeDetails.ratings.length;
-            this.storesRating = strRating;
-          } else {
-            this.storesRating = 0;
+              let strRating = this.averageRatings/storeDetails.ratings.length;
+              this.storesRating = strRating;
+            } else {
+              this.storesRating = 0;
+            }
+            // debugger;
           }
-          // debugger;
-        }
 
-      })
+        })
+        
+        this.storeTabService.fetchStore( Number(paramMap.get("storeId")))
+        .subscribe(storeDetails => {
+          if(storeDetails) {
+            this.storeListingDetails = storeDetails;
+            this.isLoading = false;
+            this.scrolling();
+            debugger;
+          }
+        },
+        error => {
+          debugger;
+          console.log(error)
+        })
       },
       error: (err: any) => {
         console.log(err)
@@ -146,27 +153,40 @@ export class StorePage implements OnInit {
     this.content.getScrollElement().then(elem => {
       if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
         this.screenInFour = (elem.scrollHeight-elem.clientHeight)/4;
-        
+        let deviceWidth = this.platform.width();
+        let deviceHeight:number = this.platform.height(); 
         if(event.detail.scrollTop >= this.screenInFour) {
           
-          // this.renderer2.setStyle(this.header.el, 'top', '-'+ (this.currentHeaderHeightCurrent - this.originalHeaderHeight) +'px');
-          console.log('this.currentHeaderHeight:'+this.currentHeaderHeight+' - ' + 'this.originalHeaderHeight: ' + this.originalHeaderHeight +' = ' + (this.currentHeaderHeight - this.originalHeaderHeight))
-          this.renderer2.setStyle(this.header.el, 'height', this.originalHeaderHeight + 'px');
-          // debugger;
+          if(deviceWidth === 360 && deviceHeight === 640) {
+            this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
+          } else if(deviceWidth === 360 && deviceHeight === 700) {
+            this.renderer2.setStyle(this.header.el, 'height', 5 + 'vh');
+          } else if(deviceWidth === 384 && deviceHeight === 640) {
+            this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
+          } else if (deviceWidth === 411) {
+            this.renderer2.setStyle(this.header.el, 'height', 6 + 'vh');
+          } else if (deviceWidth === 414) {
+            this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
+          }
+
           if(this.header.el.offsetHeight <= this.originalHeaderHeight) {
             this.renderer2.removeStyle(this.toolbar.el, 'background-image');
             this.renderer2.removeClass(this.toolbar.el, 'toolbar-background');
             this.renderer2.setStyle(this.toolbar.el, 'background-color', 'rgb(215, 215, 255)');
             this.showTitle = true;
-           
+            debugger;
+            if(this.headerTitle) {
+              this.renderer2.setStyle(this.headerTitle.el, 'opacity', '1');
+            }
           }
-          
         } else if (event.detail.scrollTop < (this.screenInFour+(this.screenInFour/2))) {
-          // this.renderer2.setStyle(this.header.el, 'top', '0px');
           this.showTitle = false;
+          // this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
+          this.renderer2.removeStyle(this.toolbar.el, 'background-color');
+          this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
           this.renderer2.addClass(this.toolbar.el, 'toolbar-background');
-          this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
-          this.renderer2.setStyle(this.header.el, 'height', this.currentHeaderHeight + 'px');
+          this.renderer2.removeStyle(this.header.el, 'height');
+
         }
       }
     })
@@ -176,69 +196,24 @@ export class StorePage implements OnInit {
     //slot="fixed"
   }
 
+  scrolling() {
+    this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ this.getIcon(this.storeListingDetails.bannerId)+")");
+    this.originalHeaderHeight = this.header.el.offsetHeight;
+    this.content.getScrollElement().then(elem => {
+      if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
+        this.renderer2.setStyle(this.header.el, 'transition', '0.4s ease-in-out');
+      } else {
+        console.log('tablet - ipad')
+      }
+    })
+  }
+
   ionViewWillEnter() {
     console.log('Will enter')
     let deviceWidth = window.screen.width;
     let deviceHeight = window.screen.height;
     let devicePixelAspectRation = window.devicePixelRatio;
-    // this.platform // me tis epiloges pou exei mporeis na deis to dimension
-    // console.log('Width: ' + deviceWidth);
-    // console.log('Height: ' + deviceHeight);
-    // console.log('Pixel Aspect Ratio: ' + devicePixelAspectRation);
-    
-    this.originalHeaderHeight = this.header.el.offsetHeight; //to offsetheigt deixnei thn apostasi apo to apo panw antikeimeno. Edw pera apo thn arxi tiw siskeuis
-    this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
 
-    this.content.getScrollElement().then(elem => {
-      
-      this.storage.get('tabBarHeight').then(tabBarHeight => {
-
-        let deviceHeight:number = window.screen.height; // device height
-        let contentHeight:number = elem.clientHeight; //IonContent height
-        if(tabBarHeight) {
-          let old = contentHeight
-          contentHeight = contentHeight+tabBarHeight;
-          console.log('contentHeight: ' + old + ' + tabBarHeight: ' + tabBarHeight + ' = ' + contentHeight);
-        } else {
-          console.log('contentHeight: ' + contentHeight );
-        }
-        
-        let deviceTopStartIonContent  = deviceHeight-(contentHeight);  // the height between device top and the start of IonContent
-        console.log('deviceTopStartIonContent: ' + deviceTopStartIonContent);
-        console.log('elem.offsetTop: ' + elem.offsetTop);
-
-        if(elem.offsetTop < 0) {
-          this.currentHeaderHeight = (3*(deviceTopStartIonContent  - elem.offsetTop)) 
-          console.log('(3*(' + deviceTopStartIonContent  +'-' + elem.offsetTop + ') = headerHeight: ' + this.currentHeaderHeight +'px')
-        } else {
-          if(deviceTopStartIonContent  > 80) {
-            this.currentHeaderHeight = ((2*deviceTopStartIonContent ) + elem.offsetTop)
-            console.log('2*' + deviceTopStartIonContent  +'+' + elem.offsetTop + ' = headerHeight: ' + this.currentHeaderHeight +'px')
-          } else {
-            this.currentHeaderHeight = ((3*deviceTopStartIonContent ) + elem.offsetTop)
-            console.log('3*' + deviceTopStartIonContent  +'+' + elem.offsetTop + ' = headerHeight: ' + this.currentHeaderHeight +'px')
-          }
-          
-          
-        }
-  
-        
-        
-        if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
-          this.renderer2.setStyle(this.header.el, 'transition', '0.4s ease-in-out');
-        } else {
-          console.log('tablet - ipad')
-        }
-        
-        this.renderer2.setStyle(this.header.el, 'height', this.currentHeaderHeight +'px');
-        this.renderer2.setStyle(this.toolbarButton1.el, 'height', this.originalHeaderHeight +'px');
-        this.renderer2.setStyle(this.toolbarButton2.el, 'height', this.originalHeaderHeight +'px');
-
-      });
-
-
-
-    })
   }
 
 
@@ -251,7 +226,22 @@ export class StorePage implements OnInit {
 
   favourite() {
     console.log('Favourite')
-    this.favouriteflag = !this.favouriteflag;
+    this.storeTabService.setFavouriteStore(this.storeListingDetails.id).subscribe(favourite => {
+      this.favouriteflag = !this.favouriteflag;
+    },
+    error => {
+      if(error === ErrorCodes.UNAUTHORIZED_USER) {
+        this.storage.set('redirection', {
+          page: 'favourite',
+          url: this.router.url
+        });
+        const options: NavigationOptions = {
+          replaceUrl: true
+        }
+        this.navCtrl.navigateForward('/auth', options);
+      }
+    })
+    
   }
 
   goInfo() {
@@ -266,12 +256,13 @@ export class StorePage implements OnInit {
 
   }
 
-  showDeal(deals: Deals[], partiesLives: PartiesLives) {
+  showDeal(deals: Deals[], eventName:string, hasEvent: boolean ) {
     this.modalCtrl.create({
       component: DealModalPage,
       componentProps: {
         deals: deals,
-        partiesLives: partiesLives,
+        eventName: eventName,
+        hasEvent: hasEvent,
         findDay: this.findDay
       },
       cssClass: 'store-deal-modal'
@@ -286,7 +277,7 @@ export class StorePage implements OnInit {
      animation: enter_leavingAnimation
     }
 
-    this.storage.set('storeDetails', this.storeDetails);
+    this.storage.set('storeDetails', this.storeListingDetails);
 
     this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step2'], animations);
   }
@@ -299,7 +290,10 @@ export class StorePage implements OnInit {
   
   deleteTabHeight() {
     this.storage.remove('tabBarHeight');
-    // this.storage.remove('storeSchedule');
+  }
+
+  getIcon(attachmentId: number) {
+    return this.storesService.getIcon(attachmentId);
   }
 
 }

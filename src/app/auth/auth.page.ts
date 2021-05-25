@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, Input, OnInit, Renderer2, ViewChild } from "@angular/core";
 import { AuthService, AuthResponseData } from "./auth.service";
-import { NavigationExtras, Router } from "@angular/router";
+import { ActivatedRoute, NavigationExtras, Router } from "@angular/router";
 import {
   trigger,
   state,
@@ -14,11 +14,10 @@ import { LoadingController, AlertController, ModalController, IonRouterOutlet, N
 import { FormBuilder, FormGroup, NgForm, Validators } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
-import { ModalPerioxesPage, Perioxes } from "../shared/pages/modal-perioxes/modal-perioxes.page";
-import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { StorageService } from "../shared/services/storage.service";
 import { LocationService } from "../shared/services/location.service";
 import { ErrorCodes } from "../shared/models/enums.model";
+import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 
 @Component({
   selector: "app-auth",
@@ -26,8 +25,8 @@ import { ErrorCodes } from "../shared/models/enums.model";
   styleUrls: ["./auth.page.scss"],
 })
 export class AuthPage implements OnInit {
-  isLoading = false;
-  isLogin = true;
+  isLoading: boolean = false;
+  isLogin: boolean = true;
   action: any;
   addre: string;
   address: string[];
@@ -51,6 +50,7 @@ export class AuthPage implements OnInit {
     private locationService: LocationService,
     private renderer: Renderer2,
     private fb: FormBuilder,
+    private activatedRoute: ActivatedRoute
     // private radioCtrl: IonRadio
   ) {}
 
@@ -91,7 +91,7 @@ ionViewDidEnter() {
     //   });
     // }
 
-    this.authenticate('email', 'password');
+    this.authenticate();
     
   }
 
@@ -106,13 +106,10 @@ ionViewDidEnter() {
     })
   }
 
-  // prin legotan onLogin() kai thn xrisimopoiousame sto deutero button ( ayot pou den exei to 'Switch to' mprosta)
-  authenticate(email: string, password: string) {
+  authenticate() {
     // debugger;
     this.isLoading = true;
     
-    // this.authService.login(); to metaferoume katw twra mias kai valame authentication
-
     //diourgei Ena controller programmatistika
     //H diafora einai oti dhiourgei ena overlay pou mas empodizei na exoume opoiadhpote diadrash me thn selida .
     // to theloume se selides typoy login poy o xrhsths PREPEI na perimenei kai den mporei na kanei kati allo
@@ -123,15 +120,6 @@ ionViewDidEnter() {
         let authObs: Observable<AuthResponseData>;
         authObs = this.authService.login(this.credentials.value);
         this.credentials.reset();
-       
-        //epeidh xrismopoioun thn idia diadikasia epilegoume edw pera to observable
-        // if(this.isLogin)
-        // {
-        //   authObs = this.authService.login(email,password);
-        // }
-        // else{
-        //   authObs = this.authService.signup(email, password);
-        // }
 
         authObs.subscribe(resData => {
           console.log(resData);
@@ -139,17 +127,18 @@ ionViewDidEnter() {
           loadingel.dismiss();
           // prepei na to valow na pigainei sthn selida otan pataei to koumpi kratisi twra
           console.log(this.router.routerState)
-          debugger;
-          this.storage.get('step2').then(step2 => {
-            if(step2) {
-              this.navCtrl.navigateForward(step2+'/store-step2');
-              this.storage.remove('step2');
-            } else {
+          this.storage.get('redirection').then((redirection: {page: string, url: string}) => {
+            if(redirection && redirection.page === 'step2') {
+              this.navCtrl.navigateForward(redirection.url+'/store-step2');
+              this.storage.remove('redirection');
+            } else if(redirection && redirection.page === 'favourite') {
+              this.navCtrl.navigateForward(redirection.url);
+              this.storage.remove('redirection');
+            }
+            else {
               this.navCtrl.navigateRoot("/home");
             }
           })
-          // this.navCtrl.navigateRoot("/home");
-        //   this.router.navigateByUrl("/home");
         }, errRes => {
           debugger;
           loadingel.dismiss();
@@ -172,14 +161,6 @@ ionViewDidEnter() {
           }
           this.showAlert(message);
         });
-/*
-        // to eixame me to setTimeout otan kaname fake ena login
-         setTimeout(() => {
-        this.isLoading = false;
-        loadingel.dismiss();
-        this.router.navigateByUrl('/home');
-           }, 2000);
-           */
       });
   }
 
@@ -188,8 +169,16 @@ ionViewDidEnter() {
   }
 
   close() {
-      console.log(this.router.url)
-      debugger;
+    this.storage.get('redirection').then((redirection: {page: string, url: string}) => {
+      if(redirection && redirection.page === 'favourite') {
+        this.navCtrl.navigateForward(redirection.url);
+        this.storage.remove('redirection');
+      }
+      else {
+        this.navCtrl.navigateRoot("/home");
+      }
+    })
+    // this.router.navigateByUrl('/home');
   }
 
   get username() {
@@ -198,5 +187,12 @@ ionViewDidEnter() {
   
   get password() {
     return this.credentials.get('password');
+  }
+
+  goRegister() {
+    const options: NavigationOptions = {
+      relativeTo: this.activatedRoute
+    }
+    this.navCtrl.navigateForward(['register'], options);
   }
 }

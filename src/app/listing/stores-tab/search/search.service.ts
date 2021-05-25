@@ -5,7 +5,7 @@ import { BehaviorSubject, Observable, of, throwError } from "rxjs";
 import { delay, map, switchMap, take, tap } from "rxjs/operators";
 // import { AuthModalService } from "src/app/auth-modal/auth-modal.service";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes, storeTypeIdEnum } from "src/app/shared/models/enums.model";
+import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentSearch } from "src/app/shared/models/recentSearch.model";
 import { Store } from "src/app/shared/models/store.model";
@@ -148,7 +148,7 @@ export class SearchService {
             delay(1000),
             map((stores: ListingStores[]) => {
                 const storeData: ListingStores[] = stores.filter(function (store) {
-                    if(store.name.toLowerCase().includes(letters.toLowerCase()) && this.count < 4 && store.storeType === storeTypeIdEnum[storetype]) {
+                    if(store.name.toLowerCase().includes(letters.toLowerCase()) && this.count < 4 && store.storeType === StoreTypeIdEnum[storetype]) {
                         this.count++;
                         return true;
                     }
@@ -166,7 +166,7 @@ export class SearchService {
             delay(1000),
             map((stores: ListingStores[]) => {
                 const storeData: ListingStores[] = stores.filter( (store) => {
-                    if(store.name.toLowerCase().includes(value.toLowerCase()) && store.storeType === storeTypeIdEnum[type]) {
+                    if(store.name.toLowerCase().includes(value.toLowerCase()) && store.storeType === StoreTypeIdEnum[type]) {
                         return true;
                     }
                     return false;

@@ -1,11 +1,13 @@
 import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
+import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { BehaviorSubject, Observable, of, throwError } from "rxjs";
-import { delay, switchMap, take, tap } from "rxjs/operators";
+import { delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthModalService } from "src/app/auth-modal/auth-modal.service";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingReq } from "src/app/shared/models/listingReq.model";
+import { ListingStore } from "src/app/shared/models/ListingStore.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentReservations } from "src/app/shared/models/RecentReservations.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
@@ -107,6 +109,228 @@ export class StoreTabService {
         }
     ]
 
+    listingStore: ListingStore[] = [
+        {
+            id: 1,
+            storeType: StoreTypeIdEnum.clubs,
+            name: 'Mylos',  
+            attachmentId: 7,
+            bannerId: 7, 
+            isFavourite: false,
+            stars: 4.5,
+            starsCount: 2345,
+            address: {
+                address: 'Κώστα Βάρναλη 67',
+                city: 'Πετρούπολη',
+                postalCode: '13123'
+            },
+            lastReservations: [
+                {
+                    bottles: 3,
+                    persons: 10,
+                    offerDescription: null
+                    
+                },
+                {
+                    bottles: 5,
+                    persons: 12,
+                    offerDescription: null
+                },
+                {
+                    bottles: 4,
+                    persons: 11,
+                    offerDescription: 'ΔΩΡΟ 2 μπασκέτες υποβρήχεια'
+                },
+
+            ],
+            weeklySchedule: [
+                {
+                    day: 2,
+                    isOpen: true,
+                    hasEvent: true,
+                    deals: [
+                        {
+                            id: 1,
+                            maxPeople: 12,
+                            price: 240,
+                            description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια'
+
+                        },
+                    ],
+                    eventName: 'Τα σπάμε όλα',
+                    musics: [
+                        {
+                            id: 1,
+                            name: 'Mainstream Ελληνικα'
+                        },
+                        {
+                            id: 2,
+                            name: 'Λαικα'
+                        },
+                        {
+                            id: 3,
+                            name: 'Τσιφτετέλια'
+                        }
+                    ] ,
+                    person: 6,
+                    price: 80,
+                    
+                },
+                {
+                    day: 5,
+                    isOpen: true,
+                    hasEvent: true,
+                    deals: [
+                        {
+                            id: 1,
+                            maxPeople: 12,
+                            price: 240,
+                            description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια'
+
+                        },
+                        {
+                            id: 2,
+                            maxPeople: 12,
+                            price: 320,
+                            description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια'
+
+                        }
+                    ],
+                    eventName: 'Τα σπάμε όλα',
+                    musics: [
+                        {
+                            id: 1,
+                            name: 'Mainstream Ελληνικα'
+                        },
+                        {
+                            id: 2,
+                            name: 'Λαικα'
+                        },
+                        {
+                            id: 3,
+                            name: 'Τσιφτετέλια'
+                        }
+                    ] ,
+                    person: 6,
+                    price: 80,
+                    
+                }
+            ]
+        },   
+    ]
+
+    step2StoresDetails = {
+        id: 10,
+        storeType: StoreTypeIdEnum.clubs,
+        name: 'Aigaleraki',  
+        weeklySchedule: [
+            {
+                day: 2,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια'
+
+                    },
+                ],
+                eventName: 'Τα σπάμε όλα',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 80,
+                times: [
+                    {
+                        hours: 18,
+                        minutes: 0,
+                        discount: '20'
+                    },
+                    {
+                        hours: 18,
+                        minutes: 30,
+                        discount: '10'
+                    },
+                    {
+                        hours: 20,
+                        minutes: 30,
+                        discount: '5'
+                    },
+                ]
+            },
+            {
+                day: 5,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια'
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια'
+
+                    }
+                ],
+                eventName: 'Τα σπάμε όλα',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 80,
+                times: [
+                    {
+                        hours: 22,
+                        minutes: 0,
+                        discount: '0'
+                    },
+                    {
+                        hours: 21,
+                        minutes: 30,
+                        discount: '5'
+                    },
+                    {
+                        hours: 21,
+                        minutes: 0,
+                        discount: '5'
+                    },
+                ]
+            }
+        ],
+        
+    }
+
     private _listingStores = new BehaviorSubject<ListingStores[]>([]);
     private _filteredListingStores = new BehaviorSubject<ListingStores[]>([]);
     private _recentReservations = new BehaviorSubject<RecentReservations[]>([]);
@@ -123,14 +347,15 @@ export class StoreTabService {
         return this._recentReservations.asObservable();
     }
 
-    fetchListingStores(currentDate: string, currentDay: number, type: string): Observable<any> {
+    fetchListingStores(currentDate: string, currentDay: number, type: number): Observable<any> {
         const request: ListingReq = {
             currentDate: currentDate,
             daysOfWeek: currentDay,
-            // storeType: type
+            storeType: type
         }
 
         return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
+        // return of(this.listingStores)
         .pipe (
             tap(stores =>{
                 this._listingStores.next(stores)
@@ -138,18 +363,35 @@ export class StoreTabService {
         )
     }
 
-    // fetchStore(storeId: number): Observable<Store> {
-    //     const store =  this.stores.find(store => store.id === storeId);
-    //     return of(store).pipe(
-    //         // delay(500),
-    //         map(store => {
-    //             let storeDetails: Store = store;
-    //             return storeDetails;
-    //         })
-    //     );
-    // }
+    fetchStore(storeId: number): Observable<ListingStore> {
+    
+        // return this.authService.userId
+        // .pipe(
+        //     take(1),
+        //     switchMap((userId: number) => {
+        //         // debugger;
+        //         // if(!userId) {
+        //         //     // debugger;
+        //         //     return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+        //         // }   
+        //         return this.appHttpClient.get(environment.endpoints.listing.storeListing + '/' + storeId);
+        //     }),
+        //     map((store: any) => {
+        //         let storeDetails: ListingStore = store;
+        //         return storeDetails;
+        //     })
+        // )
+        const store =  this.listingStore.find(store => store.id === storeId);
+        return of(store).pipe(
+            delay(500),
+            map(store => {
+                let storeDetails: ListingStore = store;
+                return storeDetails;
+            })
+        );
+    }
 
-    getFilteredListing(currentDate: string, daysOfWeek: number, type: string, hasDeals: boolean, hasParties: boolean, musicIds: number[], sortBy: number): Observable<ListingStores[]> {
+    getFilteredListing(currentDate: string, daysOfWeek: number, type: number, hasDeals: boolean, hasParties: boolean, musicIds: number[], sortBy: number): Observable<ListingStores[]> {
         const request: ListingReq = {
             currentDate: currentDate,
             daysOfWeek: daysOfWeek,
@@ -180,17 +422,32 @@ export class StoreTabService {
         .pipe(
             take(1),
             switchMap((userId: number) => {
-                debugger;
                 if(!userId) {
-                    // debugger;
                     return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
                 }   
                 return this.appHttpClient.get(environment.endpoints.listing.recentReservations);
                 // return of(this.mockRecentReservations);
             }),
             tap(recentReservations =>{
-                // debugger;
                 this._recentReservations.next(recentReservations);
+            })
+        )
+
+    }
+
+    setFavouriteStore(storeId: number): Observable<any> {
+        const request = {
+            companyId: storeId
+        }
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                debugger;
+                if(!userId) {
+                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                }   
+                return this.appHttpClient.post(environment.endpoints.store.favourite, request);
             })
         )
 
@@ -213,4 +470,12 @@ export class StoreTabService {
             name: 'Boutique'
         },
     ]
+
+
+    fetchStepStoreDetails(storeId: number) {
+        return of(this.step2StoresDetails)
+        .pipe(
+            delay(500)
+        )
+    }
 }

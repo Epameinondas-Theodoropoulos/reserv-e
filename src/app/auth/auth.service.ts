@@ -42,6 +42,7 @@ export class AuthService implements OnDestroy {
     .pipe(
       //I will need the map operator to convert that data I'm extracting from the storage to something I can use for actually creating a user object
       map(storedData => {
+        debugger;
         if(!storedData)
         {
           return null;
@@ -126,7 +127,6 @@ get userIsAuthneticated() {
   login(credentials: {username, password}) {
     // twra epeidh tha kanoyme kanoniko login tha to valoyme se allo shmeio
     this._userIsAuthneticated = true;
-    //debugger;
     const request = credentials
     // {
     //   "username":"simple",
@@ -147,34 +147,41 @@ get userIsAuthneticated() {
   }
 
   logout() {
-    this._userIsAuthneticated = false;
-    this._user.next(null)
-    return this.storage.remove('authData');
+    return this.appHttpClient.get(environment.endpoints.auth.logout)
+      .pipe(
+        tap(resp => {
+          this._userIsAuthneticated = false;
+          this._user.next(null)
+          this.storage.remove('authData');
+        })
+      )
+
     
   }
 
-  /*
-  signup(email: string, password: string) {
-    return this.http
-      .post<AuthResponseData>(
-        `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${environment.firebaseAPIKey}`,
-        {
-          email: email,
-          password: password,
-          returnSecureToken: true
-        }
-      )
+  
+  signup(credentials: {email, password, firstname, lastname}) {
+    credentials['role'] = 'simpleUser';
+    const request = credentials;
+    return this.appHttpClient
+      .post(environment.endpoints.auth.register, request )
       .pipe(
-        //to vazoume xwris parenthesi epeidh den theloume na ektelesoume auton ton kwdika otan ginei parsed
-        // anti aytou tha perasoume ena reference ayths ths methodou sthn tap methodo wste na ektelestei
+        map((userData: any) => {
+          debugger;
+          let userMappedData: AuthResponseData = {
+            id: userData.id,
+            email: userData.email,
+            token: userData.token
+          }
+          return userMappedData;
+        }),
         tap(this.setUserData.bind(this)) //tap into that observable chaing and execute some code
       );
   }
-*/
+
 
 
   private setUserData(userData: AuthResponseData) {
-
     const user = new User(
       userData.id,
       userData.email,

@@ -5,10 +5,12 @@
 export const environment = {
   production: false,
   domain: 'https://eclubbing-webapi.azurewebsites.net/rest/api/',
-  token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiMjAiLCJuYmYiOjE2MjAwNDA1MTcsImV4cCI6MTYyMDA4MzcxNywiaWF0IjoxNjIwMDQwNTE3fQ.1rIBy9Pa8OymqMnU4f8mpjr-FOsvueEG1vorKuqp120",
   endpoints: {
     auth: {
-      	login: 'user/login'
+      	login: 'user/login',
+        logout: 'user/logout',
+        register: 'user/register',
+        autologin: 'user/autologin'
     },
     shared: {
       position: 'position',
@@ -19,12 +21,16 @@ export const environment = {
       attachment: 'attachment',
       recentReservations: 'listing/reservation/recent',
       filteresStoreListing: 'filteredListing',
-      musics: 'appmusiccategory/list/active'
+      musics: 'appmusiccategory/list/active',
+      areas: 'Listing/area/deep'
     },
     search: {
       searchWithLetters: 'searchWithLetters',
       searchAllStores: 'searchAllStores',
       searchresults: 'searchresults'
+    },
+    store: {
+      favourite: 'favourite'
     }
   }
 };

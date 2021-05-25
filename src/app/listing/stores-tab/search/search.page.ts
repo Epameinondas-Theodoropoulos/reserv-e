@@ -75,6 +75,8 @@ export class SearchPage implements OnInit, OnDestroy {
       if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
         this.loading = false;
         debugger;
+      } else if(error?.statusText === ErrorCodes.UNAUTHORIZED) {
+        this.loading = false;
       }
      
     })

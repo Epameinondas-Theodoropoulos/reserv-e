@@ -7,7 +7,7 @@ import { StorageService } from '../../shared/services/storage.service';
 import { NativePageTransitions, NativeTransitionOptions } from '@ionic-native/native-page-transitions/ngx';
 import { AnimationOptions, NavigationOptions } from '@ionic/angular/providers/nav-controller';
 // import { DetailsPage } from '../details/details.page';
-import { ModalPerioxesPage } from '../../shared/pages/modal-perioxes/modal-perioxes.page';
+import { ModalCitiesPage } from '../../shared/pages/modal-perioxes/modal-cities.page';
 import { enter_leavingAnimation } from '../../shared/animation';
 import { Days, StoresService } from '../../shared/services/stores.service';
 import { Store } from '../../shared/models/store.model';
@@ -17,7 +17,7 @@ import { Schedule } from 'src/app/shared/models/schedule.model';
 import { scheduled } from 'rxjs';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { ListingReq } from 'src/app/shared/models/listingReq.model';
-import { classificationEnum, ErrorCodes, storeTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { classificationEnum, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { DatePipe } from '@angular/common'
 import { StoreTabService } from './store-tab.service';
 import {OverlayEventDetail} from '@ionic/core'; 
@@ -63,11 +63,11 @@ export class StoresTabPage implements OnInit {
   filtersNames: any[] = [];
   storeLoading: boolean;
   suggested: Store[]; //Magazia pou exoun plirwsei gia na fainontai panw panw. Analoga me to filtro tha fainontai kai ta analoga
-  storeType: string;
+  storeType: number;
   open: boolean;
   perioxi: string = '';
-  subPerioxes = [];
-  subMeroi: string[] = [];
+  areas = [];
+  subAreas: string[] = [];
   @ViewChild('tabss') tabss : IonTabs;
   @ViewChild('tab1') tab1 : IonTabButton;
   storesScheduling = [];
@@ -78,6 +78,7 @@ export class StoresTabPage implements OnInit {
   filteredFlag: boolean;
   recentReservations: RecentReservations[];
   recentReservationsLoading: boolean;
+  recentReservationsLoadingSkeleton: boolean;
 
   constructor(
     private modalCtrl: ModalController,
@@ -192,48 +193,6 @@ export class StoresTabPage implements OnInit {
       this.recentReservations = recentReservations;
     })
     
-    this.storesService.storesObs.subscribe(stores => {
-      
-      // this.stores = stores;
-      // this.stores.forEach(store => {
-      //   this.averageRatings = 0;
-      //   if(store.ratings) {
-      //     store.ratings.forEach(rating => {
-      //       this.diaskedasi = 0;
-      //       this.exipiretisi = 0;
-      //       this.xwros = 0;
-      //       rating.stars.forEach(star => {
-      //         this.diaskedasi+=star.diskedasi;
-      //         this.exipiretisi+=star.exipiretisi;
-      //         this.xwros+=star.xwros;
-      //       });
-      //       let avgDias = this.diaskedasi/rating.stars.length;
-      //       let avgExi = this.exipiretisi/rating.stars.length;
-      //       let avgXwrs = this.xwros/rating.stars.length;
-      //       let avgRate = (avgDias+avgExi+avgXwrs)/3;
-      //       this.averageRatings+=avgRate;
-      //       // debugger;
-      //     });
-      //     let strRating = this.averageRatings/store.ratings.length;
-      //     this.storesRating.push(strRating);
-      //   } else {
-      //     this.storesRating.push(0);
-      //   }
-      //   // debugger;
-      // })
-
-
-      
-      //   this.stores.forEach(store => {
-      //     let scedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-      //     if(scedule) {
-      //       this.storesScheduling.push(scedule)
-      //     } else {
-      //       this.storesScheduling.push({})
-      //     }
-  
-      //   })
-    })
   }
 
 
@@ -264,11 +223,6 @@ export class StoresTabPage implements OnInit {
       return this.storeType = storeType;
     }).then((type) => {
 
-      this.storesService.fetchStores('clubs').subscribe(resp => {
-        // this.storeLoading = false;
-        console.log('fetchStores called');
-      })
-
       // debugger;
       this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, type).subscribe(resp => {
         this.storeLoading = false;
@@ -277,13 +231,20 @@ export class StoresTabPage implements OnInit {
     })
 
     this.recentReservationsLoading = true;
+    this.recentReservationsLoadingSkeleton = true;
     this.storeTabService.fetchRecentReservations().subscribe(resp => {
       this.recentReservationsLoading = false;
+      this.recentReservationsLoadingSkeleton = false;
     },error => {
       if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
-        this.recentReservationsLoading = false;
+        this.recentReservationsLoading = true;
+        this.recentReservationsLoadingSkeleton = false;
         debugger;
+      } else if(error?.statusText === ErrorCodes.UNAUTHORIZED) {
+        this.recentReservationsLoading = true;
+        this.recentReservationsLoadingSkeleton = false;
       }
+      debugger;
      
     })
 
@@ -291,20 +252,15 @@ export class StoresTabPage implements OnInit {
   }
 
   storeTypeText() {
-    if(this.storeType === 'clubs') {
+    if(this.storeType === StoreTypeIdEnum.clubs) {
       return 'Clubs';
-    } else if(this.storeType === 'mpouzoukia') {
+    } else if(this.storeType === StoreTypeIdEnum.mpouzoukia) {
       return 'Μπουζούκια';
-    } else if(this.storeType === 'rakadika') {
+    } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       return 'Ρακάδικα';
     }
   }
 
-
-  navigate() {
-    this.navCtrl.navigateForward('/myprofile');
-    // this.router.navigateByUrl('/myprofile', {})
-  }
 
   goSearch() {
     let animations: NavigationOptions = {
@@ -318,7 +274,7 @@ export class StoresTabPage implements OnInit {
     this.storage.get('perioxesList')
     .then(perioxesList => {
       this.modalCtrl.create({
-        component: ModalPerioxesPage,
+        component: ModalCitiesPage,
         componentProps: {
           map_perioxi: this.perioxi,
           perioxesList: perioxesList
@@ -329,13 +285,14 @@ export class StoresTabPage implements OnInit {
       .then((modalEl: HTMLIonModalElement) => {
         modalEl.onWillDismiss().then((data) => {
           this.open = false;
+          debugger
           if(data.data) {
             if(data.data.perioxiData) {
               this.perioxi = data.data.perioxiData.perioxi;
-              if(data.data.perioxiData.subPerioxes) {
-                this.subPerioxes = data.data.perioxiData.subPerioxes;
+              if(data.data.perioxiData.Areas) {
+                this.areas = data.data.perioxiData.Areas;
               } else {
-                this.subPerioxes = []
+                this.areas = [];
               }
               //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
             }
@@ -343,7 +300,7 @@ export class StoresTabPage implements OnInit {
             this.storage.get('map_perioxi').then(map_perioxi => {
               this.perioxi = map_perioxi;
             })
-            this.subPerioxes = []
+            this.areas = [];
           }
         })
         debugger;
@@ -389,18 +346,6 @@ export class StoresTabPage implements OnInit {
     return false;
   }
 
-  getScheduling() {
-    // let scheduling: Schedule[] = [];
-    // if(this.filterStoresScheduling.length > 0 ) {
-    //   scheduling = this.filterStoresScheduling;
-    //   this.filteredFlag = true;
-    // } else {
-    //   scheduling = this.storesScheduling;
-    //   this.filteredFlag = false;
-    // }
-
-    // return scheduling;
-  }
 
   showFiltra(){
     console.log('Filtra')

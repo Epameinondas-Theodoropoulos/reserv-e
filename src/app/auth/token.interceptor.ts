@@ -19,11 +19,12 @@ export class TokenInterceptor implements HttpInterceptor {
   constructor(public authService: AuthService) {}
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
-    debugger;
     // "https://eclubbing-webapi.azurewebsites.net/rest/api/listing" --> etsi fainetai to request.url
     if(
       request.url.includes(environment.domain + environment.endpoints.search.searchresults) ||
-      request.url.includes(environment.domain + environment.endpoints.listing.recentReservations) 
+      request.url.includes(environment.domain + environment.endpoints.listing.recentReservations) ||
+      request.url.includes(environment.domain + environment.endpoints.store.favourite) ||
+      request.url.includes(environment.domain + environment.endpoints.auth.logout) 
     ) {
       return this.authService.token
        .pipe(
@@ -42,7 +43,6 @@ export class TokenInterceptor implements HttpInterceptor {
         //  }),
          take(1),
          switchMap(token => {
-          debugger;
            request = request.clone({
              setHeaders: {
                Authorization: `Bearer ${token}`

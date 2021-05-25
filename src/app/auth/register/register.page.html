@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons  slot="start" mode="md">
+			<ion-back-button defaultHref="/auth" mode="md" ></ion-back-button>
+		</ion-buttons>
+    <ion-title slot="start">Κάνε εγγραφή</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content #content class="imageList">
+
+  <form (ngSubmit)="onSubmit()" [formGroup]="credentials">
+    <div class="input-group">
+      <ion-item>
+        <ion-input type="text" placeholder="Email" formControlName="email"></ion-input>
+      </ion-item>
+
+      <div *ngIf="(email.dirty || email.touched) && email.errors" class="errors">
+        <span *ngIf="email.errors?.required">Email is required</span>
+        <span *ngIf="email.errors?.email">Email is invalid</span>
+      </div>
+
+      <ion-item>
+        <ion-input type="password" placeholder="Κωδικός" formControlName="password"></ion-input>
+      </ion-item>
+
+      <app-password-strength-bar *ngIf="password.value" [passwordToCheck]="password.value">
+      </app-password-strength-bar>
+
+
+      <ion-item>
+        <ion-input type="text" placeholder="Όνομα" formControlName="firstname"></ion-input>
+      </ion-item>
+
+      <div *ngIf="(firstname.dirty || firstname.touched) && firstname.errors" class="errors">
+        <span *ngIf="firstname.errors?.required">Email is required</span>
+      </div>
+
+      <ion-item>
+        <ion-input type="text" placeholder="Επίθετο" formControlName="lastname"></ion-input>
+      </ion-item>
+
+      <div *ngIf="(lastname.dirty || lastname.touched) && lastname.errors" class="errors">
+        <span *ngIf="lastname.errors?.required">Email is required</span>
+      </div>
+
+    </div>
+
+    <ion-button type="submit" expand="block" [disabled]="!credentials.valid">Εγγραφή</ion-button>
+    
+
+    <ion-button type="button" expand="block" color="tertiary">
+      <ion-icon name="logo-google" slot="start"></ion-icon>
+      Εγγραφή με Google
+    </ion-button>
+    <ion-button type="button" expand="block" color="tertiary">
+      <ion-icon name="logo-facebook" slot="start"></ion-icon>
+      Εγγραφή με Facebook
+    </ion-button>
+    Referal code for marketing and sale funel
+  </form>
+    
+
+</ion-content>
