@@ -45,10 +45,13 @@ import { StoreStep2Service } from './store-step2.service';
 import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
-import { Counters } from 'src/app/shared/models/enums.model';
+import { Counters, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { PickerOptions } from "@ionic/core";
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { StoreTabService } from '../../store-tab.service';
+import { CalendarMonthCellComponent } from 'angular-calendar/modules/month/calendar-month-cell.component';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { enter_leavingAnimation } from 'src/app/shared/animation';
 
 const colors: any = {
   red: {
@@ -137,10 +140,13 @@ export class StoreStep2Page implements OnInit {
   currentSelectedMinutes: any = {};
   hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
   minutes: string[] = ['00', '30'];
-  discounts: string[] = ['1', '20', '30', '40']
+  discounts: string[] = ['0']
   calendarEvents: CalendarEvent[] = [];
   storeWithTimes;
   storeWithTimesSchedule;
+  previousFocusTarget;
+  storeId: string;
+  rakadikaTime: any;
   
   @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   customPickerOptions;
@@ -202,25 +208,44 @@ export class StoreStep2Page implements OnInit {
      *        tha prostehtie sto weekly schedule mono gia ta rakadika
      */
     this.storage.get('storeDetails').then(storeDetails => {
+      if(!storeDetails) {
+        this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+        return;
+      }
       this.storeDetails = storeDetails;
       this.schedule = storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+      // debugger;
       if(this.schedule) {
         this.titlePrice = this.schedule.price;
       }
-      
-      
-      
       this.isLoading = false;
     });
 
-    this.storeTabService.fetchStepStoreDetails(1).subscribe(store => {
-      this.storeWithTimes = store;
-      this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-      if(this.storeWithTimesSchedule) {
+    this.route.paramMap.subscribe({
+      next: (paramMap) => {
         debugger;
-        // this.titlePrice = this.schedule.price;
+        if (!paramMap.has("storeId")) {
+          this.navCtrl.navigateBack("/listing");
+          return;
+        }
+        
+        this.storeId = paramMap.get("storeId");
+        this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => {
+          if(!store) {
+            this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+            return;
+          }
+          this.storeWithTimes = store;
+          this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+          if(this.storeWithTimesSchedule) {
+            // debugger;
+            // this.titlePrice = this.schedule.price;
+          }
+        })
       }
     })
+
+
 
     this.storage.get('storeType').then(storeType => {
       this.storeType = storeType;
@@ -239,7 +264,7 @@ export class StoreStep2Page implements OnInit {
   //   debugger;
   //  })
 
-    this.pickerDate.value= new Date(Date.now()).toISOString()
+    // this.pickerDate.value= new Date(Date.now()).toISOString()
    
   }
 
@@ -254,70 +279,79 @@ export class StoreStep2Page implements OnInit {
 
 
 async showPicker() {
-  let options: PickerOptions = {
-    buttons: [
-      {
-        text: "Ακύρωση",
-        role: 'cancel',
-        handler: (resp) => {
-          debugger;
+  if(this.reservationDay && this.reservationDay.inMonth) {
+    let options: PickerOptions = {
+      buttons: [
+        {
+          text: "Ακύρωση",
+          role: 'cancel',
+          handler: (resp) => {
+            debugger;
+            // this.rakadikaTime = null;
+          }
+        },
+        {
+          text:'ΟΚ',
+          handler:(time:any) => {
+            debugger;
+            this.rakadikaTime = {
+              hours: time.Hours.value,
+              minutes: time.Minutes.value,
+              discounts: time.Discounts.value
+            }
+            console.log(this.rakadikaTime);
+          }
         }
-      },
-      {
-        text:'ΟΚ',
-        handler:(value:any) => {
-          debugger;
-          console.log(value);
-        }
-      }
-    ],
-    columns:this.getPickerColumns(true)
-  //   [{
-  //     name:'Hours',
-  //     options:this.getHours()
-  //   },
-  //   {
-  //     name:'Minutes',
-  //     options:this.getMinutes()
-  //   },
-  //   {
-  //     name:'Discounts',
-  //     options:this.getDiscounts()
-  //   },
-  // ]
-  };
-
-  let picker: HTMLIonPickerElement = await this.pickerController.create(options);
-  picker.addEventListener('ionPickerColChange', async (event: any) => {
-    console.log(event)
-    const data = event.detail;
-    const colSelectedIndex = data.selectedIndex;
-    const colOptions = data.options;
-
-    //take the value for the columnt with name: data.name
-    const changeData: any = {};
-    changeData[data.name] = {
-      value: colOptions[colSelectedIndex].value
+      ],
+      columns:this.getPickerColumns(true)
+    //   [{
+    //     name:'Hours',
+    //     options:this.getHours()
+    //   },
+    //   {
+    //     name:'Minutes',
+    //     options:this.getMinutes()
+    //   },
+    //   {
+    //     name:'Discounts',
+    //     options:this.getDiscounts()
+    //   },
+    // ]
     };
-    console.log(changeData);
-    if(data.name === 'Hours') {
-      this.currentSelectedHours[data.name] = changeData[data.name];
-      console.log(this.currentSelectedHours);
-    } else if (data.name === 'Minutes') {
-      this.currentSelectedMinutes[data.name] = changeData[data.name];
-      console.log(this.currentSelectedMinutes);
-    }
+  
+    let picker: HTMLIonPickerElement = await this.pickerController.create(options);
+    picker.addEventListener('ionPickerColChange', async (event: any) => {
+      console.log(event)
+      const data = event.detail;
+      const colSelectedIndex = data.selectedIndex;
+      const colOptions = data.options;
+  
+      //take the value for the column with name: data.name
+      const changeData: any = {};
+      changeData[data.name] = {
+        value: colOptions[colSelectedIndex].value
+      };
+      console.log(changeData);
+      if(data.name === 'Hours') {
+        this.currentSelectedHours[data.name] = changeData[data.name];
+        console.log(this.currentSelectedHours);
+      } else if (data.name === 'Minutes') {
+        this.currentSelectedMinutes[data.name] = changeData[data.name];
+        console.log(this.currentSelectedMinutes);
+      }
+  
+  
+  
+      const columns = this.getPickerColumns(false);
+      picker.columns = columns;
+      debugger;
+    })
+    picker.present();
+    // picker.dismiss().then(resp => {
+    //   debugger;
+    // })
+  }
 
-
-
-    const columns = this.getPickerColumns(false);
-    picker.columns = columns;
-    debugger;
-  })
-  picker.present();
-  // picker.dismiss().then(resp => {
-  //   debugger;
-  // })
 }
 
 getPickerColumns(begin: boolean) {
@@ -329,42 +363,46 @@ getPickerColumns(begin: boolean) {
   let selectedHoursIndex = 0;
   let selectedMinutesIndex = 0;
 
-  if(begin) {
-    discounts = discounts.slice(0,1);
-    debugger;
-  } else {
-    debugger;
-    //thelwsi sindiasmo wra leptwn gia na vriskei an yparxei discount kai na to emfanizei. den emfanizei swsta ta minutes
-    // epish allazei tiw ra otan thn epilegeis. 
-    this.storeWithTimesSchedule.times.forEach(times => {
-      if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value) {
-        debugger;
-        selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
-        selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
-        discounts = [
-          {
-            text: times.discount+'%',
-            value: times.discount,
-          }
-        ]
-        debugger;
-      }
-      debugger;
-    });
-    // if(this.currentSelectedMinutes.Minutes && this.currentSelectedMinutes.Minutes.value === '30') {
-    //   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
-    //   discounts = discounts.filter(elm => elm.value === '30');
-    // } else {
-    //   discounts = discounts.slice(0,1);
-    // }
-    
-  }
+  // if(begin) {
+  //   // discounts = discounts.slice(0,1);
+  //   selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
+  //   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
+  //   this.storeWithTimesSchedule.times.forEach(times => {
+  //     if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
+  //       discounts = [
+  //         {
+  //           text: '-'+times.discount+'%',
+  //           value: times.discount,
+  //           disabled: false
+  //         }
+  //       ]
+  //     }
+  //   });
+  // } else {
+  //   //thelwsi sindiasmo wra leptwn gia na vriskei an yparxei discount kai na to emfanizei. den emfanizei swsta ta minutes
+  //   // epish allazei tiw ra otan thn epilegeis. 
+
+  // }
+
+  selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
+  selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
+  this.storeWithTimesSchedule.times.forEach(times => {
+    if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
+      discounts = [
+        {
+          text: '-'+times.discount+'%',
+          value: times.discount,
+          disabled: false
+        }
+      ]
+    }
+  });
 
 
   pickerColumns.push({
     name: 'Hours',
-    options: hours,
-    selectedIndex: selectedHoursIndex
+    options: hours, // the array of values for the hours
+    selectedIndex: selectedHoursIndex // the index to choose
   })
 
   pickerColumns.push({
@@ -409,10 +447,11 @@ getMinutes() {
 getDiscounts() {
   let options: PickerColumnOption[] = [];
   this.discounts.forEach(element => {
+    debugger;
     options.push({
       text: element+'%',
       value: element,
-      disabled: element === '20%'? true:false,
+      disabled: false,
     })
   });
 
@@ -448,9 +487,15 @@ getDiscounts() {
               }
             }
     
+            const timezoneOffset = renderEvent.period.start.getTimezoneOffset();
+            const hoursOffset = String(
+              Math.floor(Math.abs(timezoneOffset / 60))
+            ).padStart(2, '0');
+            const numberHoursOffset = parseInt(hoursOffset)
+
             const rule: RRule = new RRule({
               ...recurringEvent.rrule,
-              dtstart: addHours(renderEvent.period.start, 3),
+              dtstart: addHours(renderEvent.period.start, numberHoursOffset),
               until:  endOfDay(renderEvent.period.end)
             });
             
@@ -480,10 +525,16 @@ getDiscounts() {
                 byweekday: [scheduleDay.rruleDay]
               }
             }
+
+            const timezoneOffset = renderEvent.period.start.getTimezoneOffset();
+            const hoursOffset = String(
+              Math.floor(Math.abs(timezoneOffset / 60))
+            ).padStart(2, '0');
+            const numberHoursOffset = parseInt(hoursOffset)
   
             const rule: RRule = new RRule({
               ...recurringEvent.rrule,
-              dtstart: addHours(renderEvent.period.start, 3),
+              dtstart: addHours(renderEvent.period.start, numberHoursOffset),
               until:  endOfDay(renderEvent.period.end)
             });
   
@@ -608,9 +659,16 @@ getDiscounts() {
   }
 
   selectedDay(selected) {
+    console.log(selected.sourceEvent.currentTarget.classList)
     debugger;
-    this.reservationDay = selected.day;
+    
     if(selected.day.inMonth) {
+      this.reservationDay = selected.day;
+      // set the target's day border and background because is selected
+      this.previousFocusTarget?.classList.remove('monthTest3')
+      selected.sourceEvent.currentTarget.classList.add('monthTest3')
+      this.previousFocusTarget = selected.sourceEvent.currentTarget
+
       //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma 
       this.schedule = this.storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
       if(this.bottlesNum === 0) {
@@ -626,8 +684,26 @@ getDiscounts() {
         }
         
       }
+
+      if(this.storeType === StoreTypeIdEnum.rakadika) {
+        //Take the first possible time for reservation for this rakomeladiko
+        this.currentSelectedHours = {
+          Hours: {
+            //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
+            value: this.storeWithTimesSchedule.times[0].hours
+          }
+        };
+
+        this.currentSelectedMinutes = {
+          Minutes: {
+            value: this.storeWithTimesSchedule.times[0].minutes
+          }
+        }
+      }
+
     } else {
-      this.schedule = null;
+      // this.schedule = null;
+      // this.rakadikaTime = null;
     }
     
   }
@@ -660,7 +736,41 @@ getDiscounts() {
   }
 
   continueStep3() {
+    let animations: NavigationOptions = {
+     animation: enter_leavingAnimation
+    }
 
+    let preReservationDetails;
+
+    if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
+      preReservationDetails = {
+        id: this.storeDetails.id,
+        name: this.storeDetails.name,
+        storeType: this.storeDetails.storeType,
+        address: this.storeDetails.address,
+        reservationDay: this.reservationDay,
+        bottles: this.bottlesNum,
+        people: this.peopleNum,
+        price: this.schedule.price
+      };
+    } else if(this.storeType === StoreTypeIdEnum.rakadika) {
+      preReservationDetails = {
+        id: this.storeWithTimes.id,
+        name: this.storeWithTimes.name,
+        storeType: this.storeWithTimes.storeType,
+        address: this.storeWithTimes.address,
+        reservationDay: this.reservationDay,
+        people: this.peopleNum,
+        price: this.storeWithTimesSchedule.price,
+        rakadikaTime: this.rakadikaTime //hours, minutes, discount
+      };
+    }
+
+
+    this.storage.set('preReservationDetails', preReservationDetails).then(() => {
+      this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
+    })
+    
   }
 
 

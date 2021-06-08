@@ -1,5 +1,15 @@
 @import "../node_modules/angular-calendar/css/angular-calendar.css";
 
+
+// .monthTest {
+//     .cal-month-view .cal-day-cell:focus {
+//         outline-color: rgb(0, 155, 179);
+//         outline-style: auto;
+//         outline-width: 1px;
+//     }
+
+// }
+
     mwl-calendar-month-view {
         .cal-month-view {
             // background-color: rgb(180, 121, 204);
@@ -14,14 +24,16 @@
             min-height: 0px !important;
         }
 
-        .cal-month-view .cal-day-cell:focus {
-            outline-color: black;
-            outline-style: auto;
-            outline-width: 1px;
+        // .cal-month-view .cal-day-cell:focus {
+        //     outline-color: rgb(144, 25, 160);
+        //     outline-style: auto;
+        //     outline-width: 1px;
+        // }
+
+
+        .cal-month-view .cal-cell-row .cal-cell:hover, .cal-month-view .cal-cell.cal-has-events.cal-open {
+            background-color: transparent;
         }
-
-
-
 
         .cal-month-view .cal-cell-top {
             min-height: 0px !important;
@@ -41,6 +53,15 @@
         background-color: hotpink !important;
         }
     
+    }
+
+    
+    .monthTest3 {
+    
+        outline-color: rgb(0, 155, 179) !important;
+        outline-style: auto !important;
+        outline-width: 1px !important;
+        background-color: #5e41c94d !important;
     }
 
 ion-button, ion-label {

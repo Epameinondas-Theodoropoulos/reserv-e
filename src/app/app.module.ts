@@ -21,6 +21,9 @@ import { LOCALE_ID } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localeEl from '@angular/common/locales/el';
 import { TokenInterceptor } from './auth/token.interceptor';
+import { TokenInterceptor2 } from './auth/token.interceptor.copy';
+import { Network } from '@ionic-native/network/ngx';
+import { Keyboard } from '@ionic-native/keyboard/ngx';
 
 registerLocaleData(localeEl, 'el')
 @NgModule({
@@ -34,11 +37,16 @@ registerLocaleData(localeEl, 'el')
     NativeGeocoder,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     { provide: LOCALE_ID, useValue: "el" },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: TokenInterceptor,
-      multi: true
-    }
+    [
+      {
+        provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true
+      },
+      {
+        provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor2, multi: true
+      }
+    ],
+    Network,
+    Keyboard
     
   ],
   bootstrap: [AppComponent]

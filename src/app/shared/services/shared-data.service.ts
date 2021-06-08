@@ -31,7 +31,7 @@ export class SharedDataService {
 
     get musicsListObs() {
       return this._musicsList.asObservable();
-  }
+    }
 
     musics = [
         {music: "Mainstream", id: 1},

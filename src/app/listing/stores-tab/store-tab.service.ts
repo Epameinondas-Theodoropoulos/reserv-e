@@ -173,7 +173,7 @@ export class StoreTabService {
                         }
                     ] ,
                     person: 6,
-                    price: 80,
+                    price: 81.1,
                     
                 },
                 {
@@ -212,7 +212,7 @@ export class StoreTabService {
                         }
                     ] ,
                     person: 6,
-                    price: 80,
+                    price: 82.1,
                     
                 }
             ]
@@ -221,11 +221,39 @@ export class StoreTabService {
 
     step2StoresDetails = {
         id: 10,
-        storeType: StoreTypeIdEnum.clubs,
-        name: 'Aigaleraki',  
+        storeType: StoreTypeIdEnum.rakadika,
+        name: 'Aigaleraki', 
+        bannerId: 7, 
+        isFavourite: true,
+        stars: 4.5,
+        starsCount: 2345,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123'
+        },
+        lastReservations: [
+            {
+                bottles: 3,
+                persons: 10,
+                offerDescription: null
+                
+            },
+            {
+                bottles: 5,
+                persons: 12,
+                offerDescription: null
+            },
+            {
+                bottles: 4,
+                persons: 11,
+                offerDescription: 'ΔΩΡΟ 2 μπασκέτες υποβρήχεια'
+            },
+
+        ], 
         weeklySchedule: [
             {
-                day: 2,
+                day: 1,
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -253,21 +281,76 @@ export class StoreTabService {
                     }
                 ] ,
                 person: 6,
-                price: 80,
+                price: 81,
                 times: [
                     {
-                        hours: 18,
-                        minutes: 0,
+                        hours: '18',
+                        minutes: '00',
                         discount: '20'
                     },
                     {
-                        hours: 18,
-                        minutes: 30,
+                        hours: '18',
+                        minutes: '30',
                         discount: '10'
                     },
                     {
-                        hours: 20,
-                        minutes: 30,
+                        hours: '20',
+                        minutes: '30',
+                        discount: '5'
+                    },
+                ]
+            },
+            {
+                day: 4,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια'
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια'
+
+                    }
+                ],
+                eventName: 'Τα σπάμε όλα',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82,
+                times: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                        discount: '35'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
                         discount: '5'
                     },
                 ]
@@ -308,21 +391,21 @@ export class StoreTabService {
                     }
                 ] ,
                 person: 6,
-                price: 80,
+                price: 83,
                 times: [
                     {
-                        hours: 22,
-                        minutes: 0,
+                        hours: '22',
+                        minutes: '00',
                         discount: '0'
                     },
                     {
-                        hours: 21,
-                        minutes: 30,
+                        hours: '21',
+                        minutes: '30',
                         discount: '5'
                     },
                     {
-                        hours: 21,
-                        minutes: 0,
+                        hours: '21',
+                        minutes: '00',
                         discount: '5'
                     },
                 ]
@@ -353,7 +436,7 @@ export class StoreTabService {
             daysOfWeek: currentDay,
             storeType: type
         }
-
+        debugger;
         return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
         // return of(this.listingStores)
         .pipe (
@@ -377,6 +460,8 @@ export class StoreTabService {
         //         return this.appHttpClient.get(environment.endpoints.listing.storeListing + '/' + storeId);
         //     }),
         //     map((store: any) => {
+        //         console.log(store)
+        //         debugger;
         //         let storeDetails: ListingStore = store;
         //         return storeDetails;
         //     })
@@ -385,6 +470,7 @@ export class StoreTabService {
         return of(store).pipe(
             delay(500),
             map(store => {
+                debugger;
                 let storeDetails: ListingStore = store;
                 return storeDetails;
             })
@@ -429,29 +515,53 @@ export class StoreTabService {
                 // return of(this.mockRecentReservations);
             }),
             tap(recentReservations =>{
+                debugger;
                 this._recentReservations.next(recentReservations);
             })
         )
 
     }
 
-    setFavouriteStore(storeId: number): Observable<any> {
+    setFavouriteStore(storeId: number, favouriteflag: boolean): Observable<any> {
         const request = {
             companyId: storeId
         }
+
         return this.authService.userId
         .pipe(
             take(1),
             switchMap((userId: number) => {
-                debugger;
+                
                 if(!userId) {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
-                return this.appHttpClient.post(environment.endpoints.store.favourite, request);
+                if(!favouriteflag) {
+                    return this.appHttpClient.post(environment.endpoints.store.favourite, request);
+                }
+                
+                return this.appHttpClient.delete(environment.endpoints.store.favourite + '/' + storeId);
             })
         )
-
+    
     }
+
+    // getFavouriteStore(storeId: number): Observable<any> {
+    //     const request = {
+    //         companyId: storeId
+    //     }
+    //     return this.authService.userId
+    //     .pipe(
+    //         take(1),
+    //         switchMap((userId: number) => {
+    //             debugger;
+    //             if(!userId) {
+    //                 return throwError(ErrorCodes.UNAUTHORIZED_USER);
+    //             }   
+    //             return this.appHttpClient.get(environment.endpoints.store.favourite, request);
+    //         })
+    //     )
+
+    // }
 
     mockRecentReservations: RecentReservations[] = [
         {

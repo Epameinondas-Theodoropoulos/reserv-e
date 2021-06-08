@@ -40,9 +40,26 @@ export class AuthService implements OnDestroy {
     //to from pairnei ena promise kai thn akouei kai thn metatrepei se ena observable
     return from(this.storage.get('authData'))
     .pipe(
+      switchMap(storedData => {
+        if(!storedData) {
+          return of(null);
+        }
+        const request = {
+          id: storedData.userId,
+          token: storedData.token
+        }
+        return this.appHttpClient.post(environment.endpoints.auth.autologin, request)
+        .pipe(map((userData: any) => {
+          const storedData = {
+            userId: userData.id,
+            email: userData.email,
+            token: userData.token
+          }
+          return storedData;
+        }))
+      }),
       //I will need the map operator to convert that data I'm extracting from the storage to something I can use for actually creating a user object
       map(storedData => {
-        debugger;
         if(!storedData)
         {
           return null;
@@ -59,6 +76,7 @@ export class AuthService implements OnDestroy {
         if(user)
         {
           this._user.next(user);
+          this.storeAuthData(user.id, user.token, user.email );
           // this.autoLogout(user.tokenDuration);
         }
       }),
@@ -138,7 +156,8 @@ get userIsAuthneticated() {
         let userMappedData: AuthResponseData = {
           id: userData.id,
           email: userData.email,
-          token: userData.token
+          token: userData.token,
+          //points: userData.points
         }
         return userMappedData;
       }),

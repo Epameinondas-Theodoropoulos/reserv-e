@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnimationController, IonRouterOutlet, ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment, IonTabs, IonTabButton } from '@ionic/angular';
+import { AnimationController, IonRouterOutlet, ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment, IonTabs, IonTabButton, AlertController } from '@ionic/angular';
 import { ModalBaseComponent } from '../../shared/components/modal-base/modal-base.component';
 import { Item } from '../../shared/models/item.model';
 import { StorageService } from '../../shared/services/storage.service';
@@ -94,7 +94,7 @@ export class StoresTabPage implements OnInit {
     private elementRef: ElementRef,
     private datepipe: DatePipe,
     private storeTabService: StoreTabService,
-    
+    private alertCtrl: AlertController
     
   ) {
 
@@ -273,39 +273,64 @@ export class StoresTabPage implements OnInit {
     this.open = true;
     this.storage.get('perioxesList')
     .then(perioxesList => {
-      this.modalCtrl.create({
-        component: ModalCitiesPage,
-        componentProps: {
-          map_perioxi: this.perioxi,
-          perioxesList: perioxesList
-        },
-        showBackdrop: true,
-        keyboardClose: true
-      })
-      .then((modalEl: HTMLIonModalElement) => {
-        modalEl.onWillDismiss().then((data) => {
-          this.open = false;
-          debugger
-          if(data.data) {
-            if(data.data.perioxiData) {
-              this.perioxi = data.data.perioxiData.perioxi;
-              if(data.data.perioxiData.Areas) {
-                this.areas = data.data.perioxiData.Areas;
-              } else {
-                this.areas = [];
-              }
-              //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
-            }
-          } else {
-            this.storage.get('map_perioxi').then(map_perioxi => {
-              this.perioxi = map_perioxi;
-            })
-            this.areas = [];
-          }
+      if(perioxesList) {
+        this.modalCtrl.create({
+          component: ModalCitiesPage,
+          componentProps: {
+            map_perioxi: this.perioxi,
+            perioxesList: perioxesList
+          },
+          showBackdrop: true,
+          keyboardClose: true
         })
-        debugger;
-        modalEl.present();
-      })
+        .then((modalEl: HTMLIonModalElement) => {
+          modalEl.onWillDismiss().then((data) => {
+            this.open = false;
+            debugger
+            if(data.data) {
+              if(data.data.perioxiData) {
+                this.perioxi = data.data.perioxiData.perioxi;
+                if(data.data.perioxiData.Areas) {
+                  this.areas = data.data.perioxiData.Areas;
+                } else {
+                  this.areas = [];
+                }
+                //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
+              }
+            } else {
+              this.storage.get('map_perioxi').then(map_perioxi => {
+                this.perioxi = map_perioxi;
+              })
+              this.areas = [];
+            }
+          })
+          debugger;
+          modalEl.present();
+        })
+      } else {
+        this.alertCtrl.create({
+          header: 'Ooυπς',
+          message: ' Δεν εντοπίστηκε σε ποιά περιοχή είστε',
+          buttons: [
+            {
+              text: 'ΟΚ',
+              handler: () => {
+                debugger;
+                const options: NavigationOptions = {
+                  replaceUrl: true
+                }
+                this.navCtrl.navigateRoot('home', options);
+              }
+            }
+            
+          ],
+    
+        }).then((alertEl: HTMLIonAlertElement) => {
+            alertEl.present();
+        })
+         
+      }
+
     })
 
   }

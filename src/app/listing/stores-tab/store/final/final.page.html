@@ -1,0 +1,69 @@
+<!-- <ion-header  mode="md" >
+  <ion-toolbar color="primary">
+    <ion-title>Επεξεργασία Κράτησης</ion-title>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content>
+
+  <ion-grid>
+    <ion-row class="title">
+      <ion-col size="12" class="ion-text-center">
+        <ion-text>Ας παρτάρτουμε</ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12" class="ion-text-center funny-img">
+        <ion-img src="../../../../../assets/img/balloons.png" ></ion-img>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="" *ngIf="!loading">
+      <ion-col size="12" class="ion-text-center">
+        <ion-text>Το {{preReservationDetails.name}} Club σας ευχαριστει για την κρατηση σας:</ion-text>
+        <ion-text>{{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και μέγιστη ώρα προσέλευσης 12:30</ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="">
+      <ion-col size="12" class="ion-text-center">
+        <ion-text>
+          Δεν χρειαζεται να επικοινωνησετε με το μαγαζι για κατι αλλο. Τα εχουμε ολα διευθετησει για εσας και για οποιαδηποτε αλλαγη αν χρειαστει να γινει θα ενημερωθειτε τηλεφωνικως αμεσας απο εμας. 
+
+          Ελπιζουμε να εχετε μια πανεμορφη βραδια
+        </ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12" class="ion-text-center">
+        <ion-button expand="full" (click)="goHome()">
+          Τελος
+        </ion-button>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12" class="ion-text-center">
+        <ion-button expand="full" (click)="goHome()">
+          Προσθήκη στο ημερολόγιο
+        </ion-button>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12" class="ion-text-center">
+        <ion-button expand="full" (click)="goHome()">
+          Κοινοποίησε την κράτηση σου
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+
+
+
+
+
+</ion-content>

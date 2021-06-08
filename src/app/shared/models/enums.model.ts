@@ -16,11 +16,17 @@ export enum ErrorCodes {
     USR_02 = 'USR_02',
     OPTIONAL_AUTHORISATION = 'OPTIONAL_AUTHORISATION',
     UNAUTHORIZED_USER = 'UNAUTHORIZED_USER',
-    UNAUTHORIZED = 'Unauthorized'
+    UNAUTHORIZED = 'Unauthorized',
+    NO_PLACE_FOUND = 'NO_PLACE_FOUND'
 }
 
 export enum Counters {
     PlusPeople = 'plusPeople',
     MinusPeople = 'minusPeople',
     PlusBottle ='plusBottle'
+}
+
+export enum DetailsText {
+    CANCELATION_AND_CHANGE = 'Ακύρωση/Αλλαγή Κράτησης',
+    RULES_OF_STORE = 'Όροι μαγαζιού'
 }

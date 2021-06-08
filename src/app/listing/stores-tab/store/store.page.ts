@@ -127,6 +127,7 @@ export class StorePage implements OnInit {
           if(storeDetails) {
             this.storeListingDetails = storeDetails;
             this.isLoading = false;
+            this.favouriteflag = this.storeListingDetails.isFavourite;
             this.scrolling();
             debugger;
           }
@@ -156,7 +157,6 @@ export class StorePage implements OnInit {
         let deviceWidth = this.platform.width();
         let deviceHeight:number = this.platform.height(); 
         if(event.detail.scrollTop >= this.screenInFour) {
-          
           if(deviceWidth === 360 && deviceHeight === 640) {
             this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
           } else if(deviceWidth === 360 && deviceHeight === 700) {
@@ -167,6 +167,8 @@ export class StorePage implements OnInit {
             this.renderer2.setStyle(this.header.el, 'height', 6 + 'vh');
           } else if (deviceWidth === 414) {
             this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
+          } else if (deviceWidth === 412 ){//&& deviceHeight === 732) {
+            this.renderer2.setStyle(this.header.el, 'height', 6 + 'vh');
           }
 
           if(this.header.el.offsetHeight <= this.originalHeaderHeight) {
@@ -226,7 +228,8 @@ export class StorePage implements OnInit {
 
   favourite() {
     console.log('Favourite')
-    this.storeTabService.setFavouriteStore(this.storeListingDetails.id).subscribe(favourite => {
+    this.storeTabService.setFavouriteStore(this.storeListingDetails.id, this.favouriteflag).subscribe(favourite => {
+      debugger;
       this.favouriteflag = !this.favouriteflag;
     },
     error => {

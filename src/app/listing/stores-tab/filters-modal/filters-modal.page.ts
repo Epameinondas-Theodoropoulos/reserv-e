@@ -64,7 +64,9 @@ export class FiltersModalPage implements OnInit {
     this.musics = [];
     this.sharedDataService.musicsListObs.subscribe(musicsList => {
       debugger;
-      this.musics = musicsList;
+      if(musicsList) {
+        this.musics = musicsList;
+      }
     })
     this.classificationValue = this.classificationValues[0];
     this.days = this.storesService.days;

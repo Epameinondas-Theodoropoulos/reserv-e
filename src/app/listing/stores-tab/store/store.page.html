@@ -123,7 +123,7 @@
                   <span *ngIf="findDay.id === weeklySchedule.day">
                     <ion-chip  color="tertiary" >
                       <ion-icon name="wine"></ion-icon>
-                      <ion-label>{{storeType !== 'clubs'? 'Live' : 'Party'}}</ion-label>
+                      <ion-label>{{storeListingDetails.storeType === 2 ? 'Live' : 'Party'}}</ion-label>
                     </ion-chip>
                   </span>
                 </div>

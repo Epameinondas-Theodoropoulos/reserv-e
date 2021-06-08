@@ -139,6 +139,7 @@ export class ListingPage implements OnInit {
   }
 
   ngOnDestroy() {
+    debugger;
     this.closed$.next();
   }
 }

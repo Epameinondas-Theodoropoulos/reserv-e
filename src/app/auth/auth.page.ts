@@ -10,7 +10,7 @@ import {
   keyframes,
   group
 } from "@angular/animations";
-import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton, IonToggle, IonCard, AnimationController } from "@ionic/angular";
+import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton, IonToggle, IonCard, AnimationController, Platform } from "@ionic/angular";
 import { FormBuilder, FormGroup, NgForm, Validators } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
@@ -18,6 +18,7 @@ import { StorageService } from "../shared/services/storage.service";
 import { LocationService } from "../shared/services/location.service";
 import { ErrorCodes } from "../shared/models/enums.model";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
+import { Keyboard } from '@ionic-native/keyboard/ngx';
 
 @Component({
   selector: "app-auth",
@@ -36,6 +37,7 @@ export class AuthPage implements OnInit {
   credentials: FormGroup;
   @ViewChild('content') content;
   contentimg = '../../assets/img/clubs/auth_club2.jpg';
+  keyboardHidden: boolean;
 
   constructor(
     private authService: AuthService,
@@ -50,17 +52,32 @@ export class AuthPage implements OnInit {
     private locationService: LocationService,
     private renderer: Renderer2,
     private fb: FormBuilder,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private keyboard: Keyboard,
+    private platform: Platform,
     // private radioCtrl: IonRadio
   ) {}
 
   ngOnInit() {
-
+    this.keyboardHidden = true;
     this.isModal = false;
     this.credentials = this.fb.group({
         username: ['simple', [Validators.required]],
         password: ['gala!@222', [Validators.required, Validators.minLength(6)]],
       });
+
+    debugger;
+    if(!this.platform.is('desktop')) {
+      this.keyboard.onKeyboardWillShow().subscribe(resp => {
+        this.keyboardHidden = false;
+        
+      });
+
+      this.keyboard.onKeyboardWillHide().subscribe(() => {
+        this.keyboardHidden = true;
+      });
+    }
+
 }
 
 ionViewWillEnter() {
@@ -107,7 +124,7 @@ ionViewDidEnter() {
   }
 
   authenticate() {
-    // debugger;
+    debugger;
     this.isLoading = true;
     
     //diourgei Ena controller programmatistika
@@ -142,23 +159,26 @@ ionViewDidEnter() {
         }, errRes => {
           debugger;
           loadingel.dismiss();
-          const code = errRes.error.code;
-          let message = 'Could not sign you up, please try again.';
-          if( code === 'EMAIL_EXISTS')
-          {
-            message = 'This email address already exists!';
-          }
-          else if ( code === 'EMAIL_NOT_FOUND')
-          {
-            message = 'E-mail address could not be found.'
-          }
-          else if ( code === 'INVALID_PASSWORD')
-          {
-            message = 'This password is not correct';
-          }
-          else if( code === ErrorCodes.USR_01) {
-            message = 'Wrong Credentials motherfucker';
-          }
+          let message = errRes?.message;
+          if(errRes?.error){
+            const code = errRes.error.code;
+            message = 'Could not sign you up, please try again.';
+            if( code === 'EMAIL_EXISTS')
+            {
+              message = 'This email address already exists!';
+            }
+            else if ( code === 'EMAIL_NOT_FOUND')
+            {
+              message = 'E-mail address could not be found.'
+            }
+            else if ( code === 'INVALID_PASSWORD')
+            {
+              message = 'This password is not correct';
+            }
+            else if( code === ErrorCodes.USR_01) {
+              message = 'Wrong Credentials motherfucker';
+            }
+        }
           this.showAlert(message);
         });
       });
@@ -171,6 +191,9 @@ ionViewDidEnter() {
   close() {
     this.storage.get('redirection').then((redirection: {page: string, url: string}) => {
       if(redirection && redirection.page === 'favourite') {
+        this.navCtrl.navigateForward(redirection.url);
+        this.storage.remove('redirection');
+      } else if(redirection && redirection.page === 'store-step3') {
         this.navCtrl.navigateForward(redirection.url);
         this.storage.remove('redirection');
       }

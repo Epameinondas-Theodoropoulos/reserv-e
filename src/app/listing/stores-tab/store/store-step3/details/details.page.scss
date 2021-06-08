@@ -1,0 +1,11 @@
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+.item-border {
+    margin-top: 5vh;
+    --border-width: 2px;
+    --border-color: #aa93c1;
+    --ripple-color: rgb(233, 215, 250);
+}

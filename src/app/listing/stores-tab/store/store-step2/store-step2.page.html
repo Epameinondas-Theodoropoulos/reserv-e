@@ -142,10 +142,10 @@
       [events]="calendarEvents"
       [cellTemplate]="mydefaultTemplate"
       
+      #calendarMonthView
       
       >
       </mwl-calendar-month-view>
-
     </ion-item>
 
     <ion-item-group class="points">
@@ -168,15 +168,15 @@
       </ion-item>
     </ion-item-group>
 
-    <ion-item class="select-time item-padding">
-      <!-- <ion-item> -->
+    <!-- <ion-item class="select-time item-padding">
+      <!- - <ion-item> - ->
       <ion-label>Διάλεξε ώρα</ion-label>
-      <!-- <ion-slides [options]="slideOpts">
+      <!- - <ion-slides [options]="slideOpts">
         <ion-slide *ngFor="let num of [1,2,3,4,5,6,7,8,9,10,11,12]; let i = index" >
           <ion-text> {{num}} </ion-text>
         </ion-slide>
-      </ion-slides> -->
-      <!-- <ion-datetime value="1990-02-19" placeholder="Select Date" #datetimePicker (ionChange)="writeValue($event.detail.value)"></ion-datetime> -->
+      </ion-slides> - ->
+      <!- - <ion-datetime value="1990-02-19" placeholder="Select Date" #datetimePicker (ionChange)="writeValue($event.detail.value)"></ion-datetime> - ->
       <ion-datetime 
       (ionChange)="writeValue($event.detail.value)" 
       placeholder="Select Date" 
@@ -190,12 +190,18 @@
       keyboardClose="false"
       >
     </ion-datetime>
-    </ion-item >
-
-    <ion-item class="select-time item-padding">
-      <ion-label>Διάλεξε ώρα</ion-label>
-      <ion-button size="large" (click)="showPicker()" fill="clear">
-      </ion-button>
+    </ion-item > -->
+    <!-- *ngIf="storeType === 2" -->
+    <ion-item  class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
+      <ion-label slot="start">
+        Διάλεξε ώρα
+      </ion-label> 
+      <ion-text *ngIf="rakadikaTime" slot="end">
+        {{rakadikaTime.hours}}:{{rakadikaTime.minutes}} 
+      </ion-text>
+      <ion-text *ngIf="rakadikaTime && rakadikaTime.discounts !== '0'" slot="end">
+        ({{-rakadikaTime.discounts}}%)
+      </ion-text>
     </ion-item>
 
     <ion-item *ngIf="storeType === 3" class="item">
@@ -220,8 +226,11 @@
 
 
 <ion-footer>
-  <ion-button expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!reservationDay || !reservationDay.inMonth" > 
-    Συνέχεια
+  <ion-button *ngIf="storeType === 1 || storeType === 3" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!reservationDay || !reservationDay.inMonth" > 
+    Συνέχεια C
+  </ion-button>
+  <ion-button *ngIf="storeType === 2" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!reservationDay || !reservationDay.inMonth || !rakadikaTime" > 
+    Συνέχεια R
   </ion-button>
 </ion-footer>
 

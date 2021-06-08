@@ -3,18 +3,19 @@ import { NativeGeocoder, NativeGeocoderResult, NativeGeocoderOptions } from '@io
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 import { Item } from "../models/item.model";
-import { BehaviorSubject, Observable, of, Subject } from "rxjs";
-import { delay, map, tap } from "rxjs/operators";
+import { BehaviorSubject, EMPTY, Observable, of, Subject, throwError } from "rxjs";
+import { catchError, delay, map, switchMap, tap } from "rxjs/operators";
 import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
 import { StorageService } from "./storage.service";
+import { ErrorCodes } from "../models/enums.model";
 
 @Injectable({ providedIn: "root" })
 export class LocationService {
 
     latitude: any = 0; //latitude
     longitude: any = 0; //longitude
-    _address = new Subject<string>();
+    _address = new BehaviorSubject<string>('');
     _position = new Subject<NativeGeocoderResult>();
     private geolocation: Geolocation = new Geolocation();
     private nativeGeocoder: NativeGeocoder = new NativeGeocoder();
@@ -70,7 +71,7 @@ export class LocationService {
         // let addr = this.pretifyAddress(res[0]);
 
             return this.getPerioxi(res[0])
-            .subscribe(perioxi => {
+            .subscribe((perioxi: string) => {
                 debugger;
                 this._address.next(perioxi);
             });
@@ -233,22 +234,35 @@ export class LocationService {
 
     getPerioxi(position?: NativeGeocoderResult) {
       let temp = {
-        "postalCode": 14231,
+        "postalCode": 13123,
         "latitude": 38.042057199999995,
         "longitude": 23.6849554,
         "countryCode": "GR",
-        "locality": "Petroupoli"
+        "locality": "Ilion"
       }
       return this.appHttpClient.post(environment.endpoints.listing.areas, temp)
       .pipe(
         tap((cities: any) => {
-          // debugger;
-            this.storage.set('perioxesList', cities.cities)
+          debugger;
+          if(cities) {
+            this.storage.set('perioxesList', cities.cities);
+          }
         }),
-          map((perioxes: any) => {
-            // debugger;
-            return perioxes.currentCity;
-        })
+        switchMap((cities: any) => {
+           debugger;
+          if(cities) { //to vazeis (false) an theleis na elenxeis ti ginetai an den vriskei perioxi
+            return cities.currentCity;
+          } 
+          // return of('athina');
+          return throwError(ErrorCodes.NO_PLACE_FOUND);
+          // throw ErrorCodes.NO_PLACE_FOUND;
+        }),
+        // catchError(err => {
+        //   debugger;
+        //   // this._address.next(err); //test an den vrethei perioxi
+        //   return EMPTY;
+        // }),
+
       );
     }
 
@@ -271,3 +285,45 @@ export class LocationService {
     }
 
 }
+
+      // latitude: 37.422017
+      // longitude: -122.0840703
+      // countryCode: "US"
+      // countryName: "United States"
+      // postalCode: "94043"
+      // administrativeArea: "California"
+      // subAdministrativeArea: "Santa Clara County"
+      // locality: "Mountain View"
+      // subLocality: ""
+      // thoroughfare: "Amphitheatre Parkway"
+      // subThoroughfare: "1600"
+      // areasOfInterest: Array(1)
+      //   0: "1600"
+
+      // latitude: 38.0270498
+      // longitude: 23.6974923
+      // countryCode: "GR"
+      // countryName: "Greece"
+      // postalCode: "131 21"
+      // administrativeArea: ""
+      // subAdministrativeArea: ""
+      // locality: "Ilion"
+      // subLocality: ""
+      // thoroughfare: "Thivon"
+      // subThoroughfare: "457"
+      // areasOfInterest: Array(1)
+      //   0: "457"  
+
+      // latitude: 38.042057199999995
+      // longitude: 23.6849554
+      // countryCode: "GR"
+      // countryName: "Greece"
+      // postalCode: "132 31"
+      // administrativeArea: ""
+      // subAdministrativeArea: ""
+      // locality: "Petroupoli"
+      // subLocality: ""
+      // thoroughfare: "25is Martiou"
+      // subThoroughfare: "87"
+      // areasOfInterest: Array(1)
+      //   0: "87" 

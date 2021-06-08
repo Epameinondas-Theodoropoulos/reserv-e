@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Renderer2, ViewChild } from '@angular/core';
 
-import { IonTabButton, LoadingController, ModalController, NavController, Platform } from '@ionic/angular';
+import { AlertController, IonTabButton, LoadingController, ModalController, NavController, Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { Plugins, Capacitor } from '@capacitor/core';
@@ -15,6 +15,8 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from './shared/animation';
 // import { AuthModalPage } from './auth-modal/auth-modal.page';
 import { AuthService } from './auth/auth.service';
+import { Network } from '@ionic-native/network/ngx';
+import { ConnectionService } from './shared/services/connection.service';
 
 @Component({
   selector: 'app-root',
@@ -36,7 +38,10 @@ export class AppComponent implements OnInit, OnDestroy {
     private router: Router,
     private modalCtrl: ModalController,
     private route: ActivatedRoute,
-    private loadingCtrl: LoadingController
+    private loadingCtrl: LoadingController,
+    private network: Network,
+    private connectionService: ConnectionService,
+    private alertCtrl: AlertController
   ) {
     this.initializeApp();
   }
@@ -55,7 +60,10 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('currentDay');
     this.storage.remove('perioxesList');
     this.storage.remove('redirection');
+    // this.storage.remove('preReservationDetails');
     this.storage.set('auth-page', false);
+
+
     
     this.authSub = this.authServiceOld.userIsAuthneticated.subscribe(isAuth => {
       if(!isAuth && this.previousAuthState !== isAuth)
@@ -110,28 +118,44 @@ export class AppComponent implements OnInit, OnDestroy {
 
 
   initializeApp() {
- //   this.platform // me tis epiloges pou exei mporeis na deis to dimension
-  //  this. platform.is('Android') // mporei na deis se ti platforma trexei to app sou
-  this.platform.ready().then(() => {
-    this.statusBar.styleDefault();
-    this.splashScreen.hide();
-    // if(Capacitor.isPluginAvailable('SplashScreen'))
-    // {
-    //   Plugins.SplashScreen.hide();// automatically shows when the application boots
-    // }
-    // this.locationService.getCurrentCoordinates();
-    this.locationService.getPerioxi().subscribe();
-    this.storage.set('perioxesList', this.locationService.perioxes.perioxes);
-    this.storage.set('map_perioxi', 'Αττικής'); //prosorino
-    this.locationService.position
-    .subscribe(perioxi => {
-      // this.storage.set('map_perioxi', perioxi);
-    })
-    this.sharedDataService.fetchSharedData();
+  //   this.platform // me tis epiloges pou exei mporeis na deis to dimension
+    //  this. platform.is('Android') // mporei na deis se ti platforma trexei to app sou
+    this.platform.ready().then(() => {
+      this.statusBar.styleDefault();
+      this.splashScreen.hide();
+      // if(Capacitor.isPluginAvailable('SplashScreen'))
+      // {
+      //   Plugins.SplashScreen.hide();// automatically shows when the application boots
+      // }
+      // this.locationService.getCurrentCoordinates();
 
-    
+      this.connectionService.startConnectionDetection();
+      this.connectionService.connectivityObs.subscribe(connectivity => {
+        debugger;
+        if(!connectivity) {
+          this.presentFailedAlert();
+        }
+      })
+      
 
-  });
+      this.locationService.getPerioxi()
+      .subscribe({
+        next: (resp) => { debugger; console.log(resp)},
+        error: (resp) => {
+          debugger;
+        }
+      });
+      this.storage.set('perioxesList', this.locationService.perioxes.perioxes); //prosorino
+      this.storage.set('map_perioxi', 'Αττικής'); //prosorino
+      this.locationService.position
+      .subscribe(perioxi => {
+        // this.storage.set('map_perioxi', perioxi);
+      })
+      this.sharedDataService.fetchSharedData();
+
+      
+
+    });
   }
 
   changeTheme(event) {
@@ -162,6 +186,33 @@ export class AppComponent implements OnInit, OnDestroy {
           loadingel.dismiss();
         })
     });
+  }
+
+  async presentFailedAlert() {
+    debugger;
+    const alert = await this.alertCtrl.create({
+      header: 'Ooυπς',
+      message: 'Χάθηκε η σύνδεση με το Διαδύκτιο',
+      buttons: [
+        {
+          text: 'ΟΚ',
+          handler: () => {
+            debugger;
+            if(!this.router.url.includes('auth') && !this.router.url.includes('home-choices')) {
+              const options: NavigationOptions = {
+                replaceUrl: true
+              }
+              
+              this.navCtrl.navigateRoot('home', options);
+            }
+
+          }
+        }
+        
+      ],
+
+    });
+    await alert.present();
   }
 
 }

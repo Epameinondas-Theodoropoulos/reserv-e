@@ -17,6 +17,7 @@ import { StoreStep2Service } from './store-step2.service';
 import { LOCALE_ID } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 import { AppModule } from 'src/app/app.module';
+import { FocusHideDirective } from './test.directive';
 
 @NgModule({
   imports: [
@@ -27,7 +28,7 @@ import { AppModule } from 'src/app/app.module';
     StoreStep2PageRoutingModule,
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
   ],
-  declarations: [StoreStep2Page],
+  declarations: [StoreStep2Page, FocusHideDirective],
   providers: [StoreStep2Service]
 })
 export class StoreStep2PageModule {}

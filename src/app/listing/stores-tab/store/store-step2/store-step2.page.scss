@@ -164,8 +164,12 @@ ion-slides {
     --ripple-color: rgb(233, 215, 250);
 }
 
+.btnDisable {
+    color: #00000042 !important;
+    --border-color: #aa93c142 !important;
+} 
+
 
 .step3-button {
     margin: 0;
 }
-

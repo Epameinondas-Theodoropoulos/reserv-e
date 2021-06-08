@@ -24,23 +24,11 @@ export class TokenInterceptor implements HttpInterceptor {
       request.url.includes(environment.domain + environment.endpoints.search.searchresults) ||
       request.url.includes(environment.domain + environment.endpoints.listing.recentReservations) ||
       request.url.includes(environment.domain + environment.endpoints.store.favourite) ||
+      request.url.includes(environment.endpoints.store.reservation) ||
       request.url.includes(environment.domain + environment.endpoints.auth.logout) 
     ) {
       return this.authService.token
        .pipe(
-        //  take(1),
-        //  switchMap(userId => {
-        //   debugger;
-        //    if(!userId) {
-        //      this.authService.setInterceptorError(true);
-        //     return throwError(ErrorCodes.UNAUTHORIZED_USER);
-        //    }
-        //    if(userId) {
-        //     return this.authService.token;
-        //    }
-
-           
-        //  }),
          take(1),
          switchMap(token => {
            request = request.clone({

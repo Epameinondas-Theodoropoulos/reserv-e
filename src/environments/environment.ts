@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  domain: 'https://eclubbing-webapi.azurewebsites.net/rest/api/',
+  domain: 'https://backend.reserv-e.com/rest/api/',
   endpoints: {
     auth: {
       	login: 'user/login',
@@ -30,7 +30,9 @@ export const environment = {
       searchresults: 'searchresults'
     },
     store: {
-      favourite: 'favourite'
+      favourite: 'favourite',
+      reservation: 'reservation',
+      Reservation: 'Reservation'
     }
   }
 };
