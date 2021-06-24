@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, ElementRef, Injectable, OnInit, Renderer2, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Injectable, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, ModalController, MenuController, PickerController, IonDatetime } from '@ionic/angular';
+import { NavController, ModalController, MenuController, PickerController, IonDatetime, LoadingController } from '@ionic/angular';
 import { ignoreElements, map } from 'rxjs/operators';
 import { MinimumReservation } from 'src/app/shared/models/minimumReservation.model';
 import { Schedule } from 'src/app/shared/models/schedule.model';
@@ -36,13 +36,12 @@ import {
 } from 'date-fns';
 import RRule from 'rrule';
 import { ViewPeriod } from 'calendar-utils';
-import { GetMonthViewArgs, MonthView } from 'calendar-utils';
+import { GetMonthViewArgs, MonthView, MonthViewDay } from 'calendar-utils';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DealModalPage } from '../deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { StoreStep2Service } from './store-step2.service';
-import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { Counters, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
@@ -52,6 +51,8 @@ import { StoreTabService } from '../../store-tab.service';
 import { CalendarMonthCellComponent } from 'angular-calendar/modules/month/calendar-month-cell.component';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
+import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 
 const colors: any = {
   red: {
@@ -117,7 +118,7 @@ export class MyCalendarUtils extends CalendarUtils {
     
   ],
 })
-export class StoreStep2Page implements OnInit {
+export class StoreStep2Page implements OnInit, OnDestroy {
 
   storeDetails: ListingStore;
   isLoading: boolean;
@@ -127,7 +128,7 @@ export class StoreStep2Page implements OnInit {
   schedule: ListingSchedule;
   peopleNum: number;
   bottlesNum: number;
-  storeType: number;
+  storeType: StoreTypeIdEnum;
   viewDate: Date = new Date();
   activeDayIsOpen: boolean = false;
   view: CalendarView = CalendarView.Month;
@@ -135,7 +136,7 @@ export class StoreStep2Page implements OnInit {
   viewPeriod: ViewPeriod;
   duration;
   titlePrice: number;
-  reservationDay = null;
+  reservationDay: MonthViewDay = null;
   currentSelectedHours: any = {};
   currentSelectedMinutes: any = {};
   hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
@@ -146,7 +147,9 @@ export class StoreStep2Page implements OnInit {
   storeWithTimesSchedule;
   previousFocusTarget;
   storeId: string;
-  rakadikaTime: any;
+  rakadikaTime: RakadikaTime;
+  fragment: string;
+  reservationId: number;
   
   @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   customPickerOptions;
@@ -171,7 +174,6 @@ export class StoreStep2Page implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private navCtrl: NavController,
-    private authService: AuthModalService,
     private storesService: StoresService, 
     private modalCtrl: ModalController,
     private storage: StorageService,
@@ -181,83 +183,112 @@ export class StoreStep2Page implements OnInit {
     private menuCtrl: MenuController,
     private storeStep2Service: StoreStep2Service,
     private pickerController: PickerController,
-    private storeTabService: StoreTabService
+    private storeTabService: StoreTabService,
+    private loadingCtrl: LoadingController
   ) { }
 
 
 
   ngOnInit() {
     // this.fetchEvents();
+
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;
+    this.rakadikaTime = null;
+    this.reservationDay = null;
     this.days = this.storesService.days;
     let dat = new Date(Date.now());
-    
-
     let itemDay = this.days.find(day => day.id === dat.getDay());
     this.currentDay = itemDay.id;
-    /***
-     * SOS SOS SOS 
-     * Clubs: 
-     *        Thelw to weekly schedule, to onoma tou magaziou kai to id tou
-     * Mpouzkia: 
-     *        Idia me club + an prosferei foitiko pas gia ekptwsi i oxi
-     * Rakadika:  
-     *        Idia me club + tis wres pou yparxoun diathesimes (12 wro 0,30 lepta) kai tis prosfores gia thn kathe wra ( tha einai ekptosi an dinei kapoia)/
-     *        tha prostehtie sto weekly schedule mono gia ta rakadika
-     */
-    this.storage.get('storeDetails').then(storeDetails => {
-      if(!storeDetails) {
-        this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
-        return;
-      }
-      this.storeDetails = storeDetails;
-      this.schedule = storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-      // debugger;
-      if(this.schedule) {
-        this.titlePrice = this.schedule.price;
-      }
-      this.isLoading = false;
-    });
+
+    this.storage.get('storeType').then(storeType => {
+      this.storeType = storeType;
+    })
+
+    
+
+
+
+    // this.storage.get('storeDetails').then(storeDetails => {
+    //   if(!storeDetails) {
+    //     debugger;
+    //     this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+    //     return;
+    //   }
+    //   this.storeDetails = storeDetails;
+    //   this.schedule = storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+    //   // debugger;
+    //   // if(this.schedule) {
+    //   //   this.titlePrice = this.schedule.price;
+    //   // }
+    //   this.isLoading = false;
+    // });
+
+    this.route.fragment.subscribe(fragment => {
+      console.log(fragment)
+      this.fragment = fragment;
+      this.storage.get('reservationId').then(reservationId => {
+        this.reservationId = reservationId;
+      })
+      debugger;
+    })
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-        debugger;
+
+        this.loadingCtrl
+        .create({ keyboardClose: true })
+        .then(loadingel => {
+          loadingel.present();
+                  //
         if (!paramMap.has("storeId")) {
+          debugger;
           this.navCtrl.navigateBack("/listing");
           return;
         }
         
         this.storeId = paramMap.get("storeId");
-        this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => {
+        this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
           if(!store) {
+            debugger;
             this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+            // this.isLoading = false;
+            this.loadingCtrl.dismiss();
             return;
           }
           this.storeWithTimes = store;
           this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
           if(this.storeWithTimesSchedule) {
             // debugger;
-            // this.titlePrice = this.schedule.price;
+            this.titlePrice = this.storeWithTimesSchedule.price;
           }
+          this.isLoading = false;
+          debugger;
+          this.loadingCtrl.dismiss();
         })
+        })
+    
+
       }
     })
 
 
 
-    this.storage.get('storeType').then(storeType => {
-      this.storeType = storeType;
-    })
+
     
 
   }
 
   ionViewWillEnter()
   {
-    // debugger;
-  //  this.menuCtrl.enable(false, 'm1');
+
+    this.peopleNum = 0;
+    this.bottlesNum = 0;
+    this.isLoading = true;
+    this.rakadikaTime = null;
+    this.reservationDay = null;
+   this.menuCtrl.enable(false, 'm1');
    
   //  this.menuCtrl.isEnabled('m1').then(resp => {
   //   console.log(resp)
@@ -266,6 +297,10 @@ export class StoreStep2Page implements OnInit {
 
     // this.pickerDate.value= new Date(Date.now()).toISOString()
    
+  }
+
+  ngOnDestroy() {
+    debugger;
   }
 
 
@@ -293,7 +328,6 @@ async showPicker() {
         {
           text:'ΟΚ',
           handler:(time:any) => {
-            debugger;
             this.rakadikaTime = {
               hours: time.Hours.value,
               minutes: time.Minutes.value,
@@ -415,7 +449,6 @@ getPickerColumns(begin: boolean) {
     name: 'Discounts',
     options: discounts
   })
-  debugger;
   return pickerColumns;
 }
 
@@ -447,7 +480,6 @@ getMinutes() {
 getDiscounts() {
   let options: PickerColumnOption[] = [];
   this.discounts.forEach(element => {
-    debugger;
     options.push({
       text: element+'%',
       value: element,
@@ -470,7 +502,7 @@ getDiscounts() {
         this.viewPeriod = renderEvent.period;
         this.calendarEvents = [];
   
-        this.storeDetails.weeklySchedule.forEach((schedule: ListingSchedule) => {
+        this.storeWithTimes.weeklySchedule.forEach((schedule: ListingSchedule) => {
           let scheduleDay = this.days.find(day => day.id === schedule.day);
           // debugger;
           /**
@@ -578,7 +610,7 @@ getDiscounts() {
 
         this.cdr.detectChanges();
       }
-      const scheduleDays = this.storeDetails.weeklySchedule.map(schedule => {
+      const scheduleDays = this.storeWithTimes.weeklySchedule.map(schedule => {
         let scheduleDay = this.days.find(day => day.id === schedule.day);
         return scheduleDay;
       });
@@ -605,14 +637,13 @@ getDiscounts() {
     if(minusName === Counters.MinusPeople) {
       if(this.peopleNum > 0) {
         // if the scedule has been identified then the minimum people is 1
-        if( this.peopleNum === 1 && this.schedule){
+        if( this.peopleNum === 1 && this.storeWithTimesSchedule){
           this.peopleNum = 1;
         } else {
           this.peopleNum--;
         }
         
-        if(this.schedule && (this.peopleNum % this.schedule.person === 0)) {
-          debugger;
+        if(this.storeWithTimesSchedule && (this.peopleNum % this.storeWithTimesSchedule.person === 0)) {
           // const tempBottleNum = Math.floor(this.peopleNum/this.schedule.person);
           // this.bottlesNum = tempBottleNum === 0 ? 1 : tempBottleNum;
         }
@@ -620,15 +651,15 @@ getDiscounts() {
     } else {
       if(this.bottlesNum > 0) {
          // if the scedule has been identified then the minimum bottle is 1
-        if(this.bottlesNum === 1 && this.schedule) {
+        if(this.bottlesNum === 1 && this.storeWithTimesSchedule) {
           this.bottlesNum = 1;
         } else {
           this.bottlesNum--;
         }
         
         //if reduce the bottles and the people number is more, then make the people number the apporpiate for these bottles
-        if( this.schedule && ((this.bottlesNum*this.schedule.person) < this.peopleNum) ) {
-          this.peopleNum = this.bottlesNum*this.schedule.person;
+        if( this.storeWithTimesSchedule && ((this.bottlesNum*this.storeWithTimesSchedule.person) < this.peopleNum) ) {
+          this.peopleNum = this.bottlesNum*this.storeWithTimesSchedule.person;
         }
       }
     }
@@ -639,14 +670,13 @@ getDiscounts() {
   plusClick(plusName: string) {
     //people number is restricted to 5 times the person per bottles
     if(plusName === Counters.PlusPeople) {
-      if(this.schedule && this.peopleNum < 5*this.schedule.person) {
+      if(this.storeWithTimesSchedule && this.peopleNum < 5*this.storeWithTimesSchedule.person) {
         this.peopleNum++;
               // if is 1 person more that the capcity then take the right amount of bottles for this number
-        if(this.schedule && (this.peopleNum % this.schedule.person === 1)) {
-          debugger;
-          this.bottlesNum = Math.ceil(this.peopleNum/this.schedule.person);
+        if(this.storeWithTimesSchedule && (this.peopleNum % this.storeWithTimesSchedule.person === 1)) {
+          this.bottlesNum = Math.ceil(this.peopleNum/this.storeWithTimesSchedule.person);
         }
-      } else if(!this.schedule){
+      } else if(!this.storeWithTimesSchedule){
         this.peopleNum++;
       }
      
@@ -660,7 +690,6 @@ getDiscounts() {
 
   selectedDay(selected) {
     console.log(selected.sourceEvent.currentTarget.classList)
-    debugger;
     
     if(selected.day.inMonth) {
       this.reservationDay = selected.day;
@@ -670,22 +699,27 @@ getDiscounts() {
       this.previousFocusTarget = selected.sourceEvent.currentTarget
 
       //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma 
-      this.schedule = this.storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
-      if(this.bottlesNum === 0) {
-        this.bottlesNum = 1;
-      } else {
-        
-      }
-      if(this.peopleNum === 0) {
-         this.peopleNum = 1;
-      } else {
-        if((this.bottlesNum*this.schedule.person) < this.peopleNum) {
-          this.bottlesNum = Math.ceil(this.peopleNum/this.schedule.person);
-        }
-        
-      }
+      this.storeWithTimesSchedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
 
-      if(this.storeType === StoreTypeIdEnum.rakadika) {
+      if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
+        if(this.bottlesNum === 0) {
+          this.bottlesNum = 1;
+        } else {
+          
+        }
+        if(this.peopleNum === 0) {
+           this.peopleNum = 1;
+        } else {
+          if((this.bottlesNum*this.storeWithTimesSchedule.person) < this.peopleNum) {
+            this.bottlesNum = Math.ceil(this.peopleNum/this.storeWithTimesSchedule.person);
+          }
+        }
+      } else if (this.storeType === StoreTypeIdEnum.rakadika) {
+
+        if(this.peopleNum === 0) {
+          this.peopleNum = 1;
+        }
+
         //Take the first possible time for reservation for this rakomeladiko
         this.currentSelectedHours = {
           Hours: {
@@ -708,15 +742,27 @@ getDiscounts() {
     
   }
 
-  deleteStoreDetails() {
-    this.storage.remove('storeDetails');
+  back() {
+    debugger;
+    if(this.reservationId && this.fragment) {
+      if(this.fragment === 'reservation-page-listing') {
+        this.navCtrl.navigateBack(['/', 'listing', 'tabs','reservations-tab', 'reservation', this.reservationId])
+        // this.navCtrl.navigateBack('/listing/tabs/reservations-tab/reservation/'+ this.reservationId)
+        this.storage.remove('reservationId');
+        
+      } else if(this.fragment && this.fragment === 'reservation-page-home') {
+        this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId]);
+        this.storage.remove('reservationId');
+      }
+    }
+
   }
 
 
   eventClicked(event: CalendarEvent<any>): void {
     if(event.id === 'deal') {
       const eventDay = event.start.getDay();
-      const schedule = this.storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
+      const schedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
       const findDay = this.days.find(day => day.id === eventDay);
       
       this.modalCtrl.create({
@@ -725,6 +771,7 @@ getDiscounts() {
           deals: schedule.deals,
           eventName: schedule.eventName,
           hasEvent: schedule.hasEvent,
+          storeType: this.storeType,
           findDay: findDay
         },
         cssClass: 'store-deal-modal'
@@ -736,22 +783,20 @@ getDiscounts() {
   }
 
   continueStep3() {
-    let animations: NavigationOptions = {
-     animation: enter_leavingAnimation
-    }
 
-    let preReservationDetails;
+
+    let preReservationDetails: ReservationDetails ;
 
     if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
       preReservationDetails = {
-        id: this.storeDetails.id,
-        name: this.storeDetails.name,
-        storeType: this.storeDetails.storeType,
-        address: this.storeDetails.address,
+        id: this.storeWithTimes.id,
+        name: this.storeWithTimes.name,
+        storeType: this.storeWithTimes.storeType,
+        address: this.storeWithTimes.address,
         reservationDay: this.reservationDay,
-        bottles: this.bottlesNum,
         people: this.peopleNum,
-        price: this.schedule.price
+        price: this.storeWithTimesSchedule.price,
+        bottles: this.bottlesNum,
       };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
@@ -762,15 +807,25 @@ getDiscounts() {
         reservationDay: this.reservationDay,
         people: this.peopleNum,
         price: this.storeWithTimesSchedule.price,
-        rakadikaTime: this.rakadikaTime //hours, minutes, discount
+        rakadikaTime: this.rakadikaTime
       };
     }
 
+    debugger;
+
 
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
+      let animations: NavigationOptions = {
+        animation: enter_leavingAnimation
+       }
       this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
+      this.resetAfterNavigate();
     })
     
+  }
+
+  resetAfterNavigate() {
+
   }
 
 

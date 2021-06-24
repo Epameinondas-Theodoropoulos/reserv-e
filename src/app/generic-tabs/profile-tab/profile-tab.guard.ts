@@ -5,7 +5,6 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Observable, of } from 'rxjs';
 import { take, tap, switchMap } from 'rxjs/operators';
 // import { AuthModalPage } from 'src/app/auth-modal/auth-modal.page';
-import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 import { AuthService } from 'src/app/auth/auth.service';
 
 @Injectable({
@@ -15,9 +14,8 @@ import { AuthService } from 'src/app/auth/auth.service';
 // to CanLoad trexei prin o kwdikas tou lazi load ginei fetch. To theloume epeidh exoume lazy load 
 /// dioti me to CanActivate tha itan lathos. Kai ayto giati me to lazy load tha katevaine o kwdikas
 // prin ektelestei to Guard
-export class ProfileTabGuard implements CanLoad {
+export class ProfileTabGuard implements CanActivate {
   constructor(
-      // private authService: AuthModalService, 
       private authServiceOld: AuthService, 
       private router: Router, 
       private navCtrl: NavController,
@@ -25,9 +23,9 @@ export class ProfileTabGuard implements CanLoad {
       private activatedRoute: ActivatedRoute,
       ){}
 
-      canLoad(
-        route: Route, 
-        segments: UrlSegment[],
+      canActivate(
+        next: ActivatedRouteSnapshot,
+        state: RouterStateSnapshot
     ): Observable<boolean> | Promise<boolean> | boolean
   {
     
@@ -48,38 +46,6 @@ export class ProfileTabGuard implements CanLoad {
         }
       }),
       tap(isAuthneticated => {
-        // if(!isAuthneticated) {
-
-        //   this.modalCtrl.create({
-        //     component: AuthModalPage,
-        // }).then((modalEl: HTMLIonModalElement) => {
-        //     modalEl.onWillDismiss().then(authenticate => {
-        //       debugger;
-        //       if(authenticate.data) {
-        //         if(this.router.url.includes('listing/tabs')) {
-                  
-        //           this.router.navigateByUrl('/listing/tabs/profile-tab', {replaceUrl: true});
-        //         } else {
-        //           this.router.navigateByUrl('/home/tabs/profile-tab', {replaceUrl: true});
-        //         }
-        //       } else {
-        //         this.router.navigateByUrl('/', {replaceUrl: true});
-        //       } 
-        //     })
-          
-        //   modalEl.present();
-        // })
-        
-        // }
-
-        // if(isAuthneticated) {
-        //   // if(this.router.url.includes('listing/tabs')) {
-                  
-        //   //   this.router.navigateByUrl('/listing/tabs/profile-tab', {replaceUrl: true});
-        //   // } else {
-        //   //   this.router.navigateByUrl('/home/tabs/profile-tab', {replaceUrl: true});
-        //   // }
-        // } 
         if(!isAuthneticated) {
           debugger;
           const options: NavigationOptions = {

@@ -19,6 +19,7 @@ import { LocationService } from "../shared/services/location.service";
 import { ErrorCodes } from "../shared/models/enums.model";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { Keyboard } from '@ionic-native/keyboard/ngx';
+import { ErrorService } from "../shared/services/error.service";
 
 @Component({
   selector: "app-auth",
@@ -55,28 +56,29 @@ export class AuthPage implements OnInit {
     private activatedRoute: ActivatedRoute,
     private keyboard: Keyboard,
     private platform: Platform,
+    private errorService: ErrorService
     // private radioCtrl: IonRadio
   ) {}
 
   ngOnInit() {
-    this.keyboardHidden = true;
+    this.keyboardHidden = false;
     this.isModal = false;
     this.credentials = this.fb.group({
         username: ['simple', [Validators.required]],
         password: ['gala!@222', [Validators.required, Validators.minLength(6)]],
       });
 
-    debugger;
-    if(!this.platform.is('desktop')) {
-      this.keyboard.onKeyboardWillShow().subscribe(resp => {
-        this.keyboardHidden = false;
+    // if(!this.platform.is('desktop')) {
+    //   this.keyboard.onKeyboardWillShow().subscribe(resp => {
+    //     this.keyboardHidden = true;
         
-      });
+    //   });
+      
 
-      this.keyboard.onKeyboardWillHide().subscribe(() => {
-        this.keyboardHidden = true;
-      });
-    }
+    //   this.keyboard.onKeyboardWillHide().subscribe(() => {
+    //     this.keyboardHidden = false;
+    //   });
+    // }
 
 }
 
@@ -110,17 +112,6 @@ ionViewDidEnter() {
 
     this.authenticate();
     
-  }
-
-  private showAlert(message: string)
-  {
-    this.alertCtrl.create({
-      header: 'Authentication failed', 
-      message: message,
-      buttons: ['Okay']
-    }).then(alertel => {
-      alertel.present();
-    })
   }
 
   authenticate() {
@@ -177,9 +168,11 @@ ionViewDidEnter() {
             }
             else if( code === ErrorCodes.USR_01) {
               message = 'Wrong Credentials motherfucker';
+            } else if ( code === ErrorCodes.NO_CONNECTION_ESTABILISHED) {
+              message = 'Πρόβλημα στην σύνδεση';
             }
         }
-          this.showAlert(message);
+        this.errorService.presentFailedAlert('Πρόβλημα σύνδεσης', message)
         });
       });
   }
@@ -199,6 +192,7 @@ ionViewDidEnter() {
       }
       else {
         this.navCtrl.navigateRoot("/home");
+        this.storage.set('auth-page', true); 
       }
     })
     // this.router.navigateByUrl('/home');

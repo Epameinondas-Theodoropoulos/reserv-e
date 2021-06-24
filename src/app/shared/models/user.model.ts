@@ -2,6 +2,7 @@ export class User {
     constructor(
         public id: number,
         public email: string,
+        public points: number,
         private _token: string,
         // private tokenExpirationDate: Date
     ){}

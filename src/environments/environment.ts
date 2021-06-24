@@ -32,7 +32,9 @@ export const environment = {
     store: {
       favourite: 'favourite',
       reservation: 'reservation',
-      Reservation: 'Reservation'
+      Reservation: 'Reservation',
+      cancelReservation: 'cancelReservation',
+      pointsConfiguration: 'pointsConfiguration'
     }
   }
 };

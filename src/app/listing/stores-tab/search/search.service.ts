@@ -3,7 +3,6 @@ import { isNgTemplate } from "@angular/compiler";
 import { Inject, Injectable } from "@angular/core";
 import { BehaviorSubject, Observable, of, throwError } from "rxjs";
 import { delay, map, switchMap, take, tap } from "rxjs/operators";
-// import { AuthModalService } from "src/app/auth-modal/auth-modal.service";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";

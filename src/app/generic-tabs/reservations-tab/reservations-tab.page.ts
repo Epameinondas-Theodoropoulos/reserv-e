@@ -1,7 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { NavController } from '@ionic/angular';
+import { Router } from '@angular/router';
+import { LoadingController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { forkJoin } from 'rxjs';
+import { ConfirmationService } from 'src/app/listing/stores-tab/store/confirmation/confirmation.service';
+import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { StoresService } from 'src/app/shared/services/stores.service';
+import { ReservationsService } from './reservations.service'
 
 @Component({
   selector: 'app-reservations-tab',
@@ -10,25 +17,88 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 })
 export class ReservationsTabPage implements OnInit {
 
+  reservations: Reservations[];
+  cancelReservations: Reservations[];
+  selectedSegment: string = 'valid';
+  isLoading: boolean;
+  isCancelLoading: boolean;
+
   constructor(
     private storage: StorageService,
     private navCtrl: NavController,
+    private reservationsService: ReservationsService,
+    private loadingCtrl: LoadingController,
+    private storesService: StoresService,
+    private router: Router
   ) { }
 
   ngOnInit() {
+
   }
 
   ionViewWillEnter() {
-    debugger;
-    //arketa mpakalikos tropos// alla den exw vrei kati allo pros to paron
-    this.storage.get('authData').then(authData => {
-      if(!authData) {
-        const options: NavigationOptions = {
-          replaceUrl: true
-        }
-        this.navCtrl.navigateForward('/auth', options);
-      }
+    this.getValidReservations();
+  }
+
+  getValidReservations() {
+    this.isLoading = true;
+    this.loadingCtrl
+    .create({ keyboardClose: true })
+    .then(loadingel => {
+      loadingel.present();
+      this.reservationsService.getReservations().subscribe((reservations: any) => {
+        console.log(reservations)
+        debugger;
+        this.reservations = reservations;
+        this.isLoading = false;
+        this.isCancelLoading = true;
+        this.cancelReservations = null;
+        this.loadingCtrl.dismiss();
+      })
+    },
+    error => {
+      debugger;
     })
   }
+
+  getCancelReservations() {
+    this.isCancelLoading = true;
+    this.loadingCtrl
+    .create({ keyboardClose: true })
+    .then(loadingel => {
+      loadingel.present();
+      this.reservationsService.getCanceledReservations().subscribe((cancelReservations: any) => {
+        console.log(cancelReservations)
+        debugger;
+        this.cancelReservations = cancelReservations
+        this.isCancelLoading = false;
+        this.isLoading = true;
+        this.reservations = null;
+        this.loadingCtrl.dismiss();
+      },
+      error => {
+        debugger;
+      })
+    })
+  }
+
+  getIcon(attachmentId: number) {
+    return this.storesService.getIcon(attachmentId);
+  }
+
+  goToReservation(reservation: Reservations) {
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation,
+      state: {
+        reservation
+      }
+     }
+    debugger;
+    const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
+    this.navCtrl.navigateForward(['/', baseUrl, 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);
+  }
+
+
+
 
 }

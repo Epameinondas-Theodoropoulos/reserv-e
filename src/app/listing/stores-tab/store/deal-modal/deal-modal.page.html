@@ -21,9 +21,13 @@
           </ion-card-header>
           
           <ion-card-content>
-            <ion-chip>
-              Μέγιστα άτομα: {{deal.maxPeople}}
+            <ion-chip *ngIf="storeType === 2">
+              Μέγιστα άτομα: {{deal.maxPeople}} / {{deal.price}}€
             </ion-chip>
+            <ion-chip *ngIf="storeType !== 2">
+              Μέγιστα άτομα: {{deal.maxPeople}} τιμή {{deal.price}}€
+            </ion-chip>
+
             <ion-button shape="round" (click)="goReservation()" > Το θέλω </ion-button>
           </ion-card-content>
         </ion-card>

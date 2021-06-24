@@ -14,6 +14,7 @@ export interface ListingStore {
     lastReservations: LastReservation[];
     weeklySchedule: ListingSchedule[];
     address: ListingAddress;
+    participationPoints?: boolean;
 }
 
 

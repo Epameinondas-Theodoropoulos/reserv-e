@@ -3,7 +3,6 @@ import { Injectable } from "@angular/core";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { BehaviorSubject, Observable, of, throwError } from "rxjs";
 import { delay, map, switchMap, take, tap } from "rxjs/operators";
-import { AuthModalService } from "src/app/auth-modal/auth-modal.service";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingReq } from "src/app/shared/models/listingReq.model";
@@ -24,89 +23,89 @@ export class StoreTabService {
 
     listingStores: ListingStores[] = [
         {
-            id: 1,
-            name: 'Mylos',
-            city: 'Αθήνα',
-            stars: 5,
-            starsCount: 5,
-            hasParties: false,
-            hasDeals: true,
-            attachmentId: 7,
-            minimumReservationPrice: 61,
-            minimumReservationPersons: 5,
-            storeType: 1,
-            isOpen: true
-        },
-        {
-            id: 2,
-            name: 'Jojo',
-            city: 'Αθήνα',
-            stars: 2,
-            starsCount: 7,
-            hasParties: true,
-            hasDeals: true,
-            attachmentId: 7,
-            minimumReservationPrice: 62,
-            minimumReservationPersons: 5,
-            storeType: 1,
-            isOpen: false
-        },
-        {
-            id: 3,
-            name: 'Voodoo',
-            city: 'Αθήνα',
-            stars: 3.5,
-            starsCount: 34,
-            hasParties: true,
-            hasDeals: true,
-            attachmentId: 7,
-            minimumReservationPrice: 63,
-            minimumReservationPersons: 5,
-            storeType: 1,
-            isOpen: true
-        },
-        {
-            id: 4,
-            name: 'Dirty Blonde',
-            city: 'Αθήνα',
-            stars: 5,
-            starsCount: 453,
-            hasParties: false,
-            hasDeals: false,
-            attachmentId: 7,
-            minimumReservationPrice: 64,
-            minimumReservationPersons: 5,
-            storeType: 1,
-            isOpen: true
-        },
-        {
             id: 5,
-            name: 'Why Sleep',
-            city: 'Αθήνα',
-            stars: 5,
-            starsCount: 6787,
-            hasParties: false,
-            hasDeals: true,
-            attachmentId: 7,
-            minimumReservationPrice: 65,
-            minimumReservationPersons: 5,
-            storeType: 1,
-            isOpen: false
-        },
-        {
-            id: 6,
-            name: 'Kolasi',
-            city: 'Αθήνα',
-            stars: 5,
-            starsCount: 123,
+            name: 'Ηλύσια Πεδία',
+            city: 'Ζωγράφου',
+            stars: 4.5,
+            starsCount: 2345,
             hasParties: true,
             hasDeals: true,
-            attachmentId: 7,
-            minimumReservationPrice: 66,
+            attachmentId: 9,
+            minimumReservationPrice: 10,
             minimumReservationPersons: 5,
-            storeType: 1,
+            storeType: 2,
             isOpen: true
-        }
+        },
+        // {
+        //     id: 2,
+        //     name: 'Jojo',
+        //     city: 'Αθήνα',
+        //     stars: 2,
+        //     starsCount: 7,
+        //     hasParties: true,
+        //     hasDeals: true,
+        //     attachmentId: 7,
+        //     minimumReservationPrice: 62,
+        //     minimumReservationPersons: 5,
+        //     storeType: 1,
+        //     isOpen: false
+        // },
+        // {
+        //     id: 3,
+        //     name: 'Voodoo',
+        //     city: 'Αθήνα',
+        //     stars: 3.5,
+        //     starsCount: 34,
+        //     hasParties: true,
+        //     hasDeals: true,
+        //     attachmentId: 7,
+        //     minimumReservationPrice: 63,
+        //     minimumReservationPersons: 5,
+        //     storeType: 1,
+        //     isOpen: true
+        // },
+        // {
+        //     id: 4,
+        //     name: 'Dirty Blonde',
+        //     city: 'Αθήνα',
+        //     stars: 5,
+        //     starsCount: 453,
+        //     hasParties: false,
+        //     hasDeals: false,
+        //     attachmentId: 7,
+        //     minimumReservationPrice: 64,
+        //     minimumReservationPersons: 5,
+        //     storeType: 1,
+        //     isOpen: true
+        // },
+        // {
+        //     id: 5,
+        //     name: 'Why Sleep',
+        //     city: 'Αθήνα',
+        //     stars: 5,
+        //     starsCount: 6787,
+        //     hasParties: false,
+        //     hasDeals: true,
+        //     attachmentId: 7,
+        //     minimumReservationPrice: 65,
+        //     minimumReservationPersons: 5,
+        //     storeType: 1,
+        //     isOpen: false
+        // },
+        // {
+        //     id: 6,
+        //     name: 'Kolasi',
+        //     city: 'Αθήνα',
+        //     stars: 5,
+        //     starsCount: 123,
+        //     hasParties: true,
+        //     hasDeals: true,
+        //     attachmentId: 7,
+        //     minimumReservationPrice: 66,
+        //     minimumReservationPersons: 5,
+        //     storeType: 1,
+        //     isOpen: true
+        // }
     ]
 
     listingStore: ListingStore[] = [
@@ -217,12 +216,94 @@ export class StoreTabService {
                 }
             ]
         },   
+        {
+            id: 5,
+            storeType: StoreTypeIdEnum.rakadika,
+            name: 'Ηλύσια Πεδία',  
+            attachmentId: 9,
+            bannerId: 10, 
+            isFavourite: false,
+            stars: 4.5,
+            starsCount: 2345,
+            address: {
+                address: 'Αδελφών Πιερράκου 50',
+                city: 'Ζωγράφου',
+                postalCode: '157 71'
+            },
+            lastReservations: [
+                {
+                    bottles: 0,
+                    persons: 10,
+                    offerDescription: null
+                    
+                },
+                {
+                    bottles: 0,
+                    persons: 12,
+                    offerDescription: null
+                },
+                {
+                    bottles: 0,
+                    persons: 8,
+                    offerDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
+                },
+
+            ],
+            weeklySchedule: [
+                {
+                    day: 2,
+                    isOpen: true,
+                    hasEvent: true,
+                    deals: [
+                        {
+                            id: 1,
+                            maxPeople: 4,
+                            price: 8,
+                            description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
+
+                        },
+                    ],
+                    eventName: 'Τα τρώμε όλα',
+                    musics: [] ,
+                    person: 6,
+                    price: 10,
+                    
+                },
+                {
+                    day: 5,
+                    isOpen: true,
+                    hasEvent: true,
+                    deals: [
+                        {
+                            id: 1,
+                            maxPeople: 6,
+                            price: 10,
+                            description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
+
+                        },
+                        {
+                            id: 2,
+                            maxPeople: 6,
+                            price: 10,
+                            description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
+
+                        }
+                    ],
+                    eventName: 'Το έντεχνο το Live',
+                    musics: [] ,
+                    person: 6,
+                    price: 10,
+                    
+                }
+            ]
+        },  
     ]
 
-    step2StoresDetails = {
-        id: 10,
-        storeType: StoreTypeIdEnum.rakadika,
-        name: 'Aigaleraki', 
+    step2StoresDetails = [
+        {
+        id: 1,
+        storeType: StoreTypeIdEnum.clubs,
+        name: 'Mylos', 
         bannerId: 7, 
         isFavourite: true,
         stars: 4.5,
@@ -253,7 +334,7 @@ export class StoreTabService {
         ], 
         weeklySchedule: [
             {
-                day: 1,
+                day: 3,
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -265,7 +346,7 @@ export class StoreTabService {
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα',
+                eventName: 'Τα σπάμε όλα 1',
                 musics: [
                     {
                         id: 1,
@@ -282,23 +363,7 @@ export class StoreTabService {
                 ] ,
                 person: 6,
                 price: 81,
-                times: [
-                    {
-                        hours: '18',
-                        minutes: '00',
-                        discount: '20'
-                    },
-                    {
-                        hours: '18',
-                        minutes: '30',
-                        discount: '10'
-                    },
-                    {
-                        hours: '20',
-                        minutes: '30',
-                        discount: '5'
-                    },
-                ]
+                times: [ ]
             },
             {
                 day: 4,
@@ -320,7 +385,7 @@ export class StoreTabService {
 
                     }
                 ],
-                eventName: 'Τα σπάμε όλα',
+                eventName: 'Τα σπάμε όλα 2',
                 musics: [
                     {
                         id: 1,
@@ -337,23 +402,7 @@ export class StoreTabService {
                 ] ,
                 person: 6,
                 price: 82,
-                times: [
-                    {
-                        hours: '22',
-                        minutes: '00',
-                        discount: '0'
-                    },
-                    {
-                        hours: '21',
-                        minutes: '30',
-                        discount: '35'
-                    },
-                    {
-                        hours: '21',
-                        minutes: '00',
-                        discount: '5'
-                    },
-                ]
+                times: [ ]
             },
             {
                 day: 5,
@@ -375,7 +424,7 @@ export class StoreTabService {
 
                     }
                 ],
-                eventName: 'Τα σπάμε όλα',
+                eventName: 'Τα σπάμε όλα 3',
                 musics: [
                     {
                         id: 1,
@@ -392,6 +441,62 @@ export class StoreTabService {
                 ] ,
                 person: 6,
                 price: 83,
+                times: [ ]
+            }
+        ]
+        
+    },
+    {
+        id: 5,
+        storeType: StoreTypeIdEnum.rakadika,
+        name: 'Ηλύσια Πεδία', 
+        bannerId: 10, 
+        isFavourite: true,
+        stars: 4.5,
+        starsCount: 2345,
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71'
+        },
+        lastReservations: [
+            {
+                bottles: 0,
+                persons: 10,
+                offerDescription: null
+                
+            },
+            {
+                bottles: 0,
+                persons: 12,
+                offerDescription: null
+            },
+            {
+                bottles: 0,
+                persons: 8,
+                offerDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
+            },
+
+        ],
+        weeklySchedule: [
+            
+            {
+                day: 2,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 4,
+                        price: 8,
+                        description: 'Μενού με 1 μεγάλη ποικιλία και 1 λίτρο κρασί'
+    
+                    },
+                ],
+                eventName: 'Τα τρώμε όλα',
+                musics: [] ,
+                person: 6,
+                price: 10,
                 times: [
                     {
                         hours: '22',
@@ -409,10 +514,69 @@ export class StoreTabService {
                         discount: '5'
                     },
                 ]
-            }
-        ],
-        
+            },
+            {
+                day: 5,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 6,
+                        price: 10,
+                        description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
+    
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 6,
+                        price: 10,
+                        description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
+    
+                    }
+                ],
+                eventName: 'Το έντεχνο το Live',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 10,
+                times: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                        discount: '35'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        discount: '5'
+                    },
+                ]
+            },
+
+
+        ]
     }
+]
+
+
 
     private _listingStores = new BehaviorSubject<ListingStores[]>([]);
     private _filteredListingStores = new BehaviorSubject<ListingStores[]>([]);
@@ -431,19 +595,27 @@ export class StoreTabService {
     }
 
     fetchListingStores(currentDate: string, currentDay: number, type: number): Observable<any> {
-        const request: ListingReq = {
-            currentDate: currentDate,
-            daysOfWeek: currentDay,
-            storeType: type
+        if(type === 2) {
+            return of(this.listingStores).pipe(
+                tap(stores => {
+                    this._listingStores.next(stores)
+                })
+            )
+        } else {
+            const request: ListingReq = {
+                currentDate: currentDate,
+                daysOfWeek: currentDay,
+                storeType: type
+            }
+            return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
+            // return of(this.listingStores)
+            .pipe (
+                tap(stores =>{
+                    this._listingStores.next(stores)
+                })
+            )
         }
-        debugger;
-        return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
-        // return of(this.listingStores)
-        .pipe (
-            tap(stores =>{
-                this._listingStores.next(stores)
-            })
-        )
+
     }
 
     fetchStore(storeId: number): Observable<ListingStore> {
@@ -470,7 +642,7 @@ export class StoreTabService {
         return of(store).pipe(
             delay(500),
             map(store => {
-                debugger;
+                // debugger;
                 let storeDetails: ListingStore = store;
                 return storeDetails;
             })
@@ -583,7 +755,8 @@ export class StoreTabService {
 
 
     fetchStepStoreDetails(storeId: number) {
-        return of(this.step2StoresDetails)
+        const store =  this.step2StoresDetails.find(store => store.id === storeId);
+        return of(store)
         .pipe(
             delay(500)
         )

@@ -21,9 +21,10 @@ import { LOCALE_ID } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localeEl from '@angular/common/locales/el';
 import { TokenInterceptor } from './auth/token.interceptor';
-import { TokenInterceptor2 } from './auth/token.interceptor.copy';
+import { RestInterceptor } from './auth/rest.interceptor';
 import { Network } from '@ionic-native/network/ngx';
 import { Keyboard } from '@ionic-native/keyboard/ngx';
+import { OpenNativeSettings } from '@ionic-native/open-native-settings/ngx';
 
 registerLocaleData(localeEl, 'el')
 @NgModule({
@@ -42,11 +43,12 @@ registerLocaleData(localeEl, 'el')
         provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true
       },
       {
-        provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor2, multi: true
+        provide: HTTP_INTERCEPTORS, useClass: RestInterceptor, multi: true
       }
     ],
     Network,
-    Keyboard
+    Keyboard,
+    OpenNativeSettings
     
   ],
   bootstrap: [AppComponent]

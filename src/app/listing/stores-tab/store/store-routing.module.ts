@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { ConfirmationGuard } from './confirmation/confirmation.guard';
 // import { AuthGuard } from 'src/app/auth-modal/auth.guard';
 import { StoreStep2Guard } from './store-step2/store-step2.guard';
 import { StoreStep3Guard } from './store-step3/store-step3.guard';
@@ -13,18 +14,22 @@ const routes: Routes = [
   },
   {
     path: 'store-step2',
+    
     loadChildren: () => import('./store-step2/store-step2.module').then( m => m.StoreStep2PageModule),
     // canLoad: [AuthGuard]
-    canLoad: [StoreStep2Guard]
+    canActivate: [StoreStep2Guard],
+    // runGuardsAndResolvers: 'always'
   },
   {
     path: 'store-step3',
     loadChildren: () => import('./store-step3/store-step3.module').then( m => m.StoreStep3PageModule),
-    canLoad: [StoreStep3Guard]
+    canActivate: [StoreStep3Guard],
+    // runGuardsAndResolvers: 'always'
   },
   {
     path: 'confirmation',
-    loadChildren: () => import('./confirmation/confirmation.module').then( m => m.ConfirmationPageModule)
+    loadChildren: () => import('./confirmation/confirmation.module').then( m => m.ConfirmationPageModule),
+    // canActivate: [ConfirmationGuard],
   },
   {
     path: 'final',

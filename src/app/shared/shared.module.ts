@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { ModalCitiesPageModule } from './pages/modal-perioxes/modal-cities.module';
 import { StoresComponent } from './components/stores/stores.component';
 import { ApplicationHttpClient } from './services/base-data.service';
-import { AuthModalPageModule } from '../auth-modal/auth-modal.module';
+import { DealModalPageModule } from '../listing/stores-tab/store/deal-modal/deal-modal.module';
 
 
 
@@ -15,8 +15,7 @@ import { AuthModalPageModule } from '../auth-modal/auth-modal.module';
     CommonModule,
     IonicModule,
     ModalCitiesPageModule,
-    AuthModalPageModule,
-
+    DealModalPageModule
   ],
   exports: [ModalBaseComponent, StoresComponent],
   providers: [ApplicationHttpClient]

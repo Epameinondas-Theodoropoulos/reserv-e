@@ -16,13 +16,13 @@ export class ConfirmationService {
     ){}
 
     sendReservation(reservation: Reservation) {
-        const request = {
-            reservation: reservation
-        }
-
+        // const request = {
+        //     reservation: reservation
+        // }
+        debugger;
         return this.authService.userId
         .pipe(
-            delay(2000),
+            delay(3000),
             take(1),
             switchMap((userId: number) => {
                 
@@ -35,8 +35,10 @@ export class ConfirmationService {
                 // return  of(ev).pipe(
                 //     delay(3000)
                 // );
-                return this.appHttpClient.post(environment.endpoints.store.reservation, request);
+                return this.appHttpClient.post(environment.endpoints.store.reservation, reservation);
             })
         )
     }
+
+
 }

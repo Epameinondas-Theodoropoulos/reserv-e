@@ -1,20 +1,23 @@
 <ion-header  mode="md" *ngIf="!isLoading">
   <ion-toolbar  color="primary">
     <ion-buttons  slot="start" mode="md">
-			<ion-back-button [defaultHref]="'/listing/tabs/stores-tab/store/'+ storeDetails.id" mode="md" (click)="deleteStoreDetails()"></ion-back-button>
+      <!-- [defaultHref]="'/listing/tabs/stores-tab/store/'+ storeWithTimes.id" -->
+			<ion-back-button defaultHref="stores-tab" (click)="back()" mode="md"></ion-back-button>
 		</ion-buttons>
-    <ion-title> {{storeDetails.name}} </ion-title>
-    <ion-title slot="end" *ngIf="schedule && storeType !== 2"> 
-      {{ bottlesNum }} x {{schedule.price}}€/{{schedule.person}} άτομα 
+    <ion-title> {{storeWithTimes.name}} </ion-title>
+    <ion-title slot="end" *ngIf="storeWithTimesSchedule && (storeType === 1 || storeType === 3)"> 
+      {{ bottlesNum }} x {{storeWithTimesSchedule.price}}€/{{storeWithTimesSchedule.person}} άτομα 
     </ion-title>
-    
+    <ion-title slot="end" *ngIf="storeWithTimesSchedule && storeType === 2"> 
+      {{ peopleNum }} άτομα x {{storeWithTimesSchedule.price}}€
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content *ngIf="!isLoading">
-  <ion-list lines="none">
+<ion-content>
+  <ion-list lines="none"  *ngIf="!isLoading">
     <ion-item-group class="group-counters">
-      <ion-item class="counters top-line"> 
+      <ion-item class="counters top-line" [ngClass]="storeType === 2 ? 'single-bottom' : ''"> 
         <ion-icon slot="start" name="people-circle"></ion-icon>
         <ion-label>Άτομα</ion-label>
         <div class="counter" slot="end">
@@ -191,18 +194,25 @@
       >
     </ion-datetime>
     </ion-item > -->
-    <!-- *ngIf="storeType === 2" -->
-    <ion-item  class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
+    <!--  -->
+    <ion-item *ngIf="storeType === 2" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
       <ion-label slot="start">
         Διάλεξε ώρα
       </ion-label> 
       <ion-text *ngIf="rakadikaTime" slot="end">
         {{rakadikaTime.hours}}:{{rakadikaTime.minutes}} 
       </ion-text>
-      <ion-text *ngIf="rakadikaTime && rakadikaTime.discounts !== '0'" slot="end">
+      <ion-text *ngIf="rakadikaTime && rakadikaTime.discounts !== '0'" slot="end" class="discount-text">
         ({{-rakadikaTime.discounts}}%)
       </ion-text>
     </ion-item>
+
+    <ion-item *ngIf="storeType === 2 && rakadikaTime && rakadikaTime.discounts !== '0'" class="item-padding">
+      <ion-note >
+        Την συγκεκριμένη ώρα κερδίζεις έκπτωση {{rakadikaTime.discounts}}% στον τελικό λογαριασμό
+      </ion-note>
+    </ion-item>
+
 
     <ion-item *ngIf="storeType === 3" class="item">
       <!-- <ion-item> -->
@@ -219,7 +229,6 @@
 
   
   </ion-list>
-  <br>
   <br>
   <br>
 </ion-content>

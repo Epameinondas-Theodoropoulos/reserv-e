@@ -10,13 +10,13 @@ import { StorageService } from './shared/services/storage.service';
 import { SharedDataService } from './shared/services/shared-data.service';
 import { LocationService } from './shared/services/location.service';
 import { map, switchMap } from 'rxjs/operators';
-import { AuthModalService } from './auth-modal/auth-modal.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation, leavingAnimation } from './shared/animation';
-// import { AuthModalPage } from './auth-modal/auth-modal.page';
-import { AuthService } from './auth/auth.service';
 import { Network } from '@ionic-native/network/ngx';
 import { ConnectionService } from './shared/services/connection.service';
+import { AuthService } from './auth/auth.service';
+import { OpenNativeSettings } from '@ionic-native/open-native-settings/ngx';
+import { ErrorService } from './shared/services/error.service';
+
 
 @Component({
   selector: 'app-root',
@@ -26,7 +26,6 @@ import { ConnectionService } from './shared/services/connection.service';
 export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private platform: Platform,
-    private authService: AuthModalService,
     private authServiceOld: AuthService,
     private splashScreen: SplashScreen,
     private statusBar: StatusBar,
@@ -41,7 +40,9 @@ export class AppComponent implements OnInit, OnDestroy {
     private loadingCtrl: LoadingController,
     private network: Network,
     private connectionService: ConnectionService,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private openNativeSettings: OpenNativeSettings,
+    private errorService: ErrorService
   ) {
     this.initializeApp();
   }
@@ -51,6 +52,7 @@ export class AppComponent implements OnInit, OnDestroy {
   hide: boolean = false;
   darkmode: boolean = false;
   language: string = 'Αλλαγή σε Αγγλικά' 
+  connectivity: boolean;
 
   ngOnInit() {
     console.log('userIsAuthneticated ngonint 1')
@@ -60,47 +62,21 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('currentDay');
     this.storage.remove('perioxesList');
     this.storage.remove('redirection');
-    // this.storage.remove('preReservationDetails');
+    // this.storage.remove('storeType'); //prosorina sxolio gia na mhn mpainovgainoyme
+    // this.storage.remove('preReservationDetails'); // to idio
     this.storage.set('auth-page', false);
 
-
+    this.connectivity = true;
     
     this.authSub = this.authServiceOld.userIsAuthneticated.subscribe(isAuth => {
       if(!isAuth && this.previousAuthState !== isAuth)
       {
-        
          //opote einai false dhladh dne yparxei user tha kanei navigate. mpainei sto logout
          const options: NavigationOptions = {
           replaceUrl: true
         }
-        // this.router.getCurrentNavigation()
-        // this.route.
-        // this.router.createUrlTree(['/auth'], {replaceUrl: true});
         debugger;
          this.navCtrl.navigateRoot('auth', options);
-
-        //  this.loadingCtrl
-        //  .create({ keyboardClose: true, message: "Αποσύνδεση..." })
-        //  .then(loadingel => {
-        //    loadingel.present().then(resp => {
-        //     this.navCtrl.navigateRoot('auth', options)
-        //    });
-           
-        //  })
-        
-        //  this.router.navigateByUrl('/auth', {replaceUrl: true})
-        // .then(resp => {
-        //   this.modalCtrl.create({
-        //     component: AuthModalPage
-        // }).then((modalEl: HTMLIonModalElement) => {
-        //       modalEl.onWillDismiss().then(authenticate => {
-        //       debugger;
-        //     });
-        //     debugger;
-        //     modalEl.present();
-        // })
-        // })
-
       }
       this.previousAuthState = isAuth;
       console.log('userIsAuthneticated ngonint')
@@ -127,30 +103,48 @@ export class AppComponent implements OnInit, OnDestroy {
       // {
       //   Plugins.SplashScreen.hide();// automatically shows when the application boots
       // }
-      // this.locationService.getCurrentCoordinates();
+      
 
       this.connectionService.startConnectionDetection();
+      
+      if(!this.connectionService.isConnected()) {
+        this.openNativeSettings.open('wifi')
+        .then(wifiOpen => {
+          console.log('WifiOpened: ', wifiOpen)
+          debugger;
+        })
+        .catch(wifiError => {
+          console.log('Wifierror: ', wifiError)
+          debugger;
+        })
+      }
+
+      
       this.connectionService.connectivityObs.subscribe(connectivity => {
         debugger;
+        this.connectivity = connectivity;
         if(!connectivity) {
-          this.presentFailedAlert();
+          this.errorService.presentFailedAlert('Οουπς','Χάθηκε η σύνδεση με το Διαδύκτιο');
+        } else {
+          this.locationService.getCurrentCoordinates();
+          this.sharedDataService.fetchSharedData();
         }
       })
       
-
+      // this.locationService.getCurrentCoordinates();
+      /***Desktop***/
       this.locationService.getPerioxi()
       .subscribe({
-        next: (resp) => { debugger; console.log(resp)},
+        next: (resp) => { 
+          // debugger; 
+          console.log(resp)},
         error: (resp) => {
           debugger;
         }
       });
       this.storage.set('perioxesList', this.locationService.perioxes.perioxes); //prosorino
       this.storage.set('map_perioxi', 'Αττικής'); //prosorino
-      this.locationService.position
-      .subscribe(perioxi => {
-        // this.storage.set('map_perioxi', perioxi);
-      })
+      /******/
       this.sharedDataService.fetchSharedData();
 
       
@@ -186,33 +180,6 @@ export class AppComponent implements OnInit, OnDestroy {
           loadingel.dismiss();
         })
     });
-  }
-
-  async presentFailedAlert() {
-    debugger;
-    const alert = await this.alertCtrl.create({
-      header: 'Ooυπς',
-      message: 'Χάθηκε η σύνδεση με το Διαδύκτιο',
-      buttons: [
-        {
-          text: 'ΟΚ',
-          handler: () => {
-            debugger;
-            if(!this.router.url.includes('auth') && !this.router.url.includes('home-choices')) {
-              const options: NavigationOptions = {
-                replaceUrl: true
-              }
-              
-              this.navCtrl.navigateRoot('home', options);
-            }
-
-          }
-        }
-        
-      ],
-
-    });
-    await alert.present();
   }
 
 }

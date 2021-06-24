@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonDatetime, ModalController, NavController } from '@ionic/angular';
+import { IonDatetime, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { switchMap } from 'rxjs/operators';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
 import { Details } from 'src/app/shared/models/Details.model';
 import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
+import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { DetailsPage } from './details/details.page';
 import { StoreStep3Service } from './store-step3.service';
@@ -46,7 +47,7 @@ export class StoreStep3Page implements OnInit {
 
   isLoading: boolean;
   storeId: string;
-  preReservationDetails: any;
+  preReservationDetails: ReservationDetails;
   storeType: number;
   reservationForm: FormGroup
   openDetails: boolean;
@@ -61,89 +62,127 @@ export class StoreStep3Page implements OnInit {
     private storage: StorageService,
     private fb: FormBuilder,
     private modalCtrl: ModalController,
-    private storeStep3Service: StoreStep3Service
-  ) { }
+    private storeStep3Service: StoreStep3Service,
+    private loadingCtrl: LoadingController,
+    private menuCtrl: MenuController
+  ) { 
+    this.menuCtrl.enable(false, 'm1');
+  }
 
   ngOnInit() {
     this.isLoading = true;
     this.openDetails= true;
+    this.details = null;
+    this.userPoints = 0;
+    this.points = 0;
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-        if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/listing");
-          return;
-        }
 
-        this.storeId = paramMap.get("storeId");
-        this.isLoading = true;
-        this.storage.get('preReservationDetails').then(preReservationDetails => {
-          if(!preReservationDetails) {
-            this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
+        this.loadingCtrl
+        .create({ keyboardClose: true })
+        .then(loadingel => {
+          debugger;
+          loadingel.present();
+          if (!paramMap.has("storeId")) {
+            this.navCtrl.navigateBack("/listing");
             return;
           }
-
-          this.preReservationDetails = preReservationDetails;
-
-          this.storeStep3Service.getUserPoints()
-          .pipe(
-            switchMap(userPoints => {
-              this.userPoints = userPoints;
-              return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType)
-            }),
-            switchMap(points => {
-              this.points = points;
-              
-              return this.storeStep3Service.getDetails(this.preReservationDetails.id)
+  
+          this.storeId = paramMap.get("storeId");
+          this.isLoading = true;
+          this.storage.get('preReservationDetails').then(preReservationDetails => {
+           
+            if(!preReservationDetails) {
+              this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
+              // this.isLoading = false;
+              this.loadingCtrl.dismiss();
+              return;
+            }
+  
+            this.preReservationDetails = preReservationDetails;
+  
+            this.storeStep3Service.getUserPoints()
+            .pipe(
+              switchMap(userPoints => {
+                this.userPoints = userPoints;
+                return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
+              }),
+              switchMap(points => {
+                debugger;
+                this.points = points;
+                
+                return this.storeStep3Service.getDetails(this.preReservationDetails.id)
+              })
+            ).subscribe(details => {
+              debugger;
+              this.details = details;
+              this.isLoading = false;
+              this.openDetails = false;
+              this.loadingCtrl.dismiss();
+            },
+            error => {
+              this.isLoading = false;
+              this.openDetails = false;
+              this.loadingCtrl.dismiss();
+              this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
             })
-          ).subscribe(details => {
-            this.details = details;
-            this.isLoading = false;
-            this.openDetails= false;
-          })
-        
-
-          this.reservationForm = this.fb.group({
-            fullname: [null, [Validators.required, Validators.minLength(5)]],
-            phone: [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
-            couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
-            pointsburned: [null],
-            discount: [null],
-            companyId: [null, Validators.required],
-            wishDate: [null, Validators.required],
-            quantityBottles: [null, Validators.required],
-            price: [null, Validators.required],
-            people: [null, Validators.required],
-            comment: [null],
-            // offerid: [null], // tha mpei sthn selida tou deal
-          })
-
-
-          this.reservationForm.patchValue({companyId: this.preReservationDetails.id});
-
-         
-          this.reservationForm.patchValue({people: this.preReservationDetails.people});
-
-          if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.mpouzoukia) {
-            this.reservationForm.patchValue({quantityBottles: this.preReservationDetails.bottles}); 
-            const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
-            this.reservationForm.patchValue({price: totalPrice.toString()});
-            const wishDate: Date = new Date(this.preReservationDetails.reservationDay.date);
-            this.reservationForm.patchValue({wishDate: wishDate}); //prepei na to kanw datetime
-          }
           
-          if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
-            const discount: number = this.preReservationDetails.rakadikaTime.discounts;
-            this.reservationForm.patchValue({discount : discount.toString()})
-            const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
-            this.reservationForm.patchValue({price: totalPrice.toString()});
-            let wishDate: Date = (new Date(this.preReservationDetails.reservationDay.date));
-            wishDate.setHours(this.preReservationDetails.rakadikaTime.hours, this.preReservationDetails.rakadikaTime.minutes);
-            this.reservationForm.patchValue({wishDate: wishDate}); //prepei na to kanw datetime
-          }
-          
-        });
+  
+            this.reservationForm = this.fb.group({
+              fullname: [null, [Validators.required, Validators.minLength(5)]],
+              phone: [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
+              couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
+              pointsburned: [null],
+              discount: ['0'],
+              companyId: [null, Validators.required],
+              wishdate: [null, Validators.required],
+              quantity: [null], ///sta rakadika den exoume mpoukalia
+              price: [null, Validators.required],
+              people: [null, Validators.required],
+              comment: [null],
+              // offerid: [null], // tha mpei sthn selida tou deal
+            })
+  
+  
+            this.reservationForm.patchValue({companyId: this.preReservationDetails.id});
+  
+           
+            this.reservationForm.patchValue({people: this.preReservationDetails.people});
+  
+            if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.mpouzoukia) {
+              this.reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
+              const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
+              this.reservationForm.patchValue({price: totalPrice.toString()});
+              const wishdate: Date = new Date(this.preReservationDetails.reservationDay.date);
+              wishdate.setHours( 23,  30);
+              this.reservationForm.patchValue({wishdate: wishdate}); //prepei na to kanw datetime
+            }
+            
+            if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
+              const discount: number = parseInt(this.preReservationDetails.rakadikaTime.discounts) ;
+              this.reservationForm.patchValue({discount : discount.toString()})
+              const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
+              this.reservationForm.patchValue({price: totalPrice.toString()});
+              let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
+              wishdate.setHours( parseInt(this.preReservationDetails.rakadikaTime.hours),  parseInt(this.preReservationDetails.rakadikaTime.minutes));
+              this.reservationForm.patchValue({wishdate: wishdate}); //prepei na to kanw datetime
+              debugger;
+            }
+            
+          });
+        })
+
+
       }
     })
+  }
+
+  ionViewWillEnter() {
+    this.isLoading = true;
+    this.openDetails= true;
+    this.details = null;
+    this.userPoints = 0;
+    this.points = 0;
   }
 
   deleteDetails() {
@@ -189,31 +228,30 @@ export class StoreStep3Page implements OnInit {
     if(!this.reservationForm.valid) {
       return;
     }
+    let formValue = this.reservationForm.value;
+    const reservation: Reservation = {
+      fullname: formValue.fullname,
+      phone: formValue.phone,
+      couponcode: formValue.couponcode,
+      pointsburned: parseInt(formValue.pointsburned),
+      discount: formValue.discount,
+      companyId: parseInt(formValue.companyId),
+      wishDate: formValue.wishdate,
+      quantity: parseInt(formValue.quantity),
+      price: parseInt(formValue.price),
+      people: parseInt(formValue.people),
+      comment: formValue.comment,
+    }
+    debugger;
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       state: {
-        reservation: this.reservationForm.value as Reservation
+        reservation
       }
     }
+    this.reservationForm.reset();
+   
     this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'confirmation'], animations);
-
-    // this.storeStep3Service.sendReservation(this.reservationForm.value).subscribe(success => {
-
-    // },
-    // error => {
-    //   if(error === ErrorCodes.UNAUTHORIZED_USER) {
-    //     this.storage.set('redirection', {
-    //       page: 'store-step3',
-    //       url: {
-    //         reservation: this.router.url
-    //       }
-    //     });
-    //     const options: NavigationOptions = {
-    //       replaceUrl: true
-    //     }
-    //     this.navCtrl.navigateForward('/auth', options);
-    //   }
-    // })
 
   }
 

@@ -33,7 +33,8 @@
           {{storeListingDetails.name}} - {{ storeListingDetails.address.city }}
         </ion-label>
         <ion-thumbnail slot="end">
-          <img   [src]="getIcon(storeListingDetails.attachmentId)">
+          <img *ngIf="storeListingDetails.attachmentId !== 9"  [src]="getIcon(storeListingDetails.attachmentId)">
+          <img *ngIf="storeListingDetails.attachmentId === 9"  src="../../../../assets/img/rakadika/ilisia2.jpg">
         </ion-thumbnail>
       </ion-item>
 
@@ -48,7 +49,7 @@
         <ion-label >Πληροφορίες</ion-label>
       </ion-item> 
 
-      <ion-item *ngIf="storeType !== 'clubs'" class="informations" button detail>
+      <ion-item *ngIf="storeType === 2" class="informations" button detail>
         <ion-icon slot="start" name="book-outline"></ion-icon>
         <ion-label >Μενού</ion-label>
       </ion-item> 
@@ -73,10 +74,10 @@
       </ion-item> 
 
 
-      <ion-item lines="full" class="titlos native">
+      <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.lastReservations">
         <ion-label slot="start" > Κλείστε Ξανά</ion-label>
       </ion-item>
-      <ion-item id="slidesItem">
+      <ion-item id="slidesItem" *ngIf="storeListingDetails.lastReservations">
         <ion-slides pager="false" [options]="slideOpts">
           <ion-slide *ngFor="let lastReservations of storeListingDetails.lastReservations | slice:0:5; let i = index">
             <ion-card>
@@ -97,10 +98,10 @@
         </ion-slides>
       </ion-item>
 
-      <ion-item lines="full" class="titlos native">
+      <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
         <ion-label slot="start" >Πρόγραμμα</ion-label>
       </ion-item>
-      <ion-item >
+      <ion-item *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
         <ion-grid>
           <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeListingDetails.weeklySchedule" >
 

@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { Deals } from 'src/app/shared/models/deals.model';
+import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { PartiesLives } from 'src/app/shared/models/parties.model';
 
 @Component({
@@ -14,6 +15,7 @@ export class DealModalPage implements OnInit {
   @Input() partiesLives: PartiesLives;
   @Input() eventName: string;
   @Input() hasEvent: boolean;
+  @Input() storeType: StoreTypeIdEnum;
   @Input() findDay;
   viewEntered: boolean = false;
 

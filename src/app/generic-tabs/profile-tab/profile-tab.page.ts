@@ -4,7 +4,6 @@ import { AnimationController, IonNav, IonRefresher, IonRouterOutlet, LoadingCont
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { of } from 'rxjs';
 import { switchMap, take } from 'rxjs/operators';
-import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 import { AuthService } from 'src/app/auth/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../../shared/animation';
@@ -21,7 +20,6 @@ export class ProfileTabPage implements OnInit, OnDestroy {
 
   constructor(
     private modalController: ModalController, 
-    private authService: AuthModalService,
     private authServiceOld: AuthService,
     // private nav: IonNav,
     private routerOutlet: IonRouterOutlet,
@@ -68,15 +66,15 @@ export class ProfileTabPage implements OnInit, OnDestroy {
 
   ionViewWillEnter() {
     debugger;
-    //arketa mpakalikos tropos// alla den exw vrei kati allo pros to paron
-    this.storage.get('authData').then(authData => {
-      if(!authData) {
-        const options: NavigationOptions = {
-          replaceUrl: true
-        }
-        this.navCtrl.navigateForward('/auth', options);
-      }
-    })
+    //arketa mpakalikos tropos// alla den exw vrei kati allo pros to paron/ an to valw na einai to guard me canLoad
+    // this.storage.get('authData').then(authData => {
+    //   if(!authData) {
+    //     const options: NavigationOptions = {
+    //       replaceUrl: true
+    //     }
+    //     this.navCtrl.navigateForward('/auth', options);
+    //   }
+    // })
   }
 
   logout() {

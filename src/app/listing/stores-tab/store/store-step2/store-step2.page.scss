@@ -25,6 +25,10 @@ ion-list {
     }
 }
 
+.single-bottom {
+    border-bottom: 2px solid #aa93c1;
+}
+
 // .bottom-line::part(native) {
 //     border-bottom: 2px solid #aa93c1;
 //     border-left: 2px solid #aa93c1;
@@ -168,6 +172,10 @@ ion-slides {
     color: #00000042 !important;
     --border-color: #aa93c142 !important;
 } 
+
+.discount-text {
+    margin-left: 5vw;
+}
 
 
 .step3-button {

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { filter } from 'rxjs/operators';
-import { classificationEnum } from 'src/app/shared/models/enums.model';
+import { classificationEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { musicFilters } from 'src/app/shared/models/music-filters.model';
 import { SharedDataService } from 'src/app/shared/services/shared-data.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -50,7 +50,7 @@ export class FiltersModalPage implements OnInit {
   ]
   classificationValue: any;
   resetFlag: boolean = false;
-  storeType: string = '';
+  storeType: StoreTypeIdEnum
 
 
   constructor(
@@ -80,7 +80,7 @@ export class FiltersModalPage implements OnInit {
       debugger;
       if(storeType) {
         this.storeType = storeType;
-        if(this.storeType !== 'clubs') {
+        if(this.storeType !== StoreTypeIdEnum.clubs) {
           this.selectedSegment = 'choices';
         }
       }
@@ -102,7 +102,7 @@ export class FiltersModalPage implements OnInit {
         })
 
         this.deals.isChecked = this.optionsFilters.includes('Deals') ? true : false;
-        if(this.storeType === 'clubs') {
+        if(this.storeType === StoreTypeIdEnum.clubs) {
           this.party.isChecked = this.optionsFilters.includes('Parties')  ? true : false;
         } else {
           this.live.isChecked = this.optionsFilters.includes('Lives')  ? true : false;

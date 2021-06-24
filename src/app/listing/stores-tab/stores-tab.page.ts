@@ -239,13 +239,10 @@ export class StoresTabPage implements OnInit {
       if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
         this.recentReservationsLoading = true;
         this.recentReservationsLoadingSkeleton = false;
-        debugger;
       } else if(error?.statusText === ErrorCodes.UNAUTHORIZED) {
         this.recentReservationsLoading = true;
         this.recentReservationsLoadingSkeleton = false;
       }
-      debugger;
-     
     })
 
 

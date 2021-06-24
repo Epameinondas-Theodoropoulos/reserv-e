@@ -39,15 +39,20 @@ export class ConnectionService {
             // We just got a connection but we need to wait briefly
             // before we determine the connection type. Might need to wait.
             // prior to doing any api requests as well.
-            setTimeout(() => {
+            // setTimeout(() => {
         
-                debugger;
-            }, 3000);
+            //     debugger;
+            // }, 3000);
         });
     }
 
-    get connectivityObs() {
+    get connectivityObs(): Observable<any> {
         return this._connectivity.asObservable();
     }
+
+    isConnected(): boolean {
+        let conntype = this.network.type;
+        return conntype && conntype !== 'unknown' && conntype !== 'none';
+      }
 
 }

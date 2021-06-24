@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
 import { ErrorCodes } from 'src/app/shared/models/enums.model';
@@ -24,7 +24,10 @@ export class ConfirmationPage implements OnInit {
     private router: Router, 
     private storage: StorageService,
     private confirmationService: ConfirmationService,
-    private navCtrl: NavController) {
+    private navCtrl: NavController,
+    private menuCtrl: MenuController
+    ) {
+      this.menuCtrl.enable(false, 'm1');
     this.route.paramMap.subscribe(paramMap => {
       if (!paramMap.has("storeId")) {
         this.navCtrl.navigateBack("/listing");
@@ -35,6 +38,7 @@ export class ConfirmationPage implements OnInit {
       
       if (this.router.getCurrentNavigation().extras.state) {
         const currentNavigation = this.router.getCurrentNavigation();
+        debugger;
         this.reservation = currentNavigation.extras.state.reservation;
         debugger;
         this.confirmationService.sendReservation(this.reservation).subscribe(success => {
@@ -44,9 +48,9 @@ export class ConfirmationPage implements OnInit {
             this.isLoading = false;
             const options: NavigationOptions = {
               animation: enter_leavingAnimation,
-
+              animationDirection: 'forward'
             }
-            this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'final'], options);
+            this.navCtrl.navigateRoot(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'final'], options);
         },
         error => {
           debugger;
@@ -64,9 +68,8 @@ export class ConfirmationPage implements OnInit {
             this.navCtrl.navigateForward('/auth', options);
           }
         })
-        debugger;
       } else {
-        debugger;
+        // this.navCtrl.navigateBack(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3']);
         this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'));
       }
     });

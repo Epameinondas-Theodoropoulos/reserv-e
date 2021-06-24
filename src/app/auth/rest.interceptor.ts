@@ -8,23 +8,25 @@ import {
 import { EMPTY, Observable, throwError } from 'rxjs';
 import { catchError, delay, finalize, map, retryWhen, switchMap, take, tap } from 'rxjs/operators';
 import { ErrorCodes } from '../shared/models/enums.model';
-// import { AuthModalService } from './auth-modal.service';
 import { environment } from 'src/environments/environment';
 import { AuthService } from './auth.service';
 import { AlertController, LoadingController, NavController, ToastController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { ErrorService } from '../shared/services/error.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class TokenInterceptor2 implements HttpInterceptor {
+export class RestInterceptor implements HttpInterceptor {
   constructor(
     public authService: AuthService,
     private loadingCtrl: LoadingController,
     private toastCtrl: ToastController,
     private alertCtrl: AlertController,
     private navCtrl: NavController,
-    private router: Router
+    private router: Router,
+    private errorService: ErrorService
     ) {}
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if(true) {
@@ -61,11 +63,11 @@ export class TokenInterceptor2 implements HttpInterceptor {
         catchError( err => {
           debugger;
           console.log('error: ', err)
-          this.presentFailedAlert(err.message) //err.error['msg']
-          return EMPTY;
+          // this.errorService.presentFailedAlert('Οουπς',err.message)//err.error['msg']
+          return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
         }),
         finalize(() => {
-          // debugger;
+          debugger;
           // this.loadingCtrl.getTop().then(hasLoading => {
           //   if(hasLoading) {
           //     this.loadingCtrl.dismiss();
@@ -80,31 +82,11 @@ export class TokenInterceptor2 implements HttpInterceptor {
 
   async showRetryToast(retryCount) {
     const toast = await this.toastCtrl.create({
-      message: `Retry: ${retryCount}/3`,
+      message: `Προσπάθεια σύνδεσης: ${retryCount}/3`,
       duration: 1000
     })
     await toast.present();
   }
 
-  async presentFailedAlert(msg) {
-    debugger;
-    const alert = await this.alertCtrl.create({
-      header: 'Ooops',
-      message: msg,
-      buttons: [
-        {
-          text: 'OK',
-          handler: () => {
-            debugger;
-            const previous: string = this.router.url.replace('final', 'store-step3')
-            this.navCtrl.navigateBack(previous);
-          }
-        }
-        
-      ],
-
-    });
-    await alert.present();
-  }
 }
 

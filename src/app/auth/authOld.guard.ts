@@ -15,6 +15,8 @@ import { AuthService } from './auth.service';
 // to CanLoad trexei prin o kwdikas tou lazi load ginei fetch. To theloume epeidh exoume lazy load 
 /// dioti me to CanActivate tha itan lathos. Kai ayto giati me to lazy load tha katevaine o kwdikas
 // prin ektelestei to Guard
+
+//It's called when the suer want to go to /home and to /listing
 export class AuthGuardOld implements CanLoad {
   constructor(
     private authService: AuthService, 
@@ -40,6 +42,8 @@ export class AuthGuardOld implements CanLoad {
 
     return this.storage.get('auth-page').then(login => {
       let obs: Observable<boolean>;
+      // debugger;
+      //When you click 'Παραλειψη' and you want to go on without logged in. It always return true to let you go to the page
       if(login) {
         obs = this.authService.autoLogin('AuthGuard');
       } else {
@@ -61,11 +65,15 @@ export class AuthGuardOld implements CanLoad {
           tap(isAuthneticated => {
             if(!isAuthneticated)
             {
-                const options: NavigationOptions = {
-                  replaceUrl: true
-                }
+
                 this.storage.set('auth-page', true); 
-                this.navCtrl.navigateForward('/auth', options) //an kanoume ananewsi tin selida enw eimaste sti /auth otan pataei X den kleinei. prepei na patisoume deuteri fora
+                if(!this.router.url.includes('/auth')) {
+                  const options: NavigationOptions = {
+                    replaceUrl: true
+                  }
+                  this.navCtrl.navigateForward('/auth', options);
+                } 
+                
             }
           })
         );

@@ -7,6 +7,14 @@
     <param name="onload" value="true"/>
   </feature>
 
+  <feature name="NativeSettings">
+    <param name="android-package" value="com.phonegap.plugins.nativesettings.NativeSettings"/>
+  </feature>
+
+  <feature name="Calendar">
+    <param name="android-package" value="nl.xservices.plugins.Calendar"/>
+  </feature>
+
   <feature name="Geolocation">
     <param name="android-package" value="org.apache.cordova.geolocation.Geolocation"/>
   </feature>

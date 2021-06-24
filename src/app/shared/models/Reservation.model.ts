@@ -6,7 +6,7 @@ export interface Reservation {
     discount: string;
     companyId: number;
     wishDate: Date;
-    quantityBottles: number;
+    quantity: number;
     price: number;
     people: number;
     comment: string;

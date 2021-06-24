@@ -8,8 +8,7 @@ import { FinalPageRoutingModule } from './final-routing.module';
 
 import { FinalPage } from './final.page';
 import { FinalService } from './final.service';
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import { TokenInterceptor2 } from 'src/app/auth/token.interceptor.copy';
+import { Calendar } from '@ionic-native/calendar/ngx';
 
 @NgModule({
   imports: [
@@ -21,7 +20,7 @@ import { TokenInterceptor2 } from 'src/app/auth/token.interceptor.copy';
   declarations: [FinalPage],
   providers: [
     FinalService,
-
+    Calendar
   ]
 })
 export class FinalPageModule {}

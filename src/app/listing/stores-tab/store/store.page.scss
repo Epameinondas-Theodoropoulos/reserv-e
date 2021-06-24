@@ -30,6 +30,13 @@
    }
 }
 
+@media only screen and (min-width: 393px)  {
+    #header {
+           height: 21vh;
+       
+   }
+}
+
 @media only screen and (min-width: 411px)  {
     #header {
            height: 21vh;
@@ -77,7 +84,7 @@ ion-toolbar {
 
 
 .name{
-    font-size: 1.5em;
+    font-size: 1.1em;
     flex-basis: 50%;
 }
 
@@ -85,10 +92,14 @@ ion-thumbnail {
     --border-radius: 50%;
 }
 
-
-.informations {
+ion-list {
     padding-left: 14px;
     padding-right: 14px;
+
+}
+.informations {
+    // padding-left: 14px;
+    // padding-right: 14px;
     --border-width: 2px;
     --border-color: #aa93c1;
     --ripple-color: rgb(233, 215, 250);
@@ -137,8 +148,8 @@ ion-thumbnail {
 .titlos {
     margin-top: 10px;
     // --background: rgb(215, 215, 255);
-    padding-left: 14px;
-    padding-right: 14px;
+    // padding-left: 14px;
+    // padding-right: 14px;
 
     
 }
@@ -146,8 +157,8 @@ ion-thumbnail {
 #slidesItem {
     --background: rgb(215, 215, 255);
     height: 160px;
-    padding-left: 14px;
-    padding-right: 14px;
+    // padding-left: 14px;
+    // padding-right: 14px;
     ion-slides{
         margin: 0;
         height: 90%;

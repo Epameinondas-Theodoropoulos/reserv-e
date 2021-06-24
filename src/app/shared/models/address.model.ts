@@ -1,12 +1,6 @@
 
-import { Location } from './location.model';
-export class Address {
-    constructor(
-    public streetName: string,
-    public number: number,
-    public postcode: number,
-    public location: Location,
-    public perioxi: string,
-    ){}
-
+export interface Address {
+    address: string;
+    city: string;
+    postalCode: string;
 }

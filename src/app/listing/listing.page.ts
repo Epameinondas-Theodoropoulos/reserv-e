@@ -1,10 +1,9 @@
 import { Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
-import { IonTabs, ModalController, IonRouterOutlet, NavController, AnimationController } from '@ionic/angular';
+import { IonTabs, ModalController, IonRouterOutlet, NavController, AnimationController, MenuController } from '@ionic/angular';
 import { Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
 import { StorageService } from '../shared/services/storage.service';
-import { StoresService } from '../shared/services/stores.service';
 
 @Component({
   selector: 'app-listing',
@@ -28,13 +27,13 @@ export class ListingPage implements OnInit {
     private route: ActivatedRoute,
     private storage: StorageService,
     private animationCtrl: AnimationController,
-    private storesService: StoresService,
     private rd: Renderer2,
     private elementRef: ElementRef,
+    private menuCtrl: MenuController
     // private iontab: IonTabs
     
   ) {
-
+    this.menuCtrl.enable(true, 'm1');
   }
 
   previous: string = '';
@@ -47,25 +46,25 @@ export class ListingPage implements OnInit {
       takeUntil(this.closed$)
     )
     .subscribe(e => {
-      // console.log(e)
       console.log('Listing NavigationEnd'+this.previous)
       
-      // debugger;
       const url: string = e['url'];
-      if(url.includes('stores-tab/store/') || url === '/auth' ) {
+      if(url.includes('stores-tab/store/') || url === '/auth' || url.includes('/reservation/') ) {
         this.showTabs = false;
       } else {
         this.showTabs = true;
       }
       
-      if(!url.includes('reservations-tab') && !url.includes('profile-tab') && !url.includes('notifications-tab') 
-      && (this.previous == '/listing/tabs/stores-tab' && url.includes('stores-tab/store/'))
+      if(!url.includes('profile-tab') && !url.includes('notifications-tab') 
+      // &&(url.includes('reservations-tab') && url.includes('reservation/'))
+      && (this.previous === '/listing/tabs/stores-tab' && url.includes('stores-tab/store/'))
       || (this.previous.includes('stores-tab/store/') && url.includes('/listing/tabs/stores-tab')
       || url.includes('/listing/tabs/stores-tab/store')
       )
       ) {
         this.tabTransition(this.tabBar)
-        //  debugger;
+      } else if ((url.includes('reservations-tab') && url.includes('/reservation/')) || this.previous.includes('listing/tabs/reservations-tab/reservation/')) { // check for reservation only
+        this.tabTransition(this.tabBar)
       }
       this.previous = e['url'];
       
@@ -133,13 +132,9 @@ export class ListingPage implements OnInit {
 
   ionViewWillEnter() {
     console.log("Listing will enter")
-    // this.storage.get('map_perioxi').then((perioxi) => {
-    //   this.perioxi = perioxi;
-    // })
   }
 
   ngOnDestroy() {
-    debugger;
     this.closed$.next();
   }
 }

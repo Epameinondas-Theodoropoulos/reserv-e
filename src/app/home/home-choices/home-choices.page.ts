@@ -2,7 +2,6 @@ import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -25,7 +24,6 @@ export class HomeChoicesPage implements OnInit {
   logo = '../../assets/img/reserve.jpg'
 
   constructor(
-    private authService: AuthModalService,
     private router: Router,
     private loadingCtrl: LoadingController,
     private alertCtrl: AlertController,
@@ -45,8 +43,6 @@ export class HomeChoicesPage implements OnInit {
 
   ngOnInit() {
     this.open = false;
-    debugger;
-    // this.locationService.getCurrentCoordinates(); // Pairnei tis sintetagmenes kai thn perioxi pou einai kapoios
     this.locationService.address.subscribe(perioxi => {
 
       if(perioxi) {
@@ -54,10 +50,10 @@ export class HomeChoicesPage implements OnInit {
       }
       debugger;
       
-      // this.storage.set('map_perioxi', this.perioxi);
-      // this.addre = addr;
-      // this.address = Object.keys(addr);
+      this.storage.set('map_perioxi', this.perioxi);
+
     })
+    
    
   }
 
@@ -70,7 +66,6 @@ export class HomeChoicesPage implements OnInit {
   }
 
   navigateHome(storeType: string) {
-    debugger;
     if(this.perioxi !== ErrorCodes.NO_PLACE_FOUND) {
       // if(storeType === 'clubs') {
       //   this.storage.set('storeType', StoreTypeIdEnum[storeType]);
@@ -92,7 +87,7 @@ export class HomeChoicesPage implements OnInit {
           {
             text: 'ΟΚ',
             handler: () => {
-              debugger;
+              // debugger;
               // const options: NavigationOptions = {
               //   replaceUrl: true
               // }

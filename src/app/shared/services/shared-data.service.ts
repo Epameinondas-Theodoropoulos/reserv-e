@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { NativeGeocoderResult } from "@ionic-native/native-geocoder/ngx";
-import { BehaviorSubject, Observable, of } from "rxjs";
-import { delay, map, tap } from "rxjs/operators";
+import { BehaviorSubject, EMPTY, Observable, of } from "rxjs";
+import { catchError, delay, map, tap } from "rxjs/operators";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
 import { musicFilters } from "../models/music-filters.model";
@@ -33,18 +33,6 @@ export class SharedDataService {
       return this._musicsList.asObservable();
     }
 
-    musics = [
-        {music: "Mainstream", id: 1},
-        {music: "RnB", id: 2},
-        {music: "Τσιφτετέλια", id: 3},
-        {music: "House", id: 4},
-        {music: "Λαικα", id: 5},
-        {music: "Rock/Metal", id: 6},
-        {music: "Trap", id: 7},
-        {music: "Hip Hop", id: 8},
-      ];
-  
-
     private fetchMusic(): Observable<any> {
 
         return this.appHttpClient.get(environment.endpoints.listing.musics)
@@ -59,6 +47,11 @@ export class SharedDataService {
                 })
                })
                return musicFilters;
+            }),
+            catchError(error => {
+              console.log('Error to fetch musics: ' + error);
+              debugger;
+              return EMPTY;
             })
         )
       }

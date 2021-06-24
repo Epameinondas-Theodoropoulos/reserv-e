@@ -24,6 +24,13 @@ ion-list {
         border: 2px solid #aa93c1;
     }
 
+    .discount {
+        font-size: 0.8em !important;
+        span {
+            color: var(--ion-color-success);
+        }
+    }
+
     .item-border {
         --border-width: 2px;
         --border-color: #aa93c1;

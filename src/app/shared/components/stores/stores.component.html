@@ -81,7 +81,8 @@
   <ion-card *ngFor="let store of ListingStores; let i = index" (click)="onClickStore(store)" button>
     <ion-card-header>
       <ion-thumbnail>
-        <img  [src]="getIcon(store.attachmentId)">
+        <img *ngIf="store.attachmentId !== 9" [src]="getIcon(store.attachmentId)">
+        <img *ngIf="store.attachmentId === 9" src="../../../../assets/img/rakadika/ilisia2.jpg">
       </ion-thumbnail>
       <ion-card-title> 
         <ion-text class="text"> <b>{{ store.name }} - {{store.city}}</b></ion-text>
@@ -90,8 +91,11 @@
         <ion-text class="text">{{store.stars | number:'1.1-1'}}  ({{store.starsCount}})</ion-text>
         <br>
           <ion-text class="text" >
-            <span *ngIf="store.isOpen">
+            <span *ngIf="store.isOpen && store.storeType !== 2" >
               Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα
+            </span>
+            <span *ngIf="store.isOpen && store.storeType === 2" >
+              Ελάχιστη το άτομο {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα
             </span>
             <span *ngIf="!store.isOpen" #noopen>
               Κάνε click για να δεις το πρόγραμμα και τις τιμές για να κλείσεις για τις επόμενες ημέρες.

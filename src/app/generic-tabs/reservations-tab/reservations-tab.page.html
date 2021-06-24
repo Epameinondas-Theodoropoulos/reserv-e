@@ -4,8 +4,94 @@
       Κρατήσεις
     </ion-title>
   </ion-toolbar>
+
+  <ion-segment  [(ngModel)]="selectedSegment"  mode="ios">
+    <ion-segment-button value="valid" (click)="getValidReservations()">
+      <ion-label>Έγκυρες</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="cancel" (click)="getCancelReservations()">
+      <ion-label>Ακυρομένες</ion-label>
+    </ion-segment-button>
+  </ion-segment>
 </ion-header>
 
 <ion-content>
+  <div [ngSwitch]="selectedSegment" >
+		<div *ngSwitchCase="'valid'" >
+      <ion-list *ngIf="!isLoading" >
+        <ion-item lines="full" class="text-item">
+          <ion-text>
+            Δες την παραγγελια σου και αν θελεις μπορεις να την επεξεργαστεις η να την ακυρωσεις συμφωνα με την πολιτικη του μαγαζιου που επελεξες. 
+            Μπορεις να αξιολογησεις το μαγαζι μεσα στις επομενες 30 ημερες.
+          </ion-text>
+        </ion-item>
+        
+        <ng-container *ngFor="let reservation of reservations" >
+          <ion-item class="head-item" lines="none" detail (click)="goToReservation(reservation)">
+            <ion-thumbnail slot="start">
+              <img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)">
+              <img  *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg">
+            </ion-thumbnail>
+            <ion-item-group>
+              <ion-item lines="none">
+                <ion-text class="header" slot="start"> {{reservation.storeName}} - {{reservation.address.city}} </ion-text>
+              </ion-item>
+              <ion-item lines="none">
+                <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
+                <ion-label *ngIf="reservation.storeType !== 2"> {{reservation.wishDate | date:'d/M/yy':'el'}} </ion-label>
+                <ion-label *ngIf="reservation.storeType === 2"> {{reservation.wishDate | date:'d/M/yy':'el'}}- {{reservation.wishDate | date:'HH:mm':'el'}} </ion-label> 
+              </ion-item>
+              <ion-item lines="none">
+                <ion-icon slot="start" name="people-circle-outline"></ion-icon>
+                <ion-label> Κράτηση για {{reservation.people}} </ion-label>
+              </ion-item>
+              <ion-item lines="none">
+                <ion-icon slot="start" name="cash-outline"></ion-icon>
+                <ion-label> Τιμη {{reservation.price}} </ion-label>
+              </ion-item>
+            </ion-item-group>
+          </ion-item>
+          <!-- <ion-item-divider></ion-item-divider> -->
+        </ng-container>
+
+      </ion-list>
+    </div>
+    <div *ngSwitchCase="'cancel'">
+      <ion-list *ngIf="!isCancelLoading">
+        <ion-item lines="none">
+          <ion-text>
+            Δες τις ακυρωμένες σου κρατήσεις
+          </ion-text>
+        </ion-item>
+    
+        <ng-container *ngFor="let cancelReservation of cancelReservations">
+          <ion-item class="head-item" lines="none" detail>
+            <ion-thumbnail slot="start">
+              <img [src]="getIcon(cancelReservation.companyAttachmentId)">
+            </ion-thumbnail>
+            <ion-item-group>
+              <ion-item lines="none">
+                <ion-label class="header" > {{cancelReservation.storeName}} - {{cancelReservation.address.city}} </ion-label>
+              </ion-item>
+              <ion-item lines="none">
+                <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
+                <ion-label *ngIf="cancelReservation.storeType !== 2"> {{cancelReservation.wishDate | date:'d/M/yy':'el'}} </ion-label>
+                <ion-label *ngIf="cancelReservation.storeType === 2"> {{cancelReservation.wishDate | date:'d/M/yy':'el'}} - {{cancelReservation.wishDate | date:'HH:mm':'el'}}</ion-label> 
+              </ion-item>
+              <ion-item lines="none" >
+                <ion-icon slot="start" name="people-circle-outline"></ion-icon>
+                <ion-label> Κράτηση για {{cancelReservation.people}} </ion-label>
+              </ion-item>
+              <ion-item lines="none" >
+                <ion-icon slot="start" name="cash-outline"></ion-icon>
+                <ion-label> Τιμη {{cancelReservation.price}} </ion-label>
+              </ion-item>
+            </ion-item-group>
+          </ion-item>
+          <!-- <ion-item-divider></ion-item-divider> -->
+        </ng-container>
+      </ion-list>
+    </div>
+  </div>
 
 </ion-content>

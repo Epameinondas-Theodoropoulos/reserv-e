@@ -10,10 +10,9 @@ import { Deals } from 'src/app/shared/models/deals.model';
 import { PartiesLives } from 'src/app/shared/models/parties.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
-import { AuthModalService } from 'src/app/auth-modal/auth-modal.service';
 import { StoreTabService } from '../store-tab.service';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
-import { ErrorCodes } from 'src/app/shared/models/enums.model';
+import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 
 
 @Component({
@@ -24,7 +23,6 @@ import { ErrorCodes } from 'src/app/shared/models/enums.model';
 export class StorePage implements OnInit {
 
   isLoading: boolean;
-  storeDetails: Store;
   storeListingDetails: ListingStore;
   averageRatings: number;
   diaskedasi: number;
@@ -37,7 +35,7 @@ export class StorePage implements OnInit {
     speed: 400
   };
   favouriteflag = false;
-  storeType: string;
+  storeType: StoreTypeIdEnum;
   currentHeaderHeight: number;
   findDay;
   screenInFour: number = 1;
@@ -60,7 +58,6 @@ export class StorePage implements OnInit {
   constructor(    
     private route: ActivatedRoute,
     private navCtrl: NavController,
-    private authService: AuthModalService,
     private storesService: StoresService, 
     private modalCtrl: ModalController,
     private storage: StorageService,
@@ -88,39 +85,7 @@ export class StorePage implements OnInit {
         this.storeId = paramMap.get("storeId");
   
         this.isLoading = true;
-        // debugger;
-        this.storesService.fetchStore( Number(paramMap.get("storeId"))).subscribe(storeDetails => {
-          if(storeDetails) {
-            this.storeDetails = storeDetails;
-            // this.isLoading = false;
-    
-            this.averageRatings = 0;
-            if(storeDetails.ratings) {
-              storeDetails.ratings.forEach(rating => {
-                this.diaskedasi = 0;
-                this.exipiretisi = 0;
-                this.xwros = 0;
-                rating.stars.forEach(star => {
-                  this.diaskedasi+=star.diskedasi;
-                  this.exipiretisi+=star.exipiretisi;
-                  this.xwros+=star.xwros;
-                });
-                let avgDias = this.diaskedasi/rating.stars.length;
-                let avgExi = this.exipiretisi/rating.stars.length;
-                let avgXwrs = this.xwros/rating.stars.length;
-                let avgRate = (avgDias+avgExi+avgXwrs)/3;
-                this.averageRatings+=avgRate;
-                // debugger;
-              });
-              let strRating = this.averageRatings/storeDetails.ratings.length;
-              this.storesRating = strRating;
-            } else {
-              this.storesRating = 0;
-            }
-            // debugger;
-          }
 
-        })
         
         this.storeTabService.fetchStore( Number(paramMap.get("storeId")))
         .subscribe(storeDetails => {
@@ -129,7 +94,7 @@ export class StorePage implements OnInit {
             this.isLoading = false;
             this.favouriteflag = this.storeListingDetails.isFavourite;
             this.scrolling();
-            debugger;
+            // debugger;
           }
         },
         error => {
@@ -157,26 +122,15 @@ export class StorePage implements OnInit {
         let deviceWidth = this.platform.width();
         let deviceHeight:number = this.platform.height(); 
         if(event.detail.scrollTop >= this.screenInFour) {
-          if(deviceWidth === 360 && deviceHeight === 640) {
-            this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
-          } else if(deviceWidth === 360 && deviceHeight === 700) {
-            this.renderer2.setStyle(this.header.el, 'height', 5 + 'vh');
-          } else if(deviceWidth === 384 && deviceHeight === 640) {
-            this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
-          } else if (deviceWidth === 411) {
-            this.renderer2.setStyle(this.header.el, 'height', 6 + 'vh');
-          } else if (deviceWidth === 414) {
-            this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
-          } else if (deviceWidth === 412 ){//&& deviceHeight === 732) {
-            this.renderer2.setStyle(this.header.el, 'height', 6 + 'vh');
-          }
+
+          //Set the header style per device
+            this.devicesStyles(deviceWidth, deviceHeight);
 
           if(this.header.el.offsetHeight <= this.originalHeaderHeight) {
             this.renderer2.removeStyle(this.toolbar.el, 'background-image');
             this.renderer2.removeClass(this.toolbar.el, 'toolbar-background');
             this.renderer2.setStyle(this.toolbar.el, 'background-color', 'rgb(215, 215, 255)');
             this.showTitle = true;
-            debugger;
             if(this.headerTitle) {
               this.renderer2.setStyle(this.headerTitle.el, 'opacity', '1');
             }
@@ -185,7 +139,11 @@ export class StorePage implements OnInit {
           this.showTitle = false;
           // this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
           this.renderer2.removeStyle(this.toolbar.el, 'background-color');
-          this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
+          if(this.storeListingDetails.bannerId === 10) {
+            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+          } else {
+            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
+          }
           this.renderer2.addClass(this.toolbar.el, 'toolbar-background');
           this.renderer2.removeStyle(this.header.el, 'height');
 
@@ -194,12 +152,35 @@ export class StorePage implements OnInit {
     })
   }
 
+  private devicesStyles(deviceWidth: number, deviceHeight: number) {
+    if(deviceWidth === 360 && deviceHeight === 640) {
+      this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
+    } else if(deviceWidth === 360 && deviceHeight === 700) {
+      this.renderer2.setStyle(this.header.el, 'height', 5 + 'vh');
+    } else if(deviceWidth === 384 && deviceHeight === 640) {
+      this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
+    } else if(deviceWidth === 393) {
+      this.renderer2.setStyle(this.header.el, 'height', 7.1 + 'vh');
+    } else if (deviceWidth === 411) {
+      this.renderer2.setStyle(this.header.el, 'height', 6 + 'vh');
+    } else if (deviceWidth === 414) {
+      this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
+    } else if (deviceWidth === 412 ){//&& deviceHeight === 732) {
+      this.renderer2.setStyle(this.header.el, 'height', 6 + 'vh');
+    }
+  }
+
   logScrollEnd(event) {
     //slot="fixed"
   }
 
   scrolling() {
-    this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ this.getIcon(this.storeListingDetails.bannerId)+")");
+    if(this.storeListingDetails.bannerId === 10) {
+      this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+    } else {
+      this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ this.getIcon(this.storeListingDetails.bannerId)+")");
+    }
+    
     this.originalHeaderHeight = this.header.el.offsetHeight;
     this.content.getScrollElement().then(elem => {
       if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
@@ -215,7 +196,7 @@ export class StorePage implements OnInit {
     let deviceWidth = window.screen.width;
     let deviceHeight = window.screen.height;
     let devicePixelAspectRation = window.devicePixelRatio;
-
+    this.menuCtrl.enable(true, 'm1');
   }
 
 
@@ -229,7 +210,6 @@ export class StorePage implements OnInit {
   favourite() {
     console.log('Favourite')
     this.storeTabService.setFavouriteStore(this.storeListingDetails.id, this.favouriteflag).subscribe(favourite => {
-      debugger;
       this.favouriteflag = !this.favouriteflag;
     },
     error => {
@@ -266,6 +246,7 @@ export class StorePage implements OnInit {
         deals: deals,
         eventName: eventName,
         hasEvent: hasEvent,
+        storeType: this.storeType,
         findDay: this.findDay
       },
       cssClass: 'store-deal-modal'
@@ -277,12 +258,12 @@ export class StorePage implements OnInit {
   reservationNow() {
 
     let animations: NavigationOptions = {
-     animation: enter_leavingAnimation
+     animation: enter_leavingAnimation,
+     relativeTo: this.route
     }
 
-    this.storage.set('storeDetails', this.storeListingDetails);
-
-    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step2'], animations);
+    // this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step2'], animations);
+    this.navCtrl.navigateForward(['store-step2'], animations);
   }
 
   checkDay(scheduleDay) {

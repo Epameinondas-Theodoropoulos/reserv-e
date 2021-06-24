@@ -13,10 +13,6 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { StoreStep2Service } from './store-step2.service';
 
-
-import { LOCALE_ID } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { AppModule } from 'src/app/app.module';
 import { FocusHideDirective } from './test.directive';
 
 @NgModule({

@@ -1,0 +1,182 @@
+.toolbar-background {
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+@media only screen and (min-width: 360px) and(min-height: 640px)  {
+    #header {
+           height: 20vh;
+       
+   }
+}
+
+@media only screen and (min-width: 360px) and (min-height: 700px)  {
+    #header {
+           height: 18vh;
+       
+   }
+}
+
+@media only screen and (min-width: 384px) and (min-height: 640px)  {
+    #header {
+           height: 20vh;
+       
+   }
+}
+
+@media only screen and (min-width: 411px)  {
+    #header {
+           height: 21vh;
+       
+   }
+}
+
+@media only screen and (min-width: 414px)  {
+     #header {
+            height: 22vh;
+        
+    }
+}
+
+ion-toolbar {
+    --background: none; //gia na doulepsei i eikona
+    height: 100%; //android
+    --min-height: 100%; //ios
+}
+
+ion-list {
+    padding-left: 14px;
+    padding-right: 14px;
+
+    ion-item {
+        margin-top: 10px;
+        --min-height: 0;
+    }
+    
+    .group {
+        display: flex;
+        flex-direction: column;
+        ion-item {
+            text-align: center;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .group-item1 {
+            ion-label {
+                margin-bottom: 0;
+                margin-top: 0;
+            }
+        }
+
+        .group-item2 {
+            ion-label {
+                margin-top: 0;
+            }
+        }
+       
+    }
+    .group-margin {
+        margin-top: 10px;
+    }
+
+
+
+    .discount {
+        font-size: 0.4em !important;
+        span {
+            color: var(--ion-color-success);
+        }
+    }
+}
+
+.label {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.reservation-text {
+    font-size: 1.1em;
+    flex-basis: 50%;
+}
+
+.name {
+    margin-top: 0 !important;
+}
+
+ion-thumbnail {
+    --border-radius: 50%;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+// .native::part(native) {
+//     padding-left: 0;
+// }
+
+.native {
+    --padding-start: 0;
+    --inner-padding-end: 0;
+}
+
+.map {
+    --detail-icon-font-size: 2.8em;
+    --border-width: 2px;
+    --border-color: #aa93c1;
+    --ripple-color: rgb(233, 215, 250);
+    margin-top: 10px;
+    font-size: 0.8em;
+    .map-text {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        font-size: 0.7em;
+        width: 80%;
+    }
+    .map-icon {
+        font-size: 3.08em;
+        margin-inline-end: 12px;
+    }
+}
+
+ion-grid{
+    ion-row{
+        font-size: 0.7em;
+        border-bottom: 1px solid rgb(104, 104, 104);
+    }
+}
+
+.border-class {
+    border: 2px solid #aa93c1;
+}
+
+.deactivate-rating {
+    border: 2px solid #aa93c18e;
+    color: rgba(0, 0, 0, 0.37);
+    ion-note {
+        color: rgba(0, 0, 0, 0.37);
+    }
+}
+
+.rating {
+    div {
+        display: flex;
+        flex-direction: column;
+        ion-text, ion-note {
+            font-size: 0.9em;
+        }
+        
+    }
+
+    ion-icon {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+
+ion-footer {
+    ion-button {
+        width: 100%;
+    }
+}

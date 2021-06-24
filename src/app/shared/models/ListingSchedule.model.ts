@@ -11,6 +11,8 @@ export interface ListingSchedule {
     musics: Music[];
     hasEvent: boolean;
     isOpen: boolean;
+    hoursfrom?: Date; //den mas endiafroun ta ms
+    hoursto?: Date;
 }
 
 /*

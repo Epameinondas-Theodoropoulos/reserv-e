@@ -4,15 +4,17 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
+import { DetailsPageRoutingModule } from './details-routing.module';
 
-// import { AuthModalPage } from './auth-modal.page';
+import { DetailsPage } from './details.page';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
+    DetailsPageRoutingModule
   ],
-  // declarations: [AuthModalPage]
+  declarations: [DetailsPage]
 })
-export class AuthModalPageModule {}
+export class DetailsPageModule {}

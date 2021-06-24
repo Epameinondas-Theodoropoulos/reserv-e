@@ -8,7 +8,6 @@ import {
 import { Observable, throwError } from 'rxjs';
 import { switchMap, take } from 'rxjs/operators';
 import { ErrorCodes } from '../shared/models/enums.model';
-// import { AuthModalService } from './auth-modal.service';
 import { environment } from 'src/environments/environment';
 import { AuthService } from './auth.service';
 

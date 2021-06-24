@@ -71,10 +71,16 @@ export class LocationService {
         // let addr = this.pretifyAddress(res[0]);
 
             return this.getPerioxi(res[0])
-            .subscribe((perioxi: string) => {
+            .subscribe({
+              next: (perioxi: string) => {
                 debugger;
                 this._address.next(perioxi);
-            });
+              },
+              error: (error) => {
+                console.log(error)
+              }
+            }
+            );
         }).catch((error: any) => {
             alert('Error getting location 2'+ JSON.stringify(error));
         debugger;
@@ -233,6 +239,7 @@ export class LocationService {
 
 
     getPerioxi(position?: NativeGeocoderResult) {
+      /***Desktop***/
       let temp = {
         "postalCode": 13123,
         "latitude": 38.042057199999995,
@@ -240,7 +247,14 @@ export class LocationService {
         "countryCode": "GR",
         "locality": "Ilion"
       }
-      return this.appHttpClient.post(environment.endpoints.listing.areas, temp)
+      // const geocoder = {
+      //   "postalCode": position.postalCode,
+      //   "latitude": position.latitude,
+      //   "longitude": position.longitude,
+      //   "countryCode": position.countryCode,
+      //   "locality": position.locality
+      // }
+      return this.appHttpClient.post(environment.endpoints.listing.areas, temp) //epistrefei me to kinito tis poleis, apla den epistrefei ta swsta dedomena gia Athina
       .pipe(
         tap((cities: any) => {
           debugger;
@@ -248,8 +262,8 @@ export class LocationService {
             this.storage.set('perioxesList', cities.cities);
           }
         }),
-        switchMap((cities: any) => {
-           debugger;
+        map((cities: any) => {
+          //  debugger;
           if(cities) { //to vazeis (false) an theleis na elenxeis ti ginetai an den vriskei perioxi
             return cities.currentCity;
           } 

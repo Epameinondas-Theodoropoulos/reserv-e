@@ -1,15 +1,16 @@
-<!-- <ion-header  mode="md" >
-  <ion-toolbar color="primary">
-    <ion-title>Επεξεργασία Κράτησης</ion-title>
+<ion-header  mode="md" >
+  <ion-toolbar color="primary" class="ion-text-center">
+    <ion-title>Καλή Διασκέδαση</ion-title>
   </ion-toolbar>
-</ion-header> -->
+</ion-header>
 
 <ion-content>
 
-  <ion-grid>
+  <ion-grid *ngIf="!loading">
     <ion-row class="title">
       <ion-col size="12" class="ion-text-center">
-        <ion-text>Ας παρτάρτουμε</ion-text>
+        <ion-text *ngIf="preReservationDetails.storeType !== 2">Ας παρτάρτουμε</ion-text>
+        <ion-text *ngIf="preReservationDetails.storeType === 2">Ας ξεσαλώσουμε</ion-text>
       </ion-col>
     </ion-row>
 
@@ -21,8 +22,19 @@
 
     <ion-row class="" *ngIf="!loading">
       <ion-col size="12" class="ion-text-center">
-        <ion-text>Το {{preReservationDetails.name}} Club σας ευχαριστει για την κρατηση σας:</ion-text>
-        <ion-text>{{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και μέγιστη ώρα προσέλευσης 12:30</ion-text>
+        <ion-text *ngIf="preReservationDetails.storeType !== 2">Το {{preReservationDetails.name}} Club σας ευχαριστει για την κρατηση σας:</ion-text>
+        <br *ngIf="preReservationDetails.storeType !== 2">
+        <ion-text *ngIf="preReservationDetails.storeType !== 2" class="reservation-text">{{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και μέγιστη ώρα προσέλευσης 12:30</ion-text>
+        <ion-text *ngIf="preReservationDetails.storeType === 2">Το Ρακάδικο <b>{{preReservationDetails.name}}</b> σας ευχαριστει για την κρατηση σας:</ion-text>
+        <br *ngIf="preReservationDetails.storeType === 2">
+        <ion-text *ngIf="preReservationDetails.storeType === 2" class="reservation-text">
+          {{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και ώρα προσέλευσης {{ preReservationDetails.rakadikaTime.hours }}:{{ preReservationDetails.rakadikaTime.minutes }}
+        </ion-text>
+        
+        <ion-note *ngIf="preReservationDetails.storeType === 2">
+          Το μαγαζί θα κρατήσει το τραπέζι σας μέχρι και 30 λεπτά από την ώρα που έχετε δηλώσει. Αν δεν έχει εμφανιστεί κάποιος
+          θα το παραχωρήσει.
+        </ion-note>
       </ion-col>
     </ion-row>
 
@@ -30,7 +42,7 @@
       <ion-col size="12" class="ion-text-center">
         <ion-text>
           Δεν χρειαζεται να επικοινωνησετε με το μαγαζι για κατι αλλο. Τα εχουμε ολα διευθετησει για εσας και για οποιαδηποτε αλλαγη αν χρειαστει να γινει θα ενημερωθειτε τηλεφωνικως αμεσας απο εμας. 
-
+          <br>
           Ελπιζουμε να εχετε μια πανεμορφη βραδια
         </ion-text>
       </ion-col>
@@ -46,7 +58,7 @@
 
     <ion-row>
       <ion-col size="12" class="ion-text-center">
-        <ion-button expand="full" (click)="goHome()">
+        <ion-button expand="full" (click)="scheduleCalendarEvent()">
           Προσθήκη στο ημερολόγιο
         </ion-button>
       </ion-col>
@@ -54,7 +66,7 @@
 
     <ion-row>
       <ion-col size="12" class="ion-text-center">
-        <ion-button expand="full" (click)="goHome()">
+        <ion-button expand="full" (click)="sharedReservation()">
           Κοινοποίησε την κράτηση σου
         </ion-button>
       </ion-col>
