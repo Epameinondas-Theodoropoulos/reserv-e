@@ -16,7 +16,7 @@ import { ConfirmationService } from './confirmation.service';
 })
 export class ConfirmationPage implements OnInit {
 
-  reservation: Reservation;
+  reservation;
   isLoading: boolean;
   storeId: string;
   constructor(
@@ -30,7 +30,8 @@ export class ConfirmationPage implements OnInit {
       this.menuCtrl.enable(false, 'm1');
     this.route.paramMap.subscribe(paramMap => {
       if (!paramMap.has("storeId")) {
-        this.navCtrl.navigateBack("/listing");
+        const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
+        this.navCtrl.navigateBack('/'+baseUrl+"reservations-tab");
         return;
       }
       this.storeId = paramMap.get("storeId");
@@ -50,7 +51,8 @@ export class ConfirmationPage implements OnInit {
               animation: enter_leavingAnimation,
               animationDirection: 'forward'
             }
-            this.navCtrl.navigateRoot(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'final'], options);
+            const url = this.router.url.replace('confirmation', 'final')
+            this.navCtrl.navigateRoot([url], options);
         },
         error => {
           debugger;
@@ -69,7 +71,6 @@ export class ConfirmationPage implements OnInit {
           }
         })
       } else {
-        // this.navCtrl.navigateBack(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3']);
         this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'));
       }
     });

@@ -36,16 +36,20 @@
   
       <ion-item *ngIf="storeType !== 2" class="counters bottom-line">
         <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
-        <ion-label>Μπουκάλια</ion-label>
+        <ion-label >Μπουκάλια</ion-label>
         <div class="counter" slot="end">
-          <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusBottle')">
+          <!-- <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusBottle')" >
             <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
           </ion-button>
+          -->
+          <ion-label >{{bottlesNum}}</ion-label>
   
-          <ion-label>{{bottlesNum}}</ion-label>
-  
-          <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusBottle')">
+          <!-- <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusBottle')">
             <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
+          </ion-button> -->
+
+          <ion-button color="dark" shape="round" fill="clear" disabled="true">
+            <ion-icon slot="icon-only" name="add-circle-outline" [ngStyle]="{'color': 'transparent'} "></ion-icon>
           </ion-button>
   
         </div>

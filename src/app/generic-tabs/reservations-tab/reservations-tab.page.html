@@ -6,10 +6,10 @@
   </ion-toolbar>
 
   <ion-segment  [(ngModel)]="selectedSegment"  mode="ios">
-    <ion-segment-button value="valid" (click)="getValidReservations()">
+    <ion-segment-button value="valid" (click)="getAllReservations()">
       <ion-label>Έγκυρες</ion-label>
     </ion-segment-button>
-    <ion-segment-button value="cancel" (click)="getCancelReservations()">
+    <ion-segment-button value="cancel" (click)="getAllReservations()">
       <ion-label>Ακυρομένες</ion-label>
     </ion-segment-button>
   </ion-segment>
@@ -65,7 +65,7 @@
         </ion-item>
     
         <ng-container *ngFor="let cancelReservation of cancelReservations">
-          <ion-item class="head-item" lines="none" detail>
+          <ion-item class="head-item" lines="none" detail (click)="goToReservation(cancelReservation)">
             <ion-thumbnail slot="start">
               <img [src]="getIcon(cancelReservation.companyAttachmentId)">
             </ion-thumbnail>

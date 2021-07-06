@@ -37,48 +37,85 @@ export class ReservationsTabPage implements OnInit {
   }
 
   ionViewWillEnter() {
-    this.getValidReservations();
+    this.getAllReservations();
+    
   }
 
-  getValidReservations() {
+  // getValidReservations() {
+  //   this.isLoading = true;
+  //   this.loadingCtrl
+  //   .create({ keyboardClose: true })
+  //   .then(loadingel => {
+  //     loadingel.present();
+  //     this.reservationsService.getReservations().subscribe((reservations: any) => {
+  //       console.log(reservations)
+  //       debugger;
+  //       this.reservations = reservations;
+  //       this.isLoading = false;
+  //       this.isCancelLoading = true;
+  //       this.cancelReservations = null;
+  //       this.loadingCtrl.dismiss();
+  //     })
+  //   },
+  //   error => {
+  //     debugger;
+  //   })
+  // }
+
+  // getCancelReservations() {
+  //   this.isCancelLoading = true;
+  //   this.loadingCtrl
+  //   .create({ keyboardClose: true })
+  //   .then(loadingel => {
+  //     loadingel.present();
+  //     this.reservationsService.getCanceledReservations().subscribe((cancelReservations: any) => {
+  //       console.log(cancelReservations)
+  //       debugger;
+  //       this.cancelReservations = cancelReservations
+  //       this.isCancelLoading = false;
+  //       this.isLoading = true;
+  //       this.reservations = null;
+  //       this.loadingCtrl.dismiss();
+  //     },
+  //     error => {
+  //       debugger;
+  //     })
+  //   })
+  // }
+
+  getAllReservations() {
     this.isLoading = true;
     this.loadingCtrl
     .create({ keyboardClose: true })
     .then(loadingel => {
       loadingel.present();
-      this.reservationsService.getReservations().subscribe((reservations: any) => {
+      let getValidReservations = this.reservationsService.getReservations();
+      let getCancelReservations = this.reservationsService.getCanceledReservations();
+      const allReservations = forkJoin({
+        getValidReservations, 
+        getCancelReservations
+      }).subscribe(reservations => {
         console.log(reservations)
         debugger;
-        this.reservations = reservations;
+        if(reservations.getValidReservations) {
+          this.reservations = reservations.getValidReservations;
+        }
+        
+        if(reservations.getCancelReservations) {
+          this.cancelReservations = reservations.getCancelReservations;
+        }
+        
         this.isLoading = false;
-        this.isCancelLoading = true;
-        this.cancelReservations = null;
-        this.loadingCtrl.dismiss();
-      })
-    },
-    error => {
-      debugger;
-    })
-  }
+        // this.isCancelLoading = true;
+        // this.cancelReservations = null;
 
-  getCancelReservations() {
-    this.isCancelLoading = true;
-    this.loadingCtrl
-    .create({ keyboardClose: true })
-    .then(loadingel => {
-      loadingel.present();
-      this.reservationsService.getCanceledReservations().subscribe((cancelReservations: any) => {
-        console.log(cancelReservations)
-        debugger;
-        this.cancelReservations = cancelReservations
-        this.isCancelLoading = false;
-        this.isLoading = true;
-        this.reservations = null;
+
         this.loadingCtrl.dismiss();
       },
       error => {
         debugger;
       })
+
     })
   }
 
@@ -87,15 +124,22 @@ export class ReservationsTabPage implements OnInit {
   }
 
   goToReservation(reservation: Reservations) {
-    let animations: NavigationOptions = {
-      animation: enter_leavingAnimation,
-      state: {
-        reservation
+    if(reservation) {
+      const reservationDetail = {
+        reservation: reservation,
+        selectedSegment: this.selectedSegment
       }
-     }
-    debugger;
-    const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
-    this.navCtrl.navigateForward(['/', baseUrl, 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);
+      this.storage.set('reservationDetail', reservationDetail).then(() => {
+        let animations: NavigationOptions = {
+          animation: enter_leavingAnimation,
+         }
+        debugger;
+        const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
+        this.navCtrl.navigateForward(['/', baseUrl, 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);
+      })
+ 
+    }
+
   }
 
 

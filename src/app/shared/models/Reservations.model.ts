@@ -21,6 +21,6 @@ export class Reservations {
     price: number;
     people: number;
     comment: string;
-    
+    // dayNumber: number //--> Sunday = 0, etc
     
 }

@@ -29,13 +29,7 @@ export class ConfirmationService {
                 if(!userId) {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
-
-                // let res:HttpResponse<any> = new HttpResponse({status: 200, statusText: 'ola OK'})
-                // let ev: HttpEvent<any> = res
-                // return  of(ev).pipe(
-                //     delay(3000)
-                // );
-                return this.appHttpClient.post(environment.endpoints.store.reservation, reservation);
+                return this.appHttpClient.put(environment.endpoints.store.reservation, reservation); //edit reservation
             })
         )
     }

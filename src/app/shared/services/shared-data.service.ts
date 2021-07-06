@@ -49,7 +49,7 @@ export class SharedDataService {
                return musicFilters;
             }),
             catchError(error => {
-              console.log('Error to fetch musics: ' + error);
+              // console.log('Error to fetch musics: ' + error);
               debugger;
               return EMPTY;
             })

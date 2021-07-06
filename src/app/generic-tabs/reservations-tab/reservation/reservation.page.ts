@@ -8,6 +8,7 @@ import { StoresService } from 'src/app/shared/services/stores.service';
 import { ReservationsService } from '../reservations.service';
 import { LoadingController, NavController } from '@ionic/angular';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { Review } from 'src/app/shared/models/Review.model';
 
 @Component({
   selector: 'app-reservation',
@@ -22,6 +23,11 @@ export class ReservationPage implements OnInit {
   timeDiff: number;
   wishDate: Date;
   @ViewChild("toolbar") toolbar;
+  review;
+  reviewss: Review
+  existing: boolean;
+  detailsAverage: number;
+  selectedSegment: string;
   
   constructor(
     private router: Router,
@@ -31,29 +37,52 @@ export class ReservationPage implements OnInit {
     private errorService: ErrorService,
     private navCtrl: NavController,
     private activatedRoute: ActivatedRoute,
-    private storage: StorageService
+    private storage: StorageService,
   ) { }
 
   ngOnInit() {
     this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.isLoading = true;
-    
-    if (this.router.getCurrentNavigation().extras.state) {
+    this.existing = false;
+
+    this.storage.get('reservationDetail').then(reservationDetail => {
+      if(!reservationDetail) {
+        this.navCtrl.navigateBack('/'+this.baseUrl+"reservations-tab");
+        this.storage.remove('reservationDetail')
+        return;
+      }
+      this.selectedSegment = reservationDetail.selectedSegment;
       let dat = new Date(Date.now());
-      const currentNavigation = this.router.getCurrentNavigation();
-      this.reservation = currentNavigation.extras.state.reservation;
+      this.reservation = reservationDetail.reservation;
       this.wishDate = new Date(this.reservation.wishDate);
       let test = new Date('2021-06-20')
 
       console.log(dat)
       let diff: any = dat.getTime() - this.wishDate.getTime() ;
       this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
+      this.detailsAverage = 0;
 
+      //Checks if you have already add review for this reservation
+      this.reservationsService.checkForExistingReview(this.reservation.id).subscribe(review => {
+        if(review) {
+          this.review = review;
+          this.existing = true;
+          debugger;
+          this.review.detail.forEach(de => {
+            this.detailsAverage += de.stars
+          })
+          this.detailsAverage = this.detailsAverage/this.review.detail.length;
+          
+        }
+        this.isLoading = false;
+      },
+      error => {
+        this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εμφάνιση της κριτική σας')
+      })
+      
+      
+    })
 
-
-      this.isLoading = false;
-      debugger;
-    }
   }
 
   ionViewWillEnter() {
@@ -71,38 +100,15 @@ export class ReservationPage implements OnInit {
   editReservation() {
     let animations: NavigationOptions;
     this.storage.set('reservationId', this.reservation.id).then(() => {
-      // if(this.router.url.includes('listing')) {
-      //   console.log(this.activatedRoute.children)
-      //   // this.activatedRoute.parent.url.subscribe(resp => {
-      //   //   console.log(resp)
-      //   //   debugger;
-      //   // })
-      //   this.activatedRoute.root.url.subscribe(resp => {
-      //     console.log(resp)
-      //     debugger;
-      //   })
-        
-      //   animations = {
-      //     animation: enter_leavingAnimation,
-      //     fragment: 'reservation-page-listing',
-      //     relativeTo: this.activatedRoute
-      //    }
-      //    this.navCtrl.navigateBack(['/', 'listing', 'tabs', 'stores-tab', 'store', this.reservation.companyId , 'store-step2'], animations);
-      // }
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation,
-        // fragment: this.router.url.includes('listing') ? 'reservation-page-listing' : 'reservation-page-home',
-        relativeTo: this.activatedRoute
+        // relativeTo: this.activatedRoute,
        }
        
        debugger;
-
-      // this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.reservation.companyId , 'store-step2'], animations);
-      // this.navCtrl.navigateForward('listing/tabs/stores-tab/store/' + this.reservation.companyId + '/store-step2', animations);
+      const baseUrl = this.router.url
       // this.navCtrl.navigateForward(['../../../../../../stores-tab/store/1/store-step2'], animations); //douleuei
-      this.navCtrl.navigateForward(['editStore/'+ this.reservation.companyId +'/store-step2'], animations); 
-      // this.router.navigate(['../../../../../../stores-tab/store/1'], {relativeTo: this.activatedRoute})
-      // this.router.navigateByUrl([])
+      this.navCtrl.navigateForward([baseUrl+'/editStore/'+ this.reservation.companyId +'/store-step2'], animations); 
     })
 
   }
@@ -117,10 +123,51 @@ export class ReservationPage implements OnInit {
   }
 
   goRatings() {
+    debugger;
     // mono otan exoyn perasei 6 ores apo thn wra kratisis
     if(this.timeDiff > 6) {
-      
+      this.storage.set('reviewed-store-details',
+       { 
+         storeName: this.reservation.storeName,
+         companyId: this.reservation.companyId,
+         reservationId: this.reservation.id
+
+       }
+       )
+      .then(resp => {
+        let animations: NavigationOptions = {
+          animation: enter_leavingAnimation,
+         }
+         const baseUrl = this.router.url
+        this.navCtrl.navigateForward([baseUrl+'/review'], animations)
+        debugger;
+      })
     }
+  }
+
+  back() {
+    this.storage.remove('reservationDetail');
+  }
+
+  disableCancel() {
+    if(this.reservation) {
+      let currentDate = new Date(Date.now());
+
+      //test gia na doume se sxesi me tin hmera pou einai to event an to tsekarei swsta
+      // new Date(this.wishDate.getTime())//
+      // currentDate.setHours(21);
+      // currentDate.setMinutes(31);
+      // currentDate.setSeconds(0);
+      let endDate = new Date(this.wishDate.getTime());
+      endDate.setHours(21);
+      endDate.setMinutes(0);
+      endDate.setSeconds(0);
+  
+      let check = currentDate > endDate;
+      // debugger;
+      return check;
+    }
+
   }
 
 }

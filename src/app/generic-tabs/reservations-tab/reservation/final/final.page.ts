@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { IonDatetime, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
+import { IonDatetime, LoadingController, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
 import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -20,19 +20,23 @@ export class FinalPage implements OnInit, OnDestroy {
   preReservationDetails: ReservationDetails;
   loading: boolean;
   platformSub$: Subscription;
+  theEnd: boolean = true;
 
   constructor(
     private storage: StorageService,
     private navCtrl: NavController,
     private calendar: Calendar,
     private platform: Platform,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private router: Router,
+    private loadingCtrl: LoadingController
   )  {
     this.menuCtrl.enable(false, 'm1');
   }
 
   ngOnInit() {
     this.loading = true;
+    this.theEnd = true;
     this.storage.get('preReservationDetails').then(preReservationDetails => {
       this.preReservationDetails = preReservationDetails;
       this.loading = false;
@@ -44,11 +48,41 @@ export class FinalPage implements OnInit, OnDestroy {
     });
   }
 
-  goHome() {
+  async presentLoading() {
+    const loading = await this.loadingCtrl.create({
+      duration: 3000
+    });
+    await loading.present();
+    this.theEnd = false;
     const options: NavigationOptions = {
       animationDirection: 'forward'
     }
-    this.navCtrl.navigateRoot('home', options);
+    const baseUrl = this.router.url.includes('/home/') ? 'listing' : 'home';
+    if(baseUrl === 'listing') {
+      this.navCtrl.navigateRoot('/listing', options).then(resp => {
+        this.navCtrl.navigateRoot('/home', options).then(resp => {
+          this.loadingCtrl.dismiss();
+        }) //problima sthn metafrasi sto home. me ayton ton tropo fainetai gia ligo na kanei swsti metavasia. Ligo bakalistiko
+      })
+    } else {
+      this.navCtrl.navigateRoot('/home', options);
+    }
+
+  }
+
+  goHome() {
+
+    this.presentLoading();
+    // const options: NavigationOptions = {
+    //   animationDirection: 'forward'
+    // }
+    // const baseUrl = this.router.url.includes('/home/') ? 'listing' : 'home';
+    // this.navCtrl.navigateRoot('/listing', options).then(resp => {
+    //   this.navCtrl.navigateRoot('/home', options); //problem προβλημα με την μεταβαση οταν ειναι στο home
+    //   debugger;
+    //   this.loadingCtrl.dismiss();
+    // })
+    
   }
 
   // iOS specifics

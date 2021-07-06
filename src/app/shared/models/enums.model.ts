@@ -31,3 +31,9 @@ export enum DetailsText {
     CANCELATION_AND_CHANGE = 'Ακύρωση/Αλλαγή Κράτησης',
     RULES_OF_STORE = 'Όροι μαγαζιού'
 }
+
+export enum DetailType {
+    entairainment = 1,
+    service = 2,
+    place = 3
+}

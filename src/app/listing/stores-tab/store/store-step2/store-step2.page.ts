@@ -225,15 +225,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     //   this.isLoading = false;
     // });
 
-    this.route.fragment.subscribe(fragment => {
-      console.log(fragment)
-      this.fragment = fragment;
-      this.storage.get('reservationId').then(reservationId => {
-        this.reservationId = reservationId;
-      })
-      debugger;
-    })
-
     this.route.paramMap.subscribe({
       next: (paramMap) => {
 
@@ -668,6 +659,11 @@ getDiscounts() {
   }
 
   plusClick(plusName: string) {
+    //prepei otan pataei to plus na vlepei diathesimotita kai an den yparxei 
+    // tote na tou gkrizarei thn antistoixi imera
+    //episis gia ta rakadika tha prepei na epistrefei to megisto arithmo atomwn poy mporei na valei kathe fora
+    // gia ta club epishs ton megisto arithmo atomwn. 
+    // den prepei na einai  καρφvτα
     //people number is restricted to 5 times the person per bottles
     if(plusName === Counters.PlusPeople) {
       if(this.storeWithTimesSchedule && this.peopleNum < 5*this.storeWithTimesSchedule.person) {

@@ -45,9 +45,12 @@ ion-toolbar {
     --min-height: 100%; //ios
 }
 
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
 ion-list {
-    padding-left: 14px;
-    padding-right: 14px;
 
     ion-item {
         margin-top: 10px;
@@ -179,4 +182,65 @@ ion-footer {
     ion-button {
         width: 100%;
     }
+}
+
+ion-card-header {
+    .header-item{
+        margin-top: 0;
+        --inner-padding-start: 0;
+        --inner-padding-end: 0;
+        --padding-start: 0;
+
+        ion-icon {
+            display: inline-block;
+            font-size: 0.7em;
+            margin: 0;
+            margin-bottom: 0.3vh;
+        }
+
+        .text-rating {
+            margin-left: 5px;
+            display: inline-block;
+            font-size: 0.8em;
+        }
+
+        .date-1 {
+            font-size: 0.7em;
+            margin-inline-end: 5px;
+        }
+
+        .date-2 {
+            font-size: 0.7em;
+            margin-inline-end: 0;
+        }
+    }
+
+    .comment-item {
+        font-size: 0.7em;
+        --border-width: 2px;
+        --border-color: #aa93c1;
+    }
+}
+
+.ratingColor {
+    color: #ffC977;
+}
+
+ion-card-content {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 0;
+}
+
+ion-chip {
+    font-size: 0.6em;
+    height: 3vh;
+    ion-text {
+        margin-left: 5px;
+    }
+}
+
+.canceled {
+    color: red;
+    font-weight: bold;
 }

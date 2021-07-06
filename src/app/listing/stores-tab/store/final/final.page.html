@@ -15,8 +15,12 @@
     </ion-row>
 
     <ion-row>
-      <ion-col size="12" class="ion-text-center funny-img">
+      <ion-col *ngIf="preReservationDetails.storeType !== 2" size="12" class="ion-text-center funny-img">
         <ion-img src="../../../../../assets/img/balloons.png" ></ion-img>
+      </ion-col>
+
+      <ion-col *ngIf="preReservationDetails.storeType === 2"size="12" class="ion-text-center funny-img">
+        <ion-img src="../../../../../assets/img/rakadika/meat.png" ></ion-img>
       </ion-col>
     </ion-row>
 

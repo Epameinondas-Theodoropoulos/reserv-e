@@ -249,9 +249,11 @@ export class StoreStep3Page implements OnInit {
         reservation
       }
     }
-    this.reservationForm.reset();
+    
    
-    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'confirmation'], animations);
+    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'confirmation'], animations).then(() => {
+      this.reservationForm.reset();
+    })
 
   }
 

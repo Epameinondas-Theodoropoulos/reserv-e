@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { CanLoad, Route, UrlSegment, Router, ActivatedRoute } from '@angular/router';
 import { ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { Observable, of } from 'rxjs';
-import { take, tap, switchMap } from 'rxjs/operators';
+import { EMPTY, Observable, of } from 'rxjs';
+import { take, tap, switchMap, catchError } from 'rxjs/operators';
 import { enter_leavingAnimation } from '../shared/animation';
 import { StorageService } from '../shared/services/storage.service';
 import { AuthService } from './auth.service';
@@ -76,7 +76,11 @@ export class AuthGuardOld implements CanLoad {
                 
             }
           })
-        );
+        ),
+        catchError(err => {
+          debugger;
+          return EMPTY;
+        })
       }
 
       return obs.toPromise();

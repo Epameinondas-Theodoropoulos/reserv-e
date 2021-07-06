@@ -83,7 +83,7 @@ export class LocationService {
             );
         }).catch((error: any) => {
             alert('Error getting location 2'+ JSON.stringify(error));
-        debugger;
+        // debugger;
         });
     }
 
@@ -257,7 +257,7 @@ export class LocationService {
       return this.appHttpClient.post(environment.endpoints.listing.areas, temp) //epistrefei me to kinito tis poleis, apla den epistrefei ta swsta dedomena gia Athina
       .pipe(
         tap((cities: any) => {
-          debugger;
+          // debugger;
           if(cities) {
             this.storage.set('perioxesList', cities.cities);
           }

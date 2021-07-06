@@ -84,8 +84,9 @@ export class StoreStep3Page implements OnInit {
         .then(loadingel => {
           debugger;
           loadingel.present();
+          const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
           if (!paramMap.has("storeId")) {
-            this.navCtrl.navigateBack("/reservations-tab");
+            this.navCtrl.navigateBack('/'+baseUrl+"reservations-tab");
             return;
           }
   
@@ -235,7 +236,7 @@ export class StoreStep3Page implements OnInit {
       return;
     }
     let formValue = this.reservationForm.value;
-    const reservation: Reservation = {
+    const reservation = {
       fullname: formValue.fullname,
       phone: formValue.phone,
       couponcode: formValue.couponcode,
@@ -247,6 +248,7 @@ export class StoreStep3Page implements OnInit {
       price: parseInt(formValue.price),
       people: parseInt(formValue.people),
       comment: formValue.comment,
+      id: this.reservationId
     }
     debugger;
     let animations: NavigationOptions = {
@@ -257,7 +259,8 @@ export class StoreStep3Page implements OnInit {
     }
     this.reservationForm.reset();
    
-    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'confirmation'], animations);
+    const url = this.router.url.replace('store-step3', 'confirmation')
+    this.navCtrl.navigateForward([url], animations);
 
   }
 

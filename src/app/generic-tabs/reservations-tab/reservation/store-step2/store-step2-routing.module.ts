@@ -8,6 +8,11 @@ const routes: Routes = [
     path: '',
     component: StoreStep2Page,
     
+  },
+  {
+    path: '**',
+    redirectTo: 'reservations-tab',
+    pathMatch: 'full'
   }
 ];
 

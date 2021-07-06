@@ -33,8 +33,11 @@ export const environment = {
       favourite: 'favourite',
       reservation: 'reservation',
       Reservation: 'Reservation',
-      cancelReservation: 'cancelReservation',
-      pointsConfiguration: 'pointsConfiguration'
+      cancelReservation: 'reservation/cancelled',
+      pointsConfiguration: 'pointsConfiguration',
+      existingReview: 'existingReview',
+      userreview: 'Userreview',
+      appreviewtype: 'appreviewtype'
     }
   }
 };

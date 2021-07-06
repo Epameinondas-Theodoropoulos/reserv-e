@@ -20,7 +20,7 @@ export class ConnectionService {
         // watch network for a disconnection
         let disconnectSubscription = this.network.onDisconnect().subscribe(() => {
             console.log('network was disconnected :-(');
-            debugger;
+            // debugger;
             this._connectivity.next(false);
         });
     }
@@ -29,7 +29,7 @@ export class ConnectionService {
         // watch network for a connection
         let connectSubscription = this.network.onConnect().subscribe(() => {
             console.log('network connected!');
-            debugger;
+            // debugger;
             if (this.network.type === 'wifi') {
                 console.log('we got a wifi connection, woohoo!');
             }

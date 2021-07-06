@@ -6,6 +6,7 @@ import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes } from "src/app/shared/models/enums.model";
 import { Reservation } from "src/app/shared/models/Reservation.model";
 import { Reservations } from "src/app/shared/models/Reservations.model";
+import { Review } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
@@ -18,8 +19,11 @@ export class ReservationsService {
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
         private errorService: ErrorService
-    ){}
+    ){
+        this.d1.setHours(23,30)
+    }
 
+    d1 = new Date('2021-06-28')
 
     reservationsMock: Reservations[] = [
         {
@@ -41,7 +45,7 @@ export class ReservationsService {
             quantity: 2,
             storeName: 'Mylos-1',
             storeType: 1,
-            wishDate: new Date('2021-06-30'),
+            wishDate: this.d1,
             companyAttachmentId: 1,
             companyBannerId: 1
             
@@ -138,7 +142,7 @@ export class ReservationsService {
             quantity: 2,
             storeName: 'Mylos-1 - Canceled',
             storeType: 1,
-            wishDate: new Date('2021-06-30'),
+            wishDate: new Date('2021-06-28T23:30:00'),
             companyAttachmentId: 1,
             companyBannerId: 1
             
@@ -293,5 +297,53 @@ export class ReservationsService {
                 return this.appHttpClient.put(environment.endpoints.store.reservation, request);
             })
         )
+    }
+
+    existingReview: boolean = false //Math.floor(Math.random() * 11) > 5 ? true : false; 
+
+    review = {
+        header: {
+            comment: 'hahahahahahahahahahah.....as poume oti perasame kala.',
+            companyid: 1,
+            reservationid: 1
+        }, 
+        detail: [
+            {
+                stars: 5,
+                type: 1
+            },
+            {
+                stars: 5,
+                type: 2
+            },
+            {
+                stars: 5,
+                type: 3
+            },
+        ],
+        reviewDate: new Date()
+    }
+
+    checkForExistingReview(reservationId: number): Observable<Review> {
+        // return this.authService.userId
+        // .pipe(
+        //     take(1),
+        //     switchMap((userId: number) => {
+                
+        //         if(!userId) {
+        //             return throwError(ErrorCodes.UNAUTHORIZED_USER);
+        //         }   
+
+        //         const request = {
+        //             reservationId: reservationId
+        //         }
+
+        //         return this.appHttpClient.put(environment.endpoints.store.existingReview, request);
+        //     })
+        // )
+        if(this.existingReview) {
+            return of(this.review).pipe(delay(400))
+        } 
+        return of(null).pipe(delay(400));
     }
 }

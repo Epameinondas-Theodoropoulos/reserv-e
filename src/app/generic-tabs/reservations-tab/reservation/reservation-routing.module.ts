@@ -34,6 +34,10 @@ const routes: Routes = [
     loadChildren: () => import('./final/final.module').then( m => m.FinalPageModule)
   },
   {
+    path: 'review',
+    loadChildren: () => import('./review/review.module').then( m => m.ReviewPageModule)
+  },
+  {
     path: '**',
     redirectTo: 'reservations-tab',
     pathMatch: 'full'

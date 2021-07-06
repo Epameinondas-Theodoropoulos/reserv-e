@@ -1,10 +1,10 @@
-<ion-header  mode="md" >
+<ion-header  mode="md" *ngIf="theEnd">
   <ion-toolbar color="primary" class="ion-text-center">
     <ion-title>Καλή Διασκέδαση</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content *ngIf="theEnd">
 
   <ion-grid *ngIf="!loading">
     <ion-row class="title">

@@ -2,7 +2,7 @@
   <ion-toolbar #toolbar id="toolbar" class="toolbar-background" >
     <ion-title>  </ion-title>
     <ion-buttons  slot="start" mode="md">
-      <ion-back-button [defaultHref]="'/'+ baseUrl + '/tabs/reservations-tab'" mode="md" ></ion-back-button>
+      <ion-back-button [defaultHref]="'/'+ baseUrl + '/tabs/reservations-tab'" mode="md" (click)="back()" ></ion-back-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -121,7 +121,7 @@
       </ion-grid>
     </ion-item>
 
-    <ion-item class="rating" [ngClass]="timeDiff > 6 ? 'border-class' : 'deactivate-rating'" button detail (click)="goRatings()">
+    <ion-item *ngIf="!existing && selectedSegment === 'valid'" class="rating" [ngClass]="timeDiff > 6 ? 'border-class' : 'deactivate-rating'" button detail (click)="goRatings()">
       <ion-icon slot="start" name="star" class="icon"></ion-icon> 
       <div>
         <ion-text >Η γνώμη σου μετράει</ion-text>
@@ -130,16 +130,55 @@
 
     </ion-item> 
 
+    <ion-item *ngIf="selectedSegment === 'cancel'" >
+      <ion-label class="ion-text-center canceled">
+        ΑΚΥΡΩΜΕΝΗ
+      </ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="existing && selectedSegment === 'valid'" >
+      <ion-card>
+        <ion-card-header>
+          <ion-item class="header-item">
+            <!-- <ion-card-title slot="start">{{review.reviewDate | date: 'd/M/yy':'el'}}</ion-card-title> -->
+            <ion-label slot="start" class="date-1">
+              Ημ. αξιολόγησης:
+            </ion-label>
+            <ion-text slot="start" class="date-2">{{review.reviewDate | date: 'd/M/yy':'el'}}</ion-text>
+            <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
+            <ion-text class="text-rating" slot="end" ><b class="ratingColor">{{detailsAverage | number:'1.1-1'}}</b></ion-text>
+          </ion-item>
+
+          <ion-item class="comment-item">
+            <ion-text >
+              {{review.header.comment}}
+            </ion-text>
+          </ion-item>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-chip color="tertiary" *ngFor="let detail of review.detail">
+            <ion-label *ngIf="detail.type === 1">Διασκέδαση</ion-label>
+            <ion-label *ngIf="detail.type === 2">Εξυπηρέτηση</ion-label>
+            <ion-label *ngIf="detail.type === 3">Χώρος</ion-label>
+            <ion-text>
+                {{detail.stars}}
+            </ion-text>
+          </ion-chip>
+        </ion-card-content>
+      </ion-card>
+    </ion-item>
+
   </ion-list>
   <br>
 
 </ion-content>
 
-<ion-footer>
+<ion-footer *ngIf="selectedSegment === 'valid'">
   <ion-grid>
     <ion-row>
       <ion-col size="6">
-        <ion-button (click)="cancelReservation()" fill="outline" >
+        <ion-button (click)="cancelReservation()" fill="outline" [disabled]="disableCancel()" >
           Ακύρωση Κράτησης
         </ion-button>
       </ion-col>

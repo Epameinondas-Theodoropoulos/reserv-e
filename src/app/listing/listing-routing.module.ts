@@ -38,6 +38,7 @@ const routes: Routes = [
       {
         path: '**',
         redirectTo: 'tabs/stores-tab',
+        pathMatch: 'full'
       }
     ]
   },

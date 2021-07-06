@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Η Αξιολόγηση σου</ion-title>
+    <ion-buttons  slot="start" mode="md">
+      <ion-back-button [defaultHref]="'/'+ baseUrl + '/tabs/reservations-tab'" mode="md" (click)="back()" ></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list lines="none" *ngIf="!loading">
+
+    <ion-label class="header"> {{storeName}} </ion-label>
+
+    <ion-item-group *ngFor="let details of detailsType" class="stars-counters general">
+
+      <ion-item class="top-line">
+        <ion-label >{{details.name}}</ion-label>
+      </ion-item>
+
+      <ion-item class="bottom-line" >
+        <app-rating class="bottom-item"  (ratingChange)="ratingChange($event, details.code)"></app-rating>
+      </ion-item>
+
+    </ion-item-group>
+
+    <ion-item class="area general">
+      <ion-textarea #area rows="5" placeholder="Γράψε κάποιο σχόλιο">
+      </ion-textarea>
+    </ion-item>
+
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-button expand="full" class="review-button" (click)="sendReview()" [disabled]="check()" > 
+    Συνέχεια C
+  </ion-button>
+
+</ion-footer>

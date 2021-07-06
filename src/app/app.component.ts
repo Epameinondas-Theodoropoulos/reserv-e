@@ -63,7 +63,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('perioxesList');
     this.storage.remove('redirection');
     // this.storage.remove('storeType'); //prosorina sxolio gia na mhn mpainovgainoyme
-    // this.storage.remove('preReservationDetails'); // to idio
+    this.storage.remove('preReservationDetails');
+    this.storage.remove('storeDetails');
     this.storage.set('auth-page', false);
 
     this.connectivity = true;
@@ -111,11 +112,11 @@ export class AppComponent implements OnInit, OnDestroy {
         this.openNativeSettings.open('wifi')
         .then(wifiOpen => {
           console.log('WifiOpened: ', wifiOpen)
-          debugger;
+          // debugger;
         })
         .catch(wifiError => {
           console.log('Wifierror: ', wifiError)
-          debugger;
+          // debugger;
         })
       }
 
