@@ -4,7 +4,7 @@ import { BehaviorSubject, EMPTY, Observable, of } from "rxjs";
 import { catchError, delay, map, tap } from "rxjs/operators";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
-import { musicFilters } from "../models/music-filters.model";
+import { MusicFilters } from "../models/music-filters.model";
 import { Music } from "../models/Music.model";
 import { LocationService } from "./location.service";
 
@@ -13,7 +13,7 @@ export class SharedDataService {
 
 
 
-    private _musicsList = new BehaviorSubject<musicFilters[]>([]);
+    private _musicsList = new BehaviorSubject<MusicFilters[]>([]);
 
     constructor(
         private appHttpClient: ApplicationHttpClient,
@@ -38,7 +38,7 @@ export class SharedDataService {
         return this.appHttpClient.get(environment.endpoints.listing.musics)
         .pipe(
             map((musics: Music[]) => {
-               let musicFilters: musicFilters [] = [];
+               let musicFilters: MusicFilters [] = [];
                musics.forEach(music => {
                 musicFilters.push({
                   music: music.name,

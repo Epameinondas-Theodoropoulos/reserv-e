@@ -1,0 +1,115 @@
+<ion-header  mode="md" >
+  <ion-toolbar  color="primary">
+    <ion-buttons  slot="start" mode="md">
+			<ion-back-button  mode="md" (click)="back()"></ion-back-button>
+		</ion-buttons>
+    <ion-title *ngIf="!isLoading"> {{deal.storeName}} </ion-title>
+    <ion-title slot="end" *ngIf="!isLoading">
+      Deal {{deal.findDay.value}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list lines="none" *ngIf="!isLoading">
+
+    <ion-item class="list-items">
+      
+      <ion-button slot="start" color="dark" shape="round" fill="clear" >
+        <ion-icon  name="chevron-back-outline"></ion-icon>
+      </ion-button>
+      <div class="date ion-text-center" >
+        {{deal.date | date:'d/MMM/yy':'el' }} 
+      </div>
+      <ion-button slot="end" color="dark" shape="round" fill="clear" >
+        <ion-icon  name="chevron-forward-outline"></ion-icon>
+      </ion-button>
+      
+    </ion-item>
+
+    <ion-item class="list-items">
+
+      <ion-card >
+        <ion-card-header>
+          <ion-card-title> {{deal.deal.description}} </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content >
+          <ion-chip *ngIf="deal.storeType === 2">
+            Μέγιστα άτομα: {{dealQuantity*deal.deal.maxPeople}} / {{deal.deal.price}}€
+          </ion-chip>
+
+          <ion-chip *ngIf="deal.storeType !== 2">
+            Μέγιστα άτομα: {{dealQuantity*deal.deal.maxPeople}} 
+          </ion-chip>
+          <ion-chip *ngIf="deal.storeType !== 2">
+            Τιμή: {{dealQuantity*deal.deal.price}}€
+          </ion-chip>
+
+        </ion-card-content>
+      </ion-card>
+
+    </ion-item>
+
+    <ion-item-group class="group-counters list-items">
+      <ion-item class="counters top-line" [ngClass]="deal.storeType === 2 ? 'single-bottom' : ''"> 
+        <ion-icon slot="start" name="people-circle"></ion-icon>
+        <ion-label>Άτομα</ion-label>
+        <div class="counter" slot="end">
+          <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
+            <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
+          </ion-button>
+          
+          <ion-label>{{peopleNum}}</ion-label>
+  
+          <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
+            <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
+          </ion-button>
+          
+        </div>
+      </ion-item>
+  
+      <ion-item *ngIf="deal.storeType !== 2" class="counters bottom-line">
+        <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
+        <ion-label >Μπουκάλια</ion-label>
+        <div class="counter" slot="end">
+          
+          <ion-label >{{bottlesNum}}</ion-label>
+
+          <ion-button color="dark" shape="round" fill="clear" disabled="true">
+            <ion-icon slot="icon-only" name="add-circle-outline" [ngStyle]="{'color': 'transparent'} "></ion-icon>
+          </ion-button>
+  
+        </div>
+      </ion-item>
+    </ion-item-group>
+
+    <ion-item class="list-items">
+      <ion-title>Ποσότητα Προσφοράς</ion-title>
+    </ion-item>
+
+    <ion-item class="list-items">
+      <div class="deal-quantity">
+        <ion-button color="dark" shape="round" fill="clear" (click)="minusQuantity()" >
+          <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
+        </ion-button>
+        
+        <ion-label>{{dealQuantity}}</ion-label>
+  
+        <ion-button color="dark" shape="round" fill="clear" (click)="plusQuantity()">
+          <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
+        </ion-button>
+      </div>
+
+    </ion-item>
+
+    <ion-item class="list-items">
+      <ion-note>
+        <ion-note>
+          Σημειωση: Καθε φορα που προσθετεις στην ποσοτητα αυξανονται αναλογα και τα μπουκαλια και ο μεγιστος αριθμος ατομων που μπορεις να βαλεις
+        </ion-note>
+      </ion-note>
+    </ion-item>
+
+  </ion-list>
+</ion-content>

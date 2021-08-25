@@ -17,12 +17,15 @@ import { Schedule } from 'src/app/shared/models/schedule.model';
 import { scheduled } from 'rxjs';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { ListingReq } from 'src/app/shared/models/listingReq.model';
-import { classificationEnum, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ClassificationEnum, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { DatePipe } from '@angular/common'
 import { StoreTabService } from './store-tab.service';
 import {OverlayEventDetail} from '@ionic/core'; 
-import { musicFilters } from "src/app/shared/models/music-filters.model";
+import { MusicFilters } from "src/app/shared/models/music-filters.model";
 import { RecentReservations } from 'src/app/shared/models/RecentReservations.model';
+import { FiltersData } from 'src/app/shared/models/FiltersData.model';
+
+
 @Component({
   selector: 'app-stores-tab',
   templateUrl: 'stores-tab.page.html',
@@ -395,7 +398,7 @@ export class StoresTabPage implements OnInit {
   }
 
   filterProcessing(filterData) {
-    const data = filterData.data;
+    const data: FiltersData = filterData.data;
     this.storeLoading = true;
     if(data && data.numOfFilters > 0) {
 
@@ -419,18 +422,18 @@ export class StoresTabPage implements OnInit {
       });
     }
 
-    if(data.classification.value !== classificationEnum.default) {
+    if(data.classification.value !== ClassificationEnum.default) {
       this.filtersNames.push({label: 'classification', filter: data.classification.label});
     } else {
       this.classifiStores = [];
     }
 
-    const hasDeals = data.optionsFilters.filters.find(filter => filter === 'Deals');
-    const hasParties = data.optionsFilters.filters.find(filter => filter === 'Parties');
+    const hasDeals = data.optionsFilters.filters.find(filter => filter === 'Deals') ? true : false;
+    const hasParties = data.optionsFilters.filters.find(filter => filter === 'Parties') ? true : false;
     const musicIds = data.musicFilters.map(musicFilter => musicFilter.id); //περιμενω να μου πουν τι θα γινει με αυτο 
     const sortBy = data.classification.value;
     this.currentDay = day !== null ? day : this.currentDay;
-    // debugger;
+    debugger;
     return this.storeTabService.getFilteredListing(this.currentDate, this.currentDay, this.storeType, hasDeals, hasParties, musicIds, sortBy).toPromise();
       
       // if( data.musicFilters.length > 0) {
@@ -591,9 +594,9 @@ export class StoresTabPage implements OnInit {
           }
 
         } else if(label === 'classification') {
-            filtersData[label] = {value: classificationEnum.default, label: 'Προκαθορισμενο'}
+            filtersData[label] = {value: ClassificationEnum.default, label: 'Προκαθορισμενο'}
         } else {
-          let musicFilters: musicFilters[] = filtersData[label];
+          let musicFilters: MusicFilters[] = filtersData[label];
           let item = musicFilters.find(musicFilter => musicFilter.music === filter.filter);
           const index = musicFilters.indexOf(item);
           filtersData[label].splice(index,1);

@@ -37,7 +37,9 @@ export const environment = {
       pointsConfiguration: 'pointsConfiguration',
       existingReview: 'existingReview',
       userreview: 'Userreview',
-      appreviewtype: 'appreviewtype'
+      appreviewtype: 'appreviewtype',
+      availability: 'company/availability',
+      availabilityAll: 'company/availability/all'
     }
   }
 };

@@ -169,7 +169,6 @@ get userIsAuthneticated() {
     return this.appHttpClient.post(environment.endpoints.auth.login, request)
     .pipe(
       map((userData: any) => {
-        debugger;
         let userMappedData: AuthResponseData = {
           id: userData.id,
           email: userData.email,
@@ -203,7 +202,6 @@ get userIsAuthneticated() {
       .post(environment.endpoints.auth.register, request )
       .pipe(
         map((userData: any) => {
-          debugger;
           let userMappedData: AuthResponseData = {
             id: userData.id,
             email: userData.email,

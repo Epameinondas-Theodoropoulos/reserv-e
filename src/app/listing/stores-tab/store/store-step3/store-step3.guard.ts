@@ -31,6 +31,7 @@ import { StorageService } from "src/app/shared/services/storage.service";
         .pipe(
           take(1),
           switchMap(isAuthneticated => {
+            debugger;
             if(!isAuthneticated)
             {
               return this.authService.autoLogin();

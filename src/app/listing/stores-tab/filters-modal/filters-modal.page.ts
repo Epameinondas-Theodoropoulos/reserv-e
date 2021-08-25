@@ -1,8 +1,9 @@
 import { Component, EventEmitter, OnInit, Output, } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { filter } from 'rxjs/operators';
-import { classificationEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { musicFilters } from 'src/app/shared/models/music-filters.model';
+import { Classification } from 'src/app/shared/models/Classification.model';
+import { ClassificationEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { MusicFilters } from 'src/app/shared/models/music-filters.model';
 import { SharedDataService } from 'src/app/shared/services/shared-data.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
@@ -17,10 +18,10 @@ export class FiltersModalPage implements OnInit {
 
   selectedSegment: string = 'music';
   checked: boolean = false;
-  musicFilters: musicFilters[] = [];
+  musicFilters: MusicFilters[] = [];
   loadMusic: boolean;
 
-  musics: musicFilters[];
+  musics: MusicFilters[];
   //  = [
   //   {music: "Mainstream", isChecked: false, id: 1},
   //   {music: "RnB", isChecked: false, id: 2},
@@ -42,13 +43,13 @@ export class FiltersModalPage implements OnInit {
 
   days: Days[] = [];
 
-  classificationValues = [
-    {value: classificationEnum.default , label: 'Προκαθορισμενο'},
-    {value: classificationEnum.minimum, label: 'Ελαχιστη'},
-    {value: classificationEnum.distance, label: 'Αποσταση'},
-    {value: classificationEnum.rating, label: 'Βαθμολογια'},
+  classificationValues: Classification[] = [
+    {value: ClassificationEnum.default , label: 'Προκαθορισμενο'},
+    {value: ClassificationEnum.minimum, label: 'Ελαχιστη'},
+    {value: ClassificationEnum.distance, label: 'Αποσταση'},
+    {value: ClassificationEnum.rating, label: 'Βαθμολογια'},
   ]
-  classificationValue: any;
+  classificationValue: Classification;
   resetFlag: boolean = false;
   storeType: StoreTypeIdEnum
 
@@ -63,7 +64,7 @@ export class FiltersModalPage implements OnInit {
   ngOnInit() {
     this.musics = [];
     this.sharedDataService.musicsListObs.subscribe(musicsList => {
-      debugger;
+      // debugger;
       if(musicsList) {
         this.musics = musicsList;
       }
@@ -90,7 +91,7 @@ export class FiltersModalPage implements OnInit {
       debugger;
       if(filtersData) {
         this.optionsFilters = filtersData.optionsFilters.filters;
-        this.musicFilters = filtersData.musicFilters as musicFilters[];
+        this.musicFilters = filtersData.musicFilters as MusicFilters[];
 
         this.musicFilters.forEach(musicFilter => {
           let music = this.musics.find(music => music.id === musicFilter.id);
@@ -118,7 +119,7 @@ export class FiltersModalPage implements OnInit {
     });
   }
 
-  changeMusicFilters(music: musicFilters) {
+  changeMusicFilters(music: MusicFilters) {
     if(music.isChecked) {
       const index = this.musicFilters.indexOf(music);
       if(index === -1) {
@@ -165,7 +166,7 @@ export class FiltersModalPage implements OnInit {
       this.resetFlag = false;
       this.modalCtrl.dismiss();
     } else {
-      let classtificationNumber = this.classificationValue.value === classificationEnum.default ? 0 : 1;
+      let classtificationNumber = this.classificationValue.value === ClassificationEnum.default ? 0 : 1;
       let dayNumber = this.radioDaySelection === null ? 0 : 1;
       let numOfFilters = this.musicFilters.length + this.optionsFilters.length + dayNumber + classtificationNumber ;
       if(numOfFilters > 0) {
@@ -207,7 +208,7 @@ export class FiltersModalPage implements OnInit {
     if(this.optionsFilters.length > 0 || 
       this.musicFilters.length > 0 || 
       this.radioDaySelection !== null ||
-      !(this.classificationValue.value === classificationEnum.default)) {
+      !(this.classificationValue.value === ClassificationEnum.default)) {
         
         return false;
       }
@@ -219,7 +220,7 @@ export class FiltersModalPage implements OnInit {
     .then((filtersData) => {
       let data = {};
       if(filtersData) {
-        let classtificationNumber = filtersData.classification.value === classificationEnum.default ? 0 : 1;
+        let classtificationNumber = filtersData.classification.value === ClassificationEnum.default ? 0 : 1;
         let dayNumber = filtersData.optionsFilters.daySelection === null ? 0 : 1;
         let numOfFilters = filtersData.musicFilters.length + filtersData.optionsFilters.filters.length + dayNumber +classtificationNumber;
         data = {

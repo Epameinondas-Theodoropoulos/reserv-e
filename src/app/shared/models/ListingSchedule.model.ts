@@ -1,3 +1,4 @@
+import { DayTimes } from "./DayTimes.model";
 import { Deals } from "./deals.model";
 import { Music } from "./Music.model";
 
@@ -13,6 +14,7 @@ export interface ListingSchedule {
     isOpen: boolean;
     hoursfrom?: Date; //den mas endiafroun ta ms
     hoursto?: Date;
+    daytimes: DayTimes[];
 }
 
 /*

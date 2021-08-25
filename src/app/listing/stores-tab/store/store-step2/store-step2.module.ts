@@ -11,9 +11,9 @@ import { StoreStep2Page } from './store-step2.page';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
-import { StoreStep2Service } from './store-step2.service';
 
 import { FocusHideDirective } from './test.directive';
+import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 
 @NgModule({
   imports: [

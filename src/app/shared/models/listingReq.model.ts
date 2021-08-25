@@ -1,4 +1,4 @@
-import { classificationEnum, StoreTypeIdEnum } from "./enums.model";
+import { ClassificationEnum, StoreTypeIdEnum } from "./enums.model";
 
 
 export interface ListingReq {
@@ -10,7 +10,7 @@ export interface ListingReq {
     subAreasIds?: number[];
     hasDeals?: boolean;
     hasParties?: boolean;
-    sortBy?: classificationEnum;
+    sortBy?: ClassificationEnum;
     musicIds?: number[];
     searchText?: string;
 }

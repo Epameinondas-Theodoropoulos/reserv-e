@@ -115,7 +115,6 @@ ionViewDidEnter() {
   }
 
   authenticate() {
-    debugger;
     this.isLoading = true;
     
     //diourgei Ena controller programmatistika
@@ -138,6 +137,9 @@ ionViewDidEnter() {
           this.storage.get('redirection').then((redirection: {page: string, url: string}) => {
             if(redirection && redirection.page === 'step2') {
               this.navCtrl.navigateForward(redirection.url+'/store-step2');
+              this.storage.remove('redirection');
+            } else if (redirection && redirection.page === 'step-deals') {
+              this.navCtrl.navigateForward(redirection.url+'/store-step-deals');
               this.storage.remove('redirection');
             } else if(redirection && redirection.page === 'favourite') {
               this.navCtrl.navigateForward(redirection.url);

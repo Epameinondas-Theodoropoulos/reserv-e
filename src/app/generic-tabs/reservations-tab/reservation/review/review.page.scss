@@ -38,6 +38,10 @@ app-rating {
         border-right: 2px solid #aa93c1;
     }
 
+    .top-line::part(native){
+        flex-direction: column;
+    }
+
     .bottom-item {
         margin-bottom: 10px;
     }

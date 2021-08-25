@@ -45,6 +45,7 @@ export class ReservationPage implements OnInit {
     this.isLoading = true;
     this.existing = false;
 
+    
     this.storage.get('reservationDetail').then(reservationDetail => {
       if(!reservationDetail) {
         this.navCtrl.navigateBack('/'+this.baseUrl+"reservations-tab");
@@ -54,6 +55,17 @@ export class ReservationPage implements OnInit {
       this.selectedSegment = reservationDetail.selectedSegment;
       let dat = new Date(Date.now());
       this.reservation = reservationDetail.reservation;
+
+      ////anamoni/////
+
+      // this.reservationsService.getReservationById(this.reservation.id).subscribe((reservation: any) => {
+      //   debugger;
+      //   this.reservation = reservation
+      // })
+
+      ////anamoni/////
+
+
       this.wishDate = new Date(this.reservation.wishDate);
       let test = new Date('2021-06-20')
 

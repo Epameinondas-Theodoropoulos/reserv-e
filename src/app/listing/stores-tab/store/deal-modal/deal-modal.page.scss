@@ -26,7 +26,6 @@ ion-header {
                 ion-card-content {
                     height: 55%;
                     display: flex;
-                    justify-content: space-between;
                     // padding-bottom: 0;
                     ion-chip {
                         font-size: 0.8em;
@@ -43,4 +42,12 @@ ion-header {
         }
     }
 
+}
+
+.isOpened {
+    justify-content: space-between;
+}
+
+.notOpened {
+    justify-content: center;
 }

@@ -38,9 +38,8 @@ import RRule from 'rrule';
 import { ViewPeriod } from 'calendar-utils';
 import { GetMonthViewArgs, MonthView, MonthViewDay } from 'calendar-utils';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { Deals } from 'src/app/shared/models/deals.model';
-import { StoreStep2Service } from './store-step2.service';
 import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { Counters, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
@@ -54,6 +53,7 @@ import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.mod
 import { DealModalPage } from 'src/app/listing/stores-tab/store/deal-modal/deal-modal.page';
 import { StoreTabService } from 'src/app/listing/stores-tab/store-tab.service';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
+import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 
 const colors: any = {
   red: {
@@ -152,9 +152,16 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   fragment: string;
   reservationId: number;
   activeDay: Date;
+  availability: boolean;
+  monthViewDays: MonthViewDay[] = [];
+  previousReservationDay: MonthViewDay<any>;
+  plus_minus_clicked: boolean = false;
+  scheduleDays: Days[]
+  customPickerOptions;
+  refresh: Subject<any> = new Subject();
   
   @ViewChild('datetimePicker') private pickerDate: IonDatetime;
-  customPickerOptions;
+ 
 
   clubsImages: string[] = [
     '../../../../assets/img/clubs/1.jpg',
@@ -442,14 +449,8 @@ getDiscounts() {
 }
 
   beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
-    this.storeStep2Service.getPeriodFromAdmin().subscribe(duration => {
-      this.duration = duration;
-      // if(duration === 'month') {
-      //   renderEvent.period. addMonths(this.viewDate, 1);
-      // }
+      this.duration = this.storeStep2Service.DURATION;
       if(!this.viewPeriod ) {
-        console.log(this.duration)
-        // debugger;
         this.viewPeriod = renderEvent.period;
         this.calendarEvents = [];
   
@@ -548,20 +549,51 @@ getDiscounts() {
   
   
       renderEvent.body.forEach((day) => {
-        const dayOfMonth = day.date.getDay();
-        let openDay = scheduleDays.find(day => day.id === dayOfMonth);
-        if(openDay) {
-          day.inMonth = true;
+        day.date.setHours(6); //mou to gyrizei to back-end me autin tin wra kai to ebala kai egw
+        if (!this.plus_minus_clicked) {
+          const dayOfMonth = day.date.getDay();
+          const openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
+          const dateFrom: Date = new Date(Date.now());
+
+          if(openDay && ( dateFrom.getTime() <= day.date.getTime() || 
+          (
+            dateFrom.getUTCDate() === day.date.getUTCDate() && 
+            dateFrom.getUTCMonth() + 1 === day.date.getUTCMonth() + 1 && 
+            dateFrom.getUTCFullYear() === day.date.getUTCFullYear()
+          ) )) {
+            day.inMonth = true;
+          } else {
+            day.inMonth = false;
+          }
+          if(this.monthViewDays.length < renderEvent.body.length) {
+            day.cssClass = undefined;
+            this.monthViewDays.push(day);
+          }
         } else {
-          day.inMonth = false;
+          let cDate = day.date;
+          let cMonth = cDate.getUTCMonth() + 1;
+          let cDay = cDate.getUTCDate();
+          let cYear = cDate.getUTCFullYear();
+          
+          this.monthViewDays.forEach(monthDay => {
+            if(cDate.getUTCDate() === monthDay.date.getUTCDate()) { 
+              let nDate = monthDay.date;
+              let nMonth = nDate.getUTCMonth() + 1;
+              let nDay = nDate.getUTCDate();
+              let nYear = nDate.getUTCFullYear();
+
+              //pass the new inMonth (can you select it or not) and the css class for selected day
+              if(nMonth === cMonth && nDay === cDay && nYear === cYear) {
+                day.inMonth = monthDay.inMonth;
+                day.cssClass = monthDay.cssClass; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
+              }
+              
+            }
+
+            
+          });
         }
-  
       });
-    })
-
-
-
-    
   }
 
   minusClick(minusName: string) {
@@ -573,9 +605,12 @@ getDiscounts() {
         } else {
           this.peopleNum--;
         }
+
+        this.chechAvailability('minus');
         
         if(this.storeWithTimesSchedule && (this.peopleNum % this.storeWithTimesSchedule.person === 0)) {
-
+          const tempBottleNum = Math.floor(this.peopleNum/this.storeWithTimesSchedule.person);
+          this.bottlesNum = tempBottleNum === 0 ? 1 : tempBottleNum;
         }
       }
     } else {
@@ -593,8 +628,6 @@ getDiscounts() {
         }
       }
     }
-  //diathesimotita kathe fora pou afairei 
-
   }
 
   plusClick(plusName: string) {
@@ -602,7 +635,10 @@ getDiscounts() {
     if(plusName === Counters.PlusPeople) {
       if(this.storeWithTimesSchedule && this.peopleNum < 5*this.storeWithTimesSchedule.person) {
         this.peopleNum++;
-              // if is 1 person more that the capcity then take the right amount of bottles for this number
+
+        this.chechAvailability('plus');
+
+        // if is 1 person more that the capcity then take the right amount of bottles for this number
         if(this.storeWithTimesSchedule && (this.peopleNum % this.storeWithTimesSchedule.person === 1)) {
           this.bottlesNum = Math.ceil(this.peopleNum/this.storeWithTimesSchedule.person);
         }
@@ -618,16 +654,98 @@ getDiscounts() {
   //diathesimotita kathe fora pou prosthetei 
   }
 
+  chechAvailability(from: string) {
+    const dateFrom: Date = new Date(Date.now());
+    const dateTo: Date = addWeeks(endOfWeek(dateFrom) , 3.6);
+    this.storeStep2Service.fetchPeopleAvailability(Number(this.storeId), dateFrom, dateTo, this.peopleNum).subscribe(availabilityDays => {
+      debugger;
+      this.monthViewDays.forEach(monthViewDay => {
+          let mDate = monthViewDay.date;
+          let mMonth = mDate.getUTCMonth() + 1;
+          let mDay = mDate.getUTCDate();
+          let mYear = mDate.getUTCFullYear();
+          let tfind = availabilityDays.find(availabilityDay => {
+            if(mDate.getUTCDate() === availabilityDay.date.getUTCDate()) {
+              let aDate = availabilityDay.date;
+              let aMonth = aDate.getUTCMonth() + 1;
+              let aDay = aDate.getUTCDate();
+              let aYear = aDate.getUTCFullYear();
+              if(mMonth === aMonth && mDay === aDay && mYear === aYear) {
+                return true;
+              }
+              return false;
+            }
+          });
+         
+          const dayOfMonth = monthViewDay.date.getDay();
+          let openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
+          if(tfind) {
+            let num = from === 'plus' ? 27 : 3;
+            if(openDay && mDay !== num) {
+              monthViewDay.inMonth = tfind.availability;
+            } else {
+              monthViewDay.inMonth = false;
+            }
+          } else {
+            monthViewDay.inMonth = false;
+          }
+          return monthViewDay;
+      });
+
+      this.plus_minus_clicked = true;
+
+      if(this.previousReservationDay && this.previousReservationDay.date !== this.reservationDay.date) {
+        let index = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.previousReservationDay.date.getTime());
+        debugger;
+        this.monthViewDays[index].cssClass = undefined;
+      }
+      this.previousReservationDay = this.reservationDay;
+
+      if(this.reservationDay) {
+          //refresh the selected reservation day
+          this.reservationDay = this.monthViewDays.find(monthviewDay =>{
+            const pDate = monthviewDay.date;
+            const pMonth = pDate.getUTCMonth() + 1;
+            const pDay = pDate.getUTCDate();
+            const pYear = pDate.getUTCFullYear();
+
+            const rDate = this.reservationDay.date;
+            const rMonth = rDate.getUTCMonth() + 1;
+            const rDay = rDate.getUTCDate();
+            const rYear = rDate.getUTCFullYear();
+
+          if(rMonth === pMonth && rDay === pDay && rYear === pYear) {
+              monthviewDay.cssClass = monthviewDay.inMonth ? 'monthTest3' : undefined; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
+              return true;
+            }
+            return false;
+          });
+      }
+
+      this.refresh.next();
+
+      debugger;
+
+
+      // if(!availability) {
+        // this.storeStep2Service.availabilityToast();
+      // }
+    });
+  }
+
   selectedDay(selected) {
     console.log(selected.sourceEvent.currentTarget.classList)
     
     if(selected.day.inMonth) {
       this.reservationDay = selected.day;
       debugger;
+      if(this.previousReservationDay) {
+        this.previousReservationDay.cssClass = undefined;
+      }
       // set the target's day border and background because is selected
-      this.previousFocusTarget?.classList.remove('monthTest3')
-      selected.sourceEvent.currentTarget.classList.add('monthTest3')
-      this.previousFocusTarget = selected.sourceEvent.currentTarget
+      this.reservationDay.cssClass = 'monthTest3';
+      // this.previousReservationDay = this.reservationDay;
+      debugger;
 
       //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma 
       this.storeWithTimesSchedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
@@ -639,16 +757,21 @@ getDiscounts() {
           
         }
         if(this.peopleNum === 0) {
-           this.peopleNum = 1;
+          //  this.peopleNum = 1;
+          this.plusClick(Counters.PlusPeople);
         } else {
           if((this.bottlesNum*this.storeWithTimesSchedule.person) < this.peopleNum) {
             this.bottlesNum = Math.ceil(this.peopleNum/this.storeWithTimesSchedule.person);
           }
+          this.chechAvailability('select');
         }
       } else if (this.storeType === StoreTypeIdEnum.rakadika) {
 
         if(this.peopleNum === 0) {
-          this.peopleNum = 1;
+          // this.peopleNum = 1;
+          this.plusClick(Counters.PlusPeople);
+        } else {
+          this.chechAvailability('select2');
         }
 
         //Take the first possible time for reservation for this rakomeladiko

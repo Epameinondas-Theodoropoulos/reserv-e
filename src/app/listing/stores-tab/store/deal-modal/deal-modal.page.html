@@ -20,7 +20,7 @@
             <ion-card-title> {{deal.description}} </ion-card-title>
           </ion-card-header>
           
-          <ion-card-content>
+          <ion-card-content [ngClass]="open === true ? 'isOpened' : 'notOpened'">
             <ion-chip *ngIf="storeType === 2">
               Μέγιστα άτομα: {{deal.maxPeople}} / {{deal.price}}€
             </ion-chip>
@@ -28,7 +28,7 @@
               Μέγιστα άτομα: {{deal.maxPeople}} τιμή {{deal.price}}€
             </ion-chip>
 
-            <ion-button shape="round" (click)="goReservation()" > Το θέλω </ion-button>
+            <ion-button *ngIf="open" shape="round" (click)="goDealStep2(deal)" > Το θέλω </ion-button>
           </ion-card-content>
         </ion-card>
       </ion-slide>      

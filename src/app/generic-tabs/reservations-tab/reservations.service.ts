@@ -10,6 +10,7 @@ import { Review } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
+import * as moment from 'moment';
 
 @Injectable()
 export class ReservationsService {
@@ -235,11 +236,26 @@ export class ReservationsService {
                 //     delay(3000)
                 // );
                 debugger;
-                return of(this.reservationsMock).pipe(delay(500));
-                // return this.appHttpClient.get(environment.endpoints.store.reservation); //den gyrnaei swsta to wishDate
+                // return of(this.reservationsMock).pipe(delay(500));
+                return this.appHttpClient.get(environment.endpoints.store.reservation); 
+            }),
+            map((reservations: any) => {
+                let mapReservations = [];
+                reservations.forEach(rsrv => {
+                    const newWishDate = this.getUtcOffset(new Date(rsrv.wishDate))
+                    debugger;
+                    rsrv.wishDate = newWishDate;
+                    mapReservations.push(rsrv);
+                });
+                debugger;
+                return mapReservations;
             })
         )
     }
+
+    getUtcOffset(date: Date): Date {
+        return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
+      }
 
     getCanceledReservations(): Observable<any> {
         return this.authService.userId
@@ -251,12 +267,7 @@ export class ReservationsService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-
-                return of(this.reservationsCancelMock)
-                .pipe(
-                    delay(500),
-                );
-                // return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
+                return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
             })
         )
     }
@@ -346,4 +357,47 @@ export class ReservationsService {
         } 
         return of(null).pipe(delay(400));
     }
+
+    getReservationById(reservationId: number) {
+        
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                
+                if(!userId) {
+                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                }   
+
+                return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + 63); //id = 63 pou paizei
+            }),
+            map((reservationInfo: any) => {
+                console.log(reservationInfo)
+                debugger
+                let reservation: Reservations = {
+                    address: reservationInfo.address,
+                    comment: reservationInfo.comment,
+                    companyAttachmentId: reservationInfo.companyAttachmentId,
+                    companyBannerId: reservationInfo.companyBannerId,
+                    companyId: reservationInfo.companyId,
+                    couponcode: reservationInfo.couponcode, //λειπει
+                    discount: reservationInfo.discount,
+                    fullname: reservationInfo.fullname,
+                    id: reservationInfo.id,
+                    people: reservationInfo.people,
+                    phone: reservationInfo.phone,
+                    pointsburned: reservationInfo.pointsburned,
+                    price: reservationInfo.price,
+                    quantity: reservationInfo.quantity,
+                    storeName: reservationInfo.storeName,
+                    storeType: reservationInfo.storeType,
+                    wishDate: reservationInfo.wishDate
+                } 
+
+                return reservation;
+            })
+        )
+    }
+
+    
 }

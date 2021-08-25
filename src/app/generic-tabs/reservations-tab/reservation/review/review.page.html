@@ -16,7 +16,9 @@
 
       <ion-item class="top-line">
         <ion-label >{{details.name}}</ion-label>
+        <ion-note> {{details.description}} ;</ion-note>
       </ion-item>
+      
 
       <ion-item class="bottom-line" >
         <app-rating class="bottom-item"  (ratingChange)="ratingChange($event, details.code)"></app-rating>
@@ -36,5 +38,4 @@
   <ion-button expand="full" class="review-button" (click)="sendReview()" [disabled]="check()" > 
     Συνέχεια C
   </ion-button>
-
 </ion-footer>

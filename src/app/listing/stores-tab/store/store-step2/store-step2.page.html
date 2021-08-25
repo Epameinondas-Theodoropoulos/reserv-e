@@ -138,7 +138,7 @@
   </ng-template>
 
     <ion-item class="angular-calendar item-padding" >
-      <mwl-calendar-month-view 
+      <mwl-calendar-month-view #monthCalendar
       (beforeViewRender)="beforeMonthViewRender($event)"
       (eventClicked)="eventClicked($event.event)"
       (dayClicked)="selectedDay($event)"
@@ -148,9 +148,7 @@
       [headerTemplate]="headerTemplate"
       [events]="calendarEvents"
       [cellTemplate]="mydefaultTemplate"
-      
-      #calendarMonthView
-      
+      [refresh]="refresh"      
       >
       </mwl-calendar-month-view>
     </ion-item>
@@ -239,10 +237,12 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="storeType === 1 || storeType === 3" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!reservationDay || !reservationDay.inMonth" > 
+  <ion-button *ngIf="storeType === 1 || storeType === 3" expand="full" (click)="continueStep3()" class="step3-button" 
+  [disabled]="(!reservationDay || !reservationDay.inMonth) || !(peopleNum > 0)" > 
     Συνέχεια C
   </ion-button>
-  <ion-button *ngIf="storeType === 2" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!reservationDay || !reservationDay.inMonth || !rakadikaTime" > 
+  <ion-button *ngIf="storeType === 2" expand="full" (click)="continueStep3()" class="step3-button" 
+  [disabled]="(!reservationDay || !reservationDay.inMonth || !rakadikaTime) || !(peopleNum > 0)" > 
     Συνέχεια R
   </ion-button>
 </ion-footer>

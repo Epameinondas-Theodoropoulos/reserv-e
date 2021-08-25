@@ -1,4 +1,4 @@
-export enum classificationEnum {
+export enum ClassificationEnum {
     default = 1,
     minimum = 2,
     distance = 3,

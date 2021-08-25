@@ -15,10 +15,7 @@ export class ConfirmationService {
         private authService: AuthService
     ){}
 
-    sendReservation(reservation: Reservation) {
-        // const request = {
-        //     reservation: reservation
-        // }
+    sendReservation(reservation) {
         debugger;
         return this.authService.userId
         .pipe(

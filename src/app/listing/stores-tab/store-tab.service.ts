@@ -173,7 +173,7 @@ export class StoreTabService {
                     ] ,
                     person: 6,
                     price: 81.1,
-                    
+                    daytimes: []
                 },
                 {
                     day: 5,
@@ -212,7 +212,7 @@ export class StoreTabService {
                     ] ,
                     person: 6,
                     price: 82.1,
-                    
+                    daytimes: []
                 }
             ]
         },   
@@ -267,7 +267,23 @@ export class StoreTabService {
                     musics: [] ,
                     person: 6,
                     price: 10,
-                    
+                    daytimes: [
+                        {
+                            hours: '22',
+                            minutes: '00',
+                            discount: '0'
+                        },
+                        {
+                            hours: '21',
+                            minutes: '30',
+                            discount: '5'
+                        },
+                        {
+                            hours: '21',
+                            minutes: '00',
+                            discount: '5'
+                        },
+                    ]
                 },
                 {
                     day: 5,
@@ -293,7 +309,7 @@ export class StoreTabService {
                     musics: [] ,
                     person: 6,
                     price: 10,
-                    
+                    daytimes: []
                 }
             ]
         },  
@@ -608,7 +624,6 @@ export class StoreTabService {
                 storeType: type
             }
             return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
-            // return of(this.listingStores)
             .pipe (
                 tap(stores =>{
                     this._listingStores.next(stores)
@@ -633,6 +648,7 @@ export class StoreTabService {
         //     }),
         //     map((store: any) => {
         //         console.log(store)
+                    //den epistrefei swsta ta deals
         //         debugger;
         //         let storeDetails: ListingStore = store;
         //         return storeDetails;
@@ -659,14 +675,14 @@ export class StoreTabService {
             musicIds: musicIds,
             sortBy: sortBy
         }
-        // debugger;
+        debugger;
 
-        // return this.appHttpClient.post(environment.endpoints.listing.filteresStoreListing, request)
+        // return this.appHttpClient.post<ListingStores[]>(environment.endpoints.listing.filteresStoreListing, request)
         // .pipe (
         //     tap(stores =>{
         //         this._filteredListingStores.next(stores)
         //     })
-        // )
+        // );
 
         return of(this.listingStores)
         .pipe(

@@ -247,7 +247,9 @@ export class StorePage implements OnInit {
         eventName: eventName,
         hasEvent: hasEvent,
         storeType: this.storeType,
-        findDay: this.findDay
+        findDay: this.findDay,
+        storeId: this.storeId,
+        open: false
       },
       cssClass: 'store-deal-modal'
     }).then((modalEl: HTMLIonModalElement) => {
@@ -261,7 +263,6 @@ export class StorePage implements OnInit {
      animation: enter_leavingAnimation,
      relativeTo: this.route
     }
-
     // this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step2'], animations);
     this.navCtrl.navigateForward(['store-step2'], animations);
   }

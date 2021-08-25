@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ConfirmationGuard } from './confirmation/confirmation.guard';
+import { StoreStepDealsGuard } from './store-step-deals/store-step-deals.guard';
 // import { AuthGuard } from 'src/app/auth-modal/auth.guard';
 import { StoreStep2Guard } from './store-step2/store-step2.guard';
 import { StoreStep3Guard } from './store-step3/store-step3.guard';
@@ -21,6 +22,11 @@ const routes: Routes = [
     // runGuardsAndResolvers: 'always'
   },
   {
+    path: 'store-step-deals',
+    loadChildren: () => import('./store-step-deals/store-step-deals.module').then( m => m.StoreStepDealsPageModule),
+    canActivate: [StoreStepDealsGuard]
+  },
+  {
     path: 'store-step3',
     loadChildren: () => import('./store-step3/store-step3.module').then( m => m.StoreStep3PageModule),
     canActivate: [StoreStep3Guard],
@@ -39,6 +45,7 @@ const routes: Routes = [
     path: '**',
     redirectTo: 'stores-tab',
   }
+
 
 
 

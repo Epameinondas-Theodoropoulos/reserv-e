@@ -1,4 +1,4 @@
-export interface musicFilters {
+export interface MusicFilters {
     music: string;
     isChecked: boolean;
     id: number;
