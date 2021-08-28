@@ -1,11 +1,11 @@
 <ion-header  mode="md" >
   <ion-toolbar  color="primary">
-    <ion-buttons  slot="start" mode="md">
-			<ion-back-button  mode="md" (click)="back()"></ion-back-button>
+    <ion-buttons  slot="start" mode="md" *ngIf="!isLoading">
+			<ion-back-button defaultHref="stores-tab" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
-    <ion-title *ngIf="!isLoading"> {{deal.storeName}} </ion-title>
+    <ion-title *ngIf="!isLoading"> {{dealInfo.storeName}} </ion-title>
     <ion-title slot="end" *ngIf="!isLoading">
-      Deal {{deal.findDay.value}}
+      Deal {{dealInfo.findDay.value}}
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -15,13 +15,37 @@
 
     <ion-item class="list-items">
       
-      <ion-button slot="start" color="dark" shape="round" fill="clear" >
+      <ion-button 
+      slot="start" 
+      color="dark" 
+      shape="round" 
+      fill="clear" 
+      mwlCalendarPreviousView
+      [view]="view"
+      [(viewDate)]="dealInfo.date"
+      [excludeDays]="excludeDays"
+      (viewDateChange)="closeOpenMonthViewDay()"
+      [disabled]="disablePreviousDate()"
+      >
         <ion-icon  name="chevron-back-outline"></ion-icon>
       </ion-button>
-      <div class="date ion-text-center" >
-        {{deal.date | date:'d/MMM/yy':'el' }} 
+
+      <div class="date ion-text-center">
+        <h3>{{ dealInfo.date | date:'EEEE, d/MM/yyy':'el' }}</h3>
       </div>
-      <ion-button slot="end" color="dark" shape="round" fill="clear" >
+
+      <ion-button 
+      slot="end" 
+      color="dark" 
+      shape="round" 
+      fill="clear"
+      mwlCalendarNextView
+      [view]="view"
+      [(viewDate)]="dealInfo.date"
+      [excludeDays]="excludeDays"
+      (viewDateChange)="closeOpenMonthViewDay()"
+      [disabled]="disableNextDate()"
+      >
         <ion-icon  name="chevron-forward-outline"></ion-icon>
       </ion-button>
       
@@ -31,19 +55,19 @@
 
       <ion-card >
         <ion-card-header>
-          <ion-card-title> {{deal.deal.description}} </ion-card-title>
+          <ion-card-title> {{dealInfo.description}} </ion-card-title>
         </ion-card-header>
         
         <ion-card-content >
-          <ion-chip *ngIf="deal.storeType === 2">
-            Μέγιστα άτομα: {{dealQuantity*deal.deal.maxPeople}} / {{deal.deal.price}}€
+          <ion-chip *ngIf="storeType === 2">
+            Μέγιστα άτομα: {{dealQuantity*dealInfo.maxPeople}} / {{dealInfo.price}}€
           </ion-chip>
 
-          <ion-chip *ngIf="deal.storeType !== 2">
-            Μέγιστα άτομα: {{dealQuantity*deal.deal.maxPeople}} 
+          <ion-chip *ngIf="storeType !== 2">
+            Μέγιστα άτομα: {{dealQuantity*dealInfo.maxPeople}} 
           </ion-chip>
-          <ion-chip *ngIf="deal.storeType !== 2">
-            Τιμή: {{dealQuantity*deal.deal.price}}€
+          <ion-chip *ngIf="storeType !== 2">
+            Τιμή: {{dealQuantity*dealInfo.price}}€
           </ion-chip>
 
         </ion-card-content>
@@ -52,7 +76,7 @@
     </ion-item>
 
     <ion-item-group class="group-counters list-items">
-      <ion-item class="counters top-line" [ngClass]="deal.storeType === 2 ? 'single-bottom' : ''"> 
+      <ion-item class="counters top-line" [ngClass]="storeType === 2 ? 'single-bottom' : ''"> 
         <ion-icon slot="start" name="people-circle"></ion-icon>
         <ion-label>Άτομα</ion-label>
         <div class="counter" slot="end">
@@ -69,7 +93,7 @@
         </div>
       </ion-item>
   
-      <ion-item *ngIf="deal.storeType !== 2" class="counters bottom-line">
+      <ion-item *ngIf="storeType !== 2" class="counters bottom-line">
         <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
         <ion-label >Μπουκάλια</ion-label>
         <div class="counter" slot="end">
@@ -84,11 +108,11 @@
       </ion-item>
     </ion-item-group>
 
-    <ion-item class="list-items">
+    <!-- <ion-item class="list-items">
       <ion-title>Ποσότητα Προσφοράς</ion-title>
-    </ion-item>
+    </ion-item> -->
 
-    <ion-item class="list-items">
+    <!-- <ion-item class="list-items">
       <div class="deal-quantity">
         <ion-button color="dark" shape="round" fill="clear" (click)="minusQuantity()" >
           <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
@@ -100,16 +124,38 @@
           <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
         </ion-button>
       </div>
+    </ion-item> -->
 
-    </ion-item>
-
-    <ion-item class="list-items">
+    <!-- <ion-item class="list-items">
       <ion-note>
         <ion-note>
           Σημειωση: Καθε φορα που προσθετεις στην ποσοτητα αυξανονται αναλογα και τα μπουκαλια και ο μεγιστος αριθμος ατομων που μπορεις να βαλεις
+
         </ion-note>
       </ion-note>
-    </ion-item>
+    </ion-item> -->
+    Τελικά αξίζει να μπει η ποσότητα στα deals ή οχι?
 
+    <ion-item *ngIf="storeType === 2" class="select-time"  (click)="showPicker()">
+      <ion-label slot="start">
+        Διάλεξε ώρα
+      </ion-label> 
+      <ion-text *ngIf="rakadikaTime" slot="end">
+        {{rakadikaTime.hours}}:{{rakadikaTime.minutes}} 
+      </ion-text>
+    </ion-item>
   </ion-list>
 </ion-content>
+
+
+<ion-footer>
+  <ion-button *ngIf="(storeType === 1 || storeType === 3) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="disablePreviousDate() || disableNextDate()" 
+   > 
+    Συνέχεια C
+  </ion-button>
+
+  <ion-button *ngIf="storeType === 2 && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="disablePreviousDate() || disableNextDate() || !rakadikaTime" 
+  > 
+   Συνέχεια R
+ </ion-button>
+</ion-footer>

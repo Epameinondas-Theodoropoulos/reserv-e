@@ -3,6 +3,7 @@ export class User {
         public id: number,
         public email: string,
         public points: number,
+        public fullname: string,
         private _token: string,
         // private tokenExpirationDate: Date
     ){}

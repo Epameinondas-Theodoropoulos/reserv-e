@@ -144,7 +144,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   minutes: string[] = ['00', '30'];
   discounts: string[] = ['0']
   calendarEvents: CalendarEvent[] = [];
-  storeWithTimes;
+  storeWithTimes: ListingStore;
   storeWithTimesSchedule;
   previousFocusTarget;
   storeId: string;
@@ -181,6 +181,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   };
 
   reservation: Reservations
+  currentReservedDay: Date;
 
   constructor(
     private route: ActivatedRoute,
@@ -214,8 +215,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     let itemDay = this.days.find(day => day.id === dat.getDay());
     this.currentDay = itemDay.id;
     // Thu Jul 01 2021 00:00:00 GMT+0300 (Eastern European Summer Time)
-    this.activeDay = new Date();
-    this.activeDay.setFullYear(2021,6,1)
+
     debugger;
     this.storage.get('storeType').then(storeType => {
       this.storeType = storeType;
@@ -236,30 +236,36 @@ export class StoreStep2Page implements OnInit, OnDestroy {
             return;
           }
 
-          this.storage.get('reservation').then(reservation => {
-            this.reservation = reservation;
-          })
-          
-          this.storeId = paramMap.get("storeId");
-          this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
-            if(!store) {
+          this.storage.get('reservationInfo').then(reservationInfo => {
+            this.reservationId = reservationInfo.reservationId;
+            this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
+            this.peopleNum = reservationInfo.currentReservedPeople;
+            this.bottlesNum = reservationInfo.currentReservedBottles;
+
+          }).then(() => {
+            this.storeId = paramMap.get("storeId");
+            this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
+              if(!store) {
+                debugger;
+                this.navCtrl.navigateBack('/'+baseUrl+'/tabs/reservations-tab/reservation/'+ this.reservationId);
+                // this.isLoading = false;
+                this.loadingCtrl.dismiss();
+                return;
+              }
+              this.storeWithTimes = store;
+              this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+              if(this.storeWithTimesSchedule) {
+                // debugger;
+                this.titlePrice = this.storeWithTimesSchedule.price;
+              }
+              this.isLoading = false;
               debugger;
-              this.navCtrl.navigateBack('/'+baseUrl+'/tabs/reservations-tab/reservation/'+ this.reservation.id);
-              // this.isLoading = false;
               this.loadingCtrl.dismiss();
-              return;
-            }
-            this.storeWithTimes = store;
-            this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-            if(this.storeWithTimesSchedule) {
-              // debugger;
-              this.titlePrice = this.storeWithTimesSchedule.price;
-            }
-            this.isLoading = false;
-            debugger;
-            this.loadingCtrl.dismiss();
-          })
-        })
+            });
+          });
+          
+
+        });
     
 
       }
@@ -460,7 +466,7 @@ getDiscounts() {
           /**
            * Search for deals and show them with green circle
            */
-          if(schedule.deals) {
+          if(schedule.deals  && schedule.deals.length > 0) {
             
             let recurringEvent: RecurringEvent = {
               color: colors.green,
@@ -486,6 +492,7 @@ getDiscounts() {
             const { title, color } = recurringEvent;
       
             rule.all().forEach((date) => {
+              date.setHours(23,30); //wra apo to back end kai auti
               this.calendarEvents.push({
                 title,
                 color,
@@ -542,7 +549,7 @@ getDiscounts() {
 
         this.cdr.detectChanges();
       }
-      const scheduleDays = this.storeWithTimes.weeklySchedule.map(schedule => {
+      this.scheduleDays = this.storeWithTimes.weeklySchedule.map(schedule => {
         let scheduleDay = this.days.find(day => day.id === schedule.day);
         return scheduleDay;
       });
@@ -562,11 +569,22 @@ getDiscounts() {
             dateFrom.getUTCFullYear() === day.date.getUTCFullYear()
           ) )) {
             day.inMonth = true;
+            // Should be selected the day from the edit reservation
+            if(
+              day.date.getUTCDate() === this.currentReservedDay.getUTCDate() && 
+              day.date.getUTCMonth() + 1 === this.currentReservedDay.getUTCMonth() + 1 && 
+              day.date.getUTCFullYear() === this.currentReservedDay.getUTCFullYear()
+            ) {
+              this.previousReservationDay = day;
+              day.cssClass = 'monthTest3';
+            }
           } else {
             day.inMonth = false;
           }
-          if(this.monthViewDays.length < renderEvent.body.length) {
-            day.cssClass = undefined;
+          if((this.monthViewDays.length < renderEvent.body.length)) {
+            if(!day?.cssClass) {
+              day.cssClass = undefined;
+            }
             this.monthViewDays.push(day);
           }
         } else {
@@ -838,6 +856,7 @@ getDiscounts() {
         people: this.peopleNum,
         price: this.storeWithTimesSchedule.price,
         bottles: this.bottlesNum,
+        dealInfo: null
       };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
@@ -848,7 +867,8 @@ getDiscounts() {
         reservationDay: this.reservationDay,
         people: this.peopleNum,
         price: this.storeWithTimesSchedule.price,
-        rakadikaTime: this.rakadikaTime
+        rakadikaTime: this.rakadikaTime,
+        dealInfo: null
       };
     }
 

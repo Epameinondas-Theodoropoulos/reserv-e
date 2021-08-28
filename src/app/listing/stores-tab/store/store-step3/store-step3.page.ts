@@ -54,6 +54,7 @@ export class StoreStep3Page implements OnInit {
   userPoints: number;
   points;
   details: Details;
+  dealInfo: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -90,6 +91,7 @@ export class StoreStep3Page implements OnInit {
   
           this.storeId = paramMap.get("storeId");
           this.isLoading = true;
+
           this.storage.get('preReservationDetails').then(preReservationDetails => {
            
             if(!preReservationDetails) {
@@ -100,6 +102,21 @@ export class StoreStep3Page implements OnInit {
             }
   
             this.preReservationDetails = preReservationDetails;
+
+            this.reservationForm = this.fb.group({
+              fullname: [null, [Validators.required, Validators.minLength(5)]],
+              phone: [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
+              couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
+              pointsburned: [null],
+              discount: ['0'],
+              companyId: [null, Validators.required],
+              wishdate: [null, Validators.required],
+              quantity: [null], ///sta rakadika den exoume mpoukalia
+              price: [null, Validators.required],
+              people: [null, Validators.required],
+              comment: [null],
+              dealInfo: [null], 
+            });
   
             this.storeStep3Service.getUserPoints()
             .pipe(
@@ -111,7 +128,13 @@ export class StoreStep3Page implements OnInit {
                 debugger;
                 this.points = points;
                 
-                return this.storeStep3Service.getDetails(this.preReservationDetails.id)
+                return this.storeStep3Service.getFullname();
+              }),
+              switchMap(userFullname => {
+                debugger;
+                
+                this.reservationForm.patchValue({fullname: userFullname});
+                return this.storeStep3Service.getDetails(this.preReservationDetails.id);
               })
             ).subscribe(details => {
               debugger;
@@ -126,28 +149,13 @@ export class StoreStep3Page implements OnInit {
               this.loadingCtrl.dismiss();
               this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
             })
-          
-  
-            this.reservationForm = this.fb.group({
-              fullname: [null, [Validators.required, Validators.minLength(5)]],
-              phone: [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
-              couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
-              pointsburned: [null],
-              discount: ['0'],
-              companyId: [null, Validators.required],
-              wishdate: [null, Validators.required],
-              quantity: [null], ///sta rakadika den exoume mpoukalia
-              price: [null, Validators.required],
-              people: [null, Validators.required],
-              comment: [null],
-              // offerid: [null], // tha mpei sthn selida tou deal
-            })
-  
   
             this.reservationForm.patchValue({companyId: this.preReservationDetails.id});
-  
            
             this.reservationForm.patchValue({people: this.preReservationDetails.people});
+
+            this.reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
+
   
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.mpouzoukia) {
               this.reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
@@ -155,7 +163,8 @@ export class StoreStep3Page implements OnInit {
               this.reservationForm.patchValue({price: totalPrice.toString()});
               const wishdate: Date = new Date(this.preReservationDetails.reservationDay.date);
               wishdate.setHours( 23,  30);
-              this.reservationForm.patchValue({wishdate: wishdate}); //prepei na to kanw datetime
+              this.reservationForm.patchValue({wishdate: wishdate}); 
+              debugger;
             }
             
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
@@ -165,7 +174,7 @@ export class StoreStep3Page implements OnInit {
               this.reservationForm.patchValue({price: totalPrice.toString()});
               let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
               wishdate.setHours( parseInt(this.preReservationDetails.rakadikaTime.hours),  parseInt(this.preReservationDetails.rakadikaTime.minutes));
-              this.reservationForm.patchValue({wishdate: wishdate}); //prepei na to kanw datetime
+              this.reservationForm.patchValue({wishdate: wishdate}); 
               debugger;
             }
             
@@ -241,6 +250,7 @@ export class StoreStep3Page implements OnInit {
       price: parseInt(formValue.price),
       people: parseInt(formValue.people),
       comment: formValue.comment,
+      dealId: formValue.dealInfo ? formValue.dealInfo.id : null
     }
     debugger;
     let animations: NavigationOptions = {

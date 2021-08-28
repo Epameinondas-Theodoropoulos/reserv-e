@@ -1,7 +1,7 @@
 import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable, of, throwError } from "rxjs";
-import { delay, switchMap, take } from "rxjs/operators";
+import { delay, map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { Details } from "src/app/shared/models/Details.model";
 import { ErrorCodes } from "src/app/shared/models/enums.model";
@@ -43,10 +43,6 @@ export class StoreStep3Service {
     ){}
 
     getPointsOffers(storeType: number, participationPoints: boolean): Observable<any> {
-        //stelnoume to store type gia na parei tis prosferes analoga an einai rakadiko - mpouzoukia - club
-        // return of(this.points).pipe(
-        //     delay(200)
-        // );
 
         const request = {
             participationPoints: participationPoints
@@ -63,6 +59,10 @@ export class StoreStep3Service {
         return of(2200).pipe(delay(200))
         // return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
         // return this.authService.points; //tous pairnei apo to login kai tous epistrefei
+    }
+
+    getFullname():Observable<string> {
+        return this.authService.fullname.pipe(map(fullname => fullname = 'Επαμεινώνδας Θεοδωρόπουλος'));
     }
 
 

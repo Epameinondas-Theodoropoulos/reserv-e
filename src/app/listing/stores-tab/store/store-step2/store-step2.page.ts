@@ -145,7 +145,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   minutes: string[] = ['00', '30'];
   discounts: string[] = ['0']
   calendarEvents: CalendarEvent[] = [];
-  storeWithTimes;
+  storeWithTimes: ListingStore;
   storeWithTimesSchedule;
   previousReservationDay: MonthViewDay<any>;
   storeId: string;
@@ -268,7 +268,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
           this.isLoading = false;
           debugger;
           this.loadingCtrl.dismiss();
-        })
+        });
         })
     
 
@@ -416,7 +416,7 @@ getPickerColumns(begin: boolean) {
 
   selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
-  this.storeWithTimesSchedule.times.forEach(times => {
+  this.storeWithTimesSchedule.daytimes.forEach(times => {
     if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
       discounts = [
         {
@@ -500,7 +500,7 @@ getDiscounts() {
           /**
            * Search for deals and show them with green circle
            */
-          if(schedule.deals) {
+          if(schedule.deals && schedule.deals.length > 0) {
             
             let recurringEvent: RecurringEvent = {
               color: colors.green,
@@ -526,6 +526,7 @@ getDiscounts() {
             const { title, color } = recurringEvent;
       
             rule.all().forEach((date) => {
+              date.setHours(23,30); //wra apo to back end kai auti
               this.calendarEvents.push({
                 title,
                 color,
@@ -699,7 +700,7 @@ getDiscounts() {
     if(plusName === Counters.PlusPeople) {
       // this.monthCalendar.refresh = new Subject<string>();
       // if(this.storeWithTimesSchedule && this.peopleNum < 5*this.storeWithTimesSchedule.person) { //palios tropos. ua exoume mia metavliti pou tha erxetai apo to back end
-      if(this.peopleNum < 21) { // prosorina vazw to 21
+      if(this.peopleNum < 21) { // prosorina vazw to 21. tha prepei na to pairnei apo to back end
         this.peopleNum++;
 
         this.chechAvailability('plus');
@@ -790,11 +791,6 @@ getDiscounts() {
       this.refresh.next();
 
       debugger;
-
-
-      // if(!availability) {
-        // this.storeStep2Service.availabilityToast();
-      // }
     });
   }
 
@@ -845,13 +841,13 @@ getDiscounts() {
         this.currentSelectedHours = {
           Hours: {
             //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
-            value: this.storeWithTimesSchedule.times[0].hours
+            value: this.storeWithTimesSchedule.daytimes[0].hours
           }
         };
 
         this.currentSelectedMinutes = {
           Minutes: {
-            value: this.storeWithTimesSchedule.times[0].minutes
+            value: this.storeWithTimesSchedule.daytimes[0].minutes
           }
         }
       }
@@ -905,17 +901,13 @@ getDiscounts() {
           if(data.data.open) {
             debugger;
             const deal = {
-              deal: data.data.deal,
-              eventName: schedule.eventName,
-              hasEvent: schedule.hasEvent,
-              storeType: this.storeType,
+              dealId: data.data.deal.id,
               findDay: findDay,
-              id: this.storeWithTimes.id,
               name: this.storeWithTimes.name,
               address: this.storeWithTimes.address,
               date: new Date(event.start)
             }
-            this.storage.set('deal', deal).then(resp => {
+            this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {
                 animation: enter_leavingAnimation,
                 relativeTo: this.route
@@ -944,6 +936,7 @@ getDiscounts() {
         people: this.peopleNum,
         price: this.storeWithTimesSchedule.price,
         bottles: this.bottlesNum,
+        dealInfo: null
       };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
@@ -954,7 +947,8 @@ getDiscounts() {
         reservationDay: this.reservationDay,
         people: this.peopleNum,
         price: this.storeWithTimesSchedule.price,
-        rakadikaTime: this.rakadikaTime
+        rakadikaTime: this.rakadikaTime,
+        dealInfo: null
       };
     }
 

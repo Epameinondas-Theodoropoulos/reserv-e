@@ -48,7 +48,6 @@ export class HomeChoicesPage implements OnInit {
       if(perioxi) {
         this.perioxi = perioxi;
       }
-      debugger;
       
       this.storage.set('map_perioxi', this.perioxi);
 

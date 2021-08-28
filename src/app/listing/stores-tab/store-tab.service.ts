@@ -115,7 +115,7 @@ export class StoreTabService {
             name: 'Mylos',  
             attachmentId: 7,
             bannerId: 7, 
-            isFavourite: false,
+            isFavourite: true,
             stars: 4.5,
             starsCount: 2345,
             address: {
@@ -152,7 +152,8 @@ export class StoreTabService {
                             id: 1,
                             maxPeople: 12,
                             price: 240,
-                            description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια'
+                            description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                            quantity: 3
 
                         },
                     ],
@@ -184,14 +185,16 @@ export class StoreTabService {
                             id: 1,
                             maxPeople: 12,
                             price: 240,
-                            description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια'
+                            description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                            quantity: 5
 
                         },
                         {
                             id: 2,
                             maxPeople: 12,
                             price: 320,
-                            description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια'
+                            description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                            quantity: 4
 
                         }
                     ],
@@ -309,7 +312,23 @@ export class StoreTabService {
                     musics: [] ,
                     person: 6,
                     price: 10,
-                    daytimes: []
+                    daytimes: [
+                        {
+                            hours: '20',
+                            minutes: '00',
+                            discount: '5'
+                        },
+                        {
+                            hours: '18',
+                            minutes: '30',
+                            discount: '20'
+                        },
+                        {
+                            hours: '22',
+                            minutes: '00',
+                            discount: '0'
+                        },
+                    ]
                 }
             ]
         },  
@@ -771,7 +790,7 @@ export class StoreTabService {
 
 
     fetchStepStoreDetails(storeId: number) {
-        const store =  this.step2StoresDetails.find(store => store.id === storeId);
+        const store =  this.listingStore.find(store => store.id === storeId);
         return of(store)
         .pipe(
             delay(500)

@@ -1,7 +1,7 @@
 import { HttpResponse, HttpEvent } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { throwError, of, Observable, EMPTY } from "rxjs";
-import { take, switchMap, delay, map, catchError } from "rxjs/operators";
+import { throwError, of, Observable, EMPTY, Subject, empty } from "rxjs";
+import { take, switchMap, delay, map, catchError, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes } from "src/app/shared/models/enums.model";
 import { Reservation } from "src/app/shared/models/Reservation.model";
@@ -16,6 +16,8 @@ import * as moment from 'moment';
 export class ReservationsService {
 
     wishDate: Date = new Date();
+    private _reservationById = new Subject<Reservations>();
+    private _checkExistingReview = new Subject<Review>();
     constructor(
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
@@ -219,6 +221,14 @@ export class ReservationsService {
             companyBannerId: 1
         },
     ]
+
+    get reservationById() {
+        return this._reservationById.asObservable();
+    }
+
+    get checkExistingReview() {
+        return this._checkExistingReview.asObservable();
+    }
     
     getReservations(): Observable<any> {
         return this.authService.userId
@@ -284,10 +294,11 @@ export class ReservationsService {
 
                 return this.appHttpClient.delete(environment.endpoints.store.reservation + '/' + reservationId);
             }),
-            // catchError(error => {
-            //     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην ακύρωση της κράτησης')
-            //     return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
-            // })
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην ακύρωση της κράτησης');
+                return EMPTY;
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+            })
         )
     }
 
@@ -349,16 +360,35 @@ export class ReservationsService {
         //             reservationId: reservationId
         //         }
 
-        //         return this.appHttpClient.put(environment.endpoints.store.existingReview, request);
+        //         return this.appHttpClient.put<Review>(environment.endpoints.store.existingReview, request);
+        //     }),
+        //     tap(review => {
+        //         this._checkExistinReview.next(review);
+        //     }),
+        //     catchError(err => {
+        //         this.errorService.presentFailedAlert('Fetch reservation Error', err);
+        //         return EMPTY;
         //     })
         // )
         if(this.existingReview) {
-            return of(this.review).pipe(delay(400))
+            return of(this.review)
+            .pipe(
+                delay(400),
+                tap(review => {
+                    this._checkExistingReview.next(review);
+                })
+            )
         } 
-        return of(null).pipe(delay(400));
+        return of(null)
+        .pipe(
+            delay(400),
+            tap(empty => {
+                this._checkExistingReview.next(null);
+            })
+        );
     }
 
-    getReservationById(reservationId: number) {
+    fetchReservationById(reservationId: number) {
         
         return this.authService.userId
         .pipe(
@@ -392,9 +422,16 @@ export class ReservationsService {
                     storeName: reservationInfo.storeName,
                     storeType: reservationInfo.storeType,
                     wishDate: reservationInfo.wishDate
-                } 
+                };
 
                 return reservation;
+            }),
+            tap((reservation: Reservations) => {
+                this._reservationById.next(reservation);
+            }),
+            catchError(err => {
+                this.errorService.presentFailedAlert('Fetch reservation Error', err);
+                return EMPTY;
             })
         )
     }

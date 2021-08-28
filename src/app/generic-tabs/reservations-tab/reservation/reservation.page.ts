@@ -28,6 +28,7 @@ export class ReservationPage implements OnInit {
   existing: boolean;
   detailsAverage: number;
   selectedSegment: string;
+  reservationId: number;
   
   constructor(
     private router: Router,
@@ -58,28 +59,31 @@ export class ReservationPage implements OnInit {
 
       ////anamoni/////
 
-      // this.reservationsService.getReservationById(this.reservation.id).subscribe((reservation: any) => {
+      // this.reservationsService.reservationById.subscribe((reservation: any) => {
       //   debugger;
-      //   this.reservation = reservation
+      //   this.reservation = reservation;
+      // this.wishDate = new Date(this.reservation.wishDate);
+      // console.log(dat)
+      // let diff: any = dat.getTime() - this.wishDate.getTime() ;
+      // this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
+      // this.detailsAverage = 0
       // })
 
       ////anamoni/////
 
 
       this.wishDate = new Date(this.reservation.wishDate);
-      let test = new Date('2021-06-20')
-
       console.log(dat)
       let diff: any = dat.getTime() - this.wishDate.getTime() ;
       this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
       this.detailsAverage = 0;
+      debugger;
 
       //Checks if you have already add review for this reservation
       this.reservationsService.checkForExistingReview(this.reservation.id).subscribe(review => {
         if(review) {
           this.review = review;
           this.existing = true;
-          debugger;
           this.review.detail.forEach(de => {
             this.detailsAverage += de.stars
           })
@@ -90,7 +94,7 @@ export class ReservationPage implements OnInit {
       },
       error => {
         this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εμφάνιση της κριτική σας')
-      })
+      });
       
       
     })
@@ -98,6 +102,25 @@ export class ReservationPage implements OnInit {
   }
 
   ionViewWillEnter() {
+    // molis ftiaxtei to apo panw me to reservation tha ginei h allagi se auto. Prepei na allaxei kai to 
+    // checkExistingReview sto apo panw pou twra exei to palio
+    // this.activatedRoute.paramMap.subscribe(params => {
+    //   if(!params.has('id')) {
+    //     this.navCtrl.navigateBack('/'+this.baseUrl+"reservations-tab");
+    //     return;
+    //   }
+    //   this.reservationId = parseInt(params.get('id'));
+
+    //   this.reservationsService.fetchReservationById(this.reservationId).subscribe(resp => {
+    //     debugger;
+    //   });
+
+    //   this.reservationsService.checkForExistingReview(this.reservation.id).subscribe(resp => {
+    //     debugger;
+    //   })
+    // })
+    
+    //prepei na kaleitai na parei to reservation apo edw gia na to pairnei kathe fora pou mpainei sthn selida
     if(this.reservation.companyBannerId === 10) {
       this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
     } else {
@@ -111,7 +134,19 @@ export class ReservationPage implements OnInit {
 
   editReservation() {
     let animations: NavigationOptions;
-    this.storage.set('reservationId', this.reservation.id).then(() => {
+
+    // test gia emena giati fernei palies imerominies opote den fainetai swsta sto imerologio kai skaei. opote bazw ena mina meta
+    // kai gia na fainetai epilegmen i imerominia
+    let newWishDate = new Date(this.reservation.wishDate)
+    newWishDate.setMonth(8, 10);
+    debugger;
+    const reservationInfo = {
+      reservationId: this.reservation.id,
+      currentReservedDay: newWishDate,
+      currentReservedPeople: this.reservation.people,
+      currentReservedBottles: this.reservation.quantity
+    }
+    this.storage.set('reservationInfo', reservationInfo).then(() => {
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation,
         // relativeTo: this.activatedRoute,
@@ -129,9 +164,10 @@ export class ReservationPage implements OnInit {
     this.reservationsService.cancelReservation(this.reservation.id).subscribe(resp => {
 
     }, 
-    error => {
-      this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην ακύρωση της κράτησης')
-    })
+    // error => {
+    //   this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην ακύρωση της κράτησης')
+    // }
+    )
   }
 
   goRatings() {
@@ -163,7 +199,7 @@ export class ReservationPage implements OnInit {
 
   disableCancel() {
     if(this.reservation) {
-      let currentDate = new Date(Date.now());
+      const currentDate = new Date(Date.now());
 
       //test gia na doume se sxesi me tin hmera pou einai to event an to tsekarei swsta
       // new Date(this.wishDate.getTime())//
@@ -171,15 +207,29 @@ export class ReservationPage implements OnInit {
       // currentDate.setMinutes(31);
       // currentDate.setSeconds(0);
       let endDate = new Date(this.wishDate.getTime());
-      endDate.setHours(21);
-      endDate.setMinutes(0);
-      endDate.setSeconds(0);
+      debugger;
+      
+      // prepei na ta parw apo kapoio config pou tha exei to back end
+      endDate.setHours(21,0,0);
   
       let check = currentDate > endDate;
       // debugger;
       return check;
     }
 
+  }
+
+  disableEdit() {
+    // if(this.reservation) {
+    //   const currentDate = new Date(Date.now());
+    //   const endDate = new Date(this.wishDate);
+
+    //   const check = currentDate.getTime() > endDate.getTime();
+    //   debugger;
+    //   return check;
+    // }
+
+    return false; // gia twra gia emas
   }
 
 }

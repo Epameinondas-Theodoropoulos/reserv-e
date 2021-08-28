@@ -183,7 +183,7 @@
         </ion-button>
       </ion-col>
       <ion-col size="6">
-        <ion-button (click)="editReservation()">
+        <ion-button (click)="editReservation()" [disabled]="disableEdit()">
           Επξεργασία 
         </ion-button>
       </ion-col>

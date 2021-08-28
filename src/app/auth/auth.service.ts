@@ -8,6 +8,7 @@ import {Plugins} from '@capacitor/core';
 import { parse } from 'querystring';
 import { ApplicationHttpClient } from "../shared/services/base-data.service";
 import { StorageService } from "../shared/services/storage.service";
+import { faUserGraduate } from "@fortawesome/free-solid-svg-icons";
 
 export interface AuthResponseData {
   // kind: string;
@@ -16,6 +17,7 @@ export interface AuthResponseData {
   // refreshToken: string;
   id: number;
   points:number;
+  fullname: string;
   // expiresIn: string;
   // registered?: boolean;
 }
@@ -55,7 +57,8 @@ export class AuthService implements OnDestroy {
             userId: userData.id,
             email: userData.email,
             token: userData.token,
-            points: userData.points
+            points: userData.points,
+            fullname: userData.firstname + " " + userData.lastname
           }
           return storedData;
         }))
@@ -71,8 +74,8 @@ export class AuthService implements OnDestroy {
           storedData.userId,
           storedData.email,
           storedData.points,
+          storedData.fullname,
           storedData.token,
-          
         );
         return user;
       }),
@@ -158,6 +161,18 @@ get userIsAuthneticated() {
     )
   }
 
+  get fullname() {
+    return this._user.asObservable().pipe(
+      map(user => {
+        if(user) {
+          return user.fullname;
+        } else {
+          return null;
+        }
+      })
+    )
+  }
+
   login(credentials: {username, password}) {
     // twra epeidh tha kanoyme kanoniko login tha to valoyme se allo shmeio
     this._userIsAuthneticated = true;
@@ -173,7 +188,8 @@ get userIsAuthneticated() {
           id: userData.id,
           email: userData.email,
           token: userData.token,
-          points: userData.points
+          points: userData.points,
+          fullname: userData.firstname + " " + userData.lastname
         }
         return userMappedData;
       }),
@@ -206,7 +222,8 @@ get userIsAuthneticated() {
             id: userData.id,
             email: userData.email,
             token: userData.token,
-            points: userData.points
+            points: userData.points,
+            fullname: userData.firstname + " " + userData.lastname
           }
           return userMappedData;
         }),
@@ -221,7 +238,8 @@ get userIsAuthneticated() {
       userData.id,
       userData.email,
       userData.points,
-      userData.token
+      userData.fullname,
+      userData.token,
     );
 
     this._user.next(user);

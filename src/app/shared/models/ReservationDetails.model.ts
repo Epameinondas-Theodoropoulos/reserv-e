@@ -13,4 +13,10 @@ export class ReservationDetails {
     price: number;
     bottles?: number;
     rakadikaTime?: RakadikaTime;
+    dealInfo?: {
+        id: number;
+        description: string;
+        eventName: string;
+        hasEvent:boolean;
+    };
 }

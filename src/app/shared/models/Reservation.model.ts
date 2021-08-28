@@ -10,4 +10,5 @@ export interface Reservation {
     price: number;
     people: number;
     comment: string;
+    dealId?: number
 }

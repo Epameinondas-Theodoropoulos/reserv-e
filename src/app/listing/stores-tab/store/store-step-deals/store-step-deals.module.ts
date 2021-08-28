@@ -10,6 +10,9 @@ import { StoreStepDealsPage } from './store-step-deals.page';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { StoreStepDealsService } from './store-step-deals.service';
 
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+
 
 @NgModule({
   imports: [
@@ -17,7 +20,8 @@ import { StoreStepDealsService } from './store-step-deals.service';
     FormsModule,
     IonicModule,
     StoreStepDealsPageRoutingModule,
-    FontAwesomeModule
+    FontAwesomeModule,
+    CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
   ],
   declarations: [StoreStepDealsPage],
   providers: [StoreStepDealsService]

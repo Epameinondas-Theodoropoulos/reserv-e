@@ -31,6 +31,16 @@ ion-list {
         }
     }
 
+    .dealInfo {
+        // font-size: 0.8em !important;
+        ion-chip {
+            font-size: 0.7em;
+        }
+        .dealInfo-description {
+            font-size: 0.6em;
+        }
+    }
+
     .item-border {
         --border-width: 2px;
         --border-color: #aa93c1;

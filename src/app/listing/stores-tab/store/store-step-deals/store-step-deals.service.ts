@@ -1,21 +1,35 @@
 import { Injectable } from "@angular/core";
 import { ToastController } from "@ionic/angular";
-import { Observable, of, throwError } from "rxjs";
-import { delay, switchMap, take } from "rxjs/operators";
+import { EMPTY, Observable, of, Subject, throwError } from "rxjs";
+import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ListingSchedule } from "src/app/shared/models/ListingSchedule.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
+import { ErrorService } from "src/app/shared/services/error.service";
+import { Days, StoresService } from "src/app/shared/services/stores.service";
 import { environment } from "src/environments/environment";
+import { StoreTabService } from "../../store-tab.service";
 
 @Injectable()
 export class StoreStepDealsService {
+
+    days: Days[]= [];
+    private _storeDealsSchedule = new Subject<{storeWithTimesSchedule: ListingSchedule,  excludeDays: number[]}>();
     constructor(
         private authService: AuthService,
         private appHttpClient: ApplicationHttpClient,
-        private toastCtrl: ToastController
+        private toastCtrl: ToastController,
+        private storeTabService: StoreTabService,
+        private storesService: StoresService,
+        private errorService: ErrorService
     ){
 
     }
+
+        get storeDealsSchedule() {
+            return this._storeDealsSchedule.asObservable();
+        }
 
         fetchPeopleAvailability(storeId: number, reservationDate: Date, persons: number): Observable<any> {
             debugger;
@@ -51,5 +65,35 @@ export class StoreStepDealsService {
               duration: 1000
             })
             await toast.present();
-          }
+        }
+
+        fetchStoreDealsSchedule(storeId: number, dayId: number) {
+            this.days = this.storesService.days;
+            //dokimi an den exei deals ti ginetai na kanw
+            return this.storeTabService.fetchStepStoreDetails(storeId)
+            .pipe(
+                map(store => {
+                    const storeWithTimesSchedule: ListingSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
+                                // The days that do not have deals
+                    const excludeDays: number[] = (this.days.filter(
+                        day => !(store.weeklySchedule.filter(
+                        storeSchedule => storeSchedule.deals.length > 0 && storeSchedule.day === dayId).map(storeSchedule =>storeSchedule.day )
+                        ).includes(day.id))).map(day => day.id);
+                    return {storeWithTimesSchedule: storeWithTimesSchedule,  excludeDays: excludeDays};
+                }),
+                tap((storeDealsSchedule: {storeWithTimesSchedule: ListingSchedule,  excludeDays: number[]}) => {
+                    this._storeDealsSchedule.next(storeDealsSchedule);
+                }),
+                catchError(err => {
+                    this.errorService.presentFailedAlert('Fetch Store Deaks Schedule Error', err);
+                    return EMPTY;
+                })
+            )
+        }
 }
+
+//insert all the days that do not have deals
+// const excludeDays: number[] = (this.days.filter(
+//     day => !(store.weeklySchedule.filter(
+//     storeSchedule => storeSchedule.deals.length > 0).map(storeSchedule =>storeSchedule.day )
+//     ).includes(day.id))).map(day => day.id);

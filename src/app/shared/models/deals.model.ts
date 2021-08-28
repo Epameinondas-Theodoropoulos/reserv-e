@@ -3,6 +3,7 @@ export class Deals {
         public id: number,
         public price: number,
         public description: string,
-        public maxPeople: number
+        public maxPeople: number,
+        public quantity?: number
     ){}
 }
