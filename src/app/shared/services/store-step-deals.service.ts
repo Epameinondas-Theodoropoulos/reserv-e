@@ -3,13 +3,13 @@ import { ToastController } from "@ionic/angular";
 import { EMPTY, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingSchedule } from "src/app/shared/models/ListingSchedule.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { Days, StoresService } from "src/app/shared/services/stores.service";
 import { environment } from "src/environments/environment";
-import { StoreTabService } from "../../store-tab.service";
+import { StoreTabService } from "../../listing/stores-tab/store-tab.service";
 
 @Injectable()
 export class StoreStepDealsService {
@@ -31,7 +31,7 @@ export class StoreStepDealsService {
             return this._storeDealsSchedule.asObservable();
         }
 
-        fetchPeopleAvailability(storeId: number, reservationDate: Date, persons: number): Observable<any> {
+        fetchPeopleAvailability(storeId: number, reservationDate: Date, persons: number, storeType?: number): Observable<any> {
             debugger;
             let PeopleAvailability: boolean = Math.floor(Math.random() * 21) > 10 ? true : false;
             // return of(PeopleAvailability).pipe(delay(500));
@@ -52,9 +52,47 @@ export class StoreStepDealsService {
                     debugger;
                     return this.appHttpClient.post(environment.endpoints.store.availability, request);
                 }),
-                take(1),
-                switchMap((availability: any) => {
-                    return of(availability);
+                // take(1),
+                map((availability: any) => {
+                    if(storeType === StoreTypeIdEnum.rakadika) {
+                            const newMap = {
+                                availability,
+                                daytimes: [
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '5'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '50'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '5'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '5'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '10'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '0'
+                                    },
+                                ]
+                            }
+                       return newMap; 
+                    }
+                    return availability;
                 })
             )
         }
@@ -82,6 +120,7 @@ export class StoreStepDealsService {
                     return {storeWithTimesSchedule: storeWithTimesSchedule,  excludeDays: excludeDays};
                 }),
                 tap((storeDealsSchedule: {storeWithTimesSchedule: ListingSchedule,  excludeDays: number[]}) => {
+                    debugger;
                     this._storeDealsSchedule.next(storeDealsSchedule);
                 }),
                 catchError(err => {

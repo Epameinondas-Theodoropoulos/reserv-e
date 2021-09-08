@@ -197,7 +197,7 @@
     </ion-datetime>
     </ion-item > -->
     <!--  -->
-    <ion-item *ngIf="storeType === 2" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
+    <ion-item *ngIf="storeType === 2" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth || !availiableTimes ? 'btnDisable' : ''" (click)="showPicker()">
       <ion-label slot="start">
         Διάλεξε ώρα
       </ion-label> 

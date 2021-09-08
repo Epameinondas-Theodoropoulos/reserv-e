@@ -6,8 +6,7 @@ import { enter_leavingAnimation } from 'src/app/shared/animation';
 import { ErrorCodes } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { FinalService } from '../final/final.service';
-import { ConfirmationService } from './confirmation.service';
+import { ConfirmationService } from '../../../../shared/services/confirmation.service';
 
 @Component({
   selector: 'app-confirmation',
@@ -50,7 +49,8 @@ export class ConfirmationPage implements OnInit {
               animation: enter_leavingAnimation,
               animationDirection: 'forward'
             }
-            this.navCtrl.navigateRoot(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'final'], options);
+            const url = this.router.url.replace('confirmation', 'final')
+            this.navCtrl.navigateRoot([url], options);
         },
         error => {
           debugger;

@@ -5,9 +5,8 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
 import { ErrorCodes } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
+import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { FinalService } from '../final/final.service';
-import { ConfirmationService } from './confirmation.service';
 
 @Component({
   selector: 'app-confirmation',
@@ -51,7 +50,7 @@ export class ConfirmationPage implements OnInit {
               animation: enter_leavingAnimation,
               animationDirection: 'forward'
             }
-            const url = this.router.url.replace('confirmation', 'final')
+            const url = this.router.url.replace('confirmation', 'final');
             this.navCtrl.navigateRoot([url], options);
         },
         error => {

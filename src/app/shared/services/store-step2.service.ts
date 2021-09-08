@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { ToastController } from "@ionic/angular";
 import { Observable, of, throwError } from "rxjs";
-import { delay, switchMap, take } from "rxjs/operators";
+import { delay, map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
@@ -28,10 +28,14 @@ export class StoreStep2Service {
     }
 
     
+    fetchPeopleAvailabilityRakadika() {
+        //me to pou pataei imera kai kalei to availability gia kathe +/- atomou tha mas gyrnaei tis diathesimes wres kai lepta. 
+        // Opote ston picker tha emfanizw mono auta pou mas dinei diathesima. 
+        // opote xrisimopoioume to idio call alla vazoume kai ton typo tou magaziou pou zitaei to availability alla tha gyrnaei diaforetika
+    }
 
 
-    // storeId(number), reservationDate (date), persons(number)
-    fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number): Observable<any> {
+    fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, storeType?: number): Observable<any> {
         let PeopleAvailability: boolean = Math.floor(Math.random() * 21) > 10 ? true : false;
         // return of(PeopleAvailability).pipe(delay(500));
         return this.authService.userId
@@ -51,15 +55,62 @@ export class StoreStep2Service {
                 }
                 return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
             }),
-            take(1),
-            switchMap((availabilityDays: any) => {
+            // take(1),
+            map((availabilityDays: any) => {
+                 //: {availability: boolean, date: string}[]
+                debugger;
                 let mapAvailabilityDays = [];
+                if(storeType === StoreTypeIdEnum.rakadika) {
+                    availabilityDays.forEach((day, index) => {
+                        const dayAvailability = this.getUtcOffset(new Date(day.date));
+                        day.date = dayAvailability;
+                        const newMap = {
+                            ...day,
+                            daytimes: [
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '00',
+                                    discount: '5'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '30',
+                                    discount: '50'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '00',
+                                    discount: '5'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '00',
+                                    discount: '5'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '30',
+                                    discount: '10'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '00',
+                                    discount: '0'
+                                },
+                            ]
+                        }
+                        mapAvailabilityDays.push(newMap);
+                    });
+                   return mapAvailabilityDays; 
+                }
+                debugger;
                 availabilityDays.forEach(day => {
                     const dayAvailability = this.getUtcOffset(new Date(day.date));
                     day.date = dayAvailability;
-                    mapAvailabilityDays.push(day)
+                    mapAvailabilityDays.push(day);
                 });
-                return of(mapAvailabilityDays);
+                // return of(mapAvailabilityDays);
+               return mapAvailabilityDays;
             })
         )
     }

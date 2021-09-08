@@ -7,7 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { ConfirmationPageRoutingModule } from './confirmation-routing.module';
 
 import { ConfirmationPage } from './confirmation.page';
-import { ConfirmationService } from './confirmation.service';
+import { ConfirmationService } from '../../../../shared/services/confirmation.service';
 
 @NgModule({
   imports: [

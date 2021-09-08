@@ -35,7 +35,7 @@ export const environment = {
       Reservation: 'Reservation',
       cancelReservation: 'reservation/cancelled',
       pointsConfiguration: 'pointsConfiguration',
-      existingReview: 'existingReview',
+      existingReview: 'userreview/advanced/dto',
       userreview: 'Userreview',
       appreviewtype: 'appreviewtype',
       availability: 'company/availability',

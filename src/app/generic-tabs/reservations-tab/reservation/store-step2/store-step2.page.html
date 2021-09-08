@@ -193,7 +193,7 @@
     </ion-datetime>
     </ion-item > -->
     <!--  -->
-    <ion-item *ngIf="storeType === 2" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
+    <ion-item *ngIf="storeType === 2" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth || !availiableTimes ? 'btnDisable' : ''" (click)="showPicker()">
       <ion-label slot="start">
         Διάλεξε ώρα
       </ion-label> 
@@ -233,10 +233,12 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="storeType === 1 || storeType === 3" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!reservationDay || !reservationDay.inMonth" > 
+  <ion-button *ngIf="storeType === 1 || storeType === 3" expand="full" (click)="continueStep3()" class="step3-button" 
+  [disabled]="(!reservationDay || !reservationDay.inMonth) || !(peopleNum > 0)" > 
     Συνέχεια C
   </ion-button>
-  <ion-button *ngIf="storeType === 2" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!reservationDay || !reservationDay.inMonth || !rakadikaTime" > 
+  <ion-button *ngIf="storeType === 2" expand="full" (click)="continueStep3()" class="step3-button" 
+  [disabled]="(!reservationDay || !reservationDay.inMonth || !rakadikaTime) || !(peopleNum > 0)" > 
     Συνέχεια R
   </ion-button>
 </ion-footer>

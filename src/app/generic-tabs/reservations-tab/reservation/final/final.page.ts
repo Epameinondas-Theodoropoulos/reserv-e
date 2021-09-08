@@ -3,9 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { IonDatetime, LoadingController, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
 import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { FinalService } from './final.service';
 import { Calendar } from '@ionic-native/calendar/ngx';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { Subscription } from 'rxjs';
@@ -50,22 +48,28 @@ export class FinalPage implements OnInit, OnDestroy {
 
   async presentLoading() {
     const loading = await this.loadingCtrl.create({
-      duration: 3000
+      duration: 2000
     });
     await loading.present();
     this.theEnd = false;
     const options: NavigationOptions = {
       animationDirection: 'forward'
     }
-    const baseUrl = this.router.url.includes('/home/') ? 'listing' : 'home';
-    if(baseUrl === 'listing') {
+    
+    const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
+    if(baseUrl === 'home') {
+      // It comes from reservation-tab of home. So need to go to home-tab. But when we go again to the reservation-tab has remained
+      // the same state (final) from previous because we are at the sames tabs. So we go to listing ( the second tabs)
+      debugger;
       this.navCtrl.navigateRoot('/listing', options).then(resp => {
-        this.navCtrl.navigateRoot('/home', options).then(resp => {
+        this.navCtrl.navigateRoot('/home/tabs/reservations-tab', options).then(resp => {
           this.loadingCtrl.dismiss();
-        }) //problima sthn metafrasi sto home. me ayton ton tropo fainetai gia ligo na kanei swsti metavasia. Ligo bakalistiko
+        }) //problima sthn metavasi sto home. me ayton ton tropo fainetai gia ligo na kanei swsti metavasi. Ligo bakalistiko
       })
     } else {
+      debugger;
       this.navCtrl.navigateRoot('/home', options);
+      this.loadingCtrl.dismiss();
     }
 
   }

@@ -7,8 +7,8 @@ import { IonicModule } from '@ionic/angular';
 import { FinalPageRoutingModule } from './final-routing.module';
 
 import { FinalPage } from './final.page';
-import { FinalService } from './final.service';
 import { Calendar } from '@ionic-native/calendar/ngx';
+import { FinalService } from 'src/app/shared/services/final.service';
 
 @NgModule({
   imports: [

@@ -7,7 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { StoreStep3PageRoutingModule } from './store-step3-routing.module';
 
 import { StoreStep3Page } from './store-step3.page';
-import { StoreStep3Service } from './store-step3.service';
+import { StoreStep3Service } from 'src/app/shared/services/store-step3.service';
 
 @NgModule({
   imports: [

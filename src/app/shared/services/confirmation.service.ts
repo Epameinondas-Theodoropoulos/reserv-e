@@ -15,8 +15,7 @@ export class ConfirmationService {
         private authService: AuthService
     ){}
 
-    sendReservation(reservation) {
-        debugger;
+    sendReservation(reservation: Reservation) {
         return this.authService.userId
         .pipe(
             delay(3000),
@@ -26,7 +25,8 @@ export class ConfirmationService {
                 if(!userId) {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
-                return this.appHttpClient.put(environment.endpoints.store.reservation, reservation); //edit reservation
+
+                return this.appHttpClient.post(environment.endpoints.store.reservation, reservation);
             })
         )
     }

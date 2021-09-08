@@ -77,10 +77,11 @@ export class ReservationPage implements OnInit {
       let diff: any = dat.getTime() - this.wishDate.getTime() ;
       this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
       this.detailsAverage = 0;
-      debugger;
+
 
       //Checks if you have already add review for this reservation
-      this.reservationsService.checkForExistingReview(this.reservation.id).subscribe(review => {
+      this.reservationsService.checkExistingReview.subscribe(review => {
+        debugger;
         if(review) {
           this.review = review;
           this.existing = true;
@@ -102,23 +103,23 @@ export class ReservationPage implements OnInit {
   }
 
   ionViewWillEnter() {
-    // molis ftiaxtei to apo panw me to reservation tha ginei h allagi se auto. Prepei na allaxei kai to 
-    // checkExistingReview sto apo panw pou twra exei to palio
-    // this.activatedRoute.paramMap.subscribe(params => {
-    //   if(!params.has('id')) {
-    //     this.navCtrl.navigateBack('/'+this.baseUrl+"reservations-tab");
-    //     return;
-    //   }
-    //   this.reservationId = parseInt(params.get('id'));
+    
+    this.activatedRoute.paramMap.subscribe(params => {
+      if(!params.has('id')) {
+        this.navCtrl.navigateBack('/'+this.baseUrl+"reservations-tab");
+        return;
+      }
+      this.reservationId = parseInt(params.get('id'));
 
-    //   this.reservationsService.fetchReservationById(this.reservationId).subscribe(resp => {
-    //     debugger;
-    //   });
+      // molis ftiaxtei to apo panw me to reservation tha ginei h allagi se auto.
+      // this.reservationsService.fetchReservationById(this.reservationId).subscribe(resp => {
+      //   debugger;
+      // });
 
-    //   this.reservationsService.checkForExistingReview(this.reservation.id).subscribe(resp => {
-    //     debugger;
-    //   })
-    // })
+      this.reservationsService.checkForExistingReview(this.reservation.id).subscribe(resp => {
+        debugger;
+      })
+    })
     
     //prepei na kaleitai na parei to reservation apo edw gia na to pairnei kathe fora pou mpainei sthn selida
     if(this.reservation.companyBannerId === 10) {
@@ -207,7 +208,7 @@ export class ReservationPage implements OnInit {
       // currentDate.setMinutes(31);
       // currentDate.setSeconds(0);
       let endDate = new Date(this.wishDate.getTime());
-      debugger;
+      // debugger;
       
       // prepei na ta parw apo kapoio config pou tha exei to back end
       endDate.setHours(21,0,0);

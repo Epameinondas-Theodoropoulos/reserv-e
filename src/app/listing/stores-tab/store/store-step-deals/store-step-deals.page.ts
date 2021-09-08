@@ -10,7 +10,7 @@ import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { StoreTabService } from '../../store-tab.service';
-import { StoreStepDealsService } from './store-step-deals.service';
+import { StoreStepDealsService } from '../../../../shared/services/store-step-deals.service';
 import {
   endOfWeek,
   addWeeks,
@@ -57,7 +57,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   refresh: Subject<any> = new Subject();
   activeDayIsOpen: boolean = true;
   view: CalendarView = CalendarView.Day;
-  excludeDays: number[] = [];
+  // excludeDays: number[] = [];
   inputedDays: number[] = [];
   baseUrl: string;
   currentSelectedHours: any = {};
@@ -66,6 +66,15 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   minutes: string[] = ['00', '30'];
   subs: Subscription[] = [];
   firstModal: boolean;
+  availiableTimes: boolean;
+  selectedDeal: boolean;
+
+  slideOpts = {
+    initialSlide: 0,
+    slidesPerView: 1,
+    speed: 400
+  };
+
 
   constructor(
     private navCtrl: NavController,
@@ -97,9 +106,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-        debugger;
         if (!paramMap.has("storeId")) {
-          debugger;
           this.navCtrl.navigateBack("/listing");
           return;
         }
@@ -107,41 +114,48 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       }})
 
 
-    this.storeStepDealsService.storeDealsSchedule.subscribe(storeDealsSchedule => {
-      debugger;
-      if(!storeDealsSchedule.storeWithTimesSchedule) {
+    this.subs.push(this.storeStepDealsService.storeDealsSchedule.subscribe(storeDealsSchedule => {
+      this.storeWithTimesSchedule = storeDealsSchedule.storeWithTimesSchedule;
+      if(!this.storeWithTimesSchedule) {
         this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
         this.loadingCtrl.dismiss();
         return;
       }
       console.log(storeDealsSchedule)
 
-      let dealInfo: Deals;
+      let deal: Deals;
+      //
       if(this.firstModal) {
-        dealInfo = storeDealsSchedule.storeWithTimesSchedule.deals.find(deal => deal.id === this.dealModal.dealId)
+        deal = this.storeWithTimesSchedule.deals.find(deal => deal.id === this.dealModal.dealId);
+        const fromIndex = this.storeWithTimesSchedule.deals.findIndex(deal => deal.id === this.dealModal.dealId)
+        if(fromIndex > 0) {
+          this.storeWithTimesSchedule.deals.splice(fromIndex, 1);
+          this.storeWithTimesSchedule.deals.splice(0,0,deal);
+        }
+        this.selectedDeal = true;
       } else {
-        dealInfo = storeDealsSchedule.storeWithTimesSchedule.deals[0]; // it has at least one
+        deal = this.storeWithTimesSchedule.deals.find(deal => deal.id === this.dealModal.dealId);
       }
       
 
-      debugger;
+      
       this.dealInfo = {
-        id: dealInfo.id,
-        description: dealInfo.description,
-        price: dealInfo.price,
-        maxPeople: dealInfo.maxPeople,
-        eventName: storeDealsSchedule.storeWithTimesSchedule.eventName,
-        hasEvent: storeDealsSchedule.storeWithTimesSchedule.hasEvent,
+        id: deal.id,
+        description: deal.description,
+        price: deal.price,
+        maxPeople: deal.maxPeople,
+        eventName: this.storeWithTimesSchedule.eventName,
+        hasEvent: this.storeWithTimesSchedule.hasEvent,
         findDay: this.dealModal.findDay,
         storeName: this.dealModal.storeName,
         address: this.dealModal.address,
         date: this.firstModal ? this.dealModal.date : this.dealInfo.date,
-        quantity: dealInfo.quantity //allagi , to thelw gia na kanw tis praxeis
+        quantity: deal.quantity //allagi , to thelw gia na kanw tis praxeis
       };
-
+      debugger;
       this.firstModal = false; // it takes the modals info only one time
       this.bottlesNum = this.dealInfo.quantity;
-      this.excludeDays = storeDealsSchedule.excludeDays;
+      // this.excludeDays = storeDealsSchedule.excludeDays; //for Future Development
 
       // Start - Structure of reservation day
       let isToday: boolean = false ;
@@ -175,24 +189,13 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       // End - Structure of reservation day
 
       if(this.storeType === StoreTypeIdEnum.rakadika) {
-        //Take the first possible time for reservation for this rakomeladiko
-        this.currentSelectedHours = {
-          Hours: {
-            //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
-            value: storeDealsSchedule.storeWithTimesSchedule.daytimes[0].hours
-          }
-        };
-
-        this.currentSelectedMinutes = {
-          Minutes: {
-            value: storeDealsSchedule.storeWithTimesSchedule.daytimes[0].minutes
-          }
-        }
+        this.availiableTimes = true;
       }
+      this.checkAvailability('change-deal')
       this.isLoading = false;
       this.loadingCtrl.dismiss();
       debugger
-    });
+    }));
     
   }
 
@@ -205,6 +208,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.reservationDay = null;
     this.menuCtrl.enable(false, 'm1');
     this.viewEnd =  addWeeks(endOfWeek(new Date(Date.now())) , 3.6);
+    this.availiableTimes = true;
     debugger;
 
 
@@ -218,7 +222,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         if(!dealModal) {
           this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/store-step2');
           this.loadingCtrl.dismiss();
-          return;
+          Promise.reject('rejected');
+          
         }
         this.dealModal = {
           dealId: dealModal.dealId,
@@ -236,13 +241,28 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealModal.findDay.id).subscribe(resp => {
           //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
           
-        })
-        );
+        }));
+      }, () => {
+        return;
       });
     });
    
   }
 
+  selectDeal(deals: Deals) {
+    
+    this.dealInfo.id = deals.id;
+    this.dealInfo.description = deals.description;
+    this.dealInfo.price = deals.price;
+    this.dealInfo.maxPeople = deals.maxPeople;
+    this.dealInfo.quantity = deals.quantity;
+
+    this.selectedDeal = true;
+  }
+
+  restoreSelectDeal() {
+    this.selectedDeal = false;
+  }
 
 
   //allagi pou otan ta meiwnei na meionwnto kai ta mpoukalia
@@ -256,15 +276,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           this.peopleNum--;
         }
 
-        let reservationDate: Date = (new Date(this.dealInfo.date));
-        this.storeStepDealsService.fetchPeopleAvailability(this.storeId, reservationDate, this.peopleNum).subscribe(availability => {
-          debugger;
-          this.availability = availability;
-
-          if(!availability) {
-            this.storeStepDealsService.availabilityToast();
-          }
-        })
+        this.checkAvailability('minus');
         
       }
     } 
@@ -273,42 +285,87 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   }
 
   plusClick(plusName: string) {
-    //prepei otan pataei to plus na vlepei diathesimotita kai an den yparxei 
-    // tote na tou gkrizarei thn antistoixi imera
-    //episis gia ta rakadika tha prepei na epistrefei to megisto arithmo atomwn poy mporei na valei kathe fora
-    // gia ta club epishs ton megisto arithmo atomwn. 
-    // den prepei na einai  καρφvτα
-    //people number is restricted to 5 times the person per bottles
+
     if(plusName === Counters.PlusPeople) {
 
       
       if(this.peopleNum < (this.dealQuantity*this.dealInfo.maxPeople)) {
         this.peopleNum++;
-        let reservationDate: Date = (new Date(this.dealInfo.date));
-        this.storeStepDealsService.fetchPeopleAvailability(this.storeId, reservationDate, this.peopleNum).subscribe(availability => {
-          this.availability = availability;
-          if(!availability) {
-            this.storeStepDealsService.availabilityToast();
-          }
-        })
+        this.checkAvailability('plus');
       }
 
     }
 
   }
 
-  plusQuantity() {
-    this.dealQuantity++;
-    this.bottlesNum = this.dealInfo.quantity*this.dealQuantity;
-  }
 
-  minusQuantity() {
-    if(this.dealQuantity === 1) {
-      this.dealQuantity = 1;
-    } else {
-      this.dealQuantity--;
-    }
-    this.bottlesNum = this.dealInfo.quantity*this.dealQuantity;
+
+  checkAvailability(from: string) {
+    let reservationDate: Date = (new Date(this.dealInfo.date));
+    this.subs.push(this.storeStepDealsService.fetchPeopleAvailability(this.storeId, reservationDate, this.peopleNum, this.storeType).subscribe(availability => {
+      debugger;
+      if(this.storeType === StoreTypeIdEnum.rakadika) {
+
+        // we should refresh the day times with the new ones for the selected day schedule
+        // wfind the date that is the same with the selected day now (reservationDay)
+        debugger;
+  
+        // ---- Mporei na ginei kai sto back end auto ---- //
+        const nowDate = new Date(Date.now());
+        const nowHours = nowDate.getHours();
+        const nowMinutes = nowDate.getMinutes();
+        let daytimesNow = [];
+        if(this.reservationDay) {
+          daytimesNow = availability.daytimes.filter(daytime => {
+            if(Number(daytime.hours) === nowHours ) {
+              const minutes = daytime.minutes === '00' ? '0' : daytime.minutes;
+              if(nowMinutes >= 0 && nowMinutes <= 30 && nowMinutes <= Number(minutes)) {
+                return true;
+              }  
+              return false;
+            } else if(Number(daytime.hours) > nowHours) {
+              return true;
+            }
+          });
+        }
+  
+        debugger;
+        // ---- Mporei na ginei kai sto back end auto ---- //
+  
+        // if the store has available times
+        this.availiableTimes = daytimesNow.length <= 0 ? false : true;
+  
+        this.storeWithTimesSchedule.daytimes = daytimesNow;
+  
+        // New times now. So the hours and minutes that are available maybe have changed. 
+        // We should set it to null, so the user open and select the new ones
+        this.rakadikaTime = null;
+  
+        //if has availiable times
+        if(this.availiableTimes) {
+          //Take the first possible time for reservation for this rakomeladiko
+          this.currentSelectedHours = {
+            Hours: {
+              //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
+              value: this.storeWithTimesSchedule.daytimes[0].hours
+            }
+          };
+  
+          this.currentSelectedMinutes = {
+            Minutes: {
+              value: this.storeWithTimesSchedule.daytimes[0].minutes
+            }
+          }
+        }
+        
+      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
+        this.availability = availability;
+        if(!availability) {
+          this.storeStepDealsService.availabilityToast();
+        }
+      }
+    }));
+
   }
 
   closeOpenMonthViewDay() {
@@ -384,7 +441,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
   back() {
     this.storage.remove('deal');
-    this.navCtrl.navigateBack('/' + this.baseUrl + '/tabs/stores-tab/store/'+ this.storeId + '/store-step2');
+    const url = this.router.url.replace('store-step-deals', 'store-step2')
+    this.navCtrl.navigateBack([url]);
   }
 
   disablePreviousDate() {
@@ -402,6 +460,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
   async showPicker() {
 
+    if(!this.disablePreviousDate() && !this.disableNextDate()) {
       let options: PickerOptions = {
         buttons: [
           {
@@ -454,10 +513,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         picker.columns = columns;
       })
       picker.present();
-      // picker.dismiss().then(resp => {
-      //   debugger;
-      // })
-    
+    }
+
   
   }
   
@@ -472,6 +529,13 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
     selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
   
+    let filteredHours = this.storeWithTimesSchedule.daytimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+    // minutes = minutes.filter(min => filteredHours.some(filtered => min.value === filtered.minutes));
+    //find the index to the minute value that do not appera in minutes array
+    let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
+    if(index > 0) {
+      minutes[index].disabled = true;
+    }
   
     pickerColumns.push({
       name: 'Hours',
@@ -490,8 +554,10 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   
   
   getHours() {
-    let options = [];
-    this.hours.forEach(element => {
+    let options: PickerColumnOption[] = [];
+    let allowedHours = this.storeWithTimesSchedule.daytimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+    allowedHours
+    .forEach(element => {
       options.push({
         text: element,
         value: element
@@ -514,8 +580,27 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    debugger;
     this.subs.forEach(sub => sub.unsubscribe());
   }
   
+/**
+ * Not for now. For future development
+ *   
+ plusQuantity() {
+    this.dealQuantity++;
+    this.bottlesNum = this.dealInfo.quantity*this.dealQuantity;
+  }
+
+  minusQuantity() {
+    if(this.dealQuantity === 1) {
+      this.dealQuantity = 1;
+    } else {
+      this.dealQuantity--;
+    }
+    this.bottlesNum = this.dealInfo.quantity*this.dealQuantity;
+  }
+ */
+
 
 }

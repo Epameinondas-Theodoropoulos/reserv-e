@@ -15,7 +15,8 @@
 
     <ion-item class="list-items">
       
-      <ion-button 
+      <!-- Not for now. For future development -->
+      <!-- <ion-button 
       slot="start" 
       color="dark" 
       shape="round" 
@@ -28,13 +29,13 @@
       [disabled]="disablePreviousDate()"
       >
         <ion-icon  name="chevron-back-outline"></ion-icon>
-      </ion-button>
+      </ion-button> -->
 
       <div class="date ion-text-center">
         <h3>{{ dealInfo.date | date:'EEEE, d/MM/yyy':'el' }}</h3>
       </div>
-
-      <ion-button 
+      <!-- Not for now. For future development -->
+      <!-- <ion-button 
       slot="end" 
       color="dark" 
       shape="round" 
@@ -47,13 +48,37 @@
       [disabled]="disableNextDate()"
       >
         <ion-icon  name="chevron-forward-outline"></ion-icon>
-      </ion-button>
+      </ion-button> -->
       
     </ion-item>
 
     <ion-item class="list-items">
 
-      <ion-card >
+      <ion-slides pager="true" [options]="slideOpts"  (ionSlideDrag)="restoreSelectDeal()">
+        <ion-slide *ngFor="let deals of storeWithTimesSchedule.deals; let i = index" >
+          <ion-card (click)="selectDeal(deals)" [ngClass]="selectedDeal ? 'selected' : ''">
+            <ion-card-header>
+              <ion-card-title> {{deals.description}} </ion-card-title>
+            </ion-card-header>
+            
+            <ion-card-content >
+              <ion-chip *ngIf="storeType === 2">
+                Μέγιστα άτομα: {{dealQuantity*deals.maxPeople}} / {{deals.price}}€
+              </ion-chip>
+    
+              <ion-chip *ngIf="storeType !== 2">
+                Μέγιστα άτομα: {{dealQuantity*deals.maxPeople}} 
+              </ion-chip>
+              <ion-chip *ngIf="storeType !== 2">
+                Τιμή: {{dealQuantity*deals.price}}€
+              </ion-chip>
+    
+            </ion-card-content>
+          </ion-card>
+        </ion-slide>
+      </ion-slides>
+
+      <!-- <ion-card >
         <ion-card-header>
           <ion-card-title> {{dealInfo.description}} </ion-card-title>
         </ion-card-header>
@@ -71,7 +96,7 @@
           </ion-chip>
 
         </ion-card-content>
-      </ion-card>
+      </ion-card> -->
 
     </ion-item>
 
@@ -108,6 +133,8 @@
       </ion-item>
     </ion-item-group>
 
+    <!-- Not for now. For future development -->
+
     <!-- <ion-item class="list-items">
       <ion-title>Ποσότητα Προσφοράς</ion-title>
     </ion-item> -->
@@ -134,9 +161,8 @@
         </ion-note>
       </ion-note>
     </ion-item> -->
-    Τελικά αξίζει να μπει η ποσότητα στα deals ή οχι?
 
-    <ion-item *ngIf="storeType === 2" class="select-time"  (click)="showPicker()">
+    <ion-item *ngIf="storeType === 2" class="select-time" [ngClass]="disablePreviousDate() || disableNextDate() ? 'btnDisable' : ''"  (click)="showPicker()">
       <ion-label slot="start">
         Διάλεξε ώρα
       </ion-label> 
@@ -149,7 +175,7 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="(storeType === 1 || storeType === 3) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="disablePreviousDate() || disableNextDate()" 
+  <ion-button *ngIf="(storeType === 1 || storeType === 3) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="disablePreviousDate() || disableNextDate() || !availability" 
    > 
     Συνέχεια C
   </ion-button>

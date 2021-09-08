@@ -28,199 +28,199 @@ export class ReservationsService {
 
     d1 = new Date('2021-06-28')
 
-    reservationsMock: Reservations[] = [
-        {
-            id: 1,
-            address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123'
-            },
-            comment: '',
-            companyId: 1,
-            couponcode: '',
-            discount: '',
-            fullname: 'Epameinondas Theodoropoulos',
-            people: 8,
-            phone: '6934534567',
-            pointsburned: 0,
-            price: 140,
-            quantity: 2,
-            storeName: 'Mylos-1',
-            storeType: 1,
-            wishDate: this.d1,
-            companyAttachmentId: 1,
-            companyBannerId: 1
+    // reservationsMock: Reservations[] = [
+    //     {
+    //         id: 1,
+    //         address: {
+    //             address: 'Κώστα Βάρναλη 67',
+    //             city: 'Πετρούπολη',
+    //             postalCode: '13123'
+    //         },
+    //         comment: '',
+    //         companyId: 1,
+    //         couponcode: '',
+    //         discount: '',
+    //         fullname: 'Epameinondas Theodoropoulos',
+    //         people: 8,
+    //         phone: '6934534567',
+    //         pointsburned: 0,
+    //         price: 140,
+    //         quantity: 2,
+    //         storeName: 'Mylos-1',
+    //         storeType: 1,
+    //         wishDate: this.d1,
+    //         companyAttachmentId: 1,
+    //         companyBannerId: 1
             
-        },
-        {
-            id: 2,
-            address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123'
-            },
-            comment: '',
-            companyId: 1,
-            couponcode: '',
-            discount: '',
-            fullname: 'Epameinondas Theodoropoulos',
-            people: 10,
-            phone: '6934534567',
-            pointsburned: 0,
-            price: 140,
-            quantity: 2,
-            storeName: 'Mylos-2',
-            storeType: 1,
-            wishDate: new Date('2021-06-21'),
-            companyAttachmentId: 1,
-            companyBannerId: 1
-        },
-        {
-            id: 3,
-            address: {
-                address: 'Αδελφών Πιερράκου 50',
-                city: 'Ζωγράφου',
-                postalCode: '157 71'
-            },
-            comment: '',
-            companyId: 5,
-            couponcode: '',
-            discount: '10',
-            fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
-            people: 8,
-            phone: '6934534567',
-            pointsburned: 0,
-            price: 80,
-            quantity: 0,
-            storeName: 'Ηλύσια Πεδία',
-            storeType: 2,
-            wishDate: new Date('2021-06-20T19:30:00'),
-            companyAttachmentId: 9,
-            companyBannerId: 10
+    //     },
+    //     {
+    //         id: 2,
+    //         address: {
+    //             address: 'Κώστα Βάρναλη 67',
+    //             city: 'Πετρούπολη',
+    //             postalCode: '13123'
+    //         },
+    //         comment: '',
+    //         companyId: 1,
+    //         couponcode: '',
+    //         discount: '',
+    //         fullname: 'Epameinondas Theodoropoulos',
+    //         people: 10,
+    //         phone: '6934534567',
+    //         pointsburned: 0,
+    //         price: 140,
+    //         quantity: 2,
+    //         storeName: 'Mylos-2',
+    //         storeType: 1,
+    //         wishDate: new Date('2021-06-21'),
+    //         companyAttachmentId: 1,
+    //         companyBannerId: 1
+    //     },
+    //     {
+    //         id: 3,
+    //         address: {
+    //             address: 'Αδελφών Πιερράκου 50',
+    //             city: 'Ζωγράφου',
+    //             postalCode: '157 71'
+    //         },
+    //         comment: '',
+    //         companyId: 5,
+    //         couponcode: '',
+    //         discount: '10',
+    //         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+    //         people: 8,
+    //         phone: '6934534567',
+    //         pointsburned: 0,
+    //         price: 80,
+    //         quantity: 0,
+    //         storeName: 'Ηλύσια Πεδία',
+    //         storeType: 2,
+    //         wishDate: new Date('2021-06-20T19:30:00'),
+    //         companyAttachmentId: 9,
+    //         companyBannerId: 10
             
-        },
-        {
-            id: 4,
-            address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123'
-            },
-            comment: '',
-            companyId: 4,
-            couponcode: '',
-            discount: '',
-            fullname: 'Epameinondas Theodoropoulos',
-            people: 10,
-            phone: '6934534567',
-            pointsburned: 0,
-            price: 240,
-            quantity: 2,
-            storeName: 'Mpouzoukia-4',
-            storeType: 3,
-            wishDate: new Date('2021-06-20'),
-            companyAttachmentId: 1,
-            companyBannerId: 1
-        },
-    ]
+    //     },
+    //     {
+    //         id: 4,
+    //         address: {
+    //             address: 'Κώστα Βάρναλη 67',
+    //             city: 'Πετρούπολη',
+    //             postalCode: '13123'
+    //         },
+    //         comment: '',
+    //         companyId: 4,
+    //         couponcode: '',
+    //         discount: '',
+    //         fullname: 'Epameinondas Theodoropoulos',
+    //         people: 10,
+    //         phone: '6934534567',
+    //         pointsburned: 0,
+    //         price: 240,
+    //         quantity: 2,
+    //         storeName: 'Mpouzoukia-4',
+    //         storeType: 3,
+    //         wishDate: new Date('2021-06-20'),
+    //         companyAttachmentId: 1,
+    //         companyBannerId: 1
+    //     },
+    // ]
 
-    reservationsCancelMock: Reservations[] = [
-        {
-            id: 1,
-            address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123'
-            },
-            comment: '',
-            companyId: 1,
-            couponcode: '',
-            discount: '',
-            fullname: 'Epameinondas Theodoropoulos',
-            people: 8,
-            phone: '6934534567',
-            pointsburned: 0,
-            price: 140,
-            quantity: 2,
-            storeName: 'Mylos-1 - Canceled',
-            storeType: 1,
-            wishDate: new Date('2021-06-28T23:30:00'),
-            companyAttachmentId: 1,
-            companyBannerId: 1
+    // reservationsCancelMock: Reservations[] = [
+    //     {
+    //         id: 1,
+    //         address: {
+    //             address: 'Κώστα Βάρναλη 67',
+    //             city: 'Πετρούπολη',
+    //             postalCode: '13123'
+    //         },
+    //         comment: '',
+    //         companyId: 1,
+    //         couponcode: '',
+    //         discount: '',
+    //         fullname: 'Epameinondas Theodoropoulos',
+    //         people: 8,
+    //         phone: '6934534567',
+    //         pointsburned: 0,
+    //         price: 140,
+    //         quantity: 2,
+    //         storeName: 'Mylos-1 - Canceled',
+    //         storeType: 1,
+    //         wishDate: new Date('2021-06-28T23:30:00'),
+    //         companyAttachmentId: 1,
+    //         companyBannerId: 1
             
-        },
-        {
-            id: 2,
-            address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123'
-            },
-            comment: '',
-            companyId: 1,
-            couponcode: '',
-            discount: '',
-            fullname: 'Epameinondas Theodoropoulos',
-            people: 10,
-            phone: '6934534567',
-            pointsburned: 0,
-            price: 140,
-            quantity: 2,
-            storeName: 'Mylos-2 - Canceled',
-            storeType: 1,
-            wishDate: new Date('2021-06-21'),
-            companyAttachmentId: 1,
-            companyBannerId: 1
-        },
-        {
-            id: 3,
-            address: {
-                address: 'Αδελφών Πιερράκου 50',
-                city: 'Ζωγράφου',
-                postalCode: '157 71'
-            },
-            comment: '',
-            companyId: 5,
-            couponcode: '',
-            discount: '10',
-            fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
-            people: 8,
-            phone: '6934534567',
-            pointsburned: 0,
-            price: 80,
-            quantity: 0,
-            storeName: 'Ηλύσια Πεδία - Canceled',
-            storeType: 2,
-            wishDate: new Date('2021-06-20T19:30:00'),
-            companyAttachmentId: 9,
-            companyBannerId: 10
+    //     },
+    //     {
+    //         id: 2,
+    //         address: {
+    //             address: 'Κώστα Βάρναλη 67',
+    //             city: 'Πετρούπολη',
+    //             postalCode: '13123'
+    //         },
+    //         comment: '',
+    //         companyId: 1,
+    //         couponcode: '',
+    //         discount: '',
+    //         fullname: 'Epameinondas Theodoropoulos',
+    //         people: 10,
+    //         phone: '6934534567',
+    //         pointsburned: 0,
+    //         price: 140,
+    //         quantity: 2,
+    //         storeName: 'Mylos-2 - Canceled',
+    //         storeType: 1,
+    //         wishDate: new Date('2021-06-21'),
+    //         companyAttachmentId: 1,
+    //         companyBannerId: 1
+    //     },
+    //     {
+    //         id: 3,
+    //         address: {
+    //             address: 'Αδελφών Πιερράκου 50',
+    //             city: 'Ζωγράφου',
+    //             postalCode: '157 71'
+    //         },
+    //         comment: '',
+    //         companyId: 5,
+    //         couponcode: '',
+    //         discount: '10',
+    //         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+    //         people: 8,
+    //         phone: '6934534567',
+    //         pointsburned: 0,
+    //         price: 80,
+    //         quantity: 0,
+    //         storeName: 'Ηλύσια Πεδία - Canceled',
+    //         storeType: 2,
+    //         wishDate: new Date('2021-06-20T19:30:00'),
+    //         companyAttachmentId: 9,
+    //         companyBannerId: 10
             
-        },
-        {
-            id: 4,
-            address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123'
-            },
-            comment: '',
-            companyId: 4,
-            couponcode: '',
-            discount: '',
-            fullname: 'Epameinondas Theodoropoulos',
-            people: 10,
-            phone: '6934534567',
-            pointsburned: 0,
-            price: 240,
-            quantity: 2,
-            storeName: 'Mpouzoukia-4 - Canceled',
-            storeType: 3,
-            wishDate: new Date('2021-06-20'),
-            companyAttachmentId: 1,
-            companyBannerId: 1
-        },
-    ]
+    //     },
+    //     {
+    //         id: 4,
+    //         address: {
+    //             address: 'Κώστα Βάρναλη 67',
+    //             city: 'Πετρούπολη',
+    //             postalCode: '13123'
+    //         },
+    //         comment: '',
+    //         companyId: 4,
+    //         couponcode: '',
+    //         discount: '',
+    //         fullname: 'Epameinondas Theodoropoulos',
+    //         people: 10,
+    //         phone: '6934534567',
+    //         pointsburned: 0,
+    //         price: 240,
+    //         quantity: 2,
+    //         storeName: 'Mpouzoukia-4 - Canceled',
+    //         storeType: 3,
+    //         wishDate: new Date('2021-06-20'),
+    //         companyAttachmentId: 1,
+    //         companyBannerId: 1
+    //     },
+    // ]
 
     get reservationById() {
         return this._reservationById.asObservable();
@@ -240,20 +240,12 @@ export class ReservationsService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                // let res:HttpResponse<any> = new HttpResponse({status: 200, statusText: 'ola OK'})
-                // let ev: HttpEvent<any> = res
-                // return  of(ev).pipe(
-                //     delay(3000)
-                // );
-                debugger;
-                // return of(this.reservationsMock).pipe(delay(500));
                 return this.appHttpClient.get(environment.endpoints.store.reservation); 
             }),
             map((reservations: any) => {
                 let mapReservations = [];
                 reservations.forEach(rsrv => {
                     const newWishDate = this.getUtcOffset(new Date(rsrv.wishDate))
-                    debugger;
                     rsrv.wishDate = newWishDate;
                     mapReservations.push(rsrv);
                 });
@@ -278,6 +270,11 @@ export class ReservationsService {
                 }   
 
                 return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις ακυρωμένες κρατήσεις');
+                return EMPTY;
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -321,71 +318,44 @@ export class ReservationsService {
         )
     }
 
-    existingReview: boolean = false //Math.floor(Math.random() * 11) > 5 ? true : false; 
-
-    review = {
-        header: {
-            comment: 'hahahahahahahahahahah.....as poume oti perasame kala.',
-            companyid: 1,
-            reservationid: 1
-        }, 
-        detail: [
-            {
-                stars: 5,
-                type: 1
-            },
-            {
-                stars: 5,
-                type: 2
-            },
-            {
-                stars: 5,
-                type: 3
-            },
-        ],
-        reviewDate: new Date()
-    }
-
     checkForExistingReview(reservationId: number): Observable<Review> {
-        // return this.authService.userId
-        // .pipe(
-        //     take(1),
-        //     switchMap((userId: number) => {
-                
-        //         if(!userId) {
-        //             return throwError(ErrorCodes.UNAUTHORIZED_USER);
-        //         }   
 
-        //         const request = {
-        //             reservationId: reservationId
-        //         }
-
-        //         return this.appHttpClient.put<Review>(environment.endpoints.store.existingReview, request);
-        //     }),
-        //     tap(review => {
-        //         this._checkExistinReview.next(review);
-        //     }),
-        //     catchError(err => {
-        //         this.errorService.presentFailedAlert('Fetch reservation Error', err);
-        //         return EMPTY;
-        //     })
-        // )
-        if(this.existingReview) {
-            return of(this.review)
-            .pipe(
-                delay(400),
-                tap(review => {
-                    this._checkExistingReview.next(review);
-                })
-            )
-        } 
-        return of(null)
+        return this.authService.userId
         .pipe(
-            delay(400),
-            tap(empty => {
-                this._checkExistingReview.next(null);
+            take(1),
+            switchMap((userId: number) => {
+                
+                if(!userId) {
+                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                }   
+
+                const request = {
+                    "sortField": "",
+                    "sortOrder": "",
+                    "totalRows": "0",
+                    "totalPages": "0",
+                    "requestedPage": "0",
+                    "pageIndex": "0",
+                    "pageSize": "0",
+                    "filter": [
+                        {
+                            "key": "reservationId",
+                            "mark": "=",
+                            "value": reservationId.toString()
+                        }
+                    ]
+                }
+                
+                return this.appHttpClient.post(environment.endpoints.store.existingReview, request);
+            }),
+            tap((review: any) => {
+                this._checkExistingReview.next(review.data[0]);
+            }),
+            catchError(err => {
+                this.errorService.presentFailedAlert('Fetch reservation Error', err);
+                return EMPTY;
             })
-        );
+        )
     }
 
     fetchReservationById(reservationId: number) {

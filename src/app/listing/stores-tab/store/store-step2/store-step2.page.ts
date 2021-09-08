@@ -1,5 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Injectable, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ModalController, MenuController, PickerController, IonDatetime, LoadingController } from '@ionic/angular';
 import { ignoreElements, map } from 'rxjs/operators';
 import { MinimumReservation } from 'src/app/shared/models/minimumReservation.model';
@@ -101,7 +101,6 @@ function getTimezoneOffsetString(date: Date): string {
 @Injectable()
 export class MyCalendarUtils extends CalendarUtils {
   getMonthView(args: GetMonthViewArgs): MonthView {
-    // debugger;
     args.viewStart = args.viewDate;// subWeeks(startOfMonth(args.viewDate), 2);
     args.viewEnd =  addWeeks(endOfWeek(args.viewDate) , 3.6);//addMonths(args.viewDate, 1)//  //prepei na stelnetai apo to backend na to rithmizoume emeis poso tha einai anoixto
     return super.getMonthView(args);
@@ -152,13 +151,13 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   rakadikaTime: RakadikaTime;
   fragment: string;
   reservationId: number;
-  availability: boolean;
   monthViewDays: MonthViewDay[] = [];
   renderEvent: CalendarMonthViewBeforeRenderEvent
   customPickerOptions;
   plus_minus_clicked: boolean = false;
   scheduleDays: Days[];
   refresh: Subject<any> = new Subject();
+  availiableTimes: boolean;
   
   @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   @ViewChild('monthCalendar') monthCalendar: CalendarMonthViewComponent
@@ -195,7 +194,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     private storeStep2Service: StoreStep2Service,
     private pickerController: PickerController,
     private storeTabService: StoreTabService,
-    private loadingCtrl: LoadingController
+    private loadingCtrl: LoadingController,
+    private router: Router
   ) { }
 
 
@@ -245,7 +245,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
           loadingel.present();
                   //
         if (!paramMap.has("storeId")) {
-          debugger;
           this.navCtrl.navigateBack("/listing");
           return;
         }
@@ -253,7 +252,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
         this.storeId = paramMap.get("storeId");
         this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
           if(!store) {
-            debugger;
             this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
             // this.isLoading = false;
             this.loadingCtrl.dismiss();
@@ -262,11 +260,11 @@ export class StoreStep2Page implements OnInit, OnDestroy {
           this.storeWithTimes = store;
           this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
           if(this.storeWithTimesSchedule) {
-            // debugger;
+
             this.titlePrice = this.storeWithTimesSchedule.price;
           }
           this.isLoading = false;
-          debugger;
+
           this.loadingCtrl.dismiss();
         });
         })
@@ -287,15 +285,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.isLoading = true;
     this.rakadikaTime = null;
     this.reservationDay = null;
-   this.menuCtrl.enable(false, 'm1');
-   
-   
-  //  this.menuCtrl.isEnabled('m1').then(resp => {
-  //   console.log(resp)
-  //   debugger;
-  //  })
-
-    // this.pickerDate.value= new Date(Date.now()).toISOString()
+    this.availiableTimes = true;
+    this.menuCtrl.enable(false, 'm1');
    
   }
 
@@ -317,7 +308,6 @@ async showPicker() {
           text: "Ακύρωση",
           role: 'cancel',
           handler: (resp) => {
-            debugger;
             // this.rakadikaTime = null;
           }
         },
@@ -334,19 +324,6 @@ async showPicker() {
         }
       ],
       columns:this.getPickerColumns(true)
-    //   [{
-    //     name:'Hours',
-    //     options:this.getHours()
-    //   },
-    //   {
-    //     name:'Minutes',
-    //     options:this.getMinutes()
-    //   },
-    //   {
-    //     name:'Discounts',
-    //     options:this.getDiscounts()
-    //   },
-    // ]
     };
   
     let picker: HTMLIonPickerElement = await this.pickerController.create(options);
@@ -374,12 +351,11 @@ async showPicker() {
   
       const columns = this.getPickerColumns(false);
       picker.columns = columns;
-      debugger;
-    })
+
+    } );
     picker.present();
-    // picker.dismiss().then(resp => {
-    //   debugger;
-    // })
+
+    // me kathe epilogi imeras tha prepei analoga ti wra einai na exafanizontai oi proigoumenes wres
   }
 
 }
@@ -393,29 +369,20 @@ getPickerColumns(begin: boolean) {
   let selectedHoursIndex = 0;
   let selectedMinutesIndex = 0;
 
-  // if(begin) {
-  //   // discounts = discounts.slice(0,1);
-  //   selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
-  //   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
-  //   this.storeWithTimesSchedule.times.forEach(times => {
-  //     if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
-  //       discounts = [
-  //         {
-  //           text: '-'+times.discount+'%',
-  //           value: times.discount,
-  //           disabled: false
-  //         }
-  //       ]
-  //     }
-  //   });
-  // } else {
-  //   //thelwsi sindiasmo wra leptwn gia na vriskei an yparxei discount kai na to emfanizei. den emfanizei swsta ta minutes
-  //   // epish allazei tiw ra otan thn epilegeis. 
 
-  // }
-
+  //the hours and minutes the user has selected now
   selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
+
+  let filteredHours = this.storeWithTimesSchedule.daytimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+  // minutes = minutes.filter(min => filteredHours.some(filtered => min.value === filtered.minutes));
+  //find the index to the minute value that do not appera in minutes array
+  let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
+  if(index > 0) {
+    minutes[index].disabled = true;
+  }
+
+  // the discount to add to the spesific hour and minute
   this.storeWithTimesSchedule.daytimes.forEach(times => {
     if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
       discounts = [
@@ -427,6 +394,7 @@ getPickerColumns(begin: boolean) {
       ]
     }
   });
+  
 
 
   pickerColumns.push({
@@ -450,8 +418,11 @@ getPickerColumns(begin: boolean) {
 
 
 getHours() {
-  let options = [];
-  this.hours.forEach(element => {
+  let options: PickerColumnOption[] = [];
+  let allowedHours = this.storeWithTimesSchedule.daytimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+  // this.hours
+  allowedHours
+  .forEach(element => {
     options.push({
       text: element,
       value: element
@@ -462,7 +433,7 @@ getHours() {
 }
 
 getMinutes() {
-  let options = [];
+  let options: PickerColumnOption[] = [];
   this.minutes.forEach(element => {
     options.push({
       text: element,
@@ -490,13 +461,11 @@ getDiscounts() {
       this.duration = this.storeStep2Service.DURATION;
 
       if(!this.viewPeriod ) {
-        // debugger;
         this.viewPeriod = renderEvent.period;
         this.calendarEvents = [];
   
         this.storeWithTimes.weeklySchedule.forEach((schedule: ListingSchedule) => {
           let scheduleDay = this.days.find(day => day.id === schedule.day);
-          // debugger;
           /**
            * Search for deals and show them with green circle
            */
@@ -579,7 +548,7 @@ getDiscounts() {
           }
   
   
-        })
+        });
     
         // recurringEvents.forEach((event) => {
         //   const rule: RRule = new RRule({
@@ -654,7 +623,6 @@ getDiscounts() {
           });
         }
       });
-      debugger;
   }
 
   //allagi pou otan ta meiwnei na meionwnto kai ta mpoukalia
@@ -723,8 +691,8 @@ getDiscounts() {
   chechAvailability(from: string) {
     const dateFrom: Date = new Date(Date.now());
     const dateTo: Date = addWeeks(endOfWeek(dateFrom) , 3.6);
-    this.storeStep2Service.fetchPeopleAvailability(Number(this.storeId), dateFrom, dateTo, this.peopleNum).subscribe(availabilityDays => {
-      debugger;
+    this.storeStep2Service.fetchPeopleAvailability(Number(this.storeId), dateFrom, dateTo, this.peopleNum, this.storeType).subscribe(availabilityDays => {
+
       this.monthViewDays.forEach(monthViewDay => {
           let mDate = monthViewDay.date;
           let mMonth = mDate.getUTCMonth() + 1;
@@ -746,7 +714,7 @@ getDiscounts() {
           const dayOfMonth = monthViewDay.date.getDay();
           let openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
           if(tfind) {
-            let num = from === 'plus' ? 27 : 3;
+            let num = from === 'plus' ? 3 : 17; //test gia emena
             if(openDay && mDay !== num) {
               monthViewDay.inMonth = tfind.availability;
             } else {
@@ -762,23 +730,86 @@ getDiscounts() {
 
       if(this.previousReservationDay && this.previousReservationDay.date !== this.reservationDay.date) {
         let index = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.previousReservationDay.date.getTime());
-        debugger;
         this.monthViewDays[index].cssClass = undefined;
       }
       this.previousReservationDay = this.reservationDay;
 
       if(this.reservationDay) {
+          const rDate = this.reservationDay.date;
+          const rMonth = rDate.getUTCMonth() + 1;
+          const rDay = rDate.getUTCDate();
+          const rYear = rDate.getUTCFullYear();
+
+          if(this.storeType === StoreTypeIdEnum.rakadika) {
+
+            // we should refresh the day times with the new ones for the selected day schedule
+            // wfind the date that is the same with the selected day now (reservationDay)
+            let avDay = availabilityDays.find(availabilityDay => {
+              let aDate = availabilityDay.date;
+              let aMonth = aDate.getUTCMonth() + 1;
+              let aDay = aDate.getUTCDate();
+              let aYear = aDate.getUTCFullYear();
+              if(rMonth === aMonth && rDay === aDay && rYear === aYear) {
+                return true;
+              }
+              return false;
+            });
+
+            // ---- Mporei na ginei kai sto back end auto ---- //
+            const nowDate = new Date(Date.now());
+            const nowHours = nowDate.getHours();
+            const nowMinutes = nowDate.getMinutes();
+            let daytimesNow = [];
+            if(avDay) {
+              daytimesNow = avDay.daytimes.filter(daytime => {
+                if(Number(daytime.hours) === nowHours ) {
+                  // const minutes = daytime.minutes === '00' ? '0' : daytime.minutes;
+                  if(nowMinutes >= 0 && nowMinutes <= 30 && nowMinutes <= Number(daytime.minutes)) {
+                    return true;
+                  }  
+                  return false;
+                } else if(Number(daytime.hours) > nowHours) {
+                  return true;
+                }
+              });
+            }
+
+            // ---- Mporei na ginei kai sto back end auto ---- //
+
+            // if the store has available times
+            this.availiableTimes = daytimesNow.length <= 0 ? false : true;
+
+            this.storeWithTimesSchedule.daytimes = daytimesNow;
+
+            // New times now. So the hours and minutes that are available maybe have changed. 
+            // We should set it to null, so the user open and select the new ones
+            this.rakadikaTime = null;
+
+            //if has availiable times
+            if(this.availiableTimes) {
+              //Take the first possible time for reservation for this rakomeladiko
+              this.currentSelectedHours = {
+                Hours: {
+                  //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
+                  value: this.storeWithTimesSchedule.daytimes[0].hours
+                }
+              };
+
+              this.currentSelectedMinutes = {
+                Minutes: {
+                  value: this.storeWithTimesSchedule.daytimes[0].minutes
+                }
+              }
+            }
+            
+          }
+
           //refresh the selected reservation day
           this.reservationDay = this.monthViewDays.find(monthviewDay =>{
             const pDate = monthviewDay.date;
             const pMonth = pDate.getUTCMonth() + 1;
             const pDay = pDate.getUTCDate();
             const pYear = pDate.getUTCFullYear();
-
-            const rDate = this.reservationDay.date;
-            const rMonth = rDate.getUTCMonth() + 1;
-            const rDay = rDate.getUTCDate();
-            const rYear = rDate.getUTCFullYear();
 
           if(rMonth === pMonth && rDay === pDay && rYear === pYear) {
               monthviewDay.cssClass = monthviewDay.inMonth ? 'monthTest3' : undefined; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
@@ -790,7 +821,6 @@ getDiscounts() {
 
       this.refresh.next();
 
-      debugger;
     });
   }
 
@@ -800,7 +830,7 @@ getDiscounts() {
    
     if(selected.day.inMonth) {
       this.reservationDay = selected.day;
-      debugger;
+
       
       if(this.previousReservationDay) {
         this.previousReservationDay.cssClass = undefined;
@@ -808,7 +838,7 @@ getDiscounts() {
       // set the target's day border and background because is selected
       this.reservationDay.cssClass = 'monthTest3';
       // this.previousReservationDay = this.reservationDay;
-      debugger;
+
 
       //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma 
       this.storeWithTimesSchedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
@@ -829,26 +859,13 @@ getDiscounts() {
           this.chechAvailability('select');
         }
       } else if (this.storeType === StoreTypeIdEnum.rakadika) {
-
+        this.availiableTimes = true;
+        this.rakadikaTime = null;
         if(this.peopleNum === 0) {
           // this.peopleNum = 1;
           this.plusClick(Counters.PlusPeople);
         } else {
           this.chechAvailability('select2');
-        }
-
-        //Take the first possible time for reservation for this rakomeladiko
-        this.currentSelectedHours = {
-          Hours: {
-            //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
-            value: this.storeWithTimesSchedule.daytimes[0].hours
-          }
-        };
-
-        this.currentSelectedMinutes = {
-          Minutes: {
-            value: this.storeWithTimesSchedule.daytimes[0].minutes
-          }
         }
       }
 
@@ -860,24 +877,21 @@ getDiscounts() {
   }
 
   back() {
-    debugger;
     if(this.reservationId && this.fragment) {
       if(this.fragment === 'reservation-page-listing') {
         this.navCtrl.navigateBack(['/', 'listing', 'tabs','reservations-tab', 'reservation', this.reservationId])
         // this.navCtrl.navigateBack('/listing/tabs/reservations-tab/reservation/'+ this.reservationId)
-        this.storage.remove('reservationId');
         
       } else if(this.fragment && this.fragment === 'reservation-page-home') {
         this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId]);
-        this.storage.remove('reservationId');
       }
+      this.storage.remove('reservationId');
     }
 
   }
 
 
   eventClicked(event: CalendarEvent<any>): void {
-    debugger;
     if(event.id === 'deal') {
       const eventDay = event.start.getDay();
       const schedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
@@ -897,9 +911,7 @@ getDiscounts() {
       }).then((modalEl: HTMLIonModalElement) => {
         modalEl.present();
         modalEl.onWillDismiss().then(data => {
-          debugger
           if(data.data.open) {
-            debugger;
             const deal = {
               dealId: data.data.deal.id,
               findDay: findDay,
@@ -952,14 +964,15 @@ getDiscounts() {
       };
     }
 
-    debugger;
 
 
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation
        }
-      this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
+
+      const url = this.router.url.replace('store-step2', 'store-step3')
+      this.navCtrl.navigateForward([url], animations);
       this.resetAfterNavigate();
     })
     

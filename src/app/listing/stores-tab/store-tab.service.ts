@@ -284,7 +284,7 @@ export class StoreTabService {
                         {
                             hours: '21',
                             minutes: '00',
-                            discount: '5'
+                            discount: '50'
                         },
                     ]
                 },

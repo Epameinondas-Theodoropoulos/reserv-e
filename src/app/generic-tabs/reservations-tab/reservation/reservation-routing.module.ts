@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { StoreStep2Guard } from 'src/app/listing/stores-tab/store/store-step2/store-step2.guard';
 import { StoreStep3Guard } from 'src/app/listing/stores-tab/store/store-step3/store-step3.guard';
+import { StoreStepDealsGuard } from 'src/app/shared/guards/store-step-deals.guard';
 
 import { ReservationPage } from './reservation.page';
 
@@ -17,6 +18,11 @@ const routes: Routes = [
     // canLoad: [AuthGuard]
     canActivate: [StoreStep2Guard],
     // runGuardsAndResolvers: 'always'
+  },
+  {
+    path: 'store-step-deals',
+    loadChildren: () => import('./store-step-deals/store-step-deals.module').then( m => m.StoreStepDealsPageModule),
+    canActivate: [StoreStepDealsGuard]
   },
   {
     path: 'editStore/:storeId/store-step3',

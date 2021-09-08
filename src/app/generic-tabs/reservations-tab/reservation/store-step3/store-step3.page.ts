@@ -9,35 +9,9 @@ import { Details } from 'src/app/shared/models/Details.model';
 import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
+import { DetailsPage } from 'src/app/shared/pages/details/details.page';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { DetailsPage } from './details/details.page';
-import { StoreStep3Service } from './store-step3.service';
-
-// function LengthValidation(): ValidatorFn
-// {
-//   return (control: FormGroup): ValidationErrors | null => {
-//     const value: number = control.value || null;
-//     let errorLength: boolean = false;
-
-//     // den pianei to 0 giati einai antistoixo me to null
-//     if(!value) {
-//       return null;
-//     }
-
-//     if(value.toString().length < 10 || value.toString().length > 10) {
-//       errorLength = true;
-//     } else {
-//       return null;
-//     }
-//     debugger;
-//     return {
-//       errorLength
-//     }
-
-//   }
-
-// }
-
+import { StoreStep3Service } from 'src/app/shared/services/store-step3.service';
 @Component({
   selector: 'app-store-step3',
   templateUrl: './store-step3.page.html',
@@ -52,7 +26,7 @@ export class StoreStep3Page implements OnInit {
   reservationForm: FormGroup
   openDetails: boolean;
   userPoints: number;
-  points;
+  points: number;
   details: Details;
   reservationId: number;
 
@@ -107,34 +81,7 @@ export class StoreStep3Page implements OnInit {
             }
   
             this.preReservationDetails = preReservationDetails;
-  
-            this.storeStep3Service.getUserPoints()
-            .pipe(
-              switchMap(userPoints => {
-                this.userPoints = userPoints;
-                return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
-              }),
-              switchMap(points => {
-                debugger;
-                this.points = points;
-                
-                return this.storeStep3Service.getDetails(this.preReservationDetails.id)
-              })
-            ).subscribe(details => {
-              debugger;
-              this.details = details;
-              this.isLoading = false;
-              this.openDetails = false;
-              this.loadingCtrl.dismiss();
-            },
-            error => {
-              this.isLoading = false;
-              this.openDetails = false;
-              this.loadingCtrl.dismiss();
-              this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
-            })
-          
-  
+
             this.reservationForm = this.fb.group({
               fullname: [null, [Validators.required, Validators.minLength(5)]],
               phone: [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
@@ -147,14 +94,45 @@ export class StoreStep3Page implements OnInit {
               price: [null, Validators.required],
               people: [null, Validators.required],
               comment: [null],
-              // offerid: [null], // tha mpei sthn selida tou deal
+              dealInfo: [null]
+            });
+  
+            this.storeStep3Service.getUserPoints()
+            .pipe(
+              switchMap(userPoints => {
+                this.userPoints = userPoints;
+                return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
+              }),
+              switchMap(points => {
+                debugger;
+                this.points = points;
+                
+                return this.storeStep3Service.getFullname();
+              }),
+              switchMap(userFullname => {
+                this.reservationForm.patchValue({fullname: userFullname});
+                return this.storeStep3Service.getDetails(this.preReservationDetails.id);
+              })
+            ).subscribe(details => {
+              debugger;
+              this.details = details;
+              this.isLoading = false;
+              this.openDetails = false;
+              this.loadingCtrl.dismiss();
+            },
+            error => {
+              this.isLoading = false;
+              this.openDetails = false;
+              this.loadingCtrl.dismiss();
+              const url = this.router.url.replace('store-step3', 'store-step2');
+              this.navCtrl.navigateBack([url]);
             })
   
-  
             this.reservationForm.patchValue({companyId: this.preReservationDetails.id});
-  
            
             this.reservationForm.patchValue({people: this.preReservationDetails.people});
+
+            this.reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
   
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.mpouzoukia) {
               this.reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
@@ -257,10 +235,11 @@ export class StoreStep3Page implements OnInit {
         reservation
       }
     }
-    this.reservationForm.reset();
-   
+
     const url = this.router.url.replace('store-step3', 'confirmation')
-    this.navCtrl.navigateForward([url], animations);
+    this.navCtrl.navigateForward([url], animations).then(() => {
+      this.reservationForm.reset();
+    });
 
   }
 

@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { LoadingController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { forkJoin } from 'rxjs';
-import { ConfirmationService } from 'src/app/listing/stores-tab/store/confirmation/confirmation.service';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { StorageService } from 'src/app/shared/services/storage.service';

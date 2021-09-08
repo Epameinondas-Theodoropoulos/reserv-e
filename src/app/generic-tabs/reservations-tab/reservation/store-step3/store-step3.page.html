@@ -100,7 +100,7 @@
 
         <ion-item lines="full" class="form-item">
           <ion-label position="floating">Κωδικός κουπονιού</ion-label>
-          <ion-input  type="text" formControlName="couponcode">
+          <ion-input  type="text" formControlName="couponcode" maxlength="6">
           </ion-input>
         </ion-item>
         <div *ngIf="couponcode.dirty && couponcode.errors" class="errors">

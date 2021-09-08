@@ -7,18 +7,24 @@ import { StoresComponent } from './components/stores/stores.component';
 import { ApplicationHttpClient } from './services/base-data.service';
 import { DealModalPageModule } from '../listing/stores-tab/store/deal-modal/deal-modal.module';
 import { RatingComponent } from './components/rating/rating.component';
+import { StoreStepDealsComponent } from './components/store-step-deals/store-step-deals.component';
 
-
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @NgModule({
-  declarations: [ModalBaseComponent, StoresComponent, RatingComponent],
+  declarations: [
+    ModalBaseComponent, 
+    StoresComponent, 
+    RatingComponent,
+    StoreStepDealsComponent],
   imports: [
     CommonModule,
     IonicModule,
     ModalCitiesPageModule,
-    DealModalPageModule
+    DealModalPageModule,
+    FontAwesomeModule
   ],
-  exports: [ModalBaseComponent, StoresComponent, RatingComponent],
+  exports: [ModalBaseComponent, StoresComponent, RatingComponent, StoreStepDealsComponent],
   providers: [ApplicationHttpClient]
 })
 export class SharedModule { }

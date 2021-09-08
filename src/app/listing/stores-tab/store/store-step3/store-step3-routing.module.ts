@@ -10,7 +10,7 @@ const routes: Routes = [
   },
   {
     path: 'details',
-    loadChildren: () => import('./details/details.module').then( m => m.DetailsPageModule)
+    loadChildren: () => import('../../../../shared/pages/details/details.module').then( m => m.DetailsPageModule)
   }
 ];
 

@@ -7,39 +7,9 @@ import { enteringAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { StorageService } from '../../services/storage.service';
 import { of, Subject } from 'rxjs';
 import { delay } from 'rxjs/operators';
+import { Areas, Cities, CitiesData, SubAreas } from '../../models/location.model';
 
-export interface SubAreas {
-  id: number;
-  name: string;
-  isChecked: boolean;
-}
 
-export interface Areas {
-  id: number;
-  name: string;
-  subareas?: SubAreas[] ;
-  isChecked: boolean;
-  indeterPerioxes: boolean;
-  open: boolean;
-}
-
-export interface Cities {
-  id: number;
-  name: string;
-  areas?: Areas[]
-  isChecked: boolean;
-  open: boolean;
-}
-
-export interface CitiesData {
-  perioxi:string
-  Areas?: [
-    {
-      area: string;
-      SubAreas?: string[]
-    }
-  ]
-}
 
 
 @Component({

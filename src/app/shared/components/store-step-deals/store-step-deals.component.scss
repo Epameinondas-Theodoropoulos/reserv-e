@@ -1,0 +1,115 @@
+ion-list {
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.list-items {
+    margin-top: 1.3vh;
+}
+
+.group-counters {
+    .bottom-line {
+        border-bottom: 2px solid #aa93c1;
+        border-left: 2px solid #aa93c1;
+        border-right: 2px solid #aa93c1;
+    }
+    
+    .top-line {
+        border-top: 2px solid #aa93c1;
+        border-left: 2px solid #aa93c1;
+        border-right: 2px solid #aa93c1;
+    }
+
+    .single-bottom {
+        border-bottom: 2px solid #aa93c1;
+    }
+}
+
+.counters {
+    .counter {
+        display: flex;
+        --ripple-color: rgb(199, 154, 241);
+
+        ion-label {
+            align-self: center;
+        }
+
+        .only-btlNum {
+            margin-right: 19vw;
+        }
+    }
+
+    .titlos {
+        margin-top: 10px;
+        // --background: rgb(215, 215, 255);
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+.date {
+    width: 100%;
+}
+
+ion-card {
+    height: 60%;
+    @media only screen and (min-width: 360px) {
+        height: 70%;
+    }
+    @media only screen and (min-width: 375px) {
+        height: 60%;
+    }
+    width: 100%;
+    ion-card-header {
+        ion-card-title {
+            font-size: 1em;
+        }
+    }
+    ion-card-content {
+        height: 55%;
+        @media only screen and (min-width: 360px) {
+            height: 45%;
+        }
+        @media only screen and (min-width: 375px) {
+            height: 55%;
+        }
+        display: flex;
+        justify-content: center;
+        ion-chip {
+            font-size: 0.8em;
+            align-self: flex-end;
+        }
+    }
+}
+
+.deal-quantity {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    ion-label {
+        align-self: center;
+        border: 2px solid #aa93c1;
+        padding: 10px;
+    }
+}
+
+.select-time {
+    margin-top: 10px;
+    --border-width: 2px;
+    --border-color: #aa93c1;
+    --ripple-color: rgb(233, 215, 250);
+}
+
+.step3-button {
+    margin: 0;
+}
+
+.btnDisable {
+    color: #00000042 !important;
+    --border-color: #aa93c142 !important;
+} 
+
+.selected {
+    background: var(--ion-color-success);
+}

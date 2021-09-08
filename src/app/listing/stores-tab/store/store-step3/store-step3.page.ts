@@ -10,8 +10,8 @@ import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/
 import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { DetailsPage } from './details/details.page';
-import { StoreStep3Service } from './store-step3.service';
+import { DetailsPage } from '../../../../shared/pages/details/details.page';
+import { StoreStep3Service } from '../../../../shared/services/store-step3.service';
 
 // function LengthValidation(): ValidatorFn
 // {
@@ -52,7 +52,7 @@ export class StoreStep3Page implements OnInit {
   reservationForm: FormGroup
   openDetails: boolean;
   userPoints: number;
-  points;
+  points: number;
   details: Details;
   dealInfo: any;
 
@@ -131,8 +131,6 @@ export class StoreStep3Page implements OnInit {
                 return this.storeStep3Service.getFullname();
               }),
               switchMap(userFullname => {
-                debugger;
-                
                 this.reservationForm.patchValue({fullname: userFullname});
                 return this.storeStep3Service.getDetails(this.preReservationDetails.id);
               })
@@ -147,7 +145,8 @@ export class StoreStep3Page implements OnInit {
               this.isLoading = false;
               this.openDetails = false;
               this.loadingCtrl.dismiss();
-              this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
+              const url = this.router.url.replace('store-step3', 'store-step2');
+              this.navCtrl.navigateBack([url]);
             })
   
             this.reservationForm.patchValue({companyId: this.preReservationDetails.id});
@@ -156,7 +155,6 @@ export class StoreStep3Page implements OnInit {
 
             this.reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
 
-  
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.mpouzoukia) {
               this.reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
               const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
@@ -164,7 +162,6 @@ export class StoreStep3Page implements OnInit {
               const wishdate: Date = new Date(this.preReservationDetails.reservationDay.date);
               wishdate.setHours( 23,  30);
               this.reservationForm.patchValue({wishdate: wishdate}); 
-              debugger;
             }
             
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
@@ -260,10 +257,10 @@ export class StoreStep3Page implements OnInit {
       }
     }
     
-   
-    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'confirmation'], animations).then(() => {
+    const url = this.router.url.replace('store-step3', 'confirmation')
+    this.navCtrl.navigateForward([url], animations).then(() => {
       this.reservationForm.reset();
-    })
+    });
 
   }
 

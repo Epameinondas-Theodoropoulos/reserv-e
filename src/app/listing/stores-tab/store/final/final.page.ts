@@ -1,11 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { IonDatetime, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
 import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { FinalService } from './final.service';
 import { Calendar } from '@ionic-native/calendar/ngx';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { Subscription } from 'rxjs';

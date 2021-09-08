@@ -6,7 +6,6 @@ import { Item } from '../../shared/models/item.model';
 import { StorageService } from '../../shared/services/storage.service';
 import { NativePageTransitions, NativeTransitionOptions } from '@ionic-native/native-page-transitions/ngx';
 import { AnimationOptions, NavigationOptions } from '@ionic/angular/providers/nav-controller';
-// import { DetailsPage } from '../details/details.page';
 import { ModalCitiesPage } from '../../shared/pages/modal-perioxes/modal-cities.page';
 import { enter_leavingAnimation } from '../../shared/animation';
 import { Days, StoresService } from '../../shared/services/stores.service';
