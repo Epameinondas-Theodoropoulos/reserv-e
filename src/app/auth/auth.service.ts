@@ -17,7 +17,10 @@ export interface AuthResponseData {
   // refreshToken: string;
   id: number;
   points:number;
-  fullname: string;
+  fullname: {
+    firstname: string;
+    lastname: string
+  }
   // expiresIn: string;
   // registered?: boolean;
 }
@@ -53,12 +56,15 @@ export class AuthService implements OnDestroy {
         }
         return this.appHttpClient.post(environment.endpoints.auth.autologin, request)
         .pipe(map((userData: any) => {
-          const storedData = {
-            userId: userData.id,
+          const storedData: AuthResponseData = {
+            id: userData.id,
             email: userData.email,
             token: userData.token,
             points: userData.points,
-            fullname: userData.firstname + " " + userData.lastname
+            fullname: {
+              firstname: userData.firstname,
+              lastname: userData.lastname
+            }
           }
           return storedData;
         }))
@@ -71,7 +77,7 @@ export class AuthService implements OnDestroy {
         }
 
         const user = new User(
-          storedData.userId,
+          storedData.id,
           storedData.email,
           storedData.points,
           storedData.fullname,
@@ -83,7 +89,7 @@ export class AuthService implements OnDestroy {
         if(user)
         {
           this._user.next(user);
-          this.storeAuthData(user.id, user.token, user.email, user.points );
+          this.storeAuthData(user.id, user.token, user.email, user.points, user.fullname );
           // this.autoLogout(user.tokenDuration);
         }
       }),
@@ -173,6 +179,18 @@ get userIsAuthneticated() {
     )
   }
 
+  get email() {
+    return this._user.asObservable().pipe(
+      map(user => {
+        if(user) {
+          return user.email;
+        } else {
+          return null;
+        }
+      })
+    )
+  }
+
   login(credentials: {username, password}) {
     // twra epeidh tha kanoyme kanoniko login tha to valoyme se allo shmeio
     this._userIsAuthneticated = true;
@@ -189,7 +207,10 @@ get userIsAuthneticated() {
           email: userData.email,
           token: userData.token,
           points: userData.points,
-          fullname: userData.firstname + " " + userData.lastname
+          fullname: {
+            firstname: userData.firstname,
+            lastname: userData.lastname
+          }
         }
         return userMappedData;
       }),
@@ -223,7 +244,10 @@ get userIsAuthneticated() {
             email: userData.email,
             token: userData.token,
             points: userData.points,
-            fullname: userData.firstname + " " + userData.lastname
+            fullname: {
+              firstname: userData.firstname,
+              lastname: userData.lastname
+            }
           }
           return userMappedData;
         }),
@@ -244,19 +268,20 @@ get userIsAuthneticated() {
 
     this._user.next(user);
     // this.autoLogout(user.tokenDuration);
-    this.storeAuthData(userData.id, userData.token, userData.email, userData.points );
+    this.storeAuthData(userData.id, userData.token, userData.email, userData.points, userData.fullname );
   }
 
   
 
   
-  private storeAuthData(userId: number, token: string, email: string , points: number )
+  private storeAuthData(userId: number, token: string, email: string , points: number, fullname: {firstname: string, lastname: string } )
   {
     const data = {
       userId: userId,
       token: token,
       email: email,
-      points: points
+      points: points,
+      fullname: fullname
     };
     this.storage.set('authData', data); // to theloume gia to autologin
   }

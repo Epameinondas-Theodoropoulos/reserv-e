@@ -56,13 +56,15 @@ export class HomePage implements OnInit, OnDestroy {
     .subscribe(e => {
       
       const url: string = e['url'];
-      if(url.includes('/reservation/') ) {
+      if(url.includes('/reservation/') || url.includes('/profile-tab/logariasmos2') || url.includes('/profile-tab/favourites')) {
         this.showTabs = false;
       } else {
         this.showTabs = true;
       }
-     
+
       if ((url.includes('reservations-tab') && url.includes('/reservation/')) || this.previous.includes('/reservation/')) { // check for reservation only
+        this.tabTransition(this.tabBar)
+      } else if( url.includes('/profile-tab') && (url.includes('/profile-tab/logariasmos2') || url.includes('/profile-tab/favourites') || this.previous.includes('/profile-tab'))) {
         this.tabTransition(this.tabBar)
       }
       this.previous = e['url'];

@@ -64,8 +64,18 @@ export class ProfileTabPage implements OnInit, OnDestroy {
 
   }
 
+  goFavourites() {
+
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation,
+      relativeTo: this.route
+    }
+
+    this.navCtrl.navigateForward(['favourites'], animations);
+
+  }
+
   ionViewWillEnter() {
-    debugger;
     //arketa mpakalikos tropos// alla den exw vrei kati allo pros to paron/ an to valw na einai to guard me canLoad
     // this.storage.get('authData').then(authData => {
     //   if(!authData) {
@@ -96,7 +106,6 @@ export class ProfileTabPage implements OnInit, OnDestroy {
   }
 
   ionViewWillLeave() {
-    debugger;
   }
 
 }

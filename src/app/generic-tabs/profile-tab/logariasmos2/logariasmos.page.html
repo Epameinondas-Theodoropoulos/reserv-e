@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/'+ baseUrl + '/tabs/profile-tab'"  ></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <h6>Ο λογαριασμός μου</h6>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content padding>
+  <!-- List of Input Items -->
+<ion-list *ngIf="!loading">
+  <form (ngSubmit)="onSubmit()" [formGroup]="logariasmosForm">
+    <div class="input-group">
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input inputmode="email" type="email" formControlName="email" clearInput></ion-input>
+      </ion-item>
+
+      <div *ngIf="(email.dirty || email.touched) && email.errors" class="errors">
+        <span *ngIf="email.errors?.required">Το email είναι απαραίτητο</span>
+        <span *ngIf="email.errors?.email">Λάθος μορφή email</span>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Ονομα</ion-label>
+        <ion-input inputmode="text" type="text" formControlName="firstname" clearInput></ion-input>
+      </ion-item>
+
+      <div *ngIf="(firstname.dirty || firstname.touched) && firstname.errors" class="errors">
+        <span *ngIf="firstname.errors?.required">Το όνομα είναι απαραίτητο</span>
+        <span *ngIf="firstname.errors?.minlength">Τουλάχιστον 5 χαρακτήρες</span>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Επιθετο</ion-label>
+        <ion-input inputmode="text" type="text" formControlName="lastname" clearInput></ion-input>
+      </ion-item>
+
+      <div *ngIf="(lastname.dirty || lastname.touched) && lastname.errors" class="errors">
+        <span *ngIf="lastname.errors?.required">Το επίθετο είναι απαραίτητο</span>
+        <span *ngIf="lastname.errors?.minlength">Τουλάχιστον 5 χαρακτήρες</span>
+      </div>
+
+      <ion-item (click)="goChangePhone()">
+        <ion-label position="stacked">Τηλεφωνο</ion-label>
+        <ion-input readonly type="text" inputmode="numeric" formControlName="phone" maxlength="10"></ion-input>
+        <!-- <ion-input readonly></ion-input> -->
+      </ion-item>
+
+      <!-- <div *ngIf="phone.dirty && phone.errors" class="errors">
+        <span *ngIf="phone.errors?.required">Το τηλέφωνο είναι απαραίτητο</span>
+        <span *ngIf="phone.errors?.pattern">Δεν είναι η σωστή μορφή τηλεφώνου</span>
+      </div> -->
+
+    </div>
+
+    <!-- Open another modal from code -->
+    <ion-button class="ion-text-start" expand="full" color="light" (click)="goChangePassword()" *ngIf="level === 0">
+      <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      Αλλαγή κωδικού
+    </ion-button>
+
+    <ion-button type="submit" class="ion-text-start" expand="full" color="tertiary" [disabled]="logariasmosForm.valid && openSave" *ngIf="level === 0">
+      <ion-icon name="save-outline" slot="end"></ion-icon>
+      Αποθήκευση
+    </ion-button>
+
+  </form>
+</ion-list>
+
+
+<!-- <app-change-password *ngIf="level === 1"></app-change-password> -->
+  
+</ion-content>
+
+<ion-footer>
+  
+</ion-footer>
+

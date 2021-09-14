@@ -33,7 +33,6 @@ export const enter_leavingAnimation = (baseEl: HTMLElement, opts?: any): Animati
 };
 
 export const enteringAnimation = (baseEl: HTMLElement, opts?: any): Animation => {
-  // debugger;
   if(opts.direction === 'forward') {
     const wrapperAnimation = createAnimation()
     .addElement(opts.enteringEl)

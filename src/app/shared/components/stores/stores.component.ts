@@ -1,7 +1,8 @@
 import { AfterContentInit, AfterViewChecked, AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
-import { enter_leavingAnimation } from '../../animation';
+import { enteringAnimation, enter_leavingAnimation } from '../../animation';
 import { ListingStores } from '../../models/listingStores.model';
 import { MinimumReservation } from '../../models/minimumReservation.model';
 import { Schedule } from '../../models/schedule.model';
@@ -21,25 +22,26 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   @Input('storeLoading') storeLoading: boolean = true;
   @Input('filteredFlag') filteredFlag: boolean;
   @Input('day') day: number;
+  @Input('fromTab') fromTab: string;
 
   days: Days[] = [] ;
   
   stores: Store[];
   refresh: boolean = false;
   parties_lives: string;
+  baseUrl: string;
 
 
   constructor(
     private storesService: StoresService,
     private navCtrl: NavController,
-    private storage: StorageService 
+    private router: Router 
   ) { }
 
   ngOnInit() {
     console.log('Stores Oninit')
+    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.days = this.storesService.days;
-    console.log(this.ListingStores[0])
-
   }
 
   reducer(acc:string , item:any) {
@@ -73,9 +75,24 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   }
 
   onClickStore(store: ListingStores) {
-    console.log("clicked store");
-    let animations: NavigationOptions = {
-      animation: enter_leavingAnimation
+    console.log("from Store Component ---> to Store Page");
+    let animations: NavigationOptions;
+
+    if(this.fromTab) {
+      debugger;
+      animations = { 
+        queryParams: {
+          tab: this.fromTab,
+          fromTabUrl: this.baseUrl
+        },
+        animation: enter_leavingAnimation
+        // animationDirection: "forward",
+        // animated: true
+      }
+    } else {
+      animations = {
+        animation: enter_leavingAnimation
+      }
     }
 
     this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page

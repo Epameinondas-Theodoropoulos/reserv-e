@@ -49,12 +49,12 @@ export class ListingPage implements OnInit {
       console.log('Listing NavigationEnd'+this.previous)
       
       const url: string = e['url'];
-      if(url.includes('stores-tab/store/') || url === '/auth' || url.includes('/reservation/') ) {
+      if(url.includes('stores-tab/store/') || url === '/auth' || url.includes('/reservation/') || url.includes('profile-tab/logariasmos2') || url.includes('profile-tab/favourites')) {
         this.showTabs = false;
       } else {
         this.showTabs = true;
       }
-      
+
       if(!url.includes('profile-tab') && !url.includes('notifications-tab') 
       // &&(url.includes('reservations-tab') && url.includes('reservation/'))
       && (this.previous === '/listing/tabs/stores-tab' && url.includes('stores-tab/store/'))
@@ -64,6 +64,8 @@ export class ListingPage implements OnInit {
       ) {
         this.tabTransition(this.tabBar)
       } else if ((url.includes('reservations-tab') && url.includes('/reservation/')) || this.previous.includes('listing/tabs/reservations-tab/reservation/')) { // check for reservation only
+        this.tabTransition(this.tabBar)
+      } else if( url.includes('/profile-tab') && (url.includes('/profile-tab/logariasmos2') || url.includes('/profile-tab/favourites') || this.previous.includes('/profile-tab'))) {
         this.tabTransition(this.tabBar)
       }
       this.previous = e['url'];
@@ -75,7 +77,7 @@ export class ListingPage implements OnInit {
 
   ionViewDidEnter() {
     console.log('Listing DidEnter')
-    console.log(this.tabs)
+
   }
 
   navigate() {

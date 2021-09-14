@@ -34,7 +34,6 @@ export class ProfileTabGuard implements CanActivate {
     .pipe(
       take(1),
       switchMap(isAuthneticated=> {
-        debugger;
         if(!isAuthneticated)
         {
 
@@ -47,7 +46,6 @@ export class ProfileTabGuard implements CanActivate {
       }),
       tap(isAuthneticated => {
         if(!isAuthneticated) {
-          debugger;
           const options: NavigationOptions = {
             replaceUrl: true
           }

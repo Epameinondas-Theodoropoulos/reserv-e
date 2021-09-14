@@ -27,14 +27,6 @@ export class StoreStep2Service {
         );
     }
 
-    
-    fetchPeopleAvailabilityRakadika() {
-        //me to pou pataei imera kai kalei to availability gia kathe +/- atomou tha mas gyrnaei tis diathesimes wres kai lepta. 
-        // Opote ston picker tha emfanizw mono auta pou mas dinei diathesima. 
-        // opote xrisimopoioume to idio call alla vazoume kai ton typo tou magaziou pou zitaei to availability alla tha gyrnaei diaforetika
-    }
-
-
     fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, storeType?: number): Observable<any> {
         let PeopleAvailability: boolean = Math.floor(Math.random() * 21) > 10 ? true : false;
         // return of(PeopleAvailability).pipe(delay(500));

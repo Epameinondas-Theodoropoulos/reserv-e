@@ -31,7 +31,7 @@ export class StoreStepDealsService {
             return this._storeDealsSchedule.asObservable();
         }
 
-        fetchPeopleAvailability(storeId: number, reservationDate: Date, persons: number, storeType?: number): Observable<any> {
+        fetchPeopleAvailability(storeId: number, dateFrom: Date, persons: number, storeType?: number): Observable<any> {
             debugger;
             let PeopleAvailability: boolean = Math.floor(Math.random() * 21) > 10 ? true : false;
             // return of(PeopleAvailability).pipe(delay(500));
@@ -46,7 +46,7 @@ export class StoreStepDealsService {
     
                     const request = {
                         storeId,
-                        reservationDate,
+                        dateFrom,
                         persons
                     }
                     debugger;

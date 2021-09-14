@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/'+ baseUrl + '/tabs/profile-tab'" (click)="onBack()" ></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <h6>Αγαπημένα</h6>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list >
+    <ion-item lines="full" class="text-item">
+      <ion-text>
+        Προσθεσε τα αγαπημενα σου club και ρακομελαδικα και κανε την κρατηση σου πιο γρηγορα. 
+        Ταυτογχρονα θα σου ερχονται ειδοποιησεις με τις προσφορες και τα party - live που θα γινονται.
+      </ion-text>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="!storeLoading">
+    <br>
+    <app-stores 
+    [storeLoading]="storeLoading" 
+    [ListingStores]="listingStores"
+    [fromTab]="'favourites'"
+    ></app-stores>
+  </div>
+</ion-content>

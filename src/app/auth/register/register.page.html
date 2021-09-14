@@ -16,8 +16,8 @@
       </ion-item>
 
       <div *ngIf="(email.dirty || email.touched) && email.errors" class="errors">
-        <span *ngIf="email.errors?.required">Email is required</span>
-        <span *ngIf="email.errors?.email">Email is invalid</span>
+        <span *ngIf="email.errors?.required">Το email είναι απαραίτητο</span>
+        <span *ngIf="email.errors?.email">Λάθος μορφή email</span>
       </div>
 
       <ion-item>
@@ -33,7 +33,7 @@
       </ion-item>
 
       <div *ngIf="(firstname.dirty || firstname.touched) && firstname.errors" class="errors">
-        <span *ngIf="firstname.errors?.required">Email is required</span>
+        <span *ngIf="firstname.errors?.required">Το όνομα είναι απαραίτητο</span>
       </div>
 
       <ion-item>
@@ -41,7 +41,7 @@
       </ion-item>
 
       <div *ngIf="(lastname.dirty || lastname.touched) && lastname.errors" class="errors">
-        <span *ngIf="lastname.errors?.required">Email is required</span>
+        <span *ngIf="lastname.errors?.required">Το επίθετο είναι απαραίτητο</span>
       </div>
 
     </div>

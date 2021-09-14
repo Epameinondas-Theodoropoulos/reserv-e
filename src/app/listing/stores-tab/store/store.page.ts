@@ -42,6 +42,8 @@ export class StorePage implements OnInit {
   originalHeaderHeight: number;
   parties_livesBooleanArr = [];
   storeId: string;
+  fromTab: string;
+  fromTabUrl: string;
 
   @ViewChild("header") header;
   @ViewChild("toolbar") toolbar;
@@ -75,12 +77,19 @@ export class StorePage implements OnInit {
     this.storage.get('storeType').then((storeType) => {
       this.storeType = storeType;
     });
+
+    this.route.queryParams.subscribe(queryParams => {
+      this.fromTab = queryParams.tab;
+      this.fromTabUrl = queryParams.fromTabUrl;
+    });
+
     this.route.paramMap.subscribe({
       next: (paramMap) => {
         if (!paramMap.has("storeId")) {
           this.navCtrl.navigateBack("/listing");
           return;
         }
+        
         
         this.storeId = paramMap.get("storeId");
   
@@ -273,8 +282,17 @@ export class StorePage implements OnInit {
   }
 
   
-  deleteTabHeight() {
+  onBack() {
+    let animations: NavigationOptions;
     this.storage.remove('tabBarHeight');
+    if(this.fromTab && this.fromTab === 'favourites') {
+      animations = { 
+        animationDirection: "back",
+        animated: true
+      }
+      this.navCtrl.navigateBack(this.fromTabUrl + '/tabs/profile-tab/favourites', animations);
+    }
+
   }
 
   getIcon(attachmentId: number) {

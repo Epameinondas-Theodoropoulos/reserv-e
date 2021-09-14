@@ -40,8 +40,11 @@ export class StoreStep3Service {
         // return this.authService.points; //tous pairnei apo to login kai tous epistrefei
     }
 
-    getFullname():Observable<string> {
-        return this.authService.fullname.pipe(map(fullname => fullname = 'Επαμεινώνδας Θεοδωρόπουλος'));
+    getFullname():Observable<{
+        firstname: string;
+        lastname: string
+      }> {
+        return this.authService.fullname;
     }
 
 

@@ -18,8 +18,12 @@ const routes: Routes = [
   },
   {
     path: 'logariasmos2',
-    loadChildren: () => import('./logariasmos2/logariasmos2.module').then( m => m.Logariasmos2PageModule)
-  }
+    loadChildren: () => import('./logariasmos2/logariasmos.module').then( m => m.Logariasmos2PageModule)
+  },
+  {
+    path: 'favourites',
+    loadChildren: () => import('./favourites/favourites.module').then( m => m.FavouritesPageModule)
+  },
 ];
 
 @NgModule({

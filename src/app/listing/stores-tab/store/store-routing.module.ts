@@ -7,6 +7,7 @@ import { StoreStep2Guard } from './store-step2/store-step2.guard';
 import { StoreStep3Guard } from './store-step3/store-step3.guard';
 
 import { StorePage } from './store.page';
+import { FinalGuard } from 'src/app/shared/guards/final.guard';
 
 const routes: Routes = [
   {
@@ -39,7 +40,8 @@ const routes: Routes = [
   },
   {
     path: 'final',
-    loadChildren: () => import('./final/final.module').then( m => m.FinalPageModule)
+    loadChildren: () => import('../../../shared/pages/final/final.module').then( m => m.FinalPageModule),
+    canActivate: [FinalGuard]
   },
   {
     path: '**',

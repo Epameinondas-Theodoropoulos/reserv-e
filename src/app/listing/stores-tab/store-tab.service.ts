@@ -719,10 +719,8 @@ export class StoreTabService {
                     return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
                 }   
                 return this.appHttpClient.get(environment.endpoints.listing.recentReservations);
-                // return of(this.mockRecentReservations);
             }),
             tap(recentReservations =>{
-                debugger;
                 this._recentReservations.next(recentReservations);
             })
         )

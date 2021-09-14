@@ -1,0 +1,158 @@
+import { Component, OnInit } from '@angular/core';
+import { AnimationBuilder, AnimationController, IonRouterOutlet, ModalController } from '@ionic/angular';
+import { ModalBaseComponent } from '../../../shared/components/modal-base/modal-base.component';
+import {leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../../shared/animation';
+import {enterModalAnimation as enterAnimation}  from '../../../shared/animation';
+import { ChangePasswordComponent } from './change-password/change-password.component';
+import { ChangePhoneComponent } from './change-phone/change-phone.component';
+import { FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { LogariasmosService } from './logariasmos.service';
+
+@Component({
+  selector: 'app-logariasmos',
+  templateUrl: './logariasmos.page.html',
+  styleUrls: ['./logariasmos.page.scss'],
+})
+export class LogariasmosPage implements OnInit {
+
+  level: number = 0;
+  leavingAnimation: AnimationBuilder;
+  logariasmosForm: FormGroup;
+  baseUrl: string;
+  loading: boolean;
+  originalFirstname: string;
+  originalLastname: string;
+  originalEmail: string;
+  openSave: boolean;
+
+  constructor(    
+    private modalCtrl: ModalController, 
+    private routerOutlet: IonRouterOutlet,
+    private animationCtrl: AnimationController, //xrisimopoieitai mesa sto bind tou animation
+    private fb: FormBuilder,
+    private router: Router,
+    private logariasmosService: LogariasmosService
+    ) { }
+
+  ngOnInit(  ) {
+    this.leavingAnimation = leavingAnimation;
+    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
+    this.loading = true;
+    this.openSave = true;
+    this.logariasmosForm = this.fb.group({
+      email: [null, [Validators.required, Validators.email]],
+      firstname: [null, [Validators.required, Validators.minLength(5)]],
+      lastname: [null, [Validators.required, Validators.minLength(5)]],
+      phone: [null, [Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
+      /**
+       * Otan paw na kanw kratisi the ypoxreotika to kinito. 
+       * An den to exei valei edw pera, tote exoume keno kinito. 
+       * Otan tha to pataei tha tou vgazei ena modal gia na simplirwsei to kinito. 
+       * Tha pataei 'Apostoli kwdikou' opote kai tha tou erxetai kwdikos epivevaiosis
+       * Afou to vazei tha einai apothikeumeno edw pera. 
+       * An thelei na to allaxei tha akolouthei to flow edw pera. 
+       */
+    });
+
+     this.logariasmosService.userProperties
+    .subscribe(userProperties => {
+
+      this.originalFirstname = userProperties.fullname.firstname;
+      this.originalLastname = userProperties.fullname.lastname;
+      this.originalEmail = userProperties.email;
+
+      this.logariasmosForm.patchValue({firstname: userProperties.fullname.firstname});
+      this.logariasmosForm.patchValue({lastname: userProperties.fullname.lastname});
+      this.logariasmosForm.patchValue({email: userProperties.email});
+      // this.logariasmosForm.patchValue({phone: userProperties.phone});
+      this.loading = false;
+    });
+
+    this.logariasmosForm.valueChanges.subscribe(changes => {
+      if(
+        this.firstname.value !== this.originalFirstname ||
+        this.lastname.value !== this.originalLastname ||
+        this.email.value !== this.originalEmail 
+      ){
+        this.openSave = false;
+      } else {
+        this.openSave = true;
+      }
+
+    });
+  }
+
+  ionViewWillEnter() {
+    console.log('will enter logariasmo')
+    this.logariasmosService.fetchUserProperties().subscribe();
+  }
+
+  goChangePassword() {
+
+    // enterAnimation.bind(this);
+    // leaveAnimation.bind(this.animationCtrl);
+    
+    const modal = this.modalCtrl.create({
+      presentingElement: this.routerOutlet.nativeEl,
+      enterAnimation: enterAnimation.bind(this),
+      leaveAnimation: leaveAnimation.bind(this),
+      component: ModalBaseComponent,
+      componentProps: {
+        rootPage: ChangePasswordComponent
+      },
+      keyboardClose: false
+    })
+    .then((modalEl : HTMLIonModalElement) => {
+      modalEl.present();
+    })
+
+  }
+
+  goChangePhone() {
+    this.modalCtrl.create({
+      presentingElement: this.routerOutlet.nativeEl,
+      enterAnimation: enterAnimation.bind(this),
+      leaveAnimation: leaveAnimation.bind(this),
+      component: ModalBaseComponent,
+      componentProps: {
+        rootPage: ChangePhoneComponent
+      },
+      keyboardClose: false
+    })
+    .then((modalEl : HTMLIonModalElement) => {
+      modalEl.present();
+      modalEl.onWillDismiss().then(data => {
+        if(data.data) {
+          this.phone.patchValue(data.data)
+        }
+        
+      })
+    })
+  }
+
+  onSubmit() {
+
+  }
+
+  checkSave() {
+    
+  }
+
+  get email() {
+    return this.logariasmosForm.get('email');
+  }
+
+  get phone() {
+    return this.logariasmosForm.get('phone');
+  }
+
+  get firstname() {
+    return this.logariasmosForm.get('firstname');
+  }
+
+  get lastname() {
+    return this.logariasmosForm.get('lastname');
+  }
+
+}
