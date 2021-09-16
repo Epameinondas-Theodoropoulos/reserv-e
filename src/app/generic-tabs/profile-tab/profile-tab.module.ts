@@ -17,13 +17,22 @@ const routes: Routes = [
     
   },
   {
-    path: 'logariasmos2',
-    loadChildren: () => import('./logariasmos2/logariasmos.module').then( m => m.Logariasmos2PageModule)
+    path: 'logariasmos',
+    loadChildren: () => import('./logariasmos2/logariasmos.module').then( m => m.LogariasmosPageModule)
   },
   {
     path: 'favourites',
     loadChildren: () => import('./favourites/favourites.module').then( m => m.FavouritesPageModule)
   },
+  {
+    path: 'points',
+    loadChildren: () => import('./points/points.module').then( m => m.PointsPageModule)
+  },
+  {
+    path: 'reviews',
+    loadChildren: () => import('./reviews/reviews.module').then( m => m.ReviewsPageModule)
+  },
+
 ];
 
 @NgModule({
@@ -35,6 +44,5 @@ const routes: Routes = [
     SharedModule,
   ],
   declarations: [ProfileTabPage ],
-  entryComponents:[ ]
 })
 export class ProfileTabPageModule {}

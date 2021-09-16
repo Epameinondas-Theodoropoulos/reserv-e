@@ -21,4 +21,4 @@ import { ChangePhoneComponent } from './change-phone/change-phone.component';
   declarations: [LogariasmosPage,ChangePasswordComponent, ChangePhoneComponent],
   entryComponents: [ChangePasswordComponent, ChangePhoneComponent]
 })
-export class Logariasmos2PageModule {}
+export class LogariasmosPageModule {}

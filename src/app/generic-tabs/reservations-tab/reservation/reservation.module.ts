@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { ReservationPageRoutingModule } from './reservation-routing.module';
 
 import { ReservationPage } from './reservation.page';
+import { DealModalPage } from 'src/app/listing/stores-tab/store/deal-modal/deal-modal.page';
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { ReservationPage } from './reservation.page';
     IonicModule,
     ReservationPageRoutingModule
   ],
-  declarations: [ReservationPage]
+  declarations: [ReservationPage],
+  entryComponents: [DealModalPage],
 })
 export class ReservationPageModule {}

@@ -56,7 +56,7 @@ export class HomePage implements OnInit, OnDestroy {
     .subscribe(e => {
       
       const url: string = e['url'];
-      if(url.includes('/reservation/') || url.includes('/profile-tab/logariasmos2') || url.includes('/profile-tab/favourites')) {
+      if(url.includes('/reservation/') || url.includes('/profile-tab/logariasmos') || url.includes('/profile-tab/favourites') || url.includes('/profile-tab/points')) {
         this.showTabs = false;
       } else {
         this.showTabs = true;
@@ -64,7 +64,9 @@ export class HomePage implements OnInit, OnDestroy {
 
       if ((url.includes('reservations-tab') && url.includes('/reservation/')) || this.previous.includes('/reservation/')) { // check for reservation only
         this.tabTransition(this.tabBar)
-      } else if( url.includes('/profile-tab') && (url.includes('/profile-tab/logariasmos2') || url.includes('/profile-tab/favourites') || this.previous.includes('/profile-tab'))) {
+      } else if( url.includes('/profile-tab') && (url.includes('/profile-tab/logariasmos') || url.includes('/profile-tab/favourites') || this.previous.includes('/profile-tab'))) {
+        this.tabTransition(this.tabBar)
+      } else if(url.includes('/profile-tab') && (url.includes('/profile-tab/logariasmos') || url.includes('/profile-tab/points') || this.previous.includes('/profile-tab'))) {
         this.tabTransition(this.tabBar)
       }
       this.previous = e['url'];

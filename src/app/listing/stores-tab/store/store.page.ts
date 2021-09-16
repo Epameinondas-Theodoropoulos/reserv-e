@@ -285,12 +285,12 @@ export class StorePage implements OnInit {
   onBack() {
     let animations: NavigationOptions;
     this.storage.remove('tabBarHeight');
-    if(this.fromTab && this.fromTab === 'favourites') {
+    if(this.fromTab && (this.fromTab === 'favourites' || this.fromTab === 'points' )) {
       animations = { 
         animationDirection: "back",
         animated: true
       }
-      this.navCtrl.navigateBack(this.fromTabUrl + '/tabs/profile-tab/favourites', animations);
+      this.navCtrl.navigateBack(this.fromTabUrl + '/tabs/profile-tab/' + this.fromTab, animations);
     }
 
   }

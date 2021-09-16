@@ -1,0 +1,100 @@
+<ion-header mode="md">
+  <ion-toolbar color="primary">
+    <ion-title>{{title}}</ion-title>
+    <ion-buttons slot="end" mode="md">
+      <ion-button (click)="dismissModal()">ΟΚ</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-item *ngIf="from == 'step3'" class="item-border" >
+    <ion-text>
+      {{text}}
+    </ion-text>
+  </ion-item>
+
+  <ion-item lines="none" class="points-explanation generic" *ngIf="from === 'points'">
+    <ion-item-group  class="points-flex">
+      <ion-item lines="none">
+        <ion-label>
+         Ενέργειες
+        </ion-label>
+
+        <ion-text slot="end">
+          Ποντοι
+        </ion-text>
+      </ion-item>
+
+      <ion-item class="points-info" *ngFor="let pointsInfo of pointsOffers.pointsInfo">
+        <ion-label>
+          {{pointsInfo.description}}
+        </ion-label>
+
+        <ion-text slot="end">
+          +{{pointsInfo.pointElement}}
+        </ion-text>
+      </ion-item>
+    </ion-item-group>
+
+  </ion-item>
+
+  <ion-item-divider class="generic" *ngIf="from === 'points'">
+    <ion-text>Club-Μπουζούκια</ion-text>
+  </ion-item-divider>
+
+  <ion-item lines="none" class="points-explanation generic" *ngIf="from === 'points'">
+    <ion-item-group  class="points-flex">
+      <ion-item lines="none">
+        <ion-label>
+          Δώρα
+        </ion-label>
+
+        <ion-text slot="end">
+          Ποντοι
+        </ion-text>
+      </ion-item>
+
+      <ion-item class="points-info"  *ngFor="let point of pointsOffers.points | slice:0:2;">
+        <ion-label>
+          {{point.text}}
+        </ion-label>
+
+        <ion-text slot="end">
+          {{point.value}}
+        </ion-text>
+      </ion-item>
+    </ion-item-group>
+
+  </ion-item>
+
+  <ion-item-divider class="generic" *ngIf="from === 'points'">
+    <ion-text>Ρακαδικα</ion-text>
+  </ion-item-divider>
+
+  <ion-item lines="none" class="points-explanation generic" *ngIf="from === 'points'">
+    <ion-item-group  class="points-flex">
+      <ion-item lines="none">
+        <ion-label>
+          Δώρα
+        </ion-label>
+
+        <ion-text slot="end">
+          Ποντοι
+        </ion-text>
+      </ion-item>
+
+      <ion-item class="points-info" *ngFor="let point of pointsOffers.points | slice:2:4;">
+        <ion-label>
+          {{point.text}}
+        </ion-label>
+
+        <ion-text slot="end">
+          {{point.value}}
+        </ion-text>
+      </ion-item>
+    </ion-item-group>
+
+  </ion-item>
+
+</ion-content>

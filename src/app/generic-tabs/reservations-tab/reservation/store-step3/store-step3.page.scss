@@ -65,10 +65,12 @@ ion-list {
     form {
         width: 100%;
         ion-item::part(native) {
-            --padding-start: 0;
+            --padding-start: 0;  //gia android
+            --inner-padding-end: 0; //gia ios
         }
         .form-item::part(native) {
-            --padding-start: 0;
+            --padding-start: 0;  //gia android
+            --inner-padding-end: 0; //gia ios
             font-size: 0.8em;
             @media only screen and (min-width: 360px) {
                 font-size: 0.7em;

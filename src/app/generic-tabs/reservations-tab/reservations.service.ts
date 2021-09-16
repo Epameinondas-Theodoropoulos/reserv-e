@@ -257,7 +257,7 @@ export class ReservationsService {
 
     getUtcOffset(date: Date): Date {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
-      }
+    }
 
     getCanceledReservations(): Observable<any> {
         return this.authService.userId

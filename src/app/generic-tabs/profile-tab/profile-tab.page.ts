@@ -60,7 +60,7 @@ export class ProfileTabPage implements OnInit, OnDestroy {
       relativeTo: this.route
     }
 
-    this.navCtrl.navigateForward(['logariasmos2'], animations);
+    this.navCtrl.navigateForward(['logariasmos'], animations);
 
   }
 
@@ -73,6 +73,24 @@ export class ProfileTabPage implements OnInit, OnDestroy {
 
     this.navCtrl.navigateForward(['favourites'], animations);
 
+  }
+
+  goReviews() {
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation,
+      relativeTo: this.route
+    }
+
+    this.navCtrl.navigateForward(['reviews'], animations);
+  }
+
+  goPoints() {
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation,
+      relativeTo: this.route
+    }
+
+    this.navCtrl.navigateForward(['points'], animations);
   }
 
   ionViewWillEnter() {

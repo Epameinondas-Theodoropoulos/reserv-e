@@ -10,7 +10,7 @@ import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/
 import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { DetailsPage } from '../../../../shared/pages/details/details.page';
+import { DetailsModalPage } from '../../../../shared/pages/details/details-modal.page';
 import { StoreStep3Service } from '../../../../shared/services/store-step3.service';
 
 // function LengthValidation(): ValidatorFn
@@ -52,7 +52,7 @@ export class StoreStep3Page implements OnInit {
   reservationForm: FormGroup
   openDetails: boolean;
   userPoints: number;
-  points: number;
+  points: any;
   details: Details;
   dealInfo: any;
 
@@ -208,7 +208,7 @@ export class StoreStep3Page implements OnInit {
         break;
     }
     this.modalCtrl.create({
-      component: DetailsPage,
+      component: DetailsModalPage,
       componentProps: {
         title: title,
         text: text

@@ -10,6 +10,7 @@ import { RatingComponent } from './components/rating/rating.component';
 import { StoreStepDealsComponent } from './components/store-step-deals/store-step-deals.component';
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { DetailsModalPageModule } from './pages/details/details-modal.module';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     IonicModule,
     ModalCitiesPageModule,
     DealModalPageModule,
-    FontAwesomeModule
+    FontAwesomeModule,
+    DetailsModalPageModule
   ],
   exports: [ModalBaseComponent, StoresComponent, RatingComponent, StoreStepDealsComponent],
   providers: [ApplicationHttpClient]

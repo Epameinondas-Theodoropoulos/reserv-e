@@ -8,7 +8,6 @@ import { StorePageRoutingModule } from './store-routing.module';
 
 import { StorePage } from './store.page';
 import { SharedModule } from 'src/app/shared/shared.module';
-import { DealModalPageModule } from './deal-modal/deal-modal.module';
 import { DealModalPage } from './deal-modal/deal-modal.page';
 
 @NgModule({

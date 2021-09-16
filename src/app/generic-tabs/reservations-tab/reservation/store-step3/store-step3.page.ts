@@ -9,7 +9,7 @@ import { Details } from 'src/app/shared/models/Details.model';
 import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
-import { DetailsPage } from 'src/app/shared/pages/details/details.page';
+import { DetailsModalPage } from 'src/app/shared/pages/details/details-modal.page';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoreStep3Service } from 'src/app/shared/services/store-step3.service';
 @Component({
@@ -186,7 +186,7 @@ export class StoreStep3Page implements OnInit {
         break;
     }
     this.modalCtrl.create({
-      component: DetailsPage,
+      component: DetailsModalPage,
       componentProps: {
         title: title,
         text: text

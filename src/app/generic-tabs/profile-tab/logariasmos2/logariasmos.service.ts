@@ -36,6 +36,11 @@ export class LogariasmosService {
             fullname: fullname.pipe(take(1)),
             email: email.pipe(take(1))
         }).pipe(
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού');
+                return EMPTY;
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+            }),
             tap(userProperties => {
                 this._userProperties$.next(userProperties);
             })

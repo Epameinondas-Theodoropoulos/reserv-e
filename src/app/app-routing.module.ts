@@ -26,7 +26,8 @@ const routes: Routes = [
 
 
   // {path: '404', component: NotFoundComponent},
-  {path: '**', redirectTo: 'home'}
+  {path: '**', redirectTo: 'home'},
+
 
 
 

@@ -119,8 +119,8 @@ ion-thumbnail {
 // }
 
 .native {
-    --padding-start: 0;
-    --inner-padding-end: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
 }
 
 .map {
@@ -188,8 +188,8 @@ ion-card-header {
     .header-item{
         margin-top: 0;
         --inner-padding-start: 0;
-        --inner-padding-end: 0;
-        --padding-start: 0;
+        --padding-start: 0;  //gia android
+        --inner-padding-end: 0; //gia ios
 
         ion-icon {
             display: inline-block;

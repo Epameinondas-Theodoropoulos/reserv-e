@@ -101,7 +101,8 @@ export class LogariasmosPage implements OnInit {
       componentProps: {
         rootPage: ChangePasswordComponent
       },
-      keyboardClose: false
+      keyboardClose: false,
+      mode:"md",
     })
     .then((modalEl : HTMLIonModalElement) => {
       modalEl.present();
@@ -118,7 +119,8 @@ export class LogariasmosPage implements OnInit {
       componentProps: {
         rootPage: ChangePhoneComponent
       },
-      keyboardClose: false
+      keyboardClose: false,
+      mode:"md",
     })
     .then((modalEl : HTMLIonModalElement) => {
       modalEl.present();
