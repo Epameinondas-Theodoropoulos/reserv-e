@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
@@ -8,14 +8,16 @@ import { StoresService } from 'src/app/shared/services/stores.service';
 import { ReservationsService } from '../reservations.service';
 import { LoadingController, NavController } from '@ionic/angular';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { Review } from 'src/app/shared/models/Review.model';
+import { Review, ReviewResp } from 'src/app/shared/models/Review.model';
+import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
+import { EMPTY, forkJoin, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-reservation',
   templateUrl: './reservation.page.html',
   styleUrls: ['./reservation.page.scss'],
 })
-export class ReservationPage implements OnInit {
+export class ReservationPage implements OnInit, OnDestroy {
 
   isLoading;
   reservation: Reservations
@@ -23,12 +25,11 @@ export class ReservationPage implements OnInit {
   timeDiff: number;
   wishDate: Date;
   @ViewChild("toolbar") toolbar;
-  review;
-  reviewss: Review
+  review: ReviewResp;
   existing: boolean;
-  detailsAverage: number;
   selectedSegment: string;
   reservationId: number;
+  subs: Subscription[] = [];
   
   constructor(
     private router: Router,
@@ -39,6 +40,7 @@ export class ReservationPage implements OnInit {
     private navCtrl: NavController,
     private activatedRoute: ActivatedRoute,
     private storage: StorageService,
+    private loadingCtrl: LoadingController, 
   ) { }
 
   ngOnInit() {
@@ -46,63 +48,13 @@ export class ReservationPage implements OnInit {
     this.isLoading = true;
     this.existing = false;
 
-    
-    this.storage.get('reservationDetail').then(reservationDetail => {
-      if(!reservationDetail) {
-        this.navCtrl.navigateBack('/'+this.baseUrl+"reservations-tab");
-        this.storage.remove('reservationDetail')
-        return;
+    this.activatedRoute.queryParams.subscribe(queryParams => {
+
+      if(!queryParams.selectedSegment) {
+        this.navCtrl.navigateBack('/'+this.baseUrl+"/tabs/reservations-tab");
       }
-      this.selectedSegment = reservationDetail.selectedSegment;
-      let dat = new Date(Date.now());
-      this.reservation = reservationDetail.reservation;
-
-      ////anamoni/////
-
-      // this.reservationsService.reservationById.subscribe((reservation: any) => {
-      //   debugger;
-      //   this.reservation = reservation;
-      // this.wishDate = new Date(this.reservation.wishDate);
-      // console.log(dat)
-      // let diff: any = dat.getTime() - this.wishDate.getTime() ;
-      // this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
-      // this.detailsAverage = 0
-      // })
-
-      ////anamoni/////
-
-
-      this.wishDate = new Date(this.reservation.wishDate);
-      console.log(dat)
-      let diff: any = dat.getTime() - this.wishDate.getTime() ;
-      this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
-      this.detailsAverage = 0;
-
-
-      //Checks if you have already add review for this reservation
-      this.reservationsService.checkExistingReview.subscribe(review => {
-        debugger;
-        if(review) {
-          this.review = review;
-          this.existing = true;
-          this.review.detail.forEach(de => {
-            this.detailsAverage += de.stars
-          })
-          this.detailsAverage = this.detailsAverage/this.review.detail.length;
-          
-        }
-        this.isLoading = false;
-      },
-      error => {
-        this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εμφάνιση της κριτική σας')
-      });
-      
-      
-    })
-
-  }
-
-  ionViewWillEnter() {
+      this.selectedSegment = queryParams.selectedSegment
+    });
     
     this.activatedRoute.paramMap.subscribe(params => {
       if(!params.has('id')) {
@@ -111,26 +63,70 @@ export class ReservationPage implements OnInit {
       }
       this.reservationId = parseInt(params.get('id'));
 
-      // molis ftiaxtei to apo panw me to reservation tha ginei h allagi se auto.
-      // this.reservationsService.fetchReservationById(this.reservationId).subscribe(resp => {
-      //   debugger;
-      // });
 
-      this.reservationsService.checkForExistingReview(this.reservation.id).subscribe(resp => {
+
+    });
+
+    this.subs.push(
+      this.reservationsService.reviewReservation
+      .subscribe((reviewReservation) => {
         debugger;
+        if(reviewReservation[1]) {
+          this.review = reviewReservation[1];
+          this.existing = true;
+        }
+        
+        if(reviewReservation[0]) {
+          this.reservation = reviewReservation[0];
+          let dat = new Date(Date.now());
+          this.wishDate = new Date(this.reservation.wishDate);
+          let diff: any = dat.getTime() - this.wishDate.getTime() ;
+          this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
+
+          if(this.reservation?.companyBannerId === 10) {
+            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+          } else {
+            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
+          }
+          this.isLoading = false;
+        }
+
+        debugger;
+        
+        this.loadingCtrl.dismiss();
       })
-    })
+    );
+
+  }
+
+  ionViewWillEnter() {
+
+    this.isLoading = true;
+    this.existing = false;
+
+    this.loadingCtrl.create({ keyboardClose: true })
+    .then(loadingel => {
+      loadingel.present();
+      
+      const fetchReservationById$ = this.reservationsService.fetchReservationById(this.reservationId);
+      const checkForExistingReview$ = this.reservationsService.checkForExistingReview(this.reservationId);
+
+      this.subs.push(forkJoin({
+        fetchReservationById$,
+        checkForExistingReview$
+      }).subscribe()
+      );
+
+    });
     
-    //prepei na kaleitai na parei to reservation apo edw gia na to pairnei kathe fora pou mpainei sthn selida
-    if(this.reservation.companyBannerId === 10) {
-      this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-    } else {
-      this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation.companyBannerId)+")");
-    }
+
   }
 
   getIcon(attachmentId: number) {
-    return this.storesService.getIcon(attachmentId);
+    if(attachmentId) {
+      return this.storesService.getIcon(attachmentId);
+    }
+   
   }
 
   editReservation() {
@@ -189,13 +185,11 @@ export class ReservationPage implements OnInit {
          }
          const baseUrl = this.router.url
         this.navCtrl.navigateForward([baseUrl+'/review'], animations)
-        debugger;
       })
     }
   }
 
   back() {
-    this.storage.remove('reservationDetail');
   }
 
   disableCancel() {
@@ -226,11 +220,14 @@ export class ReservationPage implements OnInit {
     //   const endDate = new Date(this.wishDate);
 
     //   const check = currentDate.getTime() > endDate.getTime();
-    //   debugger;
     //   return check;
     // }
 
-    return false; // gia twra gia emas
+    return false; // gia twra gia emas gia na kanoume epexergasia sinexia
+  }
+
+  ngOnDestroy() {
+    this.subs.forEach(sub => sub.unsubscribe());
   }
 
 }

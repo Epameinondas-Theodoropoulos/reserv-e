@@ -95,7 +95,6 @@ export class ReservationsTabPage implements OnInit {
         getCancelReservations
       }).subscribe(reservations => {
         console.log(reservations)
-        debugger;
         if(reservations.getValidReservations) {
           this.reservations = reservations.getValidReservations;
         }
@@ -124,18 +123,15 @@ export class ReservationsTabPage implements OnInit {
 
   goToReservation(reservation: Reservations) {
     if(reservation) {
-      const reservationDetail = {
-        reservation: reservation,
-        selectedSegment: this.selectedSegment
-      }
-      this.storage.set('reservationDetail', reservationDetail).then(() => {
-        let animations: NavigationOptions = {
-          animation: enter_leavingAnimation,
-         }
-        debugger;
-        const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
-        this.navCtrl.navigateForward(['/', baseUrl, 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);
-      })
+      let animations: NavigationOptions = {
+        animation: enter_leavingAnimation,
+        queryParams: {
+         selectedSegment: this.selectedSegment
+        }
+       }
+
+      const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
+      this.navCtrl.navigateForward(['/', baseUrl, 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);
  
     }
 

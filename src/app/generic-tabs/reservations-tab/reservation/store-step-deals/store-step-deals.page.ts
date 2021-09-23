@@ -434,8 +434,10 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation
-       }
-      this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
+      }
+      const url = this.router.url.replace('store-step2', 'store-step3')
+      debugger;
+      this.navCtrl.navigateForward([url], animations);
     })
     
   }

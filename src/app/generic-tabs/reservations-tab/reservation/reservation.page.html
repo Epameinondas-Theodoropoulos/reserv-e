@@ -121,7 +121,7 @@
       </ion-grid>
     </ion-item>
 
-    <ion-item *ngIf="!existing && selectedSegment === 'valid'" class="rating" [ngClass]="timeDiff > 6 ? 'border-class' : 'deactivate-rating'" button detail (click)="goRatings()">
+    <ion-item *ngIf="!existing && selectedSegment === 'valid'" class="rating native" [ngClass]="timeDiff > 6 ? 'border-class' : 'deactivate-rating'" button detail (click)="goRatings()">
       <ion-icon slot="start" name="star" class="icon"></ion-icon> 
       <div>
         <ion-text >Η γνώμη σου μετράει</ion-text>
@@ -136,17 +136,17 @@
       </ion-label>
     </ion-item>
 
-    <ion-item *ngIf="existing && selectedSegment === 'valid'" >
+    <ion-item class="native" *ngIf="existing && selectedSegment === 'valid'" >
       <ion-card>
         <ion-card-header>
           <ion-item class="header-item">
             <!-- <ion-card-title slot="start">{{review.reviewDate | date: 'd/M/yy':'el'}}</ion-card-title> -->
             <ion-label slot="start" class="date-1">
-              Ημ. αξιολόγησης:
+              Ημ. αξιολόγησης: {{review.header.createdate | date: 'd/M/yy':'el'}}
             </ion-label>
-            <ion-text slot="start" class="date-2">{{review.reviewDate | date: 'd/M/yy':'el'}}</ion-text>
+            <!-- <ion-text slot="start" class="date-2">{{review.header.createdate | date: 'd/M/yy':'el'}}</ion-text> -->
             <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
-            <ion-text class="text-rating" slot="end" ><b class="ratingColor">{{detailsAverage | number:'1.1-1'}}</b></ion-text>
+            <ion-text class="text-rating" slot="end" ><b class="ratingColor">{{review.detail | starsAverage | number:'1.1-1'}}</b></ion-text>
           </ion-item>
 
           <ion-item class="comment-item">

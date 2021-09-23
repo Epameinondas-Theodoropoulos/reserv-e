@@ -287,7 +287,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    debugger;
+
   }
 
 
@@ -866,7 +866,7 @@ chechAvailability(from: string) {
   }
 
   back() {
-    debugger;
+    this.storage.remove('reservationInfo');
   }
 
 
@@ -903,7 +903,8 @@ chechAvailability(from: string) {
                 animation: enter_leavingAnimation,
                 relativeTo: this.route
                };
-              this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step-deals'], animations);
+               const url = this.router.url.replace('store-step2', 'store-step-deals')
+              this.navCtrl.navigateForward([url], animations);
             });
           }
         });

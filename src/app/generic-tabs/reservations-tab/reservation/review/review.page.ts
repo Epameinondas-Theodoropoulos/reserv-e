@@ -82,7 +82,7 @@ export class ReviewPage implements OnInit {
   sendReview() {
     console.log(this.area)
     
-    const review:Review = {
+    const review: Review = {
       header: {
         companyid: this.companyId,
         reservationid: this.reservationId,

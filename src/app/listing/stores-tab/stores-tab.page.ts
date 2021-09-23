@@ -180,6 +180,7 @@ export class StoresTabPage implements OnInit {
     this.open = false;
     this.filteredFlag = false;
     this.filterStoresScheduling = [];
+    this.storeLoading = true;
 
     let dat = new Date(Date.now())
     this.currentDate = this.datepipe.transform(dat, 'yyyy-MM-dd');
@@ -189,6 +190,9 @@ export class StoresTabPage implements OnInit {
 
     this.storeTabService.listingStoresObs.subscribe(listingStores => {
       this.listingStores = listingStores;
+      debugger;
+      this.storeLoading = false;
+      debugger;
     })
 
     this.storeTabService.recentReservationsObs.subscribe(recentReservations => {
@@ -212,10 +216,10 @@ export class StoresTabPage implements OnInit {
   ionViewWillEnter() {
     console.log("StoreTab will enter")
 
-
+    this.storeLoading = true;
     this.storage.remove('filtersData');
     this.storage.remove('perioxiData');
-    this.storeLoading = true;
+    
 
     this.storage.get('map_perioxi').then((perioxi) => {
       this.perioxi = perioxi;
@@ -225,9 +229,8 @@ export class StoresTabPage implements OnInit {
       return this.storeType = storeType;
     }).then((type) => {
 
-      // debugger;
       this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, type).subscribe(resp => {
-        this.storeLoading = false;
+       
         console.log('fetchListingStores called');
       });
     })

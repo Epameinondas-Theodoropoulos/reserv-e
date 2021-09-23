@@ -21,7 +21,7 @@ const routes: Routes = [
     // runGuardsAndResolvers: 'always'
   },
   {
-    path: 'store-step-deals',
+    path: 'editStore/:storeId/store-step-deals',
     loadChildren: () => import('./store-step-deals/store-step-deals.module').then( m => m.StoreStepDealsPageModule),
     canActivate: [StoreStepDealsGuard]
   },

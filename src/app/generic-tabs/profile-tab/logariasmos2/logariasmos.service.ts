@@ -72,4 +72,31 @@ export class LogariasmosService {
         )
     }
 
+    changePassword(oldPassword: string, newPassword: string): Observable<any> {
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                
+                if(!userId) {
+                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                }   
+
+                const request = {
+                    oldPassword,
+                    newPassword
+                }
+
+                // return this.appHttpClient.post(environment.endpoints.store., request);
+                // return throwError('Προβλημα με τον προηγούμενο κωδικό');
+                return of(true);
+            }),
+            catchError(error => {
+                debugger;
+                this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με τον προηγούμενο κωδικό');
+                return of(false);
+            })
+        )
+    }
+
 }

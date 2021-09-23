@@ -7,14 +7,19 @@ import { IonicModule } from '@ionic/angular';
 import { ReviewsPageRoutingModule } from './reviews-routing.module';
 
 import { ReviewsPage } from './reviews.page';
+import { ReviewsService } from './reviews.service';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { ReviewComponent } from './review/review.component';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    ReviewsPageRoutingModule
+    ReviewsPageRoutingModule,
+    SharedModule
   ],
-  declarations: [ReviewsPage]
+  declarations: [ReviewsPage, ReviewComponent],
+  providers: [ReviewsService]
 })
 export class ReviewsPageModule {}

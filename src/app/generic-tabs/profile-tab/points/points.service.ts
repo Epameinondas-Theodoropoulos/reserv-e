@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { EMPTY, Observable, of, ReplaySubject, Subject, throwError } from "rxjs";
+import { EMPTY, forkJoin, Observable, of, ReplaySubject, Subject, throwError } from "rxjs";
 import { catchError, map, mergeMap, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes } from "src/app/shared/models/enums.model";
@@ -13,10 +13,10 @@ import { HttpParams } from "@angular/common/http";
 @Injectable({ providedIn: "root" })
 export class PointsService {
 
-    private _points$ = new Subject<number>();
     private _reservations$ = new Subject();
     private _mapPoints$ = new Subject();
     private _mapPointsR$ = new Subject();
+    private _allPoints$ = new Subject();
 
     constructor(
         private appHttpClient: ApplicationHttpClient,
@@ -25,10 +25,6 @@ export class PointsService {
     ) {
         
     }
-
-    // get points() {
-    //     return this._points$.asObservable();
-    // }
 
     get reservations() {
         return this._reservations$.asObservable();
@@ -40,6 +36,10 @@ export class PointsService {
 
     get pointsOffersR() {
         return this._mapPointsR$.asObservable();
+    }
+
+    get allPoints() {
+        return this._allPoints$.asObservable();
     }
 
     fetchPoints() {
@@ -142,6 +142,30 @@ export class PointsService {
                 return EMPTY;
                 // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             }),
+        )
+    }
+
+    fetchAllPointsOffers(participationPoints: boolean) {
+        const request = {
+            participationPoints: participationPoints
+        }
+
+        const params: HttpParams = this.appHttpClient.transformParams(request);
+        const options: IRequestOptions = {
+            params: params
+        }
+
+        let clubs$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 1, options);
+        let rakadika$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 2, options);
+
+        return forkJoin({
+            clubs$,
+            rakadika$
+        }).pipe(
+            tap((allPoints: any) => {
+                let allPointsArr = allPoints.clubs$.concat(allPoints.rakadika$);
+                this._allPoints$.next(allPointsArr);
+            })
         )
     }
 

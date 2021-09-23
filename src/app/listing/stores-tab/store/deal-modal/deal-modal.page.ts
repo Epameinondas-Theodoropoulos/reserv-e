@@ -57,6 +57,7 @@ export class DealModalPage implements OnInit {
       relativeTo: this.route
      };
      this.modalCtrl.dismiss({deal: deal, open: this.open});
+     debugger;
     //  this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step-deals'], animations);
   }
 

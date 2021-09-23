@@ -104,6 +104,20 @@ export class RegisterPage implements OnInit {
       firstname: [null, [Validators.required, Validators.minLength(4), Validators.maxLength(15)]],
       lastname: [null, [Validators.required, Validators.minLength(4), Validators.maxLength(15)]],
     });
+
+    this.password.valueChanges.subscribe(newPass => {
+      if(this.checkPassword(newPass)) {
+        this.password.setErrors(
+          this.password.errors
+        )
+      } else {
+        this.password.setErrors({
+          ...this.password.errors,
+          variations: true
+        })
+      }
+
+    })
   }
 
   ionViewDidEnter() {
@@ -181,6 +195,14 @@ export class RegisterPage implements OnInit {
     }).then(alertel => {
       alertel.present();
     })
+  }
+
+  private checkPassword(pass): boolean {
+    const digits = /\d/.test(pass);
+    const lower = /[a-z]/.test(pass); 
+    const upper = /[A-Z]/.test(pass);  
+    const special = /[!@#$%^&*(),.?":{}|<>]/.test(pass);
+    return digits && lower && upper && special;
   }
 
 }

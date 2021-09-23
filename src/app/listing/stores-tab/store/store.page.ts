@@ -166,6 +166,8 @@ export class StorePage implements OnInit {
       this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
     } else if(deviceWidth === 360 && deviceHeight === 700) {
       this.renderer2.setStyle(this.header.el, 'height', 5 + 'vh');
+    } else if(deviceWidth === 375 ) {
+      this.renderer2.setStyle(this.header.el, 'height', 6.5 + 'vh');
     } else if(deviceWidth === 384 && deviceHeight === 640) {
       this.renderer2.setStyle(this.header.el, 'height', 7 + 'vh');
     } else if(deviceWidth === 393) {

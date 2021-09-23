@@ -12,4 +12,8 @@ export class NotificationsTabPage implements OnInit {
   ngOnInit() {
   }
 
+  goSettings() {
+    
+  }
+
 }

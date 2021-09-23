@@ -38,4 +38,23 @@ export class ErrorService {
         });
         await alert.present();
       }
+
+      async generalFailedAlert(header,msg) {
+        const alert = await this.alertCtrl.create({
+          header: header,
+          message: msg,
+          buttons: [
+            {
+              text: 'OK',
+              handler: () => {
+                debugger;
+
+              }
+            }
+            
+          ],
+    
+        });
+        await alert.present();
+      }
 }

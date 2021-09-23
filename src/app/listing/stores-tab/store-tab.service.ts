@@ -1,7 +1,7 @@
 import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
-import { BehaviorSubject, Observable, of, throwError } from "rxjs";
+import { BehaviorSubject, Observable, of, Subject, throwError } from "rxjs";
 import { delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
@@ -613,7 +613,7 @@ export class StoreTabService {
 
 
 
-    private _listingStores = new BehaviorSubject<ListingStores[]>([]);
+    private _listingStores = new Subject<ListingStores[]>();
     private _filteredListingStores = new BehaviorSubject<ListingStores[]>([]);
     private _recentReservations = new BehaviorSubject<RecentReservations[]>([]);
 

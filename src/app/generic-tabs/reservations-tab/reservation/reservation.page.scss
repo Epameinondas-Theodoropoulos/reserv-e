@@ -1,3 +1,9 @@
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+
 .toolbar-background {
     background-position: center center;
     background-repeat: no-repeat;
@@ -45,10 +51,6 @@ ion-toolbar {
     --min-height: 100%; //ios
 }
 
-ion-content {
-    --padding-start: 14px;
-    --padding-end: 14px;
-}
 
 ion-list {
 
@@ -182,6 +184,10 @@ ion-footer {
     ion-button {
         width: 100%;
     }
+}
+
+ion-card {
+    width: 100%;
 }
 
 ion-card-header {

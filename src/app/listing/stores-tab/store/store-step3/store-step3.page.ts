@@ -75,7 +75,6 @@ export class StoreStep3Page implements OnInit {
     this.openDetails= true;
     this.details = null;
     this.userPoints = 0;
-    this.points = 0;
     this.route.paramMap.subscribe({
       next: (paramMap) => {
 
@@ -126,12 +125,15 @@ export class StoreStep3Page implements OnInit {
               }),
               switchMap(points => {
                 debugger;
-                this.points = points;
+                if(points) {
+                  this.points = points;
+                }
+                
                 
                 return this.storeStep3Service.getFullname();
               }),
               switchMap(userFullname => {
-                const fullName = userFullname.firstname + '' + userFullname.lastname;
+                const fullName = userFullname.firstname + ' ' + userFullname.lastname;
                 this.reservationForm.patchValue({fullname: fullName});
                 return this.storeStep3Service.getDetails(this.preReservationDetails.id);
               })

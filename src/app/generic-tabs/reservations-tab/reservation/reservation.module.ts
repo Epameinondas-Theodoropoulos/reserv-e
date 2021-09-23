@@ -8,13 +8,15 @@ import { ReservationPageRoutingModule } from './reservation-routing.module';
 
 import { ReservationPage } from './reservation.page';
 import { DealModalPage } from 'src/app/listing/stores-tab/store/deal-modal/deal-modal.page';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    ReservationPageRoutingModule
+    ReservationPageRoutingModule,
+    SharedModule
   ],
   declarations: [ReservationPage],
   entryComponents: [DealModalPage],

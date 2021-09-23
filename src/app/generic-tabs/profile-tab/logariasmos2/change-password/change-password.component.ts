@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AnimationBuilder, IonNav, IonNavLink, ModalController } from '@ionic/angular';
 import { leavingAnimation } from '../../../../shared/animation';
+import { LogariasmosService } from '../logariasmos.service';
 
 @Component({
   selector: 'app-change-password',
@@ -9,22 +11,76 @@ import { leavingAnimation } from '../../../../shared/animation';
 })
 export class ChangePasswordComponent implements OnInit {
 
-  level: number = 0;
+  // level: number = 0;
   leavingAnimation:AnimationBuilder = null;
+  passwordsForm: FormGroup;
 
-  constructor(private nav: IonNav,private modalController: ModalController) { }
+
+  constructor(
+    private nav: IonNav,
+    private modalController: ModalController,
+    private fb: FormBuilder,
+    private logariasmosService: LogariasmosService
+    ) { }
 
   ngOnInit() {
-    if(this.level > 0 ) {
-      this.leavingAnimation = leavingAnimation;
-    }
-    console.log(this.nav)
-    console.log(this.level)
-    // debugger;
+
+    this.leavingAnimation = leavingAnimation;
+
+
+    this.passwordsForm = this.fb.group({
+      oldPassword: ['aaaaaaaaaaa', [Validators.required, Validators.minLength(8)]],
+      newPassword: ['Aa1!45Fda', [Validators.required, Validators.minLength(8)]]
+    });
+    
+    this.newPassword.valueChanges.subscribe(newPass => {
+      if(this.checkPassword(newPass)) {
+        this.newPassword.setErrors(
+          this.newPassword.errors
+        )
+      } else {
+        this.newPassword.setErrors({
+          ...this.newPassword.errors,
+          variations: true
+        })
+      }
+      console.log(this.newPassword.errors)
+    })
+
+  }
+
+  private checkPassword(pass): boolean {
+    const digits = /\d/.test(pass);
+    const lower = /[a-z]/.test(pass); 
+    const upper = /[A-Z]/.test(pass);  
+    const special = /[!@#$%^&*(),.?":{}|<>]/.test(pass);
+    return digits && lower && upper && special;
   }
 
   close() {
     this.modalController.dismiss();
+  }
+
+  onSubmit() {
+    if(!this.passwordsForm.valid) {
+      return;
+    }
+
+    this.logariasmosService.changePassword(this.oldPassword.value, this.newPassword.value).subscribe(resp => {
+      if(resp) {
+        debugger;
+
+      }
+    })
+
+  }
+
+  get oldPassword() {
+    return this.passwordsForm.get('oldPassword');
+  }
+
+  get newPassword() {
+    return this.passwordsForm.get('newPassword');
   }
 
 }

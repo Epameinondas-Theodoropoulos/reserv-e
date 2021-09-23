@@ -11,13 +11,18 @@ import { StoreStepDealsComponent } from './components/store-step-deals/store-ste
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DetailsModalPageModule } from './pages/details/details-modal.module';
+import { PassowordStrengthBarComponent } from './components/password-strength-bar/password-strength-bar.component';
+import { StarsAveragePipe } from './pipes/stars-average.pipe';
 
 @NgModule({
   declarations: [
     ModalBaseComponent, 
     StoresComponent, 
     RatingComponent,
-    StoreStepDealsComponent],
+    StoreStepDealsComponent,
+    PassowordStrengthBarComponent,
+    StarsAveragePipe
+  ],
   imports: [
     CommonModule,
     IonicModule,
@@ -26,7 +31,7 @@ import { DetailsModalPageModule } from './pages/details/details-modal.module';
     FontAwesomeModule,
     DetailsModalPageModule
   ],
-  exports: [ModalBaseComponent, StoresComponent, RatingComponent, StoreStepDealsComponent],
-  providers: [ApplicationHttpClient]
+  exports: [ModalBaseComponent, StoresComponent, RatingComponent, StoreStepDealsComponent, PassowordStrengthBarComponent, StarsAveragePipe],
+  providers: []
 })
 export class SharedModule { }

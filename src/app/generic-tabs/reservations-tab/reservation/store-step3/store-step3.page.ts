@@ -110,6 +110,7 @@ export class StoreStep3Page implements OnInit {
                 return this.storeStep3Service.getFullname();
               }),
               switchMap(userFullname => {
+                const fullName = userFullname.firstname + ' ' + userFullname.lastname;
                 this.reservationForm.patchValue({fullname: userFullname});
                 return this.storeStep3Service.getDetails(this.preReservationDetails.id);
               })

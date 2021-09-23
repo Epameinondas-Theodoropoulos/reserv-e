@@ -7,7 +7,8 @@ import { IonicModule } from '@ionic/angular';
 import { RegisterPageRoutingModule } from './register-routing.module';
 
 import { RegisterPage } from './register.page';
-import { PassowordStrengthBarComponent } from './password-strength-bar/password-strength-bar.component';
+import { PassowordStrengthBarComponent } from '../../shared/components/password-strength-bar/password-strength-bar.component';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   imports: [
@@ -15,8 +16,9 @@ import { PassowordStrengthBarComponent } from './password-strength-bar/password-
     FormsModule,
     IonicModule,
     RegisterPageRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    SharedModule
   ],
-  declarations: [RegisterPage, PassowordStrengthBarComponent]
+  declarations: [RegisterPage]
 })
 export class RegisterPageModule {}

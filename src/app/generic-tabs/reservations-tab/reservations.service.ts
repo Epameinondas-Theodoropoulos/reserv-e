@@ -1,12 +1,12 @@
 import { HttpResponse, HttpEvent } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { throwError, of, Observable, EMPTY, Subject, empty } from "rxjs";
-import { take, switchMap, delay, map, catchError, tap } from "rxjs/operators";
+import { throwError, of, Observable, EMPTY, Subject, empty, forkJoin, combineLatest, zip } from "rxjs";
+import { take, switchMap, delay, map, catchError, tap, mergeMap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes } from "src/app/shared/models/enums.model";
 import { Reservation } from "src/app/shared/models/Reservation.model";
 import { Reservations } from "src/app/shared/models/Reservations.model";
-import { Review } from "src/app/shared/models/Review.model";
+import { Review, ReviewResp } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
@@ -17,7 +17,7 @@ export class ReservationsService {
 
     wishDate: Date = new Date();
     private _reservationById = new Subject<Reservations>();
-    private _checkExistingReview = new Subject<Review>();
+    private _checkExistingReview = new Subject<ReviewResp>();
     constructor(
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
@@ -229,6 +229,27 @@ export class ReservationsService {
     get checkExistingReview() {
         return this._checkExistingReview.asObservable();
     }
+
+    get reviewReservation() {
+        debugger;
+        // return forkJoin({
+        //     reservation: this.reservationById.pipe(), //should complete to work
+        //     review: this.checkExistingReview.pipe() //should complete to work example take(1), first()
+        // })
+        return combineLatest([
+            this.reservationById,
+            this.checkExistingReview
+        ])
+        // return zip([
+        //     this.reservationById,
+        //     this.checkExistingReview
+        // ])
+        // .subscribe(
+        //    ([reservationById, checkExistingReview]) => {
+
+        //    }
+        // )
+    }
     
     getReservations(): Observable<any> {
         return this.authService.userId
@@ -249,7 +270,7 @@ export class ReservationsService {
                     rsrv.wishDate = newWishDate;
                     mapReservations.push(rsrv);
                 });
-                debugger;
+
                 return mapReservations;
             })
         )
@@ -318,7 +339,7 @@ export class ReservationsService {
         )
     }
 
-    checkForExistingReview(reservationId: number): Observable<Review> {
+    checkForExistingReview(reservationId: number): Observable<ReviewResp> {
 
         return this.authService.userId
         .pipe(
@@ -345,14 +366,32 @@ export class ReservationsService {
                         }
                     ]
                 }
-                
+
                 return this.appHttpClient.post(environment.endpoints.store.existingReview, request);
             }),
-            tap((review: any) => {
-                this._checkExistingReview.next(review.data[0]);
+            // take(1),
+            map((review: any) => {
+
+                let mappedReview: ReviewResp;
+                if(review.data[0]) {
+                    mappedReview = {
+                        header: {
+                            comment: review.data[0].header.comment,
+                            companyid: review.data[0].header.companyId,
+                            createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
+                            reservationid: review.data[0].header.reservationid
+                        },
+                        detail: review.data[0].detail
+                    }
+                }
+
+                return mappedReview;
+            }),
+            tap((review: ReviewResp) => {
+                this._checkExistingReview.next(review);
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Fetch reservation Error', err);
+                this.errorService.presentFailedAlert('Οουπς Πρόβλημα στην εμφάνιση της κριτική σας', err);
                 return EMPTY;
             })
         )
@@ -369,18 +408,18 @@ export class ReservationsService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + 63); //id = 63 pou paizei
+                return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
             }),
+            // take(1),
             map((reservationInfo: any) => {
                 console.log(reservationInfo)
-                debugger
                 let reservation: Reservations = {
                     address: reservationInfo.address,
                     comment: reservationInfo.comment,
                     companyAttachmentId: reservationInfo.companyAttachmentId,
                     companyBannerId: reservationInfo.companyBannerId,
                     companyId: reservationInfo.companyId,
-                    couponcode: reservationInfo.couponcode, //λειπει
+                    couponcode: reservationInfo.couponcode,
                     discount: reservationInfo.discount,
                     fullname: reservationInfo.fullname,
                     id: reservationInfo.id,

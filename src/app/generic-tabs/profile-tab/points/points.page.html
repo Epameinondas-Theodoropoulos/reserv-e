@@ -27,33 +27,6 @@
       <ion-text> 4000 </ion-text>
     </ion-item>
 
-    <!-- <ng-container *ngFor="let reservation of reservations" >
-      <ion-item class="head-item" lines="none" (click)="goToStore(reservation)">
-        <ion-thumbnail slot="start">
-          <img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)">
-          <img  *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg">
-        </ion-thumbnail>
-        <ion-item-group>
-          <ion-item lines="none">
-            <ion-text class="header" slot="start"> {{reservation.storeName}} - {{reservation.address.city}} </ion-text>
-            <ion-text class="header points ion-text-center" slot="end" > +{{reservation.points}} </ion-text>
-          </ion-item>
-          <ion-item lines="none">
-            <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
-            <ion-label *ngIf="reservation.storeType !== 2"> {{reservation.wishDate | date:'d/M/yy':'el'}} </ion-label>
-            <ion-label *ngIf="reservation.storeType === 2"> {{reservation.wishDate | date:'d/M/yy':'el'}}- {{reservation.wishDate | date:'HH:mm':'el'}} </ion-label> 
-          </ion-item>
-          <ion-item lines="none">
-            <ion-icon slot="start" name="people-circle-outline"></ion-icon>
-            <ion-label> Κράτηση για {{reservation.people}} </ion-label>
-          </ion-item>
-          <ion-item lines="none">
-            <ion-icon slot="start" name="cash-outline"></ion-icon>
-            <ion-label> Τιμη {{reservation.price}}€ </ion-label>
-          </ion-item>
-        </ion-item-group>
-      </ion-item>
-    </ng-container> -->
     <ion-virtual-scroll [items]="reservations" >
       <div *virtualItem="let reservation;">
         <ion-item class="head-item"  lines="none" (click)="goToStore(reservation)">

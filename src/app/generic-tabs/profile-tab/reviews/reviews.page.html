@@ -12,4 +12,68 @@
 
 <ion-content>
 
+  <ion-list *ngIf="!loading" lines="none">
+    <ion-item lines="full" class="text-item">
+      <ion-text>
+        Δες όλες τις αξιολογήσεις που έχεις κάνει. Και μην ξεχνάς! Κάθε αξιολόγηση σου, μας βοηθάει να γινόμαστε ακόμα καλύτεροι.
+      </ion-text>
+    </ion-item>
+    <ion-virtual-scroll [items]="reviewReservations" >
+      <ion-item *virtualItem="let reviewReservation;" (click)="goReviewReservation(reviewReservation)">
+        <ion-card>
+          <ion-card-header>
+              <ion-thumbnail>
+                <img src="../../../../assets/img/rakadika/ilisia2.jpg">
+              </ion-thumbnail>
+
+            <ion-card-title>
+
+              <ion-item-group>
+                <ion-item class="title-item1">
+                  <ion-text slot="start"> 
+                    {{reviewReservation.reservation?.storeName}} - {{reviewReservation.reservation?.address.city}}
+                  </ion-text>
+                </ion-item>
+
+                
+                <ion-item class="title-item1">
+                  <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
+                  <ion-text slot="end" class="text-rating"  ><b class="ratingColor">{{reviewReservation.review.detail | starsAverage | number:'1.1-1'}}</b></ion-text>
+                </ion-item>
+              </ion-item-group>
+
+              <ion-item class="title-item2">
+                <ion-text  class="date-1">
+                  Ημ. αξιολόγησης: {{reviewReservation.review.header.createdate | date: 'd/M/yy':'el'}}
+                </ion-text>
+
+              </ion-item>
+
+            </ion-card-title>
+
+            <!-- 
+            <ion-item class="header-item">
+              <ion-label slot="start" class="date-1">
+                Ημ. αξιολόγησης: {{reviewReservation.review.header.createdate | date: 'd/M/yy':'el'}}
+              </ion-label>
+              <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
+              <ion-text class="text-rating" slot="end" ><b class="ratingColor">{{reviewReservation.review.detail | starsAverage | number:'1.1-1'}}</b></ion-text>
+            </ion-item> -->
+
+  
+
+          </ion-card-header>
+  
+          <ion-card-content>
+            <ion-item class="comment-item">
+              <ion-text >
+                {{reviewReservation.review.header.comment}}
+              </ion-text>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </ion-item>
+    </ion-virtual-scroll>
+  </ion-list>
+
 </ion-content>
