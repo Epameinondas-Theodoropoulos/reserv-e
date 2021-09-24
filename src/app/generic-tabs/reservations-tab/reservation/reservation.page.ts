@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { ErrorService } from 'src/app/shared/services/error.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
@@ -49,7 +49,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.existing = false;
 
     this.activatedRoute.queryParams.subscribe(queryParams => {
-
+      debugger;
       if(!queryParams.selectedSegment) {
         this.navCtrl.navigateBack('/'+this.baseUrl+"/tabs/reservations-tab");
       }
@@ -146,13 +146,14 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.storage.set('reservationInfo', reservationInfo).then(() => {
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation,
+        queryParamsHandling:'preserve',
         // relativeTo: this.activatedRoute,
        }
        
        debugger;
       const baseUrl = this.router.url
       // this.navCtrl.navigateForward(['../../../../../../stores-tab/store/1/store-step2'], animations); //douleuei
-      this.navCtrl.navigateForward([baseUrl+'/editStore/'+ this.reservation.companyId +'/store-step2'], animations); 
+      this.navCtrl.navigateForward(['home/tabs/reservations-tab/reservation/'+ this.reservation.id +'/editStore/'+ this.reservation.companyId +'/store-step2'], animations); 
     })
 
   }
@@ -190,6 +191,10 @@ export class ReservationPage implements OnInit, OnDestroy {
   }
 
   back() {
+    const animations: NavigationOptions = { 
+      animation: leavingAnimation
+    }
+    this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab'], animations);
   }
 
   disableCancel() {

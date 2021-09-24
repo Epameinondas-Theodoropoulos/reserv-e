@@ -2,7 +2,6 @@ import { createAnimation, Animation, AnimationController } from "@ionic/angular"
 
 export const enter_leavingAnimation = (baseEl: HTMLElement, opts?: any): Animation => {
   console.log('Opts: ', opts)
-  debugger;
   if(opts.direction === 'forward') {
     const wrapperAnimation = createAnimation()
     .addElement(opts.enteringEl)
@@ -149,7 +148,6 @@ export  const enterAnimation2 = (baseEl: HTMLElement, opts?: any): Animation => 
     console.log(baseEl.querySelector('app-store.ion-page'))
     console.log(baseEl.querySelector('app-listing.ion-page'))
     console.log(baseEl.querySelector('ion-tabs'))
-    debugger;
 
     const wrapperAnimation = this.animationCtrl.create()
     .addElement(baseEl.querySelector('app-store.ion-page'))

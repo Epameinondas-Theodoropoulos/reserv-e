@@ -1,6 +1,6 @@
 import { AnimationBuilder } from '@angular/animations';
 import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AnimationController, IonRange, IonRouterOutlet, LoadingController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
@@ -38,7 +38,8 @@ export class PointsPage implements OnInit, OnDestroy {
     private storageService: StorageService,
     private renderer: Renderer2,
     private routerOutlet: IonRouterOutlet,
-    private animationCtrl: AnimationController
+    private animationCtrl: AnimationController,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit() {
@@ -114,61 +115,17 @@ export class PointsPage implements OnInit, OnDestroy {
     let test4 = document.querySelector('ion-router-outlet#main-content.menu-content.menu-content-overlay.hydrated');
     let animations: NavigationOptions;
     this.fromTab = 'points';
-    if(this.fromTab) {
-      
-      animations = { 
-        queryParams: {
-          tab: this.fromTab,
-          fromTabUrl: this.baseUrl
-        },
-        // animation: enter_leavingAnimationSamePage.bind(this), //ion-router-outlet#main-content.menu-content.menu-content-overlay.hydrated 
-        //enteringEl: app-listing.ion-page.ion-page-invisible.can-go-back
 
-        animationDirection: "forward",
-        // animated: true
-      }
-      // animations.animation(test)
-    } else {
-      animations = {
-        animation: enter_leavingAnimation
+    animations = {
+      animation: enter_leavingAnimation,
+      relativeTo: this.route,
+      queryParams: {
+        fromTab: this.fromTab
       }
     }
 
-    // let enter_leaving: AnimationBuilder =  enter_leavingAnimation;
-
-    let opts = {
-      animated: true,
-      baseEl: test4,
-      deepWait: true,
-      direction: "forward",
-      duration: undefined,
-      mode: "md",
-      progressAnimation: false,
-      progressCallback: undefined,
-      enteringEl: test3,
-      leavingEl: test3,
-      animationBuilder: enter_leavingAnimation
-    }
-
-
-
-    // animated: true
-    // animationBuilder: (baseEl, opts) => {…}
-    // baseEl: ion-router-outlet#main-content.menu-content.menu-content-overlay.hydrated
-    // deepWait: true
-    // direction: "forward"
-    // duration: undefined
-    // enteringEl: app-listing.ion-page.can-go-back
-    // leavingEl: app-home.ion-page.ion-page-hidden
-    // mode: "md"
-    // progressAnimation: false
-    // progressCallback: undefined
-
-    // animations.animation( this.routerOutlet.nativeEl)
-    // animations.animation( test4)
-    // animations.animation.bind(this)
-    const baseUrl = this.router.url
-    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', reservation.companyId], animations)
+    // this.storageService.set('storeType')
+    this.navCtrl.navigateForward(['../store/'+reservation.companyId], animations)
     .then(resp => {
 
     })

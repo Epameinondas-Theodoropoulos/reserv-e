@@ -1,7 +1,7 @@
 <ion-header  mode="md" >
   <ion-toolbar  color="primary">
     <ion-buttons  slot="start" mode="md" *ngIf="!isLoading">
-			<ion-back-button defaultHref="stores-tab" mode="md" (click)="back()"></ion-back-button>
+			<ion-back-button defaultHref="reservations-tab" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
     <ion-title *ngIf="!isLoading"> {{dealInfo.storeName}} </ion-title>
     <ion-title slot="end" *ngIf="!isLoading">

@@ -1,7 +1,7 @@
 <ion-header  mode="md" *ngIf="!isLoading">
   <ion-toolbar  color="primary">
     <ion-buttons  slot="start" mode="md">
-			<ion-back-button [defaultHref]="'/listing/tabs/stores-tab/store/'+ storeId + '/' + 'store-step2'" mode="md" (click)="deleteDetails()"></ion-back-button>
+			<ion-back-button defaultHref="/home/tabs/reservations-tab" mode="md" (click)="deleteDetails()"></ion-back-button>
 		</ion-buttons>
     <ion-title *ngIf="!isLoading"> {{preReservationDetails.name}} - Κράτηση </ion-title>
     

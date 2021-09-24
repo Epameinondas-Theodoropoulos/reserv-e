@@ -8,6 +8,10 @@ const routes: Routes = [
     path: '',
     component: PointsPage
   },
+  {
+    path: 'store/:storeId',
+    loadChildren: () => import('../store/store.module').then( m => m.StorePageModule)
+  }
 ];
 
 @NgModule({

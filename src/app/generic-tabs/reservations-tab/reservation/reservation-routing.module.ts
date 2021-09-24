@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { StoreStep2Guard } from 'src/app/listing/stores-tab/store/store-step2/store-step2.guard';
-import { StoreStep3Guard } from 'src/app/listing/stores-tab/store/store-step3/store-step3.guard';
 import { FinalGuard } from 'src/app/shared/guards/final.guard';
 import { StoreStepDealsGuard } from 'src/app/shared/guards/store-step-deals.guard';
+import { StoreStep2Guard } from 'src/app/shared/guards/store-step2.guard';
+import { StoreStep3Guard } from 'src/app/shared/guards/store-step3.guard';
 
 import { ReservationPage } from './reservation.page';
 

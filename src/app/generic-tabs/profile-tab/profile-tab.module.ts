@@ -9,6 +9,7 @@ import { IonicModule } from '@ionic/angular';
 import { ProfileTabPage } from './profile-tab.page';
 import { SharedModule } from '../../shared/shared.module';
 import { RouterModule, Routes } from '@angular/router';
+import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
 
 const routes: Routes = [
   {
@@ -44,5 +45,6 @@ const routes: Routes = [
     SharedModule,
   ],
   declarations: [ProfileTabPage ],
+  entryComponents: [DealModalPage]
 })
 export class ProfileTabPageModule {}

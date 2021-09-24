@@ -1,0 +1,54 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+import { StorePage } from './store.page';
+import { FinalGuard } from 'src/app/shared/guards/final.guard';
+import { StoreStep3Guard } from 'src/app/shared/guards/store-step3.guard';
+import { StoreStepDealsGuard } from 'src/app/shared/guards/store-step-deals.guard';
+import { StoreStep2Guard } from 'src/app/shared/guards/store-step2.guard';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: StorePage,
+  },
+  {
+    path: 'store-step2',
+    
+    loadChildren: () => import('./store-step2/store-step2.module').then( m => m.StoreStep2PageModule),
+    canActivate: [StoreStep2Guard],
+  },
+  {
+    path: 'store-step-deals',
+    loadChildren: () => import('./store-step-deals/store-step-deals.module').then( m => m.StoreStepDealsPageModule),
+    canActivate: [StoreStepDealsGuard]
+  },
+  {
+    path: 'store-step3',
+    loadChildren: () => import('./store-step3/store-step3.module').then( m => m.StoreStep3PageModule),
+    canActivate: [StoreStep3Guard],
+  },
+  {
+    path: 'confirmation',
+    loadChildren: () => import('./confirmation/confirmation.module').then( m => m.ConfirmationPageModule),
+  },
+  {
+    path: 'final',
+    loadChildren: () => import('../../../shared/pages/final/final.module').then( m => m.FinalPageModule),
+    canActivate: [FinalGuard]
+  },
+  {
+    path: '**',
+    redirectTo: 'profile-tab',
+  }
+
+
+
+
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+})
+export class StorePageRoutingModule {}

@@ -7,7 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { ReservationPageRoutingModule } from './reservation-routing.module';
 
 import { ReservationPage } from './reservation.page';
-import { DealModalPage } from 'src/app/listing/stores-tab/store/deal-modal/deal-modal.page';
+import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
 import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({

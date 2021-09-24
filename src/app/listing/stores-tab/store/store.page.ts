@@ -5,7 +5,7 @@ import { catchError, switchMap, take } from 'rxjs/operators';
 import { Store } from 'src/app/shared/models/store.model';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { DealModalPage } from './deal-modal/deal-modal.page';
+import { DealModalPage } from '../../../shared/pages/deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { PartiesLives } from 'src/app/shared/models/parties.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
@@ -74,9 +74,9 @@ export class StorePage implements OnInit {
   ngOnInit() {
 
     this.days = this.storesService.days;
-    this.storage.get('storeType').then((storeType) => {
-      this.storeType = storeType;
-    });
+    // this.storage.get('storeType').then((storeType) => {
+    //   this.storeType = storeType;
+    // });
 
     this.route.queryParams.subscribe(queryParams => {
       this.fromTab = queryParams.tab;
@@ -99,6 +99,7 @@ export class StorePage implements OnInit {
         this.storeTabService.fetchStore( Number(paramMap.get("storeId")))
         .subscribe(storeDetails => {
           if(storeDetails) {
+            this.storeType = storeDetails.storeType;
             this.storeListingDetails = storeDetails;
             this.isLoading = false;
             this.favouriteflag = this.storeListingDetails.isFavourite;

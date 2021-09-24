@@ -47,10 +47,10 @@ import { PickerOptions } from "@ionic/core";
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { CalendarMonthCellComponent } from 'angular-calendar/modules/month/calendar-month-cell.component';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
-import { DealModalPage } from 'src/app/listing/stores-tab/store/deal-modal/deal-modal.page';
+import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
 import { StoreTabService } from 'src/app/listing/stores-tab/store-tab.service';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
@@ -207,10 +207,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.currentDay = itemDay.id;
     // Thu Jul 01 2021 00:00:00 GMT+0300 (Eastern European Summer Time)
 
-    debugger;
-    this.storage.get('storeType').then(storeType => {
-      this.storeType = storeType;
-    })
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
@@ -245,6 +241,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
                 return;
               }
               this.storeWithTimes = store;
+              this.storeType = this.storeWithTimes.storeType;
               this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
               if(this.storeWithTimesSchedule) {
                 // debugger;
@@ -866,6 +863,12 @@ chechAvailability(from: string) {
   }
 
   back() {
+    debugger;
+    const animations: NavigationOptions = { 
+      animation: leavingAnimation,
+      queryParamsHandling: 'preserve'
+    }
+    this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId], animations);
     this.storage.remove('reservationInfo');
   }
 
@@ -901,10 +904,12 @@ chechAvailability(from: string) {
             this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {
                 animation: enter_leavingAnimation,
-                relativeTo: this.route
+                relativeTo: this.route,
+                queryParamsHandling: 'preserve',
                };
                const url = this.router.url.replace('store-step2', 'store-step-deals')
-              this.navCtrl.navigateForward([url], animations);
+
+              this.navCtrl.navigateForward(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId, 'editStore', this.storeWithTimes.id, 'store-step-deals'], animations);
             });
           }
         });

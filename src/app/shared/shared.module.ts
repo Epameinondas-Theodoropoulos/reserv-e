@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { ModalCitiesPageModule } from './pages/modal-perioxes/modal-cities.module';
 import { StoresComponent } from './components/stores/stores.component';
 import { ApplicationHttpClient } from './services/base-data.service';
-import { DealModalPageModule } from '../listing/stores-tab/store/deal-modal/deal-modal.module';
+import { DealModalPageModule } from './pages/deal-modal/deal-modal.module';
 import { RatingComponent } from './components/rating/rating.component';
 import { StoreStepDealsComponent } from './components/store-step-deals/store-step-deals.component';
 

@@ -75,7 +75,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     slidesPerView: 1,
     speed: 400
   };
-
+  currentReservedDay: Date;
+  reservationId: number;
 
   constructor(
     private navCtrl: NavController,
@@ -107,16 +108,20 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
+        debugger;
         if (!paramMap.has("storeId")) {
           this.navCtrl.navigateBack("/listing");
           return;
         }
         this.storeId = Number(paramMap.get("storeId"));
+
+
       }})
 
 
     this.subs.push(this.storeStepDealsService.storeDealsSchedule.subscribe(storeDealsSchedule => {
       this.storeWithTimesSchedule = storeDealsSchedule.storeWithTimesSchedule;
+      debugger;
       if(!this.storeWithTimesSchedule) {
         this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
         this.loadingCtrl.dismiss();
@@ -213,10 +218,19 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     debugger;
 
 
+
     this.loadingCtrl
     .create({ keyboardClose: true })
     .then(loadingel => {
       loadingel.present();
+
+      this.storage.get('reservationInfo').then(reservationInfo => {
+        this.reservationId = reservationInfo.reservationId;
+        this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
+        this.peopleNum = reservationInfo.currentReservedPeople;
+        this.bottlesNum = reservationInfo.currentReservedBottles;
+
+      });
 
 
       this.storage.get('dealModal').then(dealModal => {
@@ -445,7 +459,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   back() {
     this.storage.remove('deal');
     const url = this.router.url.replace('store-step-deals', 'store-step2')
-    this.navCtrl.navigateBack([url]);
+    this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId, 'editStore', this.storeWithTimes.id, 'store-step2']);
   }
 
   disablePreviousDate() {

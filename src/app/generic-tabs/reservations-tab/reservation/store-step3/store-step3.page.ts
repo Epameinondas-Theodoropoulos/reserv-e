@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { IonDatetime, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { switchMap } from 'rxjs/operators';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Details } from 'src/app/shared/models/Details.model';
 import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
@@ -172,6 +172,10 @@ export class StoreStep3Page implements OnInit {
   }
 
   deleteDetails() {
+    const animations: NavigationOptions = { 
+      animation: leavingAnimation
+    }
+    this.navCtrl.navigateBack(['/home/tabs/reservations-tab/reservation/'+ this.reservationId + '/store/'+  this.storeId + '/' + 'store-step2'], animations);
     this.storage.remove('preReservationDetails')
   }
 

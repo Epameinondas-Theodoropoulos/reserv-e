@@ -20,6 +20,5 @@ import { DetailsModalPageModule } from 'src/app/shared/pages/details/details-mod
     SharedModule,
   ],
   declarations: [PointsPage],
-  entryComponents: [DetailsModalPage]
 })
 export class PointsPageModule {}

@@ -40,7 +40,7 @@ import { ViewPeriod } from 'calendar-utils';
 import { GetMonthViewArgs, MonthView, MonthViewDay } from 'calendar-utils';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
-import { DealModalPage } from '../deal-modal/deal-modal.page';
+import { DealModalPage } from '../../../../shared/pages/deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
@@ -50,7 +50,7 @@ import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { StoreTabService } from '../../store-tab.service';
 import { CalendarMonthCellComponent } from 'angular-calendar/modules/month/calendar-month-cell.component';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
@@ -213,13 +213,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     let itemDay = this.days.find(day => day.id === dat.getDay());
     this.currentDay = itemDay.id;
 
-    this.storage.get('storeType').then(storeType => {
-      this.storeType = storeType;
-    })
-
-    
-
-
 
     // this.storage.get('storeDetails').then(storeDetails => {
     //   if(!storeDetails) {
@@ -258,6 +251,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
             return;
           }
           this.storeWithTimes = store;
+          this.storeType = this.storeWithTimes.storeType;
           this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
           if(this.storeWithTimesSchedule) {
 
@@ -877,15 +871,20 @@ getDiscounts() {
   }
 
   back() {
+    const animations: NavigationOptions = { 
+      animation: leavingAnimation,
+    }
     if(this.reservationId && this.fragment) {
       if(this.fragment === 'reservation-page-listing') {
-        this.navCtrl.navigateBack(['/', 'listing', 'tabs','reservations-tab', 'reservation', this.reservationId])
+        this.navCtrl.navigateBack(['/', 'listing', 'tabs','reservations-tab', 'reservation', this.reservationId], animations)
         // this.navCtrl.navigateBack('/listing/tabs/reservations-tab/reservation/'+ this.reservationId)
         
       } else if(this.fragment && this.fragment === 'reservation-page-home') {
-        this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId]);
+        this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId], animations);
       }
       this.storage.remove('reservationId');
+    } else {
+      this.navCtrl.navigateBack(['/', 'listing', 'tabs','stores-tab', 'store', this.storeWithTimes.id], animations);
     }
 
   }

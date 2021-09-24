@@ -1,0 +1,148 @@
+<ion-header  mode="md" *ngIf="!isLoading">
+  <ion-toolbar  color="primary">
+    <ion-buttons  slot="start" mode="md">
+			<ion-back-button [defaultHref]="'/listing/tabs/stores-tab/store/'+ storeId + '/' + 'store-step2'" mode="md" (click)="deleteDetails()"></ion-back-button>
+		</ion-buttons>
+    <ion-title *ngIf="!isLoading"> {{preReservationDetails.name}} - Κράτηση </ion-title>
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-list lines="none"  *ngIf="!isLoading">
+
+    <ion-item-group class="group group-margin reservation">
+      <ion-item >
+        <ion-label>
+          Ημέρα
+        </ion-label>
+        <ion-label>
+          Άτομα
+        </ion-label>
+        <ion-label *ngIf="preReservationDetails.storeType !== 2">
+          Μπουκάλια
+        </ion-label>
+        <ion-label *ngIf="preReservationDetails.storeType === 2">
+          Ώρα
+        </ion-label>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+            {{ preReservationDetails.reservationDay.date | date:'d/M/yy':'el' }}
+        </ion-label>
+        <ion-label>
+          {{ preReservationDetails.people }}
+         </ion-label>
+        <ion-label *ngIf="preReservationDetails.storeType !== 2">
+            {{ preReservationDetails.bottles }}
+        </ion-label>
+        <ion-label *ngIf="preReservationDetails.storeType === 2">
+          {{ preReservationDetails.rakadikaTime.hours }}:{{ preReservationDetails.rakadikaTime.minutes }}
+       </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="preReservationDetails.storeType === 2 && preReservationDetails.rakadikaTime.discounts !== '0' && !preReservationDetails.dealInfo" class="discount">
+        <ion-label>
+          Έκπτωση <span> {{preReservationDetails.rakadikaTime.discounts}}% </span> στον τελικό λογαριασμό
+        </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="preReservationDetails.dealInfo" class="dealInfo">
+        <ion-chip color="success" >
+          <ion-label>Deal</ion-label>
+        </ion-chip> 
+
+        <ion-label class="dealInfo-description"> {{preReservationDetails.dealInfo.description}} </ion-label>
+
+      </ion-item>
+    </ion-item-group>
+
+    <ion-item class="map-btn map item-border" button>
+      <div class="map-text">
+        <ion-label class="map-label1" >{{preReservationDetails.address.address}},</ion-label>
+        <ion-label class="map-label2">{{preReservationDetails.address.city}}  </ion-label>
+        <ion-label class="map-label3">{{preReservationDetails.address.postalCode}}</ion-label>
+      </div>
+      <ion-icon class="map-icon" slot="end" name="navigate-outline"></ion-icon>
+    </ion-item> 
+
+    <ion-item >
+      <form [formGroup]="reservationForm"> 
+        <ion-item lines="full" class="form-item " >
+          <ion-label slot="start">Διαθέσιμοι Πόντοι: {{userPoints}}</ion-label>
+          <ion-label slot="end">Κερδίζεις</ion-label>
+        </ion-item>
+
+
+        <ion-item-group class="points-flex" *ngIf="points">
+          <ion-radio-group  formControlName="pointsburned">
+
+
+            <ion-item *ngFor="let point of points" [disabled]="point.value > userPoints ? true : false">
+              <ion-label> {{point.value}} πόντοι </ion-label>
+              <ion-radio  slot="start" color="tertiary" [value]="point.value.toString()"></ion-radio>
+              <ion-label slot="end" class="ion-text-end"> {{point.text}} </ion-label>
+            </ion-item>
+          </ion-radio-group>
+        </ion-item-group>
+
+        <ion-item lines="full" class="form-item" >
+          <ion-label position="floating">Ονοματεπώνυμο</ion-label>
+          <ion-input  type="text" formControlName="fullname">
+    
+          </ion-input>
+        </ion-item>
+        <ion-item lines="full"class="form-item">
+          <ion-label position="floating">Τηλέφωνο</ion-label>
+          <ion-input inputmode="numeric" type="text" formControlName="phone" maxlength="10">
+          </ion-input>
+        </ion-item>
+        <div *ngIf="phone.dirty && phone.errors" class="errors">
+          <span *ngIf="phone.errors?.required">Το τηλέφωνο είναι απαραίτητο</span>
+          <span *ngIf="phone.errors?.pattern">Δεν είναι η σωστή μορφή τηλεφώνου</span>
+          <!-- <span *ngIf="phone.errors?.errorLength">Το τηλέφωνο πρέπει να είναι errorLength</span> -->
+          <!-- <span *ngIf="phone.errors?.minlength?.requiredLength">Το τηλέφωνο πρέπει να είναι 10 νούμερα</span>
+          <span *ngIf="phone.errors?.maxlength?.requiredLength">Το τηλέφωνο πρέπει να είναι 10 νούμερα</span> -->
+        </div>
+
+        <ion-item lines="full" class="form-item">
+          <ion-label position="floating">Κωδικός κουπονιού</ion-label>
+          <ion-input  type="text" formControlName="couponcode" maxlength="6">
+          </ion-input>
+        </ion-item>
+        <div *ngIf="couponcode.dirty && couponcode.errors" class="errors">
+          <span *ngIf="couponcode.errors?.minlength">Το κουπόνι πρέπει να είναι 6 χαρακτήρες</span>
+        </div>
+      </form>
+    </ion-item>
+
+    <ion-item-group class="details-group">
+      <ion-item (click)="toggleDetailsReservation('Ακύρωση/Αλλαγή Κράτησης')" class="item-border details">
+        <ion-label slot="start">
+          Ακύρωση/Αλλαγή Κράτησης
+        </ion-label>
+        <ion-icon  slot="end" class="baseTransition" [ngClass]="{'rotate1': !openDetails, 'rotate2': openDetails}" name="arrow-down" ></ion-icon>
+      </ion-item>
+  
+      <ion-item (click)="toggleDetailsReservation('Όροι μαγαζιού')" class="item-border details">
+        <ion-label slot="start">
+          Όροι μαγαζιού
+        </ion-label>
+        <ion-icon  slot="end" class="baseTransition" [ngClass]="{'rotate1': !openDetails, 'rotate2': openDetails}" name="arrow-down" ></ion-icon>
+      </ion-item>
+    </ion-item-group>
+
+  </ion-list>
+  <br>
+  <br>
+  <br>
+
+</ion-content>
+
+<ion-footer >
+  <ion-button expand="full" (click)="completeReservation()" [disabled]="!reservationForm?.valid" class="complete-button"  > 
+    Ολοκλήρωση Κράτησης
+  </ion-button>
+</ion-footer>

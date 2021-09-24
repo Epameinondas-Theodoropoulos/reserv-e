@@ -86,11 +86,6 @@ export class HomeChoicesPage implements OnInit {
           {
             text: 'ΟΚ',
             handler: () => {
-              // debugger;
-              // const options: NavigationOptions = {
-              //   replaceUrl: true
-              // }
-              // this.navCtrl.navigateRoot('home', options);
             }
           }
           

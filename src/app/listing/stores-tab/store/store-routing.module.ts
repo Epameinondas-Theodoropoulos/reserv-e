@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { ConfirmationGuard } from './confirmation/confirmation.guard';
+import { ConfirmationGuard } from '../../../shared/guards/confirmation.guard';
 import { StoreStepDealsGuard } from '../../../shared/guards/store-step-deals.guard';
 // import { AuthGuard } from 'src/app/auth-modal/auth.guard';
-import { StoreStep2Guard } from './store-step2/store-step2.guard';
-import { StoreStep3Guard } from './store-step3/store-step3.guard';
+import { StoreStep2Guard } from '../../../shared/guards/store-step2.guard';
+import { StoreStep3Guard } from '../../../shared/guards/store-step3.guard';
 
 import { StorePage } from './store.page';
 import { FinalGuard } from 'src/app/shared/guards/final.guard';
