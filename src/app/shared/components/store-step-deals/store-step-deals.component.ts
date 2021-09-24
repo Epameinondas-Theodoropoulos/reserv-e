@@ -28,8 +28,8 @@ import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { ListingAddress } from 'src/app/shared/models/ListingAddress.model';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { DealInfo } from 'src/app/shared/models/DealInfo.model';
-import { StoreTabService } from 'src/app/listing/stores-tab/store-tab.service';
 import { StoreStepDealsService } from '../../services/store-step-deals.service';
+import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
 
 @Component({
   selector: 'ui-store-step-deals',
@@ -69,7 +69,6 @@ export class StoreStepDealsComponent implements OnInit, OnDestroy {
   view: CalendarView = CalendarView.Day;
   // excludeDays: number[] = [];
   inputedDays: number[] = [];
-  baseUrl: string;
   currentSelectedHours: any = {};
   currentSelectedMinutes: any = {};
   hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
@@ -91,7 +90,6 @@ export class StoreStepDealsComponent implements OnInit, OnDestroy {
     private navCtrl: NavController,
     private storage: StorageService,
     private menuCtrl: MenuController,
-    // private loadingCtrl: LoadingController,
     private route: ActivatedRoute,
     private storesService: StoresService,
     private storeTabService: StoreTabService,
@@ -102,7 +100,6 @@ export class StoreStepDealsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     debugger;
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.isLoading = true;
     this.rakadikaTime = null;
     this.reservationDay = null;
@@ -118,7 +115,7 @@ export class StoreStepDealsComponent implements OnInit, OnDestroy {
     this.route.paramMap.subscribe({
       next: (paramMap) => {
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/listing");
+          this.navCtrl.navigateBack("/home/tabs/"); //ftiaximo analoga apo pou irthe
           return;
         }
         this.storeId = Number(paramMap.get("storeId"));
@@ -128,7 +125,7 @@ export class StoreStepDealsComponent implements OnInit, OnDestroy {
     this.subs.push(this.storeStepDealsService.storeDealsSchedule.subscribe(storeDealsSchedule => {
       this.storeWithTimesSchedule = storeDealsSchedule.storeWithTimesSchedule;
       if(!this.storeWithTimesSchedule) {
-        this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+        this.navCtrl.navigateBack('/gome/tabs/stores-tab/store/'+ this.storeId);
         this.loadingCtrl.dismiss();
         return;
       }
@@ -395,7 +392,7 @@ export class StoreStepDealsComponent implements OnInit, OnDestroy {
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation
        }
-      this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
+      this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
     })
     
   }

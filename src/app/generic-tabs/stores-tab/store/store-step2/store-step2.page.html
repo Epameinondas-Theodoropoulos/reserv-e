@@ -1,7 +1,6 @@
 <ion-header  mode="md" *ngIf="!isLoading">
   <ion-toolbar  color="primary">
     <ion-buttons  slot="start" mode="md">
-      <!-- [defaultHref]="'/listing/tabs/stores-tab/store/'+ storeWithTimes.id" -->
 			<ion-back-button defaultHref="stores-tab" (click)="back()" mode="md"></ion-back-button>
 		</ion-buttons>
     <ion-title> {{storeWithTimes.name}} </ion-title>

@@ -52,12 +52,7 @@ export class DealModalPage implements OnInit {
   }
 
   goDealStep2(deal: Deals) {
-    const animations: NavigationOptions = {
-      animation: enter_leavingAnimation,
-      relativeTo: this.route
-     };
      this.modalCtrl.dismiss({deal: deal, open: this.open});
-    //  this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step-deals'], animations);
   }
 
 }

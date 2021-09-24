@@ -84,7 +84,7 @@ export class StoreStep3Page implements OnInit {
           debugger;
           loadingel.present();
           if (!paramMap.has("storeId")) {
-            this.navCtrl.navigateBack("/listing");
+            this.navCtrl.navigateBack("/home/tabs/stores-tab");
             return;
           }
   
@@ -94,7 +94,7 @@ export class StoreStep3Page implements OnInit {
           this.storage.get('preReservationDetails').then(preReservationDetails => {
            
             if(!preReservationDetails) {
-              this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
+              this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
               // this.isLoading = false;
               this.loadingCtrl.dismiss();
               return;

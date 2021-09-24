@@ -11,8 +11,8 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { StoreTabService } from 'src/app/listing/stores-tab/store-tab.service';
 import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
+import { StoreTabService } from '../../stores-tab/store-tab.service';
 
 
 @Component({
@@ -42,8 +42,8 @@ export class StorePage implements OnInit {
   originalHeaderHeight: number;
   parties_livesBooleanArr = [];
   storeId: string;
-  fromTab: string;
   fromTabUrl: string;
+  fromPage: string;
   leavingAnimations: AnimationBuilder;
 
   @ViewChild("header") header;
@@ -80,14 +80,13 @@ export class StorePage implements OnInit {
     // });
 
     this.route.queryParams.subscribe(queryParams => {
-      this.fromTab = queryParams.fromTab;
-      this.fromTabUrl = queryParams.fromTabUrl;
+      this.fromPage = queryParams.fromPage;
     });
-
+    debugger;
     this.route.paramMap.subscribe({
       next: (paramMap) => {
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/listing");
+          this.navCtrl.navigateBack("/home/tabs/profile-tab");
           return;
         }
         
@@ -276,11 +275,8 @@ export class StorePage implements OnInit {
     let animations: NavigationOptions = {
      animation: enter_leavingAnimation,
      relativeTo: this.route,
-     queryParams: {
-      fromTab: this.fromTab
+     queryParamsHandling: 'preserve'
     }
-    }
-    // this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step2'], animations);
     this.navCtrl.navigateForward(['store-step2'], animations);
   }
 
@@ -297,11 +293,11 @@ export class StorePage implements OnInit {
       animation: leavingAnimation,
       queryParamsHandling: 'merge',
       queryParams: {
-        fromTab: null
+        fromPage: null
       }
     }
     debugger;
-    this.navCtrl.navigateBack(['/home/tabs/profile-tab/' + this.fromTab], animations);
+    this.navCtrl.navigateBack(['/home/tabs/profile-tab/' + this.fromPage], animations);
 
   }
 

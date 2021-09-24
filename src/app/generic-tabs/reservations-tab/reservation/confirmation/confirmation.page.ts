@@ -29,8 +29,7 @@ export class ConfirmationPage implements OnInit {
       this.menuCtrl.enable(false, 'm1');
     this.route.paramMap.subscribe(paramMap => {
       if (!paramMap.has("storeId")) {
-        const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
-        this.navCtrl.navigateBack('/'+baseUrl+"reservations-tab");
+        this.navCtrl.navigateBack("/home/tabs/reservations-tab");
         return;
       }
       this.storeId = paramMap.get("storeId");

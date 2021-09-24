@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { IonDatetime, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { switchMap } from 'rxjs/operators';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Details } from 'src/app/shared/models/Details.model';
 import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
@@ -83,7 +83,11 @@ export class StoreStep3Page implements OnInit {
           debugger;
           loadingel.present();
           if (!paramMap.has("storeId")) {
-            this.navCtrl.navigateBack("/home/tabs/profile-tab");
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+            }
+            this.navCtrl.navigateBack("/home/tabs/profile-tab", animations);
             return;
           }
   
@@ -93,7 +97,12 @@ export class StoreStep3Page implements OnInit {
           this.storage.get('preReservationDetails').then(preReservationDetails => {
            
             if(!preReservationDetails) {
-              this.navCtrl.navigateBack('/home/tabs/profile-tab/store/'+ this.storeId + '/' + 'store-step2');
+              const animations: NavigationOptions = { 
+                animation: leavingAnimation,
+                queryParamsHandling: 'preserve'
+              }
+              const url = this.router.url.replace('store-step3', 'store-step2');
+              this.navCtrl.navigateBack(url, animations);
               // this.isLoading = false;
               this.loadingCtrl.dismiss();
               return;
@@ -147,8 +156,12 @@ export class StoreStep3Page implements OnInit {
               this.isLoading = false;
               this.openDetails = false;
               this.loadingCtrl.dismiss();
+              const animations: NavigationOptions = { 
+                animation: leavingAnimation,
+                queryParamsHandling: 'preserve'
+              }
               const url = this.router.url.replace('store-step3', 'store-step2');
-              this.navCtrl.navigateBack([url]);
+              this.navCtrl.navigateBack(url, animations);
             })
   
             this.reservationForm.patchValue({companyId: this.preReservationDetails.id});
@@ -254,13 +267,18 @@ export class StoreStep3Page implements OnInit {
     debugger;
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
+      queryParamsHandling: 'merge',
+      queryParams: {
+        fromTab: null,
+        fromPage: null
+      },
       state: {
         reservation
       }
     }
     
     const url = this.router.url.replace('store-step3', 'confirmation')
-    this.navCtrl.navigateForward([url], animations).then(() => {
+    this.navCtrl.navigateForward(url, animations).then(() => {
       this.reservationForm.reset();
     });
 

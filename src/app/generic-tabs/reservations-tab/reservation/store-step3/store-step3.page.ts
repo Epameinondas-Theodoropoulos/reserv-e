@@ -58,9 +58,20 @@ export class StoreStep3Page implements OnInit {
         .then(loadingel => {
           debugger;
           loadingel.present();
-          const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
+
+          if(!paramMap.has('id')) {
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+            }
+            this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
+            return;
+          }
+
           if (!paramMap.has("storeId")) {
-            this.navCtrl.navigateBack('/'+baseUrl+"reservations-tab");
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+            }
+            this.navCtrl.navigateBack("/home/reservations-tab", animations);
             return;
           }
   
@@ -126,7 +137,7 @@ export class StoreStep3Page implements OnInit {
               this.openDetails = false;
               this.loadingCtrl.dismiss();
               const url = this.router.url.replace('store-step3', 'store-step2');
-              this.navCtrl.navigateBack([url]);
+              this.navCtrl.navigateBack(url);
             })
   
             this.reservationForm.patchValue({companyId: this.preReservationDetails.id});
@@ -175,7 +186,7 @@ export class StoreStep3Page implements OnInit {
     const animations: NavigationOptions = { 
       animation: leavingAnimation
     }
-    this.navCtrl.navigateBack(['/home/tabs/reservations-tab/reservation/'+ this.reservationId + '/store/'+  this.storeId + '/' + 'store-step2'], animations);
+    this.navCtrl.navigateBack(['/home/tabs/reservations-tab/reservation/'+ this.reservationId + '/editStore/'+  this.storeId + '/' + 'store-step2'], animations);
     this.storage.remove('preReservationDetails')
   }
 
@@ -242,7 +253,7 @@ export class StoreStep3Page implements OnInit {
     }
 
     const url = this.router.url.replace('store-step3', 'confirmation')
-    this.navCtrl.navigateForward([url], animations).then(() => {
+    this.navCtrl.navigateForward(url, animations).then(() => {
       this.reservationForm.reset();
     });
 

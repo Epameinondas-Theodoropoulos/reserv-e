@@ -16,7 +16,7 @@ import { AuthService } from './auth.service';
 /// dioti me to CanActivate tha itan lathos. Kai ayto giati me to lazy load tha katevaine o kwdikas
 // prin ektelestei to Guard
 
-//It's called when the suer want to go to /home and to /listing
+//It's called when the suer want to go to /home
 export class AuthGuardOld implements CanLoad {
   constructor(
     private authService: AuthService, 

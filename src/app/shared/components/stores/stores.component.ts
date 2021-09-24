@@ -1,5 +1,5 @@
 import { AfterContentInit, AfterViewChecked, AfterViewInit, Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { enteringAnimation, enter_leavingAnimation } from '../../animation';
@@ -23,24 +23,23 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   @Input('filteredFlag') filteredFlag: boolean;
   @Input('day') day: number;
   @Input('fromTab') fromTab: string;
+  @Input('fromPage') fromPage: string;
 
   days: Days[] = [] ;
   
   stores: Store[];
   refresh: boolean = false;
   parties_lives: string;
-  baseUrl: string;
-
 
   constructor(
     private storesService: StoresService,
     private navCtrl: NavController,
-    private router: Router 
+    private router: Router,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit() {
     console.log('Stores Oninit')
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.days = this.storesService.days;
   }
 
@@ -82,20 +81,20 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
       debugger;
       animations = { 
         queryParams: {
-          tab: this.fromTab,
-          fromTabUrl: this.baseUrl
+          fromTab: this.fromTab,
+          fromPage: this.fromPage
         },
-        animation: enter_leavingAnimation
-        // animationDirection: "forward",
-        // animated: true
+        animation: enter_leavingAnimation,
+        relativeTo: this.route,
+
       }
     } else {
       animations = {
         animation: enter_leavingAnimation
       }
     }
-
-    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
+    debugger;
+    this.navCtrl.navigateForward(['../store/', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
   }
 
   //   // fortwnei siga siga to infinitive scroll

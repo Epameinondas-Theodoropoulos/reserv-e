@@ -268,7 +268,7 @@ export class StoresTabPage implements OnInit {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation
     }
-    this.navCtrl.navigateForward('/listing/tabs/stores-tab/search', animations);
+    this.navCtrl.navigateForward('/home/tabs/stores-tab/search', animations);
   }
 
   perioxes(){

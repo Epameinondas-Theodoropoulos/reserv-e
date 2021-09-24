@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-			<ion-back-button defaultHref="/listing" [routerAnimation]="leavingAnimation" mode="md" icon="close"></ion-back-button>
+			<ion-back-button defaultHref="/home/tabs/stores-tab" [routerAnimation]="leavingAnimation" mode="md" icon="close"></ion-back-button>
 		</ion-buttons>
     <ion-searchbar #bar mode="md" (ionFocus)="onFocus($event)" (ionClear)="onClear()" (ionInput)="searchingFirsts($event)" searchIcon="''" inputmode="search" debounce="500" placeholder="Αναζητήστε club"></ion-searchbar>
   </ion-toolbar>
@@ -27,7 +27,7 @@
   
     </ion-list>
   </div>
-  <div  #all *ngIf="searchValue && !loading && allStores.length === 0">
+  <div id="all" #all *ngIf="searchValue && !loading && allStores.length === 0">
     <ion-list>
       <ion-list-header>
         <ion-label><b>Προτάσεις</b></ion-label>

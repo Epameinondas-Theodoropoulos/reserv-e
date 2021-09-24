@@ -130,8 +130,7 @@ export class ReservationsTabPage implements OnInit {
         }
        }
 
-      const baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
-      this.navCtrl.navigateForward(['/', baseUrl, 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);
+      this.navCtrl.navigateForward(['/', 'home', 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);
  
     }
 

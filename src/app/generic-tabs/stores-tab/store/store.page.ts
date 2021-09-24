@@ -9,7 +9,7 @@ import { DealModalPage } from '../../../shared/pages/deal-modal/deal-modal.page'
 import { Deals } from 'src/app/shared/models/deals.model';
 import { PartiesLives } from 'src/app/shared/models/parties.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { StoreTabService } from '../store-tab.service';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
@@ -43,7 +43,7 @@ export class StorePage implements OnInit {
   parties_livesBooleanArr = [];
   storeId: string;
   fromTab: string;
-  fromTabUrl: string;
+  fromPage: string;
 
   @ViewChild("header") header;
   @ViewChild("toolbar") toolbar;
@@ -77,16 +77,17 @@ export class StorePage implements OnInit {
     // this.storage.get('storeType').then((storeType) => {
     //   this.storeType = storeType;
     // });
-
+    debugger;
     this.route.queryParams.subscribe(queryParams => {
-      this.fromTab = queryParams.tab;
-      this.fromTabUrl = queryParams.fromTabUrl;
+      this.fromTab = queryParams.fromTab
+      this.fromPage = queryParams.fromPage;
     });
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
+        debugger;
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/listing");
+          this.navCtrl.navigateBack("/home/tabs/stores-tab");
           return;
         }
         
@@ -275,7 +276,6 @@ export class StorePage implements OnInit {
      animation: enter_leavingAnimation,
      relativeTo: this.route
     }
-    // this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step2'], animations);
     this.navCtrl.navigateForward(['store-step2'], animations);
   }
 
@@ -285,16 +285,13 @@ export class StorePage implements OnInit {
   }
 
   
-  onBack() {
+  back() {
     let animations: NavigationOptions;
     this.storage.remove('tabBarHeight');
-    if(this.fromTab && (this.fromTab === 'favourites' || this.fromTab === 'points' )) {
-      animations = { 
-        animationDirection: "back",
-        animated: true
-      }
-      this.navCtrl.navigateBack(this.fromTabUrl + '/tabs/profile-tab/' + this.fromTab, animations);
+    animations = { 
+      animation: leavingAnimation
     }
+    this.navCtrl.navigateBack(['/home/tabs/stores-tab'], animations);
 
   }
 

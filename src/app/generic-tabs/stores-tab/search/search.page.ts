@@ -147,7 +147,7 @@ export class SearchPage implements OnInit, OnDestroy {
       animation: enter_leavingAnimation
     }
 
-    this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', store.id], animations);
+    this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', store.id], animations);
   }
 
   getIcon(attachmentId: number) {

@@ -217,7 +217,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     // this.storage.get('storeDetails').then(storeDetails => {
     //   if(!storeDetails) {
     //     debugger;
-    //     this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+    //     this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId);
     //     return;
     //   }
     //   this.storeDetails = storeDetails;
@@ -238,14 +238,14 @@ export class StoreStep2Page implements OnInit, OnDestroy {
           loadingel.present();
                   //
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/listing");
+          this.navCtrl.navigateBack("/home/tabs/stores-tab");
           return;
         }
         
         this.storeId = paramMap.get("storeId");
         this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
           if(!store) {
-            this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+            this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId);
             // this.isLoading = false;
             this.loadingCtrl.dismiss();
             return;
@@ -874,18 +874,7 @@ getDiscounts() {
     const animations: NavigationOptions = { 
       animation: leavingAnimation,
     }
-    if(this.reservationId && this.fragment) {
-      if(this.fragment === 'reservation-page-listing') {
-        this.navCtrl.navigateBack(['/', 'listing', 'tabs','reservations-tab', 'reservation', this.reservationId], animations)
-        // this.navCtrl.navigateBack('/listing/tabs/reservations-tab/reservation/'+ this.reservationId)
-        
-      } else if(this.fragment && this.fragment === 'reservation-page-home') {
-        this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId], animations);
-      }
-      this.storage.remove('reservationId');
-    } else {
-      this.navCtrl.navigateBack(['/', 'listing', 'tabs','stores-tab', 'store', this.storeWithTimes.id], animations);
-    }
+    this.navCtrl.navigateBack(['/', 'home', 'tabs','stores-tab', 'store', this.storeWithTimes.id], animations);
 
   }
 
@@ -923,7 +912,7 @@ getDiscounts() {
                 animation: enter_leavingAnimation,
                 relativeTo: this.route
                };
-              this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step-deals'], animations);
+              this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step-deals'], animations);
             });
           }
         });

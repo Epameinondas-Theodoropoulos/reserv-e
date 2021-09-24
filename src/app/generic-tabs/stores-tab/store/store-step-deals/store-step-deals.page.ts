@@ -59,7 +59,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   view: CalendarView = CalendarView.Day;
   // excludeDays: number[] = [];
   inputedDays: number[] = [];
-  baseUrl: string;
   currentSelectedHours: any = {};
   currentSelectedMinutes: any = {};
   hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
@@ -91,7 +90,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
   ngOnInit() {
 
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.isLoading = true;
     this.rakadikaTime = null;
     this.reservationDay = null;
@@ -107,7 +105,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.route.paramMap.subscribe({
       next: (paramMap) => {
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/listing");
+          this.navCtrl.navigateBack("/home/tabs/stores-tab");
           return;
         }
         this.storeId = Number(paramMap.get("storeId"));
@@ -117,7 +115,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.subs.push(this.storeStepDealsService.storeDealsSchedule.subscribe(storeDealsSchedule => {
       this.storeWithTimesSchedule = storeDealsSchedule.storeWithTimesSchedule;
       if(!this.storeWithTimesSchedule) {
-        this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+        this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId);
         this.loadingCtrl.dismiss();
         return;
       }
@@ -220,7 +218,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
       this.storage.get('dealModal').then(dealModal => {
         if(!dealModal) {
-          this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/store-step2');
+          this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId + '/store-step2');
           this.loadingCtrl.dismiss();
           Promise.reject('rejected');
           
@@ -434,7 +432,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation
        }
-      this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
+      this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
     })
     
   }

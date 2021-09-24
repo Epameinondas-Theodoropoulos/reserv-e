@@ -20,6 +20,10 @@ const routes: Routes = [
         loadChildren: () => import('./home-choices/home-choices.module').then( m => m.HomeChoicesPageModule)
       },
       {
+        path: "stores-tab",
+        loadChildren: () => import('../generic-tabs/stores-tab/stores-tab.module').then( m => m.StoresTabPageModule),
+      },
+      {
         path: "reservations-tab",
         loadChildren: () => import('../generic-tabs/reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule),
         canActivate: [ReservationsTabGuard]
@@ -37,11 +41,21 @@ const routes: Routes = [
         path: '',
         redirectTo: 'tabs/home-choices',
         pathMatch: 'full'
+      }, 
+      {
+        path: '**',
+        redirectTo: 'tabs/home-choices',
+        pathMatch: 'full'
       }
     ]
 },
 {
   path: '',
+  redirectTo: 'tabs/home-choices',
+  pathMatch: 'full'
+}, 
+{
+  path: '**',
   redirectTo: 'tabs/home-choices',
   pathMatch: 'full'
 }

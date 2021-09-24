@@ -29,7 +29,7 @@ export class ConfirmationPage implements OnInit {
       this.menuCtrl.enable(false, 'm1');
     this.route.paramMap.subscribe(paramMap => {
       if (!paramMap.has("storeId")) {
-        this.navCtrl.navigateBack("/listing");
+        this.navCtrl.navigateBack("/home/tabs/stores-tab");
         return;
       }
       this.storeId = paramMap.get("storeId");
@@ -69,7 +69,6 @@ export class ConfirmationPage implements OnInit {
           }
         })
       } else {
-        // this.navCtrl.navigateBack(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3']);
         this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'));
       }
     });

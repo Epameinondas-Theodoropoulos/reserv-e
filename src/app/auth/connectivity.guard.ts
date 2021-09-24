@@ -14,7 +14,7 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 
-//It's called when the suer want to go to /home and to /listing
+//It's called when the suer want to go to /home
 export class ConnectivityGuard implements CanActivate {
   constructor(
     private authService: AuthService, 

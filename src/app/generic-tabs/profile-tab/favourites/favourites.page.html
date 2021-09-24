@@ -2,7 +2,7 @@
   <ion-toolbar color="primary">
     
     <ion-buttons slot="start" mode="md">
-      <ion-back-button [defaultHref]="'/'+ baseUrl + '/tabs/profile-tab'" (click)="onBack()" ></ion-back-button>
+      <ion-back-button defaultHref="/home/tabs/profile-tab" (click)="back()" ></ion-back-button>
     </ion-buttons>
     <ion-title>
       <h6>Αγαπημένα</h6>
@@ -25,7 +25,8 @@
     <app-stores 
     [storeLoading]="storeLoading" 
     [ListingStores]="listingStores"
-    [fromTab]="'favourites'"
+    [fromTab]="'profile-tab'"
+    [fromPage]="'favourites'"
     ></app-stores>
   </div>
 </ion-content>

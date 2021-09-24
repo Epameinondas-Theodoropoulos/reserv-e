@@ -77,7 +77,7 @@ export class HomeChoicesPage implements OnInit {
         state: {
         }
       };
-      this.navCtrl.navigateForward('/listing/tabs/stores-tab', navigationOptions);
+      this.navCtrl.navigateForward('/home/tabs/stores-tab', navigationOptions);
     } else {
       this.alertCtrl.create({
         header: 'Ooυπς',

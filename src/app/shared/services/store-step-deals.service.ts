@@ -3,13 +3,13 @@ import { ToastController } from "@ionic/angular";
 import { EMPTY, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
+import { StoreTabService } from "src/app/generic-tabs/stores-tab/store-tab.service";
 import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingSchedule } from "src/app/shared/models/ListingSchedule.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { Days, StoresService } from "src/app/shared/services/stores.service";
 import { environment } from "src/environments/environment";
-import { StoreTabService } from "../../listing/stores-tab/store-tab.service";
 
 @Injectable()
 export class StoreStepDealsService {

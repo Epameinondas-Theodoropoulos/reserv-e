@@ -3,7 +3,7 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { LoadingController, MenuController, NavController, PickerController } from '@ionic/angular';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { Counters, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { GetMonthViewArgs, MonthView, MonthViewDay } from 'calendar-utils';
 import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
@@ -28,7 +28,7 @@ import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { ListingAddress } from 'src/app/shared/models/ListingAddress.model';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { DealInfo } from 'src/app/shared/models/DealInfo.model';
-import { StoreTabService } from 'src/app/listing/stores-tab/store-tab.service';
+import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
 
 @Component({
   selector: 'app-store-step-deals',
@@ -59,7 +59,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   view: CalendarView = CalendarView.Day;
   // excludeDays: number[] = [];
   inputedDays: number[] = [];
-  baseUrl: string;
   currentSelectedHours: any = {};
   currentSelectedMinutes: any = {};
   hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
@@ -68,6 +67,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   firstModal: boolean;
   availiableTimes: boolean;
   selectedDeal: boolean;
+  fromPage: string;
 
   slideOpts = {
     initialSlide: 0,
@@ -91,7 +91,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
   ngOnInit() {
 
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.isLoading = true;
     this.rakadikaTime = null;
     this.reservationDay = null;
@@ -104,10 +103,15 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       this.storeType = storeType;
     })
 
+    this.route.queryParams.subscribe(queryParams => {
+      this.fromPage = queryParams.fromPage;
+    });
+
     this.route.paramMap.subscribe({
       next: (paramMap) => {
+        debugger;
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/listing");
+          this.navCtrl.navigateBack("/home/tabs/profile-tab"); //ftiaximo analoga apo pou irthe
           return;
         }
         this.storeId = Number(paramMap.get("storeId"));
@@ -116,8 +120,13 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
     this.subs.push(this.storeStepDealsService.storeDealsSchedule.subscribe(storeDealsSchedule => {
       this.storeWithTimesSchedule = storeDealsSchedule.storeWithTimesSchedule;
-      if(!this.storeWithTimesSchedule) {
-        this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+      if(!this.storeWithTimesSchedule) { 
+        debugger;
+        const animations: NavigationOptions = {
+          animation: leavingAnimation,
+          queryParamsHandling: 'preserve'
+         };
+        this.navCtrl.navigateBack('/home/tabs/profile-tab/store/'+ this.storeId, animations);//ftiaximo analoga apo pou irthe
         this.loadingCtrl.dismiss();
         return;
       }
@@ -220,7 +229,12 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
       this.storage.get('dealModal').then(dealModal => {
         if(!dealModal) {
-          this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId + '/store-step2');
+          debugger;
+          const animations: NavigationOptions = {
+            animation: leavingAnimation,
+            queryParamsHandling: 'preserve'
+           };
+          this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage+'/store/'+ this.storeId + '/store-step2', animations);
           this.loadingCtrl.dismiss();
           Promise.reject('rejected');
           
@@ -434,16 +448,12 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation
        }
-      this.navCtrl.navigateForward(['/', 'listing', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step3'], animations);
+      this.navCtrl.navigateForward(['/', 'home', 'tabs', 'profile-tab', 'store', this.storeId, 'store-step3'], animations);
     })
     
   }
 
-  back() {
-    this.storage.remove('deal');
-    const url = this.router.url.replace('store-step-deals', 'store-step2')
-    this.navCtrl.navigateBack([url]);
-  }
+
 
   disablePreviousDate() {
       const currentDate = new Date(Date.now());
@@ -577,6 +587,17 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     });
   
     return options;
+  }
+
+  back() {
+    this.storage.remove('deal');
+    const animations: NavigationOptions = {
+      animation: leavingAnimation,
+      queryParamsHandling: 'preserve'
+     };
+    const url = this.router.url.replace('store-step-deals', 'store-step2')
+    debugger;
+    this.navCtrl.navigateBack(url, animations);
   }
 
   ngOnDestroy() {

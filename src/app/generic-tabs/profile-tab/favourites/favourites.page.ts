@@ -1,6 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { LoadingController, NavController } from '@ionic/angular';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { Subscription } from 'rxjs';
+import { leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { FavouritesService } from './favourites.service';
 
@@ -13,29 +16,40 @@ export class FavouritesPage implements OnInit, OnDestroy {
 
   storeLoading: boolean
   listingStores: ListingStore[];
-  baseUrl: string;
+  subs: Subscription[] = [];
 
   constructor(
     private favouritesService: FavouritesService,
     private navCtrl: NavController,
-    private router: Router
+    private router: Router,
+    private loadingCtrl: LoadingController
   ) { }
 
   ngOnInit() {
     this.storeLoading = true;
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
-    this.favouritesService.getFavouritesStores().subscribe(listingStores => {
-      this.listingStores = listingStores;
-      this.storeLoading = false;
+    this.loadingCtrl.create({keyboardClose: true})
+    .then(loadingel => {
+      loadingel.present();
+
+     this.subs.push(this.favouritesService.getFavouritesStores().subscribe(listingStores => {
+        this.listingStores = listingStores;
+        this.storeLoading = false;
+        this.loadingCtrl.dismiss();
+        debugger;
+      }));
     })
+
   }
 
-  onBack() {
-    // this.navCtrl.navigateBack('/tabs/profile-tab');
+  back() {
+    const animations: NavigationOptions = {
+      animation: leavingAnimation
+    }
+    this.navCtrl.navigateBack('/home/tabs/profile-tab', animations);
   }
 
   ngOnDestroy() {
-    debugger;
+    this.subs.forEach(sub => sub.unsubscribe());
   }
   
 

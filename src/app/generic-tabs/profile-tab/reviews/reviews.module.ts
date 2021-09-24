@@ -9,7 +9,6 @@ import { ReviewsPageRoutingModule } from './reviews-routing.module';
 import { ReviewsPage } from './reviews.page';
 import { ReviewsService } from './reviews.service';
 import { SharedModule } from 'src/app/shared/shared.module';
-import { ReviewComponent } from './review/review.component';
 
 @NgModule({
   imports: [
@@ -19,7 +18,7 @@ import { ReviewComponent } from './review/review.component';
     ReviewsPageRoutingModule,
     SharedModule
   ],
-  declarations: [ReviewsPage, ReviewComponent],
+  declarations: [ReviewsPage],
   providers: [ReviewsService]
 })
 export class ReviewsPageModule {}

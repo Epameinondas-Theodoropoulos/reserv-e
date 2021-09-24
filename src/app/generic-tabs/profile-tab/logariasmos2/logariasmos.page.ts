@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AnimationBuilder, AnimationController, IonRouterOutlet, ModalController } from '@ionic/angular';
+import { AnimationBuilder, AnimationController, IonRouterOutlet, ModalController, NavController } from '@ionic/angular';
 import { ModalBaseComponent } from '../../../shared/components/modal-base/modal-base.component';
 import {leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../../../shared/animation';
@@ -8,6 +8,7 @@ import { ChangePhoneComponent } from './change-phone/change-phone.component';
 import { FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LogariasmosService } from './logariasmos.service';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 
 @Component({
   selector: 'app-logariasmos',
@@ -19,7 +20,6 @@ export class LogariasmosPage implements OnInit {
   level: number = 0;
   leavingAnimation: AnimationBuilder;
   logariasmosForm: FormGroup;
-  baseUrl: string;
   loading: boolean;
   originalFirstname: string;
   originalLastname: string;
@@ -32,12 +32,12 @@ export class LogariasmosPage implements OnInit {
     private animationCtrl: AnimationController, //xrisimopoieitai mesa sto bind tou animation
     private fb: FormBuilder,
     private router: Router,
-    private logariasmosService: LogariasmosService
+    private logariasmosService: LogariasmosService,
+    private navCtrl: NavController
     ) { }
 
   ngOnInit(  ) {
     this.leavingAnimation = leavingAnimation;
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.loading = true;
     this.openSave = true;
     this.logariasmosForm = this.fb.group({
@@ -139,6 +139,14 @@ export class LogariasmosPage implements OnInit {
 
   checkSave() {
     
+  }
+
+  back() {
+    let animations: NavigationOptions = {
+      animation: leavingAnimation
+    }
+
+    this.navCtrl.navigateBack('/home/tabs/profile-tab', animations);
   }
 
   get email() {

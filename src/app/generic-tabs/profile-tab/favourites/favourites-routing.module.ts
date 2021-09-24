@@ -7,6 +7,10 @@ const routes: Routes = [
   {
     path: '',
     component: FavouritesPage
+  },
+  {
+    path: 'store/:storeId',
+    loadChildren: () => import('../store/store.module').then( m => m.StorePageModule)
   }
 ];
 

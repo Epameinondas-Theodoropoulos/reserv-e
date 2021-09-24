@@ -5,8 +5,7 @@ import { AnimationController, IonRange, IonRouterOutlet, LoadingController, Moda
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { map, mergeMap, switchMap } from 'rxjs/operators';
-// import { StorePage } from 'src/app/listing/stores-tab/store/store.page';
-import { enter_leavingAnimation, enter_leavingAnimationSamePage } from 'src/app/shared/animation';
+import { enter_leavingAnimation, enter_leavingAnimationSamePage, leavingAnimation } from 'src/app/shared/animation';
 import { DetailsModalPage } from 'src/app/shared/pages/details/details-modal.page';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
@@ -19,11 +18,11 @@ import { PointsService } from './points.service';
 })
 export class PointsPage implements OnInit, OnDestroy {
 
-  baseUrl: string;
   points: number;
   loading: boolean;
   reservations: any[];
   fromTab: string;
+  fromPage: string;
   storeType: number;
   pointsOffers: any;
   subs: Subscription[] = [];
@@ -44,7 +43,6 @@ export class PointsPage implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.loading = true;
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
 
     this.subs.push(
       this.pointsService.allPoints
@@ -108,27 +106,19 @@ export class PointsPage implements OnInit, OnDestroy {
   }
 
   goToStore(reservation: any) {
-    // let test  = this.renderer.selectRootElement('ion-router-outlet#main-content.menu-content.menu-content-overlay.hydrated')
-    // let testEnter  = this.renderer.selectRootElement('app-listing')
-    let test2 = this.routerOutlet.nativeEl;
-    let test3 = document.querySelector('app-listing.ion-page');
-    let test4 = document.querySelector('ion-router-outlet#main-content.menu-content.menu-content-overlay.hydrated');
-    let animations: NavigationOptions;
-    this.fromTab = 'points';
-
-    animations = {
+    
+    this.fromPage = 'points';
+    let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       relativeTo: this.route,
       queryParams: {
-        fromTab: this.fromTab
+        fromPage: this.fromPage
       }
-    }
+    };
 
-    // this.storageService.set('storeType')
-    this.navCtrl.navigateForward(['../store/'+reservation.companyId], animations)
-    .then(resp => {
+    
 
-    })
+    this.navCtrl.navigateForward(['../store/'+reservation.companyId], animations);
 
   }
 
@@ -146,6 +136,14 @@ export class PointsPage implements OnInit, OnDestroy {
     }).then((modalEl: HTMLIonModalElement) => {
       modalEl.present();
     });
+  }
+
+  back() {
+    let animations: NavigationOptions = {
+      animation: leavingAnimation
+    }
+
+    this.navCtrl.navigateBack('/home/tabs/profile-tab', animations);
   }
 
   ngOnDestroy() {

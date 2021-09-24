@@ -13,7 +13,6 @@ import { ReviewService } from './review.service';
 })
 export class ReviewPage implements OnInit {
 
-  baseUrl: string;
   storeName: string;
   loading: boolean;
   companyId: number;
@@ -37,7 +36,6 @@ export class ReviewPage implements OnInit {
     this.loading = true;
     this.sendLoading = true;
     this.reviewDetail = [];
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.storage.get('reviewed-store-details').then(reviewedSstoreDetails => {
       this.storeName = reviewedSstoreDetails.storeName;
       this.companyId = reviewedSstoreDetails.companyId;
@@ -98,7 +96,7 @@ export class ReviewPage implements OnInit {
       this.reviewService.sendUserReview(review).subscribe(resp => {
         if(resp) {
           this.storage.remove('reviewed-store-details').then(resp => {
-            this.navCtrl.navigateBack('/'+this.baseUrl+"/tabs/reservations-tab/reservation/" + this.reservationId );
+            this.navCtrl.navigateBack("/home/tabs/reservations-tab/reservation/" + this.reservationId );
             this.sendLoading = false;
           })
         }

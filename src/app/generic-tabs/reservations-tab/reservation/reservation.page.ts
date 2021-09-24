@@ -21,7 +21,6 @@ export class ReservationPage implements OnInit, OnDestroy {
 
   isLoading;
   reservation: Reservations
-  baseUrl: string;
   timeDiff: number;
   wishDate: Date;
   @ViewChild("toolbar") toolbar;
@@ -44,21 +43,20 @@ export class ReservationPage implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit() {
-    this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
     this.isLoading = true;
     this.existing = false;
 
     this.activatedRoute.queryParams.subscribe(queryParams => {
       debugger;
       if(!queryParams.selectedSegment) {
-        this.navCtrl.navigateBack('/'+this.baseUrl+"/tabs/reservations-tab");
+        this.navCtrl.navigateBack("/home/tabs/reservations-tab");
       }
       this.selectedSegment = queryParams.selectedSegment
     });
     
     this.activatedRoute.paramMap.subscribe(params => {
       if(!params.has('id')) {
-        this.navCtrl.navigateBack('/'+this.baseUrl+"reservations-tab");
+        this.navCtrl.navigateBack("/home/tabs/reservations-tab");
         return;
       }
       this.reservationId = parseInt(params.get('id'));

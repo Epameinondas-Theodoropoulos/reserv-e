@@ -51,9 +51,9 @@ import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animati
 import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
-import { StoreTabService } from 'src/app/listing/stores-tab/store-tab.service';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
+import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
 
 const colors: any = {
   red: {
@@ -149,7 +149,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   scheduleDays: Days[]
   customPickerOptions;
   refresh: Subject<any> = new Subject();
-  baseUrl: string;
   availiableTimes: boolean;
   
   @ViewChild('datetimePicker') private pickerDate: IonDatetime;
@@ -216,10 +215,9 @@ export class StoreStep2Page implements OnInit, OnDestroy {
         .then(loadingel => {
           loadingel.present();
                   
-          this.baseUrl = this.router.url.includes('/home/') ? 'home' : 'listing';
           if (!paramMap.has("storeId")) {
             debugger;
-            this.navCtrl.navigateBack('/'+this.baseUrl+"reservations-tab");
+            this.navCtrl.navigateBack("/home/reservations-tab");
             return;
           }
           this.storeId = paramMap.get("storeId");
@@ -235,7 +233,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
             this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
               if(!store) {
                 debugger;
-                this.navCtrl.navigateBack('/'+this.baseUrl+'/tabs/reservations-tab/reservation/'+ this.reservationId);
+                this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId);
                 // this.isLoading = false;
                 this.loadingCtrl.dismiss();
                 return;
@@ -272,8 +270,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.isLoading = true;
     this.rakadikaTime = null;
     this.reservationDay = null;
-   this.menuCtrl.enable(false, 'm1');
-   this.availiableTimes = true;
+    this.menuCtrl.enable(false, 'm1');
+    this.availiableTimes = true;
   //  this.menuCtrl.isEnabled('m1').then(resp => {
   //   console.log(resp)
   //   debugger;

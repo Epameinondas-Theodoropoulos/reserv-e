@@ -7,6 +7,10 @@ const routes: Routes = [
   {
     path: '',
     component: ReviewsPage
+  },
+  {
+    path: 'review-detail/:id',
+    loadChildren: () => import('./review-detail/review-detail.module').then( m => m.ReviewDetailPageModule)
   }
 ];
 

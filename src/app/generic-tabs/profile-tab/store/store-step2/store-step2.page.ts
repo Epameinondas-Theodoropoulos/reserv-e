@@ -53,8 +53,8 @@ import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 import * as _ from 'lodash';
-import { StoreTabService } from 'src/app/listing/stores-tab/store-tab.service';
 import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
+import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
 
 const colors: any = {
   red: {
@@ -159,6 +159,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   refresh: Subject<any> = new Subject();
   availiableTimes: boolean;
   fromTab: string;
+  fromPage: string;
   
   @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   @ViewChild('monthCalendar') monthCalendar: CalendarMonthViewComponent
@@ -217,13 +218,14 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     
     this.route.queryParams.subscribe(queryParams => {
       this.fromTab = queryParams.fromTab;
+      this.fromPage = queryParams.fromPage;
     });
 
 
     // this.storage.get('storeDetails').then(storeDetails => {
     //   if(!storeDetails) {
     //     debugger;
-    //     this.navCtrl.navigateBack('/listing/tabs/stores-tab/store/'+ this.storeId);
+    //     this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId);
     //     return;
     //   }
     //   this.storeDetails = storeDetails;
@@ -877,10 +879,28 @@ getDiscounts() {
   }
 
   back() {
-    const animations: NavigationOptions = { 
-      animation: leavingAnimation,
+    if(this.fromPage.includes('reviews/review-detail')) {
+      const animations: NavigationOptions = { 
+        animation: leavingAnimation,
+        queryParamsHandling: 'merge',
+        queryParams: {
+          fromPage: null
+        }
+      }
+
+      const lastIndexOfSlash:number = this.fromPage.lastIndexOf('/');
+      const reviewId:number = Number(this.fromPage.substr(lastIndexOfSlash+1));
+      debugger;
+      this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', 'reviews', 'review-detail', reviewId], animations);
+    } else {
+      const animations: NavigationOptions = { 
+        animation: leavingAnimation,
+        queryParamsHandling: 'preserve'
+      }
+      debugger;
+      this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', this.fromPage, 'store', this.storeWithTimes.id], animations);
     }
-    this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', this.fromTab, 'store', this.storeWithTimes.id], animations);
+
 
   }
 
@@ -916,9 +936,12 @@ getDiscounts() {
             this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {
                 animation: enter_leavingAnimation,
-                relativeTo: this.route
+                relativeTo: this.route,
+                queryParamsHandling: 'preserve'
                };
-              this.navCtrl.navigateForward(['/', 'home', 'tabs', 'profile-tab', 'store', this.storeId, 'store-step-deals'], animations);
+               const url = this.router.url.replace('store-step2', 'store-step-deals')
+              // this.navCtrl.navigateForward(['/', 'home', 'tabs', 'profile-tab', this.fromPage, 'store', this.storeId, 'store-step-deals'], animations);
+              this.navCtrl.navigateForward(url, animations);
             });
           }
         });
@@ -962,7 +985,8 @@ getDiscounts() {
 
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
       let animations: NavigationOptions = {
-        animation: enter_leavingAnimation
+        animation: enter_leavingAnimation,
+        queryParamsHandling: 'preserve'
        }
 
       const url = this.router.url.replace('store-step2', 'store-step3')
