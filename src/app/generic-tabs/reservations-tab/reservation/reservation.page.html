@@ -57,7 +57,7 @@
 
       <ion-item class="group-item2">
         <ion-label>
-            {{ wishDate | date:'d/M/yy':'el' }}
+            {{ reservation.wishDate | date:'d/M/yy':'el' }}
         </ion-label>
         <ion-label>
           {{ reservation.people }}
@@ -66,7 +66,7 @@
             {{ reservation.quantity }}
         </ion-label>
         <ion-label *ngIf="reservation.storeType === 2">
-          {{wishDate | date:'HH:mm':'el'}}
+          {{reservation.wishDate | date:'HH:mm':'el'}}
        </ion-label>
       </ion-item>
 
@@ -74,6 +74,12 @@
         <ion-label>
           Έκπτωση <span> {{reservation.discount}}% </span> στον τελικό λογαριασμό
         </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="reservation.dealId" class="deal">
+        <ion-chip color="success" >
+          <ion-label>Έκανες κράτηση με Deal</ion-label>
+        </ion-chip>
       </ion-item>
     </ion-item-group>
 
@@ -157,7 +163,7 @@
         </ion-card-header>
 
         <ion-card-content>
-          <ion-chip color="tertiary" *ngFor="let detail of review.detail">
+          <ion-chip color="tertiary" *ngFor="let detail of review.detail" class="review-chip">
             <ion-label *ngIf="detail.type === 1">Διασκέδαση</ion-label>
             <ion-label *ngIf="detail.type === 2">Εξυπηρέτηση</ion-label>
             <ion-label *ngIf="detail.type === 3">Χώρος</ion-label>

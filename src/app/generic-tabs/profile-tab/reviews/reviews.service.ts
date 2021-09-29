@@ -197,7 +197,8 @@ export class ReviewsService {
                                         quantity: reservation.quantity,
                                         storeName: reservation.storeName,
                                         storeType: reservation.storeType,
-                                        wishDate: reservation.wishDate
+                                        wishDate: reservation.wishDate,
+                                        dealId: reservation.dealId
                                     };
                                 }
                                 return reviewReservarion = {

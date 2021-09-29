@@ -16,20 +16,3 @@ export interface ListingStore {
     address: ListingAddress;
     participationPoints?: boolean;
 }
-
-
-/*
-address: 
-attachmentId: 1
-bannerId: 0
-city: "Ilion"                 --> δεν υπαρχει πρεπει να φυγει
-id: 1
-isFavourite: false
-lastReservations: null
-maxpeoplereservation: 20      --> δεν υπαρχει πρεπει να φυγει
-name: "Mylos"
-stars: 0
-starsCount: 0
-storeType: 1
-weeklySchedule: 
-*/

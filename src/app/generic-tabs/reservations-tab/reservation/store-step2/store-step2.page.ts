@@ -201,67 +201,49 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.rakadikaTime = null;
     this.reservationDay = null;
     this.days = this.storesService.days;
-    let dat = new Date(Date.now());
-    let itemDay = this.days.find(day => day.id === dat.getDay());
-    this.currentDay = itemDay.id;
+
     // Thu Jul 01 2021 00:00:00 GMT+0300 (Eastern European Summer Time)
 
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
 
-        this.loadingCtrl
-        .create({ keyboardClose: true })
-        .then(loadingel => {
-          loadingel.present();
+
+          if(!paramMap.has('id')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+             };
+            this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
+            return;
+          }
                   
           if (!paramMap.has("storeId")) {
             debugger;
-            this.navCtrl.navigateBack("/home/reservations-tab");
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+             };
+            this.navCtrl.navigateBack("/home/reservations-tab", animations);
             return;
           }
           this.storeId = paramMap.get("storeId");
+          this.reservationId = Number(paramMap.get("id"));
 
-          this.storage.get('reservationInfo').then(reservationInfo => {
-            this.reservationId = reservationInfo.reservationId;
-            this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
-            this.peopleNum = reservationInfo.currentReservedPeople;
-            this.bottlesNum = reservationInfo.currentReservedBottles;
+          // this.storage.get('reservationInfo').then(reservationInfo => {
+          //   if(!reservationInfo) {
+          //     const animations: NavigationOptions = {
+          //       animation: leavingAnimation,
+          //      };
+          //     this.navCtrl.navigateBack("/home/reservations-tab", animations);
+          //     return;
+          //   }
+          //   // this.reservationId = reservationInfo.reservationId;
+          //   this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
+          //   this.peopleNum = reservationInfo.currentReservedPeople;
+          //   this.bottlesNum = reservationInfo.currentReservedBottles;
 
-          }).then(() => {
-            
-            this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
-              if(!store) {
-                debugger;
-                this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId);
-                // this.isLoading = false;
-                this.loadingCtrl.dismiss();
-                return;
-              }
-              this.storeWithTimes = store;
-              this.storeType = this.storeWithTimes.storeType;
-              this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-              if(this.storeWithTimesSchedule) {
-                // debugger;
-                this.titlePrice = this.storeWithTimesSchedule.price;
-              }
-              this.isLoading = false;
-              debugger;
-              this.loadingCtrl.dismiss();
-            });
-          });
-          
-
-        });
-    
-
+          // });
       }
-    })
-
-
-
-
-    
+    });
 
   }
 
@@ -271,18 +253,57 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.rakadikaTime = null;
     this.reservationDay = null;
     this.menuCtrl.enable(false, 'm1');
-    this.availiableTimes = true;
-  //  this.menuCtrl.isEnabled('m1').then(resp => {
-  //   console.log(resp)
-  //   debugger;
-  //  })
+    this.availiableTimes = true;    
+    let dat = new Date(Date.now());
+    let itemDay = this.days.find(day => day.id === dat.getDay());
+    this.currentDay = itemDay.id;
 
-    // this.pickerDate.value= new Date(Date.now()).toISOString()
+    this.loadingCtrl
+    .create({ keyboardClose: true })
+    .then(loadingel => {
+      loadingel.present();
+
+      this.storage.get('reservationInfo').then(reservationInfo => {
+        if(!reservationInfo) {
+          const animations: NavigationOptions = {
+            animation: leavingAnimation,
+          };
+          this.navCtrl.navigateBack("/home/reservations-tab", animations);
+          return;
+        }
+        // this.reservationId = reservationInfo.reservationId;
+        this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
+        this.peopleNum = reservationInfo.currentReservedPeople;
+        this.bottlesNum = reservationInfo.currentReservedBottles;
+
+      }).then(() => {
+        
+        this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
+          if(!store) {
+            debugger;
+            this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId);
+            // this.isLoading = false;
+            this.loadingCtrl.dismiss();
+            return;
+          }
+          this.storeWithTimes = store;
+          this.storeType = this.storeWithTimes.storeType;
+          this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentReservedDay.getDay());
+          if(this.storeWithTimesSchedule) {
+            // debugger;
+            this.titlePrice = this.storeWithTimesSchedule.price;
+          }
+          this.isLoading = false;
+          this.loadingCtrl.dismiss();
+        });
+      });
+
+    });
    
   }
 
   ngOnDestroy() {
-
+    debugger;
   }
 
 
@@ -553,6 +574,7 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
     renderEvent.body.forEach((day) => {
       day.date.setHours(6); //mou to gyrizei to back-end me autin tin wra kai to ebala kai egw
       if (!this.plus_minus_clicked) {
+        debugger;
         const dayOfMonth = day.date.getDay();
         const openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
         const dateFrom: Date = new Date(Date.now());
@@ -572,6 +594,7 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
           ) {
             this.previousReservationDay = day;
             this.reservationDay = day;
+            debugger;
             day.cssClass = 'monthTest3';
             this.chechAvailability('selected-edit');
           }
@@ -585,6 +608,15 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
           this.monthViewDays.push(day);
         }
       } else {
+        debugger;
+        // this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
+        //   loadingEl.present();
+
+
+
+        //   this.loadingCtrl.dismiss();
+        // })
+
         let cDate = day.date;
         let cMonth = cDate.getUTCMonth() + 1;
         let cDay = cDate.getUTCDate();
@@ -604,9 +636,8 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
             }
             
           }
-
-          
         });
+
       }
     });
 }
@@ -672,8 +703,8 @@ plusClick(plusName: string) {
 chechAvailability(from: string) {
   const dateFrom: Date = new Date(Date.now());
   const dateTo: Date = addWeeks(endOfWeek(dateFrom) , 3.6);
-  this.storeStep2Service.fetchPeopleAvailability(Number(this.storeId), dateFrom, dateTo, this.peopleNum).subscribe(availabilityDays => {
-    debugger;
+  this.storeStep2Service.fetchPeopleAvailability(Number(this.storeId), dateFrom, dateTo, this.peopleNum, this.storeType).subscribe(availabilityDays => {
+
     this.monthViewDays.forEach(monthViewDay => {
         let mDate = monthViewDay.date;
         let mMonth = mDate.getUTCMonth() + 1;
@@ -710,10 +741,12 @@ chechAvailability(from: string) {
     this.plus_minus_clicked = true;
 
     // if the day that is selected is not the same then change the ui and appear the new selected day
-    if(this.previousReservationDay && this.previousReservationDay.date !== this.reservationDay.date) {
-      let index = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.previousReservationDay.date.getTime());
+    if(this.previousReservationDay && this.previousReservationDay.date.getTime() !== this.reservationDay.date.getTime()) {
+      const index = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.previousReservationDay.date.getTime());
       this.monthViewDays[index].cssClass = undefined;
+      debugger;
     }
+    debugger;
     this.previousReservationDay = this.reservationDay;
 
     if(this.reservationDay) {
@@ -785,24 +818,13 @@ chechAvailability(from: string) {
         
       }
 
-        //refresh the selected reservation day
-        this.reservationDay = this.monthViewDays.find(monthviewDay =>{
-          const pDate = monthviewDay.date;
-          const pMonth = pDate.getUTCMonth() + 1;
-          const pDay = pDate.getUTCDate();
-          const pYear = pDate.getUTCFullYear();
-
-        if(rMonth === pMonth && rDay === pDay && rYear === pYear) {
-            monthviewDay.cssClass = monthviewDay.inMonth ? 'monthTest3' : undefined; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
-            return true;
-          }
-          return false;
-        });
+      //refresh the selected reservation day in calendar days 
+        const reservationDayIndex = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.reservationDay.date.getTime());
+        this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
+        this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
     }
 
     this.refresh.next();
-
-    debugger;
 
 
     // if(!availability) {
@@ -816,8 +838,9 @@ chechAvailability(from: string) {
     
     if(selected.day.inMonth) {
       this.reservationDay = selected.day;
-      debugger;
+      
       if(this.previousReservationDay) {
+        debugger;
         this.previousReservationDay.cssClass = undefined;
       }
       // set the target's day border and background because is selected
@@ -860,15 +883,6 @@ chechAvailability(from: string) {
     
   }
 
-  back() {
-    debugger;
-    const animations: NavigationOptions = { 
-      animation: leavingAnimation,
-      queryParamsHandling: 'preserve'
-    }
-    this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId], animations);
-    this.storage.remove('reservationInfo');
-  }
 
 
   eventClicked(event: CalendarEvent<any>): void {
@@ -883,7 +897,7 @@ chechAvailability(from: string) {
           deals: schedule.deals,
           eventName: schedule.eventName,
           hasEvent: schedule.hasEvent,
-          storeType: this.storeType,
+          storeType: this.storeWithTimes.storeType,
           findDay: findDay,
           open: true
         },
@@ -897,7 +911,8 @@ chechAvailability(from: string) {
               findDay: findDay,
               name: this.storeWithTimes.name,
               address: this.storeWithTimes.address,
-              date: new Date(event.start)
+              date: new Date(event.start),
+              storeType: this.storeWithTimes.storeType
             }
             this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {
@@ -950,14 +965,12 @@ chechAvailability(from: string) {
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
       this.storage.remove('reservation')
       let animations: NavigationOptions = {
-        animation: enter_leavingAnimation,
-        // relativeTo: this.route
+        animation: enter_leavingAnimation
        }
        
-      //  const url = this.router.url.substring(0, this.router.url.length-1)
-       const url = this.router.url.replace('store-step2', 'store-step3')
-       debugger;
-      this.navCtrl.navigateForward([url], animations);
+
+      const url = this.router.url.replace('store-step2', 'store-step3')
+      this.navCtrl.navigateForward(url, animations);
       this.resetAfterNavigate();
     })
     
@@ -966,6 +979,17 @@ chechAvailability(from: string) {
   resetAfterNavigate() {
 
   }
+
+  back() {
+    debugger;
+    const animations: NavigationOptions = { 
+      animation: leavingAnimation,
+      queryParamsHandling: 'preserve'
+    }
+    this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId], animations);
+    this.storage.remove('reservationInfo');
+  }
+
 
 
 }

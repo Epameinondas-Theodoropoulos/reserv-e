@@ -10,7 +10,8 @@ export const environment = {
       	login: 'user/login',
         logout: 'user/logout',
         register: 'user/register',
-        autologin: 'user/autologin'
+        autologin: 'user/autologin',
+        passwordreset: 'passwordreset/changepassword'
     },
     shared: {
       position: 'position',
@@ -20,7 +21,7 @@ export const environment = {
       storeListing: 'listing',
       attachment: 'attachment',
       recentReservations: 'listing/reservation/recent',
-      filteresStoreListing: 'filteredListing',
+      filtersStoreListing: 'filteredListing',
       musics: 'appmusiccategory/list/active',
       areas: 'Listing/area/deep'
     },

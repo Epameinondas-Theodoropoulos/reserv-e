@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { IonDatetime, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { switchMap } from 'rxjs/operators';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Details } from 'src/app/shared/models/Details.model';
 import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
@@ -67,7 +67,6 @@ export class StoreStep3Page implements OnInit {
     private loadingCtrl: LoadingController,
     private menuCtrl: MenuController
   ) { 
-    this.menuCtrl.enable(false, 'm1');
   }
 
   ngOnInit() {
@@ -84,7 +83,10 @@ export class StoreStep3Page implements OnInit {
           debugger;
           loadingel.present();
           if (!paramMap.has("storeId")) {
-            this.navCtrl.navigateBack("/home/tabs/stores-tab");
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+            }
+            this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
             return;
           }
   
@@ -94,7 +96,11 @@ export class StoreStep3Page implements OnInit {
           this.storage.get('preReservationDetails').then(preReservationDetails => {
            
             if(!preReservationDetails) {
-              this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId + '/' + 'store-step2');
+              const animations: NavigationOptions = { 
+                animation: leavingAnimation,
+              }
+              const url = this.router.url.replace('store-step3', 'store-step2');
+              this.navCtrl.navigateBack(url, animations);
               // this.isLoading = false;
               this.loadingCtrl.dismiss();
               return;
@@ -192,6 +198,7 @@ export class StoreStep3Page implements OnInit {
     this.details = null;
     this.userPoints = 0;
     this.points = 0;
+    this.menuCtrl.enable(false, 'm1');
   }
 
   deleteDetails() {

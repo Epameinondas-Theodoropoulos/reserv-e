@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AnimationBuilder, AnimationController, IonRouterOutlet, ModalController, NavController } from '@ionic/angular';
+import { AnimationBuilder, AnimationController, IonRouterOutlet, MenuController, ModalController, NavController } from '@ionic/angular';
 import { ModalBaseComponent } from '../../../shared/components/modal-base/modal-base.component';
 import {leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../../../shared/animation';
@@ -33,7 +33,8 @@ export class LogariasmosPage implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private logariasmosService: LogariasmosService,
-    private navCtrl: NavController
+    private navCtrl: NavController,
+    private menuCtrl: MenuController
     ) { }
 
   ngOnInit(  ) {
@@ -86,6 +87,7 @@ export class LogariasmosPage implements OnInit {
   ionViewWillEnter() {
     console.log('will enter logariasmo')
     this.logariasmosService.fetchUserProperties().subscribe();
+    this.menuCtrl.enable(false, 'm1');
   }
 
   goChangePassword() {

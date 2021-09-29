@@ -630,7 +630,7 @@ export class StoreTabService {
     }
 
     fetchListingStores(currentDate: string, currentDay: number, type: number): Observable<any> {
-        if(type === 2) {
+        if(type === 5) {
             return of(this.listingStores).pipe(
                 tap(stores => {
                     this._listingStores.next(stores)
@@ -640,7 +640,9 @@ export class StoreTabService {
             const request: ListingReq = {
                 currentDate: currentDate,
                 daysOfWeek: currentDay,
-                storeType: type
+                storeType: type,
+                // hasDeals: ,
+                // hasParties: 
             }
             return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
             .pipe (
@@ -659,15 +661,15 @@ export class StoreTabService {
         //     take(1),
         //     switchMap((userId: number) => {
         //         // debugger;
-        //         // if(!userId) {
-        //         //     // debugger;
-        //         //     return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
-        //         // }   
+        //         if(!userId) {
+        //             // debugger;
+        //             return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+        //         }   
         //         return this.appHttpClient.get(environment.endpoints.listing.storeListing + '/' + storeId);
         //     }),
         //     map((store: any) => {
         //         console.log(store)
-                    //den epistrefei swsta ta deals
+        //             // den epistrefei swsta ta deals
         //         debugger;
         //         let storeDetails: ListingStore = store;
         //         return storeDetails;
@@ -696,9 +698,10 @@ export class StoreTabService {
         }
         debugger;
 
-        // return this.appHttpClient.post<ListingStores[]>(environment.endpoints.listing.filteresStoreListing, request)
+        // return this.appHttpClient.post<ListingStores[]>(environment.endpoints.listing.filtersStoreListing, request)
         // .pipe (
         //     tap(stores =>{
+        //         debugger;
         //         this._filteredListingStores.next(stores)
         //     })
         // );

@@ -37,9 +37,7 @@ export class ConfirmationPage implements OnInit {
       
       if (this.router.getCurrentNavigation().extras.state) {
         const currentNavigation = this.router.getCurrentNavigation();
-        debugger;
         this.reservation = currentNavigation.extras.state.reservation;
-        debugger;
         this.confirmationService.sendReservation(this.reservation).subscribe(success => {
 
             debugger;
@@ -47,10 +45,9 @@ export class ConfirmationPage implements OnInit {
             this.isLoading = false;
             const options: NavigationOptions = {
               animation: enter_leavingAnimation,
-              animationDirection: 'forward'
             }
             const url = this.router.url.replace('confirmation', 'final')
-            this.navCtrl.navigateRoot([url], options);
+            this.navCtrl.navigateRoot(url, options);
         },
         error => {
           debugger;

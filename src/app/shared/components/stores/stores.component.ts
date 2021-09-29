@@ -90,11 +90,12 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
       }
     } else {
       animations = {
-        animation: enter_leavingAnimation
+        animation: enter_leavingAnimation,
+        relativeTo: this.route,
       }
     }
     debugger;
-    this.navCtrl.navigateForward(['../store/', store.id], animations); //evala to paidi apo exw gia na figei i tab-bar apo to store.page
+    this.navCtrl.navigateForward(['../store', store.id], animations); 
   }
 
   //   // fortwnei siga siga to infinitive scroll

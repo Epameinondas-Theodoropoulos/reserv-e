@@ -43,7 +43,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   bottlesNum: number;
   storeType: StoreTypeIdEnum;
   reservationDay: MonthViewDay = null;
-  storeWithTimes: ListingStore;
   storeWithTimesSchedule: ListingSchedule;
   rakadikaTime: RakadikaTime;
   storeId: number;
@@ -76,6 +75,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   };
   currentReservedDay: Date;
   reservationId: number;
+  reservationDealId: number;
 
   constructor(
     private navCtrl: NavController,
@@ -100,13 +100,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
     this.dealQuantity = 1;
 
-    this.storage.get('storeType').then(storeType => {
-      this.storeType = storeType;
-    })
-
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-        debugger;
         if(!paramMap.has('id')) {
           const animations: NavigationOptions = {
             animation: leavingAnimation,
@@ -141,7 +136,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         this.loadingCtrl.dismiss();
         return;
       }
-      console.log(storeDealsSchedule)
 
       let deal: Deals;
       //
@@ -229,9 +223,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.menuCtrl.enable(false, 'm1');
     this.viewEnd =  addWeeks(endOfWeek(new Date(Date.now())) , 3.6);
     this.availiableTimes = true;
-    debugger;
-
-
 
     this.loadingCtrl
     .create({ keyboardClose: true })
@@ -239,10 +230,15 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       loadingel.present();
 
       this.storage.get('reservationInfo').then(reservationInfo => {
-        this.reservationId = reservationInfo.reservationId;
-        this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
-        this.peopleNum = reservationInfo.currentReservedPeople;
-        this.bottlesNum = reservationInfo.currentReservedBottles;
+        this.reservationDealId = reservationInfo.reservationDealId;
+        if(this.reservationDealId) {
+          this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
+          this.peopleNum = reservationInfo.currentReservedPeople;
+          this.bottlesNum = reservationInfo.currentReservedBottles;
+        }
+        // this.reservationId = reservationInfo.reservationId;
+
+        
 
       });
 
@@ -252,9 +248,10 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           const animations: NavigationOptions = {
             animation: leavingAnimation,
            };
+           debugger;
           this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId, animations);
           this.loadingCtrl.dismiss();
-          Promise.reject('rejected');
+          return;
           
         }
         this.dealModal = {
@@ -265,17 +262,15 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           date: new Date(dealModal.date),
         };
 
-        // this.deal.date.setHours(23, 30);
-
+        this.storeType = dealModal.storeType;
         debugger;
-      }).then(() => {
-        
         this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealModal.findDay.id).subscribe(resp => {
           //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
           
         }));
-      }, () => {
-        return;
+        // this.deal.date.setHours(23, 30);
+
+        debugger;
       });
     });
    
@@ -311,9 +306,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         this.checkAvailability('minus');
         
       }
-    } 
-  //diathesimotita kathe fora pou afairei 
-
+    }
   }
 
   plusClick(plusName: string) {
@@ -400,22 +393,20 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
   }
 
-  closeOpenMonthViewDay() {
-    debugger;
-    console.log(this.dealInfo.date)
-    this.activeDayIsOpen = false;
+  // closeOpenMonthViewDay() {
+  //   debugger;
+  //   console.log(this.dealInfo.date)
+  //   this.activeDayIsOpen = false;
 
-    this.loadingCtrl
-    .create({ keyboardClose: true })
-    .then(loadingel => {
-      loadingel.present();
-      this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealInfo.date.getDay()).subscribe(resp => {
-        //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
-      }))
-    })
-
-
-  }
+  //   this.loadingCtrl
+  //   .create({ keyboardClose: true })
+  //   .then(loadingel => {
+  //     loadingel.present();
+  //     this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealInfo.date.getDay()).subscribe(resp => {
+  //       //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
+  //     }))
+  //   })
+  // }
 
   continueStep3() {
 
@@ -612,9 +603,16 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   back() {
     const animations: NavigationOptions = {
       animation: leavingAnimation,
+      queryParamsHandling: 'preserve'
      };
-    this.storage.remove('deal');
-    this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId, 'editStore', this.storeWithTimes.id, 'store-step2'], animations);
+    this.storage.remove('dealModal');
+    // this.storage.remove('reservationInfo');
+    if(this.reservationDealId) {
+
+    } else {
+      
+    }
+    this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId, 'editStore', this.storeId, 'store-step2'], animations);
   }
 
   ngOnDestroy() {

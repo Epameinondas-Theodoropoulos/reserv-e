@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnimationController, IonRouterOutlet, ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment, IonTabs, IonTabButton, AlertController } from '@ionic/angular';
+import { AnimationController, IonRouterOutlet, ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment, IonTabs, IonTabButton, AlertController, MenuController, LoadingController } from '@ionic/angular';
 import { ModalBaseComponent } from '../../shared/components/modal-base/modal-base.component';
 import { Item } from '../../shared/models/item.model';
 import { StorageService } from '../../shared/services/storage.service';
 import { NativePageTransitions, NativeTransitionOptions } from '@ionic-native/native-page-transitions/ngx';
 import { AnimationOptions, NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { ModalCitiesPage } from '../../shared/pages/modal-perioxes/modal-cities.page';
-import { enter_leavingAnimation } from '../../shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from '../../shared/animation';
 import { Days, StoresService } from '../../shared/services/stores.service';
 import { Store } from '../../shared/models/store.model';
 import * as _ from 'lodash';
@@ -96,7 +96,9 @@ export class StoresTabPage implements OnInit {
     private elementRef: ElementRef,
     private datepipe: DatePipe,
     private storeTabService: StoreTabService,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private menuCtrl: MenuController,
+    private loadingController: LoadingController
     
   ) {
 
@@ -190,13 +192,15 @@ export class StoresTabPage implements OnInit {
 
     this.storeTabService.listingStoresObs.subscribe(listingStores => {
       this.listingStores = listingStores;
-      debugger;
+      
       this.storeLoading = false;
-      debugger;
+      
     })
 
     this.storeTabService.recentReservationsObs.subscribe(recentReservations => {
       this.recentReservations = recentReservations;
+      this.recentReservationsLoading = false;
+      this.recentReservationsLoadingSkeleton = false;
     })
     
   }
@@ -215,6 +219,7 @@ export class StoresTabPage implements OnInit {
 
   ionViewWillEnter() {
     console.log("StoreTab will enter")
+    this.menuCtrl.enable(false, 'm1');
 
     this.storeLoading = true;
     this.storage.remove('filtersData');
@@ -229,6 +234,8 @@ export class StoresTabPage implements OnInit {
       return this.storeType = storeType;
     }).then((type) => {
 
+      // Isws axizei na ta valw se forkJoin opws to exw kai allou me to combineLatest sto reservations.service.ts
+
       this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, type).subscribe(resp => {
        
         console.log('fetchListingStores called');
@@ -238,8 +245,7 @@ export class StoresTabPage implements OnInit {
     this.recentReservationsLoading = true;
     this.recentReservationsLoadingSkeleton = true;
     this.storeTabService.fetchRecentReservations().subscribe(resp => {
-      this.recentReservationsLoading = false;
-      this.recentReservationsLoadingSkeleton = false;
+
     },error => {
       if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
         this.recentReservationsLoading = true;
@@ -249,7 +255,6 @@ export class StoresTabPage implements OnInit {
         this.recentReservationsLoadingSkeleton = false;
       }
     })
-
 
   }
 
@@ -288,7 +293,7 @@ export class StoresTabPage implements OnInit {
         .then((modalEl: HTMLIonModalElement) => {
           modalEl.onWillDismiss().then((data) => {
             this.open = false;
-            debugger
+            
             if(data.data) {
               if(data.data.perioxiData) {
                 this.perioxi = data.data.perioxiData.perioxi;
@@ -306,7 +311,7 @@ export class StoresTabPage implements OnInit {
               this.areas = [];
             }
           })
-          debugger;
+          
           modalEl.present();
         })
       } else {
@@ -317,7 +322,7 @@ export class StoresTabPage implements OnInit {
             {
               text: 'ΟΚ',
               handler: () => {
-                debugger;
+                
                 const options: NavigationOptions = {
                   replaceUrl: true
                 }
@@ -435,7 +440,7 @@ export class StoresTabPage implements OnInit {
     const musicIds = data.musicFilters.map(musicFilter => musicFilter.id); //περιμενω να μου πουν τι θα γινει με αυτο 
     const sortBy = data.classification.value;
     this.currentDay = day !== null ? day : this.currentDay;
-    debugger;
+    
     return this.storeTabService.getFilteredListing(this.currentDate, this.currentDay, this.storeType, hasDeals, hasParties, musicIds, sortBy).toPromise();
       
       // if( data.musicFilters.length > 0) {
@@ -472,7 +477,7 @@ export class StoresTabPage implements OnInit {
       // if (data.optionsFilters.filters.length > 0) { // Deals Parties
       //   // if(this.storesFiltered.length > 0) {
       //   //   this.filterStoresScheduling = [];
-      //   //   debugger;
+      //   //   
       //   //   this.storesFiltered = this.storesFiltered.filter(store => {
       //   //     let optionsSchedule = store.weeklySchedule.find(schedule => {
       //   //       if(schedule.day === day) {
@@ -500,7 +505,7 @@ export class StoresTabPage implements OnInit {
       //   //   })
 
       //   // } else {
-      //   //   debugger;
+      //   //   
       //   //   this.storesFiltered = this.stores.filter(store => {
       //   //     let optionsSchedule = store.weeklySchedule.find(schedule => {
 
@@ -535,7 +540,7 @@ export class StoresTabPage implements OnInit {
 
       // console.log(this.filterStoresScheduling)
       // console.log(this.storesFiltered)
-      // debugger;
+      // 
 
       // if(data.classification.value !== classificationEnum.default) {
       //   // let classifiStores:Store[] = [];
@@ -636,9 +641,17 @@ export class StoresTabPage implements OnInit {
     this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType).subscribe(resp => {
       this.storeLoading = false;
       event.target.complete();
-      debugger;
+      
       console.log('fetchListingStores called');
     });
+  }
+
+  back() {
+    let animations: NavigationOptions = {
+      animation: leavingAnimation
+    }
+    
+    this.navCtrl.navigateBack('/home/tabs/home-choices', animations);
   }
 
 }

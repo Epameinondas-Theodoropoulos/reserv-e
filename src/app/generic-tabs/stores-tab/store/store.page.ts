@@ -74,9 +74,7 @@ export class StorePage implements OnInit {
   ngOnInit() {
 
     this.days = this.storesService.days;
-    // this.storage.get('storeType').then((storeType) => {
-    //   this.storeType = storeType;
-    // });
+
     debugger;
     this.route.queryParams.subscribe(queryParams => {
       this.fromTab = queryParams.fromTab
@@ -206,9 +204,6 @@ export class StorePage implements OnInit {
 
   ionViewWillEnter() {
     console.log('Will enter')
-    let deviceWidth = window.screen.width;
-    let deviceHeight = window.screen.height;
-    let devicePixelAspectRation = window.devicePixelRatio;
     this.menuCtrl.enable(true, 'm1');
   }
 

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ErrorCodes } from 'src/app/shared/models/enums.model';
 import { Reservation } from 'src/app/shared/models/Reservation.model';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
@@ -18,6 +18,8 @@ export class ConfirmationPage implements OnInit {
   reservation;
   isLoading: boolean;
   storeId: string;
+  reservationId: number;
+
   constructor(
     private route: ActivatedRoute, 
     private router: Router, 
@@ -28,8 +30,21 @@ export class ConfirmationPage implements OnInit {
     ) {
       this.menuCtrl.enable(false, 'm1');
     this.route.paramMap.subscribe(paramMap => {
+
+      if(!paramMap.has('id')) {
+        const animations: NavigationOptions = { 
+          animation: leavingAnimation
+        }
+        this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
+        return;
+      }
+      this.reservationId = parseInt(paramMap.get('id'));
+
       if (!paramMap.has("storeId")) {
-        this.navCtrl.navigateBack("/home/tabs/reservations-tab");
+        const animations: NavigationOptions = { 
+          animation: leavingAnimation
+        }
+        this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
         return;
       }
       this.storeId = paramMap.get("storeId");
@@ -37,20 +52,18 @@ export class ConfirmationPage implements OnInit {
       
       if (this.router.getCurrentNavigation().extras.state) {
         const currentNavigation = this.router.getCurrentNavigation();
-        debugger;
         this.reservation = currentNavigation.extras.state.reservation;
-        debugger;
         this.confirmationService.sendReservation(this.reservation).subscribe(success => {
-
-            debugger;
             let ok = success;
             this.isLoading = false;
             const options: NavigationOptions = {
               animation: enter_leavingAnimation,
-              animationDirection: 'forward'
             }
             const url = this.router.url.replace('confirmation', 'final');
-            this.navCtrl.navigateRoot([url], options);
+
+            debugger;
+            // this.navCtrl.navigateRoot(['/home/tabs/reservations-tab/reservation/', this.reservationId, '/editStore/', this.storeId, 'final'], options);
+            this.navCtrl.navigateRoot(url, options);
         },
         error => {
           debugger;
@@ -69,6 +82,7 @@ export class ConfirmationPage implements OnInit {
           }
         })
       } else {
+        debugger;
         this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'));
       }
     });

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ModalController, IonRouterOutlet, AnimationController, LoadingController, NavController } from '@ionic/angular';
+import { ModalController, IonRouterOutlet, AnimationController, LoadingController, NavController, MenuController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { ModalBaseComponent } from 'src/app/shared/components/modal-base/modal-base.component';
@@ -31,7 +31,8 @@ export class ReviewsPage implements OnInit {
     private navCtrl: NavController,
     private reviewsService: ReviewsService,
     private loadingCtrl: LoadingController,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private menuCtrl: MenuController
   ) { }
 
   ngOnInit() {
@@ -54,7 +55,8 @@ export class ReviewsPage implements OnInit {
       loadingEl.present();
 
       this.subs.push(this.reviewsService.fetchUserReviews().subscribe());
-    })
+    });
+    this.menuCtrl.enable(false, 'm1');
     
   }
 

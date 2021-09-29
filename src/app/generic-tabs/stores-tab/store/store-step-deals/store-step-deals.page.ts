@@ -98,10 +98,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
     this.dealQuantity = 1;
 
-    this.storage.get('storeType').then(storeType => {
-      this.storeType = storeType;
-    })
-
     this.route.paramMap.subscribe({
       next: (paramMap) => {
         if (!paramMap.has("storeId")) {
@@ -119,7 +115,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         this.loadingCtrl.dismiss();
         return;
       }
-      console.log(storeDealsSchedule)
 
       let deal: Deals;
       //
@@ -207,20 +202,19 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.menuCtrl.enable(false, 'm1');
     this.viewEnd =  addWeeks(endOfWeek(new Date(Date.now())) , 3.6);
     this.availiableTimes = true;
-    debugger;
+    this.menuCtrl.enable(false, 'm1');
 
 
     this.loadingCtrl
     .create({ keyboardClose: true })
     .then(loadingel => {
+      
       loadingel.present();
-
-
       this.storage.get('dealModal').then(dealModal => {
         if(!dealModal) {
           this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId + '/store-step2');
           this.loadingCtrl.dismiss();
-          Promise.reject('rejected');
+          return;
           
         }
         this.dealModal = {
@@ -231,24 +225,19 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           date: new Date(dealModal.date),
         };
 
+        this.storeType = dealModal.storeType;
         // this.deal.date.setHours(23, 30);
-
-        debugger;
-      }).then(() => {
-        
         this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealModal.findDay.id).subscribe(resp => {
           //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
           
         }));
-      }, () => {
-        return;
+        debugger;
       });
     });
    
   }
 
   selectDeal(deals: Deals) {
-    
     this.dealInfo.id = deals.id;
     this.dealInfo.description = deals.description;
     this.dealInfo.price = deals.price;
@@ -273,25 +262,18 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         } else {
           this.peopleNum--;
         }
-
         this.checkAvailability('minus');
-        
       }
     } 
-  //diathesimotita kathe fora pou afairei 
-
   }
 
   plusClick(plusName: string) {
 
     if(plusName === Counters.PlusPeople) {
-
-      
       if(this.peopleNum < (this.dealQuantity*this.dealInfo.maxPeople)) {
         this.peopleNum++;
         this.checkAvailability('plus');
       }
-
     }
 
   }

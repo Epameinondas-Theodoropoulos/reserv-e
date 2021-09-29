@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { LoadingController, NavController } from '@ionic/angular';
+import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { forkJoin } from 'rxjs';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
@@ -28,7 +28,8 @@ export class ReservationsTabPage implements OnInit {
     private reservationsService: ReservationsService,
     private loadingCtrl: LoadingController,
     private storesService: StoresService,
-    private router: Router
+    private router: Router,
+    private menuCtrl: MenuController,
   ) { }
 
   ngOnInit() {
@@ -37,50 +38,8 @@ export class ReservationsTabPage implements OnInit {
 
   ionViewWillEnter() {
     this.getAllReservations();
-    
+    this.menuCtrl.enable(true, 'm1');    
   }
-
-  // getValidReservations() {
-  //   this.isLoading = true;
-  //   this.loadingCtrl
-  //   .create({ keyboardClose: true })
-  //   .then(loadingel => {
-  //     loadingel.present();
-  //     this.reservationsService.getReservations().subscribe((reservations: any) => {
-  //       console.log(reservations)
-  //       debugger;
-  //       this.reservations = reservations;
-  //       this.isLoading = false;
-  //       this.isCancelLoading = true;
-  //       this.cancelReservations = null;
-  //       this.loadingCtrl.dismiss();
-  //     })
-  //   },
-  //   error => {
-  //     debugger;
-  //   })
-  // }
-
-  // getCancelReservations() {
-  //   this.isCancelLoading = true;
-  //   this.loadingCtrl
-  //   .create({ keyboardClose: true })
-  //   .then(loadingel => {
-  //     loadingel.present();
-  //     this.reservationsService.getCanceledReservations().subscribe((cancelReservations: any) => {
-  //       console.log(cancelReservations)
-  //       debugger;
-  //       this.cancelReservations = cancelReservations
-  //       this.isCancelLoading = false;
-  //       this.isLoading = true;
-  //       this.reservations = null;
-  //       this.loadingCtrl.dismiss();
-  //     },
-  //     error => {
-  //       debugger;
-  //     })
-  //   })
-  // }
 
   getAllReservations() {
     this.isLoading = true;

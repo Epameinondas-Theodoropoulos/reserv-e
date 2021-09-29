@@ -7,7 +7,6 @@ import { StoresComponent } from './components/stores/stores.component';
 import { ApplicationHttpClient } from './services/base-data.service';
 import { DealModalPageModule } from './pages/deal-modal/deal-modal.module';
 import { RatingComponent } from './components/rating/rating.component';
-import { StoreStepDealsComponent } from './components/store-step-deals/store-step-deals.component';
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DetailsModalPageModule } from './pages/details/details-modal.module';
@@ -19,7 +18,6 @@ import { StarsAveragePipe } from './pipes/stars-average.pipe';
     ModalBaseComponent, 
     StoresComponent, 
     RatingComponent,
-    StoreStepDealsComponent,
     PassowordStrengthBarComponent,
     StarsAveragePipe
   ],
@@ -31,7 +29,7 @@ import { StarsAveragePipe } from './pipes/stars-average.pipe';
     FontAwesomeModule,
     DetailsModalPageModule
   ],
-  exports: [ModalBaseComponent, StoresComponent, RatingComponent, StoreStepDealsComponent, PassowordStrengthBarComponent, StarsAveragePipe],
+  exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe],
   providers: []
 })
 export class SharedModule { }

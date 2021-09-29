@@ -41,7 +41,6 @@ export class StoreStep3Page implements OnInit {
     private loadingCtrl: LoadingController,
     private menuCtrl: MenuController
   ) { 
-    this.menuCtrl.enable(false, 'm1');
   }
 
   ngOnInit() {
@@ -74,18 +73,19 @@ export class StoreStep3Page implements OnInit {
             this.navCtrl.navigateBack("/home/reservations-tab", animations);
             return;
           }
-  
+
+          this.reservationId = Number(paramMap.get("id"));
           this.storeId = paramMap.get("storeId");
           this.isLoading = true;
           this.storage.get('preReservationDetails').then(preReservationDetails => {
             
-            this.storage.get('reservationId').then(reservationId => {
-              this.reservationId = reservationId;
-            })
            
             if(!preReservationDetails) {
-              const url = this.router.url.substring(0, this.router.url.length-1)
-              this.navCtrl.navigateBack(url + '2');
+              const animations: NavigationOptions = { 
+                animation: leavingAnimation
+              }
+              const url = this.router.url.replace('store-step3', 'store-step2');
+              this.navCtrl.navigateBack(url, animations);
               // this.isLoading = false;
               this.loadingCtrl.dismiss();
               return;
@@ -122,7 +122,7 @@ export class StoreStep3Page implements OnInit {
               }),
               switchMap(userFullname => {
                 const fullName = userFullname.firstname + ' ' + userFullname.lastname;
-                this.reservationForm.patchValue({fullname: userFullname});
+                this.reservationForm.patchValue({fullname: fullName});
                 return this.storeStep3Service.getDetails(this.preReservationDetails.id);
               })
             ).subscribe(details => {
@@ -180,14 +180,20 @@ export class StoreStep3Page implements OnInit {
     this.details = null;
     this.userPoints = 0;
     this.points = 0;
+    this.menuCtrl.enable(false, 'm1');
   }
 
   deleteDetails() {
+    this.storage.remove('preReservationDetails');
+
     const animations: NavigationOptions = { 
       animation: leavingAnimation
     }
-    this.navCtrl.navigateBack(['/home/tabs/reservations-tab/reservation/'+ this.reservationId + '/editStore/'+  this.storeId + '/' + 'store-step2'], animations);
-    this.storage.remove('preReservationDetails')
+
+    const url = this.router.url.replace('store-step3', 'store-step2');
+    // this.navCtrl.navigateBack(['/home/tabs/reservations-tab/reservation/'+ this.reservationId + '/editStore/'+  this.storeId + '/' + 'store-step2'], animations);
+    this.navCtrl.navigateBack(url, animations);
+    
   }
 
   toggleDetailsReservation(title: string) {
@@ -242,6 +248,7 @@ export class StoreStep3Page implements OnInit {
       price: parseInt(formValue.price),
       people: parseInt(formValue.people),
       comment: formValue.comment,
+      dealId: formValue.dealInfo ? formValue.dealInfo.id : null,
       id: this.reservationId
     }
     debugger;

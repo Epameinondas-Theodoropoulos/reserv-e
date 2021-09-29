@@ -1,7 +1,7 @@
 import { AnimationBuilder } from '@angular/animations';
 import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnimationController, IonRange, IonRouterOutlet, LoadingController, ModalController, NavController } from '@ionic/angular';
+import { AnimationController, IonRange, IonRouterOutlet, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { map, mergeMap, switchMap } from 'rxjs/operators';
@@ -38,7 +38,8 @@ export class PointsPage implements OnInit, OnDestroy {
     private renderer: Renderer2,
     private routerOutlet: IonRouterOutlet,
     private animationCtrl: AnimationController,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private menuCtrl: MenuController
   ) { }
 
   ngOnInit() {
@@ -59,7 +60,7 @@ export class PointsPage implements OnInit, OnDestroy {
                         description: 'Πρώτη κράτηση'
                     },
                     {
-                        pointElement: 200,
+                        pointElement: 250,
                         description: 'Επόμενες κρατήσεις'
                     },
                     {
@@ -86,18 +87,14 @@ export class PointsPage implements OnInit, OnDestroy {
   }
 
   ionViewWillEnter() {
-    this.storageService.get('storeType').then(storeType => {
-      this.storeType = storeType;
-    })
     this.loadingCtrl.create({ keyboardClose: true })
     .then(loadingel => {
       loadingel.present();
       this.subs.push(this.pointsService.fetchPoints().subscribe(points => this.points = points));
       this.subs.push(this.pointsService.fetchReservations().subscribe());
-      // this.subs.push(this.pointsService.fetchPointsOffers(true).subscribe());
-      // this.subs.push(this.pointsService.fetchPointsOffersR(true).subscribe());
       this.subs.push(this.pointsService.fetchAllPointsOffers(true).subscribe());
-    })
+    });
+    this.menuCtrl.enable(false, 'm1');
 
   }
 

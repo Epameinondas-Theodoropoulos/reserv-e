@@ -798,19 +798,10 @@ getDiscounts() {
             
           }
 
-          //refresh the selected reservation day
-          this.reservationDay = this.monthViewDays.find(monthviewDay =>{
-            const pDate = monthviewDay.date;
-            const pMonth = pDate.getUTCMonth() + 1;
-            const pDay = pDate.getUTCDate();
-            const pYear = pDate.getUTCFullYear();
-
-          if(rMonth === pMonth && rDay === pDay && rYear === pYear) {
-              monthviewDay.cssClass = monthviewDay.inMonth ? 'monthTest3' : undefined; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
-              return true;
-            }
-            return false;
-          });
+          //refresh the selected reservation day in calendar days 
+          const reservationDayIndex = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.reservationDay.date.getTime());
+          this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
+          this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
       }
 
       this.refresh.next();
@@ -891,7 +882,7 @@ getDiscounts() {
           deals: schedule.deals,
           eventName: schedule.eventName,
           hasEvent: schedule.hasEvent,
-          storeType: this.storeType,
+          storeType: this.storeWithTimes.storeType,
           findDay: findDay,
           open: true
         },
@@ -905,7 +896,8 @@ getDiscounts() {
               findDay: findDay,
               name: this.storeWithTimes.name,
               address: this.storeWithTimes.address,
-              date: new Date(event.start)
+              date: new Date(event.start),
+              storeType: this.storeWithTimes.storeType
             }
             this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {

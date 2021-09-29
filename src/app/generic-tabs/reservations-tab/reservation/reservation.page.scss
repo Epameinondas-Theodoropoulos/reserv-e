@@ -94,6 +94,11 @@ ion-list {
             color: var(--ion-color-success);
         }
     }
+
+    .deal {
+        font-size: 0.2em !important;
+        align-self: center;
+    }
 }
 
 .label {
@@ -238,7 +243,7 @@ ion-card-content {
     padding-bottom: 0;
 }
 
-ion-chip {
+ion-chip.review-chip {
     font-size: 0.6em;
     height: 3vh;
     ion-text {

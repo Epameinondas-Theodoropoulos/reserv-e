@@ -11,6 +11,16 @@ const routes: Routes = [
   {
     path: 'store/:storeId',
     loadChildren: () => import('../store/store.module').then( m => m.StorePageModule)
+  },
+  {
+    path: '',
+    redirectTo: '/profile-tab',
+    pathMatch: 'full'
+  }, 
+  {
+    path: '**',
+    redirectTo: '/profile-tab',
+    pathMatch: 'full'
   }
 ];
 

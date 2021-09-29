@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { LoadingController, NavController } from '@ionic/angular';
+import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { DetailsType } from 'src/app/shared/models/DetailsType.model';
 import { Review, ReviewDetail } from 'src/app/shared/models/Review.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -29,7 +29,8 @@ export class ReviewPage implements OnInit {
     private router: Router,
     private storage: StorageService,
     private loadingCtrl: LoadingController,
-    private navCtrl: NavController
+    private navCtrl: NavController, 
+    private menuCtrl: MenuController
   ) { }
 
   ngOnInit() {
@@ -52,7 +53,7 @@ export class ReviewPage implements OnInit {
   }
 
   ionViewWillEnter() {
-    
+    this.menuCtrl.enable(false, 'm1');
   }
 
   check() {

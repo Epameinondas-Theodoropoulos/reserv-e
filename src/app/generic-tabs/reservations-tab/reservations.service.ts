@@ -265,9 +265,16 @@ export class ReservationsService {
             }),
             map((reservations: any) => {
                 let mapReservations = [];
-                reservations.forEach(rsrv => {
+                reservations.forEach((rsrv, index) => {
                     const newWishDate = this.getUtcOffset(new Date(rsrv.wishDate))
                     rsrv.wishDate = newWishDate;
+                    debugger
+                    if(index === 1) {
+                        rsrv.dealId = 1
+                    } else {
+                        rsrv.dealId = null;
+                    }
+                    
                     mapReservations.push(rsrv);
                 });
 
@@ -430,7 +437,8 @@ export class ReservationsService {
                     quantity: reservationInfo.quantity,
                     storeName: reservationInfo.storeName,
                     storeType: reservationInfo.storeType,
-                    wishDate: reservationInfo.wishDate
+                    wishDate: reservationInfo.wishDate,
+                    dealId: reservationInfo.id === 65 ? 1 : null
                 };
 
                 return reservation;

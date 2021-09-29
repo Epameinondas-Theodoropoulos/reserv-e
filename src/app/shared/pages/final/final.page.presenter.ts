@@ -42,9 +42,11 @@ export class FinalPresenter {
           });
           await loading.present();
           const options: NavigationOptions = {
-            animationDirection: 'forward'
+            animationDirection: 'forward',
+            animated: true,
+            replaceUrl: true
           }
-          this.navCtrl.navigateRoot('/home/tabs/reservations-tab', options).then(resp => {
+          this.navCtrl.navigateRoot('/home/tabs/home-choices', options).then(resp => {
             this.loadingCtrl.dismiss();
           }) 
       }

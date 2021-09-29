@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Output, } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { MenuController, ModalController } from '@ionic/angular';
 import { filter } from 'rxjs/operators';
 import { Classification } from 'src/app/shared/models/Classification.model';
 import { ClassificationEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
@@ -58,7 +58,8 @@ export class FiltersModalPage implements OnInit {
     private modalCtrl: ModalController,
     private storage: StorageService,
     private storesService: StoresService,
-    private sharedDataService: SharedDataService
+    private sharedDataService: SharedDataService,
+    private menuCtrl: MenuController
     ) { }
 
   ngOnInit() {
@@ -85,7 +86,7 @@ export class FiltersModalPage implements OnInit {
           this.selectedSegment = 'choices';
         }
       }
-    })
+    });
     this.storage.get('filtersData')
     .then((filtersData) => {
       debugger;
@@ -117,6 +118,8 @@ export class FiltersModalPage implements OnInit {
       }
 
     });
+
+    this.menuCtrl.enable(false, 'm1');
   }
 
   changeMusicFilters(music: MusicFilters) {

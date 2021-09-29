@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnimationController, IonNav, IonRefresher, IonRouterOutlet, LoadingController, ModalController, NavController } from '@ionic/angular';
+import { AnimationController, IonNav, IonRefresher, IonRouterOutlet, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { of } from 'rxjs';
 import { switchMap, take } from 'rxjs/operators';
@@ -16,8 +16,6 @@ import {enterModalAnimation as enterAnimation}  from '../../shared/animation';
 })
 export class ProfileTabPage implements OnInit, OnDestroy {
 
-  level = 0;
-
   constructor(
     private modalController: ModalController, 
     private authServiceOld: AuthService,
@@ -28,7 +26,8 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private loadingCtrl: LoadingController,
-    private storage: StorageService
+    private storage: StorageService,
+    private menuCtrl: MenuController
     ) {}
 
   ngOnInit() {
@@ -103,6 +102,7 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     //     this.navCtrl.navigateForward('/auth', options);
     //   }
     // })
+    this.menuCtrl.enable(true, 'm1'); 
   }
 
   logout() {
@@ -120,7 +120,6 @@ export class ProfileTabPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    debugger;
   }
 
   ionViewWillLeave() {

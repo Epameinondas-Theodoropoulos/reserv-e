@@ -158,7 +158,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   scheduleDays: Days[];
   refresh: Subject<any> = new Subject();
   availiableTimes: boolean;
-  fromTab: string;
   fromPage: string;
   
   @ViewChild('datetimePicker') private pickerDate: IonDatetime;
@@ -203,7 +202,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
 
   ngOnInit() {
-    // this.fetchEvents();
 
     this.peopleNum = 0;
     this.bottlesNum = 0;
@@ -217,7 +215,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
     
     this.route.queryParams.subscribe(queryParams => {
-      this.fromTab = queryParams.fromTab;
       this.fromPage = queryParams.fromPage;
     });
 
@@ -243,17 +240,22 @@ export class StoreStep2Page implements OnInit, OnDestroy {
         this.loadingCtrl
         .create({ keyboardClose: true })
         .then(loadingel => {
-          loadingel.present();
-                  //
-        if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/home/tabs/profile-tab");
-          return;
-        }
+          loadingel.present();  
+            
+          if (!paramMap.has("storeId")) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation
+            };   
+            debugger;
+            this.navCtrl.navigateBack("/home/tabs/profile-tab/"  + this.fromPage, animations);
+            return;
+          }
         
         this.storeId = paramMap.get("storeId");
         this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
           if(!store) {
-            this.navCtrl.navigateBack('/home/tabs/profile-tab/store/'+ this.storeId);
+            debugger;
+            this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage +'/store/'+ this.storeId);
             // this.isLoading = false;
             this.loadingCtrl.dismiss();
             return;
@@ -275,12 +277,9 @@ export class StoreStep2Page implements OnInit, OnDestroy {
       }
     });
 
-
-
   }
 
-  ionViewWillEnter()
-  {
+  ionViewWillEnter() {
 
     this.peopleNum = 0;
     this.bottlesNum = 0;
@@ -299,8 +298,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   ionViewDidEnter() {
     
   }
-
-
 
 async showPicker() {
   if(this.reservationDay && this.reservationDay.inMonth) {
@@ -620,8 +617,6 @@ getDiscounts() {
               }
               
             }
-
-            
           });
         }
       });
@@ -805,20 +800,11 @@ getDiscounts() {
             }
             
           }
-
-          //refresh the selected reservation day
-          this.reservationDay = this.monthViewDays.find(monthviewDay =>{
-            const pDate = monthviewDay.date;
-            const pMonth = pDate.getUTCMonth() + 1;
-            const pDay = pDate.getUTCDate();
-            const pYear = pDate.getUTCFullYear();
-
-          if(rMonth === pMonth && rDay === pDay && rYear === pYear) {
-              monthviewDay.cssClass = monthviewDay.inMonth ? 'monthTest3' : undefined; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
-              return true;
-            }
-            return false;
-          });+ this.fromTab
+          
+          //refresh the selected reservation day in calendar days 
+          const reservationDayIndex = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.reservationDay.date.getTime());
+          this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
+          this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
       }
 
       this.refresh.next();
@@ -917,7 +903,7 @@ getDiscounts() {
           deals: schedule.deals,
           eventName: schedule.eventName,
           hasEvent: schedule.hasEvent,
-          storeType: this.storeType,
+          storeType: this.storeWithTimes.storeType,
           findDay: findDay,
           open: true
         },
@@ -931,7 +917,8 @@ getDiscounts() {
               findDay: findDay,
               name: this.storeWithTimes.name,
               address: this.storeWithTimes.address,
-              date: new Date(event.start)
+              date: new Date(event.start),
+              storeType: this.storeWithTimes.storeType
             }
             this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {
@@ -951,8 +938,6 @@ getDiscounts() {
   }
 
   continueStep3() {
-
-
     let preReservationDetails: ReservationDetails ;
 
     if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
@@ -990,7 +975,7 @@ getDiscounts() {
        }
 
       const url = this.router.url.replace('store-step2', 'store-step3')
-      this.navCtrl.navigateForward([url], animations);
+      this.navCtrl.navigateForward(url, animations);
       this.resetAfterNavigate();
     })
     

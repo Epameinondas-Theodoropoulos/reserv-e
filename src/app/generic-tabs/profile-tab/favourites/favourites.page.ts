@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { LoadingController, NavController } from '@ionic/angular';
+import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { leavingAnimation } from 'src/app/shared/animation';
@@ -22,7 +22,8 @@ export class FavouritesPage implements OnInit, OnDestroy {
     private favouritesService: FavouritesService,
     private navCtrl: NavController,
     private router: Router,
-    private loadingCtrl: LoadingController
+    private loadingCtrl: LoadingController,
+    private menuCtrl: MenuController
   ) { }
 
   ngOnInit() {
@@ -39,6 +40,10 @@ export class FavouritesPage implements OnInit, OnDestroy {
       }));
     })
 
+  }
+
+  ionViewWillEnter() {
+    this.menuCtrl.enable(false, 'm1');
   }
 
   back() {

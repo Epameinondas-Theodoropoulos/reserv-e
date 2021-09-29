@@ -43,16 +43,18 @@ export class StoreStep2Service {
                     storeId,
                     dateFrom,
                     dateTo,
-                    persons
+                    persons,
+                    storeType
                 }
                 return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
             }),
             // take(1),
             map((availabilityDays: any) => {
                  //: {availability: boolean, date: string}[]
-                debugger;
+                // debugger;
                 let mapAvailabilityDays = [];
                 if(storeType === StoreTypeIdEnum.rakadika) {
+                    debugger;
                     availabilityDays.forEach((day, index) => {
                         const dayAvailability = this.getUtcOffset(new Date(day.date));
                         day.date = dayAvailability;
@@ -95,13 +97,14 @@ export class StoreStep2Service {
                     });
                    return mapAvailabilityDays; 
                 }
-                debugger;
+
                 availabilityDays.forEach(day => {
                     const dayAvailability = this.getUtcOffset(new Date(day.date));
                     day.date = dayAvailability;
                     mapAvailabilityDays.push(day);
                 });
                 // return of(mapAvailabilityDays);
+                
                return mapAvailabilityDays;
             })
         )

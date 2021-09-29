@@ -75,9 +75,6 @@ export class StorePage implements OnInit {
   ngOnInit() {
     this.leavingAnimations = leavingAnimation;
     this.days = this.storesService.days;
-    // this.storage.get('storeType').then((storeType) => {
-    //   this.storeType = storeType;
-    // });
 
     this.route.queryParams.subscribe(queryParams => {
       this.fromPage = queryParams.fromPage;
@@ -208,7 +205,7 @@ export class StorePage implements OnInit {
     let deviceWidth = window.screen.width;
     let deviceHeight = window.screen.height;
     let devicePixelAspectRation = window.devicePixelRatio;
-    this.menuCtrl.enable(true, 'm1');
+    this.menuCtrl.enable(false, 'm1');
     
   }
 

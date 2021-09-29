@@ -96,55 +96,6 @@ export class PointsService {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
-
-    fetchPointsOffers(participationPoints: boolean, storeType?: number ): Observable<any> {
-        const request = {
-            participationPoints: participationPoints
-        }
-
-        const params: HttpParams = this.appHttpClient.transformParams(request);
-        const options: IRequestOptions = {
-            params: params
-        }
-
-        return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 1, options)
-        .pipe(
-            tap(mapPoints => {
-                debugger;
-                this._mapPoints$.next(mapPoints);
-            }),
-            catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην επιστροφή των προσφορών');
-                return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
-            }),
-        )
-    }
-
-    fetchPointsOffersR(participationPoints: boolean, storeType?: number ): Observable<any> {
-        const request = {
-            participationPoints: participationPoints
-        }
-
-        const params: HttpParams = this.appHttpClient.transformParams(request);
-        const options: IRequestOptions = {
-            params: params
-        }
-
-        return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 2, options)
-        .pipe(
-            tap(mapPoints => {
-                debugger;
-                this._mapPointsR$.next(mapPoints);
-            }),
-            catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην επιστροφή των προσφορών');
-                return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
-            }),
-        )
-    }
-
     fetchAllPointsOffers(participationPoints: boolean) {
         const request = {
             participationPoints: participationPoints
@@ -155,8 +106,10 @@ export class PointsService {
             params: params
         }
 
+        // Ena endpoint gia ola. Xwris to id. 
         let clubs$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 1, options);
         let rakadika$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 2, options);
+        // let rakadika$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 3, options);
 
         return forkJoin({
             clubs$,

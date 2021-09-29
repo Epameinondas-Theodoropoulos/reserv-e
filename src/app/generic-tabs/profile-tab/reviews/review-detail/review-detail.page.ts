@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavController, LoadingController, ModalController } from '@ionic/angular';
+import { NavController, LoadingController, ModalController, MenuController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
@@ -44,44 +44,48 @@ export class ReviewDetailPage implements OnInit {
     private loadingCtrl: LoadingController, 
     private modalCtrl: ModalController,
     private route: ActivatedRoute,
-    private reviewsService: ReviewsService
+    private reviewsService: ReviewsService,
+    private menuCtrl: MenuController
   ) { }
 
   ngOnInit() {
-
     this.loading = true;
-    this.loadingCtrl.create({keyboardClose: true})
-    .then(loadingel => {
+    this.route.paramMap.subscribe(paramMap => {
+      debugger;
+      if(!paramMap.has('id')) {
+        this.navCtrl.navigateBack('/home/tabs/profile-tab/reviews');
+      }
 
-      loadingel.present();
+      this.reservationId = Number(paramMap.get('id'));
 
-      this.route.paramMap.subscribe(paramMap => {
-        debugger;
-        if(!paramMap.has('id')) {
-          this.navCtrl.navigateBack('/home/tabs/profile-tab/reviews');
-        }
+      this.loadingCtrl.create({keyboardClose: true})
+      .then(loadingel => {
   
-        this.reservationId = Number(paramMap.get('id'));
-  
+        loadingel.present();
+        this.loading = true;
         this.reviewsService.fetchUserReviewResrvationById(this.reservationId).subscribe(reviewReservarion => {
 
-          this.reservation = reviewReservarion.reservation ? reviewReservarion.reservation : null;
-          this.review = reviewReservarion.review ? reviewReservarion.review : null;
-          this.loading = false;
-          this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
-          this.loadingCtrl.dismiss();
-        });
+        this.reservation = reviewReservarion.reservation ? reviewReservarion.reservation : null;
+        this.review = reviewReservarion.review ? reviewReservarion.review : null;
+        this.loading = false;
+        this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
+        this.loadingCtrl.dismiss();
       });
-    })
-
-    
-  }
-
-  ngAfterViewInit() {
-    
-  }
 
   
+      });
+
+
+    });
+
+
+    
+  }
+
+  ionViewWillEnter(){
+    this.menuCtrl.enable(false, 'm1');
+  }
+
   getIcon(attachmentId: number) {
     if(attachmentId) {
       return this.storesService.getIcon(attachmentId);
@@ -90,15 +94,13 @@ export class ReviewDetailPage implements OnInit {
   }
 
   reservationAgain() {
-    this.fromTab = 'profile-tab';
     this.fromPage = 'reviews/review-detail/' + this.reservation.id;
     const animations: NavigationOptions = { 
       animation: enter_leavingAnimation,
       relativeTo: this.route,
       queryParams: {
-        fromTab: this.fromTab,
         fromPage: this.fromPage
-      }
+      },
 
     }
       debugger

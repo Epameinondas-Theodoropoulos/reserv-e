@@ -146,7 +146,11 @@ ionViewDidEnter() {
               this.storage.remove('redirection');
             }
             else {
-              this.navCtrl.navigateRoot("/home");
+              const options: NavigationOptions = {
+                animated: true,
+                animationDirection: 'forward'
+              }
+              this.navCtrl.navigateRoot("/home", options);
             }
           })
         }, errRes => {
@@ -193,7 +197,11 @@ ionViewDidEnter() {
         this.storage.remove('redirection');
       }
       else {
-        this.navCtrl.navigateRoot("/home");
+        const options: NavigationOptions = {
+          animated: true,
+          animationDirection: 'back'
+        }
+        this.navCtrl.navigateRoot("/home", options);
         this.storage.set('auth-page', true); 
       }
     })

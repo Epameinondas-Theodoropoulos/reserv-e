@@ -4,9 +4,9 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { ErrorService } from 'src/app/shared/services/error.service';
-import { StoresService } from 'src/app/shared/services/stores.service';
+import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { ReservationsService } from '../reservations.service';
-import { LoadingController, NavController } from '@ionic/angular';
+import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { Review, ReviewResp } from 'src/app/shared/models/Review.model';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
@@ -29,6 +29,7 @@ export class ReservationPage implements OnInit, OnDestroy {
   selectedSegment: string;
   reservationId: number;
   subs: Subscription[] = [];
+  days: Days[] = [];
   
   constructor(
     private router: Router,
@@ -39,24 +40,33 @@ export class ReservationPage implements OnInit, OnDestroy {
     private navCtrl: NavController,
     private activatedRoute: ActivatedRoute,
     private storage: StorageService,
-    private loadingCtrl: LoadingController, 
+    private loadingCtrl: LoadingController,
+    private menuCtrl: MenuController 
   ) { }
 
   ngOnInit() {
     this.isLoading = true;
     this.existing = false;
+    this.days = this.storesService.days;
 
     this.activatedRoute.queryParams.subscribe(queryParams => {
       debugger;
       if(!queryParams.selectedSegment) {
-        this.navCtrl.navigateBack("/home/tabs/reservations-tab");
+        const animations: NavigationOptions = { 
+          animation: leavingAnimation
+        }
+        this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
+        return;
       }
       this.selectedSegment = queryParams.selectedSegment
     });
     
     this.activatedRoute.paramMap.subscribe(params => {
       if(!params.has('id')) {
-        this.navCtrl.navigateBack("/home/tabs/reservations-tab");
+        const animations: NavigationOptions = { 
+          animation: leavingAnimation
+        }
+        this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
         return;
       }
       this.reservationId = parseInt(params.get('id'));
@@ -116,7 +126,7 @@ export class ReservationPage implements OnInit, OnDestroy {
       );
 
     });
-    
+    this.menuCtrl.enable(false, 'm1');
 
   }
 
@@ -128,31 +138,47 @@ export class ReservationPage implements OnInit, OnDestroy {
   }
 
   editReservation() {
-    let animations: NavigationOptions;
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation,
+      queryParamsHandling:'preserve',
+      // relativeTo: this.activatedRoute,
+     }
 
     // test gia emena giati fernei palies imerominies opote den fainetai swsta sto imerologio kai skaei. opote bazw ena mina meta
     // kai gia na fainetai epilegmen i imerominia
     let newWishDate = new Date(this.reservation.wishDate)
-    newWishDate.setMonth(8, 10);
+    newWishDate.setMonth(9, 22);
     debugger;
     const reservationInfo = {
-      reservationId: this.reservation.id,
+      // reservationId: this.reservation.id,
+      reservationDealId: this.reservation.dealId,
       currentReservedDay: newWishDate,
       currentReservedPeople: this.reservation.people,
       currentReservedBottles: this.reservation.quantity
     }
-    this.storage.set('reservationInfo', reservationInfo).then(() => {
-      let animations: NavigationOptions = {
-        animation: enter_leavingAnimation,
-        queryParamsHandling:'preserve',
-        // relativeTo: this.activatedRoute,
-       }
-       
-       debugger;
-      const baseUrl = this.router.url
+
+    if(this.reservation.dealId) {
+      const findDay = this.days.find(day => day.id === this.wishDate.getDay());
+      const deal = {
+        dealId: this.reservation.dealId,
+        findDay: findDay,
+        name: this.reservation.storeName,
+        address: this.reservation.address,
+        date: this.wishDate,
+        storeType: this.reservation.storeType
+      }
+      this.storage.set('dealModal', deal);
+      this.storage.set('reservationInfo', reservationInfo);
+
+      this.navCtrl.navigateForward(['home/tabs/reservations-tab/reservation/'+ this.reservation.id +'/editStore/'+ this.reservation.companyId +'/store-step-deals'], animations);
+    } else {
+      this.storage.set('reservationInfo', reservationInfo);
+
+             
       // this.navCtrl.navigateForward(['../../../../../../stores-tab/store/1/store-step2'], animations); //douleuei
       this.navCtrl.navigateForward(['home/tabs/reservations-tab/reservation/'+ this.reservation.id +'/editStore/'+ this.reservation.companyId +'/store-step2'], animations); 
-    })
+    }
+
 
   }
 

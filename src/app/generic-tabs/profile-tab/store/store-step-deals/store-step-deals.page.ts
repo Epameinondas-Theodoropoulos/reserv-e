@@ -99,10 +99,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
     this.dealQuantity = 1;
 
-    this.storage.get('storeType').then(storeType => {
-      this.storeType = storeType;
-    })
-
     this.route.queryParams.subscribe(queryParams => {
       this.fromPage = queryParams.fromPage;
     });
@@ -111,7 +107,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       next: (paramMap) => {
         debugger;
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/home/tabs/profile-tab"); //ftiaximo analoga apo pou irthe
+          this.navCtrl.navigateBack("/home/tabs/profile-tab/" + this.fromPage); //ftiaximo analoga apo pou irthe
           return;
         }
         this.storeId = Number(paramMap.get("storeId"));
@@ -126,11 +122,10 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           animation: leavingAnimation,
           queryParamsHandling: 'preserve'
          };
-        this.navCtrl.navigateBack('/home/tabs/profile-tab/store/'+ this.storeId, animations);//ftiaximo analoga apo pou irthe
+        this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage + '/store/'+ this.storeId, animations);//ftiaximo analoga apo pou irthe
         this.loadingCtrl.dismiss();
         return;
       }
-      console.log(storeDealsSchedule)
 
       let deal: Deals;
       //
@@ -234,9 +229,9 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
             animation: leavingAnimation,
             queryParamsHandling: 'preserve'
            };
-          this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage+'/store/'+ this.storeId + '/store-step2', animations);
+          this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage +'/store/'+ this.storeId + '/store-step2', animations);
           this.loadingCtrl.dismiss();
-          Promise.reject('rejected');
+          return;
           
         }
         this.dealModal = {
@@ -247,17 +242,15 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           date: new Date(dealModal.date),
         };
 
-        // this.deal.date.setHours(23, 30);
+        this.storeType = dealModal.storeType;
 
-        debugger;
-      }).then(() => {
+        // this.deal.date.setHours(23, 30);
         
         this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealModal.findDay.id).subscribe(resp => {
           //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
           
         }));
-      }, () => {
-        return;
+        debugger;
       });
     });
    
@@ -293,9 +286,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         this.checkAvailability('minus');
         
       }
-    } 
-  //diathesimotita kathe fora pou afairei 
-
+    }
   }
 
   plusClick(plusName: string) {
@@ -382,22 +373,22 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
   }
 
-  closeOpenMonthViewDay() {
-    debugger;
-    console.log(this.dealInfo.date)
-    this.activeDayIsOpen = false;
+  // closeOpenMonthViewDay() {
+  //   debugger;
+  //   console.log(this.dealInfo.date)
+  //   this.activeDayIsOpen = false;
 
-    this.loadingCtrl
-    .create({ keyboardClose: true })
-    .then(loadingel => {
-      loadingel.present();
-      this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealInfo.date.getDay()).subscribe(resp => {
-        //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
-      }))
-    })
+  //   this.loadingCtrl
+  //   .create({ keyboardClose: true })
+  //   .then(loadingel => {
+  //     loadingel.present();
+  //     this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealInfo.date.getDay()).subscribe(resp => {
+  //       //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
+  //     }))
+  //   })
 
 
-  }
+  // }
 
   continueStep3() {
 
@@ -446,9 +437,12 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
       let animations: NavigationOptions = {
-        animation: enter_leavingAnimation
+        animation: enter_leavingAnimation,
+        queryParamsHandling: 'preserve'
        }
-      this.navCtrl.navigateForward(['/', 'home', 'tabs', 'profile-tab', 'store', this.storeId, 'store-step3'], animations);
+      // this.navCtrl.navigateForward(['/', 'home', 'tabs', 'profile-tab', this.fromPage, 'store', this.storeId, 'store-step3'], animations);
+      const url = this.router.url.replace('store-step-deals', 'store-step3')
+      this.navCtrl.navigateForward(url, animations);
     })
     
   }

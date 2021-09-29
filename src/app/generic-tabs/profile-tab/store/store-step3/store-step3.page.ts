@@ -54,6 +54,7 @@ export class StoreStep3Page implements OnInit {
   points: any;
   details: Details;
   dealInfo: any;
+  fromPage: string;
 
   constructor(
     private route: ActivatedRoute,
@@ -74,6 +75,11 @@ export class StoreStep3Page implements OnInit {
     this.openDetails= true;
     this.details = null;
     this.userPoints = 0;
+
+    this.route.queryParams.subscribe(queryParams => {
+      this.fromPage = queryParams.fromPage;
+    });
+
     this.route.paramMap.subscribe({
       next: (paramMap) => {
 
@@ -204,10 +210,19 @@ export class StoreStep3Page implements OnInit {
     this.details = null;
     this.userPoints = 0;
     this.points = 0;
+    this.menuCtrl.enable(false, 'm1');  
   }
 
-  deleteDetails() {
-    this.storage.remove('preReservationDetails')
+  back() {
+    this.storage.remove('preReservationDetails');
+
+    const animations: NavigationOptions = { 
+      animation: leavingAnimation,
+      queryParamsHandling: 'preserve'
+    }
+
+    const url = this.router.url.replace('store-step3', 'store-step2');
+    this.navCtrl.navigateBack(url, animations);
   }
 
   toggleDetailsReservation(title: string) {

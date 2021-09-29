@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavController } from '@ionic/angular';
+import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavController, MenuController } from '@ionic/angular';
 import {  NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
@@ -40,6 +40,7 @@ export class SearchPage implements OnInit, OnDestroy {
     private searchService: SearchService, 
     private storage: StorageService,
     private navCtrl: NavController,
+    private menuCtrl: MenuController
     ) {}
 
   ngOnInit() {
@@ -62,6 +63,8 @@ export class SearchPage implements OnInit, OnDestroy {
     this.recentSearchSubscription = this.searchService.recentSearchesObs
     .subscribe(recentSearches => {
       this.recentSearches = recentSearches;
+      console.log('Load Recent Searches')
+      this.loading = false;
     })
   }
 
@@ -69,8 +72,7 @@ export class SearchPage implements OnInit, OnDestroy {
     this.loading = true;
     this.searchService.recentSearch().subscribe(resp => {
       debugger;
-      console.log('Load Recent Searches')
-      this.loading = false;
+
     },error => {
       if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
         this.loading = false;
@@ -80,6 +82,8 @@ export class SearchPage implements OnInit, OnDestroy {
       }
      
     })
+
+    this.menuCtrl.enable(false, 'm1');
   }
 
   setSearch(value: string) {
