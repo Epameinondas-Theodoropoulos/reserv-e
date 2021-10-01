@@ -71,12 +71,12 @@ export class SearchPage implements OnInit, OnDestroy {
   ionViewWillEnter() {
     this.loading = true;
     this.searchService.recentSearch().subscribe(resp => {
-      debugger;
+      
 
     },error => {
       if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
         this.loading = false;
-        debugger;
+        
       } else if(error?.statusText === ErrorCodes.UNAUTHORIZED) {
         this.loading = false;
       }
@@ -133,7 +133,7 @@ export class SearchPage implements OnInit, OnDestroy {
       console.log('Load new recent search values')
     }, error => {
       if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
-        debugger;
+        
       }
     })
     this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.storeType).subscribe(storeData => {

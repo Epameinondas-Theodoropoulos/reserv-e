@@ -96,9 +96,9 @@ export class ModalCitiesPage implements OnInit {
 
       // this.getPerioxes().subscribe( Cities => {
 
-      // debugger;
+      // 
         let mapPerioxes = this.perioxesList.map<Cities>((_perioxi: Cities) => {
-          // debugger;
+          // 
           let subPerioxesFlag = false;
           if(_perioxi.areas) {
             subPerioxesFlag = true;
@@ -118,7 +118,7 @@ export class ModalCitiesPage implements OnInit {
         })
 
  
-        debugger;
+        
         this.Cities = mapPerioxes;
         let index = this.Cities.findIndex(perioxi => perioxi.name === this.map_perioxi);
         if(index > -1) {
@@ -210,7 +210,7 @@ export class ModalCitiesPage implements OnInit {
 
   toggleSection(index,Areas) {
 
-    // debugger;
+    // 
     // if(this.Cities[index].open) {
     //   let anA = this.animationCtrl.create()
     //   .addElement(Areas)

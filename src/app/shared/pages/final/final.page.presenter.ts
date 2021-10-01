@@ -81,17 +81,17 @@ export class FinalPresenter {
         newDate.setHours(0,0,0,0);
         const endDate: Date = newDate;
         // this.calendar.createCalendar(title).then(resp => {
-        //   debugger;
+        //   
         //   // this.goHome();
         // })
-        // debugger;
+        // 
         // this.calendar.createEvent(title, location, notes, wishDate, endDate).then(resp => {
-        //   debugger;
+        //   
         //   // this.goHome();
         // })
-        // debugger;
+        // 
         this.calendar.createEventInteractively(title, location, notes, wishDate, endDate).then(resp => {
-          debugger;
+          
           // this.goHome();
         })
       }

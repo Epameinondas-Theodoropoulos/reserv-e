@@ -67,9 +67,10 @@ export class ChangePasswordComponent implements OnInit {
     }
 
     this.logariasmosService.changePassword(this.oldPassword.value, this.newPassword.value).subscribe(resp => {
+      
       if(resp) {
-        debugger;
-
+        
+        this.logariasmosService.passwordChangeToast(resp);
       }
     })
 

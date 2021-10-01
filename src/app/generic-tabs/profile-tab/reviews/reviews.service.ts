@@ -64,7 +64,8 @@ export class ReviewsService {
                                     comment: review.header.comment,
                                     companyid: review.header.companyid,
                                     createdate: this.getUtcOffset(new Date(review.header.createdate)),
-                                    reservationid: review.header.reservationid
+                                    reservationid: review.header.reservationid,
+                                    averageStars: review.header.stars
                                 },
                                 detail: review.detail
                             }
@@ -116,7 +117,7 @@ export class ReviewsService {
                 )
             }),
             tap((reviewsReservarionsArray: any) => {
-                debugger;
+                
                 this._userReviewsReservarionsArray.next(reviewsReservarionsArray);
             }),
             catchError(err => {
@@ -164,7 +165,8 @@ export class ReviewsService {
                                     comment: review.data[0].header.comment,
                                     companyid: review.data[0].header.companyId,
                                     createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
-                                    reservationid: review.data[0].header.reservationid
+                                    reservationid: review.data[0].header.reservationid,
+                                    averageStars: review.data[0].header.stars
                                 },
                                 detail: review.data[0].detail
                             }

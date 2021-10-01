@@ -38,7 +38,7 @@
                 
                 <ion-item class="title-item1">
                   <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
-                  <ion-text slot="end" class="text-rating"  ><b class="ratingColor">{{reviewReservation.review.detail | starsAverage | number:'1.1-1'}}</b></ion-text>
+                  <ion-text slot="end" class="text-rating"  ><b class="ratingColor">{{reviewReservation.review.header.averageStars | number:'1.1-1'}}</b></ion-text>
                 </ion-item>
               </ion-item-group>
 

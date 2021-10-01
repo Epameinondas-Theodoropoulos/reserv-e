@@ -159,7 +159,7 @@ export class SearchService {
     }
 
     searchAllStores(value: string, type: string): Observable<ListingStores[]> {
-        debugger;
+        
         // return this.appHttpClient.get(environment.endpoints.search.searchAllStores);
         return of(this.listingStores).pipe(
             delay(1000),
@@ -182,13 +182,13 @@ export class SearchService {
             take(1),
             switchMap(userId => {
                 if(!userId) {
-                    debugger;
+                    
                     return throwError(ErrorCodes.OPTIONAL_AUTHORISATION); //an den einai authnticated den fernei ta results
                 }
                 return this.appHttpClient.get(environment.endpoints.search.searchresults);
             }),
             map((recentSearches: any) => {
-                debugger;
+                
                 let searches: RecentSearch[] = [];
                 recentSearches.forEach(item => {
                     searches.push({
@@ -199,7 +199,7 @@ export class SearchService {
                 return searches;
             }),
             tap(recentSearches => {
-                debugger;
+                
                 this._recentSearches.next(recentSearches);
             })
         )
@@ -212,7 +212,7 @@ export class SearchService {
             take(1),
             switchMap(userId => {
                 if(!userId) {
-                    debugger;
+                    
                     return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
                 }
                 const request = {

@@ -65,7 +65,7 @@ export class AuthPage implements OnInit {
     this.isModal = false;
     this.credentials = this.fb.group({
         username: ['simple', [Validators.required]],
-        password: ['gala!@222', [Validators.required, Validators.minLength(6)]],
+        password: ['gala!@222', [Validators.required, Validators.minLength(6)]], //old: gala!@222 - new: gala!@222A
       });
 
     // if(!this.platform.is('desktop')) {
@@ -83,7 +83,7 @@ export class AuthPage implements OnInit {
 }
 
 ionViewWillEnter() {
-// debugger;
+// 
 }   
 ionViewDidEnter() {
     this.renderer.setAttribute(this.content.el, 'style', '--background: url('+ this.contentimg +') 0 0/100% 100% no-repeat')
@@ -154,7 +154,7 @@ ionViewDidEnter() {
             }
           })
         }, errRes => {
-          debugger;
+          
           loadingel.dismiss();
           let message = errRes?.message;
           if(errRes?.error){

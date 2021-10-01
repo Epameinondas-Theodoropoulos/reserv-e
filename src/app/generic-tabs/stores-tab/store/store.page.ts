@@ -75,7 +75,7 @@ export class StorePage implements OnInit {
 
     this.days = this.storesService.days;
 
-    debugger;
+    
     this.route.queryParams.subscribe(queryParams => {
       this.fromTab = queryParams.fromTab
       this.fromPage = queryParams.fromPage;
@@ -83,7 +83,7 @@ export class StorePage implements OnInit {
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-        debugger;
+        
         if (!paramMap.has("storeId")) {
           this.navCtrl.navigateBack("/home/tabs/stores-tab");
           return;
@@ -103,11 +103,11 @@ export class StorePage implements OnInit {
             this.isLoading = false;
             this.favouriteflag = this.storeListingDetails.isFavourite;
             this.scrolling();
-            // debugger;
+            // 
           }
         },
         error => {
-          debugger;
+          
           console.log(error)
         })
       },
@@ -119,7 +119,7 @@ export class StorePage implements OnInit {
   }
 
   logScrollStart(event) {
-    // debugger;
+    // 
   }
 
   showTitle: boolean = false;
@@ -237,6 +237,12 @@ export class StorePage implements OnInit {
 
   goInfo() {
     console.log('Go Info')
+    let animations: NavigationOptions = {
+      relativeTo: this.route,
+      queryParamsHandling: 'preserve'
+     }
+
+     this.navCtrl.navigateForward(['info'], animations);
   }
 
   ratings() {

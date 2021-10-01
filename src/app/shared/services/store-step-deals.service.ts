@@ -32,7 +32,7 @@ export class StoreStepDealsService {
         }
 
         fetchPeopleAvailability(storeId: number, dateFrom: Date, persons: number, storeType: number): Observable<any> {
-            debugger;
+            
             let PeopleAvailability: boolean = Math.floor(Math.random() * 21) > 10 ? true : false;
             // return of(PeopleAvailability).pipe(delay(500));
             return this.authService.userId
@@ -50,12 +50,12 @@ export class StoreStepDealsService {
                         persons,
                         storeType
                     }
-                    debugger;
+                    
                     return this.appHttpClient.post(environment.endpoints.store.availability, request);
                 }),
                 // take(1),
                 map((availability: any) => {
-                    debugger;
+                    
                     if(storeType === StoreTypeIdEnum.rakadika) {
                             const newMap = {
                                 availability,
@@ -122,7 +122,7 @@ export class StoreStepDealsService {
                     return {storeWithTimesSchedule: storeWithTimesSchedule,  excludeDays: excludeDays};
                 }),
                 tap((storeDealsSchedule: {storeWithTimesSchedule: ListingSchedule,  excludeDays: number[]}) => {
-                    debugger;
+                    
                     this._storeDealsSchedule.next(storeDealsSchedule);
                 }),
                 catchError(err => {

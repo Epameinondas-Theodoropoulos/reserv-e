@@ -42,14 +42,14 @@ export class LocationService {
     getCurrentCoordinates() {
         debugger
        return this.geolocation.getCurrentPosition(this.options).then((resp) => {
-            debugger;
+            
             console.log(resp)
             this.latitude = resp.coords.latitude;
             this.longitude = resp.coords.longitude;
             return this.getAddress(this.latitude, this.longitude);
         }).catch((error) => {
             console.log('Error getting location 1 ', error);
-            debugger;
+            
         });
     }
 
@@ -62,10 +62,10 @@ export class LocationService {
 
     // get address using coordinates
     getAddress(lat,long){
-        debugger;
+        
        return this.nativeGeocoder.reverseGeocode(lat, long, this.nativeGeocoderOptions)
         .then((res: NativeGeocoderResult[]) => {
-            debugger;
+            
            this._position.next(res[0]);
 
         // let addr = this.pretifyAddress(res[0]);
@@ -73,7 +73,7 @@ export class LocationService {
             return this.getPerioxi(res[0])
             .subscribe({
               next: (perioxi: string) => {
-                debugger;
+                
                 this._address.next(perioxi);
               },
               error: (error) => {
@@ -83,7 +83,7 @@ export class LocationService {
             );
         }).catch((error: any) => {
             alert('Error getting location 2'+ JSON.stringify(error));
-        // debugger;
+        // 
         });
     }
 
@@ -257,13 +257,13 @@ export class LocationService {
       return this.appHttpClient.post(environment.endpoints.listing.areas, temp) //epistrefei me to kinito tis poleis, apla den epistrefei ta swsta dedomena gia Athina
       .pipe(
         tap((cities: any) => {
-          // debugger;
+          // 
           if(cities) {
             this.storage.set('perioxesList', cities.cities);
           }
         }),
         map((cities: any) => {
-          //  debugger;
+          //  
           if(cities) { //to vazeis (false) an theleis na elenxeis ti ginetai an den vriskei perioxi
             return cities.currentCity;
           } 
@@ -272,7 +272,7 @@ export class LocationService {
           // throw ErrorCodes.NO_PLACE_FOUND;
         }),
         // catchError(err => {
-        //   debugger;
+        //   
         //   // this._address.next(err); //test an den vrethei perioxi
         //   return EMPTY;
         // }),
@@ -283,7 +283,7 @@ export class LocationService {
     
     // address
     pretifyAddress(address){
-        debugger;
+        
         let obj = [];
         let data = "";
         for (let key in address) {

@@ -12,7 +12,7 @@ const PasswordStrengthValidator = function (
   control: AbstractControl
   ): ValidationErrors | null {
 
-    debugger;
+    
   let value: string = control.value || '';
   let upperCaseStrengthValue = false;
   let lowerCaseStrengthValue = false;
@@ -159,7 +159,7 @@ export class RegisterPage implements OnInit {
         loadingel.present();
         let authObs: Observable<AuthResponseData>;
         authObs = this.authService.signup(this.credentials.value);
-        debugger;
+        
         
 
         authObs.subscribe(resData => {
@@ -167,11 +167,11 @@ export class RegisterPage implements OnInit {
           this.isLoading = false;
           loadingel.dismiss();
           console.log(this.router.routerState)
-          debugger;
+          
           this.credentials.reset();
           this.navCtrl.navigateRoot("/home");
         }, errRes => {
-          debugger;
+          
           loadingel.dismiss();
           const code = errRes.error.code;
           let message = 'Δεν μπόρεσε να γίνει η εγγραφή.';

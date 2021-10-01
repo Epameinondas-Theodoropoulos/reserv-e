@@ -65,7 +65,7 @@ export class FiltersModalPage implements OnInit {
   ngOnInit() {
     this.musics = [];
     this.sharedDataService.musicsListObs.subscribe(musicsList => {
-      // debugger;
+      // 
       if(musicsList) {
         this.musics = musicsList;
       }
@@ -79,7 +79,7 @@ export class FiltersModalPage implements OnInit {
     this.loadMusic = true;
 
     this.storage.get('storeType').then(storeType => {
-      debugger;
+      
       if(storeType) {
         this.storeType = storeType;
         if(this.storeType !== StoreTypeIdEnum.clubs) {
@@ -89,7 +89,7 @@ export class FiltersModalPage implements OnInit {
     });
     this.storage.get('filtersData')
     .then((filtersData) => {
-      debugger;
+      
       if(filtersData) {
         this.optionsFilters = filtersData.optionsFilters.filters;
         this.musicFilters = filtersData.musicFilters as MusicFilters[];

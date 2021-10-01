@@ -105,7 +105,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-        debugger;
+        
         if (!paramMap.has("storeId")) {
           this.navCtrl.navigateBack("/home/tabs/profile-tab/" + this.fromPage); //ftiaximo analoga apo pou irthe
           return;
@@ -117,7 +117,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.subs.push(this.storeStepDealsService.storeDealsSchedule.subscribe(storeDealsSchedule => {
       this.storeWithTimesSchedule = storeDealsSchedule.storeWithTimesSchedule;
       if(!this.storeWithTimesSchedule) { 
-        debugger;
+        
         const animations: NavigationOptions = {
           animation: leavingAnimation,
           queryParamsHandling: 'preserve'
@@ -156,7 +156,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         date: this.firstModal ? this.dealModal.date : this.dealInfo.date,
         quantity: deal.quantity //allagi , to thelw gia na kanw tis praxeis
       };
-      debugger;
+      
       this.firstModal = false; // it takes the modals info only one time
       this.bottlesNum = this.dealInfo.quantity;
       // this.excludeDays = storeDealsSchedule.excludeDays; //for Future Development
@@ -213,7 +213,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.menuCtrl.enable(false, 'm1');
     this.viewEnd =  addWeeks(endOfWeek(new Date(Date.now())) , 3.6);
     this.availiableTimes = true;
-    debugger;
+    
 
 
     this.loadingCtrl
@@ -224,7 +224,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
       this.storage.get('dealModal').then(dealModal => {
         if(!dealModal) {
-          debugger;
+          
           const animations: NavigationOptions = {
             animation: leavingAnimation,
             queryParamsHandling: 'preserve'
@@ -250,7 +250,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
           
         }));
-        debugger;
+        
       });
     });
    
@@ -308,12 +308,12 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   checkAvailability(from: string) {
     let reservationDate: Date = (new Date(this.dealInfo.date));
     this.subs.push(this.storeStepDealsService.fetchPeopleAvailability(this.storeId, reservationDate, this.peopleNum, this.storeType).subscribe(availability => {
-      debugger;
+      
       if(this.storeType === StoreTypeIdEnum.rakadika) {
 
         // we should refresh the day times with the new ones for the selected day schedule
         // wfind the date that is the same with the selected day now (reservationDay)
-        debugger;
+        
   
         // ---- Mporei na ginei kai sto back end auto ---- //
         const nowDate = new Date(Date.now());
@@ -334,7 +334,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           });
         }
   
-        debugger;
+        
         // ---- Mporei na ginei kai sto back end auto ---- //
   
         // if the store has available times
@@ -374,7 +374,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   }
 
   // closeOpenMonthViewDay() {
-  //   debugger;
+  //   
   //   console.log(this.dealInfo.date)
   //   this.activeDayIsOpen = false;
 
@@ -393,7 +393,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   continueStep3() {
 
 
-    debugger;
+    
     let preReservationDetails: ReservationDetails ;
 
     if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
@@ -432,7 +432,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       };
     }
 
-    debugger;
+    
 
 
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
@@ -471,7 +471,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
             text: "Ακύρωση",
             role: 'cancel',
             handler: (resp) => {
-              debugger;
+              
               // this.rakadikaTime = null;
             }
           },
@@ -590,12 +590,12 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       queryParamsHandling: 'preserve'
      };
     const url = this.router.url.replace('store-step-deals', 'store-step2')
-    debugger;
+    
     this.navCtrl.navigateBack(url, animations);
   }
 
   ngOnDestroy() {
-    debugger;
+    
     this.subs.forEach(sub => sub.unsubscribe());
   }
   

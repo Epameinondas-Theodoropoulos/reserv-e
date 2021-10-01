@@ -231,7 +231,7 @@ export class ReservationsService {
     }
 
     get reviewReservation() {
-        debugger;
+        
         // return forkJoin({
         //     reservation: this.reservationById.pipe(), //should complete to work
         //     review: this.checkExistingReview.pipe() //should complete to work example take(1), first()
@@ -381,12 +381,14 @@ export class ReservationsService {
 
                 let mappedReview: ReviewResp;
                 if(review.data[0]) {
+                    
                     mappedReview = {
                         header: {
                             comment: review.data[0].header.comment,
                             companyid: review.data[0].header.companyId,
                             createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
-                            reservationid: review.data[0].header.reservationid
+                            reservationid: review.data[0].header.reservationid,
+                            averageStars: review.data[0].header.stars
                         },
                         detail: review.data[0].detail
                     }

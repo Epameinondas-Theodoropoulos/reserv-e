@@ -12,6 +12,7 @@ export interface ReviewHeaderResp {
     reservationid: number;
     comment: string;
     createdate: Date;
+    averageStars: number;
 }
 
 export interface ReviewDetail {

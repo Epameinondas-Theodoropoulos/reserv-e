@@ -79,7 +79,7 @@ export class StorePage implements OnInit {
     this.route.queryParams.subscribe(queryParams => {
       this.fromPage = queryParams.fromPage;
     });
-    debugger;
+    
     this.route.paramMap.subscribe({
       next: (paramMap) => {
         if (!paramMap.has("storeId")) {
@@ -101,11 +101,11 @@ export class StorePage implements OnInit {
             this.isLoading = false;
             this.favouriteflag = this.storeListingDetails.isFavourite;
             this.scrolling();
-            debugger;
+            
           }
         },
         error => {
-          debugger;
+          
           console.log(error)
         })
       },
@@ -117,7 +117,7 @@ export class StorePage implements OnInit {
   }
 
   logScrollStart(event) {
-    // debugger;
+    // 
   }
 
   showTitle: boolean = false;
@@ -239,6 +239,12 @@ export class StorePage implements OnInit {
 
   goInfo() {
     console.log('Go Info')
+    let animations: NavigationOptions = {
+      relativeTo: this.route,
+      queryParamsHandling: 'preserve'
+     }
+
+     this.navCtrl.navigateForward(['info'], animations);
   }
 
   ratings() {
@@ -290,10 +296,11 @@ export class StorePage implements OnInit {
       animation: leavingAnimation,
       queryParamsHandling: 'merge',
       queryParams: {
-        fromPage: null
+        fromPage: null,
+        fromTab: null
       }
     }
-    debugger;
+    
     this.navCtrl.navigateBack(['/home/tabs/profile-tab/' + this.fromPage], animations);
 
   }

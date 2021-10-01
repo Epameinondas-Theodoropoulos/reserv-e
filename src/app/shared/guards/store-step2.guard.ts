@@ -27,7 +27,7 @@ export class StoreStep2Guard implements CanActivate {
       state: RouterStateSnapshot
     ): Observable<boolean> | Promise<boolean> | boolean
   {
-    // debugger;
+    // 
     console.log('Store Step2 Guard')
     return this.authService.userIsAuthneticated
     .pipe(

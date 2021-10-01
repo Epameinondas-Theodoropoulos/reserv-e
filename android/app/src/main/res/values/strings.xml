@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">club_e</string>
-    <string name="title_activity_main">club_e</string>
-    <string name="package_name">com.epameinondas.theodoropoulos.club_e</string>
-    <string name="custom_url_scheme">com.epameinondas.theodoropoulos.club_e</string>
+    <string name="app_name">reserv_e</string>
+    <string name="title_activity_main">reserv_e</string>
+    <string name="package_name">com.epameinondas.theodoropoulos.reserv_e</string>
+    <string name="custom_url_scheme">com.epameinondas.theodoropoulos.reserv_e</string>
 </resources>

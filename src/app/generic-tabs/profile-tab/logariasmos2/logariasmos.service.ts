@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import { ToastController } from "@ionic/angular";
 import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
@@ -14,7 +15,8 @@ export class LogariasmosService {
     constructor(
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
-        private errorService: ErrorService
+        private errorService: ErrorService,
+        private toastCtrl: ToastController
     ){}
 
     private _userProperties$ = new Subject<{ fullname: { firstname: string; lastname: string; }; email: string; }>();
@@ -72,7 +74,7 @@ export class LogariasmosService {
         )
     }
 
-    changePassword(oldPassword: string, newPassword: string): Observable<any> {
+    changePassword(confPassword: string, password: string): Observable<any> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -83,20 +85,38 @@ export class LogariasmosService {
                 }   
 
                 const request = {
-                    oldPassword,
-                    newPassword
+                    password,
+                    confPassword
                 }
 
-                // return this.appHttpClient.post(environment.endpoints.store., request);
-                // return throwError('Προβλημα με τον προηγούμενο κωδικό');
-                return of(true);
+                return this.appHttpClient.post(environment.endpoints.auth.passwordreset, request);
+                // // return throwError('Προβλημα με τον προηγούμενο κωδικό');
+                // return of(true);
+            }),
+            tap(resp => {
+                this.errorService.generalFailedAlert('Οουπς', 'Λαθος ισχύον κωδικός');
             }),
             catchError(error => {
-                debugger;
-                this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με τον προηγούμενο κωδικό');
+                
+                this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με την αλλαγή κωδικού');
                 return of(false);
             })
         )
+    }
+
+    async passwordChangeToast(success: boolean) {
+        let message: string;
+        if(success) {
+            message = `Ο κωδικός σας άλλαξε με επιτυχία`;
+        } else {
+            message = `Εισάγατε λάθος τον τρέχον κωδικό σας`;
+        }
+        const toast = await this.toastCtrl.create({
+          message: message,
+          duration: 1000,
+          position: "bottom"
+        })
+        await toast.present();
     }
 
 }

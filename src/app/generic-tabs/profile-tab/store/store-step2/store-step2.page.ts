@@ -221,13 +221,13 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
     // this.storage.get('storeDetails').then(storeDetails => {
     //   if(!storeDetails) {
-    //     debugger;
+    //     
     //     this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId);
     //     return;
     //   }
     //   this.storeDetails = storeDetails;
     //   this.schedule = storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-    //   // debugger;
+    //   // 
     //   // if(this.schedule) {
     //   //   this.titlePrice = this.schedule.price;
     //   // }
@@ -246,7 +246,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
             const animations: NavigationOptions = {
               animation: leavingAnimation
             };   
-            debugger;
+            
             this.navCtrl.navigateBack("/home/tabs/profile-tab/"  + this.fromPage, animations);
             return;
           }
@@ -254,7 +254,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
         this.storeId = paramMap.get("storeId");
         this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
           if(!store) {
-            debugger;
+            
             this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage +'/store/'+ this.storeId);
             // this.isLoading = false;
             this.loadingCtrl.dismiss();
@@ -292,7 +292,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    debugger;
+    
   }
 
   ionViewDidEnter() {
@@ -559,7 +559,7 @@ getDiscounts() {
         //   const { title, color } = event;
           
         //   rule.all().forEach((date) => {
-        //     debugger;
+        //     
         //     this.calendarEvents.push({
         //       title,
         //       color,
@@ -876,14 +876,14 @@ getDiscounts() {
 
       const lastIndexOfSlash:number = this.fromPage.lastIndexOf('/');
       const reviewId:number = Number(this.fromPage.substr(lastIndexOfSlash+1));
-      debugger;
+      
       this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', 'reviews', 'review-detail', reviewId], animations);
     } else {
       const animations: NavigationOptions = { 
         animation: leavingAnimation,
         queryParamsHandling: 'preserve'
       }
-      debugger;
+      
       this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', this.fromPage, 'store', this.storeWithTimes.id], animations);
     }
 

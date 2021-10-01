@@ -50,7 +50,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.days = this.storesService.days;
 
     this.activatedRoute.queryParams.subscribe(queryParams => {
-      debugger;
+      
       if(!queryParams.selectedSegment) {
         const animations: NavigationOptions = { 
           animation: leavingAnimation
@@ -78,9 +78,9 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.subs.push(
       this.reservationsService.reviewReservation
       .subscribe((reviewReservation) => {
-        debugger;
         if(reviewReservation[1]) {
           this.review = reviewReservation[1];
+          
           this.existing = true;
         }
         
@@ -98,9 +98,6 @@ export class ReservationPage implements OnInit, OnDestroy {
           }
           this.isLoading = false;
         }
-
-        debugger;
-        
         this.loadingCtrl.dismiss();
       })
     );
@@ -148,7 +145,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     // kai gia na fainetai epilegmen i imerominia
     let newWishDate = new Date(this.reservation.wishDate)
     newWishDate.setMonth(9, 22);
-    debugger;
+    
     const reservationInfo = {
       // reservationId: this.reservation.id,
       reservationDealId: this.reservation.dealId,
@@ -193,7 +190,7 @@ export class ReservationPage implements OnInit, OnDestroy {
   }
 
   goRatings() {
-    debugger;
+    
     // mono otan exoyn perasei 6 ores apo thn wra kratisis
     if(this.timeDiff > 6) {
       this.storage.set('reviewed-store-details',
@@ -221,6 +218,12 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab'], animations);
   }
 
+  /**
+   * Giati stis 9 i wra na ginetai disable to cancel ? Giati exoume pei oti to magazi thelei na einai se kapoion vathmo exasfalismeno 
+   * kai o xristis tha exei thn pini pou an den emfanistei kapoies fores tha mplokaretai apo thn efarmogi. Efoson tha tou kataxwroume kai 
+   * to kinito o xristis tha prepei na valei allo kinhto gia na kanei kratisi kai allo email ( too much time gia na to kanei )
+   * 
+   */
   disableCancel() {
     if(this.reservation) {
       const currentDate = new Date(Date.now());
@@ -231,13 +234,13 @@ export class ReservationPage implements OnInit, OnDestroy {
       // currentDate.setMinutes(31);
       // currentDate.setSeconds(0);
       let endDate = new Date(this.wishDate.getTime());
-      // debugger;
+      // 
       
       // prepei na ta parw apo kapoio config pou tha exei to back end
       endDate.setHours(21,0,0);
   
       let check = currentDate > endDate;
-      // debugger;
+      // 
       return check;
     }
 

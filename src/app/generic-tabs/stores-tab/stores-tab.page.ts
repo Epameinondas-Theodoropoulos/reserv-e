@@ -232,11 +232,11 @@ export class StoresTabPage implements OnInit {
 
     this.storage.get('storeType').then((storeType) => {
       return this.storeType = storeType;
-    }).then((type) => {
+    }).then((storeType) => {
 
       // Isws axizei na ta valw se forkJoin opws to exw kai allou me to combineLatest sto reservations.service.ts
 
-      this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, type).subscribe(resp => {
+      this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, storeType).subscribe(resp => {
        
         console.log('fetchListingStores called');
       });

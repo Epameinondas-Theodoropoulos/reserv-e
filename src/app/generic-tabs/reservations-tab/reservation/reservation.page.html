@@ -152,7 +152,7 @@
             </ion-label>
             <!-- <ion-text slot="start" class="date-2">{{review.header.createdate | date: 'd/M/yy':'el'}}</ion-text> -->
             <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
-            <ion-text class="text-rating" slot="end" ><b class="ratingColor">{{review.detail | starsAverage | number:'1.1-1'}}</b></ion-text>
+            <ion-text class="text-rating" slot="end" ><b class="ratingColor">{{review.header.averageStars | number:'1.1-1'}}</b></ion-text>
           </ion-item>
 
           <ion-item class="comment-item">

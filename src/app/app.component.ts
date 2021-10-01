@@ -80,7 +80,7 @@ export class AppComponent implements OnInit, OnDestroy {
          const options: NavigationOptions = {
           replaceUrl: true
         }
-        debugger;
+        
          this.navCtrl.navigateRoot('auth', options);
       }
       this.previousAuthState = isAuth;
@@ -116,17 +116,17 @@ export class AppComponent implements OnInit, OnDestroy {
         this.openNativeSettings.open('wifi')
         .then(wifiOpen => {
           console.log('WifiOpened: ', wifiOpen)
-          // debugger;
+          // 
         })
         .catch(wifiError => {
           console.log('Wifierror: ', wifiError)
-          // debugger;
+          // 
         })
       }
 
       
       this.connectionService.connectivityObs.subscribe(connectivity => {
-        debugger;
+        
         this.connectivity = connectivity;
         if(!connectivity) {
           this.errorService.presentFailedAlert('Οουπς','Χάθηκε η σύνδεση με το Διαδύκτιο');
@@ -141,10 +141,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.locationService.getPerioxi()
       .subscribe({
         next: (resp) => { 
-          // debugger; 
+          //  
           console.log(resp)},
         error: (resp) => {
-          debugger;
+          
         }
       });
       this.storage.set('perioxesList', this.locationService.perioxes.perioxes); //prosorino

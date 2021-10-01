@@ -31,7 +31,7 @@ export class ConnectivityGuard implements CanActivate {
         state: RouterStateSnapshot
     ): Observable<boolean> | Promise<boolean> | boolean
   {
-    debugger;
+    
     return this.connectionService.isConnected();
 
   }

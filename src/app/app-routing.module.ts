@@ -15,21 +15,25 @@ const routes: Routes = [
     runGuardsAndResolvers: 'always'
     //canActivate: [] // mporei na fortwsei to module.
   },
-  // {
-  //   path: 'listing',
-  //   loadChildren: () => import('./listing/listing.module').then( m => m.ListingPageModule),
-  //   canLoad: [AuthGuardOld],
-  //   // canActivate: [ConnectivityGuard], //vgazei panta false ston ypologisti giati den leitoyrgei to cordova plugin /***Desktop***/
-  //   runGuardsAndResolvers: 'always'
-  // },
-
-
+  {
+    path: 'privacy',
+    loadChildren: () => import('./side-menu/privacy/privacy.module').then( m => m.PrivacyPageModule)
+  },
+  {
+    path: 'about',
+    loadChildren: () => import('./side-menu/about/about.module').then( m => m.AboutPageModule)
+  },
+  {
+    path: 'communication',
+    loadChildren: () => import('./side-menu/communication/communication.module').then( m => m.CommunicationPageModule)
+  },
+  {
+    path: 'error-report',
+    loadChildren: () => import('./side-menu/error-report/error-report.module').then( m => m.ErrorReportPageModule)
+  },
 
   // {path: '404', component: NotFoundComponent},
   {path: '**', redirectTo: 'home'},
-
-
-
 
 
 

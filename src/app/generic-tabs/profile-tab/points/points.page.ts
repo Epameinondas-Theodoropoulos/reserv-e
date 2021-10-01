@@ -105,11 +105,13 @@ export class PointsPage implements OnInit, OnDestroy {
   goToStore(reservation: any) {
     
     this.fromPage = 'points';
+    this.fromTab = 'profile-tab';
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       relativeTo: this.route,
       queryParams: {
-        fromPage: this.fromPage
+        fromPage: this.fromPage,
+        fromTab: this.fromTab
       }
     };
 
@@ -144,7 +146,7 @@ export class PointsPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    debugger;
+    
     this.subs.forEach(sub => sub.unsubscribe());
   }
 

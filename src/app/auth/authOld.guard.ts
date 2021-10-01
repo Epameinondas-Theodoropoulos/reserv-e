@@ -42,7 +42,7 @@ export class AuthGuardOld implements CanLoad {
 
     return this.storage.get('auth-page').then(login => {
       let obs: Observable<boolean>;
-      // debugger;
+      // 
       //When you click 'Παραλειψη' and you want to go on without logged in. It always return true to let you go to the page
       if(login) {
         obs = this.authService.autoLogin('AuthGuard');
@@ -78,7 +78,7 @@ export class AuthGuardOld implements CanLoad {
           })
         ),
         catchError(err => {
-          debugger;
+          
           return EMPTY;
         })
       }

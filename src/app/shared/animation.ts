@@ -165,7 +165,7 @@ export  const enterAnimation2 = (baseEl: HTMLElement, opts?: any): Animation => 
 
 // animation gia kwdika mesa se synartisi. to arrwo_down itan ena #id sto html kai to arrow_forwrad
       // if(arrow_down && this.perioxes[index].open) {
-    //   debugger;
+    //   
     //   let anA = this.animationCtrl.create()
     //   .addElement(arrow_down.el)
     //   .keyframes([
@@ -178,7 +178,7 @@ export  const enterAnimation2 = (baseEl: HTMLElement, opts?: any): Animation => 
     //   .play();
     //   this.firstTime = false;
     // } else if(arrow_forward && !this.perioxes[index].open ){
-    //   debugger;
+    //   
     //   let anA = this.animationCtrl.create()
     //   .addElement(arrow_forward.el)
     //   .keyframes([
@@ -195,7 +195,7 @@ export  const enterAnimation2 = (baseEl: HTMLElement, opts?: any): Animation => 
     //aniamation me tropo javascript
     // douleuei kai auto
     // let animation = (baseEl: HTMLElement, opts?: any): Animation => {
-    //   debugger;
+    //   
     //     const wrapperAnimation = createAnimation()
     //       .addElement(baseEl)
     //     .keyframes([

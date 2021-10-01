@@ -11,7 +11,11 @@ const routes: Routes = [
   {
     path: '',
     component: NotificationsTabPage
-  }
+  },
+  {
+    path: 'settings',
+    loadChildren: () => import('./settings/settings.module').then( m => m.SettingsPageModule)
+  },
 ];
 
 @NgModule({

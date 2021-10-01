@@ -61,13 +61,13 @@ export class RestInterceptor implements HttpInterceptor {
           )
         }),
         catchError( err => {
-          // debugger;
+          // 
           console.log('error: ', err)
           // this.errorService.presentFailedAlert('Οουπς',err.message)//err.error['msg']
           return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
         }),
         finalize(() => {
-          // debugger;
+          // 
           // this.loadingCtrl.getTop().then(hasLoading => {
           //   if(hasLoading) {
           //     this.loadingCtrl.dismiss();

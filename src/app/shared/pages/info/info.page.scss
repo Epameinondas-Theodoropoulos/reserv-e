@@ -1,0 +1,21 @@
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+.informations {
+
+    ion-item {
+        font-size: 1em;
+        --padding-start: 0;  //gia android
+        --inner-padding-end: 0; //gia ios
+    }
+    
+    
+    .item-label {
+        // --border-width: 2px;
+        // --border-color: #aa93c1;
+    }
+    
+
+}

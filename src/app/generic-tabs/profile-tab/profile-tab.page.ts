@@ -112,7 +112,7 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     .then(loadingel => {
       loadingel.present();
         this.authServiceOld.logout().subscribe(resp => {
-          debugger;
+          
           loadingel.dismiss();
         })
     })

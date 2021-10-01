@@ -27,26 +27,30 @@
   
     </ion-list>
   </div>
-  <div id="all" #all *ngIf="searchValue && !loading && allStores.length === 0">
-    <ion-list>
-      <ion-list-header>
-        <ion-label><b>Προτάσεις</b></ion-label>
-      </ion-list-header>
 
-      <ion-item button (click)="goToStore(store)" *ngFor="let store of protaseis; let i = index">
-        <ion-thumbnail>
-          <img  [src]="getIcon(store.attachmentId)">
-        </ion-thumbnail>
-        <ion-label>{{store.name}}</ion-label>
-      </ion-item>
+  <ng-template #all>
+    <div *ngIf="searchValue && !loading && allStores.length === 0">
+      <ion-list>
+        <ion-list-header>
+          <ion-label><b>Προτάσεις</b></ion-label>
+        </ion-list-header>
+  
+        <ion-item button (click)="goToStore(store)" *ngFor="let store of protaseis; let i = index">
+          <ion-thumbnail>
+            <img  [src]="getIcon(store.attachmentId)">
+          </ion-thumbnail>
+          <ion-label>{{store.name}}</ion-label>
+        </ion-item>
+  
+        <ion-item button (click)="searchAll()">
+          <ion-icon slot="start" name="search-outline"></ion-icon>
+          <ion-label><b>Αναζητηση για: {{searchValue}}</b></ion-label>
+        </ion-item>
+  
+      </ion-list>
+    </div>
+  </ng-template>
 
-      <ion-item button (click)="searchAll()">
-        <ion-icon slot="start" name="search-outline"></ion-icon>
-        <ion-label><b>Αναζητηση για: {{searchValue}}</b></ion-label>
-      </ion-item>
-
-    </ion-list>
-  </div>
 
   <div *ngIf="allStores.length > 0">
     <app-stores [storeLoading]="loading" [ListingStores]="allStores"  [filteredFlag]="filteredFlag" ></app-stores>

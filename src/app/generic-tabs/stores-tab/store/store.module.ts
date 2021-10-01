@@ -9,6 +9,7 @@ import { StorePageRoutingModule } from './store-routing.module';
 import { StorePage } from './store.page';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { DealModalPage } from '../../../shared/pages/deal-modal/deal-modal.page';
+import { InfoPageModule } from 'src/app/shared/pages/info/info.module';
 
 @NgModule({
   imports: [
@@ -17,7 +18,7 @@ import { DealModalPage } from '../../../shared/pages/deal-modal/deal-modal.page'
     IonicModule,
     StorePageRoutingModule,
     SharedModule,
-    
+    InfoPageModule
   ],
   declarations: [StorePage],
   entryComponents: [DealModalPage],

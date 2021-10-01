@@ -29,7 +29,7 @@ import { StoreStep3Service } from '../../../../shared/services/store-step3.servi
 //     } else {
 //       return null;
 //     }
-//     debugger;
+//     
 //     return {
 //       errorLength
 //     }
@@ -86,7 +86,7 @@ export class StoreStep3Page implements OnInit {
         this.loadingCtrl
         .create({ keyboardClose: true })
         .then(loadingel => {
-          debugger;
+          
           loadingel.present();
           if (!paramMap.has("storeId")) {
             const animations: NavigationOptions = { 
@@ -138,7 +138,7 @@ export class StoreStep3Page implements OnInit {
                 return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
               }),
               switchMap(points => {
-                debugger;
+                
                 if(points) {
                   this.points = points;
                 }
@@ -152,7 +152,7 @@ export class StoreStep3Page implements OnInit {
                 return this.storeStep3Service.getDetails(this.preReservationDetails.id);
               })
             ).subscribe(details => {
-              debugger;
+              
               this.details = details;
               this.isLoading = false;
               this.openDetails = false;
@@ -193,7 +193,7 @@ export class StoreStep3Page implements OnInit {
               let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
               wishdate.setHours( parseInt(this.preReservationDetails.rakadikaTime.hours),  parseInt(this.preReservationDetails.rakadikaTime.minutes));
               this.reservationForm.patchValue({wishdate: wishdate}); 
-              debugger;
+              
             }
             
           });
@@ -279,7 +279,7 @@ export class StoreStep3Page implements OnInit {
       comment: formValue.comment,
       dealId: formValue.dealInfo ? formValue.dealInfo.id : null
     }
-    debugger;
+    
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       queryParamsHandling: 'merge',

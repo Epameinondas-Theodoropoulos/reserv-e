@@ -51,7 +51,7 @@ export class ReviewDetailPage implements OnInit {
   ngOnInit() {
     this.loading = true;
     this.route.paramMap.subscribe(paramMap => {
-      debugger;
+      
       if(!paramMap.has('id')) {
         this.navCtrl.navigateBack('/home/tabs/profile-tab/reviews');
       }
@@ -118,7 +118,7 @@ export class ReviewDetailPage implements OnInit {
   }
 
   ngOnDestroy() {
-    debugger;
+    
     this.subs.forEach(sub => sub.unsubscribe());
   }
 

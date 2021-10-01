@@ -1,6 +1,6 @@
 {
-  "appId": "com.epameinondas.theodoropoulos.club_e",
-  "appName": "club_e",
+  "appId": "com.epameinondas.theodoropoulos.reserv_e",
+  "appName": "reserv_e",
   "bundledWebRuntime": false,
   "npmClient": "npm",
   "webDir": "www",

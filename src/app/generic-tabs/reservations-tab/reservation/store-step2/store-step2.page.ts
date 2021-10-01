@@ -218,7 +218,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
           }
                   
           if (!paramMap.has("storeId")) {
-            debugger;
+            
             const animations: NavigationOptions = {
               animation: leavingAnimation,
              };
@@ -280,7 +280,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
         
         this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
           if(!store) {
-            debugger;
+            
             this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId);
             // this.isLoading = false;
             this.loadingCtrl.dismiss();
@@ -290,7 +290,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
           this.storeType = this.storeWithTimes.storeType;
           this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentReservedDay.getDay());
           if(this.storeWithTimesSchedule) {
-            // debugger;
+            // 
             this.titlePrice = this.storeWithTimesSchedule.price;
           }
           this.isLoading = false;
@@ -303,7 +303,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    debugger;
+    
   }
 
 
@@ -324,7 +324,7 @@ async showPicker() {
           text: "Ακύρωση",
           role: 'cancel',
           handler: (resp) => {
-            debugger;
+            
             // this.rakadikaTime = null;
           }
         },
@@ -368,11 +368,11 @@ async showPicker() {
   
       const columns = this.getPickerColumns(false);
       picker.columns = columns;
-      debugger;
+      
     })
     picker.present();
     // picker.dismiss().then(resp => {
-    //   debugger;
+    //   
     // })
   }
 
@@ -478,7 +478,7 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
 
       this.storeWithTimes.weeklySchedule.forEach((schedule: ListingSchedule) => {
         let scheduleDay = this.days.find(day => day.id === schedule.day);
-        // debugger;
+        // 
         /**
          * Search for deals and show them with green circle
          */
@@ -574,7 +574,7 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
     renderEvent.body.forEach((day) => {
       day.date.setHours(6); //mou to gyrizei to back-end me autin tin wra kai to ebala kai egw
       if (!this.plus_minus_clicked) {
-        debugger;
+        
         const dayOfMonth = day.date.getDay();
         const openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
         const dateFrom: Date = new Date(Date.now());
@@ -594,7 +594,7 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
           ) {
             this.previousReservationDay = day;
             this.reservationDay = day;
-            debugger;
+            
             day.cssClass = 'monthTest3';
             this.chechAvailability('selected-edit');
           }
@@ -608,7 +608,7 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
           this.monthViewDays.push(day);
         }
       } else {
-        debugger;
+        
         // this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
         //   loadingEl.present();
 
@@ -744,9 +744,9 @@ chechAvailability(from: string) {
     if(this.previousReservationDay && this.previousReservationDay.date.getTime() !== this.reservationDay.date.getTime()) {
       const index = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.previousReservationDay.date.getTime());
       this.monthViewDays[index].cssClass = undefined;
-      debugger;
+      
     }
-    debugger;
+    
     this.previousReservationDay = this.reservationDay;
 
     if(this.reservationDay) {
@@ -840,13 +840,13 @@ chechAvailability(from: string) {
       this.reservationDay = selected.day;
       
       if(this.previousReservationDay) {
-        debugger;
+        
         this.previousReservationDay.cssClass = undefined;
       }
       // set the target's day border and background because is selected
       this.reservationDay.cssClass = 'monthTest3';
       // this.previousReservationDay = this.reservationDay;
-      debugger;
+      
 
       //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma 
       this.storeWithTimesSchedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
@@ -890,7 +890,7 @@ chechAvailability(from: string) {
       const eventDay = event.start.getDay();
       const schedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
       const findDay = this.days.find(day => day.id === eventDay);
-      debugger;
+      
       this.modalCtrl.create({
         component: DealModalPage,
         componentProps: {
@@ -981,7 +981,7 @@ chechAvailability(from: string) {
   }
 
   back() {
-    debugger;
+    
     const animations: NavigationOptions = { 
       animation: leavingAnimation,
       queryParamsHandling: 'preserve'

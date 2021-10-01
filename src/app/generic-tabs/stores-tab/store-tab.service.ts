@@ -660,9 +660,9 @@ export class StoreTabService {
         // .pipe(
         //     take(1),
         //     switchMap((userId: number) => {
-        //         // debugger;
+        //         // 
         //         if(!userId) {
-        //             // debugger;
+        //             // 
         //             return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
         //         }   
         //         return this.appHttpClient.get(environment.endpoints.listing.storeListing + '/' + storeId);
@@ -670,7 +670,7 @@ export class StoreTabService {
         //     map((store: any) => {
         //         console.log(store)
         //             // den epistrefei swsta ta deals
-        //         debugger;
+        //         
         //         let storeDetails: ListingStore = store;
         //         return storeDetails;
         //     })
@@ -679,7 +679,7 @@ export class StoreTabService {
         return of(store).pipe(
             delay(500),
             map(store => {
-                // debugger;
+                // 
                 let storeDetails: ListingStore = store;
                 return storeDetails;
             })
@@ -696,12 +696,12 @@ export class StoreTabService {
             musicIds: musicIds,
             sortBy: sortBy
         }
-        debugger;
+        
 
         // return this.appHttpClient.post<ListingStores[]>(environment.endpoints.listing.filtersStoreListing, request)
         // .pipe (
         //     tap(stores =>{
-        //         debugger;
+        //         
         //         this._filteredListingStores.next(stores)
         //     })
         // );
@@ -761,7 +761,7 @@ export class StoreTabService {
     //     .pipe(
     //         take(1),
     //         switchMap((userId: number) => {
-    //             debugger;
+    //             
     //             if(!userId) {
     //                 return throwError(ErrorCodes.UNAUTHORIZED_USER);
     //             }   

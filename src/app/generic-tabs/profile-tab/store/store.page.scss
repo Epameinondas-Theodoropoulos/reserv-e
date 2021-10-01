@@ -92,11 +92,12 @@ ion-thumbnail {
     --border-radius: 50%;
 }
 
-ion-list {
-    padding-left: 14px;
-    padding-right: 14px;
-
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
 }
+
+
 .informations {
     // padding-left: 14px;
     // padding-right: 14px;

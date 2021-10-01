@@ -216,13 +216,13 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
     // this.storage.get('storeDetails').then(storeDetails => {
     //   if(!storeDetails) {
-    //     debugger;
+    //     
     //     this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId);
     //     return;
     //   }
     //   this.storeDetails = storeDetails;
     //   this.schedule = storeDetails.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-    //   // debugger;
+    //   // 
     //   // if(this.schedule) {
     //   //   this.titlePrice = this.schedule.price;
     //   // }
@@ -285,7 +285,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    debugger;
+    
   }
 
   ionViewDidEnter() {
@@ -554,7 +554,7 @@ getDiscounts() {
         //   const { title, color } = event;
           
         //   rule.all().forEach((date) => {
-        //     debugger;
+        //     
         //     this.calendarEvents.push({
         //       title,
         //       color,

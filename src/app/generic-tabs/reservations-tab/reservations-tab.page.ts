@@ -70,7 +70,7 @@ export class ReservationsTabPage implements OnInit {
         this.loadingCtrl.dismiss();
       },
       error => {
-        debugger;
+        
       })
 
     })

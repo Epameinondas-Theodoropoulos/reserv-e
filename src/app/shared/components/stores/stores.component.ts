@@ -78,7 +78,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
     let animations: NavigationOptions;
 
     if(this.fromTab) {
-      debugger;
+      
       animations = { 
         queryParams: {
           fromTab: this.fromTab,
@@ -94,7 +94,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
         relativeTo: this.route,
       }
     }
-    debugger;
+    
     this.navCtrl.navigateForward(['../store', store.id], animations); 
   }
 

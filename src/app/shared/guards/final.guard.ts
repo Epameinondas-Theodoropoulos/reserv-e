@@ -27,7 +27,7 @@ export class FinalGuard implements CanActivate {
       state: RouterStateSnapshot
     ): Observable<boolean> | Promise<boolean> | boolean
   {
-    debugger;
+    
     console.log('Final Guard')
     let storagePromise = this.storage.get('preReservationDetails').then(preReservationDetails => {
         if(!preReservationDetails) {
@@ -36,7 +36,7 @@ export class FinalGuard implements CanActivate {
         }
         return true;
     });
-    debugger;
+    
     return storagePromise;
   }
 

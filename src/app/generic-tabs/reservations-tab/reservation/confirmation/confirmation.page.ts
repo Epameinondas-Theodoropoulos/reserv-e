@@ -61,12 +61,12 @@ export class ConfirmationPage implements OnInit {
             }
             const url = this.router.url.replace('confirmation', 'final');
 
-            debugger;
+            
             // this.navCtrl.navigateRoot(['/home/tabs/reservations-tab/reservation/', this.reservationId, '/editStore/', this.storeId, 'final'], options);
             this.navCtrl.navigateRoot(url, options);
         },
         error => {
-          debugger;
+          
           if(error === ErrorCodes.UNAUTHORIZED_USER) {
             this.storage.set('redirection', {
               page: 'store-step3',
@@ -82,7 +82,7 @@ export class ConfirmationPage implements OnInit {
           }
         })
       } else {
-        debugger;
+        
         this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'));
       }
     });

@@ -51,10 +51,10 @@ export class StoreStep2Service {
             // take(1),
             map((availabilityDays: any) => {
                  //: {availability: boolean, date: string}[]
-                // debugger;
+                // 
                 let mapAvailabilityDays = [];
                 if(storeType === StoreTypeIdEnum.rakadika) {
-                    debugger;
+                    
                     availabilityDays.forEach((day, index) => {
                         const dayAvailability = this.getUtcOffset(new Date(day.date));
                         day.date = dayAvailability;
@@ -132,5 +132,5 @@ export class StoreStep2Service {
           duration: 1000
         })
         await toast.present();
-      }
+    }
 }

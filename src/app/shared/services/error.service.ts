@@ -20,7 +20,7 @@ export class ErrorService {
             {
               text: 'OK',
               handler: () => {
-                debugger;
+                
                 // const previous: string = this.router.url.replace('final', 'store-step3')
                 // this.navCtrl.navigateBack(previous);
                 if(!this.router.url.includes('auth') && !this.router.url.includes('home-choices')) {
@@ -47,7 +47,7 @@ export class ErrorService {
             {
               text: 'OK',
               handler: () => {
-                debugger;
+                
 
               }
             }

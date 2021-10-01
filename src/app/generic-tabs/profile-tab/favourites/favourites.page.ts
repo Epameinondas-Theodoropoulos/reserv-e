@@ -36,7 +36,7 @@ export class FavouritesPage implements OnInit, OnDestroy {
         this.listingStores = listingStores;
         this.storeLoading = false;
         this.loadingCtrl.dismiss();
-        debugger;
+        
       }));
     })
 

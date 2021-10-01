@@ -12,6 +12,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DetailsModalPageModule } from './pages/details/details-modal.module';
 import { PassowordStrengthBarComponent } from './components/password-strength-bar/password-strength-bar.component';
 import { StarsAveragePipe } from './pipes/stars-average.pipe';
+import { InfoPageModule } from './pages/info/info.module';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,8 @@ import { StarsAveragePipe } from './pipes/stars-average.pipe';
     ModalCitiesPageModule,
     DealModalPageModule,
     FontAwesomeModule,
-    DetailsModalPageModule
+    DetailsModalPageModule,
+    // InfoPageModule
   ],
   exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe],
   providers: []

@@ -2,7 +2,7 @@
   <ion-toolbar>
     <ion-title>Η Αξιολόγηση σου</ion-title>
     <ion-buttons  slot="start" mode="md">
-      <ion-back-button [defaultHref]="'/'+ baseUrl + '/tabs/reservations-tab'" mode="md" (click)="back()" ></ion-back-button>
+      <ion-back-button [defaultHref]="'home/tabs/reservations-tab/reservation/' + reservationId" mode="md" (click)="back()" ></ion-back-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>

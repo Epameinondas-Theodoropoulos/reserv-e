@@ -77,7 +77,7 @@ export class PassowordStrengthBarComponent implements OnInit {
             variationCount += (variations[check]) ? 1 : 0;  
           }  
           score += (variationCount - 1) * 10;  
-          // debugger;
+          // 
 
         }
         return Math.trunc(score);  

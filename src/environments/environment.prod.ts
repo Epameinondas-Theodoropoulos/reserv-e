@@ -4,7 +4,10 @@ export const environment = {
   endpoints: {
     auth: {
       	login: 'user/login',
-        register: 'user/register'
+        logout: 'user/logout',
+        register: 'user/register',
+        autologin: 'user/autologin',
+        passwordreset: 'passwordreset/changepassword'
     },
     shared: {
       position: 'position',
@@ -14,7 +17,7 @@ export const environment = {
       storeListing: 'listing',
       attachment: 'attachment',
       recentReservations: 'listing/reservation/recent',
-      filteresStoreListing: 'filteredListing',
+      filtersStoreListing: 'filteredListing',
       musics: 'appmusiccategory/list/active',
       areas: 'Listing/area/deep'
     },
@@ -22,6 +25,18 @@ export const environment = {
       searchWithLetters: 'searchWithLetters',
       searchAllStores: 'searchAllStores',
       searchresults: 'searchresults'
+    },
+    store: {
+      favourite: 'favourite',
+      reservation: 'reservation',
+      Reservation: 'Reservation',
+      cancelReservation: 'reservation/cancelled',
+      pointsConfiguration: 'pointsConfiguration',
+      existingReview: 'userreview/advanced/dto',
+      userreview: 'Userreview',
+      appreviewtype: 'appreviewtype',
+      availability: 'company/availability',
+      availabilityAll: 'company/availability/all'
     }
   }
 };

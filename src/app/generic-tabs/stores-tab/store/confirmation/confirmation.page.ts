@@ -40,7 +40,7 @@ export class ConfirmationPage implements OnInit {
         this.reservation = currentNavigation.extras.state.reservation;
         this.confirmationService.sendReservation(this.reservation).subscribe(success => {
 
-            debugger;
+            
             let ok = success;
             this.isLoading = false;
             const options: NavigationOptions = {
@@ -50,7 +50,7 @@ export class ConfirmationPage implements OnInit {
             this.navCtrl.navigateRoot(url, options);
         },
         error => {
-          debugger;
+          
           if(error === ErrorCodes.UNAUTHORIZED_USER) {
             this.storage.set('redirection', {
               page: 'store-step3',

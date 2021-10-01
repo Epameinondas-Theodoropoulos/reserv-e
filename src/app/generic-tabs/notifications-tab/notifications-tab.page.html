@@ -14,4 +14,12 @@
 
 <ion-content>
 
+  <div *ngIf="!loading">
+    <ion-virtual-scroll [items]="notifications" >
+      <div *virtualItem="let notification;">
+
+      </div>
+    </ion-virtual-scroll>
+  </div>
+
 </ion-content>

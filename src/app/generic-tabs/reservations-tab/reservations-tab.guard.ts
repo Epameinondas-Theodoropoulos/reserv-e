@@ -43,7 +43,7 @@ export class ReservationsTabGuard implements CanActivate {
       }),
       tap(isAuthneticated => {
         if(!isAuthneticated) {
-          debugger;
+          
           const options: NavigationOptions = {
             replaceUrl: true
           }
