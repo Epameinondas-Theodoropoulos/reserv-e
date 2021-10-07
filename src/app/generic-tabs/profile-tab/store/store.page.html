@@ -2,7 +2,7 @@
 <ion-header id="header" #header  mode="md" >
   <ion-toolbar  #toolbar id="toolbar" class="toolbar-background" >
     <ion-buttons #ionBackButton slot="start" mode="md">
-			<ion-back-button defaultHref="/home/tabs/profile-tab" [routerAnimation]="leavingAnimations" mode="md" (click)="onBack()"></ion-back-button>
+			<ion-back-button defaultHref="/home/tabs/profile-tab" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
     <ion-title #headerTitle id="headerTitle" *ngIf="showTitle && !isLoading" slot="start" >
       {{storeListingDetails.name}}

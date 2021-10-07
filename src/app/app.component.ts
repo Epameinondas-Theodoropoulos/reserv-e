@@ -115,11 +115,11 @@ export class AppComponent implements OnInit, OnDestroy {
       if(!this.connectionService.isConnected()) {
         this.openNativeSettings.open('wifi')
         .then(wifiOpen => {
-          console.log('WifiOpened: ', wifiOpen)
+          console.log('Wifi Opened: ', wifiOpen)
           // 
         })
         .catch(wifiError => {
-          console.log('Wifierror: ', wifiError)
+          console.log('Wifi Error: ', wifiError)
           // 
         })
       }

@@ -25,6 +25,7 @@ import { RestInterceptor } from './auth/rest.interceptor';
 import { Network } from '@ionic-native/network/ngx';
 import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { OpenNativeSettings } from '@ionic-native/open-native-settings/ngx';
+import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
 
 registerLocaleData(localeEl, 'el')
 @NgModule({
@@ -48,7 +49,8 @@ registerLocaleData(localeEl, 'el')
     ],
     Network,
     Keyboard,
-    OpenNativeSettings
+    OpenNativeSettings,
+    LaunchNavigator
     
   ],
   bootstrap: [AppComponent]

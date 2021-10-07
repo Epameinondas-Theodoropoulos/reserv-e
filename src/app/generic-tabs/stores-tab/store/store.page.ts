@@ -77,7 +77,7 @@ export class StorePage implements OnInit {
 
     
     this.route.queryParams.subscribe(queryParams => {
-      this.fromTab = queryParams.fromTab
+      this.fromTab = queryParams.fromTab;
       this.fromPage = queryParams.fromPage;
     });
 
@@ -285,12 +285,16 @@ export class StorePage implements OnInit {
     return this.findDay;
   }
 
-  
   back() {
     let animations: NavigationOptions;
     this.storage.remove('tabBarHeight');
     animations = { 
-      animation: leavingAnimation
+      animation: leavingAnimation,
+      queryParamsHandling: 'merge',
+      queryParams: {
+        fromPage: null,
+        fromTab: null
+      }
     }
     this.navCtrl.navigateBack(['/home/tabs/stores-tab'], animations);
 

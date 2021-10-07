@@ -1,6 +1,7 @@
 import { LastReservation } from "./LastReservation.model";
 import { ListingAddress } from "./ListingAddress.model";
 import { ListingSchedule } from "./ListingSchedule.model";
+import { ReviewDetail } from "./Review.model";
 
 export interface ListingStore {
     id: number;
@@ -15,4 +16,5 @@ export interface ListingStore {
     weeklySchedule: ListingSchedule[];
     address: ListingAddress;
     participationPoints?: boolean;
+    reviewsDetail: ReviewDetail[]
 }

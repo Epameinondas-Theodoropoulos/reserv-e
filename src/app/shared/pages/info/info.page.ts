@@ -1,31 +1,82 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MenuController, NavController } from '@ionic/angular';
+import { LoadingController, MenuController, NavController, Platform } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { leavingAnimation } from '../../animation';
 import { InfoServiceService } from '../../services/info-service.service';
 
+import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { NativeGeocoder, NativeGeocoderOptions, NativeGeocoderResult } from '@ionic-native/native-geocoder/ngx';
+import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
+import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
+import { DetailType, StarsClassificationEnum, StoreTypeIdEnum } from '../../models/enums.model';
+import { ListingStore } from '../../models/ListingStore.model';
+import { Days, StoresService } from '../../services/stores.service';
+import { Subscription } from 'rxjs';
+import { ReviewResp } from '../../models/Review.model';
+import { ClassificationStars } from '../../models/Classification.model';
+
+
+
+
+declare var google;
 @Component({
   selector: 'app-info',
   templateUrl: './info.page.html',
   styleUrls: ['./info.page.scss'],
 })
-export class InfoPage implements OnInit {
+export class InfoPage implements OnInit, OnDestroy {
 
   selectedSegment: string = 'informations';
   storeId: number;
   fromPage: string;
   fromTab: string;
+  storeType: StoreTypeIdEnum;
+  store: ListingStore;
+  isLoading: boolean;
+  isLoadingReviews: boolean;
+  days: Days[];
+  infoWindow: any;
+  reviews: ReviewResp[] = [];
+  subs: Subscription[] = [];
+  classificationValue: ClassificationStars;
+
+
+  classificationValues: ClassificationStars[] = [
+    {value: StarsClassificationEnum.default , label: 'Προκαθορισμένο'},
+    {value: StarsClassificationEnum.MoreStars , label: 'Περισσότερα αστέρια'},
+    {value: StarsClassificationEnum.LessStars, label: 'Λιγότερα αστέρια'},
+  ]
+
+
+  @ViewChild('map') mapElement: ElementRef;
+  map: any;
+  address: string;
+  latitude: number;
+  longitude: number;
+  detailType: any;
+  onlyWithComments: boolean;
 
   constructor (
     private infoServiceService: InfoServiceService,
     private menuCtrl: MenuController,
     private navCtrl: NavController,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private platform: Platform,
+    private geolocation: Geolocation,
+    private nativeGeocoder: NativeGeocoder,
+    private launchNavigator: LaunchNavigator,
+    private storeTabService: StoreTabService,
+    private storesService: StoresService,
+    private loadingCtrl: LoadingController
   ) { }
 
   ngOnInit() {
-
+    this.days = this.storesService.days;
+    this.isLoading = true;
+    this.detailType = DetailType;
+    this.classificationValue = this.classificationValues[0];
+    this.onlyWithComments = false;
     this.route.queryParams.subscribe(queryParams => {
       
       this.fromPage = queryParams.fromPage;
@@ -41,20 +92,166 @@ export class InfoPage implements OnInit {
         }
 
         this.storeId = Number(paramMap.get("storeId"));
+
+        
       }
     });
   }
 
   ionViewWillEnter() {
-    this.menuCtrl.enable(false, 'm1');    
+    this.menuCtrl.enable(false, 'm1'); 
+    this.isLoading = true;
+    this.subs.push(this.storeTabService.fetchStore( this.storeId)
+    .subscribe(storeDetails => {
+      if(storeDetails) {
+        this.storeType = storeDetails.storeType;
+        this.store = storeDetails;
+        console.log(this.store)
+        this.isLoading = false;
+        this.loadMap();
+      }
+    },
+    error => {
+      
+      console.log(error)
+    }))
+       
+  }
+
+  ionViewDidEnter() {
+  }
+
+
+  loadMap() {
+
+    let position = new google.maps.LatLng(38.041344903423834, 23.688295746809814);
+    let mapOptions = {
+      center: position,
+      zoom: 15,
+      mapTypeId: google.maps.MapTypeId.ROADMAP,
+      disableDefaultUI: true,
+      zoomControl: true
+    }
+    this.map = new google.maps.Map(this.mapElement.nativeElement, mapOptions);
+    this.addMarker(position);
+
+  }
+
+  addMarker(position) {
+    let marker = new google.maps.Marker({
+      position: position,
+      title: this.store.name ,//tooltip,
+      animation: google.maps.Animation.DROP,
+      longitude: 38.041344903423834,
+      latitude: 23.688295746809814
+    } 
+    );
+
+    marker.setMap(this.map);
+    this.addInfoWindowToMarker(marker);
+  }
+
+  addInfoWindowToMarker(marker) {
+
+    let store: string;
+    switch(this.storeType){
+      case StoreTypeIdEnum.clubs:
+         store = 'Club'
+         break;
+      case StoreTypeIdEnum.mpouzoukia: 
+         store = 'Μπουζούκια'
+         break;
+      case StoreTypeIdEnum.rakadika: 
+         store = 'Ρακάδικο'
+         break;
+    }
+
+    const infoWindowContent = '<ion-chip id="content" color="tertiary" outline (click)="navigateToStore()">' + 
+                                '<ion-label>' + 
+                                marker.title + ' ' + store +
+                                '</ion-label>' +
+                              '</ion-chip>';
+   
+    this.infoWindow = new google.maps.InfoWindow({
+      content: infoWindowContent
+    });
+
+    this.infoWindow.open(this.map, marker);
+
+    marker.addListener('click', () => {
+      this.closeInfoWindow();
+      this.infoWindow.open(this.map, marker);
+    });
+
+  }
+
+  closeInfoWindow() {
+    this.infoWindow.close();
+  }
+
+  navigateToStore() {
+    debugger;
+    this.geolocation.getCurrentPosition().then((resp) => {
+      
+      this.latitude = resp.coords.latitude;
+      this.longitude = resp.coords.longitude;
+
+
+      let options: LaunchNavigatorOptions = {
+        start: [ this.latitude, this.longitude],
+        app: this.launchNavigator.APP.GOOGLE_MAPS
+      }
+      
+      this.launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+        .then(
+          success => console.log('Launched navigator'),
+          error => console.log('Error launching navigator', error)
+        );
+
+
+    }).catch((error) => {
+      console.log('Error getting location', error);
+    });
+
   }
 
   getInformations() {
-
+    this.loadMap();
   }
 
   getReviews() {
+    this.isLoadingReviews = true;
+    this.classificationValue = this.classificationValues[0];
+    this.onlyWithComments = false;
+    this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
+      loadingEl.present();
+      this.subs.push(this.infoServiceService.fetchStoreReviews(this.store.id).subscribe(reviews => {
+        this.reviews = reviews;
+        this.isLoadingReviews = false;
+        this.loadingCtrl.dismiss();
+      }));
+    });
 
+  }
+
+  checkComment() {
+    this.filteredReviews();
+  }
+
+  radioValueGroup(id: any, label: string) {
+    this.classificationValue = this.classificationValues[id];
+    this.filteredReviews();
+  }
+
+  filteredReviews() {
+    
+    this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
+      loadingEl.present();
+      this.subs.push(this.infoServiceService.fetchStoreReviewsFiltered(this.store.id, this.onlyWithComments, this.classificationValue).subscribe(reviews => {
+        this.reviews = reviews;
+        this.loadingCtrl.dismiss();
+      }));
+    });
   }
 
   getTerms() {
@@ -72,6 +269,10 @@ export class InfoPage implements OnInit {
       this.navCtrl.navigateBack(['/', 'home', 'tabs', this.fromTab, 'store', this.storeId], animations);
     }
     
+  }
+
+  ngOnDestroy() {
+
   }
 
 }

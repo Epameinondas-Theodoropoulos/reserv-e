@@ -49,12 +49,12 @@ export class ReviewsService {
                         {
                             "key": "userid",
                             "mark": "=",
-                            "value": userId
+                            "value": userId.toString()
                         }
                     ]
                 }
                 
-                return this.appHttpClient.post(environment.endpoints.store.existingReview, request)
+                return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
                     map((reviews: any) => {
                         let mappedReviews: ReviewResp[] = [];
@@ -155,7 +155,7 @@ export class ReviewsService {
                     ]
                 }
                 
-                return this.appHttpClient.post(environment.endpoints.store.existingReview, request)
+                return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
                     map((review: any) => {
                         let mappedReview: ReviewResp;

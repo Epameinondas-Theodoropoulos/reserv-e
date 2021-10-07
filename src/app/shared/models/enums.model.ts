@@ -37,3 +37,9 @@ export enum DetailType {
     service = 2,
     place = 3
 }
+
+export enum StarsClassificationEnum {
+    default = 1,
+    MoreStars = 2,
+    LessStars = 3,
+}

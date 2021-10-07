@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { Observable, of, throwError } from "rxjs";
 import { map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
+import { DetailType, ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingStore } from "src/app/shared/models/ListingStore.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
@@ -25,6 +25,20 @@ export class FavouritesService {
             isFavourite: true,
             stars: 4.5,
             starsCount: 2345,
+            reviewsDetail: [
+                {
+                    stars: 5,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 3.8,
+                    type: DetailType.service
+                },
+                {
+                    stars: 4.7,
+                    type: DetailType.place
+                }
+            ],
             address: {
                 address: 'Κώστα Βάρναλη 67',
                 city: 'Πετρούπολη',
@@ -135,6 +149,20 @@ export class FavouritesService {
             isFavourite: false,
             stars: 4.5,
             starsCount: 2345,
+            reviewsDetail: [
+                {
+                    stars: 5,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 3.8,
+                    type: DetailType.service
+                },
+                {
+                    stars: 4.7,
+                    type: DetailType.place
+                }
+            ],
             address: {
                 address: 'Αδελφών Πιερράκου 50',
                 city: 'Ζωγράφου',

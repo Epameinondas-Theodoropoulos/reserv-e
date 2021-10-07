@@ -164,9 +164,9 @@
 
         <ion-card-content>
           <ion-chip color="tertiary" *ngFor="let detail of review.detail" class="review-chip">
-            <ion-label *ngIf="detail.type === 1">Διασκέδαση</ion-label>
-            <ion-label *ngIf="detail.type === 2">Εξυπηρέτηση</ion-label>
-            <ion-label *ngIf="detail.type === 3">Χώρος</ion-label>
+            <ion-label *ngIf="detail.type === detailType.entairainment">Διασκέδαση</ion-label>
+            <ion-label *ngIf="detail.type === detailType.service">Εξυπηρέτηση</ion-label>
+            <ion-label *ngIf="detail.type === detailType.place">Χώρος</ion-label>
             <ion-text>
                 {{detail.stars}}
             </ion-text>

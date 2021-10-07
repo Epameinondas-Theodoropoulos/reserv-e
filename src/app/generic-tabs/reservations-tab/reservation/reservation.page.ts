@@ -11,6 +11,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { Review, ReviewResp } from 'src/app/shared/models/Review.model';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { EMPTY, forkJoin, Subscription } from 'rxjs';
+import { DetailType } from 'src/app/shared/models/enums.model';
 
 @Component({
   selector: 'app-reservation',
@@ -30,6 +31,7 @@ export class ReservationPage implements OnInit, OnDestroy {
   reservationId: number;
   subs: Subscription[] = [];
   days: Days[] = [];
+  detailType;
   
   constructor(
     private router: Router,
@@ -48,7 +50,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.isLoading = true;
     this.existing = false;
     this.days = this.storesService.days;
-
+    this.detailType = DetailType;
     this.activatedRoute.queryParams.subscribe(queryParams => {
       
       if(!queryParams.selectedSegment) {

@@ -44,6 +44,10 @@ const routes: Routes = [
     canActivate: [FinalGuard]
   },
   {
+    path: 'info',
+    loadChildren: () => import('../../../shared/pages/info/info.module').then( m => m.InfoPageModule)
+  },
+  {
     path: '**',
     redirectTo: 'stores-tab',
   }

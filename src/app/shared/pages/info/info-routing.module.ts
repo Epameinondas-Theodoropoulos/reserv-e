@@ -7,11 +7,7 @@ const routes: Routes = [
   {
     path: '',
     component: InfoPage
-  },
-  {
-    path: 'info',
-    loadChildren: () => import('./info.module').then( m => m.InfoPageModule)
-  },
+  }
 ];
 
 @NgModule({

@@ -374,7 +374,7 @@ export class ReservationsService {
                     ]
                 }
 
-                return this.appHttpClient.post(environment.endpoints.store.existingReview, request);
+                return this.appHttpClient.post(environment.endpoints.store.reviews, request);
             }),
             // take(1),
             map((review: any) => {

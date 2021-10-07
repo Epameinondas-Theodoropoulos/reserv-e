@@ -16,6 +16,195 @@ ion-content {
         // --border-width: 2px;
         // --border-color: #aa93c1;
     }
+
+
     
+  // Freakjolly 
+
+  #map_canvas {
+    width: 90%;
+    height: 80%;
+    border: 1px solid red;
+  }
+  
+  
+  #address {
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  #map {
+    width: 100%;
+    height: 50vh;
+  }
+  
+  .map-wrapper {
+    position: relative;
+  
+    #map_center {
+      position: absolute;
+      z-index: 99;
+      // height: 40px;
+      // width: 40px;
+      top: 50%;
+      left: 50%;
+      // margin-left: -21px;
+      // margin-top: -41px;
+    }
+  }
+
+  // Freakjolly
+
+
 
 }
+
+.reviews {
+    ion-item {
+      --padding-start: 0;  //gia android
+      --inner-padding-end: 0; //gia ios
+  }
+
+  ion-grid {
+    background-color: aliceblue;
+
+    .col-review {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+    }
+
+    ion-chip.review-chip-general {
+      font-size: 0.6em;
+      height: 3vh;
+      width: 100%;
+      justify-content: space-between;
+      ion-text {
+          margin-left: 5px;
+      }
+    } 
+
+    ion-thumbnail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: rgb(215, 215, 255);
+      border-radius: 50%;
+  
+      ion-icon {
+        margin-top: 0.5vh;
+      }
+
+      ion-text {
+        margin-top: 1vh;
+      }
+    }
+
+    .stars-count{
+      margin-top: 1vh;
+      font-weight: bold;
+    }
+  }
+
+
+
+  .item {
+    font-size: 0.6em;
+  }
+
+  ion-radio-group {
+    width: 100%;
+  }
+
+  /*
+  * Vgazei thn grammi katw apo to item
+  */
+  .noBottomBorder {
+    --inner-border-width: 0;
+    // font-size: 0.9em;
+  }
+
+  ion-item {
+    font-size: 1em;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+
+    ion-item {
+      font-size: 1em;
+
+    }
+  }
+
+  ion-card {
+    width: 100%;
+  }
+
+  ion-card-header {
+    .header-item {
+        margin-top: 0;
+        --inner-padding-start: 0;
+        --padding-start: 0;  //gia android
+        --inner-padding-end: 0; //gia ios
+        --min-height: 1vh;
+
+        .date-1 {
+          font-size: 0.7em;
+          margin-inline-end: 5px;
+      }
+    }
+
+    .header-item-1 {
+      ion-icon {
+        display: inline-block;
+        font-size: 0.7em;
+        margin: 0;
+        margin-bottom: 0.3vh;
+      }
+
+      .text-rating {
+          margin-left: 5px;
+          display: inline-block;
+          font-size: 0.8em;
+      }
+
+
+    }
+
+    .comment-item {
+          font-size: 0.7em;
+          --border-width: 2px;
+          --border-color: #aa93c1;
+      }
+  }
+
+  .ratingColor {
+      color: #ffC977;
+  }
+
+  ion-card-content {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 0;
+
+      ion-chip.review-chip {
+        font-size: 0.6em;
+        height: 3vh;
+        ion-text {
+            margin-left: 5px;
+        }
+    }
+  }
+
+
+
+
+
+}
+
+
+
+
+
+

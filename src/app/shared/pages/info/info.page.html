@@ -1,10 +1,10 @@
-<ion-header [translucent]="true" mode="md">
+<ion-header mode="md" *ngIf="!isLoading">
   <ion-toolbar color="primary" >
     <ion-buttons  slot="start" mode="md">
 			<ion-back-button [defaultHref]="fromTab" (click)="back()" mode="md"></ion-back-button>
 		</ion-buttons>
     <ion-title slot="start">
-      Πληροφορίες
+      {{store.name}}
     </ion-title>
   </ion-toolbar>
   <ion-segment  [(ngModel)]="selectedSegment"  mode="ios">
@@ -20,29 +20,186 @@
   </ion-segment>
 </ion-header>
 
-<ion-content>
+<ion-content >
 
   <div [ngSwitch]="selectedSegment" >
-    <div *ngSwitchCase="'informations'" class="informations">
+    <div *ngSwitchCase="'informations'" class="informations" >
 
-      <ion-list lines="none"> 
+      <ion-list lines="none"  > 
 
-        <ion-item  lines="full" class="item-label">
+        <ion-item  lines="full" class="item-label" *ngIf="!isLoading">
           <ion-label>Διεύθυνση καταστήματος</ion-label>
         </ion-item>
 
-        <ion-item class="allo">
-          <ion-label>Kostas varnali 64 petroupoli</ion-label>
+        <ion-item (click)="navigateToStore()" *ngIf="!isLoading" detail>
+          <ion-label>{{ store.address.address }}, {{store.address.city}} {{store.address.postalCode}}</ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="!isLoading">
+          <ion-button (click)="loadMap()" shape="round" color="dark">
+            <ion-icon slot="start" name="locate"></ion-icon>
+            Επιστροφή
+          </ion-button>
+        </ion-item>
+      
+        <div class="map-wrapper">
+          <div #map id="map"></div>
+        </div>
+    
+
+        <ion-item  lines="full" *ngIf="!isLoading">
+          Ωραριο Λειτουργιας
+        </ion-item>
+
+        <ion-item *ngIf="!isLoading">
+          <ion-grid>
+            <ion-row *ngFor="let schedule of store.weeklySchedule">
+              <ion-col size="5">
+                <ion-label>{{days[schedule.day].value}}</ion-label>
+              </ion-col>
+              <ion-col size="7">
+                23:00 - 08:00
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+
+        <ion-item  lines="full" *ngIf="!isLoading">
+          Σχετικά με το {{store.name}}
+        </ion-item>
+
+        <ion-item *ngIf="!isLoading">
+          σχετικα
         </ion-item>
 
       </ion-list>
 
     </div>
-    <div *ngSwitchCase="'reviews'">
+    <div *ngSwitchCase="'reviews'" class="reviews">
+      <ion-list lines="none" *ngIf="!isLoadingReviews">
 
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6">
+              <div class="col-review">
+                <ion-thumbnail>
+                  <ion-icon name="star" class="ratingColor"></ion-icon>
+                  <ion-text>{{store.stars}}</ion-text> 
+                </ion-thumbnail>
+                <ion-text class="stars-count">{{store.starsCount}}</ion-text>
+              </div>
+            </ion-col>
+            <ion-col size="6">
+              <div class="col-review">
+                <ion-chip color="tertiary" *ngFor="let detail of store.reviewsDetail" class="review-chip-general">
+                  <ion-label *ngIf="detail.type === detailType.entairainment">Διασκέδαση</ion-label>
+                  <ion-label *ngIf="detail.type === detailType.service">Εξυπηρέτηση</ion-label>
+                  <ion-label *ngIf="detail.type === detailType.place">Χώρος</ion-label>
+                  <ion-text>
+                      {{detail.stars}}
+                  </ion-text>
+                </ion-chip>
+              </div>
+
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <ion-item class="item" >
+          <ion-radio-group [value]="classificationValue.value">
+            <ion-row>
+              <ion-col size="6">
+                <ion-item >
+                  <ion-label>Αξιολογήσεις με σχόλιο</ion-label>
+                  <ion-checkbox slot="start" color="success" (ionChange)="checkComment()" [(ngModel)]="onlyWithComments"></ion-checkbox>
+                </ion-item>
+              </ion-col>
+              <ion-col size="6">
+                <ion-item class="noBottomBorder">
+                  <ion-label> {{classificationValues[0].label}} </ion-label>
+                  <ion-radio #ms slot="start" [value]="classificationValues[0].value" (click)="radioValueGroup(0, classificationValues[0].label)"></ion-radio>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6">
+                <ion-item class="noBottomBorder">
+                  <ion-label> {{classificationValues[1].label}} </ion-label>
+                  <ion-radio #ms slot="start" [value]="classificationValues[1].value" (click)="radioValueGroup(1, classificationValues[1].label)"></ion-radio>
+                </ion-item>
+              </ion-col>
+              <ion-col size="6">
+                <ion-item class="noBottomBorder">
+                  <ion-label> {{classificationValues[2].label}} </ion-label>
+                  <ion-radio #ls slot="start" [value]="classificationValues[2].value" (click)="radioValueGroup(2, classificationValues[2].label)"></ion-radio>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-radio-group>
+        </ion-item>
+
+        <!-- <ion-virtual-scroll></ion-virtual-scroll> -->
+        <ion-item *ngFor="let review of reviews" >
+          <ion-card *ngIf="!isLoadingReviews">
+            <ion-card-header>
+              <ion-item class="header-item header-item-1">
+                <ion-text slot="start" class="date-1">
+                  Epameinondas
+                </ion-text>
+                <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
+                <ion-text class="text-rating" slot="end" ><b class="ratingColor">{{review.header.averageStars | number:'1.1-1'}}</b></ion-text>
+              </ion-item>
+              <ion-item class="header-item header-item-2">
+                <ion-label slot="start" class="date-1">
+                  Ημ. αξιολόγησης: {{review.header.createdate | date: 'd/M/yy':'el'}}
+                </ion-label>
+              </ion-item>
+    
+              <ion-item class="comment-item">
+                <ion-text *ngIf="review.header.comment">
+                  {{review.header.comment}}
+                </ion-text>
+                <ion-text *ngIf="!review.header.comment">
+                  Ο χρήστης δεν έχει αφήσει κάποιο σχόλιο
+                </ion-text>
+              </ion-item>
+            </ion-card-header>
+    
+            <ion-card-content>
+              <ion-chip color="tertiary" *ngFor="let detail of review.detail" class="review-chip">
+                <ion-label *ngIf="detail.type === detailType.entairainment">Διασκέδαση</ion-label>
+                <ion-label *ngIf="detail.type === detailType.service">Εξυπηρέτηση</ion-label>
+                <ion-label *ngIf="detail.type === detailType.place">Χώρος</ion-label>
+                <ion-text>
+                    {{detail.stars}}
+                </ion-text>
+              </ion-chip>
+            </ion-card-content>
+          </ion-card>
+        </ion-item>
+      </ion-list>
     </div>
     <div *ngSwitchCase="'terms'">
 
+      <ion-list lines="none"  > 
+
+        <ion-item  lines="full" class="item-label" *ngIf="!isLoading">
+          <ion-label>Όροι μαγαζιού</ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="!isLoading">
+          <ion-text>
+            Πληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιου
+
+          </ion-text>
+        </ion-item>
+
+        <ion-item  lines="full" class="item-label" *ngIf="!isLoading">
+          <ion-label>Ακύρωση/Αλλαγή Κράτησης</ion-label>
+        </ion-item>
+
+
+        </ion-list>
     </div>
   </div>
 

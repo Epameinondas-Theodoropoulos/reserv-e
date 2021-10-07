@@ -1,8 +1,15 @@
 import { Injectable } from '@angular/core';
 import { ToastController } from '@ionic/angular';
+import { Observable, throwError } from 'rxjs';
+import { map, switchMap, take, tap } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
+import { environment } from 'src/environments/environment';
+import { ErrorCodes, StarsClassificationEnum } from '../models/enums.model';
+import { ReviewReservationResp, ReviewResp } from '../models/Review.model';
 import { InfoPageModule } from '../pages/info/info.module';
 import { ApplicationHttpClient } from './base-data.service';
+import * as moment from 'moment';
+import { ClassificationStars } from '../models/Classification.model';
 
 @Injectable()
 export class InfoServiceService {
@@ -12,5 +19,136 @@ export class InfoServiceService {
     private appHttpClient: ApplicationHttpClient,
     private toastCtrl: ToastController
   ) { }
+
+
+  fetchStoreReviews(companyid: number): Observable<ReviewResp[]> {
+
+    return this.authService.userId
+    .pipe(
+        take(1),
+        switchMap((userId: number) => {
+            
+            if(!userId) {
+                return throwError(ErrorCodes.UNAUTHORIZED_USER);
+            }   
+
+            const request = {
+                "sortField": "",
+                "sortOrder": "",
+                "totalRows": "0",
+                "totalPages": "0",
+                "requestedPage": "0",
+                "pageIndex": "0",
+                "pageSize": "0",
+                "filter": [
+                    {
+                        "key": "companyid",
+                        "mark": "=",
+                        "value": companyid.toString()
+                    }
+                ]
+            };
+            
+            return this.appHttpClient.post(environment.endpoints.store.reviews, request);
+          }),
+          map((reviews: any) => {
+            let mappedReviews: ReviewResp[] = [];
+            reviews.data.forEach((review, index) => {
+                let mappedReview: ReviewResp = {
+                    header: {
+                        comment: index % 2 === 0 ? review.header.comment : null ,
+                        companyid: review.header.companyid,
+                        createdate: this.getUtcOffset(new Date(review.header.createdate)),
+                        reservationid: review.header.reservationid,
+                        averageStars: review.header.stars
+                    },
+                    detail: review.detail
+                }
+                mappedReviews.push(mappedReview);
+            });
+            return mappedReviews;
+        }),
+        tap((reviews: ReviewResp[]) => {
+          
+        })
+    )
+  }
+
+  fetchStoreReviewsFiltered(companyid: number, onlyWithcomments: boolean, classificationValue: ClassificationStars): Observable<ReviewResp[]> {
+
+    return this.authService.userId
+    .pipe(
+        take(1),
+        switchMap((userId: number) => {
+            
+            if(!userId) {
+                return throwError(ErrorCodes.UNAUTHORIZED_USER);
+            }   
+
+            let filters = [
+                {
+                    "key": "companyid",
+                    "mark": "=",
+                    "value": companyid.toString()
+                },
+
+            ];
+
+            if(onlyWithcomments) {
+                filters.push(                
+                {
+                    "key": "comments",
+                    "mark": "<>",
+                    "value": ""
+                });
+            }
+
+            const sortField = classificationValue.value !== StarsClassificationEnum.default ? "star" : "";
+            const sortOrder = classificationValue.value === StarsClassificationEnum.MoreStars ? "DESC" : 
+            classificationValue.value === StarsClassificationEnum.LessStars ? "ASC" : "";
+
+            const request = {
+                "sortField": sortField,
+                "sortOrder": sortOrder,
+                "totalRows": "0",
+                "totalPages": "0",
+                "requestedPage": "0",
+                "pageIndex": "0",
+                "pageSize": "0",
+                "filter": filters
+            };
+            
+            return this.appHttpClient.post(environment.endpoints.store.reviews, request);
+          }),
+          map((reviews: any) => {
+              console.log(reviews);
+            let mappedReviews: ReviewResp[] = [];
+            if(reviews) {
+                reviews.data.forEach((review, index) => {
+                    let mappedReview: ReviewResp = {
+                        header: {
+                            comment: index % 2 === 0 ? review.header.comment : null ,
+                            companyid: review.header.companyid,
+                            createdate: this.getUtcOffset(new Date(review.header.createdate)),
+                            reservationid: review.header.reservationid,
+                            averageStars: review.header.stars
+                        },
+                        detail: review.detail
+                    }
+                    mappedReviews.push(mappedReview);
+                });
+            }
+
+            return mappedReviews;
+        }),
+        tap((reviews: ReviewResp[]) => {
+          
+        })
+    )
+  }
+
+  getUtcOffset(date: Date): Date {
+    return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
+}
   
 }

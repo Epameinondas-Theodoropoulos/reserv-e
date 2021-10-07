@@ -4,7 +4,7 @@ import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { BehaviorSubject, Observable, of, Subject, throwError } from "rxjs";
 import { delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
+import { DetailType, ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingReq } from "src/app/shared/models/listingReq.model";
 import { ListingStore } from "src/app/shared/models/ListingStore.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
@@ -118,6 +118,20 @@ export class StoreTabService {
             isFavourite: true,
             stars: 4.5,
             starsCount: 2345,
+            reviewsDetail: [
+                {
+                    stars: 5,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 3.8,
+                    type: DetailType.service
+                },
+                {
+                    stars: 4.7,
+                    type: DetailType.place
+                }
+            ],
             address: {
                 address: 'Κώστα Βάρναλη 67',
                 city: 'Πετρούπολη',
@@ -228,6 +242,20 @@ export class StoreTabService {
             isFavourite: false,
             stars: 4.5,
             starsCount: 2345,
+            reviewsDetail: [
+                {
+                    stars: 5,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 3.8,
+                    type: DetailType.service
+                },
+                {
+                    stars: 4.7,
+                    type: DetailType.place
+                }
+            ],
             address: {
                 address: 'Αδελφών Πιερράκου 50',
                 city: 'Ζωγράφου',

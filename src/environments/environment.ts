@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  mapsKey: 'AIzaSyCMKrsFXjc0gkxkmxAY3AQPDKj9FyFVb2s',
   domain: 'https://backend.reserv-e.com/rest/api/',
   endpoints: {
     auth: {
@@ -36,7 +37,7 @@ export const environment = {
       Reservation: 'Reservation',
       cancelReservation: 'reservation/cancelled',
       pointsConfiguration: 'pointsConfiguration',
-      existingReview: 'userreview/advanced/dto',
+      reviews: 'userreview/advanced/dto',
       userreview: 'Userreview',
       appreviewtype: 'appreviewtype',
       availability: 'company/availability',

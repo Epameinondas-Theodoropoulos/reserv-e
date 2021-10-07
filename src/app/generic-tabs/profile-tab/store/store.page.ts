@@ -42,7 +42,7 @@ export class StorePage implements OnInit {
   originalHeaderHeight: number;
   parties_livesBooleanArr = [];
   storeId: string;
-  fromTabUrl: string;
+  fromTab: string;
   fromPage: string;
   leavingAnimations: AnimationBuilder;
 
@@ -73,10 +73,10 @@ export class StorePage implements OnInit {
     ) { }
 
   ngOnInit() {
-    this.leavingAnimations = leavingAnimation;
     this.days = this.storesService.days;
 
     this.route.queryParams.subscribe(queryParams => {
+      this.fromTab = queryParams.fromTab
       this.fromPage = queryParams.fromPage;
     });
     
@@ -92,7 +92,7 @@ export class StorePage implements OnInit {
   
         this.isLoading = true;
 
-        
+        debugger;
         this.storeTabService.fetchStore( Number(paramMap.get("storeId")))
         .subscribe(storeDetails => {
           if(storeDetails) {
@@ -202,9 +202,6 @@ export class StorePage implements OnInit {
 
   ionViewWillEnter() {
     console.log('Will enter')
-    let deviceWidth = window.screen.width;
-    let deviceHeight = window.screen.height;
-    let devicePixelAspectRation = window.devicePixelRatio;
     this.menuCtrl.enable(false, 'm1');
     
   }
@@ -288,8 +285,7 @@ export class StorePage implements OnInit {
     return this.findDay;
   }
 
-  
-  onBack() {
+  back() {
     this.storage.remove('tabBarHeight');
 
     const animations: NavigationOptions = { 
