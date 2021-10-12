@@ -883,7 +883,7 @@ getDiscounts() {
         animation: leavingAnimation,
         queryParamsHandling: 'preserve'
       }
-      
+      this.storage.set('back-from-step2', true);
       this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', this.fromPage, 'store', this.storeWithTimes.id], animations);
     }
 

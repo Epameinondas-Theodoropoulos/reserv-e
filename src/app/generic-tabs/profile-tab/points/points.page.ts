@@ -48,34 +48,15 @@ export class PointsPage implements OnInit, OnDestroy {
     this.subs.push(
       this.pointsService.allPoints
       .pipe(
-        switchMap(allPoints => {
+        switchMap(pointsOffers => {
           return this.pointsService.reservations.pipe(
             map(reservations => { 
-
-              const pointsOffers = {
-                points: allPoints,
-                pointsInfo: [
-                    {
-                        pointElement: 300,
-                        description: 'Πρώτη κράτηση'
-                    },
-                    {
-                        pointElement: 250,
-                        description: 'Επόμενες κρατήσεις'
-                    },
-                    {
-                        pointElement: 20,
-                        description: 'Κριτική'
-                    },
-                ]
-              }
-              
               return {reservations, pointsOffers}
             })
           )
         })
       ).subscribe((results: {reservations: any, pointsOffers: any}) => {
-
+         ;
         this.reservations = results.reservations;
         this.pointsOffers = results.pointsOffers;
         this.loading = false;
@@ -92,7 +73,8 @@ export class PointsPage implements OnInit, OnDestroy {
       loadingel.present();
       this.subs.push(this.pointsService.fetchPoints().subscribe(points => this.points = points));
       this.subs.push(this.pointsService.fetchReservations().subscribe());
-      this.subs.push(this.pointsService.fetchAllPointsOffers(true).subscribe());
+      // this.subs.push(this.pointsService.fetchAllPointsOffers(true).subscribe());
+      this.subs.push(this.pointsService.fetchAllPointsOffersOneEndPoint(true).subscribe());
     });
     this.menuCtrl.enable(false, 'm1');
 
@@ -123,7 +105,7 @@ export class PointsPage implements OnInit, OnDestroy {
 
   toggleDetailsPoints(title: string) {
     let text;
-
+    //  ;
     this.modalCtrl.create({
       component: DetailsModalPage,
       componentProps: {

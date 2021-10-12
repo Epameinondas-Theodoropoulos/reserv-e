@@ -12,6 +12,9 @@ export class DetailsModalPage implements OnInit {
   @Input('text') text: string;
   @Input('from') from: string;
   @Input('pointsOffers') pointsOffers: any;
+  pointsClubs: any[];
+  pointsRakadika: any[];
+  pointsMpouzoukia: any[];
 
   constructor(
     private modalCtrl: ModalController,
@@ -20,7 +23,9 @@ export class DetailsModalPage implements OnInit {
   ngOnInit() {
     console.log(this.pointsOffers)
     if(this.from === 'points') {
-
+      this.pointsClubs = this.pointsOffers.points.filter(point => point.companytype === 1);
+      this.pointsRakadika = this.pointsOffers.points.filter(point => point.companytype === 2);
+      this.pointsMpouzoukia = this.pointsOffers.points.filter(point => point.companytype === 3);
     }
   }
 

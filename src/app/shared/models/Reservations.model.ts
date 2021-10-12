@@ -21,7 +21,8 @@ export class Reservations {
     price: number;
     people: number;
     comment: string;
-    dealId?: number;
+    dealId: number;
+    cancelled: boolean;
     // dayNumber: number //--> Sunday = 0, etc
     
 }

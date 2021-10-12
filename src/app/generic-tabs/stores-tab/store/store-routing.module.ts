@@ -1,11 +1,8 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { ConfirmationGuard } from '../../../shared/guards/confirmation.guard';
 import { StoreStepDealsGuard } from '../../../shared/guards/store-step-deals.guard';
-// import { AuthGuard } from 'src/app/auth-modal/auth.guard';
 import { StoreStep2Guard } from '../../../shared/guards/store-step2.guard';
 import { StoreStep3Guard } from '../../../shared/guards/store-step3.guard';
-
 import { StorePage } from './store.page';
 import { FinalGuard } from 'src/app/shared/guards/final.guard';
 
@@ -50,6 +47,7 @@ const routes: Routes = [
   {
     path: '**',
     redirectTo: 'stores-tab',
+    pathMatch: 'full'
   }
 
 

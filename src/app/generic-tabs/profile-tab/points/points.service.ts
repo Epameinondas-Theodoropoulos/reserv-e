@@ -14,8 +14,6 @@ import { HttpParams } from "@angular/common/http";
 export class PointsService {
 
     private _reservations$ = new Subject();
-    private _mapPoints$ = new Subject();
-    private _mapPointsR$ = new Subject();
     private _allPoints$ = new Subject();
 
     constructor(
@@ -28,14 +26,6 @@ export class PointsService {
 
     get reservations() {
         return this._reservations$.asObservable();
-    }
-
-    get pointsOffers() {
-        return this._mapPoints$.asObservable();
-    }
-
-    get pointsOffersR() {
-        return this._mapPointsR$.asObservable();
     }
 
     get allPoints() {
@@ -88,6 +78,10 @@ export class PointsService {
             }),
             tap(mapReservations => {
                 this._reservations$.next(mapReservations);
+            }),
+            catchError(error => {
+                this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με την εύρεση των κρατήσεων');
+                return of(false);
             })
         )
     }
@@ -96,30 +90,58 @@ export class PointsService {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
-    fetchAllPointsOffers(participationPoints: boolean) {
-        const request = {
-            participationPoints: participationPoints
-        }
+    // fetchAllPointsOffers(participationPoints: boolean) {
+    //     const request = {
+    //         participationPoints: participationPoints
+    //     }
 
-        const params: HttpParams = this.appHttpClient.transformParams(request);
-        const options: IRequestOptions = {
-            params: params
-        }
+    //     const params: HttpParams = this.appHttpClient.transformParams(request);
+    //     const options: IRequestOptions = {
+    //         params: params
+    //     }
 
-        // Ena endpoint gia ola. Xwris to id. 
-        let clubs$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 1, options);
-        let rakadika$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 2, options);
-        // let rakadika$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 3, options);
+    //     // Ena endpoint gia ola. Xwris to id. 
+    //     let clubs$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 1, options);
+    //     let rakadika$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 2, options);
+    //     // let mpouzoukia$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 3, options);
+        
 
-        return forkJoin({
-            clubs$,
-            rakadika$
-        }).pipe(
-            tap((allPoints: any) => {
-                let allPointsArr = allPoints.clubs$.concat(allPoints.rakadika$);
-                this._allPoints$.next(allPointsArr);
+    //     return forkJoin({
+    //         clubs$,
+    //         rakadika$
+    //     }).pipe(
+    //         tap((allPoints: any) => {
+    //             let allPointsArr = allPoints.clubs$.concat(allPoints.rakadika$);
+    //             console.log(allPointsArr);
+    //              ;
+    //             this._allPoints$.next(allPointsArr);
+    //         })
+    //     )
+    // }
+
+    fetchAllPointsOffersOneEndPoint(p: boolean) {
+        return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration)
+        .pipe(
+            map((allPointsArr: any[]) => {
+                console.log(allPointsArr)
+                const pointsInfo = allPointsArr.filter(points => points.companytype === 0)
+                const allPoints = allPointsArr.filter(points => points.companytype !== 0);
+                const pointsOffers = {
+                    points: allPoints,
+                    pointsInfo: pointsInfo
+                  }
+                  return pointsOffers;
+                
+            }),
+            tap(pointsOffers => {
+                this._allPoints$.next(pointsOffers);
+            }),
+            catchError(error => {
+                this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με την εύρεση των πόντων ');
+                return of(false);
             })
         )
+        
     }
 
 }

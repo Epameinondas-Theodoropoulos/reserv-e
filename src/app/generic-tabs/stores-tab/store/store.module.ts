@@ -10,6 +10,7 @@ import { StorePage } from './store.page';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { DealModalPage } from '../../../shared/pages/deal-modal/deal-modal.page';
 import { InfoPageModule } from 'src/app/shared/pages/info/info.module';
+import { StorePagePresenter } from 'src/app/shared/presenters/store-page.presenter';
 
 @NgModule({
   imports: [
@@ -22,6 +23,6 @@ import { InfoPageModule } from 'src/app/shared/pages/info/info.module';
   ],
   declarations: [StorePage],
   entryComponents: [DealModalPage],
-  providers: []
+  providers: [StorePagePresenter]
 })
 export class StorePageModule {}

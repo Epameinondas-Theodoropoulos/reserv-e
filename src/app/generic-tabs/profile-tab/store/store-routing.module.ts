@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-
 import { StorePage } from './store.page';
 import { FinalGuard } from 'src/app/shared/guards/final.guard';
 import { StoreStep3Guard } from 'src/app/shared/guards/store-step3.guard';

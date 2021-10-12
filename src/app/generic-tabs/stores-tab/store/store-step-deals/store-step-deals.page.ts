@@ -187,7 +187,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       this.checkAvailability('change-deal')
       this.isLoading = false;
       this.loadingCtrl.dismiss();
-      debugger
+       
     }));
     
   }

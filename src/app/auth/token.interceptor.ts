@@ -23,11 +23,12 @@ export class TokenInterceptor implements HttpInterceptor {
       request.url.includes(environment.domain + environment.endpoints.search.searchresults) ||
       request.url.includes(environment.domain + environment.endpoints.listing.recentReservations) ||
       request.url.includes(environment.domain + environment.endpoints.store.favourite) ||
-      request.url.includes(environment.endpoints.store.reservation) ||
+      request.url.includes(environment.domain + environment.endpoints.store.reservation) ||
       request.url.includes(environment.domain + environment.endpoints.auth.logout) ||
       request.url.includes(environment.domain + environment.endpoints.store.appreviewtype) ||
-      request.url.includes(environment.endpoints.store.reviews) ||
-      request.url.includes(environment.domain + environment.endpoints.store.userreview) 
+      request.url.includes(environment.domain + environment.endpoints.store.reviews) ||
+      request.url.includes(environment.domain + environment.endpoints.store.userreview) || 
+      request.url.includes(environment.domain + environment.endpoints.auth.passwordreset)
     ) {
       return this.authService.token
        .pipe(

@@ -56,6 +56,7 @@ export class InfoPage implements OnInit, OnDestroy {
   longitude: number;
   detailType: any;
   onlyWithComments: boolean;
+  terms: string;
 
   constructor (
     private infoServiceService: InfoServiceService,
@@ -77,17 +78,24 @@ export class InfoPage implements OnInit, OnDestroy {
     this.detailType = DetailType;
     this.classificationValue = this.classificationValues[0];
     this.onlyWithComments = false;
+
     this.route.queryParams.subscribe(queryParams => {
-      
       this.fromPage = queryParams.fromPage;
       this.fromTab = queryParams.fromTab;
+    });
+
+    this.route.fragment.subscribe(fragment => {
+      if(fragment === 'reviews') {
+        this.selectedSegment = 'reviews';
+        this.getReviews();
+      }
     });
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
                   //
         if (!paramMap.has("storeId")) {
-          this.navCtrl.navigateBack("/home/tabs/stores-tab");
+          this.navCtrl.navigateBack("/home/tabs/" + this.fromTab);
           return;
         }
 
@@ -123,7 +131,6 @@ export class InfoPage implements OnInit, OnDestroy {
 
 
   loadMap() {
-
     let position = new google.maps.LatLng(38.041344903423834, 23.688295746809814);
     let mapOptions = {
       center: position,
@@ -134,7 +141,6 @@ export class InfoPage implements OnInit, OnDestroy {
     }
     this.map = new google.maps.Map(this.mapElement.nativeElement, mapOptions);
     this.addMarker(position);
-
   }
 
   addMarker(position) {
@@ -190,7 +196,7 @@ export class InfoPage implements OnInit, OnDestroy {
   }
 
   navigateToStore() {
-    debugger;
+     ;
     this.geolocation.getCurrentPosition().then((resp) => {
       
       this.latitude = resp.coords.latitude;
@@ -244,7 +250,6 @@ export class InfoPage implements OnInit, OnDestroy {
   }
 
   filteredReviews() {
-    
     this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
       loadingEl.present();
       this.subs.push(this.infoServiceService.fetchStoreReviewsFiltered(this.store.id, this.onlyWithComments, this.classificationValue).subscribe(reviews => {
@@ -255,7 +260,9 @@ export class InfoPage implements OnInit, OnDestroy {
   }
 
   getTerms() {
-
+    this.subs.push(this.infoServiceService.getTerms().subscribe(terms => {
+      this.terms = terms;
+    }));
   }
 
   back() {
@@ -272,7 +279,7 @@ export class InfoPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-
+    this.subs.forEach(sub => sub.unsubscribe());
   }
 
 }

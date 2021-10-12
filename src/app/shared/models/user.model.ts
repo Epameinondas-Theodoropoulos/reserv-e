@@ -7,6 +7,7 @@ export class User {
             firstname: string;
             lastname: string
         },
+        public phone: string,
         private _token: string,
         // private tokenExpirationDate: Date
     ){}

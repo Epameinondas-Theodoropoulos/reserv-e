@@ -103,7 +103,7 @@ export class ReviewDetailPage implements OnInit {
       },
 
     }
-      debugger
+       
     this.navCtrl.navigateForward(['../store', this.reservation.companyId, 'store-step2'], animations);
       
   }
@@ -113,7 +113,7 @@ export class ReviewDetailPage implements OnInit {
     const animations: NavigationOptions = { 
       animation: leavingAnimation
     }
-      debugger
+       
     this.navCtrl.navigateBack(['/home/tabs/profile-tab/reviews'], animations);
   }
 

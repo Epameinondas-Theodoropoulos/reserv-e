@@ -11,7 +11,7 @@
   <div *ngIf="!searchValue && !loading && allStores.length === 0; else all">
     <ion-list >
       <ion-list-header>
-        <ion-label><b>Αναζήτησε τα {{storeType}} που θέλεις</b></ion-label>
+        <ion-label><b>Αναζήτησε τα {{storesTypeText}} που θέλεις</b></ion-label>
       </ion-list-header>
     </ion-list>
   
@@ -53,7 +53,11 @@
 
 
   <div *ngIf="allStores.length > 0">
-    <app-stores [storeLoading]="loading" [ListingStores]="allStores"  [filteredFlag]="filteredFlag" ></app-stores>
+    <app-stores 
+    [storeLoading]="loading" 
+    [ListingStores]="allStores"  
+    [filteredFlag]="filteredFlag" 
+    ></app-stores>
   
   </div>
 

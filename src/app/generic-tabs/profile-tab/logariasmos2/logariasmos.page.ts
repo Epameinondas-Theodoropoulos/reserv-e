@@ -66,7 +66,7 @@ export class LogariasmosPage implements OnInit {
       this.logariasmosForm.patchValue({firstname: userProperties.fullname.firstname});
       this.logariasmosForm.patchValue({lastname: userProperties.fullname.lastname});
       this.logariasmosForm.patchValue({email: userProperties.email});
-      // this.logariasmosForm.patchValue({phone: userProperties.phone});
+      this.logariasmosForm.patchValue({phone: userProperties.phone});
       this.loading = false;
     });
 

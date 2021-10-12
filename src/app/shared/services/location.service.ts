@@ -40,7 +40,7 @@ export class LocationService {
 
         // use geolocation to get user's device coordinates
     getCurrentCoordinates() {
-        debugger
+         
        return this.geolocation.getCurrentPosition(this.options).then((resp) => {
             
             console.log(resp)

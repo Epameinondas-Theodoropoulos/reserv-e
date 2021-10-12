@@ -165,7 +165,7 @@ export class SearchService {
             delay(1000),
             map((stores: ListingStores[]) => {
                 const storeData: ListingStores[] = stores.filter( (store) => {
-                    if(store.name.toLowerCase().includes(value.toLowerCase()) && store.storeType === StoreTypeIdEnum[type]) {
+                    if(store.name.toLowerCase().includes(value.toLowerCase()) && store.storeType === StoreTypeIdEnum['clubs']) {
                         return true;
                     }
                     return false;

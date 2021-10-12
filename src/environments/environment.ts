@@ -41,7 +41,8 @@ export const environment = {
       userreview: 'Userreview',
       appreviewtype: 'appreviewtype',
       availability: 'company/availability',
-      availabilityAll: 'company/availability/all'
+      availabilityAll: 'company/availability/all',
+      terms: 'terms'
     }
   }
 };

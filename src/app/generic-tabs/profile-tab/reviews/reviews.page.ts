@@ -67,7 +67,7 @@ export class ReviewsPage implements OnInit {
       relativeTo: this.route
 
     }
-      debugger
+       
     this.navCtrl.navigateForward(['../review-detail', reviewReservation.reservation.id], animations);
 
     // ReviewComponent.prototype.review = reviewReservation.review;
@@ -99,7 +99,7 @@ export class ReviewsPage implements OnInit {
     //         relativeTo: this.route
       
     //       }
-    //         debugger
+    //          
     //       this.navCtrl.navigateForward(['../store/', reviewReservation.reservation.companyId, 'store-step2'], animations);
     //     }
 

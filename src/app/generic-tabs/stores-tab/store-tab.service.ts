@@ -697,12 +697,14 @@ export class StoreTabService {
         //     }),
         //     map((store: any) => {
         //         console.log(store)
-        //             // den epistrefei swsta ta deals
+                    //  
+        //             // den epistrefei swsta ta deals maxPeople & price den yparxoun
         //         
         //         let storeDetails: ListingStore = store;
         //         return storeDetails;
         //     })
         // )
+         ;
         const store =  this.listingStore.find(store => store.id === storeId);
         return of(store).pipe(
             delay(500),

@@ -864,7 +864,9 @@ getDiscounts() {
   back() {
     const animations: NavigationOptions = { 
       animation: leavingAnimation,
+      queryParamsHandling: 'preserve'
     }
+    this.storage.set('back-from-step2', true);
     this.navCtrl.navigateBack(['/', 'home', 'tabs','stores-tab', 'store', this.storeWithTimes.id], animations);
 
   }

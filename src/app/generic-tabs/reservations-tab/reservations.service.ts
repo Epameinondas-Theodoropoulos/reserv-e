@@ -268,12 +268,12 @@ export class ReservationsService {
                 reservations.forEach((rsrv, index) => {
                     const newWishDate = this.getUtcOffset(new Date(rsrv.wishDate))
                     rsrv.wishDate = newWishDate;
-                    debugger
-                    if(index === 1) {
-                        rsrv.dealId = 1
-                    } else {
-                        rsrv.dealId = null;
-                    }
+                     
+                    // if(index === 1) {
+                    //     rsrv.dealId = 1
+                    // } else {
+                    //     rsrv.dealId = null;
+                    // }
                     
                     mapReservations.push(rsrv);
                 });
@@ -440,7 +440,8 @@ export class ReservationsService {
                     storeName: reservationInfo.storeName,
                     storeType: reservationInfo.storeType,
                     wishDate: reservationInfo.wishDate,
-                    dealId: reservationInfo.id === 65 ? 1 : null
+                    cancelled: reservationInfo.cancelled,
+                    dealId: reservationInfo.id === 65 ? 1 : 0
                 };
 
                 return reservation;

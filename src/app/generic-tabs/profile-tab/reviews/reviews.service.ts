@@ -58,6 +58,7 @@ export class ReviewsService {
                 .pipe(
                     map((reviews: any) => {
                         let mappedReviews: ReviewResp[] = [];
+                         ;
                         reviews.data.forEach(review => {
                             let mappedReview: ReviewResp = {
                                 header: {
@@ -101,7 +102,9 @@ export class ReviewsService {
                                             quantity: reservation.quantity,
                                             storeName: reservation.storeName,
                                             storeType: reservation.storeType,
-                                            wishDate: reservation.wishDate
+                                            wishDate: reservation.wishDate,
+                                            cancelled: reservation.cancelled,
+                                            dealId: reservation.dealId
                                         };
                                     }
 
@@ -200,7 +203,8 @@ export class ReviewsService {
                                         storeName: reservation.storeName,
                                         storeType: reservation.storeType,
                                         wishDate: reservation.wishDate,
-                                        dealId: reservation.dealId
+                                        dealId: reservation.dealId,
+                                        cancelled: reservation.cancelled,
                                     };
                                 }
                                 return reviewReservarion = {
@@ -232,7 +236,6 @@ export class ReviewsService {
 
                 return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
             }),
-            // take(1),
             map((reservationInfo: any) => {
                 console.log(reservationInfo)
                 let reservation: Reservations = {
@@ -252,7 +255,9 @@ export class ReviewsService {
                     quantity: reservationInfo.quantity,
                     storeName: reservationInfo.storeName,
                     storeType: reservationInfo.storeType,
-                    wishDate: reservationInfo.wishDate
+                    wishDate: reservationInfo.wishDate,
+                    cancelled: reservationInfo.cancelled,
+                    dealId: reservationInfo.dealId
                 };
 
                 return reservation;

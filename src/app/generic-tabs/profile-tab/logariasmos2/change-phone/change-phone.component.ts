@@ -22,7 +22,13 @@ export class ChangePhoneComponent implements OnInit {
   ngOnInit() {
     this.form = this.fb.group({ 
       phone:  [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ]
-    })
+    });
+
+    this.logariasmosService.fetchPhone()
+    .subscribe(phone => {
+       ;
+      this.form.patchValue({phone: phone});
+    });
   }
 
   close() {

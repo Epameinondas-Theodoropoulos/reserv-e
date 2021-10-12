@@ -3,7 +3,7 @@ import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavControll
 import {  NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
-import { ErrorCodes } from 'src/app/shared/models/enums.model';
+import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { RecentSearch } from 'src/app/shared/models/recentSearch.model';
 import { Store } from 'src/app/shared/models/store.model';
@@ -35,6 +35,7 @@ export class SearchPage implements OnInit, OnDestroy {
   searchWithLettersSubscription: Subscription;
   currentDay: number;
   days: Days[];
+  storesTypeText: string;
   constructor(
     private storesService: StoresService, 
     private searchService: SearchService, 
@@ -58,7 +59,10 @@ export class SearchPage implements OnInit, OnDestroy {
       }
     })
 
-    this.storage.get('storeType').then(storeType => this.storeType = storeType)
+    this.storage.get('storeType').then(storeType => {
+      this.storeType = storeType
+      this.storesTypeText = StoreTypeIdEnum[this.storeType]
+    })
     
     this.recentSearchSubscription = this.searchService.recentSearchesObs
     .subscribe(recentSearches => {
@@ -86,8 +90,8 @@ export class SearchPage implements OnInit, OnDestroy {
     this.menuCtrl.enable(false, 'm1');
   }
 
-  setSearch(value: string) {
-    this.searchValue = value;
+  setSearch(value: {id: number, searchtext: string}) {
+    this.searchValue = value.searchtext;
     this.searchbar.value = this.searchValue;
     this.searchAll();
   }

@@ -19,13 +19,13 @@ export class LogariasmosService {
         private toastCtrl: ToastController
     ){}
 
-    private _userProperties$ = new Subject<{ fullname: { firstname: string; lastname: string; }; email: string; }>();
+    private _userProperties$ = new Subject<{ fullname: { firstname: string; lastname: string; }; email: string; phone: string; }>();
 
     get userProperties() {
         return this._userProperties$.asObservable();
     }
 
-    fetchUserProperties(): Observable<{ fullname: { firstname: string; lastname: string; }; email: string; }> {
+    fetchUserProperties(): Observable<{ fullname: { firstname: string; lastname: string; }; email: string; phone: string; }> {
 
         let fullname: Observable<{
             firstname: string;
@@ -33,10 +33,12 @@ export class LogariasmosService {
         }> = this.authService.fullname;
 
         let email: Observable<string> = this.authService.email;
+        let phone: Observable<string> = this.authService.phone;
 
         return forkJoin({
             fullname: fullname.pipe(take(1)),
-            email: email.pipe(take(1))
+            email: email.pipe(take(1)),
+            phone: phone.pipe(take(1)),
         }).pipe(
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού');
@@ -45,6 +47,18 @@ export class LogariasmosService {
             }),
             tap(userProperties => {
                 this._userProperties$.next(userProperties);
+            })
+        )
+    }
+
+    fetchPhone(): Observable<string> {
+        return this.authService.phone
+        .pipe(
+            take(1),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του τηλεφώνου');
+                return EMPTY;
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -67,7 +81,7 @@ export class LogariasmosService {
                 return of('Success')
             }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην ακύρωση της κράτησης');
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αλλαγή τηλεφώνου');
                 return EMPTY;
                 // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
@@ -94,7 +108,10 @@ export class LogariasmosService {
                 // return of(true);
             }),
             tap(resp => {
-                this.errorService.generalFailedAlert('Οουπς', 'Λαθος ισχύον κωδικός');
+                if(!resp) {
+                    this.errorService.generalFailedAlert('Οουπς', 'Λαθος ισχύον κωδικός');
+                }
+                
             }),
             catchError(error => {
                 
