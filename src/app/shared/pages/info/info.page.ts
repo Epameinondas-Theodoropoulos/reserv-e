@@ -75,6 +75,7 @@ export class InfoPage implements OnInit, OnDestroy {
   ngOnInit() {
     this.days = this.storesService.days;
     this.isLoading = true;
+    this.isLoadingReviews = true;
     this.detailType = DetailType;
     this.classificationValue = this.classificationValues[0];
     this.onlyWithComments = false;
@@ -87,7 +88,7 @@ export class InfoPage implements OnInit, OnDestroy {
     this.route.fragment.subscribe(fragment => {
       if(fragment === 'reviews') {
         this.selectedSegment = 'reviews';
-        this.getReviews();
+        
       }
     });
 
@@ -100,7 +101,26 @@ export class InfoPage implements OnInit, OnDestroy {
         }
 
         this.storeId = Number(paramMap.get("storeId"));
-
+        this.isLoading = true;
+        this.subs.push(this.storeTabService.fetchStore( this.storeId)
+        .subscribe(storeDetails => {
+          if(storeDetails) {
+            this.storeType = storeDetails.storeType;
+            this.store = storeDetails;
+            console.log('Inngo page: ', this.store)
+            this.isLoading = false;
+            if(this.selectedSegment === 'reviews') {
+              this.getReviews();
+            } else {
+              this.loadMap();
+            }
+            
+          }
+        },
+        error => {
+          
+          console.log(error)
+        }))
         
       }
     });
@@ -108,21 +128,7 @@ export class InfoPage implements OnInit, OnDestroy {
 
   ionViewWillEnter() {
     this.menuCtrl.enable(false, 'm1'); 
-    this.isLoading = true;
-    this.subs.push(this.storeTabService.fetchStore( this.storeId)
-    .subscribe(storeDetails => {
-      if(storeDetails) {
-        this.storeType = storeDetails.storeType;
-        this.store = storeDetails;
-        console.log(this.store)
-        this.isLoading = false;
-        this.loadMap();
-      }
-    },
-    error => {
-      
-      console.log(error)
-    }))
+
        
   }
 
