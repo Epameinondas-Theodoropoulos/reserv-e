@@ -26,12 +26,14 @@ const routes: Routes = [
       {
         path: "reservations-tab",
         loadChildren: () => import('../generic-tabs/reservations-tab/reservations-tab.module').then( m => m.ReservationsTabPageModule),
-        canActivate: [ReservationsTabGuard]
+        canActivate: [ReservationsTabGuard],
+        runGuardsAndResolvers: 'always'
       },
       {
         path: "profile-tab",
         loadChildren: () => import('../generic-tabs/profile-tab/profile-tab.module').then( m => m.ProfileTabPageModule),
-        canActivate: [ProfileTabGuard]
+        canActivate: [ProfileTabGuard],
+        runGuardsAndResolvers: 'always'
       },
       {
         path: "notifications-tab",

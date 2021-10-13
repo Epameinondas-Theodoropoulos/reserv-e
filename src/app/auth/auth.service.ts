@@ -32,93 +32,12 @@ export interface AuthResponseData {
 export class AuthService implements OnDestroy {
   // ta vgazoume giati tha kanoyme diaforetika twra to authentication.
   // ftiaxame to user.model.ts poy den to eixam prin
-   private _userIsAuthneticated: boolean = false ; // kanonika false. to kanoume tru gia na mhn patame synexeia login
-   private _userId: string = null;
-  private _user = new BehaviorSubject<User>(null);
+    private _userIsAuthneticated: boolean = false ; // kanonika false. to kanoume tru gia na mhn patame synexeia login
+    private _userId: string = null;
+    private _user = new BehaviorSubject<User>(null);
   // private activeLogoutTimer: any;
 
-  constructor(
-    private appHttpClient: ApplicationHttpClient,
-    private storage: StorageService
-    ) {}
-
-  autoLogin(guard?: string)
-  {
-    //to from pairnei ena promise kai thn akouei kai thn metatrepei se ena observable
-    return from(this.storage.get('authData'))
-    .pipe(
-      switchMap(storedData => {
-        if(!storedData) {
-          return of(null);
-        }
-        const request = {
-          id: storedData.userId,
-          token: storedData.token
-        }
-        return this.appHttpClient.post(environment.endpoints.auth.autologin, request)
-        .pipe(map((userData: any) => {
-          const storedData: AuthResponseData = {
-            id: userData.id,
-            email: userData.email,
-            token: userData.token,
-            points: userData.points,
-            fullname: {
-              firstname: userData.firstname,
-              lastname: userData.lastname
-            },
-            phone: userData.phone
-          }
-          return storedData;
-        }))
-      }),
-      //I will need the map operator to convert that data I'm extracting from the storage to something I can use for actually creating a user object
-      map(storedData => {
-        if(!storedData)
-        {
-          return null;
-        }
-
-        const user = new User(
-          storedData.id,
-          storedData.email,
-          storedData.points,
-          storedData.fullname,
-          storedData.phone,
-          storedData.token,
-        );
-        return user;
-      }),
-      tap((user: User) => {
-        if(user)
-        {
-          this._user.next(user);
-          this.storeAuthData(user.id, user.token, user.email, user.points, user.fullname, user.phone );
-          // this.autoLogout(user.tokenDuration);
-        }
-      }),
-      map(user => {
-        if(guard === 'AuthGuard') {
-            return true;
-          }
-        return !!user;
-      })
-    );
-  }
-
-  
-/*private autoLogout(duration: number)
-  {
-    if(this.activeLogoutTimer)
-    {
-      clearTimeout(this.activeLogoutTimer);
-    }
-    this.activeLogoutTimer = setTimeout(() => {
-      this.logout();
-    }, duration);
-  }
-*/
-  
-get userIsAuthneticated() {
+  get userIsAuthneticated() {
     console.log("get gia userIsAuthneticated");
     // return this._userIsAuthneticated;
     return this._user.asObservable().pipe(
@@ -205,6 +124,89 @@ get userIsAuthneticated() {
       })
     )
   }
+
+  constructor(
+    private appHttpClient: ApplicationHttpClient,
+    private storage: StorageService
+    ) {}
+
+  autoLogin(guard?: string)
+  {
+    //to from pairnei ena promise kai thn akouei kai thn metatrepei se ena observable
+    return from(this.storage.get('authData'))
+    .pipe(
+      switchMap(storedData => {
+        if(!storedData) {
+          return of(null);
+        }
+        const request = {
+          id: storedData.userId,
+          token: storedData.token
+        }
+        return this.appHttpClient.post(environment.endpoints.auth.autologin, request)
+        .pipe(map((userData: any) => {
+          const storedData: AuthResponseData = {
+            id: userData.id,
+            email: userData.email,
+            token: userData.token,
+            points: userData.points,
+            fullname: {
+              firstname: userData.firstname,
+              lastname: userData.lastname
+            },
+            phone: userData.phone
+          }
+          return storedData;
+        }))
+      }),
+      //I will need the map operator to convert that data I'm extracting from the storage to something I can use for actually creating a user object
+      map(storedData => {
+        if(!storedData)
+        {
+          return null;
+        }
+
+        const user = new User(
+          storedData.id,
+          storedData.email,
+          storedData.points,
+          storedData.fullname,
+          storedData.phone,
+          storedData.token,
+        );
+        return user;
+      }),
+      tap((user: User) => {
+        if(user)
+        {
+          this._user.next(user);
+          this.storeAuthData(user.id, user.token, user.email, user.points, user.fullname, user.phone );
+          // this.autoLogout(user.tokenDuration);
+        }
+      }),
+      map(user => {
+        if(guard === 'AuthGuard') {
+            return true;
+          }
+        return !!user;
+      })
+    );
+  }
+
+  
+/*private autoLogout(duration: number)
+  {
+    if(this.activeLogoutTimer)
+    {
+      clearTimeout(this.activeLogoutTimer);
+    }
+    this.activeLogoutTimer = setTimeout(() => {
+      this.logout();
+    }, duration);
+  }
+*/
+  
+
 
   login(credentials: {username, password}) {
     // twra epeidh tha kanoyme kanoniko login tha to valoyme se allo shmeio
@@ -304,6 +306,8 @@ get userIsAuthneticated() {
     };
     this.storage.set('authData', data); // to theloume gia to autologin
   }
+
+  
 
   
 

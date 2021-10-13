@@ -7,3 +7,9 @@ ion-content {
 ion-title {
     font-size: 0.8em;
 }
+
+ion-item {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+}

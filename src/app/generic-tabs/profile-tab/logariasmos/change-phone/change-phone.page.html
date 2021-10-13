@@ -1,0 +1,58 @@
+<ion-header mode="md">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" mode="md">
+      <ion-buttons slot="start" mode="md">
+        <ion-back-button defaultHref="/home/tabs/profile-tab/logariasmos" (click)="back()"  ></ion-back-button>
+      </ion-buttons>
+      <!-- <ion-button (click)="close()" >
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button> -->
+      <!-- <ion-back-button *ngIf="level > 0" [routerAnimation]="leavingAnimation"></ion-back-button> -->
+    </ion-buttons>
+    <ion-title>
+      <h6>Αλλαγη Τηλεφωνου</h6>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list >
+    <ion-item lines="full" class="text-item">
+      <ion-text>
+        Πρέπει να δώσεις το κινητό σου τηλέφωνο για να ολοκληρώσεις την κράτηση σου. Πάτησε αποστολή για να λάβεις το κωδικό επαλήθευσης
+      </ion-text>
+    </ion-item>
+    <form [formGroup]="form">
+
+      <ion-item >
+        <ion-label position="stacked">Τηλεφωνο</ion-label>
+        <ion-intl-tel-input defaultCountryiso="gr" onlyCountries="['gr', 'cy']"  formControlName="phone" ></ion-intl-tel-input>
+      </ion-item>
+
+      <!-- <div *ngIf="phone.dirty && phone.errors" class="errors">
+        <span *ngIf="phone.errors?.required">Το τηλέφωνο είναι απαραίτητο</span>
+        <span *ngIf="phone.errors?.pattern">Δεν είναι η σωστή μορφή τηλεφώνου</span>
+      </div>  -->
+
+      <div *ngIf="phone.invalid && phone.touched" class="errors">
+        <ion-text  *ngIf="phone.errors.required">
+          <p class="ion-no-margin"><sub>Το τηλέφωνο είναι απαραίτητο</sub></p>
+        </ion-text>
+        <ion-text  *ngIf="phone.errors.phone">
+          <p class="ion-no-margin"><sub>Δεν είναι η σωστή μορφή τηλεφώνου</sub></p>
+        </ion-text>
+      </div>
+
+
+    </form>
+  </ion-list>
+
+
+</ion-content>
+<!-- !form.valid || (!form.valid && !openSendSms) -->
+<ion-footer>
+  <ion-button type="button" class="ion-text-start" expand="block" (click)="onSubmit()" color="tertiary" [disabled]="!form.valid || (form.valid && openSendSms)" >
+    <!-- <ion-icon name="save-outline" slot="end"></ion-icon> -->
+    Αποστολή κωδικού
+  </ion-button>
+</ion-footer>

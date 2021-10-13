@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ToastController } from "@ionic/angular";
+import { IonIntlTelInputModel } from "ion-intl-tel-input";
 import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
@@ -20,6 +21,12 @@ export class LogariasmosService {
     ){}
 
     private _userProperties$ = new Subject<{ fullname: { firstname: string; lastname: string; }; email: string; phone: string; }>();
+
+    private _phone$ = new Subject<IonIntlTelInputModel>();
+
+    get phone () {
+        return this._phone$.asObservable();
+    }
 
     get userProperties() {
         return this._userProperties$.asObservable();
@@ -51,10 +58,19 @@ export class LogariasmosService {
         )
     }
 
-    fetchPhone(): Observable<string> {
+    fetchPhone(): Observable<any> {
         return this.authService.phone
         .pipe(
             take(1),
+            tap(phone => {
+                let phoneBackEnd: IonIntlTelInputModel = {
+                    dialCode: '+30',
+                    internationalNumber: '+30 697 066 5990',
+                    isoCode: 'gr',
+                    nationalNumber: '697 066 5991'
+                  }
+                this._phone$.next(phoneBackEnd);
+            }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του τηλεφώνου');
                 return EMPTY;
@@ -63,7 +79,7 @@ export class LogariasmosService {
         )
     }
 
-    changePhone(phone: string): Observable<any> {
+    changePhoneSendSms(phone: IonIntlTelInputModel): Observable<any> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -82,6 +98,31 @@ export class LogariasmosService {
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αλλαγή τηλεφώνου');
+                return EMPTY;
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+            })
+        )
+    }
+
+    confirmationOfChangePhoneWithSms(smsCode: number) {
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                
+                if(!userId) {
+                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                }   
+
+                const request = {
+                    smsCode
+                }
+
+                // return this.appHttpClient.post(environment.endpoints.store., request);
+                return of('Success')
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
                 return EMPTY;
                 // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })

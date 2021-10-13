@@ -48,14 +48,7 @@
       <ion-item (click)="goChangePhone()">
         <ion-label position="stacked">Τηλεφωνο</ion-label>
         <ion-input readonly type="text" inputmode="numeric" formControlName="phone" maxlength="10"></ion-input>
-        <!-- <ion-input readonly></ion-input> -->
       </ion-item>
-
-      <!-- <div *ngIf="phone.dirty && phone.errors" class="errors">
-        <span *ngIf="phone.errors?.required">Το τηλέφωνο είναι απαραίτητο</span>
-        <span *ngIf="phone.errors?.pattern">Δεν είναι η σωστή μορφή τηλεφώνου</span>
-      </div> -->
-
     </div>
 
     <!-- Open another modal from code -->
@@ -64,7 +57,7 @@
       Αλλαγή κωδικού
     </ion-button>
 
-    <ion-button type="submit" class="ion-text-start" expand="full" color="tertiary" [disabled]="logariasmosForm.valid && openSave" *ngIf="level === 0">
+    <ion-button type="submit" class="ion-text-start" expand="full" color="tertiary" [disabled]="!logariasmosForm.valid || (logariasmosForm.valid && openSave)" *ngIf="level === 0">
       <ion-icon name="save-outline" slot="end"></ion-icon>
       Αποθήκευση
     </ion-button>

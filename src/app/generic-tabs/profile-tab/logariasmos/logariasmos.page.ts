@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { AnimationBuilder, AnimationController, IonRouterOutlet, MenuController, ModalController, NavController } from '@ionic/angular';
 import { ModalBaseComponent } from '../../../shared/components/modal-base/modal-base.component';
-import {leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../../shared/animation';
+import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../../../shared/animation';
 import { ChangePasswordComponent } from './change-password/change-password.component';
-import { ChangePhoneComponent } from './change-phone/change-phone.component';
+// import { ChangePhoneComponent } from './change-phone/change-phone.page';
 import { FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { LogariasmosService } from './logariasmos.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 
@@ -24,6 +24,7 @@ export class LogariasmosPage implements OnInit {
   originalFirstname: string;
   originalLastname: string;
   originalEmail: string;
+  originalPhone: string;
   openSave: boolean;
 
   constructor(    
@@ -34,7 +35,8 @@ export class LogariasmosPage implements OnInit {
     private router: Router,
     private logariasmosService: LogariasmosService,
     private navCtrl: NavController,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private route: ActivatedRoute
     ) { }
 
   ngOnInit(  ) {
@@ -62,11 +64,12 @@ export class LogariasmosPage implements OnInit {
       this.originalFirstname = userProperties.fullname.firstname;
       this.originalLastname = userProperties.fullname.lastname;
       this.originalEmail = userProperties.email;
+      this.originalPhone = userProperties.phone //.internationalNumber;
 
       this.logariasmosForm.patchValue({firstname: userProperties.fullname.firstname});
       this.logariasmosForm.patchValue({lastname: userProperties.fullname.lastname});
       this.logariasmosForm.patchValue({email: userProperties.email});
-      this.logariasmosForm.patchValue({phone: userProperties.phone});
+      this.logariasmosForm.patchValue({phone: userProperties.phone}); //.internationalNumber
       this.loading = false;
     });
 
@@ -113,26 +116,32 @@ export class LogariasmosPage implements OnInit {
   }
 
   goChangePhone() {
-    this.modalCtrl.create({
-      presentingElement: this.routerOutlet.nativeEl,
-      enterAnimation: enterAnimation.bind(this),
-      leaveAnimation: leaveAnimation.bind(this),
-      component: ModalBaseComponent,
-      componentProps: {
-        rootPage: ChangePhoneComponent
-      },
-      keyboardClose: false,
-      mode:"md",
-    })
-    .then((modalEl : HTMLIonModalElement) => {
-      modalEl.present();
-      modalEl.onWillDismiss().then(data => {
-        if(data.data) {
-          this.phone.patchValue(data.data)
-        }
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation,
+      relativeTo: this.route
+    }
+
+    this.navCtrl.navigateForward(['change-phone'], animations);
+    // this.modalCtrl.create({
+    //   presentingElement: this.routerOutlet.nativeEl,
+    //   enterAnimation: enterAnimation.bind(this),
+    //   leaveAnimation: leaveAnimation.bind(this),
+    //   component: ModalBaseComponent,
+    //   componentProps: {
+    //     rootPage: ChangePhoneComponent
+    //   },
+    //   keyboardClose: false,
+    //   mode:"md",
+    // })
+    // .then((modalEl : HTMLIonModalElement) => {
+    //   modalEl.present();
+    //   modalEl.onWillDismiss().then(data => {
+    //     if(data.data) {
+    //       this.phone.patchValue(data.data)
+    //     }
         
-      })
-    })
+    //   })
+    // })
   }
 
   onSubmit() {

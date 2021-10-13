@@ -4,8 +4,6 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
-//import { MyprofilePageRoutingModule } from './myprofile-routing.module';
-
 import { ProfileTabPage } from './profile-tab.page';
 import { SharedModule } from '../../shared/shared.module';
 import { RouterModule, Routes } from '@angular/router';
@@ -19,7 +17,7 @@ const routes: Routes = [
   },
   {
     path: 'logariasmos',
-    loadChildren: () => import('./logariasmos2/logariasmos.module').then( m => m.LogariasmosPageModule)
+    loadChildren: () => import('./logariasmos/logariasmos.module').then( m => m.LogariasmosPageModule)
   },
   {
     path: 'favourites',
@@ -33,6 +31,10 @@ const routes: Routes = [
     path: 'reviews',
     loadChildren: () => import('./reviews/reviews.module').then( m => m.ReviewsPageModule)
   },
+  {
+    path: '**',
+    redirectTo: '/home/tabs/profile-tab'
+  }
 
 ];
 

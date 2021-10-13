@@ -1,19 +1,19 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { ChangePhoneComponent } from './change-phone.component';
+import { ChangePhonePage } from './change-phone.page';
 
 describe('ChangePhoneComponent', () => {
-  let component: ChangePhoneComponent;
-  let fixture: ComponentFixture<ChangePhoneComponent>;
+  let component: ChangePhonePage;
+  let fixture: ComponentFixture<ChangePhonePage>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ChangePhoneComponent ],
+      declarations: [ ChangePhonePage ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ChangePhoneComponent);
+    fixture = TestBed.createComponent(ChangePhonePage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

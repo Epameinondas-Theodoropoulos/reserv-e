@@ -17,7 +17,7 @@ const routes: Routes = [
     loadChildren: () => import('./store-step2/store-step2.module').then( m => m.StoreStep2PageModule),
     // canLoad: [AuthGuard]
     canActivate: [StoreStep2Guard],
-    // runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always'
   },
   {
     path: 'store-step-deals',
@@ -28,7 +28,7 @@ const routes: Routes = [
     path: 'store-step3',
     loadChildren: () => import('./store-step3/store-step3.module').then( m => m.StoreStep3PageModule),
     canActivate: [StoreStep3Guard],
-    // runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always'
   },
   {
     path: 'confirmation',

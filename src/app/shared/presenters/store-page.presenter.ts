@@ -82,7 +82,7 @@ export class StorePagePresenter {
     }
 
     logScrolling(event: any, content: IonContent, platform: Platform, renderer2: Renderer2, toolbar: any, storesService: StoresService, header: any, headerTitle: any, storage: StorageService) {
-         ;
+         
         storage.get('back-from-step2').then(back => {
             content.getScrollElement().then(elem => {
                 if(!platform.is("tablet") && !platform.is("ipad")) {

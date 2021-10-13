@@ -18,3 +18,9 @@ ion-content {
     padding-top: 5px;
     padding-bottom: 5px;
 }
+
+ion-item {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+}
