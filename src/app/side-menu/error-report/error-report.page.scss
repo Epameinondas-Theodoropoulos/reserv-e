@@ -1,0 +1,27 @@
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+ion-item {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+    margin-top: 1.5vh;
+}
+
+.input-group {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.errors {
+    font-size: small;
+    color: #fff;
+    background: var(--ion-color-danger);
+    padding-left: 15px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}

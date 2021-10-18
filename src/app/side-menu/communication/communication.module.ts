@@ -7,6 +7,8 @@ import { IonicModule } from '@ionic/angular';
 import { CommunicationPageRoutingModule } from './communication-routing.module';
 
 import { CommunicationPage } from './communication.page';
+import { CallNumber } from '@ionic-native/call-number/ngx';
+
 
 @NgModule({
   imports: [
@@ -14,7 +16,11 @@ import { CommunicationPage } from './communication.page';
     FormsModule,
     IonicModule,
     CommunicationPageRoutingModule
+    
   ],
-  declarations: [CommunicationPage]
+  declarations: [CommunicationPage],
+  providers: [
+    CallNumber, 
+  ]
 })
 export class CommunicationPageModule {}

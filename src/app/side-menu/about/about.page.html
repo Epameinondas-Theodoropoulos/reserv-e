@@ -1,9 +1,39 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>about</ion-title>
+<ion-header mode="md">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" mode="md">
+      <ion-buttons slot="start" mode="md">
+        <ion-back-button defaultHref="/home/tabs/home-choices" (click)="back()"  ></ion-back-button>
+      </ion-buttons>
+    </ion-buttons>
+    <ion-title>
+      <h6>Σχετικά</h6>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+
+  <ion-list>
+
+    <ion-item detail (click)="whatIs()">
+      <ion-label> Τι είναι το reserv-e </ion-label>
+    </ion-item>
+
+    <ion-item detail (click)="howWorks()">
+      <ion-label> Πως λειτουργεί </ion-label>
+    </ion-item>
+
+    <ion-item detail (click)="faq()">
+      <ion-label> FAQ </ion-label>
+    </ion-item>
+
+    <ion-item detail (click)="termsOfUse()">
+      <ion-label> Όροι χρήσης </ion-label>
+    </ion-item>
+
+    <ion-item detail (click)="pivacyPolicy()">
+      <ion-label> Πολιτική απορρήτου </ion-label>
+    </ion-item>
+  </ion-list>
 
 </ion-content>

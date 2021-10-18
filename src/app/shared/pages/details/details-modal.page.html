@@ -1,13 +1,25 @@
-<ion-header mode="md">
+<ion-header mode="md" *ngIf="!from.includes('about')">
   <ion-toolbar color="primary">
     <ion-title>{{title}}</ion-title>
-    <ion-buttons slot="end" mode="md">
-      <ion-button (click)="dismissModal()">ΟΚ</ion-button>
+    <ion-buttons slot="end" mode="md" >
+      <ion-button  (click)="dismissModal()">ΟΚ</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-header mode="md" *ngIf="from.includes('about') && !aboutLoading">
+  <ion-toolbar color="primary">
+    <ion-title>{{title}}</ion-title>
+    <ion-buttons slot="start" mode="md">
+      <ion-button  (click)="dismissModal()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>           
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+
   <ion-item *ngIf="from == 'step3'" class="item-border" >
     <ion-text>
       {{text}}
@@ -121,6 +133,22 @@
         </ion-text>
       </ion-item>
     </ion-item-group>
+  </ion-item>
+
+  <ion-item lines="none"  *ngIf="from === 'about-whatis' && !aboutLoading">
+    {{text}}
+  </ion-item>
+  <ion-item lines="none"  *ngIf="from === 'about-howWorks' && !aboutLoading">
+    {{text}}
+  </ion-item>
+  <ion-item lines="none"  *ngIf="from === 'about-faq' && !aboutLoading">
+    {{text}}
+  </ion-item>
+  <ion-item lines="none"  *ngIf="from === 'about-termsOfUse' && !aboutLoading">
+    {{text}}
+  </ion-item>
+  <ion-item lines="none"  *ngIf="from === 'about-pivacyPolicy' && !aboutLoading">
+    {{text}}
   </ion-item>
 
 </ion-content>

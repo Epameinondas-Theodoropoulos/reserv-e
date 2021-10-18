@@ -41,7 +41,6 @@ export class HomePage implements OnInit, OnDestroy {
     private menuCtrl: MenuController,
     private animationCtrl: AnimationController
   ) {
-    this.menuCtrl.enable(true, 'm1');
   }
 
 
@@ -139,6 +138,14 @@ export class HomePage implements OnInit, OnDestroy {
     console.log("Home will enter")
     
   }
+
+  // ionViewDidEnter() {
+  //   debugger;
+  //   this.menuCtrl.enable(true, 'm1'); 
+
+  // }
+
+
 
   ngOnDestroy() {
     this.closed$.next();

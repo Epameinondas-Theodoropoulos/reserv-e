@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { PrivacyPageRoutingModule } from './privacy-routing.module';
 
 import { PrivacyPage } from './privacy.page';
+import { DeleteModalComponent } from './delete-modal/delete-modal.component';
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { PrivacyPage } from './privacy.page';
     IonicModule,
     PrivacyPageRoutingModule
   ],
-  declarations: [PrivacyPage]
+  declarations: [PrivacyPage, DeleteModalComponent],
+  entryComponents: [DeleteModalComponent]
 })
 export class PrivacyPageModule {}

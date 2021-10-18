@@ -8,6 +8,10 @@ import { Component, OnInit } from '@angular/core';
 export class ModalBaseComponent implements OnInit {
 
   rootPage: any;
+  about: string;
+  from: string;
+  title: string;
+  text: string;
 
   constructor() { }
 

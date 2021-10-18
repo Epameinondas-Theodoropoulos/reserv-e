@@ -1,0 +1,30 @@
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+ion-item {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+
+    margin-top: 1.5vh;
+}
+
+.personal-data::part(native) {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.text {
+    font-size: 0.7em;
+}
+
+.text-big {
+    font-size: 0.9em;
+}
+
+.label-bold {
+    font-weight: bold;
+}
+

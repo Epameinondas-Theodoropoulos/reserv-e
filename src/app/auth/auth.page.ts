@@ -10,7 +10,7 @@ import {
   keyframes,
   group
 } from "@angular/animations";
-import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton, IonToggle, IonCard, AnimationController, Platform } from "@ionic/angular";
+import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton, IonToggle, IonCard, AnimationController, Platform, MenuController } from "@ionic/angular";
 import { FormBuilder, FormGroup, NgForm, Validators } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
@@ -56,7 +56,8 @@ export class AuthPage implements OnInit {
     private activatedRoute: ActivatedRoute,
     private keyboard: Keyboard,
     private platform: Platform,
-    private errorService: ErrorService
+    private errorService: ErrorService,
+    private menuCtrl: MenuController
     // private radioCtrl: IonRadio
   ) {}
 
@@ -65,7 +66,7 @@ export class AuthPage implements OnInit {
     this.isModal = false;
     this.credentials = this.fb.group({
         username: ['simple', [Validators.required]],
-        password: ['gala!@222', [Validators.required, Validators.minLength(6)]], //old: gala!@222 - new: gala!@222A
+        password: ['gala!@222S', [Validators.required, Validators.minLength(6)]], //old: gala!@222 - new: gala!@222S
       });
 
     // if(!this.platform.is('desktop')) {
@@ -83,10 +84,13 @@ export class AuthPage implements OnInit {
 }
 
 ionViewWillEnter() {
-// 
+  
 }   
+
+
 ionViewDidEnter() {
-    this.renderer.setAttribute(this.content.el, 'style', '--background: url('+ this.contentimg +') 0 0/100% 100% no-repeat')
+    this.renderer.setAttribute(this.content.el, 'style', '--background: url('+ this.contentimg +') 0 0/100% 100% no-repeat');
+    this.menuCtrl.enable(false, 'm1');
 }
 
   onSubmit() {
@@ -202,7 +206,7 @@ ionViewDidEnter() {
           animationDirection: 'back'
         }
         this.navCtrl.navigateRoot("/home", options);
-        this.storage.set('auth-page', true); 
+        this.storage.set('auth-page', true); //we use it to authOld.guard.ts 
       }
     })
     // this.router.navigateByUrl('/home');

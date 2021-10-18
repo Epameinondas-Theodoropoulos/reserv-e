@@ -1,9 +1,59 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>error-report</ion-title>
+<ion-header mode="md">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" mode="md">
+      <ion-buttons slot="start" mode="md">
+        <ion-back-button defaultHref="/home/tabs/home-choices" (click)="back()"  ></ion-back-button>
+      </ion-buttons>
+    </ion-buttons>
+    <ion-title>
+      <h6>Αναφορά Προβλήματος</h6>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+  <ion-list *ngIf="!loading">
+    <form  [formGroup]="logariasmosForm">
+      <div class="input-group">
 
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input inputmode="email" type="email" formControlName="email" clearInput></ion-input>
+        </ion-item>
+  
+        <div *ngIf="(email.dirty || email.touched) && email.errors" class="errors">
+          <span *ngIf="email.errors?.required">Το email είναι απαραίτητο</span>
+          <span *ngIf="email.errors?.email">Λάθος μορφή email</span>
+        </div>
+  
+        <ion-item>
+          <ion-label position="stacked">Ονομα</ion-label>
+          <ion-input inputmode="text" type="text" formControlName="fullname" clearInput></ion-input>
+        </ion-item>
+  
+        <div *ngIf="(fullname.dirty || fullname.touched) && fullname.errors" class="errors">
+          <span *ngIf="fullname.errors?.required">Το όνομα είναι απαραίτητο</span>
+          <span *ngIf="fullname.errors?.minlength">Τουλάχιστον 5 χαρακτήρες</span>
+        </div>
+
+        <ion-item>
+          <ion-label position="stacked">Περιγραφή</ion-label>
+          <ion-textarea autoGrow placeholder="Τουλάχιστον 40 χαρακτήρες" inputmode="text" type="text" formControlName="desciption" clearInput></ion-textarea>
+        </ion-item>
+
+        <div *ngIf="(desciption.dirty || desciption.touched) && desciption.errors" class="errors">
+          <span *ngIf="desciption.errors?.required">Η περιγραφή είναι απαραίτητη</span>
+          <span *ngIf="desciption.errors?.minlength">Τουλάχιστον 40 χαρακτήρες</span>
+        </div>
+
+    </div>
+    </form>
+  </ion-list>
 </ion-content>
+
+<ion-footer>
+  <ion-button (click)="onSubmit()" type="button" class="ion-text-start" expand="full" color="tertiary" [disabled]="!logariasmosForm.valid" >
+    <ion-icon name="send-outline" slot="end"></ion-icon>
+    Αποστολή
+  </ion-button>
+</ion-footer>

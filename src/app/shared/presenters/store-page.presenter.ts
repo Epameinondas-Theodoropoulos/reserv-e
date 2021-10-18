@@ -297,6 +297,7 @@ export class StorePagePresenter {
       navigateToStore(geolocation: Geolocation, launchNavigator: LaunchNavigator) {
         geolocation.getCurrentPosition().then((resp) => {
       
+          // this is the position of the user
           const latitude = resp.coords.latitude;
           const longitude = resp.coords.longitude;
     
@@ -306,6 +307,7 @@ export class StorePagePresenter {
             app: launchNavigator.APP.GOOGLE_MAPS
           }
           
+          // this is the position of the store
           launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
             .then(
               success => console.log('Launched navigator'),

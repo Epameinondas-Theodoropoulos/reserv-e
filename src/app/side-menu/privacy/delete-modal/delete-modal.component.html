@@ -1,0 +1,25 @@
+<ion-grid>
+  <ion-row class="ion-margin-top">
+    <ion-col>
+      <ion-label>
+        Θέλεις σίγουρα να μας αποχωριστείς;
+      </ion-label>
+    </ion-col>
+  </ion-row>
+  <ion-row class="ion-justify-content-center ion-margin-top">
+    <ion-col size="5">
+      <div class="ion-text-center">
+        <ion-button type="button" class="ion-text-center" expand="block" (click)="deleteChoice(false)">
+          Όχι 😊
+        </ion-button>
+      </div>
+    </ion-col>
+    <ion-col size="5">
+      <div class="ion-text-center">
+        <ion-button type="button" class="ion-text-center yes-btn" expand="block" (click)="deleteChoice(true)">
+          Ναι 😢
+        </ion-button>
+      </div>
+    </ion-col>
+  </ion-row>
+</ion-grid>

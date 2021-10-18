@@ -27,6 +27,24 @@ export class LogariasmosPage implements OnInit {
   originalPhone: string;
   openSave: boolean;
 
+  
+  get email() {
+    return this.logariasmosForm.get('email');
+  }
+
+  get phone() {
+    return this.logariasmosForm.get('phone');
+  }
+
+  get firstname() {
+    return this.logariasmosForm.get('firstname');
+  }
+
+  get lastname() {
+    return this.logariasmosForm.get('lastname');
+  }
+
+
   constructor(    
     private modalCtrl: ModalController, 
     private routerOutlet: IonRouterOutlet,
@@ -158,22 +176,6 @@ export class LogariasmosPage implements OnInit {
     }
 
     this.navCtrl.navigateBack('/home/tabs/profile-tab', animations);
-  }
-
-  get email() {
-    return this.logariasmosForm.get('email');
-  }
-
-  get phone() {
-    return this.logariasmosForm.get('phone');
-  }
-
-  get firstname() {
-    return this.logariasmosForm.get('firstname');
-  }
-
-  get lastname() {
-    return this.logariasmosForm.get('lastname');
   }
 
 }

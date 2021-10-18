@@ -1,0 +1,124 @@
+import { Injectable } from "@angular/core";
+import { Router } from "@angular/router";
+import { AlertController, IonTabButton, LoadingController, ModalController, NavController, Platform } from '@ionic/angular';
+import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
+import { EMPTY, forkJoin, Observable, of, throwError } from "rxjs";
+import { catchError, delay, switchMap, take, tap } from "rxjs/operators";
+import { AuthService } from "src/app/auth/auth.service";
+import { ErrorCodes } from "../models/enums.model";
+import { ErrorService } from "./error.service";
+
+@Injectable({ providedIn: "root" })
+export class SideMenuService {
+
+    constructor(
+        private authService: AuthService,
+        private errorService: ErrorService
+    ){}
+
+    fetchNewsLetters() {
+
+    }
+
+    fetchUserId() {
+        return this.authService.userId.pipe(take(1));
+    }
+
+    fetchUserProperties(): Observable<{ fullname: { firstname: string; lastname: string; }; email: string; }> {
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                if(!userId) {
+                    return EMPTY;
+                }   
+
+                let fullname: Observable<{
+                    firstname: string;
+                    lastname: string;
+                }> = this.authService.fullname;
+        
+                let email: Observable<string> = this.authService.email;
+        
+                return forkJoin({
+                    fullname: fullname.pipe(take(1)),
+                    email: email.pipe(take(1)),
+                });
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού');
+                return EMPTY;
+            })
+        );
+    }
+
+    saveNewsLetters(newsletters: boolean) {
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                if(!userId) {
+                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                }   
+
+                return of(true).pipe(delay(2000));
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αποθήκευση των επιλογών σας');
+                return EMPTY;
+            })
+        )
+    }
+
+    deleteAccount() {
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                if(!userId) {
+                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                }   
+
+                return of(true).pipe(delay(2000));
+            }),
+            switchMap(resp => {
+                return this.authService.logout();
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην διαγραφή του λογαριασμού');
+                return EMPTY;
+            })
+        )
+    }
+
+    sendErrorReport() {
+        return of(true).pipe(delay(2000));
+    }
+
+    whatIs(from: string) {
+        const text: string = 'Το reserv-e είναι.....'
+        return of(text).pipe(delay(1000));
+    }
+    
+    howWorks(from: string) {
+        const text: string = 'Το reserv-e δουλεύει με ενα πολυ απλο τροπο.....'
+        return of(text).pipe(delay(1000));
+    }
+
+    faq(from: string) {
+        const text: string = 'Πως κανεις την κρατηση σου;.....'
+        return of(text).pipe(delay(1000));
+    }
+
+    termsOfUse(from: string) {
+        const text: string = 'Οι οροι χρησης ειναι.....'
+        return of(text).pipe(delay(1000));
+    }
+
+    pivacyPolicy(from: string) {
+        const text: string = 'Η πολιτικη απορρητου είναι.....'
+        return of(text).pipe(delay(1000));
+    }
+
+
+}

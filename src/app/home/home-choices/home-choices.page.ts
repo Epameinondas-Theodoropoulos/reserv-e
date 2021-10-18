@@ -57,11 +57,17 @@ export class HomeChoicesPage implements OnInit {
    
   }
 
-  ionViewWillEnter() {
-    console.log("Home Choices will enter");
-    this.menuCtrl.enable(true, 'm1');
-    
+  ionViewWillEnter(): void {
+    console.log("Home Choices will enter");  
+ 
   }
+
+  ionViewDidEnter() {
+    debugger;
+    this.menuCtrl.enable(true, 'm1'); 
+
+  }
+
 
   ngAfterViewInit() {
     this.renderer.setAttribute(this.clubs.el, 'style', 'background-image: url('+ this.clubsimg +')')

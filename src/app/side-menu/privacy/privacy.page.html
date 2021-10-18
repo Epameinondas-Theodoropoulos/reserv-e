@@ -1,9 +1,85 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>privacy</ion-title>
+<ion-header mode="md">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" mode="md">
+      <ion-buttons slot="start" mode="md">
+        <ion-back-button defaultHref="/home/tabs/home-choices" (click)="back()"  ></ion-back-button>
+      </ion-buttons>
+    </ion-buttons>
+    <ion-title>
+      <h6>Προσωπικά δεδομένα</h6>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+
+  <ion-list lines="none">
+    <ion-item>
+      <ion-text class="text-big">
+        Η ομάδα του reserv-e δεσμεύεται για την προστασία των προσωικών σου δεδομένων και συμεφωνεί με την νέα Ευρωπαϊκή νομοθεσία 
+        σχετικά με την Προστασία Προσωπικών Δεδομένων (GDPR).
+      </ion-text>
+    </ion-item>
+
+    <ion-item>
+      <ion-label class="label-bold text-big">
+        Θέλουμε τη συγκατάθεση σου:
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-text class="text">
+        Χρειάζεται να γνωριζούμε ποιος έχει καταχωρήσει την κράτηση. Είναι απαραίτητη η αποθήκευση και επεξεργασία των προσωικών σου δεδομένων.
+      </ion-text>
+    </ion-item>
+
+    <ion-item>
+      <ion-label class="label-bold text-big">
+        Απαραίτητα Προσωπικά Δεδομένα:
+      </ion-label>
+    </ion-item>
+
+    <ion-item class="personal-data text">
+      <ion-text>
+        • Το όνομά σου
+      </ion-text>
+      <ion-text>
+        • Το email σου
+      </ion-text>
+      <ion-text>
+        • Το κινητό σου τηλέφωνο
+      </ion-text>
+    </ion-item>
+
+    <ion-item class="text">
+      <ion-label class="ion-text-wrap">Θέλω να λαμβάνω newsletters και πρωοθητικά μηνύματα μέσω των στοιχείων επικοινωνίας που σας έχω δώσει</ion-label>
+      <ion-checkbox slot="start" color="success" [(ngModel)]="newsletters"></ion-checkbox>
+    </ion-item>
+
+    <ion-button type="button" class="ion-text-center" expand="block" (click)="saveNewsLetter()">
+      Αποθήκευση Αλλαγών
+    </ion-button>
+
+    <ion-item-divider></ion-item-divider>
+
+    <ion-item>
+      <ion-label class="label-bold text-big">
+        Διαγραφή λογαριασμού: 
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-text class="text">
+        Μπορείς να διαγράψεις το λογαριασμό σου, αλλα θα πρέπει να γνωρίζεις ότι αυτή η ενέργεια δεν μπορεί να αναστραφεί.
+        Εάν αλλάξεις γνώμη μετά την διαγραφή σου, θα πρέπει να δημιουργήσεις λογαριασμό εκ νέου. Εάν θέλεις να διαγραφτεί ο 
+        λογαριασμός σου από την παρέα του Reserv-e, πάτα το κομπί που βρίσκεται από κάτω.
+      </ion-text>
+    </ion-item>
+
+    <ion-button type="button" class="ion-text-center" expand="block" (click)="deleteAccount()">
+      Διαγραφή λογαριασμού
+    </ion-button>
+
+  </ion-list>
 
 </ion-content>

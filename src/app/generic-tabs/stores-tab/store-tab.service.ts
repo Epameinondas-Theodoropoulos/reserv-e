@@ -728,10 +728,10 @@ export class StoreTabService {
         }
         
 
-        // return this.appHttpClient.post<ListingStores[]>(environment.endpoints.listing.filtersStoreListing, request)
+        // return this.appHttpClient.post<ListingStores[]>(environment.endpoints.listing.storeListing, request)
         // .pipe (
         //     tap(stores =>{
-        //         
+                
         //         this._filteredListingStores.next(stores)
         //     })
         // );

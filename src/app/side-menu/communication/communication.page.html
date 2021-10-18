@@ -1,9 +1,31 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>communication</ion-title>
+<ion-header mode="md">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" mode="md">
+      <ion-buttons slot="start" mode="md">
+        <ion-back-button defaultHref="/home/tabs/home-choices" (click)="back()"  ></ion-back-button>
+      </ion-buttons>
+    </ion-buttons>
+    <ion-title>
+      <h6>Επικοινωνία</h6>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+  <ion-list>
 
+    <a href="mailto:nondas90@gmail.com">
+      <ion-item detail >
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-label> Email </ion-label>
+      </ion-item>
+    </a>
+
+
+    <ion-item detail (click)="telephone()">
+      <ion-icon name="call-outline" slot="start"></ion-icon>
+      <ion-label> Τηλεφωνική επικοινωνία </ion-label>
+    </ion-item>
+
+  </ion-list>
 </ion-content>

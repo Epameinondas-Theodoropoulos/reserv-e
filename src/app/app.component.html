@@ -1,5 +1,5 @@
 <ion-app>
-  <ion-menu side="start" menuId="m1" contentId="main-content"> 
+  <ion-menu side="start" menuId="m1" contentId="main-content" (ionWillOpen)="menuWillOpen()"> 
     <ion-header>
       <ion-toolbar>
         <ion-title>
@@ -8,40 +8,46 @@
       </ion-toolbar>
     </ion-header>
 
+    
     <ion-content>
         <ion-list>
           <ion-menu-toggle [autoHide]="hide" menu="m1">
 
-            <ion-item lines="none" routerLink="/" detail > <!--no lines between the items-->
-              <ion-icon name="business" slot="start"></ion-icon>
+            <ion-item lines="none" (click)="menuNavigate()" detail *ngIf="!userId" > 
+              <ion-icon name="log-in-outline" slot="start"></ion-icon>
+              <ion-label>Σύνδεση/Εγγραφή</ion-label>
+            </ion-item>
+
+            <ion-item lines="none" routerDirection="root" routerLink="/privacy" detail *ngIf="!!userId"> 
+              <ion-icon name="journal-outline" slot="start"></ion-icon>
               <ion-label>Προσωπικά Δεδομένα</ion-label>
             </ion-item>
 
-            <ion-item lines="none" routerLink="/" detail>
-              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+            <ion-item lines="none" routerDirection="root" routerLink="/about" detail>
+              <ion-icon name="document-text-outline" slot="start"></ion-icon>
               <ion-label>Σχετικά</ion-label>
             </ion-item>
 
-            <ion-item lines="none" routerLink="/" detail>
-              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+            <ion-item lines="none" routerDirection="root" routerLink="/communication" detail>
+              <ion-icon name="call-outline" slot="start"></ion-icon>
               <ion-label>Επικοινωνία</ion-label>
             </ion-item>
 
-            <ion-item lines="none" routerLink="/" detail>
-              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+            <ion-item lines="none" routerDirection="root" routerLink="/error-report" detail>
+              <ion-icon name="hammer-outline" slot="start"></ion-icon>
               <ion-label>Αναφορά Προβλήματος</ion-label>
             </ion-item>
 
-            <ion-item lines="none" routerLink="/" detail>
-              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+            <ion-item lines="none" (click)="ratingUs()" detail>
+              <ion-icon name="star-outline"  slot="start"></ion-icon>
               <ion-label>Βαθμολόγησέ μας</ion-label>
             </ion-item>
 
-            <ion-item lines="none" (click)="logout()" detail>
-              <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+            <ion-item lines="none" (click)="logout()" detail *ngIf="!!userId">
+              <ion-icon name="arrow-undo-outline" slot="start"></ion-icon>
               <ion-label>Αποσύνδεση</ion-label>
             </ion-item>
-            
+
           </ion-menu-toggle>
           
           <ion-item lines="none">
@@ -50,7 +56,7 @@
             <ion-toggle id="themeToggle"  (ionChange)="changeTheme($event)" ></ion-toggle>
           </ion-item>
           <ion-item lines="none">
-            <ion-icon name="flag" slot="start" class="change-margin"></ion-icon>
+            <ion-icon name="flag-outline" slot="start" class="change-margin"></ion-icon>
             <ion-label>{{language}}</ion-label>
             <ion-toggle id="themeToggle"  (ionChange)="changeLanguage($event)" ></ion-toggle>
           </ion-item>

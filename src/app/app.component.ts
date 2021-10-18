@@ -9,13 +9,16 @@ import { Subscription } from 'rxjs';
 import { StorageService } from './shared/services/storage.service';
 import { SharedDataService } from './shared/services/shared-data.service';
 import { LocationService } from './shared/services/location.service';
-import { map, switchMap } from 'rxjs/operators';
+import { map, switchMap, take } from 'rxjs/operators';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Network } from '@ionic-native/network/ngx';
 import { ConnectionService } from './shared/services/connection.service';
 import { AuthService } from './auth/auth.service';
 import { OpenNativeSettings } from '@ionic-native/open-native-settings/ngx';
 import { ErrorService } from './shared/services/error.service';
+import { enter_leavingAnimation } from './shared/animation';
+import { AppRate, AppRatePreferences, AppRateReviewTypeAndroid, AppRateReviewTypeIos } from '@ionic-native/app-rate/ngx';
+import { Market } from '@ionic-native/market/ngx';
 
 
 @Component({
@@ -42,13 +45,16 @@ export class AppComponent implements OnInit, OnDestroy {
     private connectionService: ConnectionService,
     private alertCtrl: AlertController,
     private openNativeSettings: OpenNativeSettings,
-    private errorService: ErrorService
+    private errorService: ErrorService,
+    private market: Market,
+    private appRate: AppRate
   ) {
     this.initializeApp();
   }
   
   private authSub: Subscription;
   private previousAuthState = false;
+  userId: number;
   hide: boolean = false;
   darkmode: boolean = false;
   language: string = 'Αλλαγή σε Αγγλικά' 
@@ -96,7 +102,13 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
+  menuNavigate() {
+    // let animations: NavigationOptions = {
+    //   animation: enter_leavingAnimation,
+    // }
 
+    this.navCtrl.navigateForward(['/auth']);
+  }
 
   initializeApp() {
   //   this.platform // me tis epiloges pou exei mporeis na deis to dimension
@@ -176,6 +188,10 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
+  menuWillOpen() {
+    this.authServiceOld.userId.pipe(take(1)).subscribe(userId => this.userId = userId)
+  }
+
   logout() {
     this.loadingCtrl
     .create({ keyboardClose: true, message: "Αποσύνδεση..." })
@@ -185,6 +201,57 @@ export class AppComponent implements OnInit, OnDestroy {
           loadingel.dismiss();
         })
     });
+  }
+
+  ratingUs() {
+
+    // this.appRate.preferences.storeAppURL = {
+    //   android: 'market://details?id=com.refenes.app',
+    // }
+    // this.appRate.promptForRating(true);
+
+    // or, override the whole preferences object
+
+    /*
+    const preferences: AppRatePreferences = {
+      // ...this.appRate.preferences,
+      displayAppName: 'Reserv-e',
+      usesUntilPrompt: 5,
+      promptAgainForEachNewVersion: true,
+      storeAppURL:{
+        ios: 'com.refenes.app', 
+        android: 'market://details?id=com.refenes.app'
+      },
+      customLocale: {
+        title: 'Do you enjoy %@?',
+        message: 'If you enjoy %@. would you mind talking to rate it?',
+        cancelButtonLabel: 'No, Thanks',
+        laterButtonLabel: 'Remind Me Later',
+        rateButtonLabel: 'Rate It Now'
+      },
+      callbacks:{
+        onRateDialogShow: function(callback) {
+          console.log('User Prompt for Rating');
+        },
+        onButtonClicked: function(buttonIndex){
+          console.log('Selected Button Index',buttonIndex);
+        }
+      },
+      reviewType: {
+        ios: AppRateReviewTypeIos.AppStoreReview,
+        android: AppRateReviewTypeAndroid.InAppBrowser
+      },
+    }
+    this.appRate.setPreferences(preferences);
+    this.appRate.promptForRating(true);
+    */
+
+    if(this.platform.is('android')) {
+      this.market.open('com.refenes.app');
+    } else if(this.platform.is('ios')) {
+      this.market.open('yourappname');
+    }
+    
   }
 
 }

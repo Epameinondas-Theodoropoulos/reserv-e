@@ -26,6 +26,8 @@ import { Network } from '@ionic-native/network/ngx';
 import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { OpenNativeSettings } from '@ionic-native/open-native-settings/ngx';
 import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
+import { AppRate } from '@ionic-native/app-rate/ngx';
+import { Market } from '@ionic-native/market/ngx';
 
 registerLocaleData(localeEl, 'el')
 @NgModule({
@@ -50,7 +52,9 @@ registerLocaleData(localeEl, 'el')
     Network,
     Keyboard,
     OpenNativeSettings,
-    LaunchNavigator
+    LaunchNavigator,
+    Market,
+    AppRate
     
   ],
   bootstrap: [AppComponent]

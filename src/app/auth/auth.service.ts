@@ -274,6 +274,10 @@ export class AuthService implements OnDestroy {
       );
   }
 
+  deleteAccount() {
+    
+  }
+
 
 
   private setUserData(userData: AuthResponseData) {

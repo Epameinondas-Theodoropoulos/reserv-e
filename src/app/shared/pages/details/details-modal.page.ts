@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { LoadingController, ModalController } from '@ionic/angular';
+import { SideMenuService } from '../../services/side-menu.service';
 
 @Component({
   selector: 'app-details-modal',
@@ -15,9 +16,12 @@ export class DetailsModalPage implements OnInit {
   pointsClubs: any[];
   pointsRakadika: any[];
   pointsMpouzoukia: any[];
+  aboutLoading: boolean;
 
   constructor(
     private modalCtrl: ModalController,
+    private sideMenuService: SideMenuService,
+    private loadingCtrl: LoadingController
   ) { }
 
   ngOnInit() {
@@ -26,7 +30,56 @@ export class DetailsModalPage implements OnInit {
       this.pointsClubs = this.pointsOffers.points.filter(point => point.companytype === 1);
       this.pointsRakadika = this.pointsOffers.points.filter(point => point.companytype === 2);
       this.pointsMpouzoukia = this.pointsOffers.points.filter(point => point.companytype === 3);
+    } else {
+      this.aboutLoading = true;
+      this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
+        loadingEl.present();
+        switch (this.from) {
+          case 'about-whatis':
+            this.sideMenuService.whatIs('whatIs').subscribe(text => {
+              this.text = text;
+              this.aboutLoading = false;
+              this.loadingCtrl.dismiss();
+            });
+            break;
+        
+          case 'about-howWorks':
+            this.sideMenuService.howWorks('howWorks').subscribe(text => {
+              this.text = text;
+              this.aboutLoading = false;
+              this.loadingCtrl.dismiss();
+            });
+            break;
+              
+          case 'about-faq':
+            this.sideMenuService.faq('faq').subscribe(text => {
+              this.text = text;
+              this.aboutLoading = false;
+              this.loadingCtrl.dismiss();
+            });
+            break;
+            
+          case 'about-termsOfUse':
+            this.sideMenuService.termsOfUse('termsOfUse').subscribe(text => {
+              this.text = text;
+              this.aboutLoading = false;
+              this.loadingCtrl.dismiss();
+            });
+            break;
+            
+          case 'about-pivacyPolicy':
+            this.sideMenuService.pivacyPolicy('pivacyPolicy').subscribe(text => {
+              this.text = text;
+              this.aboutLoading = false;
+              this.loadingCtrl.dismiss();
+            });
+            break;
+        }
+      });
+  
     }
+
+
   }
 
   dismissModal() {
