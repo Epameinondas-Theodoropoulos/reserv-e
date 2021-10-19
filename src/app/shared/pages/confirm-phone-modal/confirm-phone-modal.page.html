@@ -1,0 +1,43 @@
+<ion-header mode="md">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="end" mode="md">
+      <ion-button  (click)="back()">
+        <ion-icon name="close-outline" ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <h6>Επιβεβαίωση με SMS</h6>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="!loading" lines="none">
+    <ion-item lines="full" class="text-item">
+      <ion-text>
+        Συμπλήρωσε τον 5ψήφιο αριθμό που έλαβες στο {{phone.internationalNumber.split(' ').join('')}}
+      </ion-text>
+    </ion-item>
+
+    <ion-item class="ion-text-center"> 
+      <div class="otp">
+        <ng-otp-input  (onInputChange)="onOtpChange($event)"  [config]="{length:5, allowNumbersOnly: true, placeholder: '•'}"></ng-otp-input>
+      </div>
+      
+    </ion-item>
+
+
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-item class="footer-item">
+    <ion-label>
+      Δεν σου ήρθε ο κωδικός; <span (click)="sendAgain()">Προσπάθησε ξανά</span>
+    </ion-label>
+  </ion-item>
+
+  <ion-button type="button" class="ion-text-start" expand="block" (click)="continue()" color="tertiary" [disabled]="!isFiveDigits" >
+    Συνέχεια
+  </ion-button>
+</ion-footer>

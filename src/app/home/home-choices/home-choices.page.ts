@@ -63,7 +63,6 @@ export class HomeChoicesPage implements OnInit {
   }
 
   ionViewDidEnter() {
-    debugger;
     this.menuCtrl.enable(true, 'm1'); 
 
   }

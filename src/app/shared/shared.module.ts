@@ -13,6 +13,7 @@ import { DetailsModalPageModule } from './pages/details/details-modal.module';
 import { PassowordStrengthBarComponent } from './components/password-strength-bar/password-strength-bar.component';
 import { StarsAveragePipe } from './pipes/stars-average.pipe';
 import { InfoPageModule } from './pages/info/info.module';
+import { ConfirmPhoneModalPageModule } from './pages/confirm-phone-modal/confirm-phone-modal.module';
 
 @NgModule({
   declarations: [
@@ -29,6 +30,7 @@ import { InfoPageModule } from './pages/info/info.module';
     DealModalPageModule,
     FontAwesomeModule,
     DetailsModalPageModule,
+    ConfirmPhoneModalPageModule
     // InfoPageModule
   ],
   exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe],

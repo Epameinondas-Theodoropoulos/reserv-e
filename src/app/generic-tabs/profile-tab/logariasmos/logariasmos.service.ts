@@ -53,7 +53,7 @@ export class LogariasmosService {
                 // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             }),
             tap(userProperties => {
-                this._userProperties$.next(userProperties);
+                // this._userProperties$.next(userProperties);
             })
         )
     }
@@ -104,7 +104,7 @@ export class LogariasmosService {
         )
     }
 
-    confirmationOfChangePhoneWithSms(smsCode: number) {
+    confirmationOfChangePhoneWithSms(smsCode: string) {
         return this.authService.userId
         .pipe(
             take(1),

@@ -59,8 +59,16 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   view: CalendarView = CalendarView.Day;
   // excludeDays: number[] = [];
   inputedDays: number[] = [];
-  currentSelectedHours: any = {};
-  currentSelectedMinutes: any = {};
+  currentSelectedHours: any = {
+    Hours: {
+      value: null
+    }
+  };
+  currentSelectedMinutes: any = {
+    Minutes: {
+      value: null
+    }
+  };
   hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
   minutes: string[] = ['00', '30'];
   subs: Subscription[] = [];
@@ -296,7 +304,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         const nowMinutes = nowDate.getMinutes();
         let daytimesNow = [];
         if(this.reservationDay) {
-          daytimesNow = availability.daytimes.filter(daytime => {
+          daytimesNow = availability.dayTimes.filter(daytime => {
             if(Number(daytime.hours) === nowHours ) {
               const minutes = daytime.minutes === '00' ? '0' : daytime.minutes;
               if(nowMinutes >= 0 && nowMinutes <= 30 && nowMinutes <= Number(minutes)) {
@@ -315,25 +323,25 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         // if the store has available times
         this.availiableTimes = daytimesNow.length <= 0 ? false : true;
   
-        this.storeWithTimesSchedule.daytimes = daytimesNow;
+        this.storeWithTimesSchedule.dayTimes = daytimesNow;
   
         // New times now. So the hours and minutes that are available maybe have changed. 
         // We should set it to null, so the user open and select the new ones
         this.rakadikaTime = null;
-  
+
         //if has availiable times
         if(this.availiableTimes) {
           //Take the first possible time for reservation for this rakomeladiko
           this.currentSelectedHours = {
             Hours: {
               //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
-              value: this.storeWithTimesSchedule.daytimes[0].hours
+              value: this.storeWithTimesSchedule.dayTimes[0].hours
             }
           };
   
           this.currentSelectedMinutes = {
             Minutes: {
-              value: this.storeWithTimesSchedule.daytimes[0].minutes
+              value: this.storeWithTimesSchedule.dayTimes[0].minutes
             }
           }
         }
@@ -422,7 +430,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   back() {
     this.storage.remove('deal');
     const url = this.router.url.replace('store-step-deals', 'store-step2')
-    this.navCtrl.navigateBack([url]);
+    this.navCtrl.navigateBack(url);
   }
 
   disablePreviousDate() {
@@ -454,10 +462,12 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
           {
             text:'ΟΚ',
             handler:(time:any) => {
-              this.rakadikaTime = {
-                hours: time.Hours.value,
-                minutes: time.Minutes.value,
-                discounts: null
+              if(time.Hours?.value && time.Minutes?.value) {
+                this.rakadikaTime = {
+                  hours: time.Hours.value,
+                  minutes: time.Minutes.value,
+                  discounts: null
+                }
               }
               console.log(this.rakadikaTime);
             }
@@ -488,9 +498,11 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         }
     
     
-    
-        const columns = this.getPickerColumns(false);
-        picker.columns = columns;
+        if(data.name !== 'Sorry') {
+          const columns = this.getPickerColumns(false);
+          picker.columns = columns;
+        }
+
       })
       picker.present();
     }
@@ -501,15 +513,16 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   getPickerColumns(begin: boolean) {
     const pickerColumns: PickerColumn[] = [];
     let hours: PickerColumnOption[] = this.getHours();
-    let minutes: PickerColumnOption[] = this.getMinutes();
+    let minutes: PickerColumnOption[] = this.getMinutes(hours);
   
     let selectedHoursIndex = 0;
     let selectedMinutesIndex = 0;
   
+
     selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
     selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
   
-    let filteredHours = this.storeWithTimesSchedule.daytimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+    let filteredHours = this.storeWithTimesSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
     // minutes = minutes.filter(min => filteredHours.some(filtered => min.value === filtered.minutes));
     //find the index to the minute value that do not appera in minutes array
     let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
@@ -517,17 +530,26 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       minutes[index].disabled = true;
     }
   
-    pickerColumns.push({
-      name: 'Hours',
-      options: hours, // the array of values for the hours
-      selectedIndex: selectedHoursIndex // the index to choose
-    })
-  
-    pickerColumns.push({
-      name: 'Minutes',
-      options: minutes,
-      selectedIndex: selectedMinutesIndex
-    })
+    if(hours.length > 0 && minutes.length > 0) {
+      pickerColumns.push({
+        name: 'Hours',
+        options: hours, // the array of values for the hours
+        selectedIndex: selectedHoursIndex // the index to choose
+      })
+    
+      pickerColumns.push({
+        name: 'Minutes',
+        options: minutes,
+        selectedIndex: selectedMinutesIndex
+      })
+    } else {
+      pickerColumns.push({
+        name: 'Sorry',
+        options: [{text:'Δεν υπάρχουν διαθέσιμες ώρες', value: null}],
+        selectedIndex: 0
+      })
+    }
+
   
     return pickerColumns;
   }
@@ -535,7 +557,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   
   getHours() {
     let options: PickerColumnOption[] = [];
-    let allowedHours = this.storeWithTimesSchedule.daytimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+    let allowedHours = this.storeWithTimesSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
     allowedHours
     .forEach(element => {
       options.push({
@@ -547,15 +569,16 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return options;
   }
   
-  getMinutes() {
-    let options = [];
-    this.minutes.forEach(element => {
-      options.push({
-        text: element,
-        value: element
-      })
-    });
-  
+  getMinutes(hours: PickerColumnOption[]) {
+    let options: PickerColumnOption[] = [];
+    if(hours.length > 0) {
+      this.minutes.forEach(element => {
+        options.push({
+          text: element,
+          value: element
+        })
+      });
+    }
     return options;
   }
 

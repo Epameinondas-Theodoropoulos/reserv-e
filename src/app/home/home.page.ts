@@ -66,16 +66,16 @@ export class HomePage implements OnInit, OnDestroy {
       } else {
         this.showTabs = true;
       }
-      
+
       if ((url.includes('reservations-tab') && url.includes('/reservation/')) || this.previous.includes('/reservation/')) { // check for reservation only
         this.tabTransition(this.tabBar);
-      } else if( url.includes('/profile-tab') && (url.includes('/logariasmos') || this.previous.includes('/profile-tab'))) {
+      } else if( (url.includes('/profile-tab') && (url.includes('/logariasmos')) || this.previous.includes('/profile-tab/'))) {
         this.tabTransition(this.tabBar);
-      } else if( url.includes('/profile-tab') && (url.includes('/favourites') || this.previous.includes('/profile-tab'))) {
+      } else if( (url.includes('/profile-tab') && (url.includes('/favourites')) || this.previous.includes('/profile-tab/'))) {
         this.tabTransition(this.tabBar);
-      } else if(url.includes('/profile-tab') && (url.includes('/points') || this.previous.includes('/profile-tab'))) {
+      } else if((url.includes('/profile-tab') && (url.includes('/points')) || this.previous.includes('/profile-tab/'))) {
         this.tabTransition(this.tabBar);
-      } else if(url.includes('/profile-tab') && (url.includes('/reviews') || this.previous.includes('/profile-tab'))) {
+      } else if((url.includes('/profile-tab') && (url.includes('/reviews')) || this.previous.includes('/profile-tab/'))) {
         this.tabTransition(this.tabBar);
       } else if(url.includes('/stores-tab') || this.previous.includes('/stores-tab')) {
         this.tabTransition(this.tabBar);
@@ -136,7 +136,7 @@ export class HomePage implements OnInit, OnDestroy {
 
   ionViewWillEnter() {
     console.log("Home will enter")
-    
+    debugger;
   }
 
   // ionViewDidEnter() {
@@ -144,8 +144,6 @@ export class HomePage implements OnInit, OnDestroy {
   //   this.menuCtrl.enable(true, 'm1'); 
 
   // }
-
-
 
   ngOnDestroy() {
     this.closed$.next();

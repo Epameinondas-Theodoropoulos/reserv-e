@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { IonIntlTelInputModel, IonIntlTelInputValidators } from 'ion-intl-tel-input';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
+import { StorageService } from 'src/app/shared/services/storage.service';
 import { LogariasmosService } from '../logariasmos.service';
 
 @Component({
@@ -16,23 +18,20 @@ export class ChangePhonePage implements OnInit {
   form: FormGroup;
   originalPhone: IonIntlTelInputModel;
   openSendSms: boolean;
-
-  // phoneTell: IonIntlTelInputModel = {
-  //   dialCode: '+92',
-  //   internationalNumber: '+92 300 1234567',
-  //   isoCode: 'pk',
-  //   nationalNumber: '300 1234567'
-  // };
+  selectedSegment: string;
 
   constructor(
     private modalController: ModalController,
     private fb: FormBuilder,
     private logariasmosService: LogariasmosService,
     private modalCtrl: ModalController,
-    private navCtrl: NavController
+    private navCtrl: NavController,
+    private route: ActivatedRoute,
+    private storage: StorageService
   ) { }
 
   ngOnInit() {
+
     this.openSendSms = true;
     this.form = this.fb.group({ 
       // phone:  [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ]
@@ -60,12 +59,13 @@ export class ChangePhonePage implements OnInit {
   }
 
   back() {
-    // this.modalController.dismiss();
+
     let animations: NavigationOptions = {
       animation: leavingAnimation,
 
     }
     this.navCtrl.navigateBack('/home/tabs/profile-tab/logariasmos', animations);
+
   }
 
   onSubmit() {

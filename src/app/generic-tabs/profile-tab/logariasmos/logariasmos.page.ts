@@ -76,7 +76,7 @@ export class LogariasmosPage implements OnInit {
        */
     });
 
-     this.logariasmosService.userProperties
+     this.logariasmosService.fetchUserProperties()
     .subscribe(userProperties => {
 
       this.originalFirstname = userProperties.fullname.firstname;
@@ -107,15 +107,11 @@ export class LogariasmosPage implements OnInit {
 
   ionViewWillEnter() {
     console.log('will enter logariasmo')
-    this.logariasmosService.fetchUserProperties().subscribe();
+    // this.logariasmosService.fetchUserProperties().subscribe();
     this.menuCtrl.enable(false, 'm1');
   }
 
   goChangePassword() {
-
-    // enterAnimation.bind(this);
-    // leaveAnimation.bind(this.animationCtrl);
-    
     const modal = this.modalCtrl.create({
       presentingElement: this.routerOutlet.nativeEl,
       enterAnimation: enterAnimation.bind(this),

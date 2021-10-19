@@ -55,11 +55,12 @@ export class StoreStepDealsService {
                 }),
                 // take(1),
                 map((availability: any) => {
-                    
+                    console.log(availability)
+
                     if(storeType === StoreTypeIdEnum.rakadika) {
                             const newMap = {
                                 availability,
-                                daytimes: [
+                                dayTimes: [
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',

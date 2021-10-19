@@ -138,8 +138,16 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   duration;
   titlePrice: number;
   reservationDay: MonthViewDay = null;
-  currentSelectedHours: any = {};
-  currentSelectedMinutes: any = {};
+  currentSelectedHours: any = {
+    Hours: {
+      value: null
+    }
+  };
+  currentSelectedMinutes: any = {
+    Minutes: {
+      value: null
+    }
+  };
   hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
   minutes: string[] = ['00', '30'];
   discounts: string[] = ['0']
@@ -313,10 +321,12 @@ async showPicker() {
         {
           text:'ΟΚ',
           handler:(time:any) => {
-            this.rakadikaTime = {
-              hours: time.Hours.value,
-              minutes: time.Minutes.value,
-              discounts: time.Discounts.value
+            if(time.Hours?.value && time.Minutes?.value) {
+              this.rakadikaTime = {
+                hours: time.Hours.value,
+                minutes: time.Minutes.value,
+                discounts: time.Discounts.value
+              }
             }
             console.log(this.rakadikaTime);
           }
@@ -348,8 +358,10 @@ async showPicker() {
   
   
   
-      const columns = this.getPickerColumns(false);
-      picker.columns = columns;
+      if(data.name !== 'Sorry') {
+        const columns = this.getPickerColumns(false);
+        picker.columns = columns;
+      }
 
     } );
     picker.present();
@@ -362,7 +374,7 @@ async showPicker() {
 getPickerColumns(begin: boolean) {
   const pickerColumns: PickerColumn[] = [];
   let hours: PickerColumnOption[] = this.getHours();
-  let minutes: PickerColumnOption[] = this.getMinutes();
+  let minutes: PickerColumnOption[] = this.getMinutes(hours);
   let discounts: PickerColumnOption[] = this.getDiscounts();
 
   let selectedHoursIndex = 0;
@@ -373,7 +385,7 @@ getPickerColumns(begin: boolean) {
   selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
 
-  let filteredHours = this.storeWithTimesSchedule.daytimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+  let filteredHours = this.storeWithTimesSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
   // minutes = minutes.filter(min => filteredHours.some(filtered => min.value === filtered.minutes));
   //find the index to the minute value that do not appera in minutes array
   let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
@@ -382,7 +394,7 @@ getPickerColumns(begin: boolean) {
   }
 
   // the discount to add to the spesific hour and minute
-  this.storeWithTimesSchedule.daytimes.forEach(times => {
+  this.storeWithTimesSchedule.dayTimes.forEach(times => {
     if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
       discounts = [
         {
@@ -395,30 +407,38 @@ getPickerColumns(begin: boolean) {
   });
   
 
+  if(hours.length > 0 && minutes.length > 0 ) {
+    pickerColumns.push({
+      name: 'Hours',
+      options: hours, // the array of values for the hours
+      selectedIndex: selectedHoursIndex // the index to choose
+    });
+  
+    pickerColumns.push({
+      name: 'Minutes',
+      options: minutes,
+      selectedIndex: selectedMinutesIndex
+    });
+  
+    pickerColumns.push({
+      name: 'Discounts',
+      options: discounts
+    });
+  } else {
+    pickerColumns.push({
+      name: 'Sorry',
+      options: [{text:'Δεν υπάρχουν διαθέσιμες ώρες', value: null}],
+      selectedIndex: 0
+    })
+  }
 
-  pickerColumns.push({
-    name: 'Hours',
-    options: hours, // the array of values for the hours
-    selectedIndex: selectedHoursIndex // the index to choose
-  })
-
-  pickerColumns.push({
-    name: 'Minutes',
-    options: minutes,
-    selectedIndex: selectedMinutesIndex
-  })
-
-  pickerColumns.push({
-    name: 'Discounts',
-    options: discounts
-  })
   return pickerColumns;
 }
 
 
 getHours() {
   let options: PickerColumnOption[] = [];
-  let allowedHours = this.storeWithTimesSchedule.daytimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+  let allowedHours = this.storeWithTimesSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
   // this.hours
   allowedHours
   .forEach(element => {
@@ -431,14 +451,17 @@ getHours() {
   return options;
 }
 
-getMinutes() {
+getMinutes(hours: PickerColumnOption[]) {
   let options: PickerColumnOption[] = [];
-  this.minutes.forEach(element => {
-    options.push({
-      text: element,
-      value: element
-    })
-  });
+
+  if(hours.length > 0) {
+    this.minutes.forEach(element => {
+      options.push({
+        text: element,
+        value: element
+      })
+    });
+  }
 
   return options;
 }
@@ -758,7 +781,7 @@ getDiscounts() {
             const nowMinutes = nowDate.getMinutes();
             let daytimesNow = [];
             if(avDay) {
-              daytimesNow = avDay.daytimes.filter(daytime => {
+              daytimesNow = avDay.dayTimes.filter(daytime => {
                 if(Number(daytime.hours) === nowHours ) {
                   // const minutes = daytime.minutes === '00' ? '0' : daytime.minutes;
                   if(nowMinutes >= 0 && nowMinutes <= 30 && nowMinutes <= Number(daytime.minutes)) {
@@ -776,7 +799,7 @@ getDiscounts() {
             // if the store has available times
             this.availiableTimes = daytimesNow.length <= 0 ? false : true;
 
-            this.storeWithTimesSchedule.daytimes = daytimesNow;
+            this.storeWithTimesSchedule.dayTimes = daytimesNow;
 
             // New times now. So the hours and minutes that are available maybe have changed. 
             // We should set it to null, so the user open and select the new ones
@@ -788,7 +811,7 @@ getDiscounts() {
               this.currentSelectedHours = {
                 Hours: {
                   //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
-                  value: this.storeWithTimesSchedule.daytimes[0].hours
+                  value: this.storeWithTimesSchedule.dayTimes[0].hours
                 }
               };
 
@@ -976,14 +999,8 @@ getDiscounts() {
 
       const url = this.router.url.replace('store-step2', 'store-step3')
       this.navCtrl.navigateForward(url, animations);
-      this.resetAfterNavigate();
     })
     
   }
-
-  resetAfterNavigate() {
-
-  }
-
 
 }

@@ -1,7 +1,7 @@
 <ion-header  mode="md" *ngIf="!isLoading">
   <ion-toolbar  color="primary">
     <ion-buttons  slot="start" mode="md">
-			<ion-back-button [defaultHref]="'/home/tabs/stores-tab/store/'+ storeId + '/' + 'store-step2'" mode="md" (click)="deleteDetails()"></ion-back-button>
+			<ion-back-button [defaultHref]="'/home/tabs/stores-tab/store/'+ storeId + '/' + 'store-step2'" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
     <ion-title *ngIf="!isLoading"> {{preReservationDetails.name}} - Κράτηση </ion-title>
     
@@ -94,17 +94,38 @@
     
           </ion-input>
         </ion-item>
-        <ion-item lines="full"class="form-item">
-          <ion-label position="floating">Τηλέφωνο</ion-label>
-          <ion-input inputmode="numeric" type="text" formControlName="phone" maxlength="10">
-          </ion-input>
+        
+        <ion-item lines="full" class="form-item" *ngIf="!userProfilePhone" >
+          <ion-label position="stacked">Τηλέφωνο</ion-label>
+          <ion-intl-tel-input defaultCountryiso="gr" onlyCountries="['gr', 'cy']"  formControlName="phone" ></ion-intl-tel-input>
         </ion-item>
-        <div *ngIf="phone.dirty && phone.errors" class="errors">
+
+        <ion-item  class="form-item" *ngIf="!userProfilePhone">
+          <ion-button type="button" class="ion-text-start" (click)="sendSms()" color="tertiary" [disabled]="!phone.valid" >
+            Αποστολή κωδικού
+          </ion-button>
+        </ion-item>
+
+        <ion-item lines="full"class="form-item"  *ngIf="userProfilePhone">
+          <ion-label position="stacked">Τηλέφωνο</ion-label>
+          <ion-input readonly [value]="userProfilePhone"  ></ion-input>
+        </ion-item>
+
+        <!-- <div *ngIf="phone.dirty && phone.errors" class="errors">
           <span *ngIf="phone.errors?.required">Το τηλέφωνο είναι απαραίτητο</span>
           <span *ngIf="phone.errors?.pattern">Δεν είναι η σωστή μορφή τηλεφώνου</span>
-          <!-- <span *ngIf="phone.errors?.errorLength">Το τηλέφωνο πρέπει να είναι errorLength</span> -->
-          <!-- <span *ngIf="phone.errors?.minlength?.requiredLength">Το τηλέφωνο πρέπει να είναι 10 νούμερα</span>
-          <span *ngIf="phone.errors?.maxlength?.requiredLength">Το τηλέφωνο πρέπει να είναι 10 νούμερα</span> -->
+          <!- - <span *ngIf="phone.errors?.errorLength">Το τηλέφωνο πρέπει να είναι errorLength</span> - ->
+          <!- - <span *ngIf="phone.errors?.minlength?.requiredLength">Το τηλέφωνο πρέπει να είναι 10 νούμερα</span>
+          <span *ngIf="phone.errors?.maxlength?.requiredLength">Το τηλέφωνο πρέπει να είναι 10 νούμερα</span> - ->
+        </div> -->
+
+        <div *ngIf="phone.invalid && phone.touched" class="errors">
+          <ion-text  *ngIf="phone.errors.required">
+            <p class="ion-no-margin"><sub>Το τηλέφωνο είναι απαραίτητο</sub></p>
+          </ion-text>
+          <ion-text  *ngIf="phone.errors.phone">
+            <p class="ion-no-margin"><sub>Δεν είναι η σωστή μορφή τηλεφώνου</sub></p>
+          </ion-text>
         </div>
 
         <ion-item lines="full" class="form-item">
@@ -142,7 +163,7 @@
 </ion-content>
 
 <ion-footer >
-  <ion-button expand="full" (click)="completeReservation()" [disabled]="!reservationForm?.valid" class="complete-button"  > 
+  <ion-button expand="full" (click)="completeReservation()" [disabled]="!reservationForm?.valid || !phoneValidation" class="complete-button"  > 
     Ολοκλήρωση Κράτησης
   </ion-button>
 </ion-footer>

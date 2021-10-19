@@ -225,8 +225,7 @@ export class StorePagePresenter {
         console.log('Go Reviews')
         let animations: NavigationOptions = {
           relativeTo: route,
-          queryParamsHandling: 'preserve',
-          fragment: 'reviews'
+          preserveFragment: true
          }
     
          navCtrl.navigateForward(['info'], animations);

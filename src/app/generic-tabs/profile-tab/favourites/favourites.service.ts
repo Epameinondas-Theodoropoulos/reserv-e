@@ -95,7 +95,7 @@ export class FavouritesService {
                     ] ,
                     person: 6,
                     price: 81.1,
-                    daytimes: []
+                    dayTimes: []
                 },
                 {
                     day: 5,
@@ -136,7 +136,7 @@ export class FavouritesService {
                     ] ,
                     person: 6,
                     price: 82.1,
-                    daytimes: []
+                    dayTimes: []
                 }
             ]
         },   
@@ -205,7 +205,7 @@ export class FavouritesService {
                     musics: [] ,
                     person: 6,
                     price: 10,
-                    daytimes: [
+                    dayTimes: [
                         {
                             hours: '22',
                             minutes: '00',
@@ -247,7 +247,7 @@ export class FavouritesService {
                     musics: [] ,
                     person: 6,
                     price: 10,
-                    daytimes: [
+                    dayTimes: [
                         {
                             hours: '20',
                             minutes: '00',

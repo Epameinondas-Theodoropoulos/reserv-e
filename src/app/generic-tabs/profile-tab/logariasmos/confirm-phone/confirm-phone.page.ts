@@ -50,6 +50,15 @@ export class ConfirmPhonePage implements OnInit {
 
   continue() {
 
+    this.logariasmosService.confirmationOfChangePhoneWithSms(this.optInput).subscribe(resp => {
+      if(resp === 'Success') {
+        let animations: NavigationOptions = {
+          animation: leavingAnimation
+        }
+        this.navCtrl.navigateRoot('/home/tabs/profile-tab/logariasmos/');
+      }
+    })
+
   }
 
   back() {

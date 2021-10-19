@@ -30,6 +30,8 @@ export class DetailsModalPage implements OnInit {
       this.pointsClubs = this.pointsOffers.points.filter(point => point.companytype === 1);
       this.pointsRakadika = this.pointsOffers.points.filter(point => point.companytype === 2);
       this.pointsMpouzoukia = this.pointsOffers.points.filter(point => point.companytype === 3);
+    } else if(this.from === 'store-step3') {
+      
     } else {
       this.aboutLoading = true;
       this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {

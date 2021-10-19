@@ -9,6 +9,7 @@ import { parse } from 'querystring';
 import { ApplicationHttpClient } from "../shared/services/base-data.service";
 import { StorageService } from "../shared/services/storage.service";
 import { faUserGraduate } from "@fortawesome/free-solid-svg-icons";
+import { IonIntlTelInputModel } from "ion-intl-tel-input";
 
 export interface AuthResponseData {
   // kind: string;
@@ -117,6 +118,12 @@ export class AuthService implements OnDestroy {
     return this._user.asObservable().pipe(
       map(user => {
         if(user) {
+          let phoneBackEnd: IonIntlTelInputModel = {
+            dialCode: '+30',
+            internationalNumber: '+30 697 066 5990',
+            isoCode: 'gr',
+            nationalNumber: '697 066 5991'
+          }
           return user.phone;
         } else {
           return null;
