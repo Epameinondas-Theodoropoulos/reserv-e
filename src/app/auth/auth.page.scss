@@ -48,3 +48,30 @@ ion-toolbar {
 //     background-repeat: no-repeat; /* Do not repeat the image */
 //     background-size: cover; /* Resize the background image to cover the entire container */
 // }
+
+
+
+h3 {
+    margin-top: 4vh;
+    margin-bottom: 4vh;
+    width: 100%; 
+    text-align: center; 
+    border-bottom: 1px solid rgb(255, 255, 255); 
+    line-height: 0.1em;
+ } 
+ 
+ h3 span { 
+     background:rgb(255, 255, 255); 
+     padding:0 10px; 
+     border-radius: 50%;
+
+ }
+
+ ion-item-divider {
+     min-height: 1px;
+     max-height: 1px;
+     margin-top: 10px;
+     margin-bottom: 10px;
+ }
+
+

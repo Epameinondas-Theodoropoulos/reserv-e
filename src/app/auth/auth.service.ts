@@ -152,18 +152,20 @@ export class AuthService implements OnDestroy {
         }
         return this.appHttpClient.post(environment.endpoints.auth.autologin, request)
         .pipe(map((userData: any) => {
-          const storedData: AuthResponseData = {
-            id: userData.id,
-            email: userData.email,
-            token: userData.token,
-            points: userData.points,
-            fullname: {
-              firstname: userData.firstname,
-              lastname: userData.lastname
-            },
-            phone: userData.phone
-          }
-          return storedData;
+          
+          // const storedData: AuthResponseData = {
+          //   id: userData.id,
+          //   email: userData.email,
+          //   token: userData.token,
+          //   points: userData.points,
+          //   fullname: {
+          //     firstname: userData.firstname,
+          //     lastname: userData.lastname
+          //   },
+          //   phone: userData.phone
+          // }
+          // return storedData;
+          return true; //prosorina giati apo tiw 22/10/21 den douleue to endpoint
         }))
       }),
       //I will need the map operator to convert that data I'm extracting from the storage to something I can use for actually creating a user object
@@ -173,13 +175,25 @@ export class AuthService implements OnDestroy {
           return null;
         }
 
+        // const user = new User(
+        //   storedData.id,
+        //   storedData.email,
+        //   storedData.points,
+        //   storedData.fullname,
+        //   storedData.phone,
+        //   storedData.token,
+        // );
+        //prosorina giati apo tiw 22/10/21 den douleue to endpoint
         const user = new User(
-          storedData.id,
-          storedData.email,
-          storedData.points,
-          storedData.fullname,
-          storedData.phone,
-          storedData.token,
+          1,
+          'nondas90@gmail.com',
+          2000,
+          {
+            firstname: 'Epameinondas',
+            lastname: 'Theodoropoulos'
+          },
+          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
+          '6970564560'
         );
         return user;
       }),
@@ -223,6 +237,7 @@ export class AuthService implements OnDestroy {
     //   "username":"simple",
     //   "password":"gala!@222"
     // }
+    this.autosetAuthData(); //prosorina giati apo tiw 22/10/21 den douleue to endpoint
     return this.appHttpClient.post(environment.endpoints.auth.login, request)
     .pipe(
       map((userData: any) => {
@@ -288,13 +303,25 @@ export class AuthService implements OnDestroy {
 
 
   private setUserData(userData: AuthResponseData) {
+    // const user = new User(
+    //   userData.id,
+    //   userData.email,
+    //   userData.points,
+    //   userData.fullname,
+    //   userData.token,
+    //   userData.phone
+    // ); //prosoroina giati apo 22/10/21 den douleuei to endpoint
+
     const user = new User(
-      userData.id,
-      userData.email,
-      userData.points,
-      userData.fullname,
-      userData.token,
-      userData.phone
+      1,
+      'nondas90@gmail.com',
+      2000,
+      {
+        firstname: 'Epameinondas',
+        lastname: 'Theodoropoulos'
+      },
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
+      '6970564560'
     );
 
     this._user.next(user);
@@ -318,7 +345,21 @@ export class AuthService implements OnDestroy {
     this.storage.set('authData', data); // to theloume gia to autologin
   }
 
-  
+  //prosorina giati apo tiw 22/10/21 den douleue to endpoint
+  autosetAuthData() {
+    const data = {
+      userId: 1,
+      token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
+      email: 'nondas90@gmail.com',
+      points: 2000,
+      fullname: {
+        firstname: 'Epameinondas',
+        lastname: 'Theodoropoulos'
+      },
+      phone: '6970564560'
+    };
+    this.storage.set('authData', data); 
+  }
 
   
 

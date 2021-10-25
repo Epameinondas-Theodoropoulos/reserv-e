@@ -136,7 +136,7 @@ export class HomePage implements OnInit, OnDestroy {
 
   ionViewWillEnter() {
     console.log("Home will enter")
-    debugger;
+    // debugger;
   }
 
   // ionViewDidEnter() {

@@ -47,12 +47,13 @@ export class ReservationsTabPage implements OnInit {
     .create({ keyboardClose: true })
     .then(loadingel => {
       loadingel.present();
-      let getValidReservations = this.reservationsService.getReservations();
-      let getCancelReservations = this.reservationsService.getCanceledReservations();
+      let getValidReservations = this.reservationsService.getReservations(this.loadingCtrl);
+      let getCancelReservations = this.reservationsService.getCanceledReservations(this.loadingCtrl);
       const allReservations = forkJoin({
         getValidReservations, 
         getCancelReservations
       }).subscribe(reservations => {
+        debugger;
         console.log(reservations)
         if(reservations.getValidReservations) {
           this.reservations = reservations.getValidReservations;
@@ -66,14 +67,13 @@ export class ReservationsTabPage implements OnInit {
         // this.isCancelLoading = true;
         // this.cancelReservations = null;
 
-
         this.loadingCtrl.dismiss();
       },
       error => {
-        
-      })
-
-    })
+        // this.loadingCtrl.dismiss();
+        // an steiloume to deutero throwError
+      });
+    });
   }
 
   getIcon(attachmentId: number) {
@@ -84,9 +84,9 @@ export class ReservationsTabPage implements OnInit {
     if(reservation) {
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation,
-        queryParams: {
-         selectedSegment: this.selectedSegment
-        }
+        // queryParams: {
+        //  selectedSegment: this.selectedSegment
+        // }
        }
 
       this.navCtrl.navigateForward(['/', 'home', 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);

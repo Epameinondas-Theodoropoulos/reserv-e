@@ -62,7 +62,7 @@ export class RestInterceptor implements HttpInterceptor {
         }),
         catchError( err => {
           // 
-          console.log('error: ', err)
+          console.log('Rest Error: ', err)
           // this.errorService.presentFailedAlert('Οουπς',err.message)//err.error['msg']
           return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
         }),
@@ -76,7 +76,7 @@ export class RestInterceptor implements HttpInterceptor {
         })
       );
     }
-    return next.handle(request);
+    // return next.handle(request);
   }
 
 

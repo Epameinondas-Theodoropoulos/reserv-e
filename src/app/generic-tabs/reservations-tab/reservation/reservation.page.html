@@ -127,7 +127,7 @@
       </ion-grid>
     </ion-item>
 
-    <ion-item *ngIf="!existing && selectedSegment === 'valid'" class="rating native" [ngClass]="timeDiff > 6 ? 'border-class' : 'deactivate-rating'" button detail (click)="goRatings()">
+    <ion-item *ngIf="!existing && !reservation.cancelled" class="rating native" [ngClass]="timeDiff > 6 ? 'border-class' : 'deactivate-rating'" button detail (click)="goRatings()">
       <ion-icon slot="start" name="star" class="icon"></ion-icon> 
       <div>
         <ion-text >Η γνώμη σου μετράει</ion-text>
@@ -136,13 +136,13 @@
 
     </ion-item> 
 
-    <ion-item *ngIf="selectedSegment === 'cancel'" >
+    <ion-item *ngIf="reservation.cancelled" >
       <ion-label class="ion-text-center canceled">
         ΑΚΥΡΩΜΕΝΗ
       </ion-label>
     </ion-item>
 
-    <ion-item class="native" *ngIf="existing && selectedSegment === 'valid'" >
+    <ion-item class="native" *ngIf="existing && !reservation.cancelled" >
       <ion-card>
         <ion-card-header>
           <ion-item class="header-item">
@@ -180,7 +180,7 @@
 
 </ion-content>
 
-<ion-footer *ngIf="selectedSegment === 'valid'">
+<ion-footer *ngIf="!isLoading && !reservation.cancelled">
   <ion-grid>
     <ion-row>
       <ion-col size="6">

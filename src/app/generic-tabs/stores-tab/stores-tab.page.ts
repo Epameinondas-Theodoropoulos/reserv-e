@@ -245,16 +245,22 @@ export class StoresTabPage implements OnInit {
     this.recentReservationsLoading = true;
     this.recentReservationsLoadingSkeleton = true;
     this.storeTabService.fetchRecentReservations().subscribe(resp => {
-
-    },error => {
-      if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
-        this.recentReservationsLoading = true;
-        this.recentReservationsLoadingSkeleton = false;
-      } else if(error?.statusText === ErrorCodes.UNAUTHORIZED) {
-        this.recentReservationsLoading = true;
+      debugger;
+      if(resp === undefined) {
+        this.recentReservationsLoading = false;
         this.recentReservationsLoadingSkeleton = false;
       }
-    })
+    },
+    // error => {
+    //   if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
+    //     this.recentReservationsLoading = true;
+    //     this.recentReservationsLoadingSkeleton = false;
+    //   } else if(error?.statusText === ErrorCodes.UNAUTHORIZED) {
+    //     this.recentReservationsLoading = true;
+    //     this.recentReservationsLoadingSkeleton = false;
+    //   }
+    // }
+    )
 
   }
 

@@ -17,6 +17,18 @@ const routes: Routes = [
     path: 'register',
     loadChildren: () => import('./register/register.module').then( m => m.RegisterPageModule)
   },
+  {
+    path: 'forget-password',
+    loadChildren: () => import('./forget-password/forget-password.module').then( m => m.ForgetPasswordPageModule)
+  },
+  {
+    path: 'confirm-password',
+    loadChildren: () => import('./confirm-password/confirm-password.module').then( m => m.ConfirmPasswordPageModule)
+  },
+  {
+    path: 'confirm-password-uuid',
+    loadChildren: () => import('./confirm-password-uuid/confirm-password-uuid.module').then( m => m.ConfirmPasswordUuidPageModule)
+  },
 ];
 
 @NgModule({

@@ -1,8 +1,8 @@
 import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
-import { BehaviorSubject, Observable, of, Subject, throwError } from "rxjs";
-import { delay, map, switchMap, take, tap } from "rxjs/operators";
+import { BehaviorSubject, EMPTY, Observable, of, Subject, throwError } from "rxjs";
+import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { DetailType, ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingReq } from "src/app/shared/models/listingReq.model";
@@ -10,6 +10,7 @@ import { ListingStore } from "src/app/shared/models/ListingStore.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentReservations } from "src/app/shared/models/RecentReservations.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
+import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 
 @Injectable({ providedIn: "root" })
@@ -17,7 +18,8 @@ export class StoreTabService {
 
     constructor(
         private appHttpClient: ApplicationHttpClient,
-        private authService: AuthService
+        private authService: AuthService,
+        private errorService: ErrorService
     ) {}
 
 
@@ -661,6 +663,7 @@ export class StoreTabService {
         if(type === 5) {
             return of(this.listingStores).pipe(
                 tap(stores => {
+                    debugger;
                     this._listingStores.next(stores)
                 })
             )
@@ -674,9 +677,19 @@ export class StoreTabService {
             }
             return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
             .pipe (
-                tap(stores =>{
-                    this._listingStores.next(stores)
+                tap((stores: ListingStores[]) =>{
+                    debugger;
+                    this._listingStores.next(stores);
+                }),
+                catchError(error => {
+                    debugger;
+                    this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση μαγαζιών');
+                    return of([]);
+                   
+                    // return of(null);
+                    // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
                 })
+
             )
         }
 
@@ -753,8 +766,16 @@ export class StoreTabService {
                 }   
                 return this.appHttpClient.get(environment.endpoints.listing.recentReservations);
             }),
-            tap(recentReservations =>{
+            tap((recentReservations: any) =>{
                 this._recentReservations.next(recentReservations);
+            }),
+            catchError(error => {
+                debugger;
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των πρόσφατων κρατήσεων');
+                return of(undefined);
+               
+                // return of(null);
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
         )
 

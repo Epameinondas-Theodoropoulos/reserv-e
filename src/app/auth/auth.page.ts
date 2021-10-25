@@ -226,4 +226,11 @@ ionViewDidEnter() {
     }
     this.navCtrl.navigateForward(['register'], options);
   }
+
+  goforgetPassword() {
+    const options: NavigationOptions = {
+      relativeTo: this.activatedRoute
+    }
+    this.navCtrl.navigateForward(['forget-password'], options);
+  }
 }

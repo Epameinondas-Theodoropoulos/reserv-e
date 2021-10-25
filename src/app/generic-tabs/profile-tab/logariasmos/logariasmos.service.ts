@@ -104,7 +104,7 @@ export class LogariasmosService {
         )
     }
 
-    confirmationOfChangePhoneWithSms(smsCode: string) {
+    confirmationUuidSms(smsCode: string) {
         return this.authService.userId
         .pipe(
             take(1),

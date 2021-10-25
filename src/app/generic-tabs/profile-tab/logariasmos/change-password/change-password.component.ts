@@ -45,7 +45,7 @@ export class ChangePasswordComponent implements OnInit {
         })
       }
       console.log(this.newPassword.errors)
-    })
+    });
 
   }
 

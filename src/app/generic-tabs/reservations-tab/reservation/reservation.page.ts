@@ -27,7 +27,6 @@ export class ReservationPage implements OnInit, OnDestroy {
   @ViewChild("toolbar") toolbar;
   review: ReviewResp;
   existing: boolean;
-  selectedSegment: string;
   reservationId: number;
   subs: Subscription[] = [];
   days: Days[] = [];
@@ -51,17 +50,6 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.existing = false;
     this.days = this.storesService.days;
     this.detailType = DetailType;
-    this.activatedRoute.queryParams.subscribe(queryParams => {
-      
-      if(!queryParams.selectedSegment) {
-        const animations: NavigationOptions = { 
-          animation: leavingAnimation
-        }
-        this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
-        return;
-      }
-      this.selectedSegment = queryParams.selectedSegment
-    });
     
     this.activatedRoute.paramMap.subscribe(params => {
       if(!params.has('id')) {
@@ -139,7 +127,6 @@ export class ReservationPage implements OnInit, OnDestroy {
   editReservation() {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
-      queryParamsHandling:'preserve',
       // relativeTo: this.activatedRoute,
      }
 

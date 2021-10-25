@@ -8,3 +8,10 @@ ion-item {
     --padding-start: 0;  //gia android
     --inner-padding-end: 0; //gia ios
 }
+
+.text-item{
+    ion-text {
+        margin-top: 1.5vh;
+        margin-bottom: 2.5vh;
+    }
+}

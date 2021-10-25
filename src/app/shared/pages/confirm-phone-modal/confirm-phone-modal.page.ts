@@ -41,7 +41,7 @@ export class ConfirmPhoneModalPage implements OnInit {
   }
 
   continue() {
-    this.logariasmosService.confirmationOfChangePhoneWithSms(this.optInput).subscribe(resp => {
+    this.logariasmosService.confirmationUuidSms(this.optInput).subscribe(resp => {
       if(resp === 'Success') {
         this.modalCtrl.dismiss(true);
       }

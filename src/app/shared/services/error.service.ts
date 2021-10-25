@@ -12,7 +12,7 @@ export class ErrorService {
         private navCtrl: NavController
     ){}
 
-    async presentFailedAlert(header,msg) {
+    async presentFailedAlert(header: string, msg: string, from?: string) {
         const alert = await this.alertCtrl.create({
           header: header,
           message: msg,

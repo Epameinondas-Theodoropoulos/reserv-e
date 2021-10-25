@@ -39,7 +39,10 @@
     </div>
 
     <ion-button type="submit" expand="block" [disabled]="!credentials.valid">Σύνδεση</ion-button>
-    
+
+
+    <h3><span>ή</span></h3>
+
 
     <ion-button type="button" expand="block" color="tertiary">
       <ion-icon name="logo-google" slot="start"></ion-icon>
@@ -49,6 +52,9 @@
       <ion-icon name="logo-facebook" slot="start"></ion-icon>
       Σύνδεση με Facebook
     </ion-button>
+
+    <ion-item-divider></ion-item-divider>
+    <ion-button (click)="goforgetPassword()" type="button" expand="block" color="light" fill="clear" >Ξέχασες τον κωδικό σου; Πάτα εδώ!</ion-button>
 
   </form>
     

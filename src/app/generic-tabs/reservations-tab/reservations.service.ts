@@ -11,6 +11,7 @@ import { ApplicationHttpClient } from "src/app/shared/services/base-data.service
 import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
+import { LoadingController } from "@ionic/angular";
 
 @Injectable()
 export class ReservationsService {
@@ -251,7 +252,7 @@ export class ReservationsService {
         // )
     }
     
-    getReservations(): Observable<any> {
+    getReservations(loadingCtrl: LoadingController): Observable<any> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -279,6 +280,14 @@ export class ReservationsService {
                 });
 
                 return mapReservations;
+            }),
+            catchError(error => {
+                debugger;
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις έγκυρες κρατήσεις');
+                loadingCtrl.dismiss();
+                return EMPTY;
+                // return of(null);
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -287,7 +296,7 @@ export class ReservationsService {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
-    getCanceledReservations(): Observable<any> {
+    getCanceledReservations(loadingCtrl: LoadingController): Observable<any> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -300,8 +309,12 @@ export class ReservationsService {
                 return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
             }),
             catchError(error => {
+                debugger;
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις ακυρωμένες κρατήσεις');
+                loadingCtrl.dismiss();
                 return EMPTY;
+               
+                // return of(null);
                 // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
         )
