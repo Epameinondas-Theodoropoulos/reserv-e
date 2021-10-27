@@ -20,6 +20,13 @@ import { ErrorCodes } from "../shared/models/enums.model";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { ErrorService } from "../shared/services/error.service";
+import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
+import { isPlatform } from '@ionic/angular';
+import { FacebookLogin, FacebookLoginResponse } from '@capacitor-community/facebook-login';
+import { registerWebPlugin } from "@capacitor/core";
+import { ApplicationHttpClient } from "../shared/services/base-data.service";
+import { HttpClient } from '@angular/common/http';
+
 
 @Component({
   selector: "app-auth",
@@ -39,6 +46,9 @@ export class AuthPage implements OnInit {
   @ViewChild('content') content;
   contentimg = '../../assets/img/clubs/auth_club2.jpg';
   keyboardHidden: boolean;
+  private FACEBOOK_PERMISSIONS = ['email', 'user_birthday']//, 'user_photos', 'user_gender'];
+  private fbLogin: FacebookLoginPlugin;
+
 
   constructor(
     private authService: AuthService,
@@ -57,9 +67,10 @@ export class AuthPage implements OnInit {
     private keyboard: Keyboard,
     private platform: Platform,
     private errorService: ErrorService,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private http: HttpClient
     // private radioCtrl: IonRadio
-  ) {}
+  ) {this.setupFbLogin();}
 
   ngOnInit() {
     this.keyboardHidden = false;
@@ -233,4 +244,79 @@ ionViewDidEnter() {
     }
     this.navCtrl.navigateForward(['forget-password'], options);
   }
+
+
+
+
+  async setupFbLogin() {
+    this.fbLogin = FacebookLogin;
+    // if (isPlatform('desktop')) {
+    //   this.fbLogin = FacebookLogin;
+    // } else {
+    //   // Use the native implementation inside a real app!
+    //   const { FacebookLogin } = Plugins;
+    //   this.fbLogin = FacebookLogin;
+    // } 
+  }
+  
+  // hash key error
+  async loginFacebook() {
+    const FACEBOOK_PERMISSIONS = this.FACEBOOK_PERMISSIONS;
+    const result = await this.fbLogin.login({ permissions: FACEBOOK_PERMISSIONS });
+    if (result.accessToken && result.accessToken.userId) {
+      const accessToken = result.accessToken;
+      this.loadUserData(accessToken);
+    } else if (result.accessToken && !result.accessToken.userId) {
+      // Web only gets the token but not the user ID
+      // Directly call get token to retrieve it now
+      this.getCurrentToken();
+    } else {
+      // Login failed
+    }
+  }
+  
+  private async getCurrentToken() {    
+    const result = await this.fbLogin.getCurrentAccessToken();
+    if (result.accessToken) {
+      const accessToken = result.accessToken;
+      this.loadUserData(accessToken);
+    } else {
+      // Not logged in.
+    }
+  }
+  
+  private async loadUserData(accessToken) {
+    if(accessToken?.userId && accessToken?.token) {
+      this.authService.loginFacebook(accessToken.userId, accessToken.token).subscribe(user => {
+
+        this.storage.get('redirection').then((redirection: {page: string, url: string}) => {
+          if(redirection && redirection.page === 'step2') {
+            this.navCtrl.navigateForward(redirection.url+'/store-step2');
+            this.storage.remove('redirection');
+          } else if (redirection && redirection.page === 'step-deals') {
+            this.navCtrl.navigateForward(redirection.url+'/store-step-deals');
+            this.storage.remove('redirection');
+          } else if(redirection && redirection.page === 'favourite') {
+            this.navCtrl.navigateForward(redirection.url);
+            this.storage.remove('redirection');
+          }
+          else {
+            const options: NavigationOptions = {
+              animated: true,
+              animationDirection: 'forward'
+            }
+            this.navCtrl.navigateRoot("/home", options);
+          }
+        })
+      });
+    } else {
+      this.errorService.generalFailedAlert('Ουπς', 'Υπάρχει πρόβλημα με την σύνδεση στον λογαριασσμό σας στο Facebook');
+    }
+
+  }
+  
+  async logoutFacebook() {
+    await this.fbLogin.logout();
+  }
+
 }

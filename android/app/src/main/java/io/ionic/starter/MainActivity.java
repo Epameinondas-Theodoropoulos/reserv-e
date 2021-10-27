@@ -17,6 +17,7 @@ public class MainActivity extends BridgeActivity {
       // Ex: add(TotallyAwesomePlugin.class);
       add(StoragePlugin.class);
       // add(CapacitorGoogleMaps.class);
+      add(com.getcapacitor.community.facebooklogin.FacebookLogin.class);
     }});
   }
 }

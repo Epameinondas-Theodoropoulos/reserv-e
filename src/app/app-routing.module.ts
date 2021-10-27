@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
-import { AuthGuardOld } from './auth/authOld.guard';
+import { AuthGuard } from './auth/auth.guard';
 import { ConnectivityGuard } from './auth/connectivity.guard';
 
 const routes: Routes = [
@@ -11,7 +11,7 @@ const routes: Routes = [
   {
     path: 'home',
     loadChildren: () => import('./home/home.module').then( m => m.HomePageModule),
-    canLoad: [AuthGuardOld],
+    canLoad: [AuthGuard],
     runGuardsAndResolvers: 'always'
     //canActivate: [] // mporei na fortwsei to module.
   },

@@ -4,7 +4,6 @@ import { environment } from "../../environments/environment";
 import { BehaviorSubject, from, of } from "rxjs";
 import { User } from "../shared/models/user.model";
 import { map, switchMap, take, tap } from "rxjs/operators";
-import {Plugins} from '@capacitor/core';
 import { parse } from 'querystring';
 import { ApplicationHttpClient } from "../shared/services/base-data.service";
 import { StorageService } from "../shared/services/storage.service";
@@ -137,8 +136,7 @@ export class AuthService implements OnDestroy {
     private storage: StorageService
     ) {}
 
-  autoLogin(guard?: string)
-  {
+  autoLogin(guard?: string) {
     //to from pairnei ena promise kai thn akouei kai thn metatrepei se ena observable
     return from(this.storage.get('authData'))
     .pipe(
@@ -267,8 +265,6 @@ export class AuthService implements OnDestroy {
           this.storage.remove('authData');
         })
       )
-
-    
   }
 
   
@@ -300,37 +296,98 @@ export class AuthService implements OnDestroy {
     
   }
 
+  loginFacebook(userId: string, token: string) {
+    return this.appHttpClient.getFacebook(userId, token)
+    .pipe(
+      map((resp: any) => {
+        const parseName: any = this.parseName(resp.name);
+        const credentials = {
+          email: resp.email,
+          firstname: parseName.firstName,
+          lastname: parseName.lastName,
+          token: token
+        }
+        return credentials;
+      }),
+      switchMap(credentials => {
+        return this.signupFacebook(credentials);
+      })
+    )
+  }
 
+  signupFacebook(credentials: {email: string, firstname: string, lastname: string, token: string}) {
+    credentials['role'] = 'simpleUser';
+    const request = credentials;
+    // return this.appHttpClient.post(environment.endpoints.auth.facebookRegister, request )
+      return of(true)
+      .pipe(
+        map((userData: any) => {
+          let userMappedData: AuthResponseData = {
+            id: 345, //userData.id, mexri na ftiaxtei
+            email: credentials.email,
+            token: credentials.token,
+            points: 2000, //userData.points, mexri na ftiaxtei
+            fullname: {
+              firstname: credentials.firstname,
+              lastname: credentials.lastname
+            },
+            phone: '6970665991'//userData.phone mexri na ftiaxtei
+          }
+          return userMappedData;
+        }),
+        tap(this.setUserData.bind(this)) //tap into that observable chain and execute some code
+      );
+  }
+
+  private parseName(input) {
+    let fullName = input || "";
+    let result = {};
+
+    if (fullName.length > 0) {
+        const nameTokens = fullName.match(/[Α-ΩΊΪΌΆΈΎΫΉΏ][α-ωίϊΐόάέύϋΰήώ]+|[Α-ΩΊΪΌΆΈΎΫΉΏ][α-ωίϊΐόάέύϋΰήώ]+/g) || [];
+        if (nameTokens.length > 3) {
+            result['firstName'] = nameTokens.slice(0, 2).join(' ');
+        } else {
+            result['firstName'] = nameTokens.slice(0, 1).join(' ');
+        }
+
+        if (nameTokens.length > 2) {
+            result['lastName'] = nameTokens.slice(-2, -1).join(' ');
+            result['secondLastName'] = nameTokens.slice(-1).join(' ');
+        } else {
+            result['lastName'] = nameTokens.slice(-1).join(' ');
+            result['secondLastName'] = "";
+        }
+    }
+    return result;
+}
 
   private setUserData(userData: AuthResponseData) {
-    // const user = new User(
-    //   userData.id,
-    //   userData.email,
-    //   userData.points,
-    //   userData.fullname,
-    //   userData.token,
-    //   userData.phone
-    // ); //prosoroina giati apo 22/10/21 den douleuei to endpoint
-
     const user = new User(
-      1,
-      'nondas90@gmail.com',
-      2000,
-      {
-        firstname: 'Epameinondas',
-        lastname: 'Theodoropoulos'
-      },
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
-      '6970564560'
-    );
+      userData.id,
+      userData.email,
+      userData.points,
+      userData.fullname,
+      userData.token,
+      userData.phone
+    ); 
+    
+    // const user = new User(
+    //   1,
+    //   'nondas90@gmail.com',
+    //   2000,
+    //   {
+    //     firstname: 'Epameinondas',
+    //     lastname: 'Theodoropoulos'
+    //   },
+    //   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
+    //   '6970564560'
+    // ); //prosoroina giati apo 22/10/21 den douleuei to endpoint
 
     this._user.next(user);
     // this.autoLogout(user.tokenDuration);
     this.storeAuthData(userData.id, userData.token, userData.email, userData.points, userData.fullname, userData.phone );
   }
-
-  
-
   
   private storeAuthData(userId: number, token: string, email: string , points: number, fullname: {firstname: string, lastname: string }, phone: string )
   {
@@ -360,8 +417,6 @@ export class AuthService implements OnDestroy {
     };
     this.storage.set('authData', data); 
   }
-
-  
 
   ngOnDestroy()
   {

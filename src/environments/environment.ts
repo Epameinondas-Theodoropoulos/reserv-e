@@ -12,7 +12,12 @@ export const environment = {
         logout: 'user/logout',
         register: 'user/register',
         autologin: 'user/autologin',
-        passwordreset: 'passwordreset/changepassword'
+        passwordreset: 'passwordreset/changepassword',
+        facebookLogin: {
+          part1: 'https://graph.facebook.com/',
+          part2: '?fields=id,name,birthday,email&access_token='
+        },
+        facebookRegister: 'user/registerFb'
     },
     shared: {
       position: 'position',

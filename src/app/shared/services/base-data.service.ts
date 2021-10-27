@@ -34,7 +34,7 @@ export class ApplicationHttpClient {
         return this.http.get<T>(this.api + endPoint, options);
     }
 
-        /**
+    /**
      * POST request
      * @param {string} endPoint end point of the api
      * @param {Object} params body of the request.
@@ -45,7 +45,7 @@ export class ApplicationHttpClient {
         return this.http.post<T>(this.api + endPoint, params, options);
     }
 
-        /**
+    /**
      * PUT request
      * @param {string} endPoint end point of the api
      * @param {Object} params body of the request.
@@ -56,7 +56,7 @@ export class ApplicationHttpClient {
         return this.http.put<T>(this.api + endPoint, params, options);
     }
 
-        /**
+    /**
      * DELETE request
      * @param {string} endPoint end point of the api
      * @param {IRequestOptions} options options of the request like headers, body, etc.
@@ -80,6 +80,11 @@ export class ApplicationHttpClient {
 
     public getAttachments(endPoint: string) {
         return this.api + endPoint;
+    }
+
+    public getFacebook(userId: string, token: string) {
+        const url = environment.endpoints.auth.facebookLogin.part1 + userId + environment.endpoints.auth.facebookLogin.part2 + token;
+        return this.http.get(url);
     }
 
 }

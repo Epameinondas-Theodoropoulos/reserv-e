@@ -17,7 +17,7 @@ import { AuthService } from './auth.service';
 // prin ektelestei to Guard
 
 //It's called when the suer want to go to /home
-export class AuthGuardOld implements CanLoad {
+export class AuthGuard implements CanLoad {
   constructor(
     private authService: AuthService, 
     private router: Router, 
@@ -45,7 +45,26 @@ export class AuthGuardOld implements CanLoad {
       // 
       //When you click 'Παραλειψη' and you want to go on without logged in. It always return true to let you go to the page
       if(login) {
-        obs = this.authService.autoLogin('AuthGuard');
+        // εδω το εβαλα γιατι νομιζω γινεται πιο σωστα το autologin
+        obs = this.authService.userIsAuthneticated
+        .pipe(
+          take(1),
+          //ftiaxame to autologin , opote prosthetoume thn swtichMap kai kanoume ton elegxo na doume an mporei na kanei autologin
+          switchMap(isAuthneticated => {
+            if(!isAuthneticated)
+            {
+              return this.authService.autoLogin('AuthGuard');
+            }
+            else {
+    
+              return of(isAuthneticated);
+            }
+            
+          })
+        );
+        // εδω το εβαλα γιατι νομιζω γινεται πιο σωστα το autologin
+
+        // obs = this.authService.autoLogin('AuthGuard');
       } else {
         obs = this.authService.userIsAuthneticated
         .pipe(
@@ -79,6 +98,7 @@ export class AuthGuardOld implements CanLoad {
         ),
         catchError(err => {
           
+          // return of(false);
           return EMPTY;
         })
       }
