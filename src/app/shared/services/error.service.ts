@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { AlertController, IonTabButton, LoadingController, ModalController, NavController, Platform } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
+import { leavingAnimation } from "../animation";
 
 @Injectable({ providedIn: "root" })
 export class ErrorService {
@@ -23,7 +24,12 @@ export class ErrorService {
                 
                 // const previous: string = this.router.url.replace('final', 'store-step3')
                 // this.navCtrl.navigateBack(previous);
-                if(!this.router.url.includes('auth') && !this.router.url.includes('home-choices')) {
+                if(from?.includes('profile-tab/reviews') || from?.includes('profile-tab/points') || from?.includes('profile-tab/favourites')) {
+                  const options: NavigationOptions = {
+                    animation: leavingAnimation
+                  }
+                  this.navCtrl.navigateBack('/home/tabs/profile-tab', options);
+                } else if(!this.router.url.includes('auth') && !this.router.url.includes('home-choices')) {
                   const options: NavigationOptions = {
                     replaceUrl: true
                   }

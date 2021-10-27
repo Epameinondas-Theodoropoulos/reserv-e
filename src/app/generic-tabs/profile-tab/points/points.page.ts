@@ -56,7 +56,6 @@ export class PointsPage implements OnInit, OnDestroy {
           )
         })
       ).subscribe((results: {reservations: any, pointsOffers: any}) => {
-         ;
         this.reservations = results.reservations;
         this.pointsOffers = results.pointsOffers;
         this.loading = false;
@@ -72,9 +71,17 @@ export class PointsPage implements OnInit, OnDestroy {
     .then(loadingel => {
       loadingel.present();
       this.subs.push(this.pointsService.fetchPoints().subscribe(points => this.points = points));
-      this.subs.push(this.pointsService.fetchReservations().subscribe());
+      this.subs.push(this.pointsService.fetchReservations().subscribe(resp => {
+        if(resp === undefined) {
+          this.loadingCtrl.dismiss();
+        }
+      }));
       // this.subs.push(this.pointsService.fetchAllPointsOffers(true).subscribe());
-      this.subs.push(this.pointsService.fetchAllPointsOffersOneEndPoint(true).subscribe());
+      this.subs.push(this.pointsService.fetchAllPointsOffersOneEndPoint(true).subscribe(resp => {
+        if(resp === undefined) {
+          this.loadingCtrl.dismiss();
+        }
+      }));
     });
     this.menuCtrl.enable(false, 'm1');
 

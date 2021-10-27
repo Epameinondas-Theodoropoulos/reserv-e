@@ -33,8 +33,10 @@ export class FavouritesPage implements OnInit, OnDestroy {
       loadingel.present();
 
      this.subs.push(this.favouritesService.getFavouritesStores().subscribe(listingStores => {
-        this.listingStores = listingStores;
-        this.storeLoading = false;
+        if(listingStores !== undefined) {
+          this.listingStores = listingStores;
+          this.storeLoading = false;
+        }
         this.loadingCtrl.dismiss();
         
       }));

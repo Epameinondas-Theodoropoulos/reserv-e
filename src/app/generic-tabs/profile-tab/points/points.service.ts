@@ -80,8 +80,8 @@ export class PointsService {
                 this._reservations$.next(mapReservations);
             }),
             catchError(error => {
-                this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με την εύρεση των κρατήσεων');
-                return of(false);
+                this.errorService.presentFailedAlert('Οουπς', 'Προβλημα με την εύρεση των κρατήσεων', 'profile-tab/points');
+                return of(undefined);
             })
         )
     }
@@ -137,8 +137,8 @@ export class PointsService {
                 this._allPoints$.next(pointsOffers);
             }),
             catchError(error => {
-                this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με την εύρεση των πόντων ');
-                return of(false);
+                this.errorService.presentFailedAlert('Οουπς', 'Προβλημα με την εύρεση των προσφορών των πόντων','profile-tab/points');
+                return of(undefined);
             })
         )
         

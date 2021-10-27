@@ -67,7 +67,7 @@
   </ion-list>
 </ion-content>
 
-<ion-footer>
+<ion-footer *ngIf="!loading">
   <ion-button  (click)="toggleDetailsPoints('Κέρδισε πόντους')">
     Ανάλυση Πόντων
   </ion-button>

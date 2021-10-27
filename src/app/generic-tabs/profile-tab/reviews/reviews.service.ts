@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { EMPTY, forkJoin, Observable, Subject, throwError } from "rxjs";
+import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, concatMap, map, mergeMap, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes } from "src/app/shared/models/enums.model";
@@ -124,8 +124,8 @@ export class ReviewsService {
                 this._userReviewsReservarionsArray.next(reviewsReservarionsArray);
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Fetch reservation Error', err);
-                return EMPTY;
+                this.errorService.presentFailedAlert('Fetch reservation Error', err, 'profile-tab/reviews');
+                return of(undefined);
             })
         )
     }

@@ -54,7 +54,11 @@ export class ReviewsPage implements OnInit {
     .then(loadingEl => {
       loadingEl.present();
 
-      this.subs.push(this.reviewsService.fetchUserReviews().subscribe());
+      this.subs.push(this.reviewsService.fetchUserReviews().subscribe(resp => {
+        if(resp === undefined) {
+          this.loadingCtrl.dismiss();
+        }
+      }));
     });
     this.menuCtrl.enable(false, 'm1');
     
