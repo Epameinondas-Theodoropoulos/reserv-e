@@ -4,6 +4,7 @@ import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.Plugin;
 import com.capacitorjs.plugins.storage.StoragePlugin;
+import com.codetrixstudio.capacitor.GoogleAuth.GoogleAuth;
 
 import java.util.ArrayList;
 
@@ -18,6 +19,7 @@ public class MainActivity extends BridgeActivity {
       add(StoragePlugin.class);
       // add(CapacitorGoogleMaps.class);
       add(com.getcapacitor.community.facebooklogin.FacebookLogin.class);
+      add(GoogleAuth.class);
     }});
   }
 }

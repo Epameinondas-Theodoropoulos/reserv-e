@@ -2,9 +2,10 @@
 <resources>
     <string name="app_name">reserv_e</string>
     <string name="title_activity_main">reserv_e</string>
-    <string name="package_name">com.epameinondas.theodoropoulos.reserv_e</string>
-    <string name="custom_url_scheme">com.epameinondas.theodoropoulos.reserv_e</string>
+    <string name="package_name">com.epameinondas.theodoropoulos.reserve.app</string>
+    <string name="custom_url_scheme">com.epameinondas.theodoropoulos.reserve.app</string>
     <string name="facebook_app_id">283937663456694</string>
     <string name="fb_login_protocol_scheme">reserv-e_Demo</string>
     <string name="facebook_client_token">5c6f9c829e06a15b1d4daac695fd13c7</string>
+    <string name="server_client_id">111202837119-2rsbtgl88lrtu3emvvsnb97rpugdv7bi.apps.googleusercontent.com</string>
 </resources>

@@ -40,7 +40,6 @@ export class LocationService {
 
         // use geolocation to get user's device coordinates
     getCurrentCoordinates() {
-         
        return this.geolocation.getCurrentPosition(this.options).then((resp) => {
             
             console.log(resp)
@@ -49,7 +48,6 @@ export class LocationService {
             return this.getAddress(this.latitude, this.longitude);
         }).catch((error) => {
             console.log('Error getting location 1 ', error);
-            
         });
     }
 
@@ -62,7 +60,6 @@ export class LocationService {
 
     // get address using coordinates
     getAddress(lat,long){
-        
        return this.nativeGeocoder.reverseGeocode(lat, long, this.nativeGeocoderOptions)
         .then((res: NativeGeocoderResult[]) => {
             

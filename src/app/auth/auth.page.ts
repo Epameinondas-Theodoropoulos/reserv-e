@@ -23,9 +23,10 @@ import { ErrorService } from "../shared/services/error.service";
 import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
 import { isPlatform } from '@ionic/angular';
 import { FacebookLogin, FacebookLoginResponse } from '@capacitor-community/facebook-login';
-import { registerWebPlugin } from "@capacitor/core";
 import { ApplicationHttpClient } from "../shared/services/base-data.service";
 import { HttpClient } from '@angular/common/http';
+import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
+import { User } from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
 
 
 @Component({
@@ -102,32 +103,36 @@ ionViewWillEnter() {
 ionViewDidEnter() {
     this.renderer.setAttribute(this.content.el, 'style', '--background: url('+ this.contentimg +') 0 0/100% 100% no-repeat');
     this.menuCtrl.enable(false, 'm1');
+    if(!this.platform.is('android') && !this.platform.is('ios')) {
+      GoogleAuth.init();
+    }
+    
 }
 
-  onSubmit() {
+onSubmit() {
 
-    if (!this.credentials.valid) {
-      return;
-    }
-
-
-
-    // if( this.isLogin)
-    // {
-    //   //send a request a login servers
-    // }
-    // else
-    // {
-    //   //send a request to signup servers
-    //   this.authService.signup(email, password)
-    //   .subscribe(resData => {
-    //     console.log(resData);
-    //   });
-    // }
-
-    this.authenticate();
-    
+  if (!this.credentials.valid) {
+    return;
   }
+
+
+
+  // if( this.isLogin)
+  // {
+  //   //send a request a login servers
+  // }
+  // else
+  // {
+  //   //send a request to signup servers
+  //   this.authService.signup(email, password)
+  //   .subscribe(resData => {
+  //     console.log(resData);
+  //   });
+  // }
+
+  this.authenticate();
+  
+}
 
   authenticate() {
     this.isLoading = true;
@@ -317,6 +322,42 @@ ionViewDidEnter() {
   
   async logoutFacebook() {
     await this.fbLogin.logout();
+    this.authService.logout();
+  }
+
+  async googleSignIn() {
+    const user = await GoogleAuth.signIn();
+    debugger;
+    if(user?.id && user?.authentication?.idToken) {
+      this.authService.loginGoogle(user).subscribe(user => {
+        this.storage.get('redirection').then((redirection: {page: string, url: string}) => {
+          if(redirection && redirection.page === 'step2') {
+            this.navCtrl.navigateForward(redirection.url+'/store-step2');
+            this.storage.remove('redirection');
+          } else if (redirection && redirection.page === 'step-deals') {
+            this.navCtrl.navigateForward(redirection.url+'/store-step-deals');
+            this.storage.remove('redirection');
+          } else if(redirection && redirection.page === 'favourite') {
+            this.navCtrl.navigateForward(redirection.url);
+            this.storage.remove('redirection');
+          }
+          else {
+            const options: NavigationOptions = {
+              animated: true,
+              animationDirection: 'forward'
+            }
+            this.navCtrl.navigateRoot("/home", options);
+          }
+        })
+      });
+    } else {
+      this.errorService.generalFailedAlert('Ουπς', 'Υπάρχει πρόβλημα με την σύνδεση στον λογαριασσμό σας στην Google');
+    }
+  }
+
+  async logoutGoogle() {
+    await GoogleAuth.signOut();
+    this.authService.logout();
   }
 
 }

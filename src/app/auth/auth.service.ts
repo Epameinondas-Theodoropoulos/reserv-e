@@ -9,6 +9,7 @@ import { ApplicationHttpClient } from "../shared/services/base-data.service";
 import { StorageService } from "../shared/services/storage.service";
 import { faUserGraduate } from "@fortawesome/free-solid-svg-icons";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
+import { User as GoogleUser} from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
 
 export interface AuthResponseData {
   // kind: string;
@@ -315,6 +316,48 @@ export class AuthService implements OnDestroy {
     )
   }
 
+  loginGoogle(user: GoogleUser) {
+    debugger;
+    const parseName: any = this.parseName(user.name);
+
+    const credentials = {
+      authentication: {
+        accessToken: user.authentication.accessToken,
+        idToken: user.authentication.idToken
+      },
+      email: user.email,
+      firstname: parseName.firstName,
+      lastname: parseName.lastName,
+      serverAuthCode: user.serverAuthCode
+    }
+    return this.signupGoogle(credentials);
+  }
+
+  signupGoogle(credentials: {authentication: {accessToken: string, idToken: string}, email: string, firstname: string, lastname: string, serverAuthCode: string}) {
+    credentials['role'] = 'simpleUser';
+    const request = credentials;
+
+    // return this.appHttpClient.post(environment.endpoints.auth.googleRegister, request )
+    return of(true)
+    .pipe(
+      map((userData: any) => {
+        let userMappedData: AuthResponseData = {
+          id: 389, //userData.id, mexri na ftiaxtei
+          email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
+          token: credentials.authentication.accessToken, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
+          points: 2000, //userData.points, mexri na ftiaxtei
+          fullname: {
+            firstname: credentials.firstname, //kanonika to pairnoume apo to backend
+            lastname: credentials.lastname //kanonika to pairnoume apo to backend
+          },
+          phone: '6970665992'//userData.phone mexri na ftiaxtei
+        }
+        return userMappedData;
+      }),
+      tap(this.setUserData.bind(this)) //tap into that observable chain and execute some code
+    );
+  }
+
   signupFacebook(credentials: {email: string, firstname: string, lastname: string, token: string}) {
     credentials['role'] = 'simpleUser';
     const request = credentials;
@@ -324,12 +367,12 @@ export class AuthService implements OnDestroy {
         map((userData: any) => {
           let userMappedData: AuthResponseData = {
             id: 345, //userData.id, mexri na ftiaxtei
-            email: credentials.email,
-            token: credentials.token,
+            email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
+            token: credentials.token, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
             points: 2000, //userData.points, mexri na ftiaxtei
             fullname: {
-              firstname: credentials.firstname,
-              lastname: credentials.lastname
+              firstname: credentials.firstname, //kanonika to pairnoume apo to backend
+              lastname: credentials.lastname //kanonika to pairnoume apo to backend
             },
             phone: '6970665991'//userData.phone mexri na ftiaxtei
           }
