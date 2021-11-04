@@ -327,7 +327,6 @@ onSubmit() {
 
   async googleSignIn() {
     const user = await GoogleAuth.signIn();
-    debugger;
     if(user?.id && user?.authentication?.idToken) {
       this.authService.loginGoogle(user).subscribe(user => {
         this.storage.get('redirection').then((redirection: {page: string, url: string}) => {

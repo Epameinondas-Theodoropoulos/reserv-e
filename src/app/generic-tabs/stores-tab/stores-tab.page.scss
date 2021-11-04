@@ -8,8 +8,27 @@ ion-toolbar {
 ion-slides {
   height: 15%;
   ion-button {
-    width: 100%;
+    width: 50%;
+    --border-radius: 50%;
+    --padding-start: 0;
+    --padding-end: 0;
+    img {
+      height: 100%;
+      width: 100%;
+    }
   }
+
+  // .md,
+  // .ios{
+  //     .swiper-slide .swiper-slide-active{
+  //        width: 50px !important;//your width here
+  //    }
+  //  }
+   ion-slide {
+    width: 20% !important;//your width here
+    background: rgba(0, 0, 0, 0.089) !important;
+    border-radius: 50% !important;
+   }
 }
 
 ion-badge {

@@ -11,6 +11,8 @@ import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentReservations } from "src/app/shared/models/RecentReservations.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
+import { mockRecentReservations, reservationsMock } from "src/app/shared/services/mock-data.service";
+import { SharedDataService } from "src/app/shared/services/shared-data.service";
 import { environment } from "src/environments/environment";
 
 @Injectable({ providedIn: "root" })
@@ -19,7 +21,8 @@ export class StoreTabService {
     constructor(
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
-        private errorService: ErrorService
+        private errorService: ErrorService,
+        private sharedDataService: SharedDataService
     ) {}
 
 
@@ -38,20 +41,20 @@ export class StoreTabService {
             storeType: 2,
             isOpen: true
         },
-        // {
-        //     id: 2,
-        //     name: 'Jojo',
-        //     city: 'Αθήνα',
-        //     stars: 2,
-        //     starsCount: 7,
-        //     hasParties: true,
-        //     hasDeals: true,
-        //     attachmentId: 7,
-        //     minimumReservationPrice: 62,
-        //     minimumReservationPersons: 5,
-        //     storeType: 1,
-        //     isOpen: false
-        // },
+        {
+            id: 2,
+            name: 'Jojo',
+            city: 'Αθήνα',
+            stars: 2,
+            starsCount: 7,
+            hasParties: true,
+            hasDeals: true,
+            attachmentId: 7,
+            minimumReservationPrice: 62,
+            minimumReservationPersons: 5,
+            storeType: 1,
+            isOpen: false
+        },
         // {
         //     id: 3,
         //     name: 'Voodoo',
@@ -643,6 +646,8 @@ export class StoreTabService {
 
 
 
+
+
     private _listingStores = new Subject<ListingStores[]>();
     private _filteredListingStores = new BehaviorSubject<ListingStores[]>([]);
     private _recentReservations = new BehaviorSubject<RecentReservations[]>([]);
@@ -663,7 +668,6 @@ export class StoreTabService {
         if(type === 5) {
             return of(this.listingStores).pipe(
                 tap(stores => {
-                    debugger;
                     this._listingStores.next(stores)
                 })
             )
@@ -675,14 +679,13 @@ export class StoreTabService {
                 // hasDeals: ,
                 // hasParties: 
             }
-            return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
+            return of(this.listingStores)
+            // return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
             .pipe (
                 tap((stores: ListingStores[]) =>{
-                    debugger;
                     this._listingStores.next(stores);
                 }),
                 catchError(error => {
-                    debugger;
                     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση μαγαζιών');
                     return of([]);
                    
@@ -755,7 +758,7 @@ export class StoreTabService {
         );
     }
 
-    fetchRecentReservations(): Observable<any> {
+    fetchRecentReservations(storeType: StoreTypeIdEnum): Observable<any> {
 
         return this.authService.userId
         .pipe(
@@ -764,14 +767,36 @@ export class StoreTabService {
                 if(!userId) {
                     return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
                 }   
-                return this.appHttpClient.get(environment.endpoints.listing.recentReservations);
+                const request = {
+                    storeType
+                }
+                const params: HttpParams = this.appHttpClient.transformParams(request);
+                const options: IRequestOptions = {
+                    params: params
+                }
+                return of(mockRecentReservations);
+                // return this.appHttpClient.get(environment.endpoints.listing.recentReservations, options); //returns the last 8 reservations
             }),
+            // map((reservations: any) => {
+            //     let mapReservations = [];
+
+            //     // the last 8 reservations only
+            //     for(let i = 0; i < reservations.length;  i++) {
+            //         if(i < 8) {
+            //             const newWishDate = this.sharedDataService.getUtcOffset(new Date(reservations[i].wishDate))
+            //             reservations[i].wishDate = newWishDate;
+                        
+            //             mapReservations.push(reservations[i]);
+            //         }
+            //     } 
+
+            //     return mapReservations;
+            // }),
             tap((recentReservations: any) =>{
                 this._recentReservations.next(recentReservations);
             }),
             catchError(error => {
-                debugger;
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των πρόσφατων κρατήσεων');
+                this.errorService.generalFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των πρόσφατων κρατήσεων');
                 return of(undefined);
                
                 // return of(null);
@@ -821,24 +846,6 @@ export class StoreTabService {
     //     )
 
     // }
-
-    mockRecentReservations: RecentReservations[] = [
-        {
-            id: 1,
-            attachmentId: 7,
-            name: 'Mylos'
-        },        
-        {
-            id: 1,
-            attachmentId: 8,
-            name: 'Voodoo'
-        },
-        {
-            id: 1,
-            attachmentId: 9,
-            name: 'Boutique'
-        },
-    ]
 
 
     fetchStepStoreDetails(storeId: number) {

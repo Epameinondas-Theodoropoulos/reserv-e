@@ -53,7 +53,6 @@ export class ReservationsTabPage implements OnInit {
         getValidReservations, 
         getCancelReservations
       }).subscribe(reservations => {
-        debugger;
         console.log(reservations)
         if(reservations.getValidReservations) {
           this.reservations = reservations.getValidReservations;

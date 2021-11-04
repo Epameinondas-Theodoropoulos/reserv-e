@@ -74,7 +74,11 @@
       </ion-item> 
 
 
-      <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.lastReservations">
+      <!-- 
+        - Future feature
+        - The users could see their previous 5 reservations to the spesific store
+
+              <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.lastReservations">
         <ion-label slot="start" > Κλείστε Ξανά</ion-label>
       </ion-item>
       <ion-item id="slidesItem" *ngIf="storeListingDetails.lastReservations">
@@ -97,6 +101,8 @@
           </ion-slide>
         </ion-slides>
       </ion-item>
+      -->
+
 
       <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
         <ion-label slot="start" >Πρόγραμμα</ion-label>

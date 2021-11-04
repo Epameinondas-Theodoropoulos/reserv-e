@@ -55,11 +55,20 @@
     <h5 *ngIf="recentReservations.length > 0">Κάνε κράτηση ξανά</h5>
     <ion-text *ngIf="recentReservations.length === 0"> Δες την λίστα με τα μαγαζία για να κάνεις τις πρώτες σου κρατήσεις </ion-text>
     <ion-slides  [options]="slideOpts" *ngIf="recentReservations.length > 0">
-      <ion-slide *ngFor="let reservation of recentReservations; let i = index" >
+      <ion-slide *ngFor="let reservation of recentReservations; let i = index">
         <ion-button >
-          <img  (click)="kratisiXana(reservation)" [src]="getIcon(reservation.attachmentId)">
-          <!-- <ion-img (click)="kratisiXana(reservation)" [src]="src"></ion-img> -->
+          <!-- <img (click)="goToStore(reservation)" [src]="getIcon(reservation.companyAttachmentId)"> -->
+          <img (click)="goToStore(reservation)" *ngIf="reservation.companyAttachmentId === 1" src="../../../assets/img/clubs/1.jpg">
+          <img (click)="goToStore(reservation)" *ngIf="reservation.companyAttachmentId === 2" src="../../../assets/img/clubs/2.jpg">
         </ion-button>
+
+        <!-- <ion-item button (click)="goToStore(reservation)">
+          <ion-thumbnail>
+            <img *ngIf="reservation.companyAttachmentId === 1" src="../../../assets/img/clubs/1.jpg">
+            <img *ngIf="reservation.companyAttachmentId === 2" src="../../../assets/img/clubs/2.jpg">
+          </ion-thumbnail>
+        </ion-item> -->
+
       </ion-slide>
     </ion-slides>
   </div>

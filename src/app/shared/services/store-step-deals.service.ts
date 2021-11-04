@@ -55,7 +55,7 @@ export class StoreStepDealsService {
                 }),
                 // take(1),
                 map((availability: any) => {
-                    console.log(availability)
+                    console.log('Step-Deals Availability: ', availability)
 
                     if(storeType === StoreTypeIdEnum.rakadika) {
                             const newMap = {

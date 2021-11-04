@@ -59,7 +59,6 @@ export class ConfirmPasswordPage implements OnInit {
           this.confirmNewPassword.errors
         );
         console.log(this.confirmNewPassword.errors)
-        debugger;
       }
     })
   }

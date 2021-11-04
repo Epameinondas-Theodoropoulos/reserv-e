@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { ToastController } from '@ionic/angular';
+import { LoadingController, ToastController } from '@ionic/angular';
 import { Observable, ObservableLike, of, throwError } from 'rxjs';
-import { map, switchMap, take, tap } from 'rxjs/operators';
+import { catchError, map, switchMap, take, tap } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { environment } from 'src/environments/environment';
 import { ErrorCodes, StarsClassificationEnum } from '../models/enums.model';
@@ -10,6 +10,7 @@ import { InfoPageModule } from '../pages/info/info.module';
 import { ApplicationHttpClient } from './base-data.service';
 import * as moment from 'moment';
 import { ClassificationStars } from '../models/Classification.model';
+import { ErrorService } from './error.service';
 
 @Injectable()
 export class InfoServiceService {
@@ -17,7 +18,8 @@ export class InfoServiceService {
   constructor(
     private authService: AuthService,
     private appHttpClient: ApplicationHttpClient,
-    private toastCtrl: ToastController
+    private toastCtrl: ToastController,
+    private errorService: ErrorService
   ) { }
 
 
@@ -58,9 +60,17 @@ export class InfoServiceService {
                 });
                 return mappedReviews;
             }),
-            tap((reviews: ReviewResp[]) => {
+            // tap((reviews: ReviewResp[]) => {
             
+            // }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', 'profile-tab/favourites');
+                return of(null);
+               
+                // return of(null);
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
+
         );
     }
 
@@ -124,6 +134,12 @@ export class InfoServiceService {
             }),
             tap((reviews: ReviewResp[]) => {
             
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στα εισαχθέντα φίλτρα', 'profile-tab/favourites');
+               
+                return of(null);
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
         );
     }

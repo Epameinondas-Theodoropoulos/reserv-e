@@ -70,7 +70,6 @@ export class StorePagePresenter {
             this.storeListingDetails = storeDetails;
             this.isLoading = false;
             this.favouriteflag = this.storeListingDetails.isFavourite;
-             ;
             this.scrolling(header, content, toolbar, renderer2, platform, storesService, storage);
             }
         },

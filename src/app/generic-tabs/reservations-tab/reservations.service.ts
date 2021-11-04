@@ -12,6 +12,7 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
 import { LoadingController } from "@ionic/angular";
+import { reservationsMock } from "src/app/shared/services/mock-data.service";
 
 @Injectable()
 export class ReservationsService {
@@ -26,202 +27,9 @@ export class ReservationsService {
     ){
         this.d1.setHours(23,30)
     }
-
     d1 = new Date('2021-06-28')
 
-    // reservationsMock: Reservations[] = [
-    //     {
-    //         id: 1,
-    //         address: {
-    //             address: 'Κώστα Βάρναλη 67',
-    //             city: 'Πετρούπολη',
-    //             postalCode: '13123'
-    //         },
-    //         comment: '',
-    //         companyId: 1,
-    //         couponcode: '',
-    //         discount: '',
-    //         fullname: 'Epameinondas Theodoropoulos',
-    //         people: 8,
-    //         phone: '6934534567',
-    //         pointsburned: 0,
-    //         price: 140,
-    //         quantity: 2,
-    //         storeName: 'Mylos-1',
-    //         storeType: 1,
-    //         wishDate: this.d1,
-    //         companyAttachmentId: 1,
-    //         companyBannerId: 1
-            
-    //     },
-    //     {
-    //         id: 2,
-    //         address: {
-    //             address: 'Κώστα Βάρναλη 67',
-    //             city: 'Πετρούπολη',
-    //             postalCode: '13123'
-    //         },
-    //         comment: '',
-    //         companyId: 1,
-    //         couponcode: '',
-    //         discount: '',
-    //         fullname: 'Epameinondas Theodoropoulos',
-    //         people: 10,
-    //         phone: '6934534567',
-    //         pointsburned: 0,
-    //         price: 140,
-    //         quantity: 2,
-    //         storeName: 'Mylos-2',
-    //         storeType: 1,
-    //         wishDate: new Date('2021-06-21'),
-    //         companyAttachmentId: 1,
-    //         companyBannerId: 1
-    //     },
-    //     {
-    //         id: 3,
-    //         address: {
-    //             address: 'Αδελφών Πιερράκου 50',
-    //             city: 'Ζωγράφου',
-    //             postalCode: '157 71'
-    //         },
-    //         comment: '',
-    //         companyId: 5,
-    //         couponcode: '',
-    //         discount: '10',
-    //         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
-    //         people: 8,
-    //         phone: '6934534567',
-    //         pointsburned: 0,
-    //         price: 80,
-    //         quantity: 0,
-    //         storeName: 'Ηλύσια Πεδία',
-    //         storeType: 2,
-    //         wishDate: new Date('2021-06-20T19:30:00'),
-    //         companyAttachmentId: 9,
-    //         companyBannerId: 10
-            
-    //     },
-    //     {
-    //         id: 4,
-    //         address: {
-    //             address: 'Κώστα Βάρναλη 67',
-    //             city: 'Πετρούπολη',
-    //             postalCode: '13123'
-    //         },
-    //         comment: '',
-    //         companyId: 4,
-    //         couponcode: '',
-    //         discount: '',
-    //         fullname: 'Epameinondas Theodoropoulos',
-    //         people: 10,
-    //         phone: '6934534567',
-    //         pointsburned: 0,
-    //         price: 240,
-    //         quantity: 2,
-    //         storeName: 'Mpouzoukia-4',
-    //         storeType: 3,
-    //         wishDate: new Date('2021-06-20'),
-    //         companyAttachmentId: 1,
-    //         companyBannerId: 1
-    //     },
-    // ]
 
-    // reservationsCancelMock: Reservations[] = [
-    //     {
-    //         id: 1,
-    //         address: {
-    //             address: 'Κώστα Βάρναλη 67',
-    //             city: 'Πετρούπολη',
-    //             postalCode: '13123'
-    //         },
-    //         comment: '',
-    //         companyId: 1,
-    //         couponcode: '',
-    //         discount: '',
-    //         fullname: 'Epameinondas Theodoropoulos',
-    //         people: 8,
-    //         phone: '6934534567',
-    //         pointsburned: 0,
-    //         price: 140,
-    //         quantity: 2,
-    //         storeName: 'Mylos-1 - Canceled',
-    //         storeType: 1,
-    //         wishDate: new Date('2021-06-28T23:30:00'),
-    //         companyAttachmentId: 1,
-    //         companyBannerId: 1
-            
-    //     },
-    //     {
-    //         id: 2,
-    //         address: {
-    //             address: 'Κώστα Βάρναλη 67',
-    //             city: 'Πετρούπολη',
-    //             postalCode: '13123'
-    //         },
-    //         comment: '',
-    //         companyId: 1,
-    //         couponcode: '',
-    //         discount: '',
-    //         fullname: 'Epameinondas Theodoropoulos',
-    //         people: 10,
-    //         phone: '6934534567',
-    //         pointsburned: 0,
-    //         price: 140,
-    //         quantity: 2,
-    //         storeName: 'Mylos-2 - Canceled',
-    //         storeType: 1,
-    //         wishDate: new Date('2021-06-21'),
-    //         companyAttachmentId: 1,
-    //         companyBannerId: 1
-    //     },
-    //     {
-    //         id: 3,
-    //         address: {
-    //             address: 'Αδελφών Πιερράκου 50',
-    //             city: 'Ζωγράφου',
-    //             postalCode: '157 71'
-    //         },
-    //         comment: '',
-    //         companyId: 5,
-    //         couponcode: '',
-    //         discount: '10',
-    //         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
-    //         people: 8,
-    //         phone: '6934534567',
-    //         pointsburned: 0,
-    //         price: 80,
-    //         quantity: 0,
-    //         storeName: 'Ηλύσια Πεδία - Canceled',
-    //         storeType: 2,
-    //         wishDate: new Date('2021-06-20T19:30:00'),
-    //         companyAttachmentId: 9,
-    //         companyBannerId: 10
-            
-    //     },
-    //     {
-    //         id: 4,
-    //         address: {
-    //             address: 'Κώστα Βάρναλη 67',
-    //             city: 'Πετρούπολη',
-    //             postalCode: '13123'
-    //         },
-    //         comment: '',
-    //         companyId: 4,
-    //         couponcode: '',
-    //         discount: '',
-    //         fullname: 'Epameinondas Theodoropoulos',
-    //         people: 10,
-    //         phone: '6934534567',
-    //         pointsburned: 0,
-    //         price: 240,
-    //         quantity: 2,
-    //         storeName: 'Mpouzoukia-4 - Canceled',
-    //         storeType: 3,
-    //         wishDate: new Date('2021-06-20'),
-    //         companyAttachmentId: 1,
-    //         companyBannerId: 1
-    //     },
-    // ]
 
     get reservationById() {
         return this._reservationById.asObservable();
@@ -262,7 +70,8 @@ export class ReservationsService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                return this.appHttpClient.get(environment.endpoints.store.reservation); 
+                return of(reservationsMock);
+                // return this.appHttpClient.get(environment.endpoints.store.reservation); 
             }),
             map((reservations: any) => {
                 let mapReservations = [];
@@ -282,7 +91,6 @@ export class ReservationsService {
                 return mapReservations;
             }),
             catchError(error => {
-                debugger;
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις έγκυρες κρατήσεις');
                 loadingCtrl.dismiss();
                 return EMPTY;
@@ -309,7 +117,6 @@ export class ReservationsService {
                 return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
             }),
             catchError(error => {
-                debugger;
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις ακυρωμένες κρατήσεις');
                 loadingCtrl.dismiss();
                 return EMPTY;

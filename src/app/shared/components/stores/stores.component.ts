@@ -94,7 +94,6 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
         relativeTo: this.route,
       }
     }
-     ;
     this.navCtrl.navigateForward(['../store', store.id], animations); 
   }
 

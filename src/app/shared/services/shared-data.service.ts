@@ -7,6 +7,7 @@ import { environment } from "src/environments/environment";
 import { MusicFilters } from "../models/music-filters.model";
 import { Music } from "../models/Music.model";
 import { LocationService } from "./location.service";
+import * as moment from 'moment';
 
 @Injectable({ providedIn: "root" })
 export class SharedDataService {
@@ -56,6 +57,8 @@ export class SharedDataService {
         )
       }
 
-      
+      getUtcOffset(date: Date): Date {
+        return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
+    }
 
 }

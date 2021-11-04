@@ -23,6 +23,7 @@ import {OverlayEventDetail} from '@ionic/core';
 import { MusicFilters } from "src/app/shared/models/music-filters.model";
 import { RecentReservations } from 'src/app/shared/models/RecentReservations.model';
 import { FiltersData } from 'src/app/shared/models/FiltersData.model';
+import { Reservations } from 'src/app/shared/models/Reservations.model';
 
 
 @Component({
@@ -65,7 +66,7 @@ export class StoresTabPage implements OnInit {
   filtersNames: any[] = [];
   storeLoading: boolean;
   suggested: Store[]; //Magazia pou exoun plirwsei gia na fainontai panw panw. Analoga me to filtro tha fainontai kai ta analoga
-  storeType: number;
+  storeType: StoreTypeIdEnum;
   open: boolean;
   perioxi: string = '';
   areas = [];
@@ -244,8 +245,7 @@ export class StoresTabPage implements OnInit {
 
     this.recentReservationsLoading = true;
     this.recentReservationsLoadingSkeleton = true;
-    this.storeTabService.fetchRecentReservations().subscribe(resp => {
-      debugger;
+    this.storeTabService.fetchRecentReservations(this.storeType).subscribe(resp => {
       if(resp === undefined) {
         this.recentReservationsLoading = false;
         this.recentReservationsLoadingSkeleton = false;
@@ -346,10 +346,6 @@ export class StoresTabPage implements OnInit {
 
     })
 
-  }
-
-  kratisiXana(src: string) {
-    console.log(src);
   }
 
   getListingStores() {
@@ -633,6 +629,17 @@ export class StoresTabPage implements OnInit {
         
       }
     })
+  }
+
+  goToStore(reservation: RecentReservations) {
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation,
+      relativeTo: this.route,
+      queryParams: {
+        fromTab: 'stores-tab'
+      },
+    };
+    this.navCtrl.navigateForward(['../store', reservation.companyId], animations); 
   }
 
   getIcon(attachmentId: number) {

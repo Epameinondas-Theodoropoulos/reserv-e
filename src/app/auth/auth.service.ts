@@ -191,8 +191,8 @@ export class AuthService implements OnDestroy {
             firstname: 'Epameinondas',
             lastname: 'Theodoropoulos'
           },
+          '6970564560',
           'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
-          '6970564560'
         );
         return user;
       }),
@@ -317,7 +317,6 @@ export class AuthService implements OnDestroy {
   }
 
   loginGoogle(user: GoogleUser) {
-    debugger;
     const parseName: any = this.parseName(user.name);
 
     const credentials = {
@@ -411,8 +410,8 @@ export class AuthService implements OnDestroy {
       userData.email,
       userData.points,
       userData.fullname,
+      userData.phone,
       userData.token,
-      userData.phone
     ); 
     
     // const user = new User(
