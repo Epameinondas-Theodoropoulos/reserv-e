@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
 import { IonDatetime, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { IonIntlTelInputValidators } from 'ion-intl-tel-input';
@@ -16,6 +17,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { DetailsModalPage } from '../../../../shared/pages/details/details-modal.page';
 import { StoreStep3Service } from '../../../../shared/services/store-step3.service';
 import { LogariasmosService } from '../../logariasmos/logariasmos.service';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 // function LengthValidation(): ValidatorFn
 // {
@@ -47,7 +49,7 @@ import { LogariasmosService } from '../../logariasmos/logariasmos.service';
   templateUrl: './store-step3.page.html',
   styleUrls: ['./store-step3.page.scss'],
 })
-export class StoreStep3Page implements OnInit {
+export class StoreStep3Page implements OnInit, OnDestroy {
 
   // isLoading: boolean;
   storeId: string;
@@ -116,7 +118,9 @@ export class StoreStep3Page implements OnInit {
     private loadingCtrl: LoadingController,
     private menuCtrl: MenuController, 
     private logariasmosService: LogariasmosService,
-    private presenter: StoreStep3PagePresenter
+    private presenter: StoreStep3PagePresenter,
+    private geolocation: Geolocation,
+    private launchNavigator: LaunchNavigator,
   ) { 
   }
 
@@ -143,12 +147,10 @@ export class StoreStep3Page implements OnInit {
           this.navCtrl.navigateBack("/home/tabs/profile-tab", animations);
           return;
         }
-
         this.storeId = paramMap.get("storeId");
+        this.presenter.init(this.menuCtrl);
       }
     });
-
-
   }
 
   ionViewWillEnter() {
@@ -158,7 +160,7 @@ export class StoreStep3Page implements OnInit {
     // this.userPoints = 0;
     // this.points = 0;
     // this.menuCtrl.enable(false, 'm1');  
-    this.presenter.init(this.menuCtrl);
+    
     this.reservationForm = this.presenter.initForm(this.fb);
     this.presenter.initInformationsStep3(this.storage, this.router, this.navCtrl, this.loadingCtrl, this.storeStep3Service, this.reservationForm);
 
@@ -310,8 +312,6 @@ export class StoreStep3Page implements OnInit {
   }
 
 
-
-
   sendSms() {
     this.presenter.sendSms(this.phone, this.logariasmosService, this.modalCtrl);
     // if(!this.phone.valid) {
@@ -380,6 +380,13 @@ export class StoreStep3Page implements OnInit {
     //   this.reservationForm.reset();
     // });
 
+  }
+
+  navigateToStore() {
+    this.presenter.navigateToStore(this.geolocation, this.launchNavigator);
+  }
+
+  ngOnDestroy() {
   }
 
 

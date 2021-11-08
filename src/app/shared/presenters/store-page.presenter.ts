@@ -108,6 +108,8 @@ export class StorePagePresenter {
                     renderer2.removeStyle(toolbar.el, 'background-color');
                     if(this.storeListingDetails.bannerId === 10) {
                       renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+                    } else if(this.storeListingDetails.bannerId === 7) {
+                      renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
                     } else {
                       renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId, storesService)+")");
                     }
@@ -148,12 +150,13 @@ export class StorePagePresenter {
       scrolling(header: any, content: IonContent, toolbar: any, renderer2: Renderer2, platform: Platform, storesService: StoresService, storage: StorageService) {
         if(this.storeListingDetails.bannerId === 10) {
           renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+        } else if(this.storeListingDetails.bannerId === 7) {
+          renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
         } else {
           renderer2.setStyle(toolbar.el, 'background-image', "url("+ this.getIcon(this.storeListingDetails.bannerId, storesService)+")");
         }
         
         storage.get('back-from-step2').then(back => {
-             ;
             if(!back) {
               this.originalHeaderHeight = header.el.offsetHeight;
       
@@ -164,6 +167,8 @@ export class StorePagePresenter {
               renderer2.removeStyle(toolbar.el, 'background-color');
               if(this.storeListingDetails.bannerId === 10) {
                 renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+              } else if(this.storeListingDetails.bannerId === 7) {
+                renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
               } else {
                 renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId, storesService)+")");
               }
@@ -317,6 +322,6 @@ export class StorePagePresenter {
           console.log('Error getting location', error);
         });
     
-      }
+    }
 
 }

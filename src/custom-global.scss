@@ -114,5 +114,10 @@ ion-content {
     // }
   }
 
+  ion-intl-tel-input {
+    .ion-intl-tel-input-number {
+        margin-bottom: 5px !important;
+    }
+}
 
 

@@ -12,7 +12,7 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
 import { LoadingController } from "@ionic/angular";
-import { reservationsMock } from "src/app/shared/services/mock-data.service";
+import { ExistingReview, ReservationsCancelMock, ReservationsValidMock } from "src/app/shared/services/mock-data.service";
 
 @Injectable()
 export class ReservationsService {
@@ -70,7 +70,7 @@ export class ReservationsService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                return of(reservationsMock);
+                return of(ReservationsValidMock);
                 // return this.appHttpClient.get(environment.endpoints.store.reservation); 
             }),
             map((reservations: any) => {
@@ -114,7 +114,8 @@ export class ReservationsService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
+                return of(ReservationsCancelMock);
+                // return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις ακυρωμένες κρατήσεις');
@@ -194,34 +195,35 @@ export class ReservationsService {
                     ]
                 }
 
-                return this.appHttpClient.post(environment.endpoints.store.reviews, request);
+                return of({data: [ExistingReview.find(er => er.header.reservationid === reservationId)]});
+                // return this.appHttpClient.post(environment.endpoints.store.reviews, request);
             }),
             // take(1),
             map((review: any) => {
-
                 let mappedReview: ReviewResp;
                 if(review.data[0]) {
                     
                     mappedReview = {
                         header: {
                             comment: review.data[0].header.comment,
-                            companyid: review.data[0].header.companyId,
+                            companyid: review.data[0].header.companyid, //review.data[0].header.companyId,
                             createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
                             reservationid: review.data[0].header.reservationid,
-                            averageStars: review.data[0].header.stars
+                            averageStars: review.data[0].header.averageStars //review.data[0].header.stars
                         },
                         detail: review.data[0].detail
                     }
                 }
-
+                
                 return mappedReview;
             }),
             tap((review: ReviewResp) => {
                 this._checkExistingReview.next(review);
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Οουπς Πρόβλημα στην εμφάνιση της κριτική σας', err);
-                return EMPTY;
+                this.errorService.presentFailedAlert('Οουπς', ' Πρόβλημα στην εμφάνιση της κριτική σας');
+                return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return of(null);
             })
         )
     }
@@ -237,11 +239,14 @@ export class ReservationsService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
+                const MockReservations = ReservationsValidMock.concat(ReservationsCancelMock)
+                return of(MockReservations.find(r => r.id === reservationId))
+                // return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
             }),
             // take(1),
             map((reservationInfo: any) => {
                 console.log(reservationInfo)
+                
                 let reservation: Reservations = {
                     address: reservationInfo.address,
                     comment: reservationInfo.comment,
@@ -261,7 +266,7 @@ export class ReservationsService {
                     storeType: reservationInfo.storeType,
                     wishDate: reservationInfo.wishDate,
                     cancelled: reservationInfo.cancelled,
-                    dealId: reservationInfo.id === 65 ? 1 : 0
+                    dealId: reservationInfo.dealId //reservationInfo.id === 65 ? 1 : 0
                 };
 
                 return reservation;
@@ -270,8 +275,9 @@ export class ReservationsService {
                 this._reservationById.next(reservation);
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Fetch reservation Error', err);
-                return EMPTY;
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα με την εύρεση της κράτησης');
+                return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                return of(null);
             })
         )
     }

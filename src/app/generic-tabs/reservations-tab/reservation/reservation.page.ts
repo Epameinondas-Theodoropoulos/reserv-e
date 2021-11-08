@@ -70,7 +70,6 @@ export class ReservationPage implements OnInit, OnDestroy {
       .subscribe((reviewReservation) => {
         if(reviewReservation[1]) {
           this.review = reviewReservation[1];
-          
           this.existing = true;
         }
         
@@ -109,7 +108,13 @@ export class ReservationPage implements OnInit, OnDestroy {
       this.subs.push(forkJoin({
         fetchReservationById$,
         checkForExistingReview$
-      }).subscribe()
+      }).subscribe(resp => {
+        if(resp.fetchReservationById$ === null) {
+          this.loadingCtrl.dismiss();
+        }
+      }, error => {
+        this.loadingCtrl.dismiss();
+      })
       );
 
     });
@@ -133,7 +138,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     // test gia emena giati fernei palies imerominies opote den fainetai swsta sto imerologio kai skaei. opote bazw ena mina meta
     // kai gia na fainetai epilegmen i imerominia
     let newWishDate = new Date(this.reservation.wishDate)
-    newWishDate.setMonth(9, 22);
+    // newWishDate.setMonth(10, 23);
     
     const reservationInfo = {
       // reservationId: this.reservation.id,

@@ -53,20 +53,19 @@ export class ConfirmationPage implements OnInit {
             this.navCtrl.navigateRoot(url, options);
         },
         error => {
-          
-          if(error === ErrorCodes.UNAUTHORIZED_USER) {
-            this.storage.set('redirection', {
-              page: 'store-step3',
-              url: {
-                reservation: this.router.url.replace('confirmation', 'store-step3')
-              }
-            });
-            const options: NavigationOptions = {
-              replaceUrl: true,
-              animation: enter_leavingAnimation,
-            }
-            this.navCtrl.navigateForward('/auth', options);
-          }
+          // if(error === ErrorCodes.UNAUTHORIZED_USER) {
+          //   this.storage.set('redirection', {
+          //     page: 'store-step3',
+          //     url: {
+          //       reservation: this.router.url.replace('confirmation', 'store-step3')
+          //     }
+          //   });
+          //   const options: NavigationOptions = {
+          //     replaceUrl: true,
+          //     animation: enter_leavingAnimation,
+          //   }
+          //   this.navCtrl.navigateForward('/auth', options);
+          // }
         })
       } else {
         this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'));

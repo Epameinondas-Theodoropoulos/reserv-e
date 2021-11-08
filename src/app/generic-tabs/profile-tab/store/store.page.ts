@@ -1,24 +1,13 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AnimationBuilder, IonContent, IonToolbar, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
-import { catchError, switchMap, take } from 'rxjs/operators';
-import { Store } from 'src/app/shared/models/store.model';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { Deals } from 'src/app/shared/models/deals.model';
-import { PartiesLives } from 'src/app/shared/models/parties.model';
-import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { ListingStore } from 'src/app/shared/models/ListingStore.model';
-import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
 import { StoreTabService } from '../../stores-tab/store-tab.service';
 import { StorePagePresenter } from 'src/app/shared/presenters/store-page.presenter';
 import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
-
-
-
 @Component({
   selector: 'app-store',
   templateUrl: './store.page.html',
@@ -174,7 +163,6 @@ export class StorePage implements OnInit {
 
   goReviews() {
     this.presenter.goReviews(this.route, this.navCtrl);
-
   }
 
   navigateToStore() {

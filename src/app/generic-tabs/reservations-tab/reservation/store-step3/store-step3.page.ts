@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
 import { IonDatetime, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { IonIntlTelInputValidators } from 'ion-intl-tel-input';
@@ -16,6 +17,7 @@ import { DetailsModalPage } from 'src/app/shared/pages/details/details-modal.pag
 import { StoreStep3PagePresenter } from 'src/app/shared/presenters/store-step3.presenter';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoreStep3Service } from 'src/app/shared/services/store-step3.service';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
 @Component({
   selector: 'app-store-step3',
   templateUrl: './store-step3.page.html',
@@ -91,7 +93,9 @@ export class StoreStep3Page implements OnInit {
     private loadingCtrl: LoadingController,
     private menuCtrl: MenuController,
     private logariasmosService: LogariasmosService,
-    private presenter: StoreStep3PagePresenter
+    private presenter: StoreStep3PagePresenter,
+    private geolocation: Geolocation,
+    private launchNavigator: LaunchNavigator,
   ) { 
   }
 
@@ -116,12 +120,15 @@ export class StoreStep3Page implements OnInit {
 
         this.reservationId = Number(paramMap.get("id"));
         this.storeId = paramMap.get("storeId");
+        this.presenter.init(this.menuCtrl);
       }
-    })
+    });
+
+    
   }
 
   ionViewWillEnter() {
-    this.presenter.init(this.menuCtrl);
+    
     this.reservationForm = this.presenter.initForm(this.fb);
     this.presenter.initInformationsStep3(this.storage, this.router, this.navCtrl, this.loadingCtrl, this.storeStep3Service, this.reservationForm);
   }
@@ -143,6 +150,9 @@ export class StoreStep3Page implements OnInit {
     this.presenter.completeReservation('reservations-tab', this.reservationForm, this.router, this.navCtrl, this.reservationId);
   }
 
+  navigateToStore() {
+    this.presenter.navigateToStore(this.geolocation, this.launchNavigator);
+  }
 
 }
 

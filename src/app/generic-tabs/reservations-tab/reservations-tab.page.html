@@ -35,8 +35,9 @@
               </ion-chip>
               
               <ion-thumbnail slot="start">
-                <img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)">
+                <!-- <img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)"> -->
                 <img  *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg">
+                <img  *ngIf="reservation.companyAttachmentId === 1" src="../../../assets/img/clubs/1.jpg">
               </ion-thumbnail>
 
               <ion-item-group>

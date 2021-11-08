@@ -59,7 +59,7 @@
       </ion-item>
     </ion-item-group>
 
-    <ion-item class="map-btn map item-border" button>
+    <ion-item class="map-btn map item-border" button (click)="navigateToStore()">
       <div class="map-text">
         <ion-label class="map-label1" >{{preReservationDetails.address.address}},</ion-label>
         <ion-label class="map-label2">{{preReservationDetails.address.city}}  </ion-label>

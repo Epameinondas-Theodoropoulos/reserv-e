@@ -1,21 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, IonToolbar, LoadingController, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
 import { catchError, switchMap, take } from 'rxjs/operators';
-import { Store } from 'src/app/shared/models/store.model';
-import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { DealModalPage } from '../../shared/pages/deal-modal/deal-modal.page';
-import { Deals } from 'src/app/shared/models/deals.model';
-import { PartiesLives } from 'src/app/shared/models/parties.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
-import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
-import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Reservation } from '../models/Reservation.model';
 import { ReservationDetails } from '../models/ReservationDetails.model';
@@ -25,6 +16,8 @@ import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos
 import { ConfirmPhoneModalPage } from '../pages/confirm-phone-modal/confirm-phone-modal.page';
 import { DetailsModalPage } from '../pages/details/details-modal.page';
 import { StoreStep3Service } from '../services/store-step3.service';
+import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 @Injectable()
 export class StoreStep3PagePresenter {
@@ -47,27 +40,28 @@ export class StoreStep3PagePresenter {
         this.userPoints = 0;
         this.points = 0;
         this.userProfilePhone = null;
-        menuCtrl.enable(false, 'm1');  
+        menuCtrl.enable(false, 'm1'); 
+        debugger; 
     }
 
     initForm(fb: FormBuilder): FormGroup {
-        let reservationForm = fb.group({
-            fullname: [null, [Validators.required, Validators.minLength(5)]],
-            // phone: [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
-            phone: [null, [Validators.required, IonIntlTelInputValidators.phone] ],
-            couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
-            pointsburned: [null],
-            discount: ['0'],
-            companyId: [null, Validators.required],
-            wishdate: [null, Validators.required],
-            quantity: [null], ///sta rakadika den exoume mpoukalia
-            price: [null, Validators.required],
-            people: [null, Validators.required],
-            comment: [null],
-            dealInfo: [null], 
-          });
-
-          return reservationForm;
+      let reservationForm = fb.group({
+          fullname: [null, [Validators.required, Validators.minLength(5)]],
+          // phone: [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
+          phone: [null, [Validators.required, IonIntlTelInputValidators.phone] ],
+          couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
+          pointsburned: [null],
+          discount: ['0'],
+          companyId: [null, Validators.required],
+          wishdate: [null, Validators.required],
+          quantity: [null], ///sta rakadika den exoume mpoukalia
+          price: [null, Validators.required],
+          people: [null, Validators.required],
+          comment: [null],
+          dealInfo: [null], 
+        });
+        debugger;
+        return reservationForm;
     }
 
     initInformationsStep3(storage: StorageService, router: Router, navCtrl: NavController, loadingCtrl: LoadingController, storeStep3Service: StoreStep3Service, reservationForm: FormGroup) {
@@ -120,7 +114,6 @@ export class StoreStep3PagePresenter {
                 return storeStep3Service.getDetails(this.preReservationDetails.id);
               })
             ).subscribe(details => {
-              
               this.details = details;
               this.isLoading = false;
               this.openDetails = false;
@@ -165,10 +158,7 @@ export class StoreStep3PagePresenter {
             }
             
         });
-
-        })
-
-
+      });
     }
 
     toggleDetailsReservation(title: string, modalCtrl: ModalController ) {
@@ -220,7 +210,34 @@ export class StoreStep3PagePresenter {
             })
           }
         });
-      }
+    }
+
+    navigateToStore(geolocation: Geolocation, launchNavigator: LaunchNavigator) {
+      geolocation.getCurrentPosition().then((resp) => {
+    
+        // this is the position of the user
+        const latitude = resp.coords.latitude;
+        const longitude = resp.coords.longitude;
+  
+  
+        let options: LaunchNavigatorOptions = {
+          start: [ latitude, longitude],
+          app: launchNavigator.APP.GOOGLE_MAPS
+        }
+        
+        // this is the position of the store
+        launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+          .then(
+            success => console.log('Launched navigator'),
+            error => console.log('Error launching navigator', error)
+          );
+  
+  
+      }).catch((error) => {
+        console.log('Error getting location', error);
+      });
+  
+  }
 
     back(storage: StorageService, router: Router, navCtrl: NavController) {
         storage.remove('preReservationDetails');
@@ -228,11 +245,10 @@ export class StoreStep3PagePresenter {
         const animations: NavigationOptions = { 
           animation: leavingAnimation,
           queryParamsHandling: 'preserve'
-        }
-    
+        };
         const url = router.url.replace('store-step3', 'store-step2');
         navCtrl.navigateBack(url, animations);
-      }
+    }
     
 
     completeReservation(from: string, reservationForm: FormGroup, router: Router, navCtrl: NavController, reservationId: number) {
@@ -240,6 +256,7 @@ export class StoreStep3PagePresenter {
         if(!reservationForm.valid) {
           return;
         }
+
         let formValue = reservationForm.value;
         const reservation: Reservation = {
           fullname: formValue.fullname,
@@ -284,8 +301,5 @@ export class StoreStep3PagePresenter {
         navCtrl.navigateForward(url, animations).then(() => {
           reservationForm.reset();
         });
-    
       }
-
-
 }

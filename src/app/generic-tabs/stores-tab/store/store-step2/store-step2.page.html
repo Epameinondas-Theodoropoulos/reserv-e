@@ -3,12 +3,12 @@
     <ion-buttons  slot="start" mode="md">
 			<ion-back-button defaultHref="stores-tab" (click)="back()" mode="md"></ion-back-button>
 		</ion-buttons>
-    <ion-title> {{storeWithTimes.name}} </ion-title>
-    <ion-title slot="end" *ngIf="storeWithTimesSchedule && (storeType === 1 || storeType === 3)"> 
-      {{ bottlesNum }} x {{storeWithTimesSchedule.price}}€/{{storeWithTimesSchedule.person}} άτομα 
+    <ion-title> {{store.name}} </ion-title>
+    <ion-title slot="end" *ngIf="storeSchedule && (storeType === 1 || storeType === 3)"> 
+      {{ bottlesNum }} x {{storeSchedule.price}}€/{{storeSchedule.person}} άτομα 
     </ion-title>
-    <ion-title slot="end" *ngIf="storeWithTimesSchedule && storeType === 2"> 
-      {{ peopleNum }} άτομα x {{storeWithTimesSchedule.price}}€
+    <ion-title slot="end" *ngIf="storeSchedule && storeType === 2"> 
+      {{ peopleNum }} άτομα x {{storeSchedule.price}}€
     </ion-title>
   </ion-toolbar>
 </ion-header>

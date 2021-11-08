@@ -144,8 +144,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   minutes: string[] = ['00', '30'];
   discounts: string[] = ['0']
   calendarEvents: CalendarEvent[] = [];
-  storeWithTimes: ListingStore;
-  storeWithTimesSchedule;
+  store: ListingStore;
+  storeSchedule;
   previousReservationDay: MonthViewDay<any>;
   storeId: string;
   rakadikaTime: RakadikaTime;
@@ -187,8 +187,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     private storesService: StoresService, 
     private modalCtrl: ModalController,
     private storage: StorageService,
-    private renderer2: Renderer2,
-    private http: HttpClient,
     private cdr: ChangeDetectorRef,
     private menuCtrl: MenuController,
     private storeStep2Service: StoreStep2Service,
@@ -250,15 +248,21 @@ export class StoreStep2Page implements OnInit, OnDestroy {
             this.loadingCtrl.dismiss();
             return;
           }
-          this.storeWithTimes = store;
-          this.storeType = this.storeWithTimes.storeType;
-          this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-          if(this.storeWithTimesSchedule) {
+          this.store = store;
+          this.storeType = this.store.storeType;
+          this.storeSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
+          this.storeSchedule.dayTimes = [];
+          if(this.storeSchedule) {
 
-            this.titlePrice = this.storeWithTimesSchedule.price;
+            this.titlePrice = this.storeSchedule.price;
           }
-          this.isLoading = false;
 
+          this.scheduleDays = this.store.weeklySchedule.map(schedule => {
+            let scheduleDay = this.days.find(day => day.id === schedule.day);
+            return scheduleDay;
+          });
+          
+          this.isLoading = false;
           this.loadingCtrl.dismiss();
         });
         })
@@ -279,6 +283,10 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.isLoading = true;
     this.rakadikaTime = null;
     this.reservationDay = null;
+    this.reservationDay = null;
+    this.previousReservationDay = null;
+    this.plus_minus_clicked = false;
+    this.monthViewDays = [];
     this.availiableTimes = true;
     this.menuCtrl.enable(false, 'm1');
    
@@ -373,7 +381,7 @@ getPickerColumns(begin: boolean) {
   selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
 
-  let filteredHours = this.storeWithTimesSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+  let filteredHours = this.storeSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
   // minutes = minutes.filter(min => filteredHours.some(filtered => min.value === filtered.minutes));
   //find the index to the minute value that do not appera in minutes array
   let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
@@ -382,7 +390,7 @@ getPickerColumns(begin: boolean) {
   }
 
   // the discount to add to the spesific hour and minute
-  this.storeWithTimesSchedule.dayTimes.forEach(times => {
+  this.storeSchedule.dayTimes.forEach(times => {
     if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
       discounts = [
         {
@@ -426,7 +434,7 @@ getPickerColumns(begin: boolean) {
 
 getHours() {
   let options: PickerColumnOption[] = [];
-  let allowedHours = this.storeWithTimesSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+  let allowedHours = this.storeSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
   // this.hours
   allowedHours
   .forEach(element => {
@@ -475,7 +483,7 @@ getDiscounts() {
         this.viewPeriod = renderEvent.period;
         this.calendarEvents = [];
   
-        this.storeWithTimes.weeklySchedule.forEach((schedule: ListingSchedule) => {
+        this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
           let scheduleDay = this.days.find(day => day.id === schedule.day);
           /**
            * Search for deals and show them with green circle
@@ -583,10 +591,7 @@ getDiscounts() {
 
         this.cdr.detectChanges();
       }
-      this.scheduleDays = this.storeWithTimes.weeklySchedule.map(schedule => {
-        let scheduleDay = this.days.find(day => day.id === schedule.day);
-        return scheduleDay;
-      });
+
 
       renderEvent.body.forEach((day) => {
         day.date.setHours(6); //mou to gyrizei to back-end me autin tin wra kai to ebala kai egw
@@ -615,23 +620,29 @@ getDiscounts() {
           let cDay = cDate.getUTCDate();
           let cYear = cDate.getUTCFullYear();
           
-          this.monthViewDays.forEach(monthDay => {
-            if(cDate.getUTCDate() === monthDay.date.getUTCDate()) { 
-              let nDate = monthDay.date;
-              let nMonth = nDate.getUTCMonth() + 1;
-              let nDay = nDate.getUTCDate();
-              let nYear = nDate.getUTCFullYear();
+          // this.monthViewDays.forEach(monthDay => {
+          //   if(cDate.getUTCDate() === monthDay.date.getUTCDate()) { 
+          //     let nDate = monthDay.date;
+          //     let nMonth = nDate.getUTCMonth() + 1;
+          //     let nDay = nDate.getUTCDate();
+          //     let nYear = nDate.getUTCFullYear();
 
-              //pass the new inMonth (can you select it or not) and the css class for selected day
-              if(nMonth === cMonth && nDay === cDay && nYear === cYear) {
-                day.inMonth = monthDay.inMonth;
-                day.cssClass = monthDay.cssClass; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
-              }
+          //     //pass the new inMonth (can you select it or not) and the css class for selected day
+          //     if(nMonth === cMonth && nDay === cDay && nYear === cYear) {
+          //       day.inMonth = monthDay.inMonth;
+          //       day.cssClass = monthDay.cssClass; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
+          //     }
               
-            }
+          //   }
+          // });
 
-            
-          });
+          const monethViewDay = this.monthViewDays.find(
+            monthDay => cDay === monthDay.date.getUTCDate() && 
+            cMonth === (monthDay.date.getUTCMonth() + 1) && 
+            cYear === monthDay.date.getUTCFullYear()
+            );
+          day.inMonth = monethViewDay.inMonth;
+          day.cssClass = monethViewDay.cssClass;
         }
       });
   }
@@ -641,7 +652,7 @@ getDiscounts() {
     if(minusName === Counters.MinusPeople) {
       if(this.peopleNum > 1) {
         // if the scedule has been identified then the minimum people is 1
-        if( this.peopleNum === 1 && this.storeWithTimesSchedule){
+        if( this.peopleNum === 1 && this.storeSchedule){
           this.peopleNum = 1;
         } else {
           this.peopleNum--;
@@ -649,23 +660,23 @@ getDiscounts() {
 
         this.chechAvailability('minus');
 
-        if(this.storeWithTimesSchedule && (this.peopleNum % this.storeWithTimesSchedule.person === 0)) {
-          const tempBottleNum = Math.floor(this.peopleNum/this.storeWithTimesSchedule.person);
+        if(this.storeSchedule && (this.peopleNum % this.storeSchedule.person === 0)) {
+          const tempBottleNum = Math.floor(this.peopleNum/this.storeSchedule.person);
           this.bottlesNum = tempBottleNum === 0 ? 1 : tempBottleNum;
         }
       }
     } else {
       if(this.bottlesNum > 0) {
          // if the scedule has been identified then the minimum bottle is 1
-        if(this.bottlesNum === 1 && this.storeWithTimesSchedule) {
+        if(this.bottlesNum === 1 && this.storeSchedule) {
           this.bottlesNum = 1;
         } else {
           this.bottlesNum--;
         }
         
         //if reduce the bottles and the people number is more, then make the people number the apporpiate for these bottles
-        if( this.storeWithTimesSchedule && ((this.bottlesNum*this.storeWithTimesSchedule.person) < this.peopleNum) ) {
-          this.peopleNum = this.bottlesNum*this.storeWithTimesSchedule.person;
+        if( this.storeSchedule && ((this.bottlesNum*this.storeSchedule.person) < this.peopleNum) ) {
+          this.peopleNum = this.bottlesNum*this.storeSchedule.person;
         }
       }
     }
@@ -678,17 +689,17 @@ getDiscounts() {
     // gia ta radkadika tha prepei to availiability na phgainei analoga me tiw wra. Alla posa atoma sto kathe frame wras? 
     if(plusName === Counters.PlusPeople) {
       // this.monthCalendar.refresh = new Subject<string>();
-      // if(this.storeWithTimesSchedule && this.peopleNum < 5*this.storeWithTimesSchedule.person) { //palios tropos. ua exoume mia metavliti pou tha erxetai apo to back end
+      // if(this.storeSchedule && this.peopleNum < 5*this.storeSchedule.person) { //palios tropos. ua exoume mia metavliti pou tha erxetai apo to back end
       if(this.peopleNum < 21) { // prosorina vazw to 21. tha prepei na to pairnei apo to back end
         this.peopleNum++;
 
         this.chechAvailability('plus');
 
         // if is 1 person more that the capcity then take the right amount of bottles for this number
-        if(this.storeWithTimesSchedule && (this.peopleNum % this.storeWithTimesSchedule.person === 1) && this.storeType !== StoreTypeIdEnum.rakadika) {
-          this.bottlesNum = Math.ceil(this.peopleNum/this.storeWithTimesSchedule.person);
+        if(this.storeSchedule && (this.peopleNum % this.storeSchedule.person === 1) && this.storeType !== StoreTypeIdEnum.rakadika) {
+          this.bottlesNum = Math.ceil(this.peopleNum/this.storeSchedule.person);
         }
-      } else if(!this.storeWithTimesSchedule){
+      } else if(!this.storeSchedule){
         this.peopleNum++;
       }
      
@@ -704,7 +715,8 @@ getDiscounts() {
     const dateTo: Date = addWeeks(endOfWeek(dateFrom) , 3.6);
     this.storeStep2Service.fetchPeopleAvailability(Number(this.storeId), dateFrom, dateTo, this.peopleNum, this.storeType).subscribe(availabilityDays => {
 
-      this.monthViewDays.forEach(monthViewDay => {
+      if(this.storeType !== StoreTypeIdEnum.rakadika) {
+        this.monthViewDays.forEach(monthViewDay => {
           let mDate = monthViewDay.date;
           let mMonth = mDate.getUTCMonth() + 1;
           let mDay = mDate.getUTCDate();
@@ -725,8 +737,7 @@ getDiscounts() {
           const dayOfMonth = monthViewDay.date.getDay();
           let openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
           if(tfind) {
-            let num = from === 'plus' ? 3 : 17; //test gia emena
-            if(openDay && mDay !== num) {
+            if(openDay) {
               monthViewDay.inMonth = tfind.availability;
             } else {
               monthViewDay.inMonth = false;
@@ -735,7 +746,9 @@ getDiscounts() {
             monthViewDay.inMonth = false;
           }
           return monthViewDay;
-      });
+        });
+      }
+      
 
       this.plus_minus_clicked = true;
 
@@ -790,7 +803,7 @@ getDiscounts() {
             // if the store has available times
             this.availiableTimes = daytimesNow.length <= 0 ? false : true;
 
-            this.storeWithTimesSchedule.dayTimes = daytimesNow;
+            this.storeSchedule.dayTimes = daytimesNow;
 
             // New times now. So the hours and minutes that are available maybe have changed. 
             // We should set it to null, so the user open and select the new ones
@@ -802,13 +815,13 @@ getDiscounts() {
               this.currentSelectedHours = {
                 Hours: {
                   //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
-                  value: this.storeWithTimesSchedule.dayTimes[0].hours
+                  value: this.storeSchedule.dayTimes[0].hours
                 }
               };
 
               this.currentSelectedMinutes = {
                 Minutes: {
-                  value: this.storeWithTimesSchedule.dayTimes[0].minutes
+                  value: this.storeSchedule.dayTimes[0].minutes
                 }
               }
             }
@@ -843,7 +856,7 @@ getDiscounts() {
 
 
       //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma 
-      this.storeWithTimesSchedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
+      this.storeSchedule = this.store.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
 
       if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
         if(this.bottlesNum === 0) {
@@ -855,8 +868,8 @@ getDiscounts() {
           //  this.peopleNum = 1;
            this.plusClick(Counters.PlusPeople);
         } else {
-          if((this.bottlesNum*this.storeWithTimesSchedule.person) < this.peopleNum) {
-            this.bottlesNum = Math.ceil(this.peopleNum/this.storeWithTimesSchedule.person);
+          if((this.bottlesNum*this.storeSchedule.person) < this.peopleNum) {
+            this.bottlesNum = Math.ceil(this.peopleNum/this.storeSchedule.person);
           }
           this.chechAvailability('select');
         }
@@ -884,7 +897,7 @@ getDiscounts() {
       queryParamsHandling: 'preserve'
     }
     this.storage.set('back-from-step2', true);
-    this.navCtrl.navigateBack(['/', 'home', 'tabs','stores-tab', 'store', this.storeWithTimes.id], animations);
+    this.navCtrl.navigateBack(['/', 'home', 'tabs','stores-tab', 'store', this.store.id], animations);
 
   }
 
@@ -892,7 +905,7 @@ getDiscounts() {
   eventClicked(event: CalendarEvent<any>): void {
     if(event.id === 'deal') {
       const eventDay = event.start.getDay();
-      const schedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
+      const schedule = this.store.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
       const findDay = this.days.find(day => day.id === eventDay);
       
       this.modalCtrl.create({
@@ -901,7 +914,7 @@ getDiscounts() {
           deals: schedule.deals,
           eventName: schedule.eventName,
           hasEvent: schedule.hasEvent,
-          storeType: this.storeWithTimes.storeType,
+          storeType: this.store.storeType,
           findDay: findDay,
           open: true
         },
@@ -913,10 +926,10 @@ getDiscounts() {
             const deal = {
               dealId: data.data.deal.id,
               findDay: findDay,
-              name: this.storeWithTimes.name,
-              address: this.storeWithTimes.address,
+              name: this.store.name,
+              address: this.store.address,
               date: new Date(event.start),
-              storeType: this.storeWithTimes.storeType
+              storeType: this.store.storeType
             }
             this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {
@@ -939,25 +952,25 @@ getDiscounts() {
 
     if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
       preReservationDetails = {
-        id: this.storeWithTimes.id,
-        name: this.storeWithTimes.name,
-        storeType: this.storeWithTimes.storeType,
-        address: this.storeWithTimes.address,
+        id: this.store.id,
+        name: this.store.name,
+        storeType: this.store.storeType,
+        address: this.store.address,
         reservationDay: this.reservationDay,
         people: this.peopleNum,
-        price: this.storeWithTimesSchedule.price,
+        price: this.storeSchedule.price,
         bottles: this.bottlesNum,
         dealInfo: null
       };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
-        id: this.storeWithTimes.id,
-        name: this.storeWithTimes.name,
-        storeType: this.storeWithTimes.storeType,
-        address: this.storeWithTimes.address,
+        id: this.store.id,
+        name: this.store.name,
+        storeType: this.store.storeType,
+        address: this.store.address,
         reservationDay: this.reservationDay,
         people: this.peopleNum,
-        price: this.storeWithTimesSchedule.price,
+        price: this.storeSchedule.price,
         rakadikaTime: this.rakadikaTime,
         dealInfo: null
       };

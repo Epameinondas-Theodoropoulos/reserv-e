@@ -7,6 +7,8 @@ import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
+import { Availability } from "../models/Availability.model";
+import { DayTimes } from "../models/DayTimes.model";
 
 @Injectable()
 export class StoreStep2Service {
@@ -27,7 +29,7 @@ export class StoreStep2Service {
         );
     }
 
-    fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, storeType?: number): Observable<any> {
+    fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, storeType?: number): Observable<Availability[]> {
         let PeopleAvailability: boolean = Math.floor(Math.random() * 21) > 10 ? true : false;
         // return of(PeopleAvailability).pipe(delay(500));
         return this.authService.userId
@@ -52,46 +54,46 @@ export class StoreStep2Service {
             map((availabilityDays: any) => {
                  //: {availability: boolean, date: string}[]
                 // 
-                let mapAvailabilityDays = [];
+                let mapAvailabilityDays: Availability[] = [];
                 // if(storeType === StoreTypeIdEnum.rakadika) {
-                    
+                //     const dayTimes: DayTimes[] = [
+                //         {
+                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //             minutes: '00',
+                //             discount: '5'
+                //         },
+                //         {
+                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //             minutes: '30',
+                //             discount: '10'
+                //         },
+                //         {
+                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //             minutes: '00',
+                //             discount: '15'
+                //         },
+                //         {
+                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //             minutes: '00',
+                //             discount: '20'
+                //         },
+                //         {
+                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //             minutes: '30',
+                //             discount: '25'
+                //         },
+                //         {
+                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //             minutes: '00',
+                //             discount: '30'
+                //         },
+                //     ]
                 //     availabilityDays.forEach((day, index) => {
                 //         const dayAvailability = this.getUtcOffset(new Date(day.date));
                 //         day.date = dayAvailability;
                 //         const newMap = {
                 //             ...day,
-                //             dayTimes: [
-                //                 {
-                //                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                     minutes: '00',
-                //                     discount: '5'
-                //                 },
-                //                 {
-                //                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                     minutes: '30',
-                //                     discount: '50'
-                //                 },
-                //                 {
-                //                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                     minutes: '00',
-                //                     discount: '5'
-                //                 },
-                //                 {
-                //                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                     minutes: '00',
-                //                     discount: '5'
-                //                 },
-                //                 {
-                //                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                     minutes: '30',
-                //                     discount: '10'
-                //                 },
-                //                 {
-                //                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                     minutes: '00',
-                //                     discount: '0'
-                //                 },
-                //             ]
+                //             dayTimes: index % 2 === 0 ? dayTimes : [] 
                 //         }
                 //         mapAvailabilityDays.push(newMap);
                 //     });
@@ -101,9 +103,9 @@ export class StoreStep2Service {
                 availabilityDays.forEach(day => {
                     const dayAvailability = this.getUtcOffset(new Date(day.date));
                     day.date = dayAvailability;
+                    day.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
                     mapAvailabilityDays.push(day);
                 });
-                
                return mapAvailabilityDays;
             })
         )

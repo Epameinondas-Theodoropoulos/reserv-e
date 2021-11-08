@@ -54,6 +54,8 @@ import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
+import { Availability } from 'src/app/shared/models/Availability.model';
+import { DayTimes } from 'src/app/shared/models/DayTimes.model';
 
 const colors: any = {
   red: {
@@ -142,8 +144,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   minutes: string[] = ['00', '30'];
   discounts: string[] = ['0']
   calendarEvents: CalendarEvent[] = [];
-  storeWithTimes: ListingStore;
-  storeWithTimesSchedule;
+  store: ListingStore;
+  storeSchedule: ListingSchedule;
   previousFocusTarget;
   storeId: string;
   rakadikaTime: RakadikaTime;
@@ -262,6 +264,11 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.reservationDay = null;
     this.menuCtrl.enable(false, 'm1');
     this.availiableTimes = true;    
+
+    this.previousReservationDay = null;
+    this.plus_minus_clicked = false;
+    this.monthViewDays = [];
+    
     let dat = new Date(Date.now());
     let itemDay = this.days.find(day => day.id === dat.getDay());
     this.currentDay = itemDay.id;
@@ -288,19 +295,25 @@ export class StoreStep2Page implements OnInit, OnDestroy {
         
         this.storeTabService.fetchStepStoreDetails(Number(this.storeId)).subscribe(store => { //same call with store.page.ts
           if(!store) {
-            
             this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId);
             // this.isLoading = false;
             this.loadingCtrl.dismiss();
             return;
           }
-          this.storeWithTimes = store;
-          this.storeType = this.storeWithTimes.storeType;
-          this.storeWithTimesSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentReservedDay.getDay());
-          if(this.storeWithTimesSchedule) {
+          this.store = store;
+          this.storeType = this.store.storeType;
+          this.storeSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentReservedDay.getDay());
+          this.storeSchedule.dayTimes = [];
+          if(this.storeSchedule) {
             // 
-            this.titlePrice = this.storeWithTimesSchedule.price;
+            this.titlePrice = this.storeSchedule.price;
           }
+          
+          this.scheduleDays = this.store.weeklySchedule.map(schedule => {
+            let scheduleDay = this.days.find(day => day.id === schedule.day);
+            return scheduleDay;
+          });
+      
           this.isLoading = false;
           this.loadingCtrl.dismiss();
         });
@@ -313,15 +326,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   ngOnDestroy() {
     
   }
-
-
-  writeValue(value) { 
-    // "2021-05-18T21:30:37.019+03:00
-    // console.log('Picked', value);
-    let date = new Date(value);
-    let time = date.toLocaleTimeString();
-}
-
 
 
 async showPicker() {
@@ -403,7 +407,7 @@ getPickerColumns(begin: boolean) {
   selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
   selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
 
-  let filteredHours = this.storeWithTimesSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+  let filteredHours = this.storeSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
 
   //find the index to the minute value that do not appera in minutes array
   let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
@@ -412,7 +416,7 @@ getPickerColumns(begin: boolean) {
   }
 
 
-  this.storeWithTimesSchedule.dayTimes.forEach(times => {
+  this.storeSchedule.dayTimes.forEach(times => {
     if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
       discounts = [
         {
@@ -455,7 +459,7 @@ getPickerColumns(begin: boolean) {
 
 getHours() {
   let options: PickerColumnOption[] = [];
-  const allowedHours = this.storeWithTimesSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+  const allowedHours = this.storeSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
   allowedHours.forEach(element => {
     options.push({
       text: element,
@@ -499,7 +503,7 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
       this.viewPeriod = renderEvent.period;
       this.calendarEvents = [];
 
-      this.storeWithTimes.weeklySchedule.forEach((schedule: ListingSchedule) => {
+      this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
         let scheduleDay = this.days.find(day => day.id === schedule.day);
         // 
         /**
@@ -588,16 +592,12 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
 
       this.cdr.detectChanges();
     }
-    this.scheduleDays = this.storeWithTimes.weeklySchedule.map(schedule => {
-      let scheduleDay = this.days.find(day => day.id === schedule.day);
-      return scheduleDay;
-    });
 
 
     renderEvent.body.forEach((day) => {
       day.date.setHours(6); //mou to gyrizei to back-end me autin tin wra kai to ebala kai egw
       if (!this.plus_minus_clicked) {
-        
+        debugger;
         const dayOfMonth = day.date.getDay();
         const openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
         const dateFrom: Date = new Date(Date.now());
@@ -631,36 +631,34 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
           this.monthViewDays.push(day);
         }
       } else {
-        
-        // this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
-        //   loadingEl.present();
-
-
-
-        //   this.loadingCtrl.dismiss();
-        // })
-
         let cDate = day.date;
         let cMonth = cDate.getUTCMonth() + 1;
         let cDay = cDate.getUTCDate();
         let cYear = cDate.getUTCFullYear();
         
-        this.monthViewDays.forEach(monthDay => {
-          if(cDate.getUTCDate() === monthDay.date.getUTCDate()) { 
-            let nDate = monthDay.date;
-            let nMonth = nDate.getUTCMonth() + 1;
-            let nDay = nDate.getUTCDate();
-            let nYear = nDate.getUTCFullYear();
+        // this.monthViewDays.forEach(monthDay => {
+        //   if(cDate.getUTCDate() === monthDay.date.getUTCDate()) { 
+        //     let nDate = monthDay.date;
+        //     let nMonth = nDate.getUTCMonth() + 1;
+        //     let nDay = nDate.getUTCDate();
+        //     let nYear = nDate.getUTCFullYear();
 
-            //pass the new inMonth (can you select it or not) and the css class for selected day
-            if(nMonth === cMonth && nDay === cDay && nYear === cYear) {
-              day.inMonth = monthDay.inMonth;
-              day.cssClass = monthDay.cssClass; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
-            }
+        //     //pass the new inMonth (can you select it or not) and the css class for selected day
+        //     if(nMonth === cMonth && nDay === cDay && nYear === cYear) {
+        //       day.inMonth = monthDay.inMonth;
+        //       day.cssClass = monthDay.cssClass; //to vazei alla meta den vgainei giati pernaei mesa sto calendar
+        //     }
             
-          }
-        });
+        //   }
+        // });
 
+        const monethViewDay = this.monthViewDays.find(
+          monthDay => cDay === monthDay.date.getUTCDate() && 
+          cMonth === (monthDay.date.getUTCMonth() + 1) && 
+          cYear === monthDay.date.getUTCFullYear()
+          );
+        day.inMonth = monethViewDay.inMonth;
+        day.cssClass = monethViewDay.cssClass;
       }
     });
 }
@@ -669,7 +667,7 @@ minusClick(minusName: string) {
   if(minusName === Counters.MinusPeople) {
     if(this.peopleNum > 0) {
       // if the scedule has been identified then the minimum people is 1
-      if( this.peopleNum === 1 && this.storeWithTimesSchedule){
+      if( this.peopleNum === 1 && this.storeSchedule){
         this.peopleNum = 1;
       } else {
         this.peopleNum--;
@@ -677,23 +675,23 @@ minusClick(minusName: string) {
 
       this.chechAvailability('minus');
       
-      if(this.storeWithTimesSchedule && (this.peopleNum % this.storeWithTimesSchedule.person === 0)) {
-        const tempBottleNum = Math.floor(this.peopleNum/this.storeWithTimesSchedule.person);
+      if(this.storeSchedule && (this.peopleNum % this.storeSchedule.person === 0)) {
+        const tempBottleNum = Math.floor(this.peopleNum/this.storeSchedule.person);
         this.bottlesNum = tempBottleNum === 0 ? 1 : tempBottleNum;
       }
     }
   } else {
     if(this.bottlesNum > 0) {
         // if the scedule has been identified then the minimum bottle is 1
-      if(this.bottlesNum === 1 && this.storeWithTimesSchedule) {
+      if(this.bottlesNum === 1 && this.storeSchedule) {
         this.bottlesNum = 1;
       } else {
         this.bottlesNum--;
       }
       
       //if reduce the bottles and the people number is more, then make the people number the apporpiate for these bottles
-      if( this.storeWithTimesSchedule && ((this.bottlesNum*this.storeWithTimesSchedule.person) < this.peopleNum) ) {
-        this.peopleNum = this.bottlesNum*this.storeWithTimesSchedule.person;
+      if( this.storeSchedule && ((this.bottlesNum*this.storeSchedule.person) < this.peopleNum) ) {
+        this.peopleNum = this.bottlesNum*this.storeSchedule.person;
       }
     }
   }
@@ -702,16 +700,16 @@ minusClick(minusName: string) {
 plusClick(plusName: string) {
   //people number is restricted to 5 times the person per bottles
   if(plusName === Counters.PlusPeople) {
-    if(this.storeWithTimesSchedule && this.peopleNum < 5*this.storeWithTimesSchedule.person) {
+    if(this.storeSchedule && this.peopleNum < 5*this.storeSchedule.person) {
       this.peopleNum++;
 
       this.chechAvailability('plus');
 
       // if is 1 person more that the capcity then take the right amount of bottles for this number
-      if(this.storeWithTimesSchedule && (this.peopleNum % this.storeWithTimesSchedule.person === 1)) {
-        this.bottlesNum = Math.ceil(this.peopleNum/this.storeWithTimesSchedule.person);
+      if(this.storeSchedule && (this.peopleNum % this.storeSchedule.person === 1)) {
+        this.bottlesNum = Math.ceil(this.peopleNum/this.storeSchedule.person);
       }
-    } else if(!this.storeWithTimesSchedule){
+    } else if(!this.storeSchedule){
       this.peopleNum++;
     }
     
@@ -728,12 +726,13 @@ chechAvailability(from: string) {
   const dateTo: Date = addWeeks(endOfWeek(dateFrom) , 3.6);
   this.storeStep2Service.fetchPeopleAvailability(Number(this.storeId), dateFrom, dateTo, this.peopleNum, this.storeType).subscribe(availabilityDays => {
 
-    this.monthViewDays.forEach(monthViewDay => {
+    if(this.storeType !== StoreTypeIdEnum.rakadika) {
+      this.monthViewDays.forEach(monthViewDay => {
         let mDate = monthViewDay.date;
         let mMonth = mDate.getUTCMonth() + 1;
         let mDay = mDate.getUTCDate();
         let mYear = mDate.getUTCFullYear();
-        let tfind = availabilityDays.find(availabilityDay => {
+        let tfind: Availability = availabilityDays.find(availabilityDay => {
           if(mDate.getUTCDate() === availabilityDay.date.getUTCDate()) {
             let aDate = availabilityDay.date;
             let aMonth = aDate.getUTCMonth() + 1;
@@ -749,8 +748,7 @@ chechAvailability(from: string) {
         const dayOfMonth = monthViewDay.date.getDay();
         let openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
         if(tfind) {
-          let num = from === 'plus' ? 1 : 21;
-          if(openDay && mDay !== num) {
+          if(openDay) {
             monthViewDay.inMonth = tfind.availability;
           } else {
             monthViewDay.inMonth = false;
@@ -759,7 +757,8 @@ chechAvailability(from: string) {
           monthViewDay.inMonth = false;
         }
         return monthViewDay;
-    });
+      });
+    }
 
     this.plus_minus_clicked = true;
 
@@ -781,7 +780,7 @@ chechAvailability(from: string) {
       if(this.storeType === StoreTypeIdEnum.rakadika) {
 
         // we should refresh the day times with the new ones for the selected day schedule
-        // wfind the date that is the same with the selected day now (reservationDay)
+        // find the date that is the same with the selected day now (reservationDay)
         let avDay = availabilityDays.find(availabilityDay => {
           let aDate = availabilityDay.date;
           let aMonth = aDate.getUTCMonth() + 1;
@@ -797,27 +796,39 @@ chechAvailability(from: string) {
         const nowDate = new Date(Date.now());
         const nowHours = nowDate.getHours();
         const nowMinutes = nowDate.getMinutes();
-        let daytimesNow = [];
+        const nowDay = nowDate.getUTCDate();
+        const nowMonth = nowDate.getUTCMonth() + 1;
+        const nowYear = nowDate.getUTCFullYear();
+
+
+        let daytimesNow: DayTimes[] = [];
+        
         if(avDay) {
-          daytimesNow = avDay.dayTimes.filter(daytime => {
-            if(Number(daytime.hours) === nowHours ) {
-              if(nowMinutes >= 0 && nowMinutes <= 30 && nowMinutes <= Number(daytime.minutes)) {
+          // Check for the time, if the date is today. So you cannot do reservation if the time has passed
+          if(rMonth === nowMonth && rDay === nowDay && rYear === nowYear) {
+            daytimesNow = avDay.dayTimes.filter(daytime => {
+              if(Number(daytime.hours) === nowHours ) {
+                if(nowMinutes >= 0 && nowMinutes <= 30 && nowMinutes <= Number(daytime.minutes)) {
+                  return true;
+                }  
+                return false;
+              } else if(Number(daytime.hours) > nowHours) {
                 return true;
-              }  
-              return false;
-            } else if(Number(daytime.hours) > nowHours) {
-              return true;
-            }
-          });
+              }
+            });
+          } else {
+            // It is not today , so take all the available dayTimes
+            daytimesNow = avDay.dayTimes;
+          }
+
         }
 
         // ---- Mporei na ginei kai sto back end auto ---- //
-
         // if the store has available times
         this.availiableTimes = daytimesNow.length <= 0 ? false : true;
 
-        this.storeWithTimesSchedule.dayTimes = daytimesNow;
-
+        this.storeSchedule.dayTimes = daytimesNow;
+        debugger;
         // New times now. So the hours and minutes that are available maybe have changed. 
         // We should set it to null, so the user open and select the new ones
         this.rakadikaTime = null;
@@ -828,13 +839,13 @@ chechAvailability(from: string) {
           this.currentSelectedHours = {
             Hours: {
               //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
-              value: this.storeWithTimesSchedule.dayTimes[0].hours
+              value: this.storeSchedule.dayTimes[0].hours
             }
           };
 
           this.currentSelectedMinutes = {
             Minutes: {
-              value: this.storeWithTimesSchedule.dayTimes[0].minutes
+              value: this.storeSchedule.dayTimes[0].minutes
             }
           }
         }
@@ -872,7 +883,7 @@ chechAvailability(from: string) {
       
 
       //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma 
-      this.storeWithTimesSchedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
+      this.storeSchedule = this.store.weeklySchedule.find(storeSchedule => storeSchedule.day === selected.day.day);
 
       if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
         if(this.bottlesNum === 0) {
@@ -884,8 +895,8 @@ chechAvailability(from: string) {
           //  this.peopleNum = 1;
           this.plusClick(Counters.PlusPeople);
         } else {
-          if((this.bottlesNum*this.storeWithTimesSchedule.person) < this.peopleNum) {
-            this.bottlesNum = Math.ceil(this.peopleNum/this.storeWithTimesSchedule.person);
+          if((this.bottlesNum*this.storeSchedule.person) < this.peopleNum) {
+            this.bottlesNum = Math.ceil(this.peopleNum/this.storeSchedule.person);
           }
           this.chechAvailability('select');
         }
@@ -911,7 +922,7 @@ chechAvailability(from: string) {
   eventClicked(event: CalendarEvent<any>): void {
     if(event.id === 'deal') {
       const eventDay = event.start.getDay();
-      const schedule = this.storeWithTimes.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
+      const schedule = this.store.weeklySchedule.find(storeSchedule => storeSchedule.day === eventDay);
       const findDay = this.days.find(day => day.id === eventDay);
       
       this.modalCtrl.create({
@@ -920,7 +931,7 @@ chechAvailability(from: string) {
           deals: schedule.deals,
           eventName: schedule.eventName,
           hasEvent: schedule.hasEvent,
-          storeType: this.storeWithTimes.storeType,
+          storeType: this.store.storeType,
           findDay: findDay,
           open: true
         },
@@ -932,10 +943,10 @@ chechAvailability(from: string) {
             const deal = {
               dealId: data.data.deal.id,
               findDay: findDay,
-              name: this.storeWithTimes.name,
-              address: this.storeWithTimes.address,
+              name: this.store.name,
+              address: this.store.address,
               date: new Date(event.start),
-              storeType: this.storeWithTimes.storeType
+              storeType: this.store.storeType
             }
             this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {
@@ -945,7 +956,7 @@ chechAvailability(from: string) {
                };
                const url = this.router.url.replace('store-step2', 'store-step-deals')
 
-              this.navCtrl.navigateForward(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId, 'editStore', this.storeWithTimes.id, 'store-step-deals'], animations);
+              this.navCtrl.navigateForward(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId, 'editStore', this.store.id, 'store-step-deals'], animations);
             });
           }
         });
@@ -961,25 +972,25 @@ chechAvailability(from: string) {
 
     if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
       preReservationDetails = {
-        id: this.storeWithTimes.id,
-        name: this.storeWithTimes.name,
-        storeType: this.storeWithTimes.storeType,
-        address: this.storeWithTimes.address,
+        id: this.store.id,
+        name: this.store.name,
+        storeType: this.store.storeType,
+        address: this.store.address,
         reservationDay: this.reservationDay,
         people: this.peopleNum,
-        price: this.storeWithTimesSchedule.price,
+        price: this.storeSchedule.price,
         bottles: this.bottlesNum,
         dealInfo: null
       };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
-        id: this.storeWithTimes.id,
-        name: this.storeWithTimes.name,
-        storeType: this.storeWithTimes.storeType,
-        address: this.storeWithTimes.address,
+        id: this.store.id,
+        name: this.store.name,
+        storeType: this.store.storeType,
+        address: this.store.address,
         reservationDay: this.reservationDay,
         people: this.peopleNum,
-        price: this.storeWithTimesSchedule.price,
+        price: this.storeSchedule.price,
         rakadikaTime: this.rakadikaTime,
         dealInfo: null
       };

@@ -111,10 +111,12 @@ export class StoreStepDealsService {
         fetchStoreDealsSchedule(storeId: number, dayId: number) {
             this.days = this.storesService.days;
             //dokimi an den exei deals ti ginetai na kanw
+            debugger;
             return this.storeTabService.fetchStepStoreDetails(storeId)
             .pipe(
                 map(store => {
                     const storeWithTimesSchedule: ListingSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
+                    debugger;
                                 // The days that do not have deals
                     const excludeDays: number[] = (this.days.filter(
                         day => !(store.weeklySchedule.filter(
