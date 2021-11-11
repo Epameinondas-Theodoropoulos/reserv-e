@@ -193,16 +193,14 @@ export class StoresTabPage implements OnInit {
 
     this.storeTabService.listingStoresObs.subscribe(listingStores => {
       this.listingStores = listingStores;
-      
       this.storeLoading = false;
-      
-    })
+    });
 
     this.storeTabService.recentReservationsObs.subscribe(recentReservations => {
       this.recentReservations = recentReservations;
       this.recentReservationsLoading = false;
       this.recentReservationsLoadingSkeleton = false;
-    })
+    });
     
   }
 
@@ -439,7 +437,7 @@ export class StoresTabPage implements OnInit {
 
     const hasDeals = data.optionsFilters.filters.find(filter => filter === 'Deals') ? true : false;
     const hasParties = data.optionsFilters.filters.find(filter => filter === 'Parties') ? true : false;
-    const musicIds = data.musicFilters.map(musicFilter => musicFilter.id); //περιμενω να μου πουν τι θα γινει με αυτο 
+    const musicIds = data.musicFilters.map(musicFilter => musicFilter.id);
     const sortBy = data.classification.value;
     this.currentDay = day !== null ? day : this.currentDay;
     
@@ -596,7 +594,7 @@ export class StoresTabPage implements OnInit {
           label = filter.label.slice(0, lastIndex);
           let subLabel = filter.label.slice(lastIndex+1, filter.label.lnegth);
           if(subLabel === 'daySelection') {
-            (filtersData[label])[subLabel] = '';
+            (filtersData[label])[subLabel] = null;
           } else {
             let index = (filtersData[label])[subLabel].indexOf(filter.filter);
             (filtersData[label])[subLabel].splice(index,1);

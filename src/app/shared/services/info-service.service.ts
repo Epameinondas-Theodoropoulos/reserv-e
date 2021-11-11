@@ -23,7 +23,7 @@ export class InfoServiceService {
   ) { }
 
 
-    fetchStoreReviews(companyid: number): Observable<ReviewResp[]> {
+    fetchStoreReviews(companyid: number, from: string): Observable<ReviewResp[]> {
 
         const request = {
             "sortField": "",
@@ -64,7 +64,8 @@ export class InfoServiceService {
             
             // }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', 'profile-tab/favourites');
+                from = from.includes('stores-tab') ? 'stores-tab' : from;
+                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
                 return of(null);
                
                 // return of(null);
@@ -74,7 +75,7 @@ export class InfoServiceService {
         );
     }
 
-    fetchStoreReviewsFiltered(companyid: number, onlyWithcomments: boolean, classificationValue: ClassificationStars): Observable<ReviewResp[]> {
+    fetchStoreReviewsFiltered(companyid: number, onlyWithcomments: boolean, classificationValue: ClassificationStars, from: string): Observable<ReviewResp[]> {
 
         let filters = [
             {
@@ -136,8 +137,8 @@ export class InfoServiceService {
             
             }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στα εισαχθέντα φίλτρα', 'profile-tab/favourites');
-               
+                from = from.includes('stores-tab') ? 'stores-tab' : from;
+                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
                 return of(null);
                 // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
@@ -148,9 +149,17 @@ export class InfoServiceService {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
-    getTerms(): Observable<any> {
+    getTerms(companyid: number, from: string): Observable<any> {
         // return this.appHttpClient.get(environment.endpoints.store.terms); //tsekarisma gia to internet kai oti den yparxei san 
         return of('terms')
+        .pipe(
+            catchError(error => {
+                from = from.includes('stores-tab') ? 'stores-tab' : from;
+                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
+                return of(null);
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+            })
+        )
     }
   
 }

@@ -303,9 +303,9 @@ export class StoreStep2Page implements OnInit, OnDestroy {
           this.store = store;
           this.storeType = this.store.storeType;
           this.storeSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentReservedDay.getDay());
-          this.storeSchedule.dayTimes = [];
+          
           if(this.storeSchedule) {
-            // 
+            this.storeSchedule.dayTimes = [];
             this.titlePrice = this.storeSchedule.price;
           }
           

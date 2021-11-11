@@ -12,6 +12,8 @@ import { Review, ReviewResp } from 'src/app/shared/models/Review.model';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { EMPTY, forkJoin, Subscription } from 'rxjs';
 import { DetailType } from 'src/app/shared/models/enums.model';
+import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 @Component({
   selector: 'app-reservation',
@@ -37,12 +39,13 @@ export class ReservationPage implements OnInit, OnDestroy {
     private renderer2: Renderer2,
     private storesService: StoresService,
     private reservationsService: ReservationsService,
-    private errorService: ErrorService,
     private navCtrl: NavController,
     private activatedRoute: ActivatedRoute,
     private storage: StorageService,
     private loadingCtrl: LoadingController,
-    private menuCtrl: MenuController 
+    private menuCtrl: MenuController,
+    private geolocation: Geolocation,
+    private launchNavigator: LaunchNavigator,
   ) { }
 
   ngOnInit() {
@@ -251,6 +254,32 @@ export class ReservationPage implements OnInit, OnDestroy {
 
     return false; // gia twra gia emas gia na kanoume epexergasia sinexia
   }
+
+  navigateToStore() {
+    this.geolocation.getCurrentPosition().then((resp) => {
+  
+      // this is the position of the user
+      const latitude = resp.coords.latitude;
+      const longitude = resp.coords.longitude;
+
+
+      let options: LaunchNavigatorOptions = {
+        start: [ latitude, longitude],
+        app: this.launchNavigator.APP.GOOGLE_MAPS
+      };
+      
+      // this is the position of the store
+      this.launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+        .then(
+          success => console.log('Launched navigator'),
+          error => console.log('Error launching navigator', error)
+        );
+
+
+    }).catch((error) => {
+      console.log('Error getting location', error);
+    });
+}
 
   ngOnDestroy() {
     this.subs.forEach(sub => sub.unsubscribe());

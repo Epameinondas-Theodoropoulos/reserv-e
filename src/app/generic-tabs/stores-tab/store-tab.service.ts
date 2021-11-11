@@ -11,7 +11,7 @@ import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentReservations } from "src/app/shared/models/RecentReservations.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
-import { mockRecentReservations, storePageStore, storesTabStores } from "src/app/shared/services/mock-data.service";
+import { FilteredStores, mockRecentReservations, storePageStore, storesTabStores } from "src/app/shared/services/mock-data.service";
 import { SharedDataService } from "src/app/shared/services/shared-data.service";
 import { environment } from "src/environments/environment";
 
@@ -326,38 +326,35 @@ export class StoreTabService {
         return this._recentReservations.asObservable();
     }
 
-    fetchListingStores(currentDate: string, currentDay: number, type: number): Observable<any> {
-        if(type === 5) {
-            return of(storesTabStores).pipe(
-                tap(stores => {
-                    this._listingStores.next(stores)
-                })
-            )
-        } else {
-            const request: ListingReq = {
-                currentDate: currentDate,
-                daysOfWeek: currentDay,
-                storeType: type,
-                // hasDeals: ,
-                // hasParties: 
-            }
-            return of(storesTabStores)
-            // return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
-            .pipe (
-                tap((stores: ListingStores[]) =>{
-                    this._listingStores.next(stores);
-                }),
-                catchError(error => {
-                    this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση μαγαζιών');
-                    return of([]);
-                   
-                    // return of(null);
-                    // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
-                })
-
-            )
+    fetchListingStores(currentDate: string, currentDay: number, type: StoreTypeIdEnum): Observable<any> {
+        const request: ListingReq = {
+            currentDate: currentDate,
+            daysOfWeek: currentDay,
+            storeType: type,
+            // hasDeals: ,
+            // hasParties: 
         }
-
+        return of(storesTabStores)
+        // return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
+        .pipe (
+            tap((stores: ListingStores[]) =>{
+                
+                if(type === StoreTypeIdEnum.clubs) {
+                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs)
+                    this._listingStores.next(s);
+                } else {
+                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.rakadika));
+                }
+                // this._listingStores.next(stores);
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση μαγαζιών');
+                return of([]);
+                
+                // return of(null);
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+            })
+        );
     }
 
     fetchStore(storeId: number): Observable<ListingStore> {
@@ -413,7 +410,7 @@ export class StoreTabService {
         //     })
         // );
 
-        return of(storesTabStores)
+        return of(FilteredStores)
         .pipe(
             delay(1000)
         );

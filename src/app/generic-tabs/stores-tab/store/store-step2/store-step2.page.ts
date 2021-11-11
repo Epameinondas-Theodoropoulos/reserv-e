@@ -251,9 +251,9 @@ export class StoreStep2Page implements OnInit, OnDestroy {
           this.store = store;
           this.storeType = this.store.storeType;
           this.storeSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === this.currentDay);
-          this.storeSchedule.dayTimes = [];
+          
           if(this.storeSchedule) {
-
+            this.storeSchedule.dayTimes = [];
             this.titlePrice = this.storeSchedule.price;
           }
 
@@ -896,7 +896,7 @@ getDiscounts() {
       animation: leavingAnimation,
       queryParamsHandling: 'preserve'
     }
-    this.storage.set('back-from-step2', true);
+    this.storage.set('back-to-store', true);
     this.navCtrl.navigateBack(['/', 'home', 'tabs','stores-tab', 'store', this.store.id], animations);
 
   }

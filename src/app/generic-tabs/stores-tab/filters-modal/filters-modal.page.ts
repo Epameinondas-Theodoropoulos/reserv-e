@@ -93,15 +93,9 @@ export class FiltersModalPage implements OnInit {
       if(filtersData) {
         this.optionsFilters = filtersData.optionsFilters.filters;
         this.musicFilters = filtersData.musicFilters as MusicFilters[];
-
-        this.musicFilters.forEach(musicFilter => {
-          let music = this.musics.find(music => music.id === musicFilter.id);
-          if(music) {
-            music.isChecked = true;
-          } else {
-            music.isChecked = false;
-          }
-        })
+        
+        this.musics.filter(music => this.musicFilters.some(m => m.id === music.id)).forEach(m => m.isChecked = true);
+        this.musics.filter(music => !(this.musicFilters.some(m => m.id === music.id))).forEach(m => m.isChecked = false);
 
         this.deals.isChecked = this.optionsFilters.includes('Deals') ? true : false;
         if(this.storeType === StoreTypeIdEnum.clubs) {

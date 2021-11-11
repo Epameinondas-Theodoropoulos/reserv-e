@@ -257,6 +257,7 @@ export class LocationService {
           // 
           if(cities) {
             this.storage.set('perioxesList', cities.cities);
+            console.log(cities.cities)
           }
         }),
         map((cities: any) => {

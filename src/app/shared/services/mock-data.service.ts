@@ -51,7 +51,7 @@ export let storesTabStores: ListingStores[] = [
         attachmentId: 1,
         minimumReservationPrice: 70,
         minimumReservationPersons: 5,
-        storeType: 1,
+        storeType: StoreTypeIdEnum.clubs,
         isOpen: true
     },
     {
@@ -65,9 +65,110 @@ export let storesTabStores: ListingStores[] = [
         attachmentId: 9,
         minimumReservationPrice: 10,
         minimumReservationPersons: 5,
-        storeType: 2,
+        storeType: StoreTypeIdEnum.rakadika,
         isOpen: true
     },
+    {
+        id: 2,
+        name: 'Jojo',
+        city: 'Αθήνα',
+        stars: 2,
+        starsCount: 7,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 62,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.clubs,
+        isOpen: false
+    },
+    {
+        id: 3,
+        name: 'Voodoo',
+        city: 'Αθήνα',
+        stars: 3.5,
+        starsCount: 34,
+        hasParties: false,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 63,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.clubs,
+        isOpen: true
+    },
+    // {
+    //     id: 4,
+    //     name: 'Dirty Blonde',
+    //     city: 'Αθήνα',
+    //     stars: 5,
+    //     starsCount: 453,
+    //     hasParties: false,
+    //     hasDeals: false,
+    //     attachmentId: 7,
+    //     minimumReservationPrice: 64,
+    //     minimumReservationPersons: 5,
+    //     storeType: 1,
+    //     isOpen: true
+    // },
+    // {
+    //     id: 5,
+    //     name: 'Why Sleep',
+    //     city: 'Αθήνα',
+    //     stars: 5,
+    //     starsCount: 6787,
+    //     hasParties: false,
+    //     hasDeals: true,
+    //     attachmentId: 7,
+    //     minimumReservationPrice: 65,
+    //     minimumReservationPersons: 5,
+    //     storeType: 1,
+    //     isOpen: false
+    // },
+    // {
+    //     id: 6,
+    //     name: 'Kolasi',
+    //     city: 'Αθήνα',
+    //     stars: 5,
+    //     starsCount: 123,
+    //     hasParties: true,
+    //     hasDeals: true,
+    //     attachmentId: 7,
+    //     minimumReservationPrice: 66,
+    //     minimumReservationPersons: 5,
+    //     storeType: 1,
+    //     isOpen: true
+    // }
+]
+
+export let FilteredStores: ListingStores[] = [
+    // {
+    //     id: 1,
+    //     name: 'Mylos',
+    //     city: 'Πετρούπολη',
+    //     stars: 4.9,
+    //     starsCount: 1345,
+    //     hasParties: true,
+    //     hasDeals: true,
+    //     attachmentId: 1,
+    //     minimumReservationPrice: 70,
+    //     minimumReservationPersons: 5,
+    //     storeType: 1,
+    //     isOpen: true
+    // },
+    // {
+    //     id: 5,
+    //     name: 'Ηλύσια Πεδία',
+    //     city: 'Ζωγράφου',
+    //     stars: 4.5,
+    //     starsCount: 2345,
+    //     hasParties: true,
+    //     hasDeals: true,
+    //     attachmentId: 9,
+    //     minimumReservationPrice: 10,
+    //     minimumReservationPersons: 5,
+    //     storeType: 2,
+    //     isOpen: true
+    // },
     {
         id: 2,
         name: 'Jojo',
@@ -82,20 +183,20 @@ export let storesTabStores: ListingStores[] = [
         storeType: 1,
         isOpen: false
     },
-    // {
-    //     id: 3,
-    //     name: 'Voodoo',
-    //     city: 'Αθήνα',
-    //     stars: 3.5,
-    //     starsCount: 34,
-    //     hasParties: true,
-    //     hasDeals: true,
-    //     attachmentId: 7,
-    //     minimumReservationPrice: 63,
-    //     minimumReservationPersons: 5,
-    //     storeType: 1,
-    //     isOpen: true
-    // },
+    {
+        id: 3,
+        name: 'Voodoo',
+        city: 'Αθήνα',
+        stars: 3.5,
+        starsCount: 34,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 63,
+        minimumReservationPersons: 5,
+        storeType: 1,
+        isOpen: true
+    },
     // {
     //     id: 4,
     //     name: 'Dirty Blonde',

@@ -30,7 +30,7 @@
       <ion-label slot="start" class="label">Διεύθυνση</ion-label>
     </ion-item>
 
-    <ion-item  class="map" button detail >
+    <ion-item  class="map" button detail (click)="navigateToStore()">
       <ion-icon class="map-icon" slot="start" name="map-outline"></ion-icon>
       <div class="map-text">
         <ion-label class="map-label1" >{{reservation.address.address}},</ion-label>

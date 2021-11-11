@@ -15,6 +15,7 @@ import { Days, StoresService } from '../../services/stores.service';
 import { Subscription } from 'rxjs';
 import { ReviewResp } from '../../models/Review.model';
 import { ClassificationStars } from '../../models/Classification.model';
+import { StorageService } from '../../services/storage.service';
 
 
 
@@ -63,13 +64,12 @@ export class InfoPage implements OnInit, OnDestroy {
     private menuCtrl: MenuController,
     private navCtrl: NavController,
     private route: ActivatedRoute,
-    private platform: Platform,
     private geolocation: Geolocation,
-    private nativeGeocoder: NativeGeocoder,
     private launchNavigator: LaunchNavigator,
     private storeTabService: StoreTabService,
     private storesService: StoresService,
-    private loadingCtrl: LoadingController
+    private loadingCtrl: LoadingController,
+    private storage: StorageService
   ) { }
 
   ngOnInit() {
@@ -237,7 +237,7 @@ export class InfoPage implements OnInit, OnDestroy {
     this.onlyWithComments = false;
     this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
       loadingEl.present();
-      this.subs.push(this.infoServiceService.fetchStoreReviews(this.store.id).subscribe(reviews => {
+      this.subs.push(this.infoServiceService.fetchStoreReviews(this.store.id, this.fromTab+'/'+this.fromPage).subscribe(reviews => {
         this.reviews = reviews;
         this.isLoadingReviews = false;
         this.loadingCtrl.dismiss();
@@ -258,7 +258,7 @@ export class InfoPage implements OnInit, OnDestroy {
   filteredReviews() {
     this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
       loadingEl.present();
-      this.subs.push(this.infoServiceService.fetchStoreReviewsFiltered(this.store.id, this.onlyWithComments, this.classificationValue).subscribe(reviews => {
+      this.subs.push(this.infoServiceService.fetchStoreReviewsFiltered(this.store.id, this.onlyWithComments, this.classificationValue, this.fromTab+'/'+this.fromPage).subscribe(reviews => {
         this.reviews = reviews;
         this.loadingCtrl.dismiss();
       }));
@@ -266,7 +266,7 @@ export class InfoPage implements OnInit, OnDestroy {
   }
 
   getTerms() {
-    this.subs.push(this.infoServiceService.getTerms().subscribe(terms => {
+    this.subs.push(this.infoServiceService.getTerms(this.store.id, this.fromTab+'/'+this.fromPage).subscribe(terms => {
       this.terms = terms;
     }));
   }
@@ -275,7 +275,7 @@ export class InfoPage implements OnInit, OnDestroy {
     const animations: NavigationOptions = { 
       queryParamsHandling: 'preserve'
     }
-
+    this.storage.set('back-to-store', true);
     if(this.fromTab === 'profile-tab') {
       this.navCtrl.navigateBack(['/', 'home', 'tabs', this.fromTab, this.fromPage, 'store', this.storeId], animations);
     } else if(this.fromTab === 'stores-tab') {

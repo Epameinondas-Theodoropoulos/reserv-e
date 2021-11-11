@@ -122,7 +122,7 @@ export class LogariasmosService {
                 return of('Success')
             }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
+                this.errorService.generalFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
                 return EMPTY;
                 // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })

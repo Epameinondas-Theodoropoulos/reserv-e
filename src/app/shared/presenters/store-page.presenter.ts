@@ -2,13 +2,10 @@ import { Injectable } from '@angular/core';
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, IonToolbar, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
-import { catchError, switchMap, take } from 'rxjs/operators';
-import { Store } from 'src/app/shared/models/store.model';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { DealModalPage } from '../../shared/pages/deal-modal/deal-modal.page';
 import { Deals } from 'src/app/shared/models/deals.model';
-import { PartiesLives } from 'src/app/shared/models/parties.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
@@ -82,7 +79,7 @@ export class StorePagePresenter {
 
     logScrolling(event: any, content: IonContent, platform: Platform, renderer2: Renderer2, toolbar: any, storesService: StoresService, header: any, headerTitle: any, storage: StorageService) {
          
-        storage.get('back-from-step2').then(back => {
+        storage.get('back-to-store').then(back => {
             content.getScrollElement().then(elem => {
                 if(!platform.is("tablet") && !platform.is("ipad")) {
                   this.screenInFour = (elem.scrollHeight-elem.clientHeight)/4;
@@ -156,7 +153,7 @@ export class StorePagePresenter {
           renderer2.setStyle(toolbar.el, 'background-image', "url("+ this.getIcon(this.storeListingDetails.bannerId, storesService)+")");
         }
         
-        storage.get('back-from-step2').then(back => {
+        storage.get('back-to-store').then(back => {
             if(!back) {
               this.originalHeaderHeight = header.el.offsetHeight;
       
@@ -175,7 +172,7 @@ export class StorePagePresenter {
               renderer2.addClass(toolbar.el, 'toolbar-background');
               renderer2.removeStyle(header.el, 'height');
               
-              storage.remove('back-from-step2');
+              storage.remove('back-to-store');
             }
           });
 
@@ -227,9 +224,11 @@ export class StorePagePresenter {
     
       goReviews(route: ActivatedRoute, navCtrl: NavController) {
         console.log('Go Reviews')
+        
         let animations: NavigationOptions = {
           relativeTo: route,
-          preserveFragment: true
+          fragment: 'reviews',
+          queryParamsHandling: 'preserve'
          }
     
          navCtrl.navigateForward(['info'], animations);
@@ -308,7 +307,7 @@ export class StorePagePresenter {
           let options: LaunchNavigatorOptions = {
             start: [ latitude, longitude],
             app: launchNavigator.APP.GOOGLE_MAPS
-          }
+          };
           
           // this is the position of the store
           launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
@@ -321,7 +320,6 @@ export class StorePagePresenter {
         }).catch((error) => {
           console.log('Error getting location', error);
         });
-    
     }
 
 }

@@ -143,16 +143,14 @@ ion-content {
 }
 
 .native::part(native) {
-    padding-left: 0;
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
 }
 
 .titlos {
     margin-top: 10px;
     // --background: rgb(215, 215, 255);
-    // padding-left: 14px;
-    // padding-right: 14px;
-
-    
 }
 
 #slidesItem {
@@ -200,6 +198,10 @@ ion-content {
 
 #slidesItem::part(native) {
     height: 100%;
+}
+
+.program {
+    --ion-grid-columns: 14;
 }
 
 .row-list {
