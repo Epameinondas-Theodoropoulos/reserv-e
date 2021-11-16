@@ -6,6 +6,7 @@ export const environment = {
   production: false,
   mapsKey: 'AIzaSyCMKrsFXjc0gkxkmxAY3AQPDKj9FyFVb2s',
   domain: 'https://backend.res-e-rve.gr/rest/api/',
+  localBackend: 'https://localhost:44368/rest/api/',
   endpoints: {
     auth: {
       	login: 'user/login',

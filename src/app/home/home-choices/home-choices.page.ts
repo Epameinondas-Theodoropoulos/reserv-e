@@ -44,6 +44,7 @@ export class HomeChoicesPage implements OnInit {
 
   ngOnInit() {
     this.open = false;
+    // this.locationService.getCurrentCoordinates();
     this.locationService.address.subscribe(perioxi => {
 
       if(perioxi) {

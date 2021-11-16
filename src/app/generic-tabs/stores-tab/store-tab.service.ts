@@ -432,6 +432,7 @@ export class StoreTabService {
                 const options: IRequestOptions = {
                     params: params
                 }
+                
                 return of(mockRecentReservations);
                 // return this.appHttpClient.get(environment.endpoints.listing.recentReservations, options); //returns the last 8 reservations
             }),
@@ -454,7 +455,9 @@ export class StoreTabService {
                 this._recentReservations.next(recentReservations);
             }),
             catchError(error => {
-                this.errorService.generalFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των πρόσφατων κρατήσεων');
+                if(!(error === ErrorCodes.OPTIONAL_AUTHORISATION)) {
+                    this.errorService.generalFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των πρόσφατων κρατήσεων');
+                }
                 return of(undefined);
                
                 // return of(null);

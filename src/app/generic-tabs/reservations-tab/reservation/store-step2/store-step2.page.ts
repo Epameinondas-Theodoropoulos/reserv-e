@@ -597,7 +597,6 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
     renderEvent.body.forEach((day) => {
       day.date.setHours(6); //mou to gyrizei to back-end me autin tin wra kai to ebala kai egw
       if (!this.plus_minus_clicked) {
-        debugger;
         const dayOfMonth = day.date.getDay();
         const openDay = this.scheduleDays.find(day => day.id === dayOfMonth);
         const dateFrom: Date = new Date(Date.now());
@@ -618,7 +617,7 @@ beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
             this.previousReservationDay = day;
             this.reservationDay = day;
             
-            day.cssClass = 'monthTest3';
+            day.cssClass = 'selected-day-of-month';
             this.chechAvailability('selected-edit');
           }
         } else {
@@ -828,7 +827,6 @@ chechAvailability(from: string) {
         this.availiableTimes = daytimesNow.length <= 0 ? false : true;
 
         this.storeSchedule.dayTimes = daytimesNow;
-        debugger;
         // New times now. So the hours and minutes that are available maybe have changed. 
         // We should set it to null, so the user open and select the new ones
         this.rakadikaTime = null;
@@ -854,8 +852,8 @@ chechAvailability(from: string) {
 
       //refresh the selected reservation day in calendar days 
         const reservationDayIndex = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.reservationDay.date.getTime());
-        this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
-        this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
+        this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'selected-day-of-month' : undefined; 
+        this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'selected-day-of-month' : undefined; 
     }
 
     this.refresh.next();
@@ -878,7 +876,7 @@ chechAvailability(from: string) {
         this.previousReservationDay.cssClass = undefined;
       }
       // set the target's day border and background because is selected
-      this.reservationDay.cssClass = 'monthTest3';
+      this.reservationDay.cssClass = 'selected-day-of-month';
       // this.previousReservationDay = this.reservationDay;
       
 

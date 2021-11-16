@@ -18,6 +18,7 @@ export interface IRequestOptions {
 export class ApplicationHttpClient {
 
     private api = environment.domain;
+    // private api = environment.localBackend;
 
     // Extending the HttpClient through the Angular DI.
     public constructor(public http: HttpClient) {

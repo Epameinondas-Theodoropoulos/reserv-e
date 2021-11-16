@@ -1,19 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
-import { IonDatetime, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
+import { LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { IonIntlTelInputValidators } from 'ion-intl-tel-input';
-import { switchMap } from 'rxjs/operators';
 import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos/logariasmos.service';
-import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { Details } from 'src/app/shared/models/Details.model';
-import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { Reservation } from 'src/app/shared/models/Reservation.model';
-import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
-import { ConfirmPhoneModalPage } from 'src/app/shared/pages/confirm-phone-modal/confirm-phone-modal.page';
-import { DetailsModalPage } from 'src/app/shared/pages/details/details-modal.page';
+import { leavingAnimation } from 'src/app/shared/animation';
 import { StoreStep3PagePresenter } from 'src/app/shared/presenters/store-step3.presenter';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoreStep3Service } from 'src/app/shared/services/store-step3.service';
@@ -24,20 +16,10 @@ import { Geolocation } from '@ionic-native/geolocation/ngx';
   styleUrls: ['./store-step3.page.scss'],
 })
 export class StoreStep3Page implements OnInit {
+  
   storeId: string;
   reservationForm: FormGroup;
   reservationId: number;
-
-  // isLoading: boolean;
-  // preReservationDetails: ReservationDetails;
-  // storeType: number;
-  // openDetails: boolean;
-  // userPoints: number;
-  // points: number;
-  // details: Details;
-  
-  // userProfilePhone: string;
-  // phoneValidation: boolean;
 
   get isLoading() {
     return this.presenter.isLoading;

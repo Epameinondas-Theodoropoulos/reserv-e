@@ -222,7 +222,7 @@ export class StoresTabPage implements OnInit {
 
     this.storeLoading = true;
     this.storage.remove('filtersData');
-    this.storage.remove('perioxiData');
+    // this.storage.remove('perioxiData');
     
 
     this.storage.get('map_perioxi').then((perioxi) => {

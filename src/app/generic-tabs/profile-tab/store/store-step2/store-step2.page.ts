@@ -840,8 +840,8 @@ getDiscounts() {
           
           //refresh the selected reservation day in calendar days 
           const reservationDayIndex = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.reservationDay.date.getTime());
-          this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
-          this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
+          this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'selected-day-of-month' : undefined; 
+          this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'selected-day-of-month' : undefined; 
       }
 
       this.refresh.next();
@@ -861,7 +861,7 @@ getDiscounts() {
         this.previousReservationDay.cssClass = undefined;
       }
       // set the target's day border and background because is selected
-      this.reservationDay.cssClass = 'monthTest3';
+      this.reservationDay.cssClass = 'selected-day-of-month';
       // this.previousReservationDay = this.reservationDay;
 
 

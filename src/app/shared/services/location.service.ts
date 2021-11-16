@@ -9,6 +9,7 @@ import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
 import { StorageService } from "./storage.service";
 import { ErrorCodes } from "../models/enums.model";
+import { Platform } from "@ionic/angular";
 
 @Injectable({ providedIn: "root" })
 export class LocationService {
@@ -28,6 +29,7 @@ export class LocationService {
       constructor(
         private appHttpClient: ApplicationHttpClient,
         private storage: StorageService,
+        private platform: Platform
     ) {}
 
     get address() {
@@ -236,22 +238,29 @@ export class LocationService {
 
 
     getPerioxi(position?: NativeGeocoderResult) {
-      /***Desktop***/
-      let temp = {
-        "postalCode": 13123,
-        "latitude": 38.042057199999995,
-        "longitude": 23.6849554,
-        "countryCode": "GR",
-        "locality": "Ilion"
+
+      let geocoder;
+      if(this.platform.is('desktop')) {
+        /***Desktop***/
+        geocoder = {
+          "postalCode": 13123,
+          "latitude": 38.042057199999995,
+          "longitude": 23.6849554,
+          "countryCode": "GR",
+          "locality": "Ilion"
+        };
+      } else {
+        geocoder = {
+          "postalCode": position.postalCode,
+          "latitude": position.latitude,
+          "longitude": position.longitude,
+          "countryCode": position.countryCode,
+          "locality": position.locality
+        };
       }
-      // const geocoder = {
-      //   "postalCode": position.postalCode,
-      //   "latitude": position.latitude,
-      //   "longitude": position.longitude,
-      //   "countryCode": position.countryCode,
-      //   "locality": position.locality
-      // }
-      return this.appHttpClient.post(environment.endpoints.listing.areas, temp) //epistrefei me to kinito tis poleis, apla den epistrefei ta swsta dedomena gia Athina
+
+
+      return this.appHttpClient.post(environment.endpoints.listing.areas, geocoder) //epistrefei me to kinito tis poleis, apla den epistrefei ta swsta dedomena gia Athina
       .pipe(
         tap((cities: any) => {
           // 
@@ -261,7 +270,7 @@ export class LocationService {
           }
         }),
         map((cities: any) => {
-          //  
+          console.log(cities)
           if(cities) { //to vazeis (false) an theleis na elenxeis ti ginetai an den vriskei perioxi
             return cities.currentCity;
           } 

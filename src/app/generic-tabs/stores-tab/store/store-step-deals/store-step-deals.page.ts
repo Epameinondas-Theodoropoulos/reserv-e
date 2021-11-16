@@ -356,22 +356,22 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
   }
 
-  closeOpenMonthViewDay() {
+  // closeOpenMonthViewDay() {
     
-    console.log(this.dealInfo.date)
-    this.activeDayIsOpen = false;
+  //   console.log(this.dealInfo.date)
+  //   this.activeDayIsOpen = false;
 
-    this.loadingCtrl
-    .create({ keyboardClose: true })
-    .then(loadingel => {
-      loadingel.present();
-      this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealInfo.date.getDay()).subscribe(resp => {
-        //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
-      }))
-    })
+  //   this.loadingCtrl
+  //   .create({ keyboardClose: true })
+  //   .then(loadingel => {
+  //     loadingel.present();
+  //     this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealInfo.date.getDay()).subscribe(resp => {
+  //       //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
+  //     }))
+  //   })
 
 
-  }
+  // }
 
   continueStep3() {
 

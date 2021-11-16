@@ -47,7 +47,7 @@ export class StoreStep2Service {
                     dateTo,
                     persons,
                     storeType
-                }
+                };
                 return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
             }),
             // take(1),

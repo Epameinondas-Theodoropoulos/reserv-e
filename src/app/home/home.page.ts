@@ -18,7 +18,6 @@ import { LocationService } from '../shared/services/location.service';
 })
 export class HomePage implements OnInit, OnDestroy {
 
-  perioxi: string = 'Αθήνα';
   open: boolean;
   logo = '../../assets/img/reserve.jpg'
   @ViewChild('tabsHome') tabs: IonTabs;

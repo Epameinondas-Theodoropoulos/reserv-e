@@ -1124,3 +1124,90 @@ export let ExistingReview: ReviewResp[] = [
 //         date: 
 //     }
 // ]
+
+export let SearchListingStores: ListingStores[] = [
+    {
+        id: 1,
+        name: 'Mylos',
+        city: 'Αθήνα',
+        stars: 5,
+        starsCount: 5,
+        hasParties: false,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 61,
+        minimumReservationPersons: 5,
+        storeType: 1,
+        isOpen: true
+    },
+    {
+        id: 2,
+        name: 'Jojo',
+        city: 'Αθήνα',
+        stars: 2,
+        starsCount: 7,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 62,
+        minimumReservationPersons: 5,
+        storeType: 1,
+        isOpen: false
+    },
+    {
+        id: 3,
+        name: 'Voodoo',
+        city: 'Αθήνα',
+        stars: 3.5,
+        starsCount: 34,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 63,
+        minimumReservationPersons: 5,
+        storeType: 1,
+        isOpen: true
+    },
+    {
+        id: 4,
+        name: 'Dirty Blonde',
+        city: 'Αθήνα',
+        stars: 5,
+        starsCount: 453,
+        hasParties: false,
+        hasDeals: false,
+        attachmentId: 7,
+        minimumReservationPrice: 64,
+        minimumReservationPersons: 5,
+        storeType: 1,
+        isOpen: true
+    },
+    {
+        id: 5,
+        name: 'Why Sleep',
+        city: 'Αθήνα',
+        stars: 5,
+        starsCount: 6787,
+        hasParties: false,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 65,
+        minimumReservationPersons: 5,
+        storeType: 1,
+        isOpen: false
+    },
+    {
+        id: 6,
+        name: 'Kolasi',
+        city: 'Αθήνα',
+        stars: 5,
+        starsCount: 123,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 66,
+        minimumReservationPersons: 5,
+        storeType: 1,
+        isOpen: true
+    }
+]

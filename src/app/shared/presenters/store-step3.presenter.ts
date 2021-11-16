@@ -41,7 +41,6 @@ export class StoreStep3PagePresenter {
         this.points = 0;
         this.userProfilePhone = null;
         menuCtrl.enable(false, 'm1'); 
-        debugger; 
     }
 
     initForm(fb: FormBuilder): FormGroup {
@@ -60,7 +59,6 @@ export class StoreStep3PagePresenter {
           comment: [null],
           dealInfo: [null], 
         });
-        debugger;
         return reservationForm;
     }
 

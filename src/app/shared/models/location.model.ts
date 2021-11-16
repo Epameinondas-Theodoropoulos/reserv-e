@@ -14,7 +14,7 @@ export interface SubAreas {
   export interface Areas {
     id: number;
     name: string;
-    subareas?: SubAreas[] ;
+    subAreas?: SubAreas[] ;
     isChecked: boolean;
     indeterPerioxes: boolean;
     open: boolean;

@@ -31,7 +31,7 @@
               <ion-checkbox (ionChange)="changeSubPerioxes(area)" [indeterminate]="area.indeterPerioxes" color="success" [(ngModel)]="area.isChecked"></ion-checkbox>
             </div>
               <ion-label class="front" >{{area.name}}</ion-label>
-              <span  slot="end" *ngIf="area.subareas; else exist" (click)="toggleSubPerioxes(i,y)">
+              <span  slot="end" *ngIf="area.subAreas; else exist" (click)="toggleSubPerioxes(i,y)">
                 <!-- <ion-icon class="front" name="add" *ngIf="!subPerioxi.open "></ion-icon>
                 <ion-icon class="front" name="close" *ngIf="subPerioxi.open "></ion-icon> -->
                 <ion-icon class="front" name="close" [ngClass]="{'plus-active': area.open, 'plus': !area.open }"></ion-icon>
@@ -39,11 +39,11 @@
               <ng-template #exist></ng-template>
           </ion-item>
           
-          <div *ngIf="area.subareas && area.open">
-            <ion-list *ngFor="let subArea of area.subareas; let z = index;" class="subMeroi-list-position">
+          <div *ngIf="area.subAreas && area.open">
+            <ion-list *ngFor="let subArea of area.subAreas; let z = index;" class="subMeroi-list-position">
               <ion-item  >
                 <div slot="start">
-                  <ion-checkbox (ionChange)="changeSubMeroi(subArea, area)" color="success" [(ngModel)]="area.isChecked"></ion-checkbox>
+                  <ion-checkbox (ionChange)="changeSubMeroi(subArea, area)" color="success" [(ngModel)]="subArea.isChecked"></ion-checkbox>
                 </div>
                   <ion-label  >{{subArea.name}}</ion-label>
               </ion-item>

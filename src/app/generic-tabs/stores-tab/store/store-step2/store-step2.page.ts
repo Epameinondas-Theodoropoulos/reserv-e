@@ -302,179 +302,179 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
 
 
-async showPicker() {
-  if(this.reservationDay && this.reservationDay.inMonth) {
-    let options: PickerOptions = {
-      buttons: [
-        {
-          text: "Ακύρωση",
-          role: 'cancel',
-          handler: (resp) => {
-            // this.rakadikaTime = null;
-          }
-        },
-        {
-          text:'ΟΚ',
-          handler:(time:any) => {
-            if(time.Hours?.value && time.Minutes?.value) {
-              this.rakadikaTime = {
-                hours: time.Hours.value,
-                minutes: time.Minutes.value,
-                discounts: time.Discounts.value
-              }
+  async showPicker() {
+    if(this.reservationDay && this.reservationDay.inMonth) {
+      let options: PickerOptions = {
+        buttons: [
+          {
+            text: "Ακύρωση",
+            role: 'cancel',
+            handler: (resp) => {
+              // this.rakadikaTime = null;
             }
+          },
+          {
+            text:'ΟΚ',
+            handler:(time:any) => {
+              if(time.Hours?.value && time.Minutes?.value) {
+                this.rakadikaTime = {
+                  hours: time.Hours.value,
+                  minutes: time.Minutes.value,
+                  discounts: time.Discounts.value
+                }
+              }
 
-            console.log(this.rakadikaTime);
+              console.log(this.rakadikaTime);
+            }
           }
-        }
-      ],
-      columns:this.getPickerColumns(true)
-    };
-  
-    let picker: HTMLIonPickerElement = await this.pickerController.create(options);
-    picker.addEventListener('ionPickerColChange', async (event: any) => {
-      console.log(event)
-      const data = event.detail;
-      const colSelectedIndex = data.selectedIndex;
-      const colOptions = data.options;
-  
-      //take the value for the column with name: data.name
-      const changeData: any = {};
-      changeData[data.name] = {
-        value: colOptions[colSelectedIndex].value
+        ],
+        columns:this.getPickerColumns(true)
       };
-      console.log(changeData);
-      if(data.name === 'Hours') {
-        this.currentSelectedHours[data.name] = changeData[data.name];
-        console.log(this.currentSelectedHours);
-      } else if (data.name === 'Minutes') {
-        this.currentSelectedMinutes[data.name] = changeData[data.name];
-        console.log(this.currentSelectedMinutes);
-      }
-  
-  
-  
-      if(data.name !== 'Sorry') {
-        const columns = this.getPickerColumns(false);
-        picker.columns = columns;
-      }
-
-    } );
-    picker.present();
-
-    // me kathe epilogi imeras tha prepei analoga ti wra einai na exafanizontai oi proigoumenes wres
-  }
-
-}
-
-getPickerColumns(begin: boolean) {
-  const pickerColumns: PickerColumn[] = [];
-  let hours: PickerColumnOption[] = this.getHours();
-  let minutes: PickerColumnOption[] = this.getMinutes(hours);
-  let discounts: PickerColumnOption[] = this.getDiscounts();
-
-  let selectedHoursIndex = 0;
-  let selectedMinutesIndex = 0;
-
-
-  //the hours and minutes the user has selected now
-  selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
-  selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
-
-  let filteredHours = this.storeSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
-  // minutes = minutes.filter(min => filteredHours.some(filtered => min.value === filtered.minutes));
-  //find the index to the minute value that do not appera in minutes array
-  let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
-  if(index > 0) {
-    minutes[index].disabled = true;
-  }
-
-  // the discount to add to the spesific hour and minute
-  this.storeSchedule.dayTimes.forEach(times => {
-    if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
-      discounts = [
-        {
-          text: '-'+times.discount+'%',
-          value: times.discount,
-          disabled: false
+    
+      let picker: HTMLIonPickerElement = await this.pickerController.create(options);
+      picker.addEventListener('ionPickerColChange', async (event: any) => {
+        console.log(event)
+        const data = event.detail;
+        const colSelectedIndex = data.selectedIndex;
+        const colOptions = data.options;
+    
+        //take the value for the column with name: data.name
+        const changeData: any = {};
+        changeData[data.name] = {
+          value: colOptions[colSelectedIndex].value
+        };
+        console.log(changeData);
+        if(data.name === 'Hours') {
+          this.currentSelectedHours[data.name] = changeData[data.name];
+          console.log(this.currentSelectedHours);
+        } else if (data.name === 'Minutes') {
+          this.currentSelectedMinutes[data.name] = changeData[data.name];
+          console.log(this.currentSelectedMinutes);
         }
-      ]
+    
+    
+    
+        if(data.name !== 'Sorry') {
+          const columns = this.getPickerColumns(false);
+          picker.columns = columns;
+        }
+
+      } );
+      picker.present();
+
+      // me kathe epilogi imeras tha prepei analoga ti wra einai na exafanizontai oi proigoumenes wres
     }
-  });
-  
-  if(hours.length > 0 && minutes.length > 0 ) {
-    pickerColumns.push({
-      name: 'Hours',
-      options: hours, // the array of values for the hours
-      selectedIndex: selectedHoursIndex // the index to choose
+
+  }
+
+  getPickerColumns(begin: boolean) {
+    const pickerColumns: PickerColumn[] = [];
+    let hours: PickerColumnOption[] = this.getHours();
+    let minutes: PickerColumnOption[] = this.getMinutes(hours);
+    let discounts: PickerColumnOption[] = this.getDiscounts();
+
+    let selectedHoursIndex = 0;
+    let selectedMinutesIndex = 0;
+
+
+    //the hours and minutes the user has selected now
+    selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
+    selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
+
+    let filteredHours = this.storeSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+    // minutes = minutes.filter(min => filteredHours.some(filtered => min.value === filtered.minutes));
+    //find the index to the minute value that do not appera in minutes array
+    let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
+    if(index > 0) {
+      minutes[index].disabled = true;
+    }
+
+    // the discount to add to the spesific hour and minute
+    this.storeSchedule.dayTimes.forEach(times => {
+      if(times.hours === this.currentSelectedHours.Hours.value && times.minutes === this.currentSelectedMinutes.Minutes.value && times.discount !== '0') {
+        discounts = [
+          {
+            text: '-'+times.discount+'%',
+            value: times.discount,
+            disabled: false
+          }
+        ]
+      }
     });
-  
-    pickerColumns.push({
-      name: 'Minutes',
-      options: minutes,
-      selectedIndex: selectedMinutesIndex
-    });
-  
-    pickerColumns.push({
-      name: 'Discounts',
-      options: discounts
-    });
-  } else {
-    pickerColumns.push({
-      name: 'Sorry',
-      options: [{text:'Δεν υπάρχουν διαθέσιμες ώρες', value: null}],
-      selectedIndex: 0
-    })
+    
+    if(hours.length > 0 && minutes.length > 0 ) {
+      pickerColumns.push({
+        name: 'Hours',
+        options: hours, // the array of values for the hours
+        selectedIndex: selectedHoursIndex // the index to choose
+      });
+    
+      pickerColumns.push({
+        name: 'Minutes',
+        options: minutes,
+        selectedIndex: selectedMinutesIndex
+      });
+    
+      pickerColumns.push({
+        name: 'Discounts',
+        options: discounts
+      });
+    } else {
+      pickerColumns.push({
+        name: 'Sorry',
+        options: [{text:'Δεν υπάρχουν διαθέσιμες ώρες', value: null}],
+        selectedIndex: 0
+      })
+    }
+
+
+    return pickerColumns;
   }
 
 
-  return pickerColumns;
-}
-
-
-getHours() {
-  let options: PickerColumnOption[] = [];
-  let allowedHours = this.storeSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
-  // this.hours
-  allowedHours
-  .forEach(element => {
-    options.push({
-      text: element,
-      value: element
-    })
-  });
-
-  return options;
-}
-
-getMinutes(hours: PickerColumnOption[]) {
-  let options: PickerColumnOption[] = [];
-
-  if(hours.length > 0) {
-    this.minutes.forEach(element => {
+  getHours() {
+    let options: PickerColumnOption[] = [];
+    let allowedHours = this.storeSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+    // this.hours
+    allowedHours
+    .forEach(element => {
       options.push({
         text: element,
         value: element
       })
     });
+
+    return options;
   }
 
+  getMinutes(hours: PickerColumnOption[]) {
+    let options: PickerColumnOption[] = [];
 
-  return options;
-}
+    if(hours.length > 0) {
+      this.minutes.forEach(element => {
+        options.push({
+          text: element,
+          value: element
+        })
+      });
+    }
 
-getDiscounts() {
-  let options: PickerColumnOption[] = [];
-  this.discounts.forEach(element => {
-    options.push({
-      text: element+'%',
-      value: element,
-      disabled: false,
-    })
-  });
 
-  return options;
-}
+    return options;
+  }
+
+  getDiscounts() {
+    let options: PickerColumnOption[] = [];
+    this.discounts.forEach(element => {
+      options.push({
+        text: element+'%',
+        value: element,
+        disabled: false,
+      })
+    });
+
+    return options;
+  }
 
   beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
       this.duration = this.storeStep2Service.DURATION;
@@ -830,8 +830,8 @@ getDiscounts() {
 
           //refresh the selected reservation day in calendar days 
           const reservationDayIndex = this.monthViewDays.findIndex( monthDay => monthDay.date.getTime() === this.reservationDay.date.getTime());
-          this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
-          this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'monthTest3' : undefined; 
+          this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'selected-day-of-month' : undefined; 
+          this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex].inMonth ? 'selected-day-of-month' : undefined; 
       }
 
       this.refresh.next();
@@ -851,7 +851,7 @@ getDiscounts() {
         this.previousReservationDay.cssClass = undefined;
       }
       // set the target's day border and background because is selected
-      this.reservationDay.cssClass = 'monthTest3';
+      this.reservationDay.cssClass = 'selected-day-of-month';
       // this.previousReservationDay = this.reservationDay;
 
 
@@ -946,7 +946,6 @@ getDiscounts() {
   }
 
   continueStep3() {
-
 
     let preReservationDetails: ReservationDetails ;
 

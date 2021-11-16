@@ -1,9 +1,5 @@
 import { Component, Input, OnInit, Output, ViewChild, EventEmitter, ElementRef, ViewChildren, QueryList, AfterViewInit } from '@angular/core';
 import { AnimationBuilder, createAnimation, IonNav, IonRouterOutlet, ModalController, NavController, Animation, IonIcon, AnimationController } from '@ionic/angular';
-import { ModalBaseComponent } from '../../components/modal-base/modal-base.component';
-import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../../animation';
-import {enterModalAnimation as enterAnimation}  from '../../animation';
-import { enteringAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { StorageService } from '../../services/storage.service';
 import { of, Subject } from 'rxjs';
 import { delay } from 'rxjs/operators';
@@ -19,18 +15,12 @@ import { Areas, Cities, CitiesData, SubAreas } from '../../models/location.model
 })
 export class ModalCitiesPage implements OnInit {
 
-  perioxi: Cities;
-  subPerioxi: Areas
-
   Cities: Cities[] = [];
-
-
   resetFlag: boolean = false;
   automaticClose: boolean = true;
   checking: boolean = false;
   openOptions: boolean = false;
-  currentPerioxi: Cities;
-  currentSubPerioxi: Areas;
+  currentCity: Cities;
   singleEfarmogi = false;
 
   subPerioxesArr: Areas[] = [];
@@ -54,39 +44,39 @@ export class ModalCitiesPage implements OnInit {
 
   }
 
-  transformSubPerioxes(_subPerioxes: Areas[]) {
-    let Areas: Areas[] = _subPerioxes.map(_subPerioxi => {
+  transformSubPerioxes(_areas: Areas[]) {
+    let Areas: Areas[] = _areas.map(_area => {
       let meroiFlag = false;
-      if(_subPerioxi.subareas) {
+      if(_area.subAreas) {
         meroiFlag = true;
       }
-      let subPerioxi:Areas = {
-        id: _subPerioxi.id,
-        name: _subPerioxi.name,
+      let subArea:Areas = {
+        id: _area.id,
+        name: _area.name,
         isChecked: false,
         open: false,
         indeterPerioxes: false,
-        subareas: meroiFlag? this.transformSubMeroi(_subPerioxi.subareas) : null
+        subAreas: meroiFlag? this.transformSubMeroi(_area.subAreas) : null
       }
       
       if(!meroiFlag) {
-        delete subPerioxi['subareas'];
+        delete subArea['subAreas'];
       }
-      return subPerioxi;
+      return subArea;
     })
     return Areas;
   }
 
-  transformSubMeroi(_subMeroi: SubAreas[]) {
-    let SubAreas: SubAreas[] = _subMeroi.map(_subMeros => {
-      let subMeros:SubAreas = {
-        id: _subMeros.id,
-        name: _subMeros.name,
+  transformSubMeroi(_subArea: SubAreas[]) {
+    let subAreas: SubAreas[] = _subArea.map(_subArea => {
+      let subArea:SubAreas = {
+        id: _subArea.id,
+        name: _subArea.name,
         isChecked: false
       };
-      return subMeros;
+      return subArea;
     })
-    return SubAreas;
+    return subAreas;
   }
 
   ionViewWillEnter() {
@@ -123,25 +113,25 @@ export class ModalCitiesPage implements OnInit {
         let index = this.Cities.findIndex(perioxi => perioxi.name === this.map_perioxi);
         if(index > -1) {
           this.Cities[index].open = true;
-          this.currentPerioxi =  this.Cities[index];
+          this.currentCity =  this.Cities[index];
           this.openOptions = true;
-          this.radioValue = this.currentPerioxi.name;
-          if(!this.currentPerioxi.areas) {
+          this.radioValue = this.currentCity.name;
+          if(!this.currentCity.areas) {
             this.singleEfarmogi = true;
           }
 
           if(data) {
             const perioxiData: CitiesData = data.perioxiData;
-            if(perioxiData.perioxi === this.currentPerioxi.name) {
-              if(this.currentPerioxi.areas && perioxiData.Areas) {
-                this.currentPerioxi.areas.map(area => {
+            if(perioxiData.perioxi === this.currentCity.name) {
+              if(this.currentCity.areas && perioxiData.Areas) {
+                this.currentCity.areas.map(area => {
     
                     perioxiData.Areas.forEach(storagesubPerioxi => {
                     if(area.name === storagesubPerioxi.area) {
                       area.isChecked = true;
                     }
-                    if(area.subareas && storagesubPerioxi.SubAreas) {
-                      area.subareas.map(subarea => {
+                    if(area.subAreas && storagesubPerioxi.SubAreas) {
+                      area.subAreas.map(subarea => {
                         storagesubPerioxi.SubAreas.forEach(storageSubMeros => {
                           if(subarea.name === storageSubMeros) {
                             subarea.isChecked = true;
@@ -187,7 +177,7 @@ export class ModalCitiesPage implements OnInit {
     console.log(Areas.classList)
     if(perioxi.Areas && !perioxi.open ) {
       
-      if(perioxi.name !== this.currentPerioxi.name && this.firstTime) {
+      if(perioxi.name !== this.currentCity.name && this.firstTime) {
         this.firstTime = false;
         return false
       }
@@ -252,8 +242,8 @@ export class ModalCitiesPage implements OnInit {
           perioxi.areas.map(subPerioxi => {
             subPerioxi.isChecked = false;
             subPerioxi.open = false;
-            if(subPerioxi.subareas) {
-              subPerioxi.subareas.map(subMeros => subMeros.isChecked = false);
+            if(subPerioxi.subAreas) {
+              subPerioxi.subAreas.map(subMeros => subMeros.isChecked = false);
             }
           });
         }
@@ -267,9 +257,9 @@ export class ModalCitiesPage implements OnInit {
     } else {
       this.singleEfarmogi = false;
     }
-    this.currentPerioxi = this.Cities[index];
+    this.currentCity = this.Cities[index];
     this.checking = false;
-    this.radioValue = this.currentPerioxi.name;
+    this.radioValue = this.currentCity.name;
   }
 
   toggleSubPerioxes(index, subPerioxesIndex) {
@@ -277,19 +267,19 @@ export class ModalCitiesPage implements OnInit {
 
   }
 
-  changeSubPerioxes(subPerioxi) {
+  changeSubPerioxes(subPerioxi: Areas) {
     if(subPerioxi.isChecked) {
-      if(subPerioxi.SubAreas) {
-        subPerioxi.SubAreas.map(subMeros => subMeros.isChecked = true)
+      if(subPerioxi.subAreas) {
+        subPerioxi.subAreas.map(subMeros => subMeros.isChecked = true)
       }
       const index = this.subPerioxesArr.indexOf(subPerioxi);
       if(index === -1) {
         this.subPerioxesArr.push(subPerioxi);
       }
     } else {
-      if(subPerioxi.SubAreas && !subPerioxi.indeterPerioxes) {
+      if(subPerioxi.subAreas && !subPerioxi.indeterPerioxes) {
 
-        subPerioxi.SubAreas.map(subMeros => subMeros.isChecked = false)
+        subPerioxi.subAreas.map(subMeros => subMeros.isChecked = false)
       }
       const index = this.subPerioxesArr.indexOf(subPerioxi);
       if(index > -1) {
@@ -298,8 +288,8 @@ export class ModalCitiesPage implements OnInit {
     }
 
     let selected = 0;
-    if(this.currentPerioxi.areas) {
-      this.currentPerioxi.areas.map(subPerioxi => {
+    if(this.currentCity.areas) {
+      this.currentCity.areas.map(subPerioxi => {
         if(subPerioxi.isChecked) {
           selected++;
         }
@@ -313,7 +303,7 @@ export class ModalCitiesPage implements OnInit {
     }
   }
 
-  changeSubMeroi(subArea, area) {
+  changeSubMeroi(subArea: SubAreas, area: Areas) {
 
     if(subArea.isChecked) {
       const index = this.subMeroiArr.indexOf(subArea);
@@ -327,9 +317,9 @@ export class ModalCitiesPage implements OnInit {
       }
     }
 
-    const allItems = area.SubAreas.length;
+    const allItems = area.subAreas.length;
     let selected = 0;
-    area.SubAreas.map(subMeros => {
+    area.subAreas.map(subMeros => {
       if(subMeros.isChecked) {
         selected++;
       }
@@ -354,17 +344,17 @@ export class ModalCitiesPage implements OnInit {
   checkAll() {
     if(this.checking) {
       this.resetFlag = true;
-      this.currentPerioxi.areas.map(subPerioxi => {
+      this.currentCity.areas.map(subPerioxi => {
         subPerioxi.isChecked = false;
-        if(subPerioxi.subareas) {
-          subPerioxi.subareas.map(subMeros => subMeros.isChecked = false)
+        if(subPerioxi.subAreas) {
+          subPerioxi.subAreas.map(subMeros => subMeros.isChecked = false)
         }
       }); //Epanafora
     } else {
-      this.currentPerioxi.areas.map(subPerioxi => {
+      this.currentCity.areas.map(subPerioxi => {
         subPerioxi.isChecked = true;
-        if(subPerioxi.subareas) {
-          subPerioxi.subareas.map(subMeros => subMeros.isChecked = true)
+        if(subPerioxi.subAreas) {
+          subPerioxi.subAreas.map(subMeros => subMeros.isChecked = true)
         }
       }); // Epilogi olwn
     }
@@ -390,25 +380,25 @@ export class ModalCitiesPage implements OnInit {
     let perioxesData: CitiesData;
     let perioxiData = {};
     let data = {};
-    if(this.currentPerioxi.areas) {
-      let areasChecked = this.currentPerioxi.areas.filter(subPerioxi => subPerioxi.isChecked === true || subPerioxi.indeterPerioxes === true);
-      if(areasChecked.length === this.currentPerioxi.areas.length || areasChecked.length === 0) {
-        perioxiData["perioxi"] = this.currentPerioxi.name;
+    if(this.currentCity.areas) {
+      let areasChecked = this.currentCity.areas.filter(subPerioxi => subPerioxi.isChecked === true || subPerioxi.indeterPerioxes === true);
+      if(areasChecked.length === this.currentCity.areas.length || areasChecked.length === 0) {
+        perioxiData["perioxi"] = this.currentCity.name;
       } else { // Athina: Dytika Proastia, Peiraias
         let areasData = [];
         areasChecked.forEach(area => {
           
-          if(area.subareas) {
-            let subAreasChecked = area.subareas.filter(subArea => subArea.isChecked === true);
-            if(subAreasChecked.length === area.subareas.length) {
-              perioxiData["perioxi"] = this.currentPerioxi.name;
+          if(area.subAreas) {
+            let subAreasChecked = area.subAreas.filter(subArea => subArea.isChecked === true);
+            if(subAreasChecked.length === area.subAreas.length) {
+              perioxiData["perioxi"] = this.currentCity.name;
               areasData.push({
                 area: area.name
               })
               perioxiData["Areas"] = areasData;
             } else { // Ilion, Petroupoli
               let subAreasData: string[] = subAreasChecked.map(subArea => subArea.name);
-              perioxiData["perioxi"] = this.currentPerioxi.name;
+              perioxiData["perioxi"] = this.currentCity.name;
               areasData.push({
                 area: area.name,
                 subAreas: subAreasData
@@ -416,7 +406,7 @@ export class ModalCitiesPage implements OnInit {
               perioxiData["Areas"] = areasData;
             }
           } else {//den exei SubAreas opote pairnei mono to name
-            perioxiData["perioxi"] = this.currentPerioxi.name;
+            perioxiData["perioxi"] = this.currentCity.name;
             areasData.push({
               area: area.name
             })
@@ -427,7 +417,7 @@ export class ModalCitiesPage implements OnInit {
 
       }
     } else { //den exei Areas opote pairnei mono to name
-      perioxiData["perioxi"] = this.currentPerioxi.name;
+      perioxiData["perioxi"] = this.currentCity.name;
     }
 
     if(Object.keys(perioxiData).length === 0) {

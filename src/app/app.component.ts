@@ -148,20 +148,25 @@ export class AppComponent implements OnInit, OnDestroy {
         }
       })
       
-      // this.locationService.getCurrentCoordinates();
-      /***Desktop***/
-      this.locationService.getPerioxi()
-      .subscribe({
-        next: (resp) => { 
-          //  
-          console.log(resp)},
-        error: (resp) => {
-          
-        }
-      });
-      this.storage.set('perioxesList', this.locationService.perioxes.perioxes); //prosorino
-      this.storage.set('map_perioxi', 'Αττικής'); //prosorino
-      /******/
+      if(this.platform.is('desktop')) {
+        /***Desktop***/
+        this.locationService.getPerioxi()
+        .subscribe({
+          next: (resp) => { 
+            //  
+            console.log(resp)},
+          error: (resp) => {
+            
+          }
+        });
+        this.storage.set('perioxesList', this.locationService.perioxes.perioxes); //prosorino
+        this.storage.set('map_perioxi', 'Αττικής'); //prosorino
+        /******/
+      } else {
+        this.locationService.getCurrentCoordinates();
+      }
+      
+
       this.sharedDataService.fetchSharedData();
 
       
