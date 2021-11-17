@@ -3,10 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { ErrorCodes } from 'src/app/shared/models/enums.model';
-import { Reservation } from 'src/app/shared/models/Reservation.model';
-import { StorageService } from 'src/app/shared/services/storage.service';
-import { ConfirmationService } from '../../../../shared/services/confirmation.service';
+import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
 @Component({
   selector: 'app-confirmation',
@@ -15,24 +12,55 @@ import { ConfirmationService } from '../../../../shared/services/confirmation.se
 })
 export class ConfirmationPage implements OnInit {
 
-  reservation: Reservation;
+  reservation;
   isLoading: boolean;
   storeId: string;
+  reservationId: number;
+
   constructor(
     private route: ActivatedRoute, 
     private router: Router, 
-    private storage: StorageService,
     private confirmationService: ConfirmationService,
     private navCtrl: NavController,
     private menuCtrl: MenuController
     ) {
-      this.menuCtrl.enable(false, 'm1');
+    
+   }
+
+   ionViewWillEnter() {
+    this.menuCtrl.enable(false, 'm1');
+   }
+
+  ngOnInit() {
+    const url: string = this.router.url;
     this.route.paramMap.subscribe(paramMap => {
-      if (!paramMap.has("storeId")) {
-        const animations: NavigationOptions = { 
-          animation: leavingAnimation
+
+      if(url.includes('reservations-tab')) {
+        if(!paramMap.has('id')) {
+          const animations: NavigationOptions = { 
+            animation: leavingAnimation
+          }
+          this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
+          return;
         }
-        this.navCtrl.navigateBack("/home/tabs/profile-tab/favourites", animations);
+        this.reservationId = parseInt(paramMap.get('id'));
+      }
+
+      if (!paramMap.has("storeId")) {
+
+        const animations: NavigationOptions = { 
+          animation: leavingAnimation,
+        };
+
+        if(url.includes('profile-tab')) {
+          const from: string = url.includes('favourites') ? 'favourites' : (url.includes('points') ? 'points' : '');
+          this.navCtrl.navigateBack("/home/tabs/profile-tab/" + 'from', animations);
+        } else if(url.includes('reservations-tab')) {
+          this.navCtrl.navigateBack("/home/reservations-tab", animations);
+        } else if (url.includes('stores-tab')) {
+          this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
+        }
+
         return;
       }
       this.storeId = paramMap.get("storeId");
@@ -42,37 +70,21 @@ export class ConfirmationPage implements OnInit {
         const currentNavigation = this.router.getCurrentNavigation();
         this.reservation = currentNavigation.extras.state.reservation;
         this.confirmationService.sendReservation(this.reservation).subscribe(success => {
-
-            
-            let ok = success;
             this.isLoading = false;
             const options: NavigationOptions = {
               animation: enter_leavingAnimation,
             }
-            const url = this.router.url.replace('confirmation', 'final')
+            const url = this.router.url.replace('confirmation', 'final');
             this.navCtrl.navigateRoot(url, options);
         },
         error => {
-          // if(error === ErrorCodes.UNAUTHORIZED_USER) {
-          //   this.storage.set('redirection', {
-          //     page: 'store-step3',
-          //     url: {
-          //       reservation: this.router.url.replace('confirmation', 'store-step3')
-          //     }
-          //   });
-          //   const options: NavigationOptions = {
-          //     replaceUrl: true,
-          //     animation: enter_leavingAnimation,
-          //   }
-          //   this.navCtrl.navigateForward('/auth', options);
-          // }
         })
       } else {
-        this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'));
+        const options: NavigationOptions = {
+          animation: leavingAnimation,
+        }
+        this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'), options);
       }
     });
-   }
-
-  ngOnInit() {
   }
 }

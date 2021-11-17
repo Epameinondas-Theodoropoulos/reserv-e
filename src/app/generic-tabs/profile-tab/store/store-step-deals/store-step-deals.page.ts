@@ -448,7 +448,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         animation: enter_leavingAnimation,
         queryParamsHandling: 'preserve'
        }
-      // this.navCtrl.navigateForward(['/', 'home', 'tabs', 'profile-tab', this.fromPage, 'store', this.storeId, 'store-step3'], animations);
+       
       const url = this.router.url.replace('store-step-deals', 'store-step3')
       this.navCtrl.navigateForward(url, animations);
     })

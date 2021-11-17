@@ -138,7 +138,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
       
       this.connectionService.connectivityObs.subscribe(connectivity => {
-        
         this.connectivity = connectivity;
         if(!connectivity) {
           this.errorService.presentFailedAlert('Οουπς','Χάθηκε η σύνδεση με το Διαδύκτιο');
@@ -146,7 +145,7 @@ export class AppComponent implements OnInit, OnDestroy {
           this.locationService.getCurrentCoordinates();
           this.sharedDataService.fetchSharedData();
         }
-      })
+      });
       
       if(this.platform.is('desktop')) {
         /***Desktop***/

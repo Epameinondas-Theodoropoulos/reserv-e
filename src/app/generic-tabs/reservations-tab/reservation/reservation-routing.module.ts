@@ -26,13 +26,13 @@ const routes: Routes = [
   },
   {
     path: 'editStore/:storeId/store-step3',
-    loadChildren: () => import('./store-step3/store-step3.module').then( m => m.StoreStep3PageModule),
+    loadChildren: () => import('../../../shared/pages/store-step3/store-step3.module').then( m => m.StoreStep3PageModule),
     canActivate: [StoreStep3Guard],
     // runGuardsAndResolvers: 'always'
   },
   {
     path: 'editStore/:storeId/confirmation',
-    loadChildren: () => import('./confirmation/confirmation.module').then( m => m.ConfirmationPageModule),
+    loadChildren: () => import('../../../shared/pages/confirmation/confirmation.module').then( m => m.ConfirmationPageModule),
     // canActivate: [ConfirmationGuard],
   },
   {

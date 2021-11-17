@@ -4,18 +4,18 @@ import { IonContent, IonToolbar, LoadingController, MenuController, ModalControl
 import { catchError, switchMap, take } from 'rxjs/operators';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
+import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Reservation } from '../models/Reservation.model';
-import { ReservationDetails } from '../models/ReservationDetails.model';
-import { Details } from '../models/Details.model';
+import { Reservation } from '../../models/Reservation.model';
+import { ReservationDetails } from '../../models/ReservationDetails.model';
+import { Details } from '../../models/Details.model';
 import { IonIntlTelInputValidators } from 'ion-intl-tel-input';
 import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos/logariasmos.service';
-import { ConfirmPhoneModalPage } from '../pages/confirm-phone-modal/confirm-phone-modal.page';
-import { DetailsModalPage } from '../pages/details/details-modal.page';
-import { StoreStep3Service } from '../services/store-step3.service';
+import { ConfirmPhoneModalPage } from '../../pages/confirm-phone-modal/confirm-phone-modal.page';
+import { DetailsModalPage } from '../../pages/details/details-modal.page';
+import { StoreStep3Service } from '../../services/store-step3.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 
@@ -249,55 +249,57 @@ export class StoreStep3PagePresenter {
     }
     
 
-    completeReservation(from: string, reservationForm: FormGroup, router: Router, navCtrl: NavController, reservationId: number) {
+    completeReservation(from: string, reservationForm: FormGroup, router: Router, navCtrl: NavController, reservationId: number, route: ActivatedRoute) {
 
-        if(!reservationForm.valid) {
-          return;
-        }
-
-        let formValue = reservationForm.value;
-        const reservation: Reservation = {
-          fullname: formValue.fullname,
-          phone: formValue.phone,
-          couponcode: formValue.couponcode,
-          pointsburned: parseInt(formValue.pointsburned),
-          discount: formValue.discount,
-          companyId: parseInt(formValue.companyId),
-          wishDate: formValue.wishdate,
-          quantity: parseInt(formValue.quantity),
-          price: parseInt(formValue.price),
-          people: parseInt(formValue.people),
-          comment: formValue.comment,
-          dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
-          id: reservationId
-        }
-        
-        let animations: NavigationOptions;
-
-        if(from === 'profile-tab') {
-            animations = {
-                animation: enter_leavingAnimation,
-                queryParamsHandling: 'merge',
-                queryParams: {
-                  fromTab: null,
-                  fromPage: null
-                },
-                state: {
-                  reservation
-                }
-              } 
-        } else {
-            animations = {
-                animation: enter_leavingAnimation,
-                state: {
-                  reservation
-                }
-              }
-        }
-        
-        const url = router.url.replace('store-step3', 'confirmation')
-        navCtrl.navigateForward(url, animations).then(() => {
-          reservationForm.reset();
-        });
+      if(!reservationForm.valid) {
+        return;
       }
+
+      let formValue = reservationForm.value;
+      const reservation: Reservation = {
+        fullname: formValue.fullname,
+        phone: formValue.phone,
+        couponcode: formValue.couponcode,
+        pointsburned: parseInt(formValue.pointsburned),
+        discount: formValue.discount,
+        companyId: parseInt(formValue.companyId),
+        wishDate: formValue.wishdate,
+        quantity: parseInt(formValue.quantity),
+        price: parseInt(formValue.price),
+        people: parseInt(formValue.people),
+        comment: formValue.comment,
+        dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
+        id: reservationId
+      }
+      
+      let animations: NavigationOptions;
+
+      if(from === 'profile-tab') {
+          animations = {
+            relativeTo: route,
+              animation: enteringAnimation,
+              // deixnei ta params giati apo katw to vazw san string
+              // queryParamsHandling: 'merge',
+              // queryParams: {
+              //   fromPage: null,
+              //   fromTab: null
+              // },
+              state: {
+                reservation
+              }
+            } 
+      } else {
+        animations = {
+            animation: enter_leavingAnimation,
+            state: {
+              reservation
+            }
+          }
+      }
+      
+      const url = router.url.replace('store-step3', 'confirmation')
+      navCtrl.navigateForward(url, animations).then(() => {
+        reservationForm.reset();
+      });
+    }
 }

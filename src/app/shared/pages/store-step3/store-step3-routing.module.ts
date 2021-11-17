@@ -7,11 +7,7 @@ const routes: Routes = [
   {
     path: '',
     component: StoreStep3Page
-  },
-  // {
-  //   path: 'details',
-  //   loadChildren: () => import('../../../../shared/pages/details/details.module').then( m => m.DetailsPageModule)
-  // }
+  }
 ];
 
 @NgModule({

@@ -1,25 +1,28 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
 import { LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos/logariasmos.service';
 import { leavingAnimation } from 'src/app/shared/animation';
-import { StoreStep3PagePresenter } from 'src/app/shared/presenters/store-step3.presenter';
+import { StoreStep3PagePresenter } from './store-step3.presenter';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { StoreStep3Service } from 'src/app/shared/services/store-step3.service';
+import { StoreStep3Service } from '../../../shared/services/store-step3.service';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos/logariasmos.service';
+
 @Component({
   selector: 'app-store-step3',
   templateUrl: './store-step3.page.html',
   styleUrls: ['./store-step3.page.scss'],
 })
-export class StoreStep3Page implements OnInit {
-  
+export class StoreStep3Page implements OnInit, OnDestroy {
+
   storeId: string;
-  reservationForm: FormGroup;
+  reservationForm: FormGroup
+  fromPage: string;
   reservationId: number;
+  url: string;
 
   get isLoading() {
     return this.presenter.isLoading;
@@ -52,6 +55,7 @@ export class StoreStep3Page implements OnInit {
   get phoneValidation() {
     return this.presenter.phoneValidation;
   }
+
   get fullname () {
     return this.reservationForm.get('fullname');
   }
@@ -73,7 +77,7 @@ export class StoreStep3Page implements OnInit {
     private modalCtrl: ModalController,
     private storeStep3Service: StoreStep3Service,
     private loadingCtrl: LoadingController,
-    private menuCtrl: MenuController,
+    private menuCtrl: MenuController, 
     private logariasmosService: LogariasmosService,
     private presenter: StoreStep3PagePresenter,
     private geolocation: Geolocation,
@@ -82,42 +86,62 @@ export class StoreStep3Page implements OnInit {
   }
 
   ngOnInit() {
+    
+    this.route.queryParams.subscribe(queryParams => {
+      this.fromPage = queryParams.fromPage;
+    });
+
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-        if(!paramMap.has('id')) {
-          const animations: NavigationOptions = { 
-            animation: leavingAnimation,
+        this.url = this.router.url;
+        if(this.url.includes('reservations-tab')) {
+          if(!paramMap.has('id')) {
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+            }
+            this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
+            return;
           }
-          this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
-          return;
         }
 
         if (!paramMap.has("storeId")) {
-          const animations: NavigationOptions = { 
-            animation: leavingAnimation,
+
+          if(this.url.includes('profile-tab')) {
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+            }
+            this.navCtrl.navigateBack("/home/tabs/profile-tab", animations);
+          } else if(this.url.includes('reservations-tab')) {
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation
+            }
+            this.navCtrl.navigateBack("/home/reservations-tab", animations);
+          } else if (this.url.includes('stores-tab')) {
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation
+            }
+            this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
           }
-          this.navCtrl.navigateBack("/home/reservations-tab", animations);
+
           return;
         }
-
-        this.reservationId = Number(paramMap.get("id"));
         this.storeId = paramMap.get("storeId");
+        if(this.url.includes('reservations-tab')) {
+          this.reservationId = Number(paramMap.get("id"));
+        }
         this.presenter.init(this.menuCtrl);
       }
     });
-
-    
   }
 
   ionViewWillEnter() {
-    
     this.reservationForm = this.presenter.initForm(this.fb);
     this.presenter.initInformationsStep3(this.storage, this.router, this.navCtrl, this.loadingCtrl, this.storeStep3Service, this.reservationForm);
   }
 
   back() {
     this.presenter.back(this.storage, this.router, this.navCtrl);
-    
   }
 
   toggleDetailsReservation(title: string) {
@@ -129,11 +153,20 @@ export class StoreStep3Page implements OnInit {
   }
 
   completeReservation() {
-    this.presenter.completeReservation('reservations-tab', this.reservationForm, this.router, this.navCtrl, this.reservationId);
+    if (this.url.includes('profile-tab')) {
+      this.presenter.completeReservation('profile-tab', this.reservationForm, this.router, this.navCtrl, 0, this.route);
+    } else if (this.url.includes('reservations-tab')) {
+      this.presenter.completeReservation('reservations-tab', this.reservationForm, this.router, this.navCtrl, this.reservationId, this.route);
+    } else if (this.url.includes('stores-tab')) {
+      this.presenter.completeReservation('stores-tab', this.reservationForm, this.router, this.navCtrl, 0, this.route);
+    }
   }
 
   navigateToStore() {
     this.presenter.navigateToStore(this.geolocation, this.launchNavigator);
+  }
+
+  ngOnDestroy() {
   }
 
 }
