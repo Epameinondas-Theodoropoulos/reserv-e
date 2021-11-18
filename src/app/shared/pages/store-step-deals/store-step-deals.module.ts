@@ -8,11 +8,11 @@ import { StoreStepDealsPageRoutingModule } from './store-step-deals-routing.modu
 
 import { StoreStepDealsPage } from './store-step-deals.page';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { StoreStepDealsService } from '../../../../shared/services/store-step-deals.service';
 
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
-import { SharedModule } from 'src/app/shared/shared.module';
+import { StoreStepDealsService } from 'src/app/shared/services/store-step-deals.service';
+import { StoreStepDealsPresenter } from './store-step-deals.presenter';
 
 
 @NgModule({
@@ -22,10 +22,9 @@ import { SharedModule } from 'src/app/shared/shared.module';
     IonicModule,
     StoreStepDealsPageRoutingModule,
     FontAwesomeModule,
-    // SharedModule,
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
   ],
   declarations: [StoreStepDealsPage],
-  providers: [StoreStepDealsService]
+  providers: [StoreStepDealsService, StoreStepDealsPresenter]
 })
 export class StoreStepDealsPageModule {}

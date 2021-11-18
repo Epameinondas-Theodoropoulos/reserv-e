@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Injectable, OnDestroy, OnInit } from '@angular/core';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { LoadingController, MenuController, NavController, PickerController } from '@ionic/angular';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
@@ -30,15 +30,13 @@ import { Deals } from 'src/app/shared/models/deals.model';
 import { DealInfo } from 'src/app/shared/models/DealInfo.model';
 import { StoreStepDealsService } from 'src/app/shared/services/store-step-deals.service';
 import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
+import { DealModal } from '../../models/DealModal.model';
+import { Hours, Minutes } from '../../models/Times.model';
 
-@Component({
-  selector: 'app-store-step-deals',
-  templateUrl: './store-step-deals.page.html',
-  styleUrls: ['./store-step-deals.page.scss'],
-})
-export class StoreStepDealsPage implements OnInit, OnDestroy {
+@Injectable()
+export class StoreStepDealsPresenter {
 
-  isLoading: boolean;
+  isLoading: boolean = true;
   peopleNum: number;
   bottlesNum: number;
   storeType: StoreTypeIdEnum;
@@ -51,20 +49,19 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   availability: boolean;
   viewStart: Date;
   viewEnd: Date;
-  dealModal;
+  dealModal: DealModal;
   dealInfo: DealInfo;
   dealQuantity: number;
   refresh: Subject<any> = new Subject();
   activeDayIsOpen: boolean = true;
   view: CalendarView = CalendarView.Day;
-  // excludeDays: number[] = [];
   inputedDays: number[] = [];
-  currentSelectedHours: any = {
+  currentSelectedHours: Hours = {
     Hours: {
       value: null
     }
   };
-  currentSelectedMinutes: any = {
+  currentSelectedMinutes: Minutes = {
     Minutes: {
       value: null
     }
@@ -84,69 +81,103 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   currentReservedDay: Date;
   reservationId: number;
   reservationDealId: number;
+  url: string;
+  fromPage: string;
 
   constructor(
     private navCtrl: NavController,
     private storage: StorageService,
     private menuCtrl: MenuController,
     private loadingCtrl: LoadingController,
-    private route: ActivatedRoute,
     private storesService: StoresService,
-    private storeTabService: StoreTabService,
     private storeStepDealsService: StoreStepDealsService,
     private router: Router,
-    private pickerController: PickerController,
+    private pickerController: PickerController
   ) { }
 
-  ngOnInit() {
-
-    this.isLoading = true;
+  init(route: ActivatedRoute) {
     this.rakadikaTime = null;
     this.reservationDay = null;
     this.days = this.storesService.days;
     this.firstModal = true;
-
     this.dealQuantity = 1;
+    this.url = this.router.url;
 
-    this.route.paramMap.subscribe({
+    if(this.url.includes('profile-tab')) {
+      route.queryParams.subscribe(queryParams => {
+        this.fromPage = queryParams.fromPage;
+      });
+    }
+
+    this.subs.push(route.paramMap.subscribe({
       next: (paramMap) => {
-        if(!paramMap.has('id')) {
-          const animations: NavigationOptions = {
-            animation: leavingAnimation,
-           };
-          this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
-          return;
+
+        if(this.url.includes('reservations-tab')) {
+          if(!paramMap.has('id')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+             };
+            this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
+            return;
+          }
+          this.reservationId = Number(paramMap.get("id"));
         }
+
 
         if (!paramMap.has("storeId")) {
-          const animations: NavigationOptions = {
-            animation: leavingAnimation,
-           };
-          this.navCtrl.navigateBack("/home/tabs/reservations-tab/reservation/" + paramMap.get('id'), animations);
+          
+           if(this.url.includes('stores-tab')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+             };
+             this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
+           } else if(this.url.includes('reservations-tab')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+             };
+            this.navCtrl.navigateBack("/home/tabs/reservations-tab/reservation/" + paramMap.get('id'), animations);
+           } else if(this.url.includes('profile-tab')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+             };
+             this.navCtrl.navigateBack("/home/tabs/profile-tab/" + this.fromPage, animations);
+           }
           return;
         }
-
-        this.reservationId = Number(paramMap.get("id"));
+        
         this.storeId = Number(paramMap.get("storeId"));
+    }}));
 
-
-      }});
-
-
+    
     this.subs.push(this.storeStepDealsService.storeDealsSchedule.subscribe(storeDealsSchedule => {
       this.storeWithTimesSchedule = storeDealsSchedule.storeWithTimesSchedule;
       
       if(!this.storeWithTimesSchedule) {
-        const animations: NavigationOptions = {
-          animation: leavingAnimation,
-         };
-        this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId, animations);
+        if(this.url.includes('stores-tab')) {
+          const animations: NavigationOptions = {
+            animation: leavingAnimation,
+            queryParamsHandling: 'preserve'
+           };
+           this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId, animations);
+         } else if(this.url.includes('reservations-tab')) {
+          const animations: NavigationOptions = {
+            animation: leavingAnimation,
+           };
+           this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId, animations);
+         } else if(this.url.includes('profile-tab')) {
+          const animations: NavigationOptions = {
+            animation: leavingAnimation,
+            queryParamsHandling: 'preserve'
+           };
+           this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage + '/store/'+ this.storeId, animations);
+         }
         this.loadingCtrl.dismiss();
         return;
       }
 
       let deal: Deals;
-      //
       if(this.firstModal) {
         deal = this.storeWithTimesSchedule.deals.find(deal => deal.id === this.dealModal.dealId);
         const fromIndex = this.storeWithTimesSchedule.deals.findIndex(deal => deal.id === this.dealModal.dealId)
@@ -159,8 +190,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         deal = this.storeWithTimesSchedule.deals.find(deal => deal.id === this.dealModal.dealId);
       }
       
-
-      
       this.dealInfo = {
         id: deal.id,
         description: deal.description,
@@ -169,7 +198,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         eventName: this.storeWithTimesSchedule.eventName,
         hasEvent: this.storeWithTimesSchedule.hasEvent,
         findDay: this.dealModal.findDay,
-        storeName: this.dealModal.storeName,
+        storeName: this.dealModal.name,
         address: this.dealModal.address,
         date: this.firstModal ? this.dealModal.date : this.dealInfo.date,
         quantity: deal.quantity //allagi , to thelw gia na kanw tis praxeis
@@ -213,19 +242,16 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       if(this.storeType === StoreTypeIdEnum.rakadika) {
         this.availiableTimes = true;
       }
-      this.checkAvailability('change-deal')
+      this.checkAvailability();
       this.isLoading = false;
       this.loadingCtrl.dismiss();
        
     }));
-    
   }
 
-  ionViewWillEnter()
-  {
-
+  willEnter() {
+    this.isLoading = true;
     this.peopleNum = 2;
-   
     this.rakadikaTime = null;
     this.reservationDay = null;
     this.menuCtrl.enable(false, 'm1');
@@ -237,71 +263,73 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     .then(loadingel => {
       loadingel.present();
 
-      this.storage.get('reservationInfo').then(reservationInfo => {
-        this.reservationDealId = reservationInfo.reservationDealId;
-        if(this.reservationDealId) {
-          this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
-          this.peopleNum = reservationInfo.currentReservedPeople;
-          this.bottlesNum = reservationInfo.currentReservedBottles;
-        }
-        // this.reservationId = reservationInfo.reservationId;
-
-        
-
-      });
-
-
+      if(this.url.includes('reservations-tab')) {
+        this.storage.get('reservationInfo').then(reservationInfo => {
+          this.reservationDealId = reservationInfo.reservationDealId;
+          if(this.reservationDealId) {
+            this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
+            this.peopleNum = reservationInfo.currentReservedPeople;
+            this.bottlesNum = reservationInfo.currentReservedBottles;
+          }
+        });
+      }
+      
       this.storage.get('dealModal').then(dealModal => {
         if(!dealModal) {
-          const animations: NavigationOptions = {
-            animation: leavingAnimation,
-           };
-           
-          this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId, animations);
+          if(this.url.includes('stores-tab')) {
+            
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+             };
+             this.navCtrl.navigateBack('/home/tabs/stores-tab/store/'+ this.storeId + '/store-step2', animations);
+           } else if(this.url.includes('reservations-tab')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+             };
+             this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/'+ this.reservationId, animations);
+           } else if(this.url.includes('profile-tab')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+             };
+             this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage +'/store/'+ this.storeId + '/store-step2', animations);
+           }
           this.loadingCtrl.dismiss();
           return;
-          
         }
+
         this.dealModal = {
           dealId: dealModal.dealId,
           findDay: dealModal.findDay,
-          storeName: dealModal.name,
+          name: dealModal.name,
           address: dealModal.address,
           date: new Date(dealModal.date),
+          storeType: dealModal.storeType
         };
 
         this.storeType = dealModal.storeType;
-        
         this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealModal.findDay.id).subscribe(resp => {
-          //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
-          
+          //fetch weekly schedule for this store for this day
         }));
-        // this.deal.date.setHours(23, 30);
-
-        
       });
     });
-   
   }
 
-  selectDeal(deals: Deals) {
-    
+  selectDeal(deals: Deals): void {
     this.dealInfo.id = deals.id;
     this.dealInfo.description = deals.description;
     this.dealInfo.price = deals.price;
     this.dealInfo.maxPeople = deals.maxPeople;
     this.dealInfo.quantity = deals.quantity;
-
     this.selectedDeal = true;
   }
 
-  restoreSelectDeal() {
+  restoreSelectDeal(): void {
     this.selectedDeal = false;
   }
 
-
-  //allagi pou otan ta meiwnei na meionwnto kai ta mpoukalia
-  minusClick(minusName: string) {
+  minusClick(minusName: string): void {
     if(minusName === Counters.MinusPeople) {
       if(this.peopleNum > 0) {
         // if the scedule has been identified then the minimum people is 1
@@ -310,30 +338,21 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         } else {
           this.peopleNum--;
         }
-
-        this.checkAvailability('minus');
-        
+        this.checkAvailability();
       }
     }
   }
 
-  plusClick(plusName: string) {
-
+  plusClick(plusName: string): void {
     if(plusName === Counters.PlusPeople) {
-
-      
       if(this.peopleNum < (this.dealQuantity*this.dealInfo.maxPeople)) {
         this.peopleNum++;
-        this.checkAvailability('plus');
+        this.checkAvailability();
       }
-
     }
-
   }
 
-
-
-  checkAvailability(from: string) {
+  checkAvailability(): void {
     let reservationDate: Date = (new Date(this.dealInfo.date));
     this.subs.push(this.storeStepDealsService.fetchPeopleAvailability(this.storeId, reservationDate, this.peopleNum, this.storeType).subscribe(availability => {
       
@@ -361,8 +380,6 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
             }
           });
         }
-  
-        
         // ---- Mporei na ginei kai sto back end auto ---- //
   
         // if the store has available times
@@ -388,7 +405,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
             Minutes: {
               value: this.storeWithTimesSchedule.dayTimes[0].minutes
             }
-          }
+          };
         }
         
       } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
@@ -398,28 +415,150 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
         }
       }
     }));
-
   }
 
-  // closeOpenMonthViewDay() {
-  //   
-  //   console.log(this.dealInfo.date)
-  //   this.activeDayIsOpen = false;
+  async showPicker(): Promise<void> {
+    if(!this.disablePreviousDate() && !this.disableNextDate()) {
+      let options: PickerOptions = {
+        buttons: [
+          {
+            text: "Ακύρωση",
+            role: 'cancel',
+            handler: (resp) => {
+              
+              // this.rakadikaTime = null;
+            }
+          },
+          {
+            text:'ΟΚ',
+            handler:(time:any) => {
+              if(time.Hours?.value && time.Minutes?.value) {
+                this.rakadikaTime = {
+                  hours: time.Hours.value,
+                  minutes: time.Minutes.value,
+                  discounts: null
+                }
+              }
+              console.log(this.rakadikaTime);
+            }
+          }
+        ],
+        columns:this.getPickerColumns()
+      };
+    
+      let picker: HTMLIonPickerElement = await this.pickerController.create(options);
+      picker.addEventListener('ionPickerColChange', async (event: any) => {
+        console.log(event)
+        const data = event.detail;
+        const colSelectedIndex = data.selectedIndex;
+        const colOptions = data.options;
+    
+        //take the value for the column with name: data.name
+        const changeData: any = {};
+        changeData[data.name] = {
+          value: colOptions[colSelectedIndex].value
+        };
+        console.log(changeData);
+        if(data.name === 'Hours') {
+          this.currentSelectedHours[data.name] = changeData[data.name];
+          console.log(this.currentSelectedHours);
+        } else if (data.name === 'Minutes') {
+          this.currentSelectedMinutes[data.name] = changeData[data.name];
+          console.log(this.currentSelectedMinutes);
+        }
+    
+        if(data.name !== 'Sorry') {
+          const columns = this.getPickerColumns();
+          picker.columns = columns;
+        }
+      })
+      picker.present();
+    }
+  }
 
-  //   this.loadingCtrl
-  //   .create({ keyboardClose: true })
-  //   .then(loadingel => {
-  //     loadingel.present();
-  //     this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealInfo.date.getDay()).subscribe(resp => {
-  //       //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
-  //     }))
-  //   })
-  // }
+  disablePreviousDate(): boolean {
+    const currentDate: Date = new Date(Date.now());
+    const endDate: Date = new Date(this.dealInfo.date);
+    const check: boolean = currentDate.getTime() > endDate.getTime();
+
+    return check;
+  }
+
+  disableNextDate(): boolean {
+    const check: boolean = this.viewEnd.getTime() <= this.dealInfo.date.getTime();
+    return check;
+  } 
+
+  getPickerColumns(): PickerColumn[] {
+    const pickerColumns: PickerColumn[] = [];
+    let hours: PickerColumnOption[] = this.getHours();
+    let minutes: PickerColumnOption[] = this.getMinutes(hours);
+  
+    let selectedHoursIndex = 0;
+    let selectedMinutesIndex = 0;
+  
+    selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
+    selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
+  
+    let filteredHours = this.storeWithTimesSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+
+    //find the index to the minute value that do not appera in minutes array
+    let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
+    if(index > 0) {
+      minutes[index].disabled = true;
+    }
+  
+    if(hours.length > 0 && minutes.length > 0) {
+      pickerColumns.push({
+        name: 'Hours',
+        options: hours, // the array of values for the hours
+        selectedIndex: selectedHoursIndex // the index to choose
+      })
+    
+      pickerColumns.push({
+        name: 'Minutes',
+        options: minutes,
+        selectedIndex: selectedMinutesIndex
+      })
+    } else {
+      pickerColumns.push({
+        name: 'Sorry',
+        options: [{text:'Δεν υπάρχουν διαθέσιμες ώρες', value: null}],
+        selectedIndex: 0
+      })
+    }
+    return pickerColumns;
+  }
+
+  getHours(): PickerColumnOption[] {
+    let options: PickerColumnOption[] = [];
+    let allowedHours = this.storeWithTimesSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+    allowedHours.sort((a, b) =>  Number(a) - Number(b));
+    allowedHours
+    .forEach(element => {
+      options.push({
+        text: element,
+        value: element
+      })
+    });
+  
+    return options;
+  }
+
+  getMinutes(hours: PickerColumnOption[]): PickerColumnOption[] {
+    let options: PickerColumnOption[] = [];
+    if(hours.length > 0) {
+      this.minutes.forEach(element => {
+        options.push({
+          text: element,
+          value: element
+        })
+      });
+    }
+    return options;
+  }
 
   continueStep3() {
-
-
-    
     let preReservationDetails: ReservationDetails ;
 
     if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
@@ -458,191 +597,57 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
       };
     }
 
-    
-
-
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
-      let animations: NavigationOptions = {
-        animation: enter_leavingAnimation
-      }
-      const url = this.router.url.replace('store-step-deals', 'store-step3')
-      
-      this.navCtrl.navigateForward(url, animations);
-    })
-    
-  }
-
-
-
-  disablePreviousDate() {
-      const currentDate = new Date(Date.now());
-      const endDate = new Date(this.dealInfo.date);
-
-      const check = currentDate.getTime() > endDate.getTime();
-      return check;
-  }
-
-  disableNextDate() {
-    const check = this.viewEnd.getTime() <= this.dealInfo.date.getTime();
-    return check;
-  }
-
-  async showPicker() {
-
-    if(!this.disablePreviousDate() && !this.disableNextDate()) {
-      let options: PickerOptions = {
-        buttons: [
-          {
-            text: "Ακύρωση",
-            role: 'cancel',
-            handler: (resp) => {
-              
-              // this.rakadikaTime = null;
-            }
-          },
-          {
-            text:'ΟΚ',
-            handler:(time:any) => {
-              if(time.Hours?.value && time.Minutes?.value) {
-                this.rakadikaTime = {
-                  hours: time.Hours.value,
-                  minutes: time.Minutes.value,
-                  discounts: null
-                }
-              }
-              console.log(this.rakadikaTime);
-            }
-          }
-        ],
-        columns:this.getPickerColumns(true)
-      };
-    
-      let picker: HTMLIonPickerElement = await this.pickerController.create(options);
-      picker.addEventListener('ionPickerColChange', async (event: any) => {
-        console.log(event)
-        const data = event.detail;
-        const colSelectedIndex = data.selectedIndex;
-        const colOptions = data.options;
-    
-        //take the value for the column with name: data.name
-        const changeData: any = {};
-        changeData[data.name] = {
-          value: colOptions[colSelectedIndex].value
+      let animations: NavigationOptions;
+      if(this.url.includes('profile-tab') || this.url.includes('stores-tab')) {
+        animations = {
+          animation: enter_leavingAnimation,
+          queryParamsHandling: 'preserve'
+         };
+      } else {
+        animations = {
+          animation: enter_leavingAnimation
         };
-        console.log(changeData);
-        if(data.name === 'Hours') {
-          this.currentSelectedHours[data.name] = changeData[data.name];
-          console.log(this.currentSelectedHours);
-        } else if (data.name === 'Minutes') {
-          this.currentSelectedMinutes[data.name] = changeData[data.name];
-          console.log(this.currentSelectedMinutes);
-        }
-    
-    
-        if(data.name !== 'Sorry') {
-          const columns = this.getPickerColumns(false);
-          picker.columns = columns;
-        }
-      })
-      picker.present();
-    }
+      }
 
-  
-  }
-  
-  getPickerColumns(begin: boolean) {
-    const pickerColumns: PickerColumn[] = [];
-    let hours: PickerColumnOption[] = this.getHours();
-    let minutes: PickerColumnOption[] = this.getMinutes(hours);
-  
-    let selectedHoursIndex = 0;
-    let selectedMinutesIndex = 0;
-  
-    selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
-    selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
-  
-    let filteredHours = this.storeWithTimesSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
-    // minutes = minutes.filter(min => filteredHours.some(filtered => min.value === filtered.minutes));
-    //find the index to the minute value that do not appera in minutes array
-    let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
-    if(index > 0) {
-      minutes[index].disabled = true;
-    }
-  
-    if(hours.length > 0 && minutes.length > 0) {
-      pickerColumns.push({
-        name: 'Hours',
-        options: hours, // the array of values for the hours
-        selectedIndex: selectedHoursIndex // the index to choose
-      })
-    
-      pickerColumns.push({
-        name: 'Minutes',
-        options: minutes,
-        selectedIndex: selectedMinutesIndex
-      })
-    } else {
-      pickerColumns.push({
-        name: 'Sorry',
-        options: [{text:'Δεν υπάρχουν διαθέσιμες ώρες', value: null}],
-        selectedIndex: 0
-      })
-    }
-
-  
-    return pickerColumns;
-  }
-  
-  
-  getHours() {
-    let options: PickerColumnOption[] = [];
-    let allowedHours = this.storeWithTimesSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
-    allowedHours
-    .forEach(element => {
-      options.push({
-        text: element,
-        value: element
-      })
+      const url = this.router.url.replace('store-step-deals', 'store-step3');
+      this.navCtrl.navigateForward(url, animations);
     });
-  
-    return options;
-  }
-  
-  getMinutes(hours: PickerColumnOption[]) {
-    let options: PickerColumnOption[] = [];
-    if(hours.length > 0) {
-      this.minutes.forEach(element => {
-        options.push({
-          text: element,
-          value: element
-        })
-      });
-    }
-
-    return options;
   }
 
   back() {
+    this.storage.remove('dealModal');
     const animations: NavigationOptions = {
       animation: leavingAnimation,
-      queryParamsHandling: 'preserve'
      };
-    this.storage.remove('dealModal');
-    // this.storage.remove('reservationInfo');
-    if(this.reservationDealId) {
-
-    } else {
-      
-    }
-    this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab', 'reservation', this.reservationId, 'editStore', this.storeId, 'store-step2'], animations);
+    const url = this.router.url.replace('store-step-deals', 'store-step2');
+    this.navCtrl.navigateBack(url, animations);
   }
 
-  ngOnDestroy() {
-    
+  onDestroy() {
     this.subs.forEach(sub => sub.unsubscribe());
   }
-  
-/**
+    
+}
+
+
+  // closeOpenMonthViewDay() {
+  //   
+  //   console.log(this.dealInfo.date)
+  //   this.activeDayIsOpen = false;
+
+  //   this.loadingCtrl
+  //   .create({ keyboardClose: true })
+  //   .then(loadingel => {
+  //     loadingel.present();
+  //     this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealInfo.date.getDay()).subscribe(resp => {
+  //       //kane fetch to weekly schedule gia ayto to magazi se aythn thn imera
+  //     }))
+  //   })
+  // }
+
+
+  /**
  * Not for now. For future development
  *   
  plusQuantity() {
@@ -659,6 +664,3 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.bottlesNum = this.dealInfo.quantity*this.dealQuantity;
   }
  */
-
-
-}

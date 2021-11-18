@@ -55,6 +55,7 @@ import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 import * as _ from 'lodash';
 import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
 import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
+import { DealModal } from 'src/app/shared/models/DealModal.model';
 
 const colors: any = {
   red: {
@@ -949,7 +950,7 @@ getDiscounts() {
         modalEl.present();
         modalEl.onWillDismiss().then(data => {
           if(data.data.open) {
-            const deal = {
+            const deal: DealModal = {
               dealId: data.data.deal.id,
               findDay: findDay,
               name: this.store.name,

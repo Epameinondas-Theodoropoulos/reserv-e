@@ -55,6 +55,7 @@ import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 import * as _ from 'lodash';
+import { DealModal } from 'src/app/shared/models/DealModal.model';
 
 const colors: any = {
   red: {
@@ -435,7 +436,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   getHours() {
     let options: PickerColumnOption[] = [];
     let allowedHours = this.storeSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
-    // this.hours
     allowedHours
     .forEach(element => {
       options.push({
@@ -923,7 +923,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
         modalEl.present();
         modalEl.onWillDismiss().then(data => {
           if(data.data.open) {
-            const deal = {
+            const deal: DealModal = {
               dealId: data.data.deal.id,
               findDay: findDay,
               name: this.store.name,
@@ -934,7 +934,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
             this.storage.set('dealModal', deal).then(resp => {
               const animations: NavigationOptions = {
                 animation: enter_leavingAnimation,
-                relativeTo: this.route
+                relativeTo: this.route,
+                queryParamsHandling: 'preserve',
                };
               this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step-deals'], animations);
             });

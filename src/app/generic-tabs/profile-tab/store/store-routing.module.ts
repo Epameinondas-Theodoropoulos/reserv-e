@@ -18,7 +18,7 @@ const routes: Routes = [
   },
   {
     path: 'store-step-deals',
-    loadChildren: () => import('./store-step-deals/store-step-deals.module').then( m => m.StoreStepDealsPageModule),
+    loadChildren: () => import('../../../shared/pages/store-step-deals/store-step-deals.module').then( m => m.StoreStepDealsPageModule),
     canActivate: [StoreStepDealsGuard]
   },
   {

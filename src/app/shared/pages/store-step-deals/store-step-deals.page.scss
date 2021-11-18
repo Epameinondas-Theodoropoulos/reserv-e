@@ -3,6 +3,12 @@ ion-list {
     padding-right: 14px;
 }
 
+.item-padding {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+}
+
 .list-items {
     margin-top: 1.3vh;
 }
@@ -112,4 +118,8 @@ ion-card {
 
 .selected {
     background: var(--ion-color-success);
+}
+
+.note {
+    width: 100%;
 }

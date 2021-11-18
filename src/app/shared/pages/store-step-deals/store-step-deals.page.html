@@ -1,7 +1,7 @@
 <ion-header  mode="md" >
   <ion-toolbar  color="primary">
     <ion-buttons  slot="start" mode="md" *ngIf="!isLoading">
-			<ion-back-button defaultHref="stores-tab" mode="md" (click)="back()"></ion-back-button>
+			<ion-back-button defaultHref="/reservations-tab" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
     <ion-title *ngIf="!isLoading"> {{dealInfo.storeName}} </ion-title>
     <ion-title slot="end" *ngIf="!isLoading">
@@ -13,7 +13,7 @@
 <ion-content>
   <ion-list lines="none" *ngIf="!isLoading">
 
-    <ion-item class="list-items">
+    <ion-item class="list-items item-padding">
       
       <!-- Not for now. For future development -->
       <!-- <ion-button 
@@ -52,7 +52,7 @@
       
     </ion-item>
 
-    <ion-item class="list-items">
+    <ion-item class="list-items item-padding">
 
       <ion-slides pager="true" [options]="slideOpts"  (ionSlideDrag)="restoreSelectDeal()">
         <ion-slide *ngFor="let deals of storeWithTimesSchedule.deals; let i = index" >
@@ -170,6 +170,13 @@
         {{rakadikaTime.hours}}:{{rakadikaTime.minutes}} 
       </ion-text>
     </ion-item>
+
+    <ion-item class="item-padding"  *ngIf="storeType === 2">
+      <div class="ion-text-center note">
+        <ion-note>Θα εμφανίζει μόνο τις διαθέσιμες ώρες</ion-note>
+      </div>
+    </ion-item>
+    
   </ion-list>
 </ion-content>
 

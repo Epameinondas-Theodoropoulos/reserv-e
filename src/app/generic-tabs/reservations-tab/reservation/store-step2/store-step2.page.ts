@@ -56,6 +56,7 @@ import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
 import { Availability } from 'src/app/shared/models/Availability.model';
 import { DayTimes } from 'src/app/shared/models/DayTimes.model';
+import { DealModal } from 'src/app/shared/models/DealModal.model';
 
 const colors: any = {
   red: {
@@ -938,7 +939,7 @@ chechAvailability(from: string) {
         modalEl.present();
         modalEl.onWillDismiss().then(data => {
           if(data.data.open) {
-            const deal = {
+            const deal: DealModal = {
               dealId: data.data.deal.id,
               findDay: findDay,
               name: this.store.name,

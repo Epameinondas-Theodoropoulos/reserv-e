@@ -1,3 +1,4 @@
+import { StoreTypeIdEnum } from "./enums.model";
 import { LastReservation } from "./LastReservation.model";
 import { ListingAddress } from "./ListingAddress.model";
 import { ListingSchedule } from "./ListingSchedule.model";
@@ -9,7 +10,7 @@ export interface ListingStore {
     stars: number;
     starsCount: number;
     attachmentId: number;
-    storeType: number;
+    storeType: StoreTypeIdEnum;
     bannerId: number;
     isFavourite: boolean;
     lastReservations: LastReservation[];
