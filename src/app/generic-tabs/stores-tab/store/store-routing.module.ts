@@ -3,8 +3,9 @@ import { Routes, RouterModule } from '@angular/router';
 import { StoreStepDealsGuard } from '../../../shared/guards/store-step-deals.guard';
 import { StoreStep2Guard } from '../../../shared/guards/store-step2.guard';
 import { StoreStep3Guard } from '../../../shared/guards/store-step3.guard';
-import { StorePage } from './store.page';
+import { StorePage } from '../../../shared/pages/store/store.page';
 import { FinalGuard } from 'src/app/shared/guards/final.guard';
+// import { StorePage } from './store.page';
 
 const routes: Routes = [
   {
@@ -13,7 +14,6 @@ const routes: Routes = [
   },
   {
     path: 'store-step2',
-    
     loadChildren: () => import('./store-step2/store-step2.module').then( m => m.StoreStep2PageModule),
     canActivate: [StoreStep2Guard],
     runGuardsAndResolvers: 'always'
@@ -32,7 +32,6 @@ const routes: Routes = [
   {
     path: 'confirmation',
     loadChildren: () => import('../../../shared/pages/confirmation/confirmation.module').then( m => m.ConfirmationPageModule),
-    // canActivate: [ConfirmationGuard],
   },
   {
     path: 'final',
@@ -48,10 +47,6 @@ const routes: Routes = [
     redirectTo: 'stores-tab',
     pathMatch: 'full'
   }
-
-
-
-
 ];
 
 @NgModule({

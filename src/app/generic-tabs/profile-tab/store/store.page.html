@@ -1,5 +1,4 @@
-<!-- class="baseTransition" [ngClass]="{ 'height0': toolbarAnimation < screenInThree , 'height1': toolbarAnimation >= screenInThree}" -->
-<ion-header id="header" #header  mode="md" >
+<!-- <ion-header id="header" #header  mode="md" >
   <ion-toolbar  #toolbar id="toolbar" class="toolbar-background" >
     <ion-buttons #ionBackButton slot="start" mode="md">
 			<ion-back-button defaultHref="/home/tabs/profile-tab" mode="md" (click)="back()"></ion-back-button>
@@ -18,7 +17,7 @@
   </ion-toolbar>
 </ion-header>
 
-
+<!- - If true, the content will scroll behind the headers and footers. This effect can easily be seen by setting the toolbar to transparent. - ->
 <ion-content [scrollEvents]="true" fullscreen="true"
 (ionScrollStart)="logScrollStart($event)"
 (ionScroll)="logScrolling($event)"
@@ -33,7 +32,7 @@
           {{storeListingDetails.name}} - {{ storeListingDetails.address.city }}
         </ion-label>
         <ion-thumbnail slot="end">
-          <!-- <img *ngIf="storeListingDetails.attachmentId !== 9"  [src]="getIcon(storeListingDetails.attachmentId)"> -->
+          <!- - <img *ngIf="storeListingDetails.attachmentId !== 9"  [src]="getIcon(storeListingDetails.attachmentId)"> - ->
           <img *ngIf="storeListingDetails.attachmentId === 7"  src="../../../../assets/img/clubs/1.jpg">
           <img *ngIf="storeListingDetails.attachmentId === 9"  src="../../../../assets/img/rakadika/ilisia2.jpg">
         </ion-thumbnail>
@@ -45,10 +44,10 @@
         <ion-text class="text-rating"  ><b class="ratingColor">{{storeListingDetails.stars | number:'1.1-1'}}</b>  <b> ({{storeListingDetails.starsCount > 0? storeListingDetails.starsCount : 0}})</b></ion-text>
       </ion-item> 
 
-      <!-- <ion-item class="informations" button detail>
+      <!- - <ion-item class="informations" button detail>
         <ion-icon  slot="start" name="information-circle-outline"></ion-icon>
         <ion-label >Πληροφορίες</ion-label>
-      </ion-item>  -->
+      </ion-item>  - ->
 
       <ion-item *ngIf="storeType === 2" class="informations" button detail>
         <ion-icon slot="start" name="book-outline"></ion-icon>
@@ -71,11 +70,9 @@
           <ion-label class="map-label2">{{storeListingDetails.address.city}}  </ion-label>
           <ion-label class="map-label3">{{storeListingDetails.address.postalCode}}</ion-label>
         </div>
-
       </ion-item> 
 
-
-      <!-- 
+      <!- - 
         - Future feature
         - The users could see their previous 5 reservations to the spesific store
       <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.lastReservations">
@@ -101,8 +98,7 @@
           </ion-slide>
         </ion-slides>
       </ion-item>
-      -->
-
+      - ->
 
       <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
         <ion-label slot="start" >Πρόγραμμα</ion-label>
@@ -112,17 +108,13 @@
           <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeListingDetails.weeklySchedule" >
 
               <ion-col size-sm="3" size-md="3" *ngIf="checkDay(weeklySchedule.day)"> 
-                <div>
                   <ion-label  > {{findDay.value}} </ion-label>
-                </div>
-                
               </ion-col>
   
               <ion-col size-sm="4" size-md="4">  
                 <div *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.deals.length > 0">
                   <ion-button *ngIf="findDay.id === weeklySchedule.day" (click)="showDeal(weeklySchedule.deals, weeklySchedule.eventName, weeklySchedule.hasEvent)" class="deal-button" size="small"  >Reserv-e Deals</ion-button>
                 </div>
-               
               </ion-col>
   
               <ion-col size-sm="3" size-md="3"> 
@@ -142,7 +134,6 @@
                     <ion-label>{{weeklySchedule.price}}€ / {{weeklySchedule.person}} άτομα</ion-label>
                   </ion-chip>
                 </div>
-
               </ion-col>
           </ion-row>
         </ion-grid>
@@ -158,4 +149,4 @@
   <ion-button expand="full" (click)="reservationNow()" class="reservation-button"> 
     Κάνε κράτηση τώρα
   </ion-button>
-</ion-footer>
+</ion-footer> -->

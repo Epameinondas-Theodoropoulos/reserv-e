@@ -201,7 +201,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   ngOnInit() {
     // this.fetchEvents();
-
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;

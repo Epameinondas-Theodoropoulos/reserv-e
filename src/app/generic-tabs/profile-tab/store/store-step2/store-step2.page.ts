@@ -243,7 +243,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-
         this.loadingCtrl
         .create({ keyboardClose: true })
         .then(loadingel => {
@@ -910,17 +909,17 @@ getDiscounts() {
         queryParams: {
           fromPage: null
         }
-      }
+      };
 
-      const lastIndexOfSlash:number = this.fromPage.lastIndexOf('/');
-      const reviewId:number = Number(this.fromPage.substr(lastIndexOfSlash+1));
+      const lastIndexOfSlash: number = this.fromPage.lastIndexOf('/');
+      const reviewId: number = Number(this.fromPage.substr(lastIndexOfSlash+1));
       
       this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', 'reviews', 'review-detail', reviewId], animations);
     } else {
       const animations: NavigationOptions = { 
         animation: leavingAnimation,
         queryParamsHandling: 'preserve'
-      }
+      };
       this.storage.set('back-to-store', true);
       this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', this.fromPage, 'store', this.store.id], animations);
     }
