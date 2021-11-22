@@ -8,7 +8,7 @@ import { InfoServiceService } from '../../services/info-service.service';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { NativeGeocoder, NativeGeocoderOptions, NativeGeocoderResult } from '@ionic-native/native-geocoder/ngx';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
-import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
+import { StoreTabService } from 'src/app/shared/services/store-tab.service';
 import { DetailType, StarsClassificationEnum, StoreTypeIdEnum } from '../../models/enums.model';
 import { ListingStore } from '../../models/ListingStore.model';
 import { Days, StoresService } from '../../services/stores.service';
@@ -102,7 +102,7 @@ export class InfoPage implements OnInit, OnDestroy {
 
         this.storeId = Number(paramMap.get("storeId"));
         this.isLoading = true;
-        this.subs.push(this.storeTabService.fetchStore( this.storeId)
+        this.subs.push(this.storesService.fetchStore( this.storeId)
         .subscribe(storeDetails => {
           if(storeDetails) {
             this.storeType = storeDetails.storeType;

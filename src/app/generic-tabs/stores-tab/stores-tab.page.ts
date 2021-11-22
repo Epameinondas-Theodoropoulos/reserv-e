@@ -18,7 +18,7 @@ import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { ListingReq } from 'src/app/shared/models/listingReq.model';
 import { ClassificationEnum, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { DatePipe } from '@angular/common'
-import { StoreTabService } from './store-tab.service';
+import { StoreTabService } from '../../shared/services/store-tab.service';
 import {OverlayEventDetail} from '@ionic/core'; 
 import { MusicFilters } from "src/app/shared/models/music-filters.model";
 import { RecentReservations } from 'src/app/shared/models/RecentReservations.model';

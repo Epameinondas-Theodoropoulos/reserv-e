@@ -15,7 +15,7 @@ const routes: Routes = [
   {
     path: 'editStore/:storeId/store-step2',
     
-    loadChildren: () => import('./store-step2/store-step2.module').then( m => m.StoreStep2PageModule),
+    loadChildren: () => import('../../../shared/pages/store-step2/store-step2.module').then( m => m.StoreStep2PageModule),
     canActivate: [StoreStep2Guard],
     // runGuardsAndResolvers: 'always'
   },

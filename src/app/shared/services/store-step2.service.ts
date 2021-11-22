@@ -104,6 +104,38 @@ export class StoreStep2Service {
                     const dayAvailability = this.getUtcOffset(new Date(day.date));
                     day.date = dayAvailability;
                     day.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
+                    // day.dayTimes = [
+                    //             {
+                    //                 hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                    //                 minutes: '00',
+                    //                 discount: '5'
+                    //             },
+                    //             {
+                    //                 hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                    //                 minutes: '30',
+                    //                 discount: '10'
+                    //             },
+                    //             {
+                    //                 hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                    //                 minutes: '00',
+                    //                 discount: '15'
+                    //             },
+                    //             {
+                    //                 hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                    //                 minutes: '00',
+                    //                 discount: '20'
+                    //             },
+                    //             {
+                    //                 hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                    //                 minutes: '30',
+                    //                 discount: '25'
+                    //             },
+                    //             {
+                    //                 hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                    //                 minutes: '00',
+                    //                 discount: '30'
+                    //             },
+                    //         ]
                     mapAvailabilityDays.push(day);
                 });
                return mapAvailabilityDays;

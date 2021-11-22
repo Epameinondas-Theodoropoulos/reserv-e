@@ -9,7 +9,7 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
+import { StoreTabService } from 'src/app/shared/services/store-tab.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { DealModalPage } from '../deal-modal/deal-modal.page';
@@ -80,7 +80,7 @@ export class StorePagePresenter {
     willEnter(header: any, content: IonContent, toolbar: any, renderer2: Renderer2) {
       
         this.isLoading = true;
-        this.storeTabService.fetchStore( Number(this.storeId))
+        this.storesService.fetchStore( Number(this.storeId))
         .subscribe(storeDetails => {
             if(storeDetails) {
             this.storeType = storeDetails.storeType;
@@ -282,6 +282,10 @@ export class StorePagePresenter {
          animation: enter_leavingAnimation,
          relativeTo: route,
          queryParamsHandling: 'preserve'
+        }
+
+        if(this.fromTab === 'profile-tab' || this.fromTab === 'stores-tab') {
+          this.storage.remove('reservationInfo');
         }
         this.navCtrl.navigateForward(['store-step2'], animations);
       }

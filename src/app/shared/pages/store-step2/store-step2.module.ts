@@ -12,8 +12,10 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
-import { FocusHideDirective } from './test.directive';
+
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
+import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step2.presenter';
+import { FocusHideDirective } from './test.directive';
 
 @NgModule({
   imports: [
@@ -25,6 +27,6 @@ import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
   ],
   declarations: [StoreStep2Page, FocusHideDirective],
-  providers: [StoreStep2Service]
+  providers: [StoreStep2Service, StoreStep2Presenter]
 })
 export class StoreStep2PageModule {}

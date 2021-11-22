@@ -357,38 +357,7 @@ export class StoreTabService {
         );
     }
 
-    fetchStore(storeId: number): Observable<ListingStore> {
-    
-        // return this.authService.userId
-        // .pipe(
-        //     take(1),
-        //     switchMap((userId: number) => {
-        //         // 
-        //         if(!userId) {
-        //             // 
-        //             return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
-        //         }   
-        //         return this.appHttpClient.get(environment.endpoints.listing.storeListing + '/' + storeId);
-        //     }),
-        //     map((store: any) => {
-        //         console.log(store)
-                    //  
-        //             // den epistrefei swsta ta deals maxPeople & price den yparxoun
-        //         
-        //         let storeDetails: ListingStore = store;
-        //         return storeDetails;
-        //     })
-        // )
-        const store =  storePageStore.find(store => store.id === storeId);
-        return of(store).pipe(
-            delay(500),
-            map(store => {
-                // 
-                let storeDetails: ListingStore = store;
-                return storeDetails;
-            })
-        );
-    }
+
 
     getFilteredListing(currentDate: string, daysOfWeek: number, type: number, hasDeals: boolean, hasParties: boolean, musicIds: number[], sortBy: number): Observable<ListingStores[]> {
         const request: ListingReq = {
@@ -507,13 +476,4 @@ export class StoreTabService {
     //     )
 
     // }
-
-
-    fetchStepStoreDetails(storeId: number) {
-        const store =  storePageStore.find(store => store.id === storeId);
-        return of(store)
-        .pipe(
-            delay(500)
-        )
-    }
 }

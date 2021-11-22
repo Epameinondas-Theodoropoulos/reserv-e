@@ -3,7 +3,7 @@ import { ToastController } from "@ionic/angular";
 import { EMPTY, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { StoreTabService } from "src/app/generic-tabs/stores-tab/store-tab.service";
+import { StoreTabService } from "src/app/shared/services/store-tab.service";
 import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingSchedule } from "src/app/shared/models/ListingSchedule.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
@@ -111,7 +111,7 @@ export class StoreStepDealsService {
         fetchStoreDealsSchedule(storeId: number, dayId: number) {
             this.days = this.storesService.days;
             //dokimi an den exei deals ti ginetai na kanw
-            return this.storeTabService.fetchStepStoreDetails(storeId)
+            return this.storesService.fetchStepStoreDetails(storeId)
             .pipe(
                 map(store => {
                     const storeWithTimesSchedule: ListingSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);

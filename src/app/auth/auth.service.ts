@@ -318,7 +318,6 @@ export class AuthService implements OnDestroy {
 
   loginGoogle(user: GoogleUser) {
     const parseName: any = this.parseName(user.name);
-    debugger;
     const credentials = {
       authentication: {
         accessToken: user.authentication.accessToken,

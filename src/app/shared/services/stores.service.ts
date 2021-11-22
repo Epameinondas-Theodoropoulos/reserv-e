@@ -10,6 +10,7 @@ import { ListingStores } from "../models/listingStores.model";
 
 import { StoreTypeIdEnum } from "../models/enums.model";
 import { ListingStore } from "../models/ListingStore.model";
+import { storePageStore } from "./mock-data.service";
 
 export interface Days {
     id: number, 
@@ -1000,6 +1001,47 @@ export class StoresService {
 
     getIcon(attachmentId: number) {
         return this.appHttpClient.getAttachments(environment.endpoints.listing.attachment + '/' + attachmentId);
+    }
+
+    fetchStore(storeId: number): Observable<ListingStore> {
+    
+        // return this.authService.userId
+        // .pipe(
+        //     take(1),
+        //     switchMap((userId: number) => {
+        //         // 
+        //         if(!userId) {
+        //             // 
+        //             return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+        //         }   
+        //         return this.appHttpClient.get(environment.endpoints.listing.storeListing + '/' + storeId);
+        //     }),
+        //     map((store: any) => {
+        //         console.log(store)
+                    //  
+        //             // den epistrefei swsta ta deals maxPeople & price den yparxoun
+        //         
+        //         let storeDetails: ListingStore = store;
+        //         return storeDetails;
+        //     })
+        // )
+        const store =  storePageStore.find(store => store.id === storeId);
+        return of(store).pipe(
+            delay(500),
+            map(store => {
+                // 
+                let storeDetails: ListingStore = store;
+                return storeDetails;
+            })
+        );
+    }
+
+    fetchStepStoreDetails(storeId: number) {
+        const store =  storePageStore.find(store => store.id === storeId);
+        return of(store)
+        .pipe(
+            delay(500)
+        )
     }
 
 }

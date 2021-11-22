@@ -29,7 +29,7 @@ import { ListingAddress } from 'src/app/shared/models/ListingAddress.model';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { DealInfo } from 'src/app/shared/models/DealInfo.model';
 import { StoreStepDealsService } from 'src/app/shared/services/store-step-deals.service';
-import { StoreTabService } from 'src/app/generic-tabs/stores-tab/store-tab.service';
+import { StoreTabService } from 'src/app/shared/services/store-tab.service';
 import { DealModal } from '../../models/DealModal.model';
 import { Hours, Minutes } from '../../models/Times.model';
 

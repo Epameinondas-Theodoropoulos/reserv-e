@@ -135,6 +135,9 @@ export class ReservationPage implements OnInit, OnDestroy {
   editReservation() {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
+      queryParams: {
+        fromTab: 'reservations-tab'
+      }
       // relativeTo: this.activatedRoute,
      }
 

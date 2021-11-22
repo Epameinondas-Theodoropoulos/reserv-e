@@ -1,7 +1,7 @@
 <ion-header  mode="md" *ngIf="!isLoading">
   <ion-toolbar  color="primary">
     <ion-buttons  slot="start" mode="md">
-			<ion-back-button defaultHref="stores-tab" (click)="back()" mode="md"></ion-back-button>
+			<ion-back-button [defaultHref]="'/home/tabs/' + fromTab" (click)="back()" mode="md"></ion-back-button>
 		</ion-buttons>
     <ion-title> {{store.name}} </ion-title>
     <ion-title slot="end" *ngIf="storeSchedule && (storeType === 1 || storeType === 3)"> 
@@ -16,6 +16,48 @@
 <ion-content>
   <ion-list lines="none"  *ngIf="!isLoading">
     <ion-item-group class="group-counters">
+      <!-- <ion-grid>
+        <ion-row>
+          <ion-col size="7">
+            <ion-item class="item-padding-start">
+              <ion-icon slot="start" name="people-circle"></ion-icon>
+              <ion-label>Άτομα</ion-label>
+            </ion-item>
+          </ion-col>
+          <ion-col size="3">
+            <ion-item >
+              <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
+                <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
+              </ion-button>
+            </ion-item>
+          </ion-col>
+          <ion-col size="3" >
+            <ion-item >
+              <ion-label slot="end">{{peopleNum}}</ion-label>
+            </ion-item>
+          </ion-col>
+          <ion-col size="3">
+            <ion-item >
+              <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
+                <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
+              </ion-button>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-row *ngIf="storeType !== 2">
+          <ion-col size="7">
+            <ion-item class="item-padding-start">
+              <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
+              <ion-label>Μπουκάλια</ion-label>
+            </ion-item>
+          </ion-col>
+          <ion-col size="3" offset="3">
+            <ion-item class="item-padding-start">
+              <ion-label slot="end">{{bottlesNum}}</ion-label>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid> -->
       <ion-item class="counters top-line" [ngClass]="storeType === 2 ? 'single-bottom' : ''"> 
         <ion-icon slot="start" name="people-circle"></ion-icon>
         <ion-label>Άτομα</ion-label>
@@ -35,17 +77,10 @@
   
       <ion-item *ngIf="storeType !== 2" class="counters bottom-line">
         <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
-        <ion-label >Μπουκάλια</ion-label>
+        <ion-label>Μπουκάλια</ion-label>
         <div class="counter" slot="end">
-          <!-- <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusBottle')" >
-            <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
-          </ion-button>
-          -->
-          <ion-label >{{bottlesNum}}</ion-label>
-  
-          <!-- <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusBottle')">
-            <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
-          </ion-button> -->
+
+          <ion-label>{{bottlesNum}}</ion-label>
 
           <ion-button color="dark" shape="round" fill="clear" disabled="true">
             <ion-icon slot="icon-only" name="add-circle-outline" [ngStyle]="{'color': 'transparent'} "></ion-icon>
@@ -147,7 +182,7 @@
       [headerTemplate]="headerTemplate"
       [events]="calendarEvents"
       [cellTemplate]="mydefaultTemplate"
-      [refresh]="refresh"      
+      [refresh]="refresh" 
       >
       </mwl-calendar-month-view>
     </ion-item>
@@ -196,7 +231,7 @@
     </ion-datetime>
     </ion-item > -->
     <!--  -->
-    <ion-item *ngIf="storeType === 2" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth || !availiableTimes ? 'btnDisable' : ''" (click)="showPicker()">
+    <ion-item *ngIf="storeType === 2" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
       <ion-label slot="start">
         Διάλεξε ώρα
       </ion-label> 

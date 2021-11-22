@@ -9,8 +9,6 @@ import { ModalCitiesPage } from '../../shared/pages/modal-perioxes/modal-cities.
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { FiltersModalPageModule } from './filters-modal/filters-modal.module';
 import { RouterModule, Routes } from '@angular/router';
-import { StoresComponent } from '../../shared/components/stores/stores.component';
-import { StoreTabService } from './store-tab.service';
 
 const routes: Routes = [
   {
