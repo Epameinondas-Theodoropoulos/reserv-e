@@ -9,6 +9,7 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
 import { Reservations } from "src/app/shared/models/Reservations.model";
+import { ReservationsValidMock, UserReviewReservationArray, UserReviews } from "src/app/shared/services/mock-data.service";
 
 @Injectable()
 export class ReviewsService {
@@ -53,12 +54,11 @@ export class ReviewsService {
                         }
                     ]
                 }
-                
-                return this.appHttpClient.post(environment.endpoints.store.reviews, request)
+                return of(UserReviews)
+                // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
                     map((reviews: any) => {
                         let mappedReviews: ReviewResp[] = [];
-                         ;
                         reviews.data.forEach(review => {
                             let mappedReview: ReviewResp = {
                                 header: {
@@ -75,57 +75,60 @@ export class ReviewsService {
                         return mappedReviews;
                     }),
                     switchMap((reviews: ReviewResp[]) => {
-
-                        return forkJoin(reviews.map(review => this.appHttpClient.get(environment.endpoints.store.reservation + '/' + review.header.reservationid)))
-                        .pipe(
-                            map((reservations: any) => {
-
-                                let reviewsReservarionsArray: ReviewReservationResp[] = [];
-                                reviews.forEach(review => {
-                                    const reservation = reservations.find(reservation => reservation?.id === review.header.reservationid);
-                                    let mappedReservation: Reservations;
-                                    if(reservation) {
-                                        mappedReservation = {
-                                            address: reservation.address,
-                                            comment: reservation.comment,
-                                            companyAttachmentId: reservation.companyAttachmentId,
-                                            companyBannerId: reservation.companyBannerId,
-                                            companyId: reservation.companyId,
-                                            couponcode: reservation.couponcode, 
-                                            discount: reservation.discount,
-                                            fullname: reservation.fullname,
-                                            id: reservation.id,
-                                            people: reservation.people,
-                                            phone: reservation.phone,
-                                            pointsburned: reservation.pointsburned,
-                                            price: reservation.price,
-                                            quantity: reservation.quantity,
-                                            storeName: reservation.storeName,
-                                            storeType: reservation.storeType,
-                                            wishDate: reservation.wishDate,
-                                            cancelled: reservation.cancelled,
-                                            dealId: reservation.dealId
-                                        };
-                                    }
-
-                                    reviewsReservarionsArray.push({
-                                        review: review,
-                                        reservation: mappedReservation
-                                    })
-                                })
-                                return reviewsReservarionsArray;
-                            })
-                        )
-                    } )
+                        let reviewsReservarionsArray: ReviewReservationResp[] = [];
+                        return of(UserReviewReservationArray);
+                        // if(reviews.length > 0) {
+                        //     return forkJoin(reviews.map(review => this.appHttpClient.get(environment.endpoints.store.reservation + '/' + review.header.reservationid)))
+                        //     .pipe(
+                        //         map((reservations: any) => {
+                        //             reviews.forEach(review => {
+                        //                 const reservation = reservations.find(reservation => reservation?.id === review.header.reservationid);
+                        //                 let mappedReservation: Reservations;
+                        //                 if(reservation) {
+                        //                     mappedReservation = {
+                        //                         address: reservation.address,
+                        //                         comment: reservation.comment,
+                        //                         companyAttachmentId: reservation.companyAttachmentId,
+                        //                         companyBannerId: reservation.companyBannerId,
+                        //                         companyId: reservation.companyId,
+                        //                         couponcode: reservation.couponcode, 
+                        //                         discount: reservation.discount,
+                        //                         fullname: reservation.fullname,
+                        //                         id: reservation.id,
+                        //                         people: reservation.people,
+                        //                         phone: reservation.phone,
+                        //                         pointsburned: reservation.pointsburned,
+                        //                         price: reservation.price,
+                        //                         quantity: reservation.quantity,
+                        //                         storeName: reservation.storeName,
+                        //                         storeType: reservation.storeType,
+                        //                         wishDate: reservation.wishDate,
+                        //                         cancelled: reservation.cancelled,
+                        //                         dealId: reservation.dealId,
+                        //                         pointswon: 250
+                        //                     };
+                        //                 }
+    
+                        //                 reviewsReservarionsArray.push({
+                        //                     review: review,
+                        //                     reservation: mappedReservation
+                        //                 })
+                        //             })
+                        //             return reviewsReservarionsArray;
+                        //         })
+                        //     )
+                        // } else {
+                        //     return of(reviewsReservarionsArray);
+                        // }
+                    })
                 )
             }),
-            tap((reviewsReservarionsArray: any) => {
-                
+            tap((reviewsReservarionsArray: ReviewReservationResp[]) => {
                 this._userReviewsReservarionsArray.next(reviewsReservarionsArray);
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Fetch reservation Error', err, 'profile-tab/reviews');
-                return of(undefined);
+                this.errorService.presentFailedAlert('Οουπς...', 'Πρόβλημα στην εύρεση της αξιολόγηση σας', 'profile-tab/reviews');
+                return of(null);
             })
         )
     }
@@ -157,8 +160,9 @@ export class ReviewsService {
                         }
                     ]
                 }
-                
-                return this.appHttpClient.post(environment.endpoints.store.reviews, request)
+
+                return of({data: [UserReviews.data.find(u => u.header.reservationid === reservationId)]})
+                // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
                     map((review: any) => {
                         let mappedReview: ReviewResp;
@@ -169,7 +173,7 @@ export class ReviewsService {
                                     companyid: review.data[0].header.companyId,
                                     createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
                                     reservationid: review.data[0].header.reservationid,
-                                    averageStars: review.data[0].header.stars
+                                    averageStars: review.data[0].header.averageStars
                                 },
                                 detail: review.data[0].detail
                             }
@@ -178,12 +182,16 @@ export class ReviewsService {
                         return mappedReview;
                     }),
                     switchMap((review: ReviewResp) => {
-
-                        return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId)
+                        if(!review) {
+                            return throwError(ErrorCodes.NOT_FOUND);
+                        }
+                        return of(ReservationsValidMock.find(r => r.id === reservationId))
+                        // return this.appHttpClient.get(environment.endpoints.store.Reservation + '/' + reservationId)
                         .pipe(
                             map((reservation: any) => {
                                 let reviewReservarion: ReviewReservationResp;
                                 let mappedReservation: Reservations;
+
                                 if(reservation) {
                                     mappedReservation = {
                                         address: reservation.address,
@@ -205,20 +213,23 @@ export class ReviewsService {
                                         wishDate: reservation.wishDate,
                                         dealId: reservation.dealId,
                                         cancelled: reservation.cancelled,
+                                        pointswon: 250
                                     };
+                                } else {
+                                    throw new Error(ErrorCodes.NOT_FOUND);
                                 }
                                 return reviewReservarion = {
                                     review: review,
-                                    reservation: reservation
+                                    reservation: mappedReservation
                                 };
                             })
                         )
-                    } )
+                    })
                 )
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Fetch reservation Error', err);
-                return EMPTY;
+                this.errorService.presentFailedAlert('Οουπς...', 'Πρόβλημα στην εύρεση της αξιολόγηση σας', 'profile-tab/reviews/review-detail');
+                return of(null);
             })
         )
     }
@@ -257,7 +268,8 @@ export class ReviewsService {
                     storeType: reservationInfo.storeType,
                     wishDate: reservationInfo.wishDate,
                     cancelled: reservationInfo.cancelled,
-                    dealId: reservationInfo.dealId
+                    dealId: reservationInfo.dealId,
+                    pointswon: 250
                 };
 
                 return reservation;

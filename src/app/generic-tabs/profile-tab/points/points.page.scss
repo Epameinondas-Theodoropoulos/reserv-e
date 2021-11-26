@@ -82,10 +82,17 @@ ion-item-group {
 
         .points {
             background-color: #45bbc9;
-            height: 4vh;
-            width: 9vw;
-            line-height: 4vh;
-            padding: 1px;
+            // height: 4vh;
+            // width: 9vw;
+            // line-height: 4vh;
+            padding: 2px;
+        }
+
+        ion-grid {
+            padding-left: 0;
+            .address {
+                padding-left: 0; 
+            }
         }
     }
 

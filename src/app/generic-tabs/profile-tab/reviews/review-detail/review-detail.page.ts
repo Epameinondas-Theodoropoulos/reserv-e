@@ -10,6 +10,8 @@ import { ErrorService } from 'src/app/shared/services/error.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
 import { ReviewsService } from '../reviews.service';
+import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 @Component({
   selector: 'app-review-detail',
@@ -45,7 +47,9 @@ export class ReviewDetailPage implements OnInit {
     private modalCtrl: ModalController,
     private route: ActivatedRoute,
     private reviewsService: ReviewsService,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private geolocation: Geolocation,
+    private launchNavigator: LaunchNavigator,
   ) { }
 
   ngOnInit() {
@@ -63,13 +67,16 @@ export class ReviewDetailPage implements OnInit {
   
         loadingel.present();
         this.loading = true;
-        this.reviewsService.fetchUserReviewResrvationById(this.reservationId).subscribe(reviewReservarion => {
 
-        this.reservation = reviewReservarion.reservation ? reviewReservarion.reservation : null;
-        this.review = reviewReservarion.review ? reviewReservarion.review : null;
-        this.loading = false;
-        this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
-        this.loadingCtrl.dismiss();
+        this.reviewsService.fetchUserReviewResrvationById(this.reservationId).subscribe(reviewReservarion => {
+          if(reviewReservarion !== null) {
+            this.reservation = reviewReservarion.reservation ? reviewReservarion.reservation : null;
+            this.review = reviewReservarion.review ? reviewReservarion.review : null;
+            this.loading = false;
+            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
+          }
+
+          this.loadingCtrl.dismiss();
       });
 
   
@@ -107,6 +114,32 @@ export class ReviewDetailPage implements OnInit {
     this.navCtrl.navigateForward(['../store', this.reservation.companyId, 'store-step2'], animations);
       
   }
+
+  navigateToStore() {
+    this.geolocation.getCurrentPosition().then((resp) => {
+  
+      // this is the position of the user
+      const latitude = resp.coords.latitude;
+      const longitude = resp.coords.longitude;
+
+
+      let options: LaunchNavigatorOptions = {
+        start: [ latitude, longitude],
+        app: this.launchNavigator.APP.GOOGLE_MAPS
+      };
+      
+      // this is the position of the store
+      this.launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+        .then(
+          success => console.log('Launched navigator'),
+          error => console.log('Error launching navigator', error)
+        );
+
+
+    }).catch((error) => {
+      console.log('Error getting location', error);
+    });
+}
 
   back() {
 

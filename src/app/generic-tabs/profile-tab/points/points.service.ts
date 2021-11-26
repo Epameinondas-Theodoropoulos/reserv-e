@@ -8,54 +8,45 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
 import { HttpParams } from "@angular/common/http";
+import { PointsConfiguration, ReservationsValidMock } from "src/app/shared/services/mock-data.service";
+import { Reservations } from "src/app/shared/models/Reservations.model";
+import { PointsOffers } from "src/app/shared/models/PointsOffers.model";
 
 
 @Injectable({ providedIn: "root" })
 export class PointsService {
 
-    private _reservations$ = new Subject();
-    private _allPoints$ = new Subject();
+    private _reservations$ = new Subject<Reservations[]>();
+    private _allPoints$ = new Subject<PointsOffers>();
 
     constructor(
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
         private errorService: ErrorService
-    ) {
-        
+    ) {}
+
+    get reservationsAllPoints() {
+        return forkJoin({
+            reservations: this.fetchReservations(),
+            pointsOffers: this.fetchAllPointsOffersOneEndPoint()
+        });
     }
 
-    get reservations() {
-        return this._reservations$.asObservable();
-    }
+    // get reservations() {
+    //     return this._reservations$.asObservable().pipe(take(1));
+    // }
 
-    get allPoints() {
-        return this._allPoints$.asObservable();
-    }
+    // get allPoints() {
+    //     return this._allPoints$.asObservable().pipe(take(1));
+    // }
 
     fetchPoints() {
-
         return this.authService.points.pipe(
             map(points => points = 1250)
         );
-        // return this.authService.userId
-        // .pipe(
-        //     take(1),
-        //     switchMap((userId: number) => {
-        //         console.log('fetch 1250 points')
-        //         return of(1250);
-        //     }),
-        //     catchError(error => {
-        //         this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην ακύρωση της κράτησης');
-        //         return EMPTY;
-        //         // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
-        //     }),
-        //     tap(points => {
-        //         this._points$.next(points);
-        //     })
-        // )
     }
 
-    fetchReservations(): Observable<any> {
+    fetchReservations(): Observable<Reservations[]> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -65,20 +56,27 @@ export class PointsService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                return this.appHttpClient.get(environment.endpoints.store.reservation); 
+                return of(ReservationsValidMock);
+                // return this.appHttpClient.get(environment.endpoints.store.reservation); 
             }),
             map((reservations: any) => {
-                let mapReservations = [];
-                reservations.forEach(rsrv => {
-                    const newWishDate = this.getUtcOffset(new Date(rsrv.wishDate))
-                    rsrv.wishDate = newWishDate;
-                    mapReservations.push({...rsrv, points: 250});
-                });
-                return mapReservations;
+                if(!reservations || reservations?.length === 0) {
+                    return [];
+                }
+                // let mapReservations: Reservations[] = [];
+                // reservations.forEach(rsrv => {
+                //     const newWishDate = this.getUtcOffset(new Date(rsrv.wishDate))
+                //     rsrv.wishDate = newWishDate;
+                //     mapReservations.push({...rsrv, pointswon: 250});
+                // });
+                // return mapReservations;
             }),
-            tap(mapReservations => {
-                this._reservations$.next(mapReservations);
-            }),
+            // tap(mapReservations => {
+            //     if(!mapReservations) {
+            //         throw new Error(ErrorCodes.NOT_FOUND);
+            //     }
+            //     // this._reservations$.next(mapReservations);
+            // }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Προβλημα με την εύρεση των κρατήσεων', 'profile-tab/points');
                 return of(undefined);
@@ -90,58 +88,30 @@ export class PointsService {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
-    // fetchAllPointsOffers(participationPoints: boolean) {
-    //     const request = {
-    //         participationPoints: participationPoints
-    //     }
-
-    //     const params: HttpParams = this.appHttpClient.transformParams(request);
-    //     const options: IRequestOptions = {
-    //         params: params
-    //     }
-
-    //     // Ena endpoint gia ola. Xwris to id. 
-    //     let clubs$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 1, options);
-    //     let rakadika$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 2, options);
-    //     // let mpouzoukia$ = this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + 3, options);
-        
-
-    //     return forkJoin({
-    //         clubs$,
-    //         rakadika$
-    //     }).pipe(
-    //         tap((allPoints: any) => {
-    //             let allPointsArr = allPoints.clubs$.concat(allPoints.rakadika$);
-    //             console.log(allPointsArr);
-    //              ;
-    //             this._allPoints$.next(allPointsArr);
-    //         })
-    //     )
-    // }
-
-    fetchAllPointsOffersOneEndPoint(p: boolean) {
-        return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration)
+    fetchAllPointsOffersOneEndPoint(): Observable<PointsOffers> {
+        return of(PointsConfiguration)
+        // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration)
         .pipe(
             map((allPointsArr: any[]) => {
                 console.log(allPointsArr)
+                if( !allPointsArr || allPointsArr.length < 4) {
+                    throw new Error(ErrorCodes.NOT_FOUND);
+                }
                 const pointsInfo = allPointsArr.filter(points => points.companytype === 0)
                 const allPoints = allPointsArr.filter(points => points.companytype !== 0);
-                const pointsOffers = {
+                const pointsOffers: PointsOffers = {
                     points: allPoints,
                     pointsInfo: pointsInfo
-                  }
-                  return pointsOffers;
-                
+                }
+                return pointsOffers;
             }),
-            tap(pointsOffers => {
-                this._allPoints$.next(pointsOffers);
-            }),
+            // tap(pointsOffers => {
+            //     this._allPoints$.next(pointsOffers);
+            // }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Προβλημα με την εύρεση των προσφορών των πόντων','profile-tab/points');
                 return of(undefined);
             })
         )
-        
     }
-
 }

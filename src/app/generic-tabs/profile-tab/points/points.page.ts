@@ -3,9 +3,11 @@ import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/cor
 import { ActivatedRoute, Router } from '@angular/router';
 import { AnimationController, IonRange, IonRouterOutlet, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { Subscription } from 'rxjs';
-import { map, mergeMap, switchMap } from 'rxjs/operators';
+import { of, Subscription } from 'rxjs';
+import { map, mergeMap, switchMap, take } from 'rxjs/operators';
 import { enter_leavingAnimation, enter_leavingAnimationSamePage, leavingAnimation } from 'src/app/shared/animation';
+import { PointsOffers } from 'src/app/shared/models/PointsOffers.model';
+import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { DetailsModalPage } from 'src/app/shared/pages/details/details-modal.page';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
@@ -20,11 +22,11 @@ export class PointsPage implements OnInit, OnDestroy {
 
   points: number;
   loading: boolean;
-  reservations: any[];
+  reservations: Reservations[] = [];
   fromTab: string;
   fromPage: string;
   storeType: number;
-  pointsOffers: any;
+  pointsOffers: PointsOffers;
   subs: Subscription[] = [];
 
   constructor(
@@ -44,45 +46,62 @@ export class PointsPage implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.loading = true;
-
-    this.subs.push(
-      this.pointsService.allPoints
-      .pipe(
-        switchMap(pointsOffers => {
-          return this.pointsService.reservations.pipe(
-            map(reservations => { 
-              return {reservations, pointsOffers}
-            })
-          )
-        })
-      ).subscribe((results: {reservations: any, pointsOffers: any}) => {
-        this.reservations = results.reservations;
-        this.pointsOffers = results.pointsOffers;
-        this.loading = false;
-        this.loadingCtrl.dismiss();
-      })
-
-    );
-
-  }
-
-  ionViewWillEnter() {
     this.loadingCtrl.create({ keyboardClose: true })
     .then(loadingel => {
       loadingel.present();
       this.subs.push(this.pointsService.fetchPoints().subscribe(points => this.points = points));
-      this.subs.push(this.pointsService.fetchReservations().subscribe(resp => {
-        if(resp === undefined) {
-          this.loadingCtrl.dismiss();
+
+      this.subs.push(this.pointsService.reservationsAllPoints.subscribe(resp => {
+        if(resp && resp.reservations && resp.pointsOffers) {
+          this.reservations = resp.reservations;
+          this.pointsOffers = resp.pointsOffers;
+          this.loading = false;
         }
-      }));
+        this.loadingCtrl.dismiss();
+      }))
+      // this.subs.push(this.pointsService.fetchReservations().subscribe(resp => {
+      //   if(resp === undefined) {
+      //     this.loadingCtrl.dismiss();
+      //   }
+      // }));
       // this.subs.push(this.pointsService.fetchAllPointsOffers(true).subscribe());
-      this.subs.push(this.pointsService.fetchAllPointsOffersOneEndPoint(true).subscribe(resp => {
-        if(resp === undefined) {
-          this.loadingCtrl.dismiss();
-        }
-      }));
+      // this.subs.push(this.pointsService.fetchAllPointsOffersOneEndPoint().subscribe(resp => {
+      //   if(resp === undefined) {
+      //     this.loadingCtrl.dismiss();
+      //   }
+      // }));
     });
+
+    // this.subs.push(
+    //   this.pointsService.reservationsAllPoints
+    //   .subscribe((results: {reservations: any, pointsOffers: any}) => {
+    //     this.reservations = results.reservations;
+    //     this.pointsOffers = results.pointsOffers;
+    //     this.loading = false;
+    //     this.loadingCtrl.dismiss();
+    //   })
+
+    // );
+
+  }
+
+  ionViewWillEnter() {
+    // this.loadingCtrl.create({ keyboardClose: true })
+    // .then(loadingel => {
+    //   loadingel.present();
+    //   this.subs.push(this.pointsService.fetchPoints().subscribe(points => this.points = points));
+    //   this.subs.push(this.pointsService.fetchReservations().subscribe(resp => {
+    //     if(resp === undefined) {
+    //       this.loadingCtrl.dismiss();
+    //     }
+    //   }));
+    //   // this.subs.push(this.pointsService.fetchAllPointsOffers(true).subscribe());
+    //   this.subs.push(this.pointsService.fetchAllPointsOffersOneEndPoint(true).subscribe(resp => {
+    //     if(resp === undefined) {
+    //       this.loadingCtrl.dismiss();
+    //     }
+    //   }));
+    // });
     this.menuCtrl.enable(false, 'm1');
 
   }
@@ -111,8 +130,6 @@ export class PointsPage implements OnInit, OnDestroy {
   }
 
   toggleDetailsPoints(title: string) {
-    let text;
-    //  ;
     this.modalCtrl.create({
       component: DetailsModalPage,
       componentProps: {

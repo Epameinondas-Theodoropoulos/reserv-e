@@ -75,7 +75,7 @@ export class ReservationPage implements OnInit, OnDestroy {
           this.review = reviewReservation[1];
           this.existing = true;
         }
-        
+
         if(reviewReservation[0]) {
           this.reservation = reviewReservation[0];
           let dat = new Date(Date.now());
@@ -111,15 +111,12 @@ export class ReservationPage implements OnInit, OnDestroy {
       this.subs.push(forkJoin({
         fetchReservationById$,
         checkForExistingReview$
-      }).subscribe(resp => {
-        if(resp.fetchReservationById$ === null) {
+      }).subscribe(
+        resp => {
+        if(!resp.fetchReservationById$) {
           this.loadingCtrl.dismiss();
         }
-      }, error => {
-        this.loadingCtrl.dismiss();
-      })
-      );
-
+      }));
     });
     this.menuCtrl.enable(false, 'm1');
 

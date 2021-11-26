@@ -42,8 +42,16 @@
           </ion-thumbnail>
           <ion-item-group>
             <ion-item lines="none">
-              <ion-text class="header" slot="start"> {{reservation.storeName}} - {{reservation.address.city}} </ion-text>
-              <ion-text class="header points ion-text-center" slot="end" > +{{reservation.points}} </ion-text>
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="9" class="ion-text-start address">
+                    <ion-text class="header" > {{reservation.storeName}}-{{reservation.address.city}} </ion-text>
+                  </ion-col>
+                  <ion-col size="3" class="ion-text-end">
+                    <ion-text class="header points " > +{{reservation.pointswon}} </ion-text>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
             </ion-item>
             <ion-item lines="none">
               <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>

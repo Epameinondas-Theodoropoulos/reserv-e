@@ -67,6 +67,7 @@ export class StorePage implements OnInit {
   @ViewChild("header") header;
   @ViewChild("toolbar") toolbar;
   @ViewChild("headerTitle") headerTitle;
+  @ViewChild("nameItem") nameItem;
   @ViewChild(IonContent) content: IonContent;
 
   constructor(    
@@ -81,7 +82,7 @@ export class StorePage implements OnInit {
 
   ionViewWillEnter(): void {
     this.presenter.menu();
-    this.presenter.willEnter(this.header, this.content, this.toolbar, this.renderer2);
+    this.presenter.willEnter(this.header, this.content, this.toolbar, this.nameItem, this.renderer2);
   }
 
   logScrollStart(event): void {
@@ -89,14 +90,14 @@ export class StorePage implements OnInit {
   }
 
   logScrolling(event): void {
-    this.presenter.logScrolling(event, this.content, this.toolbar, this.header, this.headerTitle, this.renderer2);
+    this.presenter.logScrolling(event, this.content, this.toolbar, this.header, this.headerTitle, this.nameItem, this.renderer2);
   }
 
   logScrollEnd(event): void {
   }
 
   scrolling(): void {
-    this.presenter.scrolling(this.header, this.content, this.toolbar, this.renderer2);
+    this.presenter.scrolling(this.header, this.content, this.toolbar, this.nameItem,  this.renderer2);
   }
 
   ionViewDidEnter(): void {

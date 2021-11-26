@@ -1,3 +1,24 @@
+ion-grid {
+    --ion-grid-columns:  16;
+    ion-item {
+        --padding-start: 0;
+    }
+
+    .labels {
+        ion-icon {
+            font-size: 0.9em;
+        }
+
+        fa-icon {
+            font-size: 0.9em;
+        }
+
+        ion-label {
+            font-size: 0.8em;
+        }
+    }
+}
+
 ion-list {
     .item-padding {
         margin-top: 10px;

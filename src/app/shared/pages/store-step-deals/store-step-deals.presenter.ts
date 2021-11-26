@@ -83,6 +83,7 @@ export class StoreStepDealsPresenter {
   reservationDealId: number;
   url: string;
   fromPage: string;
+  fromTab: string;
 
   constructor(
     private navCtrl: NavController,
@@ -106,6 +107,7 @@ export class StoreStepDealsPresenter {
     if(this.url.includes('profile-tab')) {
       route.queryParams.subscribe(queryParams => {
         this.fromPage = queryParams.fromPage;
+        this.fromTab = queryParams.fromTab;
       });
     }
 

@@ -24,12 +24,7 @@ export class ReservationsService {
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
         private errorService: ErrorService
-    ){
-        this.d1.setHours(23,30)
-    }
-    d1 = new Date('2021-06-28')
-
-
+    ){}
 
     get reservationById() {
         return this._reservationById.asObservable();
@@ -40,24 +35,10 @@ export class ReservationsService {
     }
 
     get reviewReservation() {
-        
-        // return forkJoin({
-        //     reservation: this.reservationById.pipe(), //should complete to work
-        //     review: this.checkExistingReview.pipe() //should complete to work example take(1), first()
-        // })
         return combineLatest([
-            this.reservationById,
+            this.reservationById.pipe(),
             this.checkExistingReview
-        ])
-        // return zip([
-        //     this.reservationById,
-        //     this.checkExistingReview
-        // ])
-        // .subscribe(
-        //    ([reservationById, checkExistingReview]) => {
-
-        //    }
-        // )
+        ]);
     }
     
     getReservations(loadingCtrl: LoadingController): Observable<any> {
@@ -201,7 +182,8 @@ export class ReservationsService {
             // take(1),
             map((review: any) => {
                 let mappedReview: ReviewResp;
-                if(review.data[0]) {
+                
+                if(review?.data[0]) {
                     
                     mappedReview = {
                         header: {
@@ -246,37 +228,41 @@ export class ReservationsService {
             // take(1),
             map((reservationInfo: any) => {
                 console.log(reservationInfo)
-                
-                let reservation: Reservations = {
-                    address: reservationInfo.address,
-                    comment: reservationInfo.comment,
-                    companyAttachmentId: reservationInfo.companyAttachmentId,
-                    companyBannerId: reservationInfo.companyBannerId,
-                    companyId: reservationInfo.companyId,
-                    couponcode: reservationInfo.couponcode,
-                    discount: reservationInfo.discount,
-                    fullname: reservationInfo.fullname,
-                    id: reservationInfo.id,
-                    people: reservationInfo.people,
-                    phone: reservationInfo.phone,
-                    pointsburned: reservationInfo.pointsburned,
-                    price: reservationInfo.price,
-                    quantity: reservationInfo.quantity,
-                    storeName: reservationInfo.storeName,
-                    storeType: reservationInfo.storeType,
-                    wishDate: reservationInfo.wishDate,
-                    cancelled: reservationInfo.cancelled,
-                    dealId: reservationInfo.dealId //reservationInfo.id === 65 ? 1 : 0
-                };
+                let reservation: Reservations;
 
+                if(reservationInfo) {
+                    reservation = {
+                        address: reservationInfo.address,
+                        comment: reservationInfo.comment,
+                        companyAttachmentId: reservationInfo.companyAttachmentId,
+                        companyBannerId: reservationInfo.companyBannerId,
+                        companyId: reservationInfo.companyId,
+                        couponcode: reservationInfo.couponcode,
+                        discount: reservationInfo.discount,
+                        fullname: reservationInfo.fullname,
+                        id: reservationInfo.id,
+                        people: reservationInfo.people,
+                        phone: reservationInfo.phone,
+                        pointsburned: reservationInfo.pointsburned,
+                        price: reservationInfo.price,
+                        quantity: reservationInfo.quantity,
+                        storeName: reservationInfo.storeName,
+                        storeType: reservationInfo.storeType,
+                        wishDate: reservationInfo.wishDate,
+                        cancelled: reservationInfo.cancelled,
+                        dealId: reservationInfo.dealId,
+                        pointswon: 250
+                    };
+                } else {
+                    throw new Error(ErrorCodes.NOT_FOUND);
+                }
                 return reservation;
             }),
             tap((reservation: Reservations) => {
                 this._reservationById.next(reservation);
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα με την εύρεση της κράτησης');
-                return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα με την εύρεση της κράτησης', '/reservations-tab/reservation');
                 return of(null);
             })
         )

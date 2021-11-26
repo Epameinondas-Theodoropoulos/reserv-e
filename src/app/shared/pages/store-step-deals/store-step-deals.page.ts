@@ -58,6 +58,10 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.slideOpts;
   }
 
+  get fromTab() {
+    return this.presenter.fromTab;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private presenter: StoreStepDealsPresenter

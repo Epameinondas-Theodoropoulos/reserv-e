@@ -1,3 +1,14 @@
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+.virtual {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+}
+
 .text-item{
     ion-text {
         margin-top: 1.5vh;
@@ -35,6 +46,10 @@ ion-card-header {
             justify-content: space-between;
         }
 
+        .title {
+            font-size: 0.8em;
+        }
+
         .title-item1 {
             // display: inline-block;
             --inner-padding-start: 0;
@@ -43,14 +58,15 @@ ion-card-header {
         }
 
         ion-icon {
-            display: inline-block;
-            font-size: 0.7em;
+            // display: inline-block;
             margin: 0;
+            font-size: 0.8em;
+            margin-bottom: 0.3vh;
         }
 
         .text-rating {
             margin-left: 5px;
-            display: inline-block;
+            // display: inline-block;
             font-size: 0.8em;
         }
 
@@ -65,35 +81,7 @@ ion-card-header {
                 font-size: 0.7em;
             }
         }
-
-
-
     }
-
-    // .header-item{
-    //     margin-top: 0;
-    //     --inner-padding-start: 0;
-    //     --padding-start: 0;  //gia android
-    //     --inner-padding-end: 0; //gia ios
-
-    //     ion-icon {
-    //         display: inline-block;
-    //         font-size: 0.7em;
-    //         margin: 0;
-    //         margin-bottom: 0.3vh;
-    //     }
-
-    //     .text-rating {
-    //         margin-left: 5px;
-    //         display: inline-block;
-    //         font-size: 0.8em;
-    //     }
-
-    //     .date-1 {
-    //         font-size: 0.7em;
-    //         margin-inline-end: 5px;
-    //     }
-    // }
 }
 
 ion-card-content {

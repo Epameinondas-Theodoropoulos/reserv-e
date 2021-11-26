@@ -3,7 +3,7 @@ import { StoreTypeIdEnum } from "./enums.model";
 import { RakadikaTime } from "./RakadikaTime.model";
 import {MonthViewDay} from 'calendar-utils';
 
-export class Reservations {
+export interface Reservations {
     id: number;
     storeType: StoreTypeIdEnum;
     storeName: string;
@@ -23,6 +23,5 @@ export class Reservations {
     comment: string;
     dealId: number;
     cancelled: boolean;
-    // dayNumber: number //--> Sunday = 0, etc
-    
+    pointswon: number;
 }

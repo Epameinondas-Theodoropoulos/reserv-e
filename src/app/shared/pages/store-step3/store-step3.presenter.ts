@@ -91,12 +91,9 @@ export class StoreStep3PagePresenter {
                 return storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
               }),
               switchMap(points => {
-                
                 if(points) {
                   this.points = points;
                 }
-                
-                
                 return storeStep3Service.fetchUserProperties();
               }),
               switchMap(userProperties => {

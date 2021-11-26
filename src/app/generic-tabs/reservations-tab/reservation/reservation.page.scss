@@ -82,11 +82,10 @@ ion-list {
         }
        
     }
+    
     .group-margin {
         margin-top: 10px;
     }
-
-
 
     .discount {
         font-size: 0.4em !important;
@@ -150,8 +149,8 @@ ion-thumbnail {
     }
 }
 
-ion-grid{
-    ion-row{
+.underlines {
+    ion-row {
         font-size: 0.7em;
         border-bottom: 1px solid rgb(104, 104, 104);
     }
@@ -196,34 +195,29 @@ ion-card {
 }
 
 ion-card-header {
-    .header-item{
+    .header-item {
         margin-top: 0;
         --inner-padding-start: 0;
         --padding-start: 0;  //gia android
         --inner-padding-end: 0; //gia ios
+    }
+    
+    .title {
+        font-size: 0.8em;
+    }
 
-        ion-icon {
-            display: inline-block;
-            font-size: 0.7em;
-            margin: 0;
-            margin-bottom: 0.3vh;
-        }
+    ion-icon {
+        // display: inline-block;
+        font-size: 0.7em;
+        margin: 0;
+        margin-bottom: 0.3vh;
+    }
 
-        .text-rating {
-            margin-left: 5px;
-            display: inline-block;
-            font-size: 0.8em;
-        }
-
-        .date-1 {
-            font-size: 0.7em;
-            margin-inline-end: 5px;
-        }
-
-        .date-2 {
-            font-size: 0.7em;
-            margin-inline-end: 0;
-        }
+    .text-rating {
+        margin-left: 5px;
+        margin-right: 0;
+        // display: inline-block;
+        font-size: 0.8em;
     }
 
     .comment-item {
@@ -243,7 +237,7 @@ ion-card-content {
     padding-bottom: 0;
 }
 
-ion-chip.review-chip {
+ion-chip {
     font-size: 0.6em;
     height: 3vh;
     ion-text {

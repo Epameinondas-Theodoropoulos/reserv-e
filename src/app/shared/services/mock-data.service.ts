@@ -5,7 +5,7 @@ import { ListingStores } from "../models/listingStores.model"
 import { RecentReservations } from "../models/RecentReservations.model"
 import { Reservation } from "../models/Reservation.model"
 import { Reservations } from "../models/Reservations.model"
-import { ReviewResp } from "../models/Review.model"
+import { ReviewReservationResp, ReviewResp } from "../models/Review.model"
 
 export let ValidReservations: Reservation = {
     id: 1,
@@ -885,8 +885,7 @@ export let mockRecentReservations: RecentReservations[] = [
     }
 ]
 
-
-export let  ReservationsValidMock: Reservations[] = [
+export let ReservationsValidMock: Reservations[] = [
     {
         id: 1,
         dealId: 0,
@@ -910,7 +909,8 @@ export let  ReservationsValidMock: Reservations[] = [
         storeType: 1,
         wishDate: new Date('2021-11-28'),
         companyAttachmentId: 1,
-        companyBannerId: 1
+        companyBannerId: 1,
+        pointswon: 250
     },
     {
         id: 2,
@@ -935,7 +935,8 @@ export let  ReservationsValidMock: Reservations[] = [
         storeType: 1,
         wishDate: new Date('2021-11-21'),
         companyAttachmentId: 1,
-        companyBannerId: 1
+        companyBannerId: 1,
+        pointswon: 250
     },
     {
         id: 3,
@@ -960,7 +961,8 @@ export let  ReservationsValidMock: Reservations[] = [
         storeType: 2,
         wishDate: new Date('2021-11-23'),
         companyAttachmentId: 9,
-        companyBannerId: 10
+        companyBannerId: 10,
+        pointswon: 250
         
     },
     {
@@ -972,9 +974,9 @@ export let  ReservationsValidMock: Reservations[] = [
             city: 'Πετρούπολη',
             postalCode: '13123'
         },
-        comment: '',
+        comment: 'Ηταν πολύ ωραία η βραδιά',
         companyId: 4,
-        couponcode: '',
+        couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 10,
@@ -982,11 +984,12 @@ export let  ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 240,
         quantity: 2,
-        storeName: 'Mpouzoukia-4',
+        storeName: 'Mpouzoukia-4 kai kapou allou',
         storeType: 3,
         wishDate: new Date('2021-11-23'),
         companyAttachmentId: 1,
-        companyBannerId: 1
+        companyBannerId: 1,
+        pointswon: 250
     },
 ]
 
@@ -1014,7 +1017,8 @@ export let ReservationsCancelMock: Reservations[] = [
         storeType: 1,
         wishDate: new Date('2021-06-28T23:30:00'),
         companyAttachmentId: 1,
-        companyBannerId: 1
+        companyBannerId: 1,
+        pointswon: 0
         
     },
     {
@@ -1040,7 +1044,8 @@ export let ReservationsCancelMock: Reservations[] = [
         storeType: 1,
         wishDate: new Date('2021-06-21'),
         companyAttachmentId: 1,
-        companyBannerId: 1
+        companyBannerId: 1,
+        pointswon: 0
     },
 //     {
 //         id: 3,
@@ -1063,7 +1068,8 @@ export let ReservationsCancelMock: Reservations[] = [
 //         storeType: 2,
 //         wishDate: new Date('2021-06-20T19:30:00'),
 //         companyAttachmentId: 9,
-//         companyBannerId: 10
+//         companyBannerId: 10,
+        // pointswon: 0
         
 //     },
 //     {
@@ -1087,7 +1093,8 @@ export let ReservationsCancelMock: Reservations[] = [
 //         storeType: 3,
 //         wishDate: new Date('2021-06-20'),
 //         companyAttachmentId: 1,
-//         companyBannerId: 1
+//         companyBannerId: 1,
+        // pointswon: 0
 //     },
 ]
 
@@ -1115,6 +1122,237 @@ export let ExistingReview: ReviewResp[] = [
             }
         ]
     }
+]
+
+export let UserReviews: {data: ReviewResp[]} = {
+    data: [
+        {
+            header: {
+                companyid:  4,
+                reservationid: 4,
+                comment: 'Πολυ ωραιο μερος 1',
+                createdate: new Date('2021-11-20') ,
+                averageStars: 4.5
+            },
+            detail: [
+                {
+                    stars: 4,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 5,
+                    type: DetailType.place
+                },
+                {
+                    stars: 4,
+                    type: DetailType.service
+                }
+            ]
+        },
+        {
+            header: {
+                companyid:  1,
+                reservationid: 2,
+                comment: 'Πολυ ωραιο μερος 2',
+                createdate: new Date('2021-11-20') ,
+                averageStars: 3.6
+            },
+            detail: [
+                {
+                    stars: 3,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 3,
+                    type: DetailType.place
+                },
+                {
+                    stars: 4,
+                    type: DetailType.service
+                }
+            ]
+        },
+        {
+            header: {
+                companyid:  2,
+                reservationid: 2,
+                comment: 'Πολυ ωραιο μερος 3',
+                createdate: new Date('2021-11-20') ,
+                averageStars: 3.8
+            },
+            detail: [
+                {
+                    stars: 2,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 5,
+                    type: DetailType.place
+                },
+                {
+                    stars: 4,
+                    type: DetailType.service
+                }
+            ]
+        },
+    ]
+}
+
+
+export let UserReviewReservationArray: ReviewReservationResp[] = [
+    {
+        review: {
+            header: {
+                companyid: 4,
+                averageStars: 4.5,
+                comment: 'Πολυ ωραιο μερος 1',
+                createdate: new Date('2021-11-20'),
+                reservationid: 4
+            },
+            detail: [
+                {
+                    stars: 4,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 5,
+                    type: DetailType.place
+                },
+                {
+                    stars: 4,
+                    type: DetailType.service
+                }
+            ]
+        },
+        reservation: {
+            cancelled: false,
+            address: {
+                address: 'Κώστα Βάρναλη 67',
+                city: 'Πετρούπολη',
+                postalCode: '13123'
+            },
+            comment: '',
+            companyId: 4,
+            couponcode: '',
+            discount: '',
+            fullname: 'Epameinondas Theodoropoulos',
+            people: 10,
+            phone: '6934534567',
+            pointsburned: 0,
+            price: 240,
+            quantity: 2,
+            storeName: 'Mpouzoukia-4 kai kapou allou',
+            storeType: 3,
+            wishDate: new Date('2021-11-23'),
+            companyAttachmentId: 1,
+            companyBannerId: 1,
+            pointswon: 250,
+            id: 4,
+            dealId: 1
+        }
+    },
+    {
+        review: {
+            header: {
+                companyid:  1,
+                reservationid: 2,
+                comment: 'Πολυ ωραιο μερος 2',
+                createdate: new Date('2021-11-20') ,
+                averageStars: 3.6
+            },
+            detail: [
+                {
+                    stars: 3,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 3,
+                    type: DetailType.place
+                },
+                {
+                    stars: 4,
+                    type: DetailType.service
+                }
+            ]
+        },
+        reservation: {
+            id: 2,
+            dealId: 1,
+            cancelled: false,
+            address: {
+                address: 'Κώστα Βάρναλη 67',
+                city: 'Πετρούπολη',
+                postalCode: '13123'
+            },
+            comment: '',
+            companyId: 2,
+            couponcode: '',
+            discount: '',
+            fullname: 'Epameinondas Theodoropoulos',
+            people: 10,
+            phone: '6934534567',
+            pointsburned: 0,
+            price: 140,
+            quantity: 2,
+            storeName: 'Mylos-2',
+            storeType: 1,
+            wishDate: new Date('2021-11-21'),
+            companyAttachmentId: 1,
+            companyBannerId: 1,
+            pointswon: 250
+        }
+    },
+    {
+        review: {
+            header: {
+                companyid:  2,
+                reservationid: 2,
+                comment: 'Πολυ ωραιο μερος 3',
+                createdate: new Date('2021-11-20') ,
+                averageStars: 3.8
+            },
+            detail: [
+                {
+                    stars: 2,
+                    type: DetailType.entairainment
+                },
+                {
+                    stars: 5,
+                    type: DetailType.place
+                },
+                {
+                    stars: 4,
+                    type: DetailType.service
+                }
+            ]
+        },
+        reservation: {
+            id: 2,
+            dealId: 1,
+            cancelled: false,
+            address: {
+                address: 'Κώστα Βάρναλη 67',
+                city: 'Πετρούπολη',
+                postalCode: '13123'
+            },
+            comment: '',
+            companyId: 2,
+            couponcode: '',
+            discount: '',
+            fullname: 'Epameinondas Theodoropoulos',
+            people: 10,
+            phone: '6934534567',
+            pointsburned: 0,
+            price: 140,
+            quantity: 2,
+            storeName: 'Mylos-2',
+            storeType: 1,
+            wishDate: new Date('2021-11-21'),
+            companyAttachmentId: 1,
+            companyBannerId: 1,
+            pointswon: 250
+        }
+    },
 ]
 
 
@@ -1210,4 +1448,82 @@ export let SearchListingStores: ListingStores[] = [
         storeType: 1,
         isOpen: true
     }
+]
+
+export let PointsConfiguration = [
+    {
+        companytype: 0,
+        text: 'Πρώτη κράτηση',
+        value: 300
+    },
+    {
+        companytype: 0,
+        text: 'Επόμενες κρατήσεις',
+        value: 250
+    },
+    {
+        companytype: 0,
+        text: 'Κριτική',
+        value: 20
+    },
+    {
+        companytype: 1,
+        text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
+        value: 4000
+    },
+    {
+        companytype: 1,
+        text: 'Κερδίζετε 2 μπουκάλια',
+        value: 3000
+    },
+    {
+        companytype: 1,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        companytype: 1,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        companytype: 3,
+        text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
+        value: 4000
+    },
+    {
+        companytype: 3,
+        text: 'Κερδίζετε 2 γύρες σφηνάκια',
+        value: 3000
+    },
+    {
+        companytype: 3,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        companytype: 3,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        companytype: 2,
+        text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
+        value: 4000
+    },
+    {
+        companytype: 2,
+        text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
+        value: 3000
+    },
+    {
+        companytype: 2,
+        text: 'Έχετε δώρο μία ποικιλία μεγάλη',
+        value: 2000
+    },
+    {
+        companytype: 2,
+        text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
+        value: 1000
+    },
 ]

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { LoadingController, ModalController } from '@ionic/angular';
+import { PointsConfiguration, PointsOffers } from '../../models/PointsOffers.model';
 import { SideMenuService } from '../../services/side-menu.service';
 
 @Component({
@@ -12,10 +13,10 @@ export class DetailsModalPage implements OnInit {
   @Input('title') title: string;
   @Input('text') text: string;
   @Input('from') from: string;
-  @Input('pointsOffers') pointsOffers: any;
-  pointsClubs: any[];
-  pointsRakadika: any[];
-  pointsMpouzoukia: any[];
+  @Input('pointsOffers') pointsOffers: PointsOffers;
+  pointsClubs: PointsConfiguration[];
+  pointsRakadika: PointsConfiguration[];
+  pointsMpouzoukia: PointsConfiguration[];
   aboutLoading: boolean;
 
   constructor(

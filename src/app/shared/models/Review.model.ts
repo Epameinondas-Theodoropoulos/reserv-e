@@ -2,13 +2,13 @@ import { Reservation } from "./Reservation.model";
 import { Reservations } from "./Reservations.model";
 
 export interface ReviewHeader {
-    companyid: number  ;
+    companyid: number ;
     reservationid: number;
     comment: string;
 }
 
 export interface ReviewHeaderResp {
-    companyid: number  ;
+    companyid: number ;
     reservationid: number;
     comment: string;
     createdate: Date;
@@ -17,7 +17,7 @@ export interface ReviewHeaderResp {
 
 export interface ReviewDetail {
     stars: number;
-    type: number
+    type: number;
 }
 
 export interface Review {

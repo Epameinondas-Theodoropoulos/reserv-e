@@ -7,7 +7,12 @@ export const environment = {
         logout: 'user/logout',
         register: 'user/register',
         autologin: 'user/autologin',
-        passwordreset: 'passwordreset/changepassword'
+        passwordreset: 'passwordreset/changepassword',
+        facebookLogin: {
+          part1: 'https://graph.facebook.com/',
+          part2: '?fields=id,name,birthday,email&access_token='
+        },
+        facebookRegister: 'user/registerFb'
     },
     shared: {
       position: 'position',
@@ -32,11 +37,12 @@ export const environment = {
       Reservation: 'Reservation',
       cancelReservation: 'reservation/cancelled',
       pointsConfiguration: 'pointsConfiguration',
-      reviews: 'userreview/advanced/dto',
+      reviews: 'Userreview/advanced/dto',
       userreview: 'Userreview',
       appreviewtype: 'appreviewtype',
       availability: 'company/availability',
-      availabilityAll: 'company/availability/all'
+      availabilityAll: 'company/availability/all',
+      terms: 'terms'
     }
   }
 };

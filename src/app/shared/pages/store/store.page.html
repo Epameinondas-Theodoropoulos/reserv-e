@@ -18,16 +18,16 @@
 </ion-header>
 
 <!-- If true, the content will scroll behind the headers and footers. This effect can easily be seen by setting the toolbar to transparent. -->
-<ion-content [scrollEvents]="true"  fullscreen="true"
+<ion-content *ngIf="!isLoading" [scrollEvents]="true" 
 (ionScrollStart)="logScrollStart($event)"
 (ionScroll)="logScrolling($event)"
 (ionScrollEnd)="logScrollEnd($event)"
 >
 
-  <div *ngIf="!isLoading" >
+  <!-- <div  > -->
     <ion-list lines="none">
 
-      <ion-item >
+      <ion-item #nameItem id="nameItem" >
         <ion-label slot="start" class="name">
           {{storeListingDetails.name}} - {{ storeListingDetails.address.city }}
         </ion-label>
@@ -139,7 +139,7 @@
         </ion-grid>
       </ion-item>
     </ion-list>
-  </div>
+  <!-- </div> -->
   <br>
   <br>
   <br>

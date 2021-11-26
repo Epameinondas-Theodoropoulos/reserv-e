@@ -82,11 +82,20 @@ ion-toolbar {
    
 }
 
+// ion-list {
+//     height: 100%;
+// }
+
+.name-item {
+    margin-top: 2vh;
+
+}
 
 .name{
     font-size: 1.1em;
     flex-basis: 50%;
 }
+
 
 ion-thumbnail {
     --border-radius: 50%;
@@ -227,35 +236,6 @@ ion-content {
         
     }
 
-}
-
-
-.width7 {
-    width: 100%
-}
-
-.width6 {
-    width: 73%
-}
-
-.width5 {
-    width: 60%
-}
-
-.width4 {
-    width: 50%
-}
-
-.width3 {
-    width: 40%
-}
-
-.width2 {
-    width: 27%
-}
-
-.width1 {
-    width: 14%
 }
 
 .reservation-button {

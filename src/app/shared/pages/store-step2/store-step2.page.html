@@ -16,10 +16,10 @@
 <ion-content>
   <ion-list lines="none"  *ngIf="!isLoading">
     <ion-item-group class="group-counters">
-      <!-- <ion-grid>
+      <ion-grid>
         <ion-row>
           <ion-col size="7">
-            <ion-item class="item-padding-start">
+            <ion-item class="item-padding-start labels" >
               <ion-icon slot="start" name="people-circle"></ion-icon>
               <ion-label>Άτομα</ion-label>
             </ion-item>
@@ -32,8 +32,8 @@
             </ion-item>
           </ion-col>
           <ion-col size="3" >
-            <ion-item >
-              <ion-label slot="end">{{peopleNum}}</ion-label>
+            <ion-item class="ion-text-center">
+              <ion-label >{{peopleNum}}</ion-label>
             </ion-item>
           </ion-col>
           <ion-col size="3">
@@ -46,19 +46,19 @@
         </ion-row>
         <ion-row *ngIf="storeType !== 2">
           <ion-col size="7">
-            <ion-item class="item-padding-start">
+            <ion-item class="item-padding-start labels">
               <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
               <ion-label>Μπουκάλια</ion-label>
             </ion-item>
           </ion-col>
           <ion-col size="3" offset="3">
-            <ion-item class="item-padding-start">
-              <ion-label slot="end">{{bottlesNum}}</ion-label>
+            <ion-item class="ion-text-center">
+              <ion-label >{{bottlesNum}}</ion-label>
             </ion-item>
           </ion-col>
         </ion-row>
-      </ion-grid> -->
-      <ion-item class="counters top-line" [ngClass]="storeType === 2 ? 'single-bottom' : ''"> 
+      </ion-grid>
+      <!-- <ion-item class="counters top-line" [ngClass]="storeType === 2 ? 'single-bottom' : ''"> 
         <ion-icon slot="start" name="people-circle"></ion-icon>
         <ion-label>Άτομα</ion-label>
         <div class="counter" slot="end">
@@ -87,7 +87,7 @@
           </ion-button>
   
         </div>
-      </ion-item>
+      </ion-item> -->
     </ion-item-group>
 
 

@@ -77,7 +77,7 @@ export class StorePagePresenter {
         });
       }
 
-    willEnter(header: any, content: IonContent, toolbar: any, renderer2: Renderer2) {
+    willEnter(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2) {
       
         this.isLoading = true;
         this.storesService.fetchStore( Number(this.storeId))
@@ -87,7 +87,7 @@ export class StorePagePresenter {
             this.storeListingDetails = storeDetails;
             this.isLoading = false;
             this.favouriteflag = this.storeListingDetails.isFavourite;
-            this.scrolling(header, content, toolbar, renderer2);
+            this.scrolling(header, content, toolbar, nameItem, renderer2);
             }
         },
         error => {
@@ -97,51 +97,54 @@ export class StorePagePresenter {
     
     }
 
-    logScrolling(event: any, content: IonContent, toolbar: any, header: any, headerTitle: any, renderer2: Renderer2) {
+    logScrolling(event: any, content: IonContent, toolbar: any, header: any, headerTitle: any, nameItem: any, renderer2: Renderer2) {
          
         this.storage.get('back-to-store').then(back => {
             content.getScrollElement().then(elem => {
-                if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
-                  this.screenInFour = (elem.scrollHeight-elem.clientHeight)/4;
-                  let deviceWidth = this.platform.width();
-                  let deviceHeight:number = this.platform.height(); 
-                  if(event.detail.scrollTop >= this.screenInFour && !back) {
-          
-                    //Set the header style per device
-                      this.devicesStyles(deviceWidth, deviceHeight, header, renderer2);
-          
-                    if(header.el.offsetHeight <= this.originalHeaderHeight) {
-                      renderer2.removeStyle(toolbar.el, 'background-image');
-                      renderer2.removeClass(toolbar.el, 'toolbar-background');
-                      renderer2.setStyle(toolbar.el, 'background-color', 'rgb(215, 215, 255)');
-                      this.showTitle = true;
-                      if(headerTitle) {
-                        renderer2.setStyle(headerTitle.el, 'opacity', '1');
-                      }
+              if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
+                this.screenInFour = (elem.scrollHeight-elem.clientHeight)/4;
+                let deviceWidth = this.platform.width();
+                let deviceHeight:number = this.platform.height(); 
+                if(event.detail.scrollTop >= this.screenInFour && !back) {
+        
+                  //Set the header style per device
+                    this.devicesStyles(deviceWidth, deviceHeight, header, nameItem, renderer2);
+        
+                  if(header.el.offsetHeight <= this.originalHeaderHeight) {
+                    renderer2.removeStyle(toolbar.el, 'background-image');
+                    renderer2.removeClass(toolbar.el, 'toolbar-background');
+                    renderer2.setStyle(toolbar.el, 'background-color', 'rgb(215, 215, 255)');
+                    this.showTitle = true;
+                    if(headerTitle) {
+                      renderer2.setStyle(headerTitle.el, 'opacity', '1');
                     }
-                  } else if (event.detail.scrollTop < (this.screenInFour+(this.screenInFour/2))) {
-                    this.showTitle = false;
-                    // renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
-                    renderer2.removeStyle(toolbar.el, 'background-color');
-                    if(this.storeListingDetails.bannerId === 10) {
-                      renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-                    } else if(this.storeListingDetails.bannerId === 7) {
-                      renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
-                    } else {
-                      renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
-                    }
-                    renderer2.addClass(toolbar.el, 'toolbar-background');
-                    renderer2.removeStyle(header.el, 'height');
-          
                   }
+                } else if (event.detail.scrollTop < (this.screenInFour+(this.screenInFour/2))) {
+                  this.showTitle = false;
+                  // renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
+                  renderer2.removeStyle(toolbar.el, 'background-color');
+                  if(this.storeListingDetails.bannerId === 10) {
+                    renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+                  } else if(this.storeListingDetails.bannerId === 7) {
+                    renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
+                  } else {
+                    renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
+                  }
+                  renderer2.addClass(toolbar.el, 'toolbar-background');
+                  renderer2.removeStyle(header.el, 'height');
+                  // renderer2.removeStyle(nameItem.el, 'margin-top');
+                  // renderer2.addClass(nameItem.el, 'name-item');
                 }
-              });
+              }
+            });
         });
 
       }
     
-      private devicesStyles(deviceWidth: number, deviceHeight: number, header: any, renderer2: Renderer2) {
+      private devicesStyles(deviceWidth: number, deviceHeight: number, header: any, nameItem: any,  renderer2: Renderer2) {
         if(deviceWidth === 360 && deviceHeight === 640) {
+          // renderer2.removeClass(nameItem.el, 'name-item');
+          // renderer2.setStyle(nameItem.el, 'margin-top', 'calc(100vh - ' + 80 +'vh)');
           renderer2.setStyle(header.el, 'height', 7 + 'vh');
         } else if(deviceWidth === 360 && deviceHeight === 700) {
           renderer2.setStyle(header.el, 'height', 5 + 'vh');
@@ -164,7 +167,7 @@ export class StorePagePresenter {
         //slot="fixed"
       }
     
-      scrolling(header: any, content: IonContent, toolbar: any, renderer2: Renderer2) {
+      scrolling(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2) {
         if(this.storeListingDetails.bannerId === 10) {
           renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
         } else if(this.storeListingDetails.bannerId === 7) {
@@ -191,7 +194,8 @@ export class StorePagePresenter {
               }
               renderer2.addClass(toolbar.el, 'toolbar-background');
               renderer2.removeStyle(header.el, 'height');
-              
+              // renderer2.removeStyle(nameItem.el, 'margin-top');
+              // renderer2.addClass(nameItem.el, 'name-item');
               this.storage.remove('back-to-store');
             }
           });
