@@ -32,7 +32,7 @@
         <ion-text *ngIf="preReservationDetails.storeType === 2">Το Ρακάδικο <b>{{preReservationDetails.name}}</b> σας ευχαριστει για την κρατηση σας:</ion-text>
         <br *ngIf="preReservationDetails.storeType === 2">
         <ion-text *ngIf="preReservationDetails.storeType === 2" class="reservation-text">
-          {{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και ώρα προσέλευσης {{ preReservationDetails.rakadikaTime.hours }}:{{ preReservationDetails.rakadikaTime.minutes }}
+          {{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και ώρα προσέλευσης {{ preReservationDetails.time.hours }}:{{ preReservationDetails.time.minutes }}
         </ion-text>
         
         <ion-note *ngIf="preReservationDetails.storeType === 2">

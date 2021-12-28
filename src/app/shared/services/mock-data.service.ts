@@ -1,4 +1,5 @@
-import { Availability } from "../models/Availability.model"
+import { Availability, DealsAvailability } from "../models/Availability.model"
+import { DetailsType } from "../models/DetailsType.model"
 import { DetailType, StoreTypeIdEnum } from "../models/enums.model"
 import { ListingStore } from "../models/ListingStore.model"
 import { ListingStores } from "../models/listingStores.model"
@@ -291,6 +292,62 @@ export let storePageStore: ListingStore[] = [
         ],
         weeklySchedule: [
             {
+                day: 0,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                ],
+                eventName: 'Τα σπάμε όλα',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                ]
+            },
+            {
                 day: 2,
                 isOpen: true,
                 hasEvent: true,
@@ -321,7 +378,38 @@ export let storePageStore: ListingStore[] = [
                 ] ,
                 person: 6,
                 price: 81.1,
-                dayTimes: []
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                ]
             },
             {
                 day: 5,
@@ -362,7 +450,38 @@ export let storePageStore: ListingStore[] = [
                 ] ,
                 person: 6,
                 price: 82.1,
-                dayTimes: []
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                ]
             }
         ]
     },
@@ -415,7 +534,7 @@ export let storePageStore: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 2,
+                day: 0,
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -428,7 +547,7 @@ export let storePageStore: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα',
+                eventName: 'Τα σπάμε όλα την Κυριακή',
                 musics: [
                     {
                         id: 1,
@@ -445,7 +564,102 @@ export let storePageStore: ListingStore[] = [
                 ] ,
                 person: 6,
                 price: 81.1,
-                dayTimes: []
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                ]
+            },
+            {
+                day: 2,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                eventName: 'Τα σπάμε όλα την Τρίτη',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                ]
             },
             {
                 day: 5,
@@ -469,7 +683,7 @@ export let storePageStore: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Τα σπάμε όλα',
+                eventName: 'Τα σπάμε όλα την Παρασκευή',
                 musics: [
                     {
                         id: 1,
@@ -486,7 +700,38 @@ export let storePageStore: ListingStore[] = [
                 ] ,
                 person: 6,
                 price: 82.1,
-                dayTimes: []
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                ]
             }
         ]
     }, 
@@ -1526,4 +1771,63 @@ export let PointsConfiguration = [
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
-]
+];
+
+export let DetailTypes: DetailsType[] = [
+    {
+        "code":1, //number
+         "name":"Διασκέδαση", //string
+         "description":"mpla mpla blou", //string
+    },
+    {
+        "code":2, //number
+        "name":"Εξυπηρέτηση", //string
+        "description":"mpla mpla blou", //string
+    },
+    {
+        "code":3, //number
+        "name":"Χώρος", //string
+        "description":"mpla mpla blou", //string
+    }
+];
+
+export let StepDealsAvailability: DealsAvailability = {
+    availability: (Math.floor(Math.random() * 6) + 18) > 9 ? true : false,
+    dayTimes: []
+}
+
+export let StepDealsAvailabilityRakadika: DealsAvailability = {
+    availability: (Math.floor(Math.random() * 6) + 18) > 9 ? true : false,
+    dayTimes: [
+        {
+            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            minutes: '00',
+            discount: '5'
+        },
+        {
+            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            minutes: '30',
+            discount: '50'
+        },
+        {
+            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            minutes: '00',
+            discount: '5'
+        },
+        {
+            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            minutes: '00',
+            discount: '5'
+        },
+        {
+            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            minutes: '30',
+            discount: '10'
+        },
+        {
+            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            minutes: '00',
+            discount: '0'
+        }
+    ]
+}

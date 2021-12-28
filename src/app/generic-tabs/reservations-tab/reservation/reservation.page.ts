@@ -144,7 +144,6 @@ export class ReservationPage implements OnInit, OnDestroy {
     // newWishDate.setMonth(10, 23);
     
     const reservationInfo = {
-      // reservationId: this.reservation.id,
       reservationDealId: this.reservation.dealId,
       currentReservedDay: newWishDate,
       currentReservedPeople: this.reservation.people,

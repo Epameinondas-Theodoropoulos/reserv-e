@@ -10,6 +10,8 @@ import { ApplicationHttpClient } from "src/app/shared/services/base-data.service
 import { ErrorService } from "src/app/shared/services/error.service";
 import { Days, StoresService } from "src/app/shared/services/stores.service";
 import { environment } from "src/environments/environment";
+import { DealsAvailability } from "../models/Availability.model";
+import { StepDealsAvailability, StepDealsAvailabilityRakadika } from "./mock-data.service";
 
 @Injectable()
 export class StoreStepDealsService {
@@ -31,7 +33,7 @@ export class StoreStepDealsService {
             return this._storeDealsSchedule.asObservable();
         }
 
-        fetchPeopleAvailability(storeId: number, dateFrom: Date, persons: number, storeType: number): Observable<any> {
+        fetchPeopleAvailability(storeId: number, dateFrom: Date, persons: number, storeType: number): Observable<DealsAvailability> {
             
             let PeopleAvailability: boolean = Math.floor(Math.random() * 21) > 10 ? true : false;
             // return of(PeopleAvailability).pipe(delay(500));
@@ -51,52 +53,62 @@ export class StoreStepDealsService {
                         storeType
                     }
                     
-                    return this.appHttpClient.post(environment.endpoints.store.availability, request);
-                }),
-                // take(1),
-                map((availability: any) => {
-                    console.log('Step-Deals Availability: ', availability)
-
                     if(storeType === StoreTypeIdEnum.rakadika) {
-                            const newMap = {
-                                availability,
-                                dayTimes: [
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '5'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '30',
-                                        discount: '50'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '5'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '5'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '30',
-                                        discount: '10'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '0'
-                                    },
-                                ]
-                            }
-                       return newMap; 
+                        return of(StepDealsAvailabilityRakadika);
+                    } else {
+                        return of(StepDealsAvailability);
                     }
-                    return availability;
+                    // return this.appHttpClient.post(environment.endpoints.store.availability, request);
+                }),
+                catchError(error => {
+                    this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση διαθεσιμότητας');
+                    return EMPTY;
+                    // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
                 })
+                // map((availability: any) => {
+                //     console.log('Step-Deals Availability For Spesific Day: ', availability)
+
+                //     // sta rakadika exei sxesi me tin wra gia ta deals. Sta club - mpouzoukia theloume mono tin wra kratisis kai an yparxei xwritikotita
+                //     if(storeType === StoreTypeIdEnum.rakadika) {
+                //             const newMap = {
+                //                 availability,
+                //                 dayTimes: [
+                //                     {
+                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //                         minutes: '00',
+                //                         discount: '5'
+                //                     },
+                //                     {
+                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //                         minutes: '30',
+                //                         discount: '50'
+                //                     },
+                //                     {
+                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //                         minutes: '00',
+                //                         discount: '5'
+                //                     },
+                //                     {
+                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //                         minutes: '00',
+                //                         discount: '5'
+                //                     },
+                //                     {
+                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //                         minutes: '30',
+                //                         discount: '10'
+                //                     },
+                //                     {
+                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                //                         minutes: '00',
+                //                         discount: '0'
+                //                     }
+                //                 ]
+                //             }
+                //        return newMap; 
+                //     }
+                //     return availability;
+                // })
             )
         }
 
@@ -115,7 +127,8 @@ export class StoreStepDealsService {
             .pipe(
                 map(store => {
                     const storeWithTimesSchedule: ListingSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
-                                // The days that do not have deals
+                    
+                    // The days that do not have deals
                     const excludeDays: number[] = (this.days.filter(
                         day => !(store.weeklySchedule.filter(
                         storeSchedule => storeSchedule.deals.length > 0 && storeSchedule.day === dayId).map(storeSchedule =>storeSchedule.day )
@@ -127,7 +140,7 @@ export class StoreStepDealsService {
                     this._storeDealsSchedule.next(storeDealsSchedule);
                 }),
                 catchError(err => {
-                    this.errorService.presentFailedAlert('Fetch Store Deals Schedule Error', err);
+                    this.errorService.presentFailedAlert('Πρόβλημα στην εύρεση προγράμματος για το μαγαζί', err);
                     return EMPTY;
                 })
             )

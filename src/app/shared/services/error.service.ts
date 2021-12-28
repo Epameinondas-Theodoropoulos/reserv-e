@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
-import { AlertController, IonTabButton, LoadingController, ModalController, NavController, Platform } from '@ionic/angular';
+import { AlertController, LoadingController, NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { leavingAnimation } from "../animation";
 
@@ -11,7 +11,7 @@ export class ErrorService {
         private alertCtrl: AlertController,
         private router: Router,
         private navCtrl: NavController,
-        private loadingCtrl: LoadingController
+        private loadingCtrl: LoadingController,
     ){}
 
     async presentFailedAlert(header: string, msg: string, from?: string, data?: any) {
@@ -39,12 +39,18 @@ export class ErrorService {
                   this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'), options);
                 } else if (from?.includes('/reservations-tab/reservation')) {
                   this.navCtrl.navigateBack('/home/tabs/reservations-tab', options);
+                } else if (from?.includes('step2-reservations-tab')) {
+                  this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/' + data, options);
+                } else if(this.router.url.includes('step2-stores-tab')) {
+                  this.navCtrl.navigateBack('/home/tabs/stores-tab/store/' + data, options);
+                }  else if(this.router.url.includes('step2-profile-tab')) {
+                  this.navCtrl.navigateBack('/home/tabs/profile-tab/favourites/store/' + data, options);
                 } else if(from?.includes('connectivity')) {
                   // nna emfanizetai to loading contron
                   this.alertCtrl.dismiss();
                   this.loadingCtrl.create({keyboardClose: true}).then(loadingCtrlEl => {
                     loadingCtrlEl.present();
-                  })
+                  });
                 } else if(!this.router.url.includes('auth') && !this.router.url.includes('home-choices')) {
                   const optionsHome: NavigationOptions = {
                     replaceUrl: true
@@ -54,60 +60,54 @@ export class ErrorService {
                 }
               }
             }
-            
           ],
     
         });
         await alert.present();
       }
 
-      connectivityFailderAlert() {
-        this.loadingCtrl.dismiss();
-      }
+    connectivityFailderAlert() {
+      this.loadingCtrl.dismiss();
+    }
 
-      async presentFailedAlertInfo(header: string, msg: string, from: string, companyId: number) {
-        const alert = await this.alertCtrl.create({
-          header: header,
-          message: msg,
-          buttons: [
-            {
-              text: 'OK',
-              handler: () => {
-                const options: NavigationOptions = {
-                  animation: leavingAnimation,
-                  queryParamsHandling: 'preserve'
-                }
+    async presentFailedAlertInfo(header: string, msg: string, from: string, companyId: number) {
+      const alert = await this.alertCtrl.create({
+        header: header,
+        message: msg,
+        buttons: [
+          {
+            text: 'OK',
+            handler: () => {
+              const options: NavigationOptions = {
+                animation: leavingAnimation,
+                queryParamsHandling: 'preserve'
+              }
 
-                if(from.includes('profile-tab')) {
-                  this.navCtrl.navigateBack(['/home/tabs/profile-tab/favourites/store', companyId], options);
-                } else if (from.includes('stores-tab')) {
-                  this.navCtrl.navigateBack(['/home/tabs/stores-tab/store/', companyId] , options);
-                }
+              if(from.includes('profile-tab')) {
+                this.navCtrl.navigateBack(['/home/tabs/profile-tab/favourites/store', companyId], options);
+              } else if (from.includes('stores-tab')) {
+                this.navCtrl.navigateBack(['/home/tabs/stores-tab/store/', companyId] , options);
               }
             }
-            
-          ],
-    
-        });
-        await alert.present();
-      }
+          }
+        ],
+      });
+      await alert.present();
+    }
 
-      async generalFailedAlert(header,msg) {
-        const alert = await this.alertCtrl.create({
-          header: header,
-          message: msg,
-          buttons: [
-            {
-              text: 'OK',
-              handler: () => {
-                
+    async generalFailedAlert(header,msg) {
+      const alert = await this.alertCtrl.create({
+        header: header,
+        message: msg,
+        buttons: [
+          {
+            text: 'OK',
+            handler: () => {
 
-              }
             }
-            
-          ],
-    
-        });
-        await alert.present();
-      }
+          }
+        ]
+      });
+      await alert.present();
+    }
 }

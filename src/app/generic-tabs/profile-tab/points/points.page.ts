@@ -58,52 +58,12 @@ export class PointsPage implements OnInit, OnDestroy {
           this.loading = false;
         }
         this.loadingCtrl.dismiss();
-      }))
-      // this.subs.push(this.pointsService.fetchReservations().subscribe(resp => {
-      //   if(resp === undefined) {
-      //     this.loadingCtrl.dismiss();
-      //   }
-      // }));
-      // this.subs.push(this.pointsService.fetchAllPointsOffers(true).subscribe());
-      // this.subs.push(this.pointsService.fetchAllPointsOffersOneEndPoint().subscribe(resp => {
-      //   if(resp === undefined) {
-      //     this.loadingCtrl.dismiss();
-      //   }
-      // }));
+      }));
     });
-
-    // this.subs.push(
-    //   this.pointsService.reservationsAllPoints
-    //   .subscribe((results: {reservations: any, pointsOffers: any}) => {
-    //     this.reservations = results.reservations;
-    //     this.pointsOffers = results.pointsOffers;
-    //     this.loading = false;
-    //     this.loadingCtrl.dismiss();
-    //   })
-
-    // );
-
   }
 
   ionViewWillEnter() {
-    // this.loadingCtrl.create({ keyboardClose: true })
-    // .then(loadingel => {
-    //   loadingel.present();
-    //   this.subs.push(this.pointsService.fetchPoints().subscribe(points => this.points = points));
-    //   this.subs.push(this.pointsService.fetchReservations().subscribe(resp => {
-    //     if(resp === undefined) {
-    //       this.loadingCtrl.dismiss();
-    //     }
-    //   }));
-    //   // this.subs.push(this.pointsService.fetchAllPointsOffers(true).subscribe());
-    //   this.subs.push(this.pointsService.fetchAllPointsOffersOneEndPoint(true).subscribe(resp => {
-    //     if(resp === undefined) {
-    //       this.loadingCtrl.dismiss();
-    //     }
-    //   }));
-    // });
     this.menuCtrl.enable(false, 'm1');
-
   }
 
   getIcon(attachmentId: number) {
@@ -111,7 +71,6 @@ export class PointsPage implements OnInit, OnDestroy {
   }
 
   goToStore(reservation: any) {
-    
     this.fromPage = 'points';
     this.fromTab = 'profile-tab';
     let animations: NavigationOptions = {
@@ -123,10 +82,7 @@ export class PointsPage implements OnInit, OnDestroy {
       }
     };
 
-    
-
     this.navCtrl.navigateForward(['../store/'+reservation.companyId], animations);
-
   }
 
   toggleDetailsPoints(title: string) {
@@ -152,7 +108,6 @@ export class PointsPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    
     this.subs.forEach(sub => sub.unsubscribe());
   }
 

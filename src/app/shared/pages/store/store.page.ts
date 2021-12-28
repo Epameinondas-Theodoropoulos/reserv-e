@@ -96,9 +96,9 @@ export class StorePage implements OnInit {
   logScrollEnd(event): void {
   }
 
-  scrolling(): void {
-    this.presenter.scrolling(this.header, this.content, this.toolbar, this.nameItem,  this.renderer2);
-  }
+  // scrolling(): void {
+  //   this.presenter.scrolling(this.header, this.content, this.toolbar, this.nameItem,  this.renderer2);
+  // }
 
   ionViewDidEnter(): void {
 

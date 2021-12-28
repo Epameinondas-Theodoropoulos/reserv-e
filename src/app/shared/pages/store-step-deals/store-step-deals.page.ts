@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { Deals } from 'src/app/shared/models/deals.model';
+import { Time } from '../../models/Time.model';
 import { StoreStepDealsPresenter } from './store-step-deals.presenter';
 @Component({
   selector: 'app-store-step-deals',
@@ -30,8 +31,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.storeWithTimesSchedule;
   }
 
-  get rakadikaTime() {
-    return this.presenter.rakadikaTime;
+  get time() {
+    return this.presenter.time;
   }
 
   get availability() {
@@ -61,6 +62,11 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   get fromTab() {
     return this.presenter.fromTab;
   }
+
+  get attendanceTime() {
+    return this.presenter.attendanceTime;
+  }
+
 
   constructor(
     private route: ActivatedRoute,
@@ -117,6 +123,10 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   
   getMinutes(hours: PickerColumnOption[]): PickerColumnOption[] {
     return this.presenter.getMinutes(hours);
+  }
+
+  attendanceTimeSelection(attendanceTime: Time) {
+    this.presenter.attendanceTimeSelection(attendanceTime);
   }
 
   continueStep3() {

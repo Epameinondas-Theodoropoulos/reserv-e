@@ -19,7 +19,8 @@ export enum ErrorCodes {
     UNAUTHORIZED = 'Unauthorized',
     NO_PLACE_FOUND = 'NO_PLACE_FOUND',
     NO_CONNECTION_ESTABILISHED = 'NO CONNECTION ESTABILISHED',
-    NOT_FOUND = 'NOT_FOUND'
+    NOT_FOUND = 'NOT_FOUND',
+    NO_AVAILABILITY = 'NO_AVAILABILITY'
 }
 
 export enum Counters {

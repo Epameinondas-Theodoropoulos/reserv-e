@@ -142,12 +142,12 @@ export class StoreStep3PagePresenter {
             }
             
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
-              const discount: number = parseInt(this.preReservationDetails.rakadikaTime.discounts) ;
+              const discount: number = parseInt(this.preReservationDetails.time.discounts) ;
               reservationForm.patchValue({discount : discount.toString()})
               const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
               reservationForm.patchValue({price: totalPrice.toString()});
               let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
-              wishdate.setHours( parseInt(this.preReservationDetails.rakadikaTime.hours),  parseInt(this.preReservationDetails.rakadikaTime.minutes));
+              wishdate.setHours( parseInt(this.preReservationDetails.time.hours),  parseInt(this.preReservationDetails.time.minutes));
               reservationForm.patchValue({wishdate: wishdate}); 
               
             }

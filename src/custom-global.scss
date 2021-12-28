@@ -12,7 +12,10 @@
 
     mwl-calendar-month-view {
         .cal-month-view {
-            // background-color: rgb(180, 121, 204);
+            // background-color: rgb(62, 58, 70);
+            // background-color: #1a1333;
+            // background-color: #694dcf;
+            background-color: transparent;
         }
 
         .cal-month-view .cal-cell-row {
@@ -20,10 +23,24 @@
 
         }
 
+        // h dexia meria tou stroggylou border epeidh epilakiptotan na fainetai kai auti mauri
+        .cal-month-view .cal-day-cell:not(:last-child) {
+            border-right-color: rgb(255, 255, 255);
+            border-right-width: 2px;
+        }
+
+        // ta border pou fainontai stroggyla
+        .cal-month-view .cal-day-cell {
+            border: 1px solid;
+        }
+
         .cal-month-view .cal-day-cell {
             min-height: 0px !important;
-            border-radius: 10%;
+            border-radius: 40%;
+            margin-right: 5px;
+            margin-bottom: 5px;
         }
+
 
         // .cal-month-view .cal-day-cell:focus {
         //     outline-color: rgb(144, 25, 160);
@@ -37,15 +54,35 @@
         }
 
         .cal-month-view .cal-cell-top {
-            min-height: 0px !important;
+            min-height: 30px !important;
         }
 
         .cal-month-view .cal-day-cell.cal-today .cal-day-number {
             font-size: 1.2em; 
         }
 
+        //ta border sto kath row pou perilambanei kai ta bottom
         .cal-month-view .cal-days .cal-cell-row {
             background-color: transparent;
+            border: 0;
+        }
+
+        // ta border genika to calendar ektos apo to bottom
+        .cal-month-view .cal-days {
+            border: 0;
+        }
+
+        .cal-month-view .cal-event {
+            width: 7px;
+            height: 7px;
+        }
+
+        .cal-month-view .cal-events {
+            justify-content: center;
+        }
+
+        .cal-month-view .cal-day-cell.cal-weekend .cal-day-number {
+            color: revert;
         }
 
         .cal-month-view .bg-pink,
@@ -56,12 +93,19 @@
     
     }
 
+    .cal-month-view .cal-day-cell.cal-today {
+        background-color: revert;
+    }
     
     .selected-day-of-month {
-        outline-color: rgb(0, 155, 179) !important;
+        outline-color: rgb(218,165,32) !important;
         outline-style: auto !important;
         outline-width: 1px !important;
-        background-color: #9180cfa9 !important;
+        background-color: #8777be5e !important;
+    }
+
+    .cal-event-highlight {
+        background-color: revert !important;
     }
 
 ion-button, ion-label {

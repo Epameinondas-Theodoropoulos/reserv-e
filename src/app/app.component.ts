@@ -56,7 +56,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private previousAuthState = false;
   userId: number;
   hide: boolean = false;
-  darkmode: boolean = false;
+  darkmode: boolean = true;
   language: string = 'Αλλαγή σε Αγγλικά' 
   connectivity: boolean;
 
@@ -76,7 +76,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('reviewed-store-details'); //prosorina sxolio gia na mhn mpainovgainoyme
     this.storage.remove('reservationId'); //prosorina sxolio gia na mhn mpainovgainoyme
     this.storage.set('auth-page', false);
-
+    this.renderer.setAttribute(document.body, 'data-theme', 'dark')
     this.connectivity = true;
     
     this.authSub = this.authServiceOld.userIsAuthneticated.subscribe(isAuth => {

@@ -1,6 +1,27 @@
-ion-list {
+ion-content {
     padding-left: 14px;
     padding-right: 14px;
+}
+
+ion-grid {
+    --ion-grid-columns:  16;
+    ion-item {
+        --padding-start: 0;
+    }
+
+    .labels {
+        ion-icon {
+            font-size: 0.9em;
+        }
+
+        fa-icon {
+            font-size: 0.9em;
+        }
+
+        ion-label {
+            font-size: 0.8em;
+        }
+    }
 }
 
 .item-padding {
@@ -117,9 +138,17 @@ ion-card {
 } 
 
 .selected {
-    background: var(--ion-color-success);
+    background: #aa93c1;
 }
 
 .note {
     width: 100%;
+}
+
+.selected-chip {
+    background-color: #aa93c1;
+}
+
+.time {
+    margin-top: 2vh;
 }

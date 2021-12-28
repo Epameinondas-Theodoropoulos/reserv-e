@@ -72,7 +72,6 @@ export class StoreStep3Service {
                   return null//phoneBackEnd.internationalNumber;
             }), take(1)),
         }).pipe(
-
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού');
                 return EMPTY;

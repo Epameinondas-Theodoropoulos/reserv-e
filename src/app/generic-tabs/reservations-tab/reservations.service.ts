@@ -144,6 +144,10 @@ export class ReservationsService {
                 }
 
                 return this.appHttpClient.put(environment.endpoints.store.reservation, request);
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην επεξεργασία της κράτησης');
+                return EMPTY;
             })
         )
     }

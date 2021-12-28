@@ -37,7 +37,7 @@ import { MinimumReservation } from "../../models/minimumReservation.model";
 import { ListingSchedule } from "../../models/ListingSchedule.model";
 import { Counters, StoreTypeIdEnum } from "../../models/enums.model";
 import { Deals } from "../../models/deals.model";
-import { RakadikaTime } from "../../models/RakadikaTime.model";
+import { Time } from "../../models/Time.model";
 import { StorageService } from "../../../shared/services/storage.service";
 import { StoreStep2Service } from "../../../shared/services/store-step2.service";
 import { StoreTabService } from "../../../shared/services/store-tab.service";
@@ -47,6 +47,9 @@ import { DealModalPage } from "../deal-modal/deal-modal.page";
 import { DayTimes } from "../../models/DayTimes.model";
 import { Availability } from "../../models/Availability.model";
 import { RecurringEvent } from "../../models/RecurringEvent.model";
+import { connectableObservableDescriptor } from "rxjs/internal/observable/ConnectableObservable";
+import * as _ from 'lodash';
+import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 const colors: any = {
   red: {
@@ -128,7 +131,7 @@ export class StoreStep2Presenter {
   storeSchedule: ListingSchedule;
   previousReservationDay: MonthViewDay<any>;
   storeId: string;
-  rakadikaTime: RakadikaTime;
+  time: Time;
   reservationId: number;
   monthViewDays: MonthViewDay[] = [];
   renderEvent: CalendarMonthViewBeforeRenderEvent;
@@ -159,6 +162,14 @@ export class StoreStep2Presenter {
   reservation: Reservations;
   currentReservedDay: Date;
 
+  availabilityLoading: boolean = false;
+  availabilityLoadingFirst: boolean = true;
+
+  attendanceTime: Time;
+  checkAttendance: boolean = false;
+
+  selectedEvent: CalendarEvent<any>;
+
   constructor(
     private navCtrl: NavController,
     private storesService: StoresService,
@@ -169,19 +180,20 @@ export class StoreStep2Presenter {
     private pickerController: PickerController,
     private storeTabService: StoreTabService,
     private loadingCtrl: LoadingController,
-    private router: Router
+    private router: Router,
   ) {}
 
   init(route: ActivatedRoute) {
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;
-    this.rakadikaTime = null;
+    this.time = null;
     this.reservationDay = null;
     this.days = this.storesService.days;
     let dat = new Date(Date.now());
     let itemDay = this.days.find((day) => day.id === dat.getDay());
     this.currentDay = itemDay.id;
+    this.selectedEvent = null;
 
     route.queryParams.subscribe((queryParams) => {
       this.fromPage = queryParams.fromPage;
@@ -245,7 +257,6 @@ export class StoreStep2Presenter {
                     this.peopleNum = reservationInfo.currentReservedPeople;
                     this.bottlesNum = reservationInfo.currentReservedBottles;
                 }
-
             })
             .then(() => {
 
@@ -279,7 +290,7 @@ export class StoreStep2Presenter {
                     return;
                   }
 
-                  this.store = store;
+                  this.store = _.cloneDeep(store);
                   this.storeType = this.store.storeType;
 
                   if (
@@ -323,13 +334,15 @@ export class StoreStep2Presenter {
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;
-    this.rakadikaTime = null;
+    this.time = null;
     this.reservationDay = null;
     this.previousReservationDay = null;
     this.availiableTimes = true;
     this.plus_minus_clicked = false;
     this.monthViewDays = [];
     this.menuCtrl.enable(false, "m1");
+    this.attendanceTime = null;
+    this.selectedEvent = null;
 
     let dat = new Date(Date.now());
     let itemDay = this.days.find((day) => day.id === dat.getDay());
@@ -344,20 +357,20 @@ export class StoreStep2Presenter {
             text: "Ακύρωση",
             role: "cancel",
             handler: (resp) => {
-              // this.rakadikaTime = null;
+              // this.time = null;
             },
           },
           {
             text: "ΟΚ",
             handler: (time: any) => {
               if (time.Hours?.value && time.Minutes?.value) {
-                this.rakadikaTime = {
+                this.time = {
                   hours: time.Hours.value,
                   minutes: time.Minutes.value,
                   discounts: time.Discounts.value,
                 };
               }
-              console.log(this.rakadikaTime);
+              console.log(this.time);
             },
           },
         ],
@@ -660,6 +673,13 @@ export class StoreStep2Presenter {
         day.cssClass = monethViewDay.cssClass;
       }
     });
+
+    if(this.availabilityLoadingFirst) {
+      this.availabilityLoadingFirst = false;
+    } else {
+      this.availabilityLoading = false;
+    }
+    
   }
 
   minusClick(minusName: string): void {
@@ -734,6 +754,7 @@ export class StoreStep2Presenter {
   }
 
   checkAvailability(): void {
+    this.availabilityLoading = true;
     const dateFrom: Date = new Date(Date.now());
     const dateTo: Date = addWeeks(endOfWeek(dateFrom), 3.6);
     this.storeStep2Service
@@ -742,7 +763,9 @@ export class StoreStep2Presenter {
         dateFrom,
         dateTo,
         this.peopleNum,
-        this.storeType
+        this.storeType,
+        this.reservationId,
+        this.fromPage
       )
       .subscribe((availabilityDays) => {
         if (this.storeType !== StoreTypeIdEnum.rakadika) {
@@ -789,7 +812,7 @@ export class StoreStep2Presenter {
         if (
           this.previousReservationDay &&
           this.previousReservationDay.date.getTime() !==
-            this.reservationDay.date.getTime()
+            this.reservationDay?.date.getTime()
         ) {
           const index = this.monthViewDays.findIndex(
             (monthDay) =>
@@ -862,7 +885,7 @@ export class StoreStep2Presenter {
 
             // New times now. So the hours and minutes that are available maybe have changed.
             // We should set it to null, so the user open and select the new ones
-            this.rakadikaTime = null;
+            this.time = null;
 
             //if has availiable times
             if (this.availiableTimes) {
@@ -882,30 +905,39 @@ export class StoreStep2Presenter {
             }
           }
 
+          console.log(this.storeSchedule);
+
+
           //refresh the selected reservation day in calendar days
           const reservationDayIndex = this.monthViewDays.findIndex(
             (monthDay) =>
               monthDay.date.getTime() === this.reservationDay.date.getTime()
           );
-          this.monthViewDays[reservationDayIndex].cssClass = this.monthViewDays[
-            reservationDayIndex
-          ].inMonth
-            ? "selected-day-of-month"
-            : undefined;
-          this.reservationDay.cssClass = this.monthViewDays[reservationDayIndex]
-            .inMonth
-            ? "selected-day-of-month"
-            : undefined;
+
+          if (this.monthViewDays[reservationDayIndex].inMonth) {
+            this.monthViewDays[reservationDayIndex].cssClass = "selected-day-of-month";
+            this.reservationDay.cssClass = "selected-day-of-month"
+            this.reservationDay.inMonth = true;
+          } else {
+            this.monthViewDays[reservationDayIndex].cssClass = undefined;
+            this.reservationDay.cssClass = undefined
+            this.reservationDay.inMonth = false;
+            this.selectedEvent = null;
+            this.attendanceTime = null;
+            this.reservationDay = null;
+          }
         }
 
         this.refresh.next();
       });
   }
 
-  selectedDay(selected: any): void {
+  selectedDay(selected: {day: MonthViewDay, sourceEvent: any}, route: ActivatedRoute): void {
     console.log(selected.sourceEvent.currentTarget.classList);
+    this.attendanceTime = null;
+    this.selectedEvent = null;
 
-    if (selected.day.inMonth) {
+    if (selected.day.inMonth && !this.availabilityLoading) {
       this.reservationDay = selected.day;
 
       if (this.previousReservationDay) {
@@ -940,20 +972,23 @@ export class StoreStep2Presenter {
         }
       } else if (this.storeType === StoreTypeIdEnum.rakadika) {
         this.availiableTimes = true;
-        this.rakadikaTime = null;
+        this.time = null;
         if (this.peopleNum === 0) {
           this.plusClick(Counters.PlusPeople);
         } else {
           this.checkAvailability();
         }
       }
+
     } else {
+
     }
   }
 
-  eventClicked(event: CalendarEvent<any>, route: ActivatedRoute): void {
-    if (event.id === "deal") {
-      const eventDay = event.start.getDay();
+  eventClicked(id: string, route: ActivatedRoute): void {
+    if (id === "deal") {
+      this.selectedEvent = this.reservationDay.events.find(e => e.id === 'deal');
+      const eventDay = this.selectedEvent.start.getDay();
       const schedule = this.store.weeklySchedule.find(
         (storeSchedule) => storeSchedule.day === eventDay
       );
@@ -981,7 +1016,7 @@ export class StoreStep2Presenter {
                 findDay: findDay,
                 name: this.store.name,
                 address: this.store.address,
-                date: new Date(event.start),
+                date: new Date(this.selectedEvent.start),
                 storeType: this.store.storeType,
               };
               this.storage.set("dealModal", deal).then((resp) => {
@@ -1017,9 +1052,13 @@ export class StoreStep2Presenter {
                 }
 
               });
+            } else {
+              this.selectedEvent = null;
             }
           });
         });
+    } else if(id === 'party') {
+      this.selectedEvent = this.reservationDay.events.find(e => e.id === 'party');
     }
   }
 
@@ -1039,6 +1078,7 @@ export class StoreStep2Presenter {
         people: this.peopleNum,
         price: this.storeSchedule.price,
         bottles: this.bottlesNum,
+        time: this.attendanceTime,
         dealInfo: null,
       };
     } else if (this.storeType === StoreTypeIdEnum.rakadika) {
@@ -1050,7 +1090,7 @@ export class StoreStep2Presenter {
         reservationDay: this.reservationDay,
         people: this.peopleNum,
         price: this.storeSchedule.price,
-        rakadikaTime: this.rakadikaTime,
+        time: this.time,
         dealInfo: null,
       };
     }
@@ -1069,7 +1109,6 @@ export class StoreStep2Presenter {
   }
 
   back(): void {
-
     if(this.fromTab === 'stores-tab') {
         const animations: NavigationOptions = { 
             animation: leavingAnimation,
@@ -1121,6 +1160,10 @@ export class StoreStep2Presenter {
         this.storage.remove("reservationInfo");
     }
 
+  }
+
+  attendanceTimeSelection(attendanceTime: Time) {
+    this.attendanceTime = attendanceTime;
   }
 
   onDestroy() {

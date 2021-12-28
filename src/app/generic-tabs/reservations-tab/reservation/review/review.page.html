@@ -34,7 +34,7 @@
   </ion-list>
 </ion-content>
 
-<ion-footer>
+<ion-footer *ngIf="!loading">
   <ion-button expand="full" class="review-button" (click)="sendReview()" [disabled]="check()" > 
     Συνέχεια C
   </ion-button>

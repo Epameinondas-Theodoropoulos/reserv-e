@@ -1,7 +1,5 @@
 import { Address } from "./address.model";
 import { StoreTypeIdEnum } from "./enums.model";
-import { RakadikaTime } from "./RakadikaTime.model";
-import {MonthViewDay} from 'calendar-utils';
 
 export interface Reservations {
     id: number;

@@ -7,6 +7,7 @@ import { ErrorCodes } from "src/app/shared/models/enums.model";
 import { Review } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
+import { DetailTypes } from "src/app/shared/services/mock-data.service";
 import { environment } from "src/environments/environment";
 
 
@@ -40,24 +41,6 @@ export class ReviewService {
         )
     }
 
-    detailTypes: DetailsType[] = [
-        {
-            "code":1, //number
-             "name":"Διασκέδαση", //string
-             "description":"mpla mpla blou", //string
-        },
-        {
-            "code":2, //number
-            "name":"Εξυπηρέτηση", //string
-            "description":"mpla mpla blou", //string
-        },
-        {
-            "code":3, //number
-            "name":"Χώρος", //string
-            "description":"mpla mpla blou", //string
-        }
-    ]
-
     fetchReviewDetailTypes(): Observable<any> {
         return this.authService.userId
         .pipe(
@@ -68,11 +51,11 @@ export class ReviewService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                // return of(this.detailTypes).pipe(delay(500));
-                return this.appHttpClient.get(environment.endpoints.store.appreviewtype);
+                return of(DetailTypes).pipe(delay(500));
+                // return this.appHttpClient.get(environment.endpoints.store.appreviewtype);
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Πρόβλημα με την σελίδα',err);
+                this.errorService.presentFailedAlert('Πρόβλημα με την αξιολόγηση',err);
                 return EMPTY;
             })
         )

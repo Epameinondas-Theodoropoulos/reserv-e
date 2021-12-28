@@ -42,7 +42,7 @@ export class PointsService {
 
     fetchPoints() {
         return this.authService.points.pipe(
-            map(points => points = 1250)
+            map(points => points = 3500)
         );
     }
 
@@ -70,13 +70,8 @@ export class PointsService {
                 //     mapReservations.push({...rsrv, pointswon: 250});
                 // });
                 // return mapReservations;
+                return reservations;
             }),
-            // tap(mapReservations => {
-            //     if(!mapReservations) {
-            //         throw new Error(ErrorCodes.NOT_FOUND);
-            //     }
-            //     // this._reservations$.next(mapReservations);
-            // }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Προβλημα με την εύρεση των κρατήσεων', 'profile-tab/points');
                 return of(undefined);

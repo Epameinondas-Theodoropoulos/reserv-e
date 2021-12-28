@@ -1,6 +1,6 @@
 import { Address } from "./address.model";
 import { StoreTypeIdEnum } from "./enums.model";
-import { RakadikaTime } from "./RakadikaTime.model";
+import { Time } from "./Time.model";
 import {MonthViewDay} from 'calendar-utils';
 
 export class ReservationDetails {
@@ -12,7 +12,7 @@ export class ReservationDetails {
     people: number;
     price: number;
     bottles?: number;
-    rakadikaTime?: RakadikaTime;
+    time?: Time;
     dealInfo?: {
         id: number;
         description: string;

@@ -18,14 +18,14 @@
 </ion-header>
 
 <!-- If true, the content will scroll behind the headers and footers. This effect can easily be seen by setting the toolbar to transparent. -->
-<ion-content *ngIf="!isLoading" [scrollEvents]="true" 
+<ion-content  [scrollEvents]="true" 
 (ionScrollStart)="logScrollStart($event)"
 (ionScroll)="logScrolling($event)"
 (ionScrollEnd)="logScrollEnd($event)"
 >
 
   <!-- <div  > -->
-    <ion-list lines="none">
+    <ion-list *ngIf="!isLoading" lines="none">
 
       <ion-item #nameItem id="nameItem" >
         <ion-label slot="start" class="name">
@@ -145,7 +145,7 @@
   <br>
 </ion-content>
 
-<ion-footer>
+<ion-footer *ngIf="!isLoading">
   <ion-button expand="full" (click)="reservationNow()" class="reservation-button"> 
     Κάνε κράτηση τώρα
   </ion-button>

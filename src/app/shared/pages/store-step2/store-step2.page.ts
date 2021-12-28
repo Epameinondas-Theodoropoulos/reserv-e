@@ -1,46 +1,18 @@
-import { ChangeDetectorRef, Component, Injectable, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { NavController, ModalController, MenuController, PickerController, IonDatetime, LoadingController } from '@ionic/angular';
-import { MinimumReservation } from 'src/app/shared/models/minimumReservation.model';
-import { StorageService } from 'src/app/shared/services/storage.service';
-import { Days, StoresService } from 'src/app/shared/services/stores.service';
+import { ChangeDetectorRef, Component, Injectable, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import {
   CalendarEvent,
   CalendarMonthViewBeforeRenderEvent,
-  CalendarMonthViewComponent,
   CalendarUtils,
-  CalendarView,
 } from 'angular-calendar';
 import {
   endOfWeek,
-  endOfDay,
   addWeeks,
-  addHours,
 } from 'date-fns';
-import RRule from 'rrule';
-import { ViewPeriod } from 'calendar-utils';
-import { GetMonthViewArgs, MonthView, MonthViewDay } from 'calendar-utils';
-import { Observable, Subject } from 'rxjs';
-import { Deals } from 'src/app/shared/models/deals.model';
-import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
-import { ListingStore } from 'src/app/shared/models/ListingStore.model';
-import { Counters, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { PickerOptions } from "@ionic/core";
+import { GetMonthViewArgs, MonthView } from 'calendar-utils';
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
-import { CalendarMonthCellComponent } from 'angular-calendar/modules/month/calendar-month-cell.component';
-import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { RakadikaTime } from 'src/app/shared/models/RakadikaTime.model';
-import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
-import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
-import { Reservations } from 'src/app/shared/models/Reservations.model';
-import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
-import { StoreTabService } from 'src/app/shared/services/store-tab.service';
-import { Availability } from 'src/app/shared/models/Availability.model';
-import { DayTimes } from 'src/app/shared/models/DayTimes.model';
-import { DealModal } from 'src/app/shared/models/DealModal.model';
-import { RecurringEvent } from 'src/app/shared/models/RecurringEvent.model';
 import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step2.presenter';
+import { Time } from '../../models/Time.model';
 
 @Injectable()
 export class MyCalendarUtils extends CalendarUtils {
@@ -110,8 +82,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.storeSchedule;
   }
 
-  get rakadikaTime() {
-    return this.presenter.rakadikaTime;
+  get time() {
+    return this.presenter.time;
   }
 
   get refresh() {
@@ -120,6 +92,18 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   get fromTab() {
     return this.presenter.fromTab;
+  }
+
+  get availabilityLoading() {
+    return this.presenter.availabilityLoading;
+  }
+
+  get attendanceTime() {
+    return this.presenter.attendanceTime;
+  }
+
+  get selectedEvent() {
+    return this.presenter.selectedEvent;
   }
 
   // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
@@ -186,11 +170,11 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   selectedDay(selected: any): void {
-    this.presenter.selectedDay(selected);
+    this.presenter.selectedDay(selected, this.route);
   }
-
-  eventClicked(event: CalendarEvent<any>): void {
-    this.presenter.eventClicked(event, this.route);
+  
+  eventClicked(id: string): void {
+    this.presenter.eventClicked(id, this.route);
   }
 
   continueStep3() {
@@ -201,8 +185,16 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.presenter.back();
   }
 
-  
+  attendanceTimeSelection(attendanceTime: Time) {
+    this.presenter.attendanceTimeSelection(attendanceTime);
+  }
+
   ngOnDestroy() {
     this.presenter.onDestroy();
+  }
+
+  ckeck(day: any) {
+    let ret = day.date.getTime() === this.reservationDay?.date.getTime();
+    return ret;
   }
 }
