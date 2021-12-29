@@ -16,11 +16,13 @@ export class HomeChoicesPage implements OnInit {
   perioxi: string = 'Αθήνα';
   open: boolean;
   @ViewChild('clubs') clubs;
-  @ViewChild('mpouzoukia') mpouzoukia;
+  @ViewChild('liveStages') liveStages;
   @ViewChild('rakadika') rakadika;
+  @ViewChild('bar') bar;
   clubsimg = '../../assets/img/clubs/club-image.jpg';
-  mpouzoukiaimg = '../../assets/img/clubs/mpouzoukia.jpg';
+  liveStagesimg = '../../assets/img/clubs/mpouzoukia.jpg';
   rakadikaimg = '../../assets/img/clubs/rakadika.jpg';
+  barimg = '../../assets/img/bar2.jpg';
   logo = '../../assets/img/reserve.jpg';
 
   constructor(
@@ -42,7 +44,7 @@ export class HomeChoicesPage implements OnInit {
   }
 
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.open = false;
     // this.locationService.getCurrentCoordinates();
     this.locationService.address.subscribe(perioxi => {
@@ -63,21 +65,24 @@ export class HomeChoicesPage implements OnInit {
  
   }
 
-  ionViewDidEnter() {
+  ionViewDidEnter(): void {
     this.menuCtrl.enable(true, 'm1'); 
 
   }
 
 
-  ngAfterViewInit() {
+  ngAfterViewInit(): void {
+    this.renderer.setAttribute(this.bar.el, 'style', 'opacity: 0.5')
     this.renderer.setAttribute(this.clubs.el, 'style', 'background-image: url('+ this.clubsimg +')')
-    this.renderer.setAttribute(this.mpouzoukia.el, 'style', 'background-image: url('+ this.mpouzoukiaimg +')')
+    this.renderer.setAttribute(this.liveStages.el, 'style', 'background-image: url('+ this.liveStagesimg +')')
     this.renderer.setAttribute(this.rakadika.el, 'style', 'background-image: url('+ this.rakadikaimg +')')
-    console.log(this.mpouzoukia.el)
+    this.renderer.setAttribute(this.bar.el, 'style', 'background-image: url('+ this.barimg +')')
+    
+    console.log(this.liveStages.el)
   
   }
 
-  navigateHome(storeType: string) {
+  navigateHome(storeType: string): void {
     if(this.perioxi !== ErrorCodes.NO_PLACE_FOUND) {
       this.storage.set('storeType', StoreTypeIdEnum[storeType]);
       this.navCtrl.navigateForward('/home/tabs/stores-tab');

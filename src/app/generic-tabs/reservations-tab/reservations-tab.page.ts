@@ -4,6 +4,7 @@ import { LoadingController, MenuController, NavController } from '@ionic/angular
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { forkJoin } from 'rxjs';
 import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
@@ -21,6 +22,7 @@ export class ReservationsTabPage implements OnInit {
   selectedSegment: string = 'valid';
   isLoading: boolean;
   isCancelLoading: boolean;
+  storeTypeIdEnum = StoreTypeIdEnum;
 
   constructor(
     private storage: StorageService,

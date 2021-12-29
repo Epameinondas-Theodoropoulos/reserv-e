@@ -11,7 +11,7 @@
   </ion-toolbar>
 
   <ion-segment  [(ngModel)]="selectedSegment"  mode="ios">
-    <ion-segment-button value="music" *ngIf="storeType === 1 || storeType === 3" >
+    <ion-segment-button value="music" *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeTypeIdEnum.bar" >
       <ion-label>Μουσική</ion-label>
     </ion-segment-button>
     <ion-segment-button value="choices">
@@ -97,11 +97,11 @@
               </ion-item>
             </ion-col>
             <ion-col size="6">
-              <ion-item class="noBottomBorder" *ngIf="storeType === 1 || storeType === 3">
+              <ion-item class="noBottomBorder" *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeTypeIdEnum.bar">
                 <ion-label>{{party.label}}</ion-label>
                 <ion-checkbox slot="start" [disabled]="radioDaySelection === null" color="success" (ionChange)="changeOptionsFilters(party)" [(ngModel)]="party.isChecked"></ion-checkbox>
               </ion-item>
-              <ion-item class="noBottomBorder" *ngIf="storeType === 2">
+              <ion-item class="noBottomBorder" *ngIf="storeType === storeTypeIdEnum.rakadika">
                 <ion-label>{{live.label}}</ion-label>
                 <ion-checkbox slot="start" [disabled]="radioDaySelection === null" color="success" (ionChange)="changeOptionsFilters(live)" [(ngModel)]="live.isChecked"></ion-checkbox>
               </ion-item>

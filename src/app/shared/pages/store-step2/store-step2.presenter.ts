@@ -37,7 +37,6 @@ import { MinimumReservation } from "../../models/minimumReservation.model";
 import { ListingSchedule } from "../../models/ListingSchedule.model";
 import { Counters, StoreTypeIdEnum } from "../../models/enums.model";
 import { Deals } from "../../models/deals.model";
-import { Time } from "../../models/Time.model";
 import { StorageService } from "../../../shared/services/storage.service";
 import { StoreStep2Service } from "../../../shared/services/store-step2.service";
 import { StoreTabService } from "../../../shared/services/store-tab.service";
@@ -131,7 +130,7 @@ export class StoreStep2Presenter {
   storeSchedule: ListingSchedule;
   previousReservationDay: MonthViewDay<any>;
   storeId: string;
-  time: Time;
+  time: DayTimes;
   reservationId: number;
   monthViewDays: MonthViewDay[] = [];
   renderEvent: CalendarMonthViewBeforeRenderEvent;
@@ -165,10 +164,11 @@ export class StoreStep2Presenter {
   availabilityLoading: boolean = false;
   availabilityLoadingFirst: boolean = true;
 
-  attendanceTime: Time;
+  attendanceTime: DayTimes;
   checkAttendance: boolean = false;
 
   selectedEvent: CalendarEvent<any>;
+  storeTypeIdEnum = StoreTypeIdEnum;
 
   constructor(
     private navCtrl: NavController,
@@ -367,7 +367,7 @@ export class StoreStep2Presenter {
                 this.time = {
                   hours: time.Hours.value,
                   minutes: time.Minutes.value,
-                  discounts: time.Discounts.value,
+                  discount: time.Discounts.value,
                 };
               }
               console.log(this.time);
@@ -725,14 +725,11 @@ export class StoreStep2Presenter {
   }
 
   plusClick(plusName: string): void {
-    //episis gia ta rakadika tha prepei na epistrefei to megisto arithmo atomwn poy mporei na valei kathe fora
-    // gia ta club epishs ton megisto arithmo atomwn.
 
     if (plusName === Counters.PlusPeople) {
-      if (this.peopleNum < 21) {
-        // prosorina vazw to 21. tha prepei na to pairnei apo to back end
-        this.peopleNum++;
+      if (this.peopleNum < this.store.maxPeople) {
 
+        this.peopleNum++;
         this.checkAvailability();
 
         // if is 1 person more that the capcity then take the right amount of bottles for this number
@@ -954,30 +951,32 @@ export class StoreStep2Presenter {
 
       if (
         this.storeType === StoreTypeIdEnum.clubs ||
-        this.storeType === StoreTypeIdEnum.mpouzoukia
+        this.storeType === StoreTypeIdEnum.liveStages
       ) {
-        if (this.bottlesNum === 0) {
-          this.bottlesNum = 1;
-        } else {
-        }
-        if (this.peopleNum === 0) {
-          this.plusClick(Counters.PlusPeople);
-        } else {
-          if (this.bottlesNum * this.storeSchedule.person < this.peopleNum) {
-            this.bottlesNum = Math.ceil(
-              this.peopleNum / this.storeSchedule.person
-            );
+          if (this.bottlesNum === 0) {
+            this.bottlesNum = 1;
+          } else {
+            
           }
-          this.checkAvailability();
-        }
+          
+          if (this.peopleNum === 0) {
+            this.plusClick(Counters.PlusPeople);
+          } else {
+            if (this.bottlesNum * this.storeSchedule.person < this.peopleNum) {
+              this.bottlesNum = Math.ceil(
+                this.peopleNum / this.storeSchedule.person
+              );
+            }
+            this.checkAvailability();
+          }
       } else if (this.storeType === StoreTypeIdEnum.rakadika) {
-        this.availiableTimes = true;
-        this.time = null;
-        if (this.peopleNum === 0) {
-          this.plusClick(Counters.PlusPeople);
-        } else {
-          this.checkAvailability();
-        }
+          this.availiableTimes = true;
+          this.time = null;
+          if (this.peopleNum === 0) {
+            this.plusClick(Counters.PlusPeople);
+          } else {
+            this.checkAvailability();
+          }
       }
 
     } else {
@@ -1067,7 +1066,7 @@ export class StoreStep2Presenter {
 
     if (
       this.storeType === StoreTypeIdEnum.clubs ||
-      this.storeType === StoreTypeIdEnum.mpouzoukia
+      this.storeType === StoreTypeIdEnum.liveStages
     ) {
       preReservationDetails = {
         id: this.store.id,
@@ -1162,7 +1161,7 @@ export class StoreStep2Presenter {
 
   }
 
-  attendanceTimeSelection(attendanceTime: Time) {
+  attendanceTimeSelection(attendanceTime: DayTimes) {
     this.attendanceTime = attendanceTime;
   }
 

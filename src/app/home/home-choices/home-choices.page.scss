@@ -7,31 +7,48 @@ ion-header {
 }
 
 
-ion-list {
-    padding: 0;
-    background: black;
-    ion-card {
-        margin: 0;
-        ion-card-header {
-            display: flex;
-            justify-content: center;
-            align-content: center;
-            align-items: center;
-            height: 100%;
-            font-size: 3em;
-            color: white;
-            font-weight: 800;
-        }
-    }
 
+ion-card {
+    margin: 0;
+    ion-card-header {
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        align-items: center;
+        height: 100%;
+        font-size: 2.5em;
+        color: rgb(255, 255, 255);
+        font-weight: 800;
+        background-color: #6346814f;
+    }
 }
 
 .imageList {
+   
     background-position: center; /* Center the image */
     background-repeat: no-repeat; /* Do not repeat the image */
     background-size: cover; /* Resize the background image to cover the entire container */
-    height: 27.7vh;
+    height: 20vh;
     
+    @media only screen and (min-width: 360px) and(min-height: 640px)  {
+        height: 20.6vh;
+    }
+    
+    @media only screen and (min-width: 360px) and (min-height: 700px)  {
+        height: 18vh;
+    }
+    
+    @media only screen and (min-width: 384px) and (min-height: 640px)  {
+        height: 20vh;
+    }
+    
+    @media only screen and (min-width: 411px)  {
+        height: 21vh;
+    }
+    
+    @media only screen and (min-width: 414px)  {
+        height: 22vh;
+    }
 }
 
 ion-toolbar {

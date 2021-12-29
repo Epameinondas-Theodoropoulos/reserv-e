@@ -13,6 +13,7 @@ export class FinalPresenter {
     preReservationDetails: ReservationDetails;
     loading: boolean;
     platformSub$: Subscription;
+    storeTypeIdEnum = StoreTypeIdEnum;
 
     constructor(
         private storage: StorageService,

@@ -68,6 +68,10 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.reservationForm.get('couponcode');
   }
 
+  get storeTypeIdEnum() {
+    return this.presenter.storeTypeIdEnum;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,

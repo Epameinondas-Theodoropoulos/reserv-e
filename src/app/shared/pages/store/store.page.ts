@@ -64,6 +64,10 @@ export class StorePage implements OnInit {
     return this.presenter.fromTab;
   }
 
+  get storeTypeIdEnum() {
+    return this.presenter.storeTypeIdEnum;
+  }
+
   @ViewChild("header") header;
   @ViewChild("toolbar") toolbar;
   @ViewChild("headerTitle") headerTitle;

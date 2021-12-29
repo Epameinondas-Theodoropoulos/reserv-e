@@ -9,14 +9,13 @@
 
 <ion-content>
 
-  <ion-list>
     <ion-card #clubs class="imageList" (click)="navigateHome('clubs')">
       <ion-card-header class="ion-text-center">
         Clubs
       </ion-card-header>
     </ion-card>
 
-    <ion-card #mpouzoukia class="imageList" (click)="navigateHome('mpouzoukia')">
+    <ion-card #liveStages class="imageList" (click)="navigateHome('liveStages')">
       <ion-card-header class="ion-text-center">
         <ion-text>Μπουζούκια</ion-text>
       </ion-card-header>
@@ -27,7 +26,12 @@
         Ρακάδικα
       </ion-card-header>
     </ion-card>
-  </ion-list>
+
+    <ion-card #bar class="imageList" (click)="navigateHome('bar')">
+      <ion-card-header class="ion-text-center">
+        Bar
+      </ion-card-header>
+    </ion-card>
 
 </ion-content>
 

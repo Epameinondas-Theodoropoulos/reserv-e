@@ -12,7 +12,7 @@ import {
 import { GetMonthViewArgs, MonthView } from 'calendar-utils';
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step2.presenter';
-import { Time } from '../../models/Time.model';
+import { DayTimes } from '../../models/DayTimes.model';
 
 @Injectable()
 export class MyCalendarUtils extends CalendarUtils {
@@ -106,6 +106,10 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.selectedEvent;
   }
 
+  get storeTypeIdEnum() {
+    return this.presenter.storeTypeIdEnum;
+  }
+
   // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   // @ViewChild('monthCalendar') monthCalendar: CalendarMonthViewComponent
 
@@ -185,7 +189,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.presenter.back();
   }
 
-  attendanceTimeSelection(attendanceTime: Time) {
+  attendanceTimeSelection(attendanceTime: DayTimes) {
     this.presenter.attendanceTimeSelection(attendanceTime);
   }
 

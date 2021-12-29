@@ -15,10 +15,10 @@
             <ion-text class="text">{{store.stars | number:'1.1-1'}}  ({{store.starsCount}})</ion-text>
             <br>
               <ion-text class="text" >
-                <span *ngIf="store.isOpen && store.storeType !== 2" >
+                <span *ngIf="store.isOpen && store.storeType !== storeTypeIdEnum.rakadika" >
                   Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === 2" >
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.rakadika" >
                   Ελάχιστη το άτομο {{store.minimumReservationPrice}}€ 
                 </span>
                 <span *ngIf="!store.isOpen" #noopen>
@@ -38,7 +38,7 @@
               <ion-icon name="caret-forward-outline"></ion-icon>
             </ion-chip>
     
-            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType !== 2; else noParty">
+            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType !== storeTypeIdEnum.rakadika; else noParty">
               <ion-icon name="accessibility-outline"></ion-icon>
               <ion-text>
                 Party
@@ -46,7 +46,7 @@
             </ion-chip>
     
             <ng-template #noParty >
-              <ion-chip color="tertiary" *ngIf="!store.hasParties && store.storeType !== 2">
+              <ion-chip color="tertiary" *ngIf="!store.hasParties && store.storeType !== storeTypeIdEnum.rakadika">
                 <ion-icon  name="man-outline"></ion-icon>
                 <ion-text>
                   Κανένα party
@@ -54,7 +54,7 @@
               </ion-chip>
             </ng-template>
 
-            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType === 2; else noLive">
+            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType === storeTypeIdEnum.rakadika; else noLive">
               <ion-icon name="accessibility-outline"></ion-icon>
               <ion-text>
                 Live
@@ -62,7 +62,7 @@
             </ion-chip>
     
             <ng-template #noLive >
-              <ion-chip  id="noLive" color="tertiary" *ngIf="!store.hasParties && store.storeType === 2">
+              <ion-chip  id="noLive" color="tertiary" *ngIf="!store.hasParties && store.storeType === storeTypeIdEnum.rakadika">
                 <ion-icon  name="man-outline"></ion-icon>
                 <ion-text>
                   Κανένα live

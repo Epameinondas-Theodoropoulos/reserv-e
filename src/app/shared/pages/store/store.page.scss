@@ -232,8 +232,14 @@ ion-content {
         margin-top: 0;
     }
 
+    .no-show {
+        opacity: 0;
+    }
+
     .reservation {
-        
+        @media only screen and (min-width: 360px) and(min-height: 640px)  {
+            width: 19.2vw;
+        }
     }
 
 }

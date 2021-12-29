@@ -51,8 +51,8 @@ export class FiltersModalPage implements OnInit {
   ]
   classificationValue: Classification;
   resetFlag: boolean = false;
-  storeType: StoreTypeIdEnum
-
+  storeType: StoreTypeIdEnum;
+  storeTypeIdEnum = StoreTypeIdEnum;
 
   constructor(
     private modalCtrl: ModalController,
@@ -82,7 +82,7 @@ export class FiltersModalPage implements OnInit {
       
       if(storeType) {
         this.storeType = storeType;
-        if(this.storeType !== StoreTypeIdEnum.clubs) {
+        if(this.storeType === StoreTypeIdEnum.rakadika || this.storeType === StoreTypeIdEnum.liveStages) {
           this.selectedSegment = 'choices';
         }
       }
@@ -98,7 +98,7 @@ export class FiltersModalPage implements OnInit {
         this.musics.filter(music => !(this.musicFilters.some(m => m.id === music.id))).forEach(m => m.isChecked = false);
 
         this.deals.isChecked = this.optionsFilters.includes('Deals') ? true : false;
-        if(this.storeType === StoreTypeIdEnum.clubs) {
+        if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bar) {
           this.party.isChecked = this.optionsFilters.includes('Parties')  ? true : false;
         } else {
           this.live.isChecked = this.optionsFilters.includes('Lives')  ? true : false;

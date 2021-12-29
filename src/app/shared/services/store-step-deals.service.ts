@@ -6,10 +6,8 @@ import { AuthService } from "src/app/auth/auth.service";
 import { StoreTabService } from "src/app/shared/services/store-tab.service";
 import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingSchedule } from "src/app/shared/models/ListingSchedule.model";
-import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { Days, StoresService } from "src/app/shared/services/stores.service";
-import { environment } from "src/environments/environment";
 import { DealsAvailability } from "../models/Availability.model";
 import { StepDealsAvailability, StepDealsAvailabilityRakadika } from "./mock-data.service";
 
@@ -17,10 +15,9 @@ import { StepDealsAvailability, StepDealsAvailabilityRakadika } from "./mock-dat
 export class StoreStepDealsService {
 
     days: Days[]= [];
-    private _storeDealsSchedule = new Subject<{storeWithTimesSchedule: ListingSchedule,  excludeDays: number[]}>();
+    private _storeDealsSchedule = new Subject<ListingSchedule>();
     constructor(
         private authService: AuthService,
-        private appHttpClient: ApplicationHttpClient,
         private toastCtrl: ToastController,
         private storeTabService: StoreTabService,
         private storesService: StoresService,
@@ -126,18 +123,12 @@ export class StoreStepDealsService {
             return this.storesService.fetchStepStoreDetails(storeId)
             .pipe(
                 map(store => {
-                    const storeWithTimesSchedule: ListingSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
-                    
-                    // The days that do not have deals
-                    const excludeDays: number[] = (this.days.filter(
-                        day => !(store.weeklySchedule.filter(
-                        storeSchedule => storeSchedule.deals.length > 0 && storeSchedule.day === dayId).map(storeSchedule =>storeSchedule.day )
-                        ).includes(day.id))).map(day => day.id);
-                    return {storeWithTimesSchedule: storeWithTimesSchedule,  excludeDays: excludeDays};
+                    const storeSchedule: ListingSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
+                    return storeSchedule;
                 }),
-                tap((storeDealsSchedule: {storeWithTimesSchedule: ListingSchedule,  excludeDays: number[]}) => {
+                tap((storeSchedule: ListingSchedule) => {
                     
-                    this._storeDealsSchedule.next(storeDealsSchedule);
+                    this._storeDealsSchedule.next(storeSchedule);
                 }),
                 catchError(err => {
                     this.errorService.presentFailedAlert('Πρόβλημα στην εύρεση προγράμματος για το μαγαζί', err);
@@ -146,6 +137,14 @@ export class StoreStepDealsService {
             )
         }
 }
+
+// 29-12-2021
+// // The days that do not have deals
+// const excludeDays: number[] = (this.days.filter(
+//     day => !(store.weeklySchedule.filter(
+//     storeSchedule => storeSchedule.deals.length > 0 && storeSchedule.day === dayId).map(storeSchedule =>storeSchedule.day )
+//     ).includes(day.id))).map(day => day.id);
+// return {storeWithTimesSchedule: storeWithTimesSchedule,  excludeDays: excludeDays};
 
 //insert all the days that do not have deals
 // const excludeDays: number[] = (this.days.filter(

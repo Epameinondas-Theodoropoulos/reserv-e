@@ -9,33 +9,33 @@
   <ion-grid *ngIf="!loading">
     <ion-row class="title">
       <ion-col size="12" class="ion-text-center">
-        <ion-text *ngIf="preReservationDetails.storeType !== 2">Ας παρτάρτουμε</ion-text>
-        <ion-text *ngIf="preReservationDetails.storeType === 2">Ας ξεσαλώσουμε</ion-text>
+        <ion-text *ngIf="preReservationDetails.storeType !== storeTypeIdEnum.rakadika">Ας παρτάρτουμε</ion-text>
+        <ion-text *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika">Ας ξεσαλώσουμε</ion-text>
       </ion-col>
     </ion-row>
 
     <ion-row>
-      <ion-col *ngIf="preReservationDetails.storeType !== 2" size="12" class="ion-text-center funny-img">
+      <ion-col *ngIf="preReservationDetails.storeType !== storeTypeIdEnum.rakadika" size="12" class="ion-text-center funny-img">
         <ion-img src="../../../../../assets/img/balloons.png" ></ion-img>
       </ion-col>
 
-      <ion-col *ngIf="preReservationDetails.storeType === 2"size="12" class="ion-text-center funny-img">
+      <ion-col *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika"size="12" class="ion-text-center funny-img">
         <ion-img src="../../../../../assets/img/rakadika/meat.png" ></ion-img>
       </ion-col>
     </ion-row>
 
     <ion-row class="" *ngIf="!loading">
       <ion-col size="12" class="ion-text-center">
-        <ion-text *ngIf="preReservationDetails.storeType !== 2">Το {{preReservationDetails.name}} Club σας ευχαριστει για την κρατηση σας:</ion-text>
-        <br *ngIf="preReservationDetails.storeType !== 2">
-        <ion-text *ngIf="preReservationDetails.storeType !== 2" class="reservation-text">{{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και μέγιστη ώρα προσέλευσης 12:30</ion-text>
-        <ion-text *ngIf="preReservationDetails.storeType === 2">Το Ρακάδικο <b>{{preReservationDetails.name}}</b> σας ευχαριστει για την κρατηση σας:</ion-text>
-        <br *ngIf="preReservationDetails.storeType === 2">
-        <ion-text *ngIf="preReservationDetails.storeType === 2" class="reservation-text">
+        <ion-text *ngIf="preReservationDetails.storeType !== storeTypeIdEnum.rakadika">Το {{preReservationDetails.name}} Club σας ευχαριστει για την κρατηση σας:</ion-text>
+        <br *ngIf="preReservationDetails.storeType !== storeTypeIdEnum.rakadika">
+        <ion-text *ngIf="preReservationDetails.storeType !== storeTypeIdEnum.rakadika" class="reservation-text">{{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και μέγιστη ώρα προσέλευσης 12:30</ion-text>
+        <ion-text *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika">Το Ρακάδικο <b>{{preReservationDetails.name}}</b> σας ευχαριστει για την κρατηση σας:</ion-text>
+        <br *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika">
+        <ion-text *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika" class="reservation-text">
           {{ preReservationDetails.reservationDay.date | date:'EEEE d MMMM y':'el' }} και ώρα προσέλευσης {{ preReservationDetails.time.hours }}:{{ preReservationDetails.time.minutes }}
         </ion-text>
         
-        <ion-note *ngIf="preReservationDetails.storeType === 2">
+        <ion-note *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika">
           Το μαγαζί θα κρατήσει το τραπέζι σας μέχρι και 30 λεπτά από την ώρα που έχετε δηλώσει. Αν δεν έχει εμφανιστεί κάποιος
           θα το παραχωρήσει.
         </ion-note>

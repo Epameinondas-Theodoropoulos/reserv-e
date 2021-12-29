@@ -38,6 +38,7 @@ export class StorePagePresenter {
     fromPage: string;
     showTitle: boolean = false;
     days: Days[] = [];
+    storeTypeIdEnum = StoreTypeIdEnum;
 
     constructor(    
       private navCtrl: NavController,

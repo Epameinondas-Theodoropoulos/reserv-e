@@ -31,6 +31,7 @@ export class DealModalPage implements OnInit {
     speed: 400
   };
 
+  storeTypeIdEnum = StoreTypeIdEnum;
 
 
   constructor(

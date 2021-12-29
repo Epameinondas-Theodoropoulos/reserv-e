@@ -17,6 +17,10 @@ export class FinalPage implements OnInit, OnDestroy {
     return this.presenter.loading;
   }
 
+  get storeTypeIdEnum() {
+    return this.presenter.storeTypeIdEnum;
+  }
+
   constructor(
     private menuCtrl: MenuController,
     private presenter: FinalPresenter

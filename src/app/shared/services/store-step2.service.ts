@@ -10,6 +10,7 @@ import * as moment from 'moment';
 import { Availability } from "../models/Availability.model";
 import { ErrorService } from "./error.service";
 import { ActivatedRoute, Router } from "@angular/router";
+import { MaximumPeopleForApp } from "./mock-data.service";
 
 @Injectable()
 export class StoreStep2Service {
@@ -42,6 +43,10 @@ export class StoreStep2Service {
                 if(!userId) {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
+
+                if(storeType === 4) {
+                    storeType = 1
+                }
 
                 const request = {
                     storeId,
@@ -99,10 +104,10 @@ export class StoreStep2Service {
                 //     });
                 //    return mapAvailabilityDays; 
                 // }
-
+                // debugger;
                 if(availabilityDays && availabilityDays.length > 0 ) {
                     availabilityDays.forEach(day => {
-                        const dayAvailability = this.getUtcOffset(new Date('2021-12-31'));
+                        const dayAvailability = this.getUtcOffset(new Date('2022-1-14'));
                         day.date = dayAvailability;
                         day.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
     
@@ -162,16 +167,8 @@ export class StoreStep2Service {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
-    //prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp), 
-    // tatugxrona an mpei auto eneropoioume kai tin leitourgia tou an perasei ton arithmo atomwn pou exoume orisei tha tou zitaei mia propliromi gia to magazi. 
-    MaximumPeopleForApp = {
-        clubsNum: 20,
-        rakadikaNum: 20,
-        mpouzoukiaNum: 15
-    }
-
     fetchMaximumPeopleForApp() {
-        return of(this.MaximumPeopleForApp).pipe(delay(500));
+        return of(MaximumPeopleForApp).pipe(delay(500));
     }
 
     async availabilityToast() {

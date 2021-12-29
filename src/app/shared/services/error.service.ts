@@ -35,15 +35,15 @@ export class ErrorService {
                   }
                 } else if (from?.includes('stores-tab/info')) {
                   this.navCtrl.navigateBack('/home/tabs/stores-tab', options);
-                }else if(from?.includes('confirmation')) {
+                } else if(from?.includes('confirmation')) {
                   this.navCtrl.navigateBack(this.router.url.replace('confirmation', 'store-step3'), options);
                 } else if (from?.includes('/reservations-tab/reservation')) {
                   this.navCtrl.navigateBack('/home/tabs/reservations-tab', options);
                 } else if (from?.includes('step2-reservations-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/' + data, options);
-                } else if(this.router.url.includes('step2-stores-tab')) {
+                } else if(from?.includes('step2-stores-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/stores-tab/store/' + data, options);
-                }  else if(this.router.url.includes('step2-profile-tab')) {
+                }  else if(from?.includes('step2-profile-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/profile-tab/favourites/store/' + data, options);
                 } else if(from?.includes('connectivity')) {
                   // nna emfanizetai to loading contron

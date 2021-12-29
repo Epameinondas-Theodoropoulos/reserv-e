@@ -170,12 +170,15 @@ export class InfoPage implements OnInit, OnDestroy {
       case StoreTypeIdEnum.clubs:
          store = 'Club'
          break;
-      case StoreTypeIdEnum.mpouzoukia: 
+      case StoreTypeIdEnum.liveStages: 
          store = 'Μπουζούκια'
          break;
       case StoreTypeIdEnum.rakadika: 
          store = 'Ρακάδικο'
          break;
+      case StoreTypeIdEnum.bar: 
+        store = 'Bar'
+        break;
     }
 
     const infoWindowContent = '<ion-chip id="content" color="tertiary" outline (click)="navigateToStore()">' + 

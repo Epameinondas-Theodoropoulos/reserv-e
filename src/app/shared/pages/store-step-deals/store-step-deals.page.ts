@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { Deals } from 'src/app/shared/models/deals.model';
-import { Time } from '../../models/Time.model';
+import { DayTimes } from '../../models/DayTimes.model';
 import { StoreStepDealsPresenter } from './store-step-deals.presenter';
 @Component({
   selector: 'app-store-step-deals',
@@ -67,6 +67,9 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.attendanceTime;
   }
 
+  get storeTypeIdEnum() {
+    return this.presenter.storeTypeIdEnum;
+  }
 
   constructor(
     private route: ActivatedRoute,
@@ -125,7 +128,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.getMinutes(hours);
   }
 
-  attendanceTimeSelection(attendanceTime: Time) {
+  attendanceTimeSelection(attendanceTime: DayTimes) {
     this.presenter.attendanceTimeSelection(attendanceTime);
   }
 

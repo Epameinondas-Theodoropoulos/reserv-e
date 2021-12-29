@@ -55,8 +55,8 @@
             </ion-item>
             <ion-item lines="none">
               <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
-              <ion-label *ngIf="reservation.storeType !== 2"> {{reservation.wishDate | date:'d/M/yy':'el'}} </ion-label>
-              <ion-label *ngIf="reservation.storeType === 2"> {{reservation.wishDate | date:'d/M/yy':'el'}}- {{reservation.wishDate | date:'HH:mm':'el'}} </ion-label> 
+              <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika"> {{reservation.wishDate | date:'d/M/yy':'el'}} </ion-label>
+              <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika"> {{reservation.wishDate | date:'d/M/yy':'el'}}- {{reservation.wishDate | date:'HH:mm':'el'}} </ion-label> 
             </ion-item>
             <ion-item lines="none">
               <ion-icon slot="start" name="people-circle-outline"></ion-icon>

@@ -8,7 +8,8 @@ export enum ClassificationEnum {
 export enum StoreTypeIdEnum {
     clubs = 1,
     rakadika = 2,
-    mpouzoukia = 3
+    liveStages = 3,
+    bar = 4
 }
 
 export enum ErrorCodes {

@@ -56,7 +56,7 @@ export let storesTabStores: ListingStores[] = [
         isOpen: true
     },
     {
-        id: 5,
+        id: 3,
         name: 'Ηλύσια Πεδία',
         city: 'Ζωγράφου',
         stars: 4.5,
@@ -84,8 +84,8 @@ export let storesTabStores: ListingStores[] = [
         isOpen: false
     },
     {
-        id: 3,
-        name: 'Voodoo',
+        id: 4,
+        name: 'Voodoo Live Stage',
         city: 'Αθήνα',
         stars: 3.5,
         starsCount: 34,
@@ -94,23 +94,23 @@ export let storesTabStores: ListingStores[] = [
         attachmentId: 7,
         minimumReservationPrice: 63,
         minimumReservationPersons: 5,
-        storeType: StoreTypeIdEnum.clubs,
+        storeType: StoreTypeIdEnum.liveStages,
         isOpen: true
     },
-    // {
-    //     id: 4,
-    //     name: 'Dirty Blonde',
-    //     city: 'Αθήνα',
-    //     stars: 5,
-    //     starsCount: 453,
-    //     hasParties: false,
-    //     hasDeals: false,
-    //     attachmentId: 7,
-    //     minimumReservationPrice: 64,
-    //     minimumReservationPersons: 5,
-    //     storeType: 1,
-    //     isOpen: true
-    // },
+    {
+        id: 5,
+        name: 'Αλχημιστης',
+        city: 'Πετρούπολη',
+        stars: 5,
+        starsCount: 453,
+        hasParties: false,
+        hasDeals: false,
+        attachmentId: 7,
+        minimumReservationPrice: 64,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.bar,
+        isOpen: true
+    },
     // {
     //     id: 5,
     //     name: 'Why Sleep',
@@ -242,7 +242,7 @@ export let FilteredStores: ListingStores[] = [
     // }
 ]
 
-export let storePageStore: ListingStore[] = [
+export let StorePageStoreMock: ListingStore[] = [
     {
         id: 1,
         storeType: StoreTypeIdEnum.clubs,
@@ -252,6 +252,8 @@ export let storePageStore: ListingStore[] = [
         isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 20,
         reviewsDetail: [
             {
                 stars: 5,
@@ -488,12 +490,14 @@ export let storePageStore: ListingStore[] = [
     {
         id: 2,
         storeType: StoreTypeIdEnum.clubs,
-        name: 'Mylos',  
+        name: 'Mylos 2',  
         attachmentId: 7,
         bannerId: 7, 
         isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
+        storeOpen: false,
+        maxPeople: 21,
         reviewsDetail: [
             {
                 stars: 5,
@@ -744,6 +748,8 @@ export let storePageStore: ListingStore[] = [
         isFavourite: false,
         stars: 4.5,
         starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 15,
         reviewsDetail: [
             {
                 stars: 5,
@@ -861,16 +867,141 @@ export let storePageStore: ListingStore[] = [
                 ]
             }
         ]
-    },     
+    },
     {
         id: 4,
-        storeType: StoreTypeIdEnum.clubs,
-        name: 'Mylos',  
+        storeType: StoreTypeIdEnum.liveStages,
+        name: 'Voodoo Live stage',  
+        attachmentId: 9,
+        bannerId: 10, 
+        isFavourite: false,
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 18,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailType.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailType.service
+            },
+            {
+                stars: 4.7,
+                type: DetailType.place
+            }
+        ],
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71'
+        },
+        lastReservations: [
+            {
+                bottles: 0,
+                persons: 10,
+                offerDescription: null
+                
+            },
+            {
+                bottles: 0,
+                persons: 12,
+                offerDescription: null
+            },
+            {
+                bottles: 0,
+                persons: 8,
+                offerDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
+            },
+
+        ],
+        weeklySchedule: [
+            {
+                day: 2,
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 4,
+                        price: 8,
+                        description: 'First table'
+
+                    },
+                ],
+                eventName: 'Kiamos Live',
+                musics: [] ,
+                person: 4,
+                price: 100,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                ]
+            },
+            {
+                day: 5,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 6,
+                        price: 10,
+                        description: 'Prwti seira'
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 6,
+                        price: 10,
+                        description: 'Deuteri seira'
+
+                    }
+                ],
+                eventName: 'Terzis Live',
+                musics: [] ,
+                person: 6,
+                price: 10,
+                dayTimes: [
+                    {
+                        hours: '20',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '18',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                ]
+            }
+        ]
+    },     
+    {
+        id: 5,
+        storeType: StoreTypeIdEnum.bar,
+        name: 'Αλχημιστής',  
         attachmentId: 7,
         bannerId: 7, 
         isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 22,
         reviewsDetail: [
             {
                 stars: 5,
@@ -911,15 +1042,15 @@ export let storePageStore: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 2,
+                day: 4,
                 isOpen: true,
-                hasEvent: true,
+                hasEvent: false,
                 deals: [
                     {
                         id: 1,
                         maxPeople: 12,
                         price: 240,
-                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        description: 'Στο 1 μπουκάλι δώρο 2 ορεκτικά της επιλογής σας',
                         quantity: 3
 
                     },
@@ -939,9 +1070,34 @@ export let storePageStore: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
-                price: 81.1,
-                dayTimes: []
+                person: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                ]
             },
             {
                 day: 5,
@@ -965,154 +1121,201 @@ export let storePageStore: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Τα σπάμε όλα',
+                eventName: 'Jazz βραδιά',
                 musics: [
                     {
                         id: 1,
-                        name: 'Mainstream Ελληνικα'
-                    },
-                    {
-                        id: 2,
-                        name: 'Λαικα'
-                    },
-                    {
-                        id: 3,
-                        name: 'Τσιφτετέλια'
+                        name: 'Jazz'
                     }
                 ] ,
                 person: 6,
                 price: 82.1,
-                dayTimes: []
-            }
-        ]
-    }, 
-    {
-        id: 5,
-        storeType: StoreTypeIdEnum.rakadika,
-        name: 'Ηλύσια Πεδία',  
-        attachmentId: 9,
-        bannerId: 10, 
-        isFavourite: false,
-        stars: 4.5,
-        starsCount: 2345,
-        reviewsDetail: [
-            {
-                stars: 5,
-                type: DetailType.entairainment
-            },
-            {
-                stars: 3.8,
-                type: DetailType.service
-            },
-            {
-                stars: 4.7,
-                type: DetailType.place
-            }
-        ],
-        address: {
-            address: 'Αδελφών Πιερράκου 50',
-            city: 'Ζωγράφου',
-            postalCode: '157 71'
-        },
-        lastReservations: [
-            {
-                bottles: 0,
-                persons: 10,
-                offerDescription: null
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
                 
-            },
-            {
-                bottles: 0,
-                persons: 12,
-                offerDescription: null
-            },
-            {
-                bottles: 0,
-                persons: 8,
-                offerDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
-            },
-
-        ],
-        weeklySchedule: [
-            {
-                day: 2,
-                isOpen: true,
-                hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 4,
-                        price: 8,
-                        description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
-
-                    },
-                ],
-                eventName: 'Τα τρώμε όλα',
-                musics: [] ,
-                person: 6,
-                price: 10,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00',
-                        discount: '0'
-                    },
-                    {
-                        hours: '21',
-                        minutes: '30',
-                        discount: '5'
-                    },
-                    {
-                        hours: '21',
-                        minutes: '00',
-                        discount: '50'
-                    },
-                ]
-            },
-            {
-                day: 5,
-                isOpen: true,
-                hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 6,
-                        price: 10,
-                        description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
-
-                    },
-                    {
-                        id: 2,
-                        maxPeople: 6,
-                        price: 10,
-                        description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
-
-                    }
-                ],
-                eventName: 'Το έντεχνο το Live',
-                musics: [] ,
-                person: 6,
-                price: 10,
-                dayTimes: [
-                    {
-                        hours: '20',
-                        minutes: '00',
-                        discount: '5'
-                    },
-                    {
-                        hours: '18',
-                        minutes: '30',
-                        discount: '20'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '00',
-                        discount: '0'
-                    },
                 ]
             }
         ]
-    },  
+    },       
+    // {
+    //     id: 5,
+    //     storeType: StoreTypeIdEnum.bar,
+    //     name: 'Mylos 3',  
+    //     attachmentId: 7,
+    //     bannerId: 7, 
+    //     isFavourite: true,
+    //     stars: 4.5,
+    //     starsCount: 2345,
+    //     reviewsDetail: [
+    //         {
+    //             stars: 5,
+    //             type: DetailType.entairainment
+    //         },
+    //         {
+    //             stars: 3.8,
+    //             type: DetailType.service
+    //         },
+    //         {
+    //             stars: 4.7,
+    //             type: DetailType.place
+    //         }
+    //     ],
+    //     address: {
+    //         address: 'Κώστα Βάρναλη 67',
+    //         city: 'Πετρούπολη',
+    //         postalCode: '13123'
+    //     },
+    //     lastReservations: [
+    //         {
+    //             bottles: 3,
+    //             persons: 10,
+    //             offerDescription: null
+                
+    //         },
+    //         {
+    //             bottles: 5,
+    //             persons: 12,
+    //             offerDescription: null
+    //         },
+    //         {
+    //             bottles: 4,
+    //             persons: 11,
+    //             offerDescription: 'ΔΩΡΟ 2 μπασκέτες υποβρήχεια'
+    //         },
+
+    //     ],
+    //     weeklySchedule: [
+    //         {
+    //             day: 2,
+    //             isOpen: true,
+    //             hasEvent: true,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 12,
+    //                     price: 240,
+    //                     description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+    //                     quantity: 3
+
+    //                 },
+    //             ],
+    //             eventName: 'Τα σπάμε όλα',
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Mainstream Ελληνικα'
+    //                 },
+    //                 {
+    //                     id: 2,
+    //                     name: 'Λαικα'
+    //                 },
+    //                 {
+    //                     id: 3,
+    //                     name: 'Τσιφτετέλια'
+    //                 }
+    //             ] ,
+    //             person: 6,
+    //             price: 81.1,
+    //             dayTimes: []
+    //         },
+    //         {
+    //             day: 5,
+    //             isOpen: true,
+    //             hasEvent: true,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 12,
+    //                     price: 240,
+    //                     description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+    //                     quantity: 5
+
+    //                 },
+    //                 {
+    //                     id: 2,
+    //                     maxPeople: 12,
+    //                     price: 320,
+    //                     description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+    //                     quantity: 4
+
+    //                 }
+    //             ],
+    //             eventName: 'Τα σπάμε όλα',
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Mainstream Ελληνικα'
+    //                 },
+    //                 {
+    //                     id: 2,
+    //                     name: 'Λαικα'
+    //                 },
+    //                 {
+    //                     id: 3,
+    //                     name: 'Τσιφτετέλια'
+    //                 }
+    //             ] ,
+    //             person: 6,
+    //             price: 82.1,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00',
+    //                     discount: '0'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30',
+    //                     discount: '0'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00',
+    //                     discount: '0'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30',
+    //                     discount: '0'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '30',
+    //                     discount: '0'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '00',
+    //                     discount: '0'
+    //                 },
+                
+    //             ]
+    //         }
+    //     ]
+    // }, 
 ]
 
 export let mockRecentReservations: RecentReservations[] = [
@@ -1231,6 +1434,32 @@ export let ReservationsValidMock: Reservations[] = [
         quantity: 2,
         storeName: 'Mpouzoukia-4 kai kapou allou',
         storeType: 3,
+        wishDate: new Date('2021-11-23'),
+        companyAttachmentId: 1,
+        companyBannerId: 1,
+        pointswon: 250
+    },,
+    {
+        id: 5,
+        dealId: 1,
+        cancelled: false,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123'
+        },
+        comment: 'Ηταν πολύ ωραία η βραδιά',
+        companyId: 4,
+        couponcode: '95jf93',
+        discount: '',
+        fullname: 'Epameinondas Theodoropoulos',
+        people: 10,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 240,
+        quantity: 2,
+        storeName: 'Bar 1',
+        storeType: 4,
         wishDate: new Date('2021-11-23'),
         companyAttachmentId: 1,
         companyBannerId: 1,
@@ -1831,3 +2060,11 @@ export let StepDealsAvailabilityRakadika: DealsAvailability = {
         }
     ]
 }
+
+    //prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp), 
+    // tatugxrona an mpei auto eneropoioume kai tin leitourgia tou an perasei ton arithmo atomwn pou exoume orisei tha tou zitaei mia propliromi gia to magazi. 
+export let MaximumPeopleForApp = {
+        clubsNum: 20,
+        rakadikaNum: 20,
+        mpouzoukiaNum: 15
+    }

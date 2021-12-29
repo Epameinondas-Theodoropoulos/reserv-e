@@ -6,7 +6,6 @@ import { Counters, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { MonthViewDay } from 'calendar-utils';
-import { Time } from 'src/app/shared/models/Time.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
 
@@ -26,6 +25,8 @@ import { DealInfo } from 'src/app/shared/models/DealInfo.model';
 import { StoreStepDealsService } from 'src/app/shared/services/store-step-deals.service';
 import { DealModal } from '../../models/DealModal.model';
 import { Hours, Minutes } from '../../models/Times.model';
+import * as _ from 'lodash';
+import { DayTimes } from '../../models/DayTimes.model';
 
 @Injectable()
 export class StoreStepDealsPresenter {
@@ -36,7 +37,7 @@ export class StoreStepDealsPresenter {
   storeType: StoreTypeIdEnum;
   reservationDay: MonthViewDay = null;
   storeWithTimesSchedule: ListingSchedule;
-  time: Time;
+  time: DayTimes;
   storeId: number;
   days: Days[]= []; 
   currentDay: Number;
@@ -78,7 +79,8 @@ export class StoreStepDealsPresenter {
   url: string;
   fromPage: string;
   fromTab: string;
-  attendanceTime: Time;
+  attendanceTime: DayTimes;
+  storeTypeIdEnum = StoreTypeIdEnum;
 
   constructor(
     private navCtrl: NavController,
@@ -152,7 +154,7 @@ export class StoreStepDealsPresenter {
 
       // yparxei periptvsei na gyrisei undefined epeidh i imera kratisi einai diaforetiki apo thn imera pou einia anoixto to magazi. Pragma poy exei thema sto mock
       // h' ta data. 
-      this.storeWithTimesSchedule = storeDealsSchedule.storeWithTimesSchedule;
+      this.storeWithTimesSchedule = storeDealsSchedule;
       
       if(!this.storeWithTimesSchedule) {
         if(this.url.includes('stores-tab')) {
@@ -409,7 +411,7 @@ export class StoreStepDealsPresenter {
           };
         }
         
-      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
+      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.bar) {
         this.availability = availability.availability;
         if(!availability) {
           this.storeStepDealsService.availabilityToast();
@@ -437,7 +439,7 @@ export class StoreStepDealsPresenter {
                 this.time = {
                   hours: time.Hours.value,
                   minutes: time.Minutes.value,
-                  discounts: null
+                  discount: null
                 }
               }
               console.log(this.time);
@@ -561,7 +563,7 @@ export class StoreStepDealsPresenter {
   continueStep3() {
     let preReservationDetails: ReservationDetails ;
 
-    if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.mpouzoukia) {
+    if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.bar) {
       preReservationDetails = {
         id: this.storeId,
         name: this.dealInfo.storeName,
@@ -616,7 +618,7 @@ export class StoreStepDealsPresenter {
     });
   }
 
-  attendanceTimeSelection(attendanceTime: Time) {
+  attendanceTimeSelection(attendanceTime: DayTimes) {
     this.attendanceTime = attendanceTime;
   }
 

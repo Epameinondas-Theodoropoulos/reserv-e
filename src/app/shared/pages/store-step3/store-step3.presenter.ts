@@ -31,6 +31,7 @@ export class StoreStep3PagePresenter {
     points: any;
     details: Details;
     fromPage: string;
+    storeTypeIdEnum = StoreTypeIdEnum;
 
     init(menuCtrl: MenuController) {
         this.phoneValidation = false;
@@ -132,7 +133,7 @@ export class StoreStep3PagePresenter {
       
             reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
       
-            if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.mpouzoukia) {
+            if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages) {
               reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
               const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
               reservationForm.patchValue({price: totalPrice.toString()});
@@ -142,7 +143,7 @@ export class StoreStep3PagePresenter {
             }
             
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
-              const discount: number = parseInt(this.preReservationDetails.time.discounts) ;
+              const discount: number = parseInt(this.preReservationDetails.time.discount) ;
               reservationForm.patchValue({discount : discount.toString()})
               const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
               reservationForm.patchValue({price: totalPrice.toString()});

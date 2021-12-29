@@ -11,7 +11,7 @@ import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentReservations } from "src/app/shared/models/RecentReservations.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
-import { FilteredStores, mockRecentReservations, storePageStore, storesTabStores } from "src/app/shared/services/mock-data.service";
+import { FilteredStores, mockRecentReservations, StorePageStoreMock, storesTabStores } from "src/app/shared/services/mock-data.service";
 import { SharedDataService } from "src/app/shared/services/shared-data.service";
 import { environment } from "src/environments/environment";
 
@@ -342,8 +342,12 @@ export class StoreTabService {
                 if(type === StoreTypeIdEnum.clubs) {
                     let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs)
                     this._listingStores.next(s);
-                } else {
+                } else if(type === StoreTypeIdEnum.rakadika){
                     this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.rakadika));
+                } else if(type === StoreTypeIdEnum.liveStages){
+                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.liveStages));
+                } else if(type === StoreTypeIdEnum.bar){
+                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.bar));
                 }
                 // this._listingStores.next(stores);
             }),
@@ -448,7 +452,8 @@ export class StoreTabService {
                 
                 if(!userId) {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
-                }   
+                } 
+                 
                 if(!favouriteflag) {
                     return this.appHttpClient.post(environment.endpoints.store.favourite, request);
                 }

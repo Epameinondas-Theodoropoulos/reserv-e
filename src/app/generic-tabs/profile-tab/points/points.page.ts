@@ -6,6 +6,7 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { of, Subscription } from 'rxjs';
 import { map, mergeMap, switchMap, take } from 'rxjs/operators';
 import { enter_leavingAnimation, enter_leavingAnimationSamePage, leavingAnimation } from 'src/app/shared/animation';
+import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { PointsOffers } from 'src/app/shared/models/PointsOffers.model';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { DetailsModalPage } from 'src/app/shared/pages/details/details-modal.page';
@@ -25,9 +26,10 @@ export class PointsPage implements OnInit, OnDestroy {
   reservations: Reservations[] = [];
   fromTab: string;
   fromPage: string;
-  storeType: number;
+  storeType: StoreTypeIdEnum;
   pointsOffers: PointsOffers;
   subs: Subscription[] = [];
+  storeTypeIdEnum = StoreTypeIdEnum;
 
   constructor(
     private router: Router,

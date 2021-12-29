@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { enteringAnimation, enter_leavingAnimation } from '../../animation';
+import { StoreTypeIdEnum } from '../../models/enums.model';
 import { ListingStores } from '../../models/listingStores.model';
 import { MinimumReservation } from '../../models/minimumReservation.model';
 import { Schedule } from '../../models/schedule.model';
@@ -30,6 +31,7 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   stores: Store[];
   refresh: boolean = false;
   parties_lives: string;
+  storeTypeIdEnum = StoreTypeIdEnum;
 
   constructor(
     private storesService: StoresService,

@@ -10,7 +10,7 @@ import { ListingStores } from "../models/listingStores.model";
 
 import { StoreTypeIdEnum } from "../models/enums.model";
 import { ListingStore } from "../models/ListingStore.model";
-import { storePageStore } from "./mock-data.service";
+import { StorePageStoreMock } from "./mock-data.service";
 
 export interface Days {
     id: number, 
@@ -1025,7 +1025,7 @@ export class StoresService {
         //         return storeDetails;
         //     })
         // )
-        const store =  storePageStore.find(store => store.id === storeId);
+        const store =  StorePageStoreMock.find(store => store.id === storeId);
         return of(store).pipe(
             delay(500),
             map(store => {
@@ -1037,7 +1037,7 @@ export class StoresService {
     }
 
     fetchStepStoreDetails(storeId: number) {
-        const store =  storePageStore.find(store => store.id === storeId);
+        const store = StorePageStoreMock.find(store => store.id === storeId);
         return of(store)
         .pipe(
             delay(500)

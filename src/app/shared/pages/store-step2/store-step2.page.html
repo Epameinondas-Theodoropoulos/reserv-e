@@ -5,10 +5,10 @@
 			<ion-back-button [defaultHref]="'/home/tabs/' + fromTab" (click)="back()" mode="md"></ion-back-button>
 		</ion-buttons>
     <ion-title> {{store.name}} </ion-title>
-    <ion-title slot="end" *ngIf="storeSchedule && (storeType === 1 || storeType === 3)"> 
+    <ion-title slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages)"> 
       {{ bottlesNum }} x {{storeSchedule.price}}€/{{storeSchedule.person}} άτομα 
     </ion-title>
-    <ion-title slot="end" *ngIf="storeSchedule && storeType === 2"> 
+    <ion-title slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.rakadika"> 
       {{ peopleNum }} άτομα x {{storeSchedule.price}}€
     </ion-title>
   </ion-toolbar>
@@ -46,7 +46,7 @@
             </ion-item>
           </ion-col>
         </ion-row>
-        <ion-row *ngIf="storeType !== 2">
+        <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika && storeType !== storeTypeIdEnum.bar">
           <ion-col size="7">
             <ion-item class="item-padding-start labels">
               <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
@@ -97,10 +97,10 @@
         Σαβ
       </div>
     </div>
-    </ng-template>
+  </ng-template>
 
 
-    <ng-template
+  <ng-template
     #mydefaultTemplate
     let-day="day"
     let-openDay="openDay"
@@ -178,7 +178,8 @@
   
       <ion-item class="points-item">
         <ion-chip outline color="primary" [disabled]="!reservationDay?.inMonth" (click)="eventClicked('party')">
-          <ion-label>Party</ion-label>
+          <ion-label *ngIf="storeType !== storeTypeIdEnum.rakadika">Party</ion-label>
+          <ion-label *ngIf="storeType === storeTypeIdEnum.rakadika">Live</ion-label>
           <div class="party-points">
           </div>
           <ion-ripple-effect></ion-ripple-effect>
@@ -192,7 +193,7 @@
       </ion-label>
     </ion-item>
 
-    <ion-item *ngIf="storeType !== 2">
+    <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
       <div class="time">
         <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeSchedule?.dayTimes" outline color="primary" (click)="attendanceTimeSelection(attendance)">
           <ion-label>{{attendance.hours}}:{{attendance.minutes}} </ion-label>
@@ -200,27 +201,26 @@
       </div>
     </ion-item>
 
-    <ion-item *ngIf="storeType === 2" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
+    <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
       <ion-label slot="start">
         Διάλεξε ώρα
       </ion-label> 
       <ion-text *ngIf="time" slot="end">
         {{time.hours}}:{{time.minutes}} 
       </ion-text>
-      <ion-text *ngIf="time && time.discounts !== '0'" slot="end" class="discount-text">
-        (-{{time.discounts}}%)
+      <ion-text *ngIf="time && time.discount !== '0'" slot="end" class="discount-text">
+        (-{{time.discount}}%)
       </ion-text>
     </ion-item>
 
-    <ion-item *ngIf="storeType === 2 && time && time.discounts !== '0'" class="item-padding">
+    <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika && time && time.discount !== '0'" class="item-padding">
       <ion-note >
-        Την συγκεκριμένη ώρα κερδίζεις έκπτωση {{time.discounts}}% στον τελικό λογαριασμό
+        Την συγκεκριμένη ώρα κερδίζεις έκπτωση {{time.discount}}% στον τελικό λογαριασμό
       </ion-note>
     </ion-item>
 
 
-    <ion-item *ngIf="storeType === 3" class="item">
-      <!-- <ion-item> -->
+    <ion-item *ngIf="storeType === storeTypeIdEnum.liveStages" class="item">
       <ion-icon slot="start" name="school-outline"></ion-icon>      
       <ion-label>Φοιτητικό Πάσο</ion-label>
       <ion-checkbox slot="end" ></ion-checkbox>
@@ -229,23 +229,22 @@
           <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon> 
         </ion-button>
       </div>
-        
     </ion-item >
-
   
   </ion-list>
   <br>
   <br>
+  
 </ion-content>
 
 
 
 <ion-footer>
-  <ion-button *ngIf="storeType === 1 || storeType === 3" expand="full" (click)="continueStep3()" class="step3-button" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.bar" expand="full" (click)="continueStep3()" class="step3-button" 
   [disabled]="(!reservationDay || !reservationDay.inMonth || !attendanceTime) || !(peopleNum > 0)" > 
-    Συνέχεια C
+    Συνέχεια CLB
   </ion-button>
-  <ion-button *ngIf="storeType === 2" expand="full" (click)="continueStep3()" class="step3-button" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika" expand="full" (click)="continueStep3()" class="step3-button" 
   [disabled]="(!reservationDay || !reservationDay.inMonth || !time) || !(peopleNum > 0)" > 
     Συνέχεια R
   </ion-button>

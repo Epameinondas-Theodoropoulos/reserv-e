@@ -11,7 +11,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { Review, ReviewResp } from 'src/app/shared/models/Review.model';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { EMPTY, forkJoin, Subscription } from 'rxjs';
-import { DetailType } from 'src/app/shared/models/enums.model';
+import { DetailType, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 
@@ -33,6 +33,7 @@ export class ReservationPage implements OnInit, OnDestroy {
   subs: Subscription[] = [];
   days: Days[] = [];
   detailType;
+  storeTypeIdEnum = StoreTypeIdEnum;
   
   constructor(
     private router: Router,

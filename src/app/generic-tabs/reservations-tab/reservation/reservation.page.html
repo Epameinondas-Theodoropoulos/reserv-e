@@ -47,7 +47,7 @@
         <ion-label>
           Άτομα
         </ion-label>
-        <ion-label *ngIf="reservation.storeType !== 2">
+        <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika">
           Μπουκάλια
         </ion-label>
         <ion-label >
@@ -62,7 +62,7 @@
         <ion-label>
           {{ reservation.people }}
          </ion-label>
-        <ion-label *ngIf="reservation.storeType !== 2">
+        <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika">
             {{ reservation.quantity }}
         </ion-label>
         <ion-label >
@@ -70,7 +70,7 @@
        </ion-label>
       </ion-item>
 
-      <ion-item *ngIf="reservation.storeType === 2 && reservation.discount !== '0'" class="discount">
+      <ion-item *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.discount !== '0'" class="discount">
         <ion-label>
           Έκπτωση <span> {{reservation.discount}}% </span> στον τελικό λογαριασμό
         </ion-label>
