@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
 import { ConfirmPasswordPage } from './confirm-password.page';
@@ -7,7 +7,7 @@ describe('ConfirmPasswordPage', () => {
   let component: ConfirmPasswordPage;
   let fixture: ComponentFixture<ConfirmPasswordPage>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ConfirmPasswordPage ],
       imports: [IonicModule.forRoot()]

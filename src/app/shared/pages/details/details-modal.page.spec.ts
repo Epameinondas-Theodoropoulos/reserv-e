@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
 import { DetailsModalPage } from './details-modal.page';
@@ -7,7 +7,7 @@ describe('DetailsPage', () => {
   let component: DetailsModalPage;
   let fixture: ComponentFixture<DetailsModalPage>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ DetailsModalPage ],
       imports: [IonicModule.forRoot()]

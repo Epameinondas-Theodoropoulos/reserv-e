@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
 import { StoreStep3Page } from './store-step3.page';
@@ -7,7 +7,7 @@ describe('StoreStep3Page', () => {
   let component: StoreStep3Page;
   let fixture: ComponentFixture<StoreStep3Page>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ StoreStep3Page ],
       imports: [IonicModule.forRoot()]

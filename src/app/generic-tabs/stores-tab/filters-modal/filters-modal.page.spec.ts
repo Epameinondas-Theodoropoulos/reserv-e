@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
 import { FiltersModalPage } from './filters-modal.page';
@@ -7,7 +7,7 @@ describe('FiltersModalPage', () => {
   let component: FiltersModalPage;
   let fixture: ComponentFixture<FiltersModalPage>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ FiltersModalPage ],
       imports: [IonicModule.forRoot()]
