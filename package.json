@@ -6,20 +6,20 @@
   "scripts": {
     "ng": "ng",
     "e2e": "ng e2e",
-    "start": "ng serve --port 8101",
+    "start": "ng serve",
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint"
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^11.2.14",
-    "@angular/common": "~11.2.14",
-    "@angular/core": "~11.2.14",
-    "@angular/forms": "~11.2.14",
-    "@angular/platform-browser": "~11.2.14",
-    "@angular/platform-browser-dynamic": "~11.2.14",
-    "@angular/router": "~11.2.14",
+    "@angular/animations": "^12.2.15",
+    "@angular/common": "~12.2.15",
+    "@angular/core": "~12.2.15",
+    "@angular/forms": "~12.2.15",
+    "@angular/platform-browser": "~12.2.15",
+    "@angular/platform-browser-dynamic": "~12.2.15",
+    "@angular/router": "~12.2.15",
     "@capacitor-community/facebook-login": "^3.1.1",
     "@capacitor/android": "^3.2.4",
     "@capacitor/core": "^3.2.4",
@@ -71,14 +71,14 @@
     "rxjs": "~6.5.5",
     "tslib": "^2.0.0",
     "uk.co.workingedge.phonegap.plugin.launchnavigator": "^5.0.6",
-    "zone.js": "~0.10.3"
+    "zone.js": "~0.11.4"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "~0.1102.17",
-    "@angular/cli": "~11.2.17",
-    "@angular/compiler": "~11.2.14",
-    "@angular/compiler-cli": "~11.2.14",
-    "@angular/language-service": "~11.2.14",
+    "@angular-devkit/build-angular": "~12.2.14",
+    "@angular/cli": "~12.2.14",
+    "@angular/compiler": "~12.2.15",
+    "@angular/compiler-cli": "~12.2.15",
+    "@angular/language-service": "~12.2.15",
     "@capacitor/cli": "^3.2.4",
     "@ionic/angular-toolkit": "^2.3.0",
     "@types/jasmine": "~3.6.0",
@@ -95,7 +95,7 @@
     "protractor": "~7.0.0",
     "ts-node": "~8.3.0",
     "tslint": "~6.1.0",
-    "typescript": "~4.1.6"
+    "typescript": "~4.3.5"
   },
   "description": "An Ionic project"
 }

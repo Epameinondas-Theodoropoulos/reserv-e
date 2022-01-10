@@ -46,6 +46,10 @@
             "scripts": []
           },
           "configurations": {
+            "development":{
+              "sourceMap": true,
+              "optimization": false
+            },
             "production": {
               "fileReplacements": [
                 {
@@ -80,6 +84,11 @@
             "browserTarget": "app:build"
           },
           "configurations": {
+            "development":{
+              "sourceMap": true,
+              "optimization": false,
+              "browserTarget": "app:build:development"
+            },
             "proxy-mock": {
               "browserTarget": "app:build",
               "proxyConfig": "proxy-mock.conf.json"

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Injectable, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Injectable, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
   CalendarEvent,
@@ -37,6 +37,8 @@ export class MyCalendarUtils extends CalendarUtils {
   ],
 })
 export class StoreStep2Page implements OnInit, OnDestroy {
+
+  @ViewChild('dataContainer') dataContainer: ElementRef;
 
   get storeDetails() {
     return this.presenter.storeDetails;
@@ -109,20 +111,32 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   get storeTypeIdEnum() {
     return this.presenter.storeTypeIdEnum;
   }
+  
+  get imgGoogle() {
+    return this.presenter.imgGoogle;
+  }
+
+  get selectedSegment() {
+    return this.presenter.selectedSegment;
+  }
+
+  set selectedSegment(segment) {
+    this.presenter.selectedSegment = segment;
+  }
 
   // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   // @ViewChild('monthCalendar') monthCalendar: CalendarMonthViewComponent
 
-  // clubsImages: string[] = [
-  //   '../../../../assets/img/clubs/1.jpg',
-  //   '../../../../assets/img/clubs/2.jpg',
-  //   '../../../../assets/img/clubs/3.jpg',
-  //   '../../../../assets/img/clubs/4.jpg',
-  //   '../../../../assets/img/clubs/5.jpg',
-  //   '../../../../assets/img/clubs/6.jpg',
-  //   '../../../../assets/img/clubs/7.jpg',
-  //   '../../../../assets/img/clubs/8.jpg',
-  // ];
+  clubsImages: string[] = [
+    '../../../../assets/img/clubs/1.jpg',
+    '../../../../assets/img/clubs/2.jpg',
+    '../../../../assets/img/clubs/3.jpg',
+    '../../../../assets/img/clubs/4.jpg',
+    '../../../../assets/img/clubs/5.jpg',
+    '../../../../assets/img/clubs/6.jpg',
+    '../../../../assets/img/clubs/7.jpg',
+    '../../../../assets/img/clubs/8.jpg',
+  ];
 
   // slideOpts = {
   //   initialSlide: 0,
@@ -134,15 +148,35 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private cdr: ChangeDetectorRef,
-    private presenter: StoreStep2Presenter
+    private presenter: StoreStep2Presenter,
+    private rendered: Renderer2
   ) { }
 
   ngOnInit() {
-    this.presenter.init(this.route, );
+    
+    
   }
 
   ionViewWillEnter() {
+    this.presenter.init(this.route, this.dataContainer, this.rendered);
     this.presenter.willEnter();
+    // to svg tha apofthikeuetai olokliro. 
+    // An kapoios xristis kanei kratisi kai allazei to eikonidio tote tha apothikeutei pali me tis arxikes eikones
+    // ston xristi sto reservation yparxei idi pliroforia gia to pio reservation einai se pio store. Opote exoume kai tin fwto profil pou an den exei tha einai kapoia default
+    // Otan twra paei allos xristis na mpei sto magazi gia na kanei kratisi, tha gyrnaei to sxedio. Omws tha to gyrnaei mazi me to image to xristi . Ayto simainei oti sto backend
+    // tha prepei na ginetai ena query gia na parei tin syndesh tou tou magaziou me toys xristes pou exoyn to id toy wste na valei ekei tis fvtografies tous.
+    // tha prepei na yparxei o arithmos twn thesewn pou einai diathesimes
+    // se kathe thesi tha fainetai o arithmos twn atomwn pou epitrepontai sthn thesi kai i timi
+    // to floor plan tha to exei san metavliti to magazi. Opote tha prepei na prostethei. Giati mporei na theloun kai alla magazia na exoune
+    // opote mporei na valei atoma kai na epilexei meta tis theseis analoga me ton arithmo ayto,
+    // o arithmos autos einai idi kathorismenoss apo to magazi. Opote bazei atoma, psaxnei gia diathesimotita to magazi kai epilegei thesi gia na kalipsei ton arithmo tvw atomwn
+    // An oi theseis den ftanou me ta atoma pou exei epilexei tote den mporei na patisei continue. Paradeigma exei epilexei na pane 8 atoma. Kai xoyn meinei 2 thesesi twn 
+    // 3 atomwn kai kamia alli. Me to pou tis epilexei kai teleiwsoyn tha tou pei oti den kalyptontai ta atoma apo ton arithmo twn thesewn pou exoun epilexthei. 
+    // an pali yparxun eleutherese thesei kai den tis exei kalipsei den mporei na synexisei kai na patisei continue.
+  }
+
+  ionViewDidEnter() {
+
   }
 
   showPicker() {
@@ -200,5 +234,17 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   ckeck(day: any) {
     let ret = day.date.getTime() === this.reservationDay?.date.getTime();
     return ret;
+  }
+
+  checkReservation() {
+    this.presenter.checkReservation(this.dataContainer, this.rendered);
+  }
+
+  enableEvents(id: string) {
+    if(id === "deal") {
+      return !(!!this.reservationDay?.events?.find(e => e.id === 'deal')) || !this.reservationDay?.inMonth;
+    } else if(id === 'party') {
+      return !(!!this.reservationDay?.events?.find(e => e.id === 'party')) || !this.reservationDay?.inMonth;
+    }
   }
 }

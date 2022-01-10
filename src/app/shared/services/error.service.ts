@@ -16,6 +16,7 @@ export class ErrorService {
 
     async presentFailedAlert(header: string, msg: string, from?: string, data?: any) {
         const alert = await this.alertCtrl.create({
+          backdropDismiss: false,
           header: header,
           message: msg,
           buttons: [
@@ -72,6 +73,7 @@ export class ErrorService {
 
     async presentFailedAlertInfo(header: string, msg: string, from: string, companyId: number) {
       const alert = await this.alertCtrl.create({
+        backdropDismiss: false,
         header: header,
         message: msg,
         buttons: [

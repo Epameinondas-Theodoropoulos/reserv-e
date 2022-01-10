@@ -8,6 +8,7 @@ export class User {
             lastname: string
         },
         public phone: string,
+        public image: string,
         private _token: string,
         // private tokenExpirationDate: Date
     ){}

@@ -5,7 +5,7 @@
 			<ion-back-button [defaultHref]="'/home/tabs/' + fromTab" (click)="back()" mode="md"></ion-back-button>
 		</ion-buttons>
     <ion-title> {{store.name}} </ion-title>
-    <ion-title slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages)"> 
+    <ion-title slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || (storeType === storeTypeIdEnum.liveStages && selectedSegment === 'people'))"> 
       {{ bottlesNum }} x {{storeSchedule.price}}€/{{storeSchedule.person}} άτομα 
     </ion-title>
     <ion-title slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.rakadika"> 
@@ -16,30 +16,94 @@
 
 <ion-content>
 
+  <ion-segment  [(ngModel)]="selectedSegment"  mode="ios" *ngIf="!isLoading && storeType === storeTypeIdEnum.liveStages">
+    <ion-segment-button value="seat" (click)="checkReservation()">
+      <ion-label>Reserve with Seat</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="people" (click)="checkReservation()">
+      <ion-label>Reserve with People</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div [ngSwitch]="selectedSegment" >
+		<div *ngSwitchCase="'seat'" >
+      <div  id="dataContainer" #dataContainer></div>
+    </div>
+
+    <div *ngSwitchCase="'people'">
+      <ion-item-group *ngIf="!isLoading" class="group-counters">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="7">
+              <ion-item class="item-padding-start labels" lines="none">
+                <ion-icon slot="start" name="people-circle"></ion-icon>
+                <ion-label>Άτομαs</ion-label>
+              </ion-item>
+            </ion-col>
+            <ion-col size="3">
+              <ion-item lines="none">
+                <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
+                  <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
+                </ion-button>
+              </ion-item>
+            </ion-col>
+            <ion-col size="3" >
+              <ion-item class="ion-text-center" lines="none">
+                <ion-label >{{peopleNum}}</ion-label>
+              </ion-item>
+            </ion-col>
+            <ion-col size="3">
+              <ion-item lines="none">
+                <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
+                  <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
+                </ion-button>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row >
+            <ion-col size="7">
+              <ion-item class="item-padding-start labels" lines="none">
+                <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
+                <ion-label>Μπουκάλια</ion-label>
+              </ion-item>
+            </ion-col>
+            <ion-col size="3" offset="3">
+              <ion-item class="ion-text-center" lines="none">
+                <ion-label >{{bottlesNum}}</ion-label>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item-group>
+    </div>
+
+  </div>
+  
   <ion-list lines="none"  *ngIf="!isLoading">
-    <ion-item-group class="group-counters">
+
+    <ion-item-group *ngIf="!isLoading && storeType !== storeTypeIdEnum.liveStages" class="group-counters">
       <ion-grid>
         <ion-row>
           <ion-col size="7">
-            <ion-item class="item-padding-start labels" >
+            <ion-item class="item-padding-start labels" lines="none">
               <ion-icon slot="start" name="people-circle"></ion-icon>
               <ion-label>Άτομα</ion-label>
             </ion-item>
           </ion-col>
           <ion-col size="3">
-            <ion-item >
+            <ion-item lines="none">
               <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
                 <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
               </ion-button>
             </ion-item>
           </ion-col>
           <ion-col size="3" >
-            <ion-item class="ion-text-center">
+            <ion-item class="ion-text-center" lines="none">
               <ion-label >{{peopleNum}}</ion-label>
             </ion-item>
           </ion-col>
           <ion-col size="3">
-            <ion-item >
+            <ion-item lines="none">
               <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
                 <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
               </ion-button>
@@ -48,13 +112,13 @@
         </ion-row>
         <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika && storeType !== storeTypeIdEnum.bar">
           <ion-col size="7">
-            <ion-item class="item-padding-start labels">
+            <ion-item class="item-padding-start labels" lines="none">
               <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
               <ion-label>Μπουκάλια</ion-label>
             </ion-item>
           </ion-col>
           <ion-col size="3" offset="3">
-            <ion-item class="ion-text-center">
+            <ion-item class="ion-text-center" lines="none">
               <ion-label >{{bottlesNum}}</ion-label>
             </ion-item>
           </ion-col>
@@ -62,6 +126,81 @@
       </ion-grid>
     </ion-item-group>
 
+    <!-- Basic -->
+    <ion-accordion-group *ngIf="storeType === storeTypeIdEnum.bar">
+      <ion-accordion value="colors">
+        <ion-item slot="header">
+          <ion-label>Τραπέζια</ion-label>
+        </ion-item>
+    
+        <ion-list slot="content">
+          <ion-item>
+            <!-- <ion-label>Μέσα</ion-label> -->
+            <ion-accordion-group>
+              <ion-accordion value="colors">
+                <ion-item slot="header">
+                  <ion-label>Έξω</ion-label>
+                </ion-item>
+            
+                <ion-list slot="content">
+                  <ion-item>
+                    <ion-label>Παγκος 2 ατόμων</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>Τραπέζι 4 ατόμων</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>Στάντ 5 ατόμων</ion-label>
+                  </ion-item>
+                </ion-list>
+              </ion-accordion>
+            </ion-accordion-group>
+          </ion-item>
+          <ion-item>
+            <ion-accordion-group>
+              <ion-accordion value="colors">
+                <ion-item slot="header">
+                  <ion-label>Μέσα</ion-label>
+                </ion-item>
+            
+                <ion-list slot="content">
+                  <ion-item>
+                    <ion-label>Σταντ 2 ατόμων</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>Σταντ 4 ατόμων</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>Πάγκος 8 ατόμων</ion-label>
+                  </ion-item>
+                </ion-list>
+              </ion-accordion>
+            </ion-accordion-group>
+          </ion-item>
+          <ion-item>
+            <ion-accordion-group>
+              <ion-accordion value="colors">
+                <ion-item slot="header">
+                  <ion-label>Ταράτσα</ion-label>
+                </ion-item>
+            
+                <ion-list slot="content">
+                  <ion-item>
+                    <ion-label>Τραπέζι 5 ατόμων</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>Σταντ 3 ατόμων</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>Πάγκος 5 ατόμων</ion-label>
+                  </ion-item>
+                </ion-list>
+              </ion-accordion>
+            </ion-accordion-group>
+          </ion-item>
+        </ion-list>
+      </ion-accordion>
+    </ion-accordion-group>
 
     <ion-item lines="full" class="item-padding">  
       <div class="chooce">
@@ -166,9 +305,13 @@
       </mwl-calendar-month-view>
     </ion-item>
 
-    <ion-item-group class="points">
+    <ion-item-group class="points" 
+      *ngIf="storeType === storeTypeIdEnum.rakadika || 
+      storeType === storeTypeIdEnum.bar || 
+      storeType === storeTypeIdEnum.clubs || 
+      (storeType === storeTypeIdEnum.liveStages && selectedSegment === 'people')">
       <ion-item class="points-item">
-        <ion-chip outline color="primary" [disabled]="!reservationDay?.inMonth"  (click)="eventClicked('deal')">
+        <ion-chip outline color="primary" [disabled]="enableEvents('deal')"  (click)="eventClicked('deal')">
           <ion-label>Deals</ion-label>
           <div class="deal-points">
           </div>
@@ -177,7 +320,7 @@
       </ion-item>
   
       <ion-item class="points-item">
-        <ion-chip outline color="primary" [disabled]="!reservationDay?.inMonth" (click)="eventClicked('party')">
+        <ion-chip outline color="primary" [disabled]="enableEvents('party')" (click)="eventClicked('party')">
           <ion-label *ngIf="storeType !== storeTypeIdEnum.rakadika">Party</ion-label>
           <ion-label *ngIf="storeType === storeTypeIdEnum.rakadika">Live</ion-label>
           <div class="party-points">
@@ -233,10 +376,9 @@
   
   </ion-list>
   <br>
-  <br>
-  
+      <!-- Αν δεν εχει ελαχιστη καταναωλση επιλεγεται αριθμος ατομων, ημερομηνια και ωρα Προσέλευσης. -->
+      Αν εχει/δεν εχει ελαχιστη καταναλωση επιλεγεται απο την λιστα αναλογα το τραπεζι ο αναλογος αριθμος ατομων, χρεωση ανα τραπεζι
 </ion-content>
-
 
 
 <ion-footer>
@@ -249,7 +391,6 @@
     Συνέχεια R
   </ion-button>
 </ion-footer>
-
 
 
 

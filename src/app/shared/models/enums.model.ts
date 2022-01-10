@@ -9,7 +9,8 @@ export enum StoreTypeIdEnum {
     clubs = 1,
     rakadika = 2,
     liveStages = 3,
-    bar = 4
+    bar = 4,
+    beachBar = 5
 }
 
 export enum ErrorCodes {
@@ -45,4 +46,11 @@ export enum StarsClassificationEnum {
     default = 1,
     MoreStars = 2,
     LessStars = 3,
+}
+
+export enum Tabs {
+    PROFILE = 'profile-tab',
+    RESERVATIONS = 'reservations-tab',
+    STORES = 'stores-tab',
+    NOTIFICATIONS = 'notifications-tab'
 }

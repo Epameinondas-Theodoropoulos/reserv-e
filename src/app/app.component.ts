@@ -29,7 +29,7 @@ import { Market } from '@ionic-native/market/ngx';
 export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private platform: Platform,
-    private authServiceOld: AuthService,
+    private authService: AuthService,
     private splashScreen: SplashScreen,
     private statusBar: StatusBar,
     private storage: StorageService,
@@ -79,7 +79,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.renderer.setAttribute(document.body, 'data-theme', 'dark')
     this.connectivity = true;
     
-    this.authSub = this.authServiceOld.userIsAuthneticated.subscribe(isAuth => {
+    this.authSub = this.authService.userIsAuthneticated.subscribe(isAuth => {
       if(!isAuth && this.previousAuthState !== isAuth)
       {
          //opote einai false dhladh dne yparxei user tha kanei navigate. mpainei sto logout
@@ -194,7 +194,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   menuWillOpen() {
-    this.authServiceOld.userId.pipe(take(1)).subscribe(userId => this.userId = userId)
+    this.authService.userId.pipe(take(1)).subscribe(userId => this.userId = userId)
   }
 
   logout() {
@@ -202,7 +202,7 @@ export class AppComponent implements OnInit, OnDestroy {
     .create({ keyboardClose: true, message: "Αποσύνδεση..." })
     .then(loadingel => {
       loadingel.present();
-        this.authServiceOld.logout().subscribe(resp => {
+        this.authService.logout().subscribe(resp => {
           loadingel.dismiss();
         })
     });

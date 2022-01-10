@@ -3,6 +3,7 @@ import { LastReservation } from "./LastReservation.model";
 import { ListingAddress } from "./ListingAddress.model";
 import { ListingSchedule } from "./ListingSchedule.model";
 import { ReviewDetail } from "./Review.model";
+import { SeatsInfo } from "./SeatsInfo.model";
 
 export interface ListingStore {
     id: number;
@@ -20,4 +21,14 @@ export interface ListingStore {
     reviewsDetail: ReviewDetail[];
     storeOpen: boolean;
     maxPeople: number;
+    floorPlan: {
+        // seatss: number;
+        enabled: boolean;
+        plan: string;
+        seats?: Seats
+    };
+}
+export interface Seats {
+    seatsNumber: number;
+    seatsInfo: SeatsInfo[]
 }

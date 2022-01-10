@@ -10,6 +10,8 @@ import { StorageService } from "../shared/services/storage.service";
 import { faUserGraduate } from "@fortawesome/free-solid-svg-icons";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
 import { User as GoogleUser} from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
+import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
+import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
 
 export interface AuthResponseData {
   // kind: string;
@@ -23,6 +25,7 @@ export interface AuthResponseData {
     lastname: string
   },
   phone: string;
+  image: string;
   // expiresIn: string;
   // registered?: boolean;
 }
@@ -36,7 +39,23 @@ export class AuthService implements OnDestroy {
     private _userIsAuthneticated: boolean = false ; // kanonika false. to kanoume tru gia na mhn patame synexeia login
     private _userId: string = null;
     private _user = new BehaviorSubject<User>(null);
+    private _isLogedWithGoogle = false;
+    private _isLogedWithFacebook = false;
+    private _FACEBOOK_PERMISSIONS = ['email', 'user_birthday']//, 'user_photos', 'user_gender'];
+    private fbLogin: FacebookLoginPlugin;
   // private activeLogoutTimer: any;
+
+  get FACEBOOK_PERMISSIONS() {
+    return this._FACEBOOK_PERMISSIONS;
+  }
+
+  get isLogedWithGoogle() {
+    return this._isLogedWithGoogle;
+  }
+
+  get isLogedWithFacebook() {
+    return this._isLogedWithFacebook;
+  }
 
   get userIsAuthneticated() {
     console.log("get gia userIsAuthneticated");
@@ -193,6 +212,7 @@ export class AuthService implements OnDestroy {
           },
           '6970564560',
           'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
+          "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c"
         );
         return user;
       }),
@@ -200,7 +220,7 @@ export class AuthService implements OnDestroy {
         if(user)
         {
           this._user.next(user);
-          this.storeAuthData(user.id, user.token, user.email, user.points, user.fullname, user.phone );
+          this.storeAuthData(user);
           // this.autoLogout(user.tokenDuration);
         }
       }),
@@ -249,7 +269,8 @@ export class AuthService implements OnDestroy {
             firstname: userData.firstname,
             lastname: userData.lastname
           },
-          phone: userData.phone
+          phone: userData.phone,
+          image: userData.image
         }
         return userMappedData;
       }),
@@ -258,6 +279,11 @@ export class AuthService implements OnDestroy {
   }
 
   logout() {
+    if(this._isLogedWithFacebook) {
+      this.logoutFacebook();
+    } else if(this._isLogedWithGoogle) {
+      this.logoutGoogle();
+    }
     return this.appHttpClient.get(environment.endpoints.auth.logout)
       .pipe(
         tap(resp => {
@@ -266,6 +292,14 @@ export class AuthService implements OnDestroy {
           this.storage.remove('authData');
         })
       )
+  }
+
+  async logoutFacebook() {
+    await this.fbLogin.logout();
+  }
+
+  async logoutGoogle() {
+    await GoogleAuth.signOut();
   }
 
   
@@ -285,7 +319,8 @@ export class AuthService implements OnDestroy {
               firstname: userData.firstname,
               lastname: userData.lastname
             },
-            phone: userData.phone
+            phone: userData.phone,
+            image: userData.image
           }
           return userMappedData;
         }),
@@ -308,6 +343,7 @@ export class AuthService implements OnDestroy {
           lastname: parseName.lastName,
           token: token
         }
+        this._isLogedWithFacebook = true;
         return credentials;
       }),
       switchMap(credentials => {
@@ -326,15 +362,17 @@ export class AuthService implements OnDestroy {
       email: user.email,
       firstname: parseName.firstName,
       lastname: parseName.lastName,
-      serverAuthCode: user.serverAuthCode
+      serverAuthCode: user.serverAuthCode,
+      image: user.imageUrl
     }
+    console.log(credentials)
+    this._isLogedWithGoogle = true;
     return this.signupGoogle(credentials);
   }
 
-  signupGoogle(credentials: {authentication: {accessToken: string, idToken: string}, email: string, firstname: string, lastname: string, serverAuthCode: string}) {
+  signupGoogle(credentials: {authentication: {accessToken: string, idToken: string}, email: string, firstname: string, lastname: string, serverAuthCode: string, image: string}) {
     credentials['role'] = 'simpleUser';
     const request = credentials;
-
     // return this.appHttpClient.post(environment.endpoints.auth.googleRegister, request )
     return of(true)
     .pipe(
@@ -348,7 +386,8 @@ export class AuthService implements OnDestroy {
             firstname: credentials.firstname, //kanonika to pairnoume apo to backend
             lastname: credentials.lastname //kanonika to pairnoume apo to backend
           },
-          phone: '6970665992'//userData.phone mexri na ftiaxtei
+          phone: '6970665992',//userData.phone mexri na ftiaxtei,
+          image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
         }
         return userMappedData;
       }),
@@ -372,7 +411,8 @@ export class AuthService implements OnDestroy {
               firstname: credentials.firstname, //kanonika to pairnoume apo to backend
               lastname: credentials.lastname //kanonika to pairnoume apo to backend
             },
-            phone: '6970665991'//userData.phone mexri na ftiaxtei
+            phone: '6970665991', //userData.phone mexri na ftiaxtei
+            image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
           }
           return userMappedData;
         }),
@@ -411,6 +451,7 @@ export class AuthService implements OnDestroy {
       userData.fullname,
       userData.phone,
       userData.token,
+      userData.image
     ); 
     
     // const user = new User(
@@ -427,18 +468,19 @@ export class AuthService implements OnDestroy {
 
     this._user.next(user);
     // this.autoLogout(user.tokenDuration);
-    this.storeAuthData(userData.id, userData.token, userData.email, userData.points, userData.fullname, userData.phone );
+    this.storeAuthData(user);
   }
   
-  private storeAuthData(userId: number, token: string, email: string , points: number, fullname: {firstname: string, lastname: string }, phone: string )
+  private storeAuthData(user: User)
   {
     const data = {
-      userId: userId,
-      token: token,
-      email: email,
-      points: points,
-      fullname: fullname,
-      phone: phone
+      userId: user.id,
+      token: user.token,
+      email: user.email,
+      points: user.points,
+      fullname: user.fullname,
+      phone: user.phone,
+      image: user.image
     };
     this.storage.set('authData', data); // to theloume gia to autologin
   }
@@ -454,7 +496,8 @@ export class AuthService implements OnDestroy {
         firstname: 'Epameinondas',
         lastname: 'Theodoropoulos'
       },
-      phone: '6970564560'
+      phone: '6970564560',
+      image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c"
     };
     this.storage.set('authData', data); 
   }

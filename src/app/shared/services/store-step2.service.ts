@@ -34,7 +34,6 @@ export class StoreStep2Service {
     }
 
     fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, storeType?: number, reservationId?: number, fromPage?: string): Observable<Availability[]> {
-
         return this.authService.userId
         .pipe(
             take(1),
@@ -44,6 +43,7 @@ export class StoreStep2Service {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
+                // frn yparxei sto backend to bar
                 if(storeType === 4) {
                     storeType = 1
                 }
@@ -55,59 +55,16 @@ export class StoreStep2Service {
                     persons,
                     storeType
                 };
+                // provlima stin allagi xronologiaw. Diladi sto 2021 epaize swsta enw tvra sto 2022 den paizei swsta
                 return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
             }),
             map((availabilityDays: any) => {
 
                 let mapAvailabilityDays: Availability[] = [];
-                // if(storeType === StoreTypeIdEnum.rakadika) {
-                //     const dayTimes: DayTimes[] = [
-                //         {
-                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //             minutes: '00',
-                //             discount: '5'
-                //         },
-                //         {
-                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //             minutes: '30',
-                //             discount: '10'
-                //         },
-                //         {
-                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //             minutes: '00',
-                //             discount: '15'
-                //         },
-                //         {
-                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //             minutes: '00',
-                //             discount: '20'
-                //         },
-                //         {
-                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //             minutes: '30',
-                //             discount: '25'
-                //         },
-                //         {
-                //             hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //             minutes: '00',
-                //             discount: '30'
-                //         },
-                //     ]
-                //     availabilityDays.forEach((day, index) => {
-                //         const dayAvailability = this.getUtcOffset(new Date(day.date));
-                //         day.date = dayAvailability;
-                //         const newMap = {
-                //             ...day,
-                //             dayTimes: index % 2 === 0 ? dayTimes : [] 
-                //         }
-                //         mapAvailabilityDays.push(newMap);
-                //     });
-                //    return mapAvailabilityDays; 
-                // }
-                // debugger;
+
                 if(availabilityDays && availabilityDays.length > 0 ) {
                     availabilityDays.forEach(day => {
-                        const dayAvailability = this.getUtcOffset(new Date('2022-1-14'));
+                        const dayAvailability = this.getUtcOffset(new Date('2022-1-30'));
                         day.date = dayAvailability;
                         day.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
     
@@ -147,10 +104,60 @@ export class StoreStep2Service {
                     });
                     return mapAvailabilityDays;
                 } else {
-                    throw new Error(ErrorCodes.NO_AVAILABILITY);
+                    let d = new Date().getDate();
+                    debugger;
+                    for(let i = d; i<31; i++) {
+                        let av: Availability = {
+                            availability: false,
+                            date: new Date(),
+                            dayTimes: [],
+                            isOpen: true
+                        };
+                        const dayAvailability = this.getUtcOffset(new Date('2022-1-'+i));
+                        av.date = dayAvailability;
+                        av.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
+    
+                        av.dayTimes = [
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '5'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '10'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '15'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '20'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '25'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '30'
+                                    },
+                                ]
+                        mapAvailabilityDays.push(av);
+                    } 
+                    return mapAvailabilityDays;
+                    // throw new Error(ErrorCodes.NO_AVAILABILITY); prosorina off giati den douleuei to apo panw endpoint
                 }
             }),
             catchError(error => {
+                console.log(error)
+                debugger;
                 if(this.router.url.includes('reservations-tab')) {
                     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση διαθεσιμότητας', 'step2-reservations-tab', reservationId);
                 } else if(this.router.url.includes('stores-tab')) {
