@@ -88,9 +88,6 @@ export class RegisterPage implements OnInit {
     private modalCtrl: ModalController,
     private routerOutlet: IonRouterOutlet,
     private navCtrl: NavController,
-    private actionSheetController: ActionSheetController,
-    private storage: StorageService,
-    private locationService: LocationService,
     private renderer: Renderer2,
     private fb: FormBuilder,
     private activatedRoute: ActivatedRoute

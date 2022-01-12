@@ -33,6 +33,8 @@ export class DetailsModalPage implements OnInit {
       this.pointsLiveStages = this.pointsOffers.points.filter(point => point.companytype === 3);
     } else if(this.from === 'store-step3') {
       
+    } else if(this.from === 'student-pass-info') {
+
     } else {
       this.aboutLoading = true;
       this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {

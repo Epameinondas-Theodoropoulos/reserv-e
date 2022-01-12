@@ -14,6 +14,7 @@ import { PassowordStrengthBarComponent } from './components/password-strength-ba
 import { StarsAveragePipe } from './pipes/stars-average.pipe';
 import { InfoPageModule } from './pages/info/info.module';
 import { ConfirmPhoneModalPageModule } from './pages/confirm-phone-modal/confirm-phone-modal.module';
+import { CalendarComponent } from './components/calendar/calendar.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { ConfirmPhoneModalPageModule } from './pages/confirm-phone-modal/confirm
     StoresComponent, 
     RatingComponent,
     PassowordStrengthBarComponent,
-    StarsAveragePipe
+    StarsAveragePipe,
+    CalendarComponent
   ],
   imports: [
     CommonModule,
@@ -33,7 +35,7 @@ import { ConfirmPhoneModalPageModule } from './pages/confirm-phone-modal/confirm
     ConfirmPhoneModalPageModule
     // InfoPageModule
   ],
-  exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe],
+  exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe, CalendarComponent],
   providers: []
 })
 export class SharedModule { }

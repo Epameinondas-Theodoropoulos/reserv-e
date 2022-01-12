@@ -26,13 +26,10 @@ export class HomeChoicesPage implements OnInit {
   logo = '../../assets/img/reserve.jpg';
 
   constructor(
-    private router: Router,
-    private loadingCtrl: LoadingController,
     private alertCtrl: AlertController,
     private modalCtrl: ModalController,
     private routerOutlet: IonRouterOutlet,
     private navCtrl: NavController,
-    private actionSheetController: ActionSheetController,
     private storage: StorageService,
     private locationService: LocationService,
     private renderer: Renderer2,

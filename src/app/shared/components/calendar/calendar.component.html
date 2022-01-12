@@ -1,0 +1,88 @@
+<!-- <ng-template
+#headerTemplate
+>
+<div class="header">
+  <div class="header-day">
+    Κυρ
+  </div>
+  <div class="header-day">
+    Δευ
+  </div>
+  <div class="header-day">
+    Τρι
+  </div>
+  <div class="header-day">
+    Τετ
+  </div>
+  <div class="header-day">
+    Πεμ
+  </div>
+  <div class="header-day">
+    Παρ
+  </div>
+  <div class="header-day">
+    Σαβ
+  </div>
+</div>
+</ng-template>
+
+<ng-template
+#mydefaultTemplate
+let-day="day"
+let-openDay="openDay"
+let-locale="locale"
+let-tooltipPlacement="tooltipPlacement"
+let-highlightDay="highlightDay"
+let-unhighlightDay="unhighlightDay"
+let-eventClicked="eventClicked"
+let-tooltipTemplate="tooltipTemplate"
+let-tooltipAppendToBody="tooltipAppendToBody">
+<div class="cal-cell-top" >
+    <div class="custom-cell-item1">
+      <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
+    </div>
+    <div class="custom-cell-item2">
+      <ion-text [ngClass]="day.inMonth ? 'color-day-month' : ''" class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</ion-text>
+    </div>
+    <div class="custom-cell-item3">
+      <div class="custom-cell-item3-spinner ion-text-center">
+        <ion-spinner *ngIf="availabilityLoading && ckeck(day)"  name="circles"></ion-spinner>
+      </div>
+    </div>
+
+  
+</div>
+<div class="cal-events" *ngIf="day.events.length > 0">
+  <div
+    class="cal-event"
+    *ngFor="let event of day.events"
+    [style.backgroundColor]="event.color?.primary"
+    [ngClass]="event?.cssClass"
+    (mouseenter)="highlightDay.emit({event: event})"
+    (mouseleave)="unhighlightDay.emit({event: event})"
+
+    mwlDraggable
+    [class.cal-draggable]="event.draggable"
+    dragActiveClass="cal-drag-active"
+    [dropData]="{event: event, draggedFrom: day}"
+    [dragAxis]="{x: event.draggable, y: event.draggable}"
+    (mwlClick)="eventClicked.emit({ event: event })">
+  </div>
+</div>
+</ng-template>
+
+<ion-item class="angular-calendar item-padding" >
+<mwl-calendar-month-view #monthCalendar
+(beforeViewRender)="beforeMonthViewRender($event)"
+
+(dayClicked)="selectedDay($event)"
+class="month-calendar"
+[viewDate]="viewDate"
+[activeDayIsOpen]="activeDayIsOpen"
+[headerTemplate]="headerTemplate"
+[events]="calendarEvents"
+[cellTemplate]="mydefaultTemplate"
+[refresh]="refresh" 
+>
+</mwl-calendar-month-view>
+</ion-item> -->

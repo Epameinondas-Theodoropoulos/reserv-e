@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, Renderer2 } from "@angular/core";
 import { ToastController } from "@ionic/angular";
 import { Observable, of, throwError, EMPTY } from "rxjs";
 import { catchError, debounceTime, delay, distinctUntilChanged, map, switchMap, take } from "rxjs/operators";
@@ -10,7 +10,8 @@ import * as moment from 'moment';
 import { Availability } from "../models/Availability.model";
 import { ErrorService } from "./error.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { MaximumPeopleForApp } from "./mock-data.service";
+import { FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, SVGTEST } from "./mock-data.service";
+import { FloorPlanInfo } from "../models/FloorPlanInfo.model";
 
 @Injectable()
 export class StoreStep2Service {
@@ -27,7 +28,6 @@ export class StoreStep2Service {
     ){}
 
     getPeriodFromAdmin(): Observable<any> {
-
         return of(this.DURATION).pipe(
             delay(500)
         );
@@ -105,7 +105,7 @@ export class StoreStep2Service {
                     return mapAvailabilityDays;
                 } else {
                     let d = new Date().getDate();
-                    debugger;
+
                     for(let i = d; i<31; i++) {
                         let av: Availability = {
                             availability: false,
@@ -184,5 +184,14 @@ export class StoreStep2Service {
           duration: 1000
         })
         await toast.present();
+    }
+
+    fetchStorePlanInfo(date: Date, rendered: Renderer2): Observable<FloorPlanInfo> {
+        console.log('### Fetched Floor Plan for: ', date.toString(), ' ###');
+        let n = Math.floor(Math.random() * 10) + 1;
+        let plan = n < 5 ? FLOOR_PLAN_INFO_1 : FLOOR_PLAN_INFO_2;
+        return of(plan).pipe(
+            delay(1000)
+        );
     }
 }

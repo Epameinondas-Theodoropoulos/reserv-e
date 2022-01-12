@@ -2,6 +2,7 @@ import { Address } from "./address.model";
 import { StoreTypeIdEnum } from "./enums.model";
 import {MonthViewDay} from 'calendar-utils';
 import { DayTimes } from "./DayTimes.model";
+import { SeatsInfo, SelectedSeatsInfo } from "./SeatsInfo.model";
 
 export class ReservationDetails {
     id: number;
@@ -12,11 +13,16 @@ export class ReservationDetails {
     people: number;
     price: number;
     bottles?: number;
-    time?: DayTimes;
+    time: DayTimes;
     dealInfo?: {
         id: number;
         description: string;
         eventName: string;
         hasEvent:boolean;
     };
+    liveStagesInfo?: {
+        studentPass: boolean;
+        selectedSeats: SelectedSeatsInfo[];
+    }
+
 }

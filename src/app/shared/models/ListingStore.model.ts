@@ -22,7 +22,7 @@ export interface ListingStore {
     storeOpen: boolean;
     maxPeople: number;
     floorPlan: {
-        // seatss: number;
+        maxSeats?: number;
         enabled: boolean;
         plan: string;
         seats?: Seats

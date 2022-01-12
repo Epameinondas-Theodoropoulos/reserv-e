@@ -123,6 +123,11 @@ ion-action-sheet {
         // --background: #df1515 !important;
 }
 
+// open the action sheet only un the half page
+.seats-action-sheet {
+    --max-height: 50%;
+  }
+
 //to modal den tha rxetai mexri epanw
 .store-deal-modal{
     --height: 50%;

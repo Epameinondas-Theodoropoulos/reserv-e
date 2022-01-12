@@ -13,6 +13,8 @@ import { GetMonthViewArgs, MonthView } from 'calendar-utils';
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step2.presenter';
 import { DayTimes } from '../../models/DayTimes.model';
+import { SeatsInfo, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
+import { StoreTypeIdEnum } from '../../models/enums.model';
 
 @Injectable()
 export class MyCalendarUtils extends CalendarUtils {
@@ -124,6 +126,22 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.presenter.selectedSegment = segment;
   }
 
+  get selectedSeats() {
+    return this.presenter.selectedSeats;
+  }
+
+  get planLoading() {
+    return this.presenter.planLoading;
+  }
+
+  get studentPass() {
+    return this.presenter.studentPass;
+  }
+
+  set studentPass(studentPass) {
+    this.presenter.studentPass = studentPass;
+  }
+
   // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   // @ViewChild('monthCalendar') monthCalendar: CalendarMonthViewComponent
 
@@ -138,13 +156,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     '../../../../assets/img/clubs/8.jpg',
   ];
 
-  // slideOpts = {
-  //   initialSlide: 0,
-  //   slidesPerView: 4,
-  //   speed: 400,
-  //   direction: 'vertical'
-  // };
-
   constructor(
     private route: ActivatedRoute,
     private cdr: ChangeDetectorRef,
@@ -154,11 +165,12 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   ngOnInit() {
     
-    
+    this.presenter.init(this.route);
   }
 
   ionViewWillEnter() {
-    this.presenter.init(this.route, this.dataContainer, this.rendered);
+    
+    this.presenter.floorPlanEnabled(this.dataContainer);
     this.presenter.willEnter();
     // to svg tha apofthikeuetai olokliro. 
     // An kapoios xristis kanei kratisi kai allazei to eikonidio tote tha apothikeutei pali me tis arxikes eikones
@@ -208,7 +220,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   selectedDay(selected: any): void {
-    this.presenter.selectedDay(selected, this.route);
+    this.presenter.selectedDay(selected, this.dataContainer, this.rendered);
   }
   
   eventClicked(id: string): void {
@@ -247,4 +259,17 @@ export class StoreStep2Page implements OnInit, OnDestroy {
       return !(!!this.reservationDay?.events?.find(e => e.id === 'party')) || !this.reservationDay?.inMonth;
     }
   }
+
+  removeSeat(selectedSeat: SelectedSeatsInfo) {
+    this.presenter.removeSeat(selectedSeat, this.rendered);
+  }
+
+  studentPassInfo() {
+    this.presenter.studentPassInfo();
+  }
+
+  continueDisabled(): boolean {
+    return this.presenter.continueDisabled(this.storeType);
+  }
+
 }

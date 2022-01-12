@@ -47,7 +47,6 @@ export class StoreStep3PagePresenter {
     initForm(fb: FormBuilder): FormGroup {
       let reservationForm = fb.group({
           fullname: [null, [Validators.required, Validators.minLength(5)]],
-          // phone: [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
           phone: [null, [Validators.required, IonIntlTelInputValidators.phone] ],
           couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
           pointsburned: [null],
@@ -58,7 +57,8 @@ export class StoreStep3PagePresenter {
           price: [null, Validators.required],
           people: [null, Validators.required],
           comment: [null],
-          dealInfo: [null], 
+          dealInfo: [null],
+          time: [null]
         });
         return reservationForm;
     }

@@ -3,7 +3,7 @@ ion-content {
     --padding-end: 14px;
 }
 
-ion-grid {
+.grid-counters {
     --ion-grid-columns:  16;
     ion-item {
         --padding-start: 0;
@@ -21,6 +21,51 @@ ion-grid {
         ion-label {
             font-size: 0.8em;
         }
+    }
+}
+
+.grid-seats {
+    .seat-item-1 {
+        --padding-start: 0;
+    }
+
+    .seat-item-2 {
+        --padding-end: 0;
+        --inner-padding-end: 0;
+    }
+    
+    .seat-item-3 {
+        --padding-end: 0;
+        --inner-padding-end: 0;
+        ion-icon {
+            @media only screen and (min-width: 360px) and(min-height: 640px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 360px) and (min-height: 700px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 375px) and (min-height: 667px)  {
+                font-size: 1.5em;
+            }
+            
+            @media only screen and (min-width: 384px) and (min-height: 640px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 411px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 414px)  {
+                font-size: 1em;
+            }
+        }
+    }
+
+    .text {
+        font-size: 0.5em;
     }
 }
 
@@ -234,11 +279,34 @@ ion-slides {
     background-color: #aa93c1;
 }
 
-
 ion-accordion-group {
     width: 100%;
 }
 
 .noEvents {
-    background-color: red;
+    background-color: transparent;
+}
+
+#dataContainer {
+    margin-top: 10px;
+}
+
+.svg-close {
+    opacity: 0.4;
+}
+
+.floor-plan {
+    position: relative;
+    .floor-plan-spinner {
+        position: absolute;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        top: 50%;
+    }
+}
+
+
+.note-arrival-time {
+    font-size: 0.6em;
 }
