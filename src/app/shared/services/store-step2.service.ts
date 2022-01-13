@@ -33,6 +33,10 @@ export class StoreStep2Service {
         );
     }
 
+    getImage(): Observable<string> {
+        return this.authService.image;
+    }
+
     fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, storeType?: number, reservationId?: number, fromPage?: string): Observable<Availability[]> {
         return this.authService.userId
         .pipe(
@@ -187,8 +191,12 @@ export class StoreStep2Service {
     }
 
     fetchStorePlanInfo(date: Date, rendered: Renderer2): Observable<FloorPlanInfo> {
-        console.log('### Fetched Floor Plan for: ', date.toString(), ' ###');
         let n = Math.floor(Math.random() * 10) + 1;
+        if( n < 5) {
+            console.log('### Fetched Floor Plan 1 for: ', date.toString(), ' ###');
+        } else {
+            console.log('### Fetched Floor Plan 2 for: ', date.toString(), ' ###');
+        }
         let plan = n < 5 ? FLOOR_PLAN_INFO_1 : FLOOR_PLAN_INFO_2;
         return of(plan).pipe(
             delay(1000)

@@ -17,10 +17,13 @@
         <ion-label>
           Ημέρα
         </ion-label>
-        <ion-label>
+        <ion-label *ngIf="
+          preReservationDetails.storeType === storeTypeIdEnum.clubs ||
+          preReservationDetails.storeType === storeTypeIdEnum.rakadika ||
+          (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoices.PEOPLE)" >
           Άτομα
         </ion-label>
-        <ion-label *ngIf="preReservationDetails.storeType !== storeTypeIdEnum.rakadika">
+        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoices.PEOPLE)">
           Μπουκάλια
         </ion-label>
         <ion-label >
@@ -32,10 +35,13 @@
         <ion-label>
             {{ preReservationDetails.reservationDay.date | date:'d/M/yy':'el' }}
         </ion-label>
-        <ion-label>
+        <ion-label *ngIf="
+          preReservationDetails.storeType === storeTypeIdEnum.clubs ||
+          preReservationDetails.storeType === storeTypeIdEnum.rakadika ||
+          (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoices.PEOPLE)" >
           {{ preReservationDetails.people }}
          </ion-label>
-        <ion-label *ngIf="preReservationDetails.storeType !== storeTypeIdEnum.rakadika">
+        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === 'LiveStagesChoices.PEOPLE')">
             {{ preReservationDetails.bottles }}
         </ion-label>
         <ion-label >

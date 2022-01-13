@@ -16,6 +16,7 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step2.presenter';
 import { FocusHideDirective } from './test.directive';
+import { FilterTimePipe } from '../../pipes/filterTime.pipe';
 
 @NgModule({
   imports: [
@@ -26,7 +27,7 @@ import { FocusHideDirective } from './test.directive';
     StoreStep2PageRoutingModule,
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
   ],
-  declarations: [StoreStep2Page, FocusHideDirective],
+  declarations: [StoreStep2Page, FocusHideDirective, FilterTimePipe],
   providers: [StoreStep2Service, StoreStep2Presenter]
 })
 export class StoreStep2PageModule {}

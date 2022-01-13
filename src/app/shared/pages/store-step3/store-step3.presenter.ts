@@ -6,7 +6,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
-import { DetailsText, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DetailsText, ErrorCodes, LiveStagesChoices, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Reservation } from '../../models/Reservation.model';
 import { ReservationDetails } from '../../models/ReservationDetails.model';
@@ -18,6 +18,7 @@ import { DetailsModalPage } from '../../pages/details/details-modal.page';
 import { StoreStep3Service } from '../../services/store-step3.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { ReservationSeats } from '../../models/SeatsInfo.model';
 
 @Injectable()
 export class StoreStep3PagePresenter {
@@ -32,6 +33,7 @@ export class StoreStep3PagePresenter {
     details: Details;
     fromPage: string;
     storeTypeIdEnum = StoreTypeIdEnum;
+    liveStagesChoices = LiveStagesChoices;
 
     init(menuCtrl: MenuController) {
         this.phoneValidation = false;
@@ -53,12 +55,12 @@ export class StoreStep3PagePresenter {
           discount: ['0'],
           companyId: [null, Validators.required],
           wishdate: [null, Validators.required],
-          quantity: [null], ///sta rakadika den exoume mpoukalia
+          bottles: [null], ///sta rakadika den exoume mpoukalia
           price: [null, Validators.required],
           people: [null, Validators.required],
           comment: [null],
           dealInfo: [null],
-          time: [null]
+          liveStagesInfo: [null]
         });
         return reservationForm;
     }
@@ -92,6 +94,7 @@ export class StoreStep3PagePresenter {
                 return storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
               }),
               switchMap(points => {
+                debugger;
                 if(points) {
                   this.points = points;
                 }
@@ -132,14 +135,35 @@ export class StoreStep3PagePresenter {
             reservationForm.patchValue({people: this.preReservationDetails.people});
       
             reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
+
+
+
+            let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
+            wishdate.setHours( parseInt(this.preReservationDetails.time.hours),  parseInt(this.preReservationDetails.time.minutes));
+            reservationForm.patchValue({wishdate: wishdate}); 
       
-            if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages) {
+            if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs) {
               reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
               const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
               reservationForm.patchValue({price: totalPrice.toString()});
-              const wishdate: Date = new Date(this.preReservationDetails.reservationDay.date);
-              wishdate.setHours( 23,  30);
-              reservationForm.patchValue({wishdate: wishdate}); 
+            }
+
+            if(this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages) {
+              const seats: ReservationSeats[] = this.preReservationDetails.liveStagesInfo.selectedSeats.map(s => {
+                return  {
+                  id: s.id,
+                  infoId: s.infoId
+                }
+              })
+              
+              const livestages = {
+                studentPass: this.preReservationDetails.liveStagesInfo.studentPass,
+                seats: seats
+              }
+              reservationForm.patchValue({liveStagesInfo: livestages});
+              reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
+              const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
+              reservationForm.patchValue({price: totalPrice.toString()});
             }
             
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
@@ -147,11 +171,9 @@ export class StoreStep3PagePresenter {
               reservationForm.patchValue({discount : discount.toString()})
               const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
               reservationForm.patchValue({price: totalPrice.toString()});
-              let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
-              wishdate.setHours( parseInt(this.preReservationDetails.time.hours),  parseInt(this.preReservationDetails.time.minutes));
-              reservationForm.patchValue({wishdate: wishdate}); 
-              
             }
+
+            debugger;
             
         });
       });
@@ -262,7 +284,7 @@ export class StoreStep3PagePresenter {
         discount: formValue.discount,
         companyId: parseInt(formValue.companyId),
         wishDate: formValue.wishdate,
-        quantity: parseInt(formValue.quantity),
+        bottles: parseInt(formValue.quantity),
         price: parseInt(formValue.price),
         people: parseInt(formValue.people),
         comment: formValue.comment,

@@ -34,13 +34,18 @@ export class StoreStep3Service {
         const options: IRequestOptions = {
             params: params
         }
-        return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options);
+        return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options).pipe(
+            catchError(error => {
+                console.log('getPointsOffers: ', error);
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των Πόντων');
+                return EMPTY;
+                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+            })
+        )
     }
 
     getUserPoints():Observable<any> {
-        return of(2200).pipe(delay(200))
-        // return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
-        // return this.authService.points; //tous pairnei apo to login kai tous epistrefei
+        return this.authService.points;
     }
 
     getFullname():Observable<{

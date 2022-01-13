@@ -579,7 +579,8 @@ export class StoreStepDealsPresenter {
           description: this.dealInfo.description,
           eventName: this.dealInfo.eventName,
           hasEvent: this.dealInfo.hasEvent
-        }
+        },
+        liveStagesInfo: null
       };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
@@ -596,7 +597,8 @@ export class StoreStepDealsPresenter {
           description: this.dealInfo.description,
           eventName: this.dealInfo.eventName,
           hasEvent: this.dealInfo.hasEvent
-        }
+        },
+        liveStagesInfo: null
       };
     }
 

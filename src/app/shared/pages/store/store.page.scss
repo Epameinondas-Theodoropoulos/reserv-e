@@ -237,6 +237,10 @@ ion-content {
     }
 
     .reservation {
+        
+        padding-inline-start: 9px;
+        padding-inline-end: 9px;
+
         @media only screen and (min-width: 360px) and(min-height: 640px)  {
             width: 19.2vw;
         }

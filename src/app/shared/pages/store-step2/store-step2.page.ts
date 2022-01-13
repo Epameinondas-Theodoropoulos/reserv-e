@@ -86,8 +86,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.storeSchedule;
   }
 
-  get time() {
-    return this.presenter.time;
+  get rakadikaTime() {
+    return this.presenter.rakadikaTime;
   }
 
   get refresh() {
@@ -113,10 +113,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   get storeTypeIdEnum() {
     return this.presenter.storeTypeIdEnum;
   }
-  
-  get imgGoogle() {
-    return this.presenter.imgGoogle;
-  }
 
   get selectedSegment() {
     return this.presenter.selectedSegment;
@@ -141,6 +137,15 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   set studentPass(studentPass) {
     this.presenter.studentPass = studentPass;
   }
+
+  get liveStagesChoices() {
+    return this.presenter.liveStagesChoices;
+  }
+
+  test = new Date(2022, 0, 13, 22, 0)
+  test2 = new Date(2022, 0, 14, 0, 30)
+  // <ion-label>{{test | date: 'shortTime'}} </ion-label>
+  // <ion-label>{{test2 | date: 'shortTime'}} </ion-label>
 
   // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
   // @ViewChild('monthCalendar') monthCalendar: CalendarMonthViewComponent

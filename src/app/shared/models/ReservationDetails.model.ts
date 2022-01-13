@@ -20,7 +20,8 @@ export class ReservationDetails {
         eventName: string;
         hasEvent:boolean;
     };
-    liveStagesInfo?: {
+    liveStagesInfo: {
+        segment: string;
         studentPass: boolean;
         selectedSeats: SelectedSeatsInfo[];
     }

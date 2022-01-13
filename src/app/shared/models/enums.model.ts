@@ -54,3 +54,9 @@ export enum Tabs {
     STORES = 'stores-tab',
     NOTIFICATIONS = 'notifications-tab'
 }
+
+export enum LiveStagesChoices {
+    PEOPLE = 'people',
+    SEAT = 'seat'
+
+}

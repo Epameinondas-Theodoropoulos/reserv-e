@@ -1,5 +1,4 @@
 export interface FloorPlanInfo {
-    floorPlan: string;
     reservedSeatsInfo: ReservedSeatsInfo[];
 }
 

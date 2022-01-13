@@ -72,6 +72,10 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.storeTypeIdEnum;
   }
 
+  get liveStagesChoices() {
+    return this.presenter.liveStagesChoices;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,

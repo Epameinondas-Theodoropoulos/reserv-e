@@ -28,7 +28,7 @@
     <ion-list *ngIf="!isLoading" lines="none">
 
       <ion-item #nameItem id="nameItem" >
-        <ion-label slot="start" class="name">
+        <ion-label slot="start" class="name ion-text-wrap">
           {{storeListingDetails.name}} - {{ storeListingDetails.address.city }}
         </ion-label>
         <ion-thumbnail slot="end">
@@ -146,7 +146,8 @@
               <ion-col size-sm="3" size-md="3" offset-md="1"> 
                 <div>
                   <ion-chip *ngIf="weeklySchedule.price > 0; else nominimum" class="reservation" color="success">
-                    <ion-label>{{weeklySchedule.price}}€ / {{weeklySchedule.person}} άτομα</ion-label>
+                    <ion-label *ngIf="storeType === storeTypeIdEnum.rakadika">{{weeklySchedule.price}}€ / άτομο</ion-label>
+                    <ion-label *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages">{{weeklySchedule.price}}€/{{weeklySchedule.person}} άτομα</ion-label>
                   </ion-chip>
 
                   <ng-template #nominimum>
