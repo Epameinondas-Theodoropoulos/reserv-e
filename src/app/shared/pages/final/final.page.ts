@@ -9,8 +9,8 @@ import { FinalPresenter } from './final.page.presenter';
 })
 export class FinalPage implements OnInit, OnDestroy {
 
-  get preReservationDetails() {
-    return this.presenter.preReservationDetails;
+  get finalReservationInfo() {
+    return this.presenter.finalReservationInfo;
   }
 
   get loading() {
@@ -24,12 +24,14 @@ export class FinalPage implements OnInit, OnDestroy {
   constructor(
     private menuCtrl: MenuController,
     private presenter: FinalPresenter
-  )  {
-    this.menuCtrl.enable(false, 'm1');
-  }
+  )  {}
 
   ngOnInit() {
-    this.presenter.init()
+    this.presenter.init();
+  }
+
+  ionViewWillEnter() {
+    this.menuCtrl.enable(false, 'm1');
   }
 
   goHome() {

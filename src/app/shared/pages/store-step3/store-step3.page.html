@@ -3,7 +3,7 @@
     <ion-buttons  slot="start" mode="md">
 			<ion-back-button defaultHref="/home/tabs/profile-tab" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
-    <ion-title *ngIf="!isLoading"> {{preReservationDetails.name}} - Κράτηση </ion-title>
+    <ion-title *ngIf="!isLoading"> {{preReservationDetails.name}} </ion-title>
     
   </ion-toolbar>
 </ion-header>
@@ -11,6 +11,12 @@
 <ion-content>
 
   <ion-list lines="none"  *ngIf="!isLoading">
+
+    <ion-item lines="full">
+      <ion-label class="ion-text-center">
+       Τελική Κράτηση
+      </ion-label>
+    </ion-item>
 
     <ion-item-group class="group group-margin reservation">
       <ion-item >
@@ -37,12 +43,15 @@
         </ion-label>
         <ion-label *ngIf="
           preReservationDetails.storeType === storeTypeIdEnum.clubs ||
-          preReservationDetails.storeType === storeTypeIdEnum.rakadika ||
+          (preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price <= 0) ||
           (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoices.PEOPLE)" >
           {{ preReservationDetails.people }}
          </ion-label>
-        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === 'LiveStagesChoices.PEOPLE')">
-            {{ preReservationDetails.bottles }}
+         <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price > 0" >
+         {{ preReservationDetails.people }} x {{preReservationDetails.price}}€
+        </ion-label>
+        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoices.PEOPLE)">
+            {{ preReservationDetails.bottles }} x {{preReservationDetails.price}}€
         </ion-label>
         <ion-label >
           {{ preReservationDetails.time.hours }}:{{ preReservationDetails.time.minutes }}
@@ -64,6 +73,33 @@
 
       </ion-item>
     </ion-item-group>
+
+    <ion-item lines="full" *ngIf="selectedSeats?.length > 0">
+      <ion-label>
+       Επιλεγμένες Θέσεις
+      </ion-label>
+    </ion-item>
+
+    <ion-grid class="grid-seats" *ngIf="selectedSeats?.length > 0 && preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoices.SEAT">
+      <ion-row *ngFor="let slcSeat of selectedSeats">
+        <ion-col size="6">
+          <ion-item lines="none" class="seat-item-1">
+            <ion-icon slot="start" name="walk-sharp"></ion-icon>
+            <ion-label class="text">
+              {{slcSeat.minPeople}}-{{slcSeat.maxPeople}} άτομα
+            </ion-label>
+          </ion-item>
+        </ion-col>
+        <ion-col size="6" >
+          <ion-item lines="none" class="seat-item-2">
+            <ion-label class="text ion-text-end">
+              ελάχιστη κατανάλωση {{slcSeat.minPrice}}€
+            </ion-label>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+    
 
     <ion-item class="map-btn map item-border" button (click)="navigateToStore()">
       <div class="map-text">
@@ -160,8 +196,6 @@
     </ion-item-group>
 
   </ion-list>
-  <br>
-  <br>
   <br>
 
 </ion-content>

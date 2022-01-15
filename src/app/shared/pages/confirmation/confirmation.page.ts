@@ -54,7 +54,7 @@ export class ConfirmationPage implements OnInit {
 
         if(url.includes('profile-tab')) {
           const from: string = url.includes('favourites') ? 'favourites' : (url.includes('points') ? 'points' : '');
-          this.navCtrl.navigateBack("/home/tabs/profile-tab/" + 'from', animations);
+          this.navCtrl.navigateBack("/home/tabs/profile-tab/" + from, animations);
         } else if(url.includes('reservations-tab')) {
           this.navCtrl.navigateBack("/home/reservations-tab", animations);
         } else if (url.includes('stores-tab')) {
@@ -73,6 +73,7 @@ export class ConfirmationPage implements OnInit {
             this.isLoading = false;
             const options: NavigationOptions = {
               animation: enter_leavingAnimation,
+              queryParamsHandling: 'preserve'
             }
             const url = this.router.url.replace('confirmation', 'final');
             this.navCtrl.navigateRoot(url, options);

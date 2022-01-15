@@ -4,13 +4,13 @@ import { LoadingController, Platform, NavController } from "@ionic/angular";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { Subscription } from "rxjs";
 import { StoreTypeIdEnum } from "src/app/shared/models/enums.model";
-import { ReservationDetails } from "src/app/shared/models/ReservationDetails.model";
 import { StorageService } from "src/app/shared/services/storage.service";
+import { FinalReservationInfo } from "../../models/FinalReservationInfo.model";
 
 @Injectable()
 export class FinalPresenter {
 
-    preReservationDetails: ReservationDetails;
+    finalReservationInfo: FinalReservationInfo;
     loading: boolean;
     platformSub$: Subscription;
     storeTypeIdEnum = StoreTypeIdEnum;
@@ -26,10 +26,10 @@ export class FinalPresenter {
 
       init() {
         this.loading = true;
-        this.storage.get('preReservationDetails').then(preReservationDetails => {
-          this.preReservationDetails = preReservationDetails;
+        this.storage.get('finalReservationInfo').then(finalReservationInfo => {
+          this.finalReservationInfo = finalReservationInfo;
           this.loading = false;
-          this.storage.remove('preReservationDetails');
+          // this.storage.remove('preReservationDetails');
           this.storage.remove('storeDetails');
         });
     
@@ -68,18 +68,20 @@ export class FinalPresenter {
       addToCalendar() {
         let title: string;
         let notes: string;
-        if( this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
-          title = 'Κράτηση στο ' +  this.preReservationDetails.name;
+        if( this.finalReservationInfo.storeType === StoreTypeIdEnum.rakadika) {
+          title = 'Κράτηση στο ' +  this.finalReservationInfo.storeName;
           notes = 'Θα ξεσαλώσουμε';
         } else {
-          title = 'Κράτηση στο ' +  this.preReservationDetails.name + ' Club';
+          title = 'Κράτηση στο ' +  this.finalReservationInfo.storeName + ' Club';
           notes = 'Θα παρτάρουμε τρελά';
         }
         
-        const location =  this.preReservationDetails.address.address + ', ' +  this.preReservationDetails.address.city;
-        const wishDate: Date = new Date( this.preReservationDetails.reservationDay.date);
+        const location =  this.finalReservationInfo.address.address + ', ' +  this.finalReservationInfo.address.city;
+        const wishDate: Date = new Date( this.finalReservationInfo.wishDate);
+        debugger;
         let newDate = new Date( wishDate.getTime() + (1000 * 60 * 60 * 24));
         newDate.setHours(0,0,0,0);
+        debugger;
         const endDate: Date = newDate;
         // this.calendar.createCalendar(title).then(resp => {
         //   

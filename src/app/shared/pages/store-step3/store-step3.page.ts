@@ -76,6 +76,10 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.liveStagesChoices;
   }
 
+  get selectedSeats() {
+    return this.presenter.selectedSeats;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -162,11 +166,11 @@ export class StoreStep3Page implements OnInit, OnDestroy {
 
   completeReservation() {
     if (this.url.includes('profile-tab')) {
-      this.presenter.completeReservation('profile-tab', this.reservationForm, this.router, this.navCtrl, 0, this.route);
+      this.presenter.completeReservation('profile-tab', this.reservationForm, this.router, this.navCtrl, 0, this.route, this.storage);
     } else if (this.url.includes('reservations-tab')) {
-      this.presenter.completeReservation('reservations-tab', this.reservationForm, this.router, this.navCtrl, this.reservationId, this.route);
+      this.presenter.completeReservation('reservations-tab', this.reservationForm, this.router, this.navCtrl, this.reservationId, this.route, this.storage);
     } else if (this.url.includes('stores-tab')) {
-      this.presenter.completeReservation('stores-tab', this.reservationForm, this.router, this.navCtrl, 0, this.route);
+      this.presenter.completeReservation('stores-tab', this.reservationForm, this.router, this.navCtrl, 0, this.route, this.storage);
     }
   }
 

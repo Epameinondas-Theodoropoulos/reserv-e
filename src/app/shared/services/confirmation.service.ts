@@ -2,7 +2,7 @@ import { HttpResponse, HttpEvent } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
-import { throwError, of, EMPTY } from "rxjs";
+import { throwError, of, EMPTY, Observable } from "rxjs";
 import { take, switchMap, delay, catchError } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodes } from "src/app/shared/models/enums.model";
@@ -25,10 +25,10 @@ export class ConfirmationService {
         private navCtrl: NavController
     ){}
 
-    sendReservation(reservation: Reservation) {
+    sendReservation(reservation: Reservation): Observable<boolean> {
         return this.authService.userId
         .pipe(
-            delay(3000),
+            delay(2000),
             take(1),
             switchMap((userId: number) => {
                 
@@ -36,23 +36,25 @@ export class ConfirmationService {
                     return throwError(ErrorCodes.UNAUTHORIZED_USER);
                 }   
 
-                return this.appHttpClient.post(environment.endpoints.store.reservation, reservation);
+                return of(true);
+                // return this.appHttpClient.post(environment.endpoints.store.reservation, reservation);
             }),
             catchError(error => {
+                debugger;
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αποστολή της κράτησης', 'confirmation');
-                if(error === ErrorCodes.UNAUTHORIZED_USER) {
-                    this.storage.set('redirection', {
-                      page: 'store-step3',
-                      url: {
-                        reservation: this.router.url.replace('confirmation', 'store-step3')
-                      }
-                    });
-                    const options: NavigationOptions = {
-                      replaceUrl: true,
-                      animation: enter_leavingAnimation,
-                    }
-                    this.navCtrl.navigateForward('/auth', options);
-                }
+                // if(error === ErrorCodes.UNAUTHORIZED_USER) {
+                //     this.storage.set('redirection', {
+                //       page: 'store-step3',
+                //       url: {
+                //         reservation: this.router.url.replace('confirmation', 'store-step3')
+                //       }
+                //     });
+                //     const options: NavigationOptions = {
+                //       replaceUrl: true,
+                //       animation: enter_leavingAnimation,
+                //     }
+                //     this.navCtrl.navigateForward('/auth', options);
+                // }
                 return EMPTY;
 
             })

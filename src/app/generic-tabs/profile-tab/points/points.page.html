@@ -34,11 +34,11 @@
     </ion-item>
 
     <ion-virtual-scroll [items]="reservations" >
-      <div *virtualItem="let reservation;">
+      <div *virtualItem="let reservation">
         <ion-item class="head-item"  lines="none" (click)="goToStore(reservation)">
           <ion-thumbnail slot="start">
-            <img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)">
-            <img  *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg">
+            <ion-img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)"> </ion-img>
+            <ion-img *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg"> </ion-img>
           </ion-thumbnail>
           <ion-item-group>
             <ion-item lines="none">

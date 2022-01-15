@@ -1,14 +1,13 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonContent, IonToolbar, LoadingController, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
-import { catchError, switchMap, take } from 'rxjs/operators';
+import { LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
+import { switchMap } from 'rxjs/operators';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { ListingStore } from 'src/app/shared/models/ListingStore.model';
-import { DetailsText, ErrorCodes, LiveStagesChoices, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DetailsText, LiveStagesChoices, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Reservation } from '../../models/Reservation.model';
+import { Reservation, LiveStagesInfoForm } from '../../models/Reservation.model';
 import { ReservationDetails } from '../../models/ReservationDetails.model';
 import { Details } from '../../models/Details.model';
 import { IonIntlTelInputValidators } from 'ion-intl-tel-input';
@@ -18,7 +17,8 @@ import { DetailsModalPage } from '../../pages/details/details-modal.page';
 import { StoreStep3Service } from '../../services/store-step3.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
-import { ReservationSeats } from '../../models/SeatsInfo.model';
+import { ReservationSeats, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
+import { FinalReservationInfo } from '../../models/FinalReservationInfo.model';
 
 @Injectable()
 export class StoreStep3PagePresenter {
@@ -34,6 +34,7 @@ export class StoreStep3PagePresenter {
     fromPage: string;
     storeTypeIdEnum = StoreTypeIdEnum;
     liveStagesChoices = LiveStagesChoices;
+    selectedSeats: SelectedSeatsInfo[];
 
     init(menuCtrl: MenuController) {
         this.phoneValidation = false;
@@ -94,7 +95,6 @@ export class StoreStep3PagePresenter {
                 return storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
               }),
               switchMap(points => {
-                debugger;
                 if(points) {
                   this.points = points;
                 }
@@ -136,8 +136,6 @@ export class StoreStep3PagePresenter {
       
             reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
 
-
-
             let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
             wishdate.setHours( parseInt(this.preReservationDetails.time.hours),  parseInt(this.preReservationDetails.time.minutes));
             reservationForm.patchValue({wishdate: wishdate}); 
@@ -149,6 +147,7 @@ export class StoreStep3PagePresenter {
             }
 
             if(this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages) {
+              this.selectedSeats = this.preReservationDetails.liveStagesInfo.selectedSeats;
               const seats: ReservationSeats[] = this.preReservationDetails.liveStagesInfo.selectedSeats.map(s => {
                 return  {
                   id: s.id,
@@ -156,9 +155,9 @@ export class StoreStep3PagePresenter {
                 }
               })
               
-              const livestages = {
+              const livestages: LiveStagesInfoForm = {
                 studentPass: this.preReservationDetails.liveStagesInfo.studentPass,
-                seats: seats
+                reservationSeats: seats
               }
               reservationForm.patchValue({liveStagesInfo: livestages});
               reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
@@ -172,8 +171,6 @@ export class StoreStep3PagePresenter {
               const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
               reservationForm.patchValue({price: totalPrice.toString()});
             }
-
-            debugger;
             
         });
       });
@@ -269,13 +266,13 @@ export class StoreStep3PagePresenter {
     }
     
 
-    completeReservation(from: string, reservationForm: FormGroup, router: Router, navCtrl: NavController, reservationId: number, route: ActivatedRoute) {
+    completeReservation(from: string, reservationForm: FormGroup, router: Router, navCtrl: NavController, reservationId: number, route: ActivatedRoute, storage: StorageService) {
 
       if(!reservationForm.valid) {
         return;
       }
 
-      let formValue = reservationForm.value;
+      const formValue = reservationForm.value;
       const reservation: Reservation = {
         fullname: formValue.fullname,
         phone: formValue.phone,
@@ -289,8 +286,21 @@ export class StoreStep3PagePresenter {
         people: parseInt(formValue.people),
         comment: formValue.comment,
         dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
-        id: reservationId
+        id: reservationId,
+        liveStagesInfo: formValue.liveStagesInfo
       }
+
+      storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
+        const finalReservationInfo: FinalReservationInfo = {
+          wishDate: reservation.wishDate,
+          storeName: preReservationDetails.name,
+          storeType: preReservationDetails.storeType,
+          address: preReservationDetails.address
+        }
+        storage.set('finalReservationInfo', finalReservationInfo);
+        storage.remove('preReservationDetails');
+      });
+
       
       let animations: NavigationOptions;
 
@@ -317,7 +327,7 @@ export class StoreStep3PagePresenter {
           }
       }
       
-      const url = router.url.replace('store-step3', 'confirmation')
+      const url = router.url.replace('store-step3', 'confirmation');
       navCtrl.navigateForward(url, animations).then(() => {
         reservationForm.reset();
       });

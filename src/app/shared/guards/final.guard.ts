@@ -1,12 +1,8 @@
 import { Injectable } from '@angular/core';
-import { CanLoad, Route, UrlSegment, Router, ActivatedRoute, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { ModalController, NavController } from '@ionic/angular';
-import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { Observable, of } from 'rxjs';
-import { take, tap, switchMap } from 'rxjs/operators';
-import { AuthService } from 'src/app/auth/auth.service';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
+import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { Observable } from 'rxjs';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { ErrorService } from '../services/error.service';
 
 
 @Injectable({
@@ -15,12 +11,8 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 
 export class FinalGuard implements CanActivate {
   constructor(
-    private authService: AuthService, 
-    private router: Router, 
-    private modalCtrl: ModalController,
-    private activatedRoute: ActivatedRoute,
-    private navCtrl: NavController,
-    private storage: StorageService
+    private storage: StorageService,
+    private errorService: ErrorService
     ){}
     canActivate(
       next: ActivatedRouteSnapshot,
@@ -28,11 +20,11 @@ export class FinalGuard implements CanActivate {
     ): Observable<boolean> | Promise<boolean> | boolean
   {
     
-    console.log('Final Guard')
-    let storagePromise = this.storage.get('preReservationDetails').then(preReservationDetails => {
-        if(!preReservationDetails) {
-            this.navCtrl.navigateBack(['/home/tabs/reservations-tab'])
-            return false;
+    console.log('Final Guard') // prepei na mpei to preReservationDetails gia na vgalei lathos
+    let storagePromise = this.storage.get('finalReservationInfo').then(finalReservationInfo => {
+        if(!finalReservationInfo) {
+          this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα εμφάνισης τελικής σελίδας', 'final', next.params);
+          return false;
         }
         return true;
     });

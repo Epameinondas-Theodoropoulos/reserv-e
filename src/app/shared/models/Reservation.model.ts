@@ -1,3 +1,5 @@
+import { ReservationSeats } from "./SeatsInfo.model";
+
 export interface Reservation {
     fullname: string;
     phone: string;
@@ -12,4 +14,10 @@ export interface Reservation {
     comment: string;
     dealId: number;
     id?: number;
+    liveStagesInfo: LiveStagesInfoForm
+}
+
+export interface LiveStagesInfoForm {
+    reservationSeats: ReservationSeats[];
+    studentPass: boolean;
 }

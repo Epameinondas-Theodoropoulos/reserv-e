@@ -72,9 +72,9 @@ export class StoreStep3Service {
                     dialCode: '+30',
                     internationalNumber: '+30 697 066 5990',
                     isoCode: 'gr',
-                    nationalNumber: '697 066 5991'
+                    nationalNumber: '697 066 5990'
                   }
-                  return null//phoneBackEnd.internationalNumber;
+                  return phoneBackEnd; //null
             }), take(1)),
         }).pipe(
             catchError(error => {

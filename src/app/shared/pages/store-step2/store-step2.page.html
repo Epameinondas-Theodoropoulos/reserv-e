@@ -25,6 +25,7 @@
 
     <div [ngSwitch]="selectedSegment" >
       <div *ngSwitchCase="liveStagesChoices.SEAT" >
+
         <div *ngIf="!isLoading">
           <ion-item lines="full" class="item-padding">  
             <div class="chooce">
@@ -126,8 +127,13 @@
             >
             </mwl-calendar-month-view>
           </ion-item>
-
         </div>
+
+        <ion-item lines="full">
+          <ion-label>
+           Χώρος Καταστήματος
+          </ion-label>
+        </ion-item>
 
         <!-- SVG Floor Plan -->
         <div>
@@ -140,6 +146,11 @@
           </div>
         </div>
 
+        <ion-item lines="full" *ngIf="selectedSeats?.length > 0">
+          <ion-label>
+           Επιλεγμένες Θέσεις
+          </ion-label>
+        </ion-item>
   
         <ion-grid class="grid-seats" *ngIf="selectedSeats?.length > 0">
           <ion-row *ngFor="let slcSeat of selectedSeats">
@@ -254,7 +265,7 @@
                 <ion-label>Μπουκάλια</ion-label>
               </ion-item>
             </ion-col>
-            <ion-col size="3" offset="3">
+            <ion-col size="5" offset="2">
               <ion-item class="ion-text-center" lines="none">
                 <ion-label >{{bottlesNum}} x {{storeSchedule?.price ? storeSchedule?.price : 0}}€</ion-label>
               </ion-item>
@@ -344,12 +355,17 @@
           <div class="chooce">
             <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
             
-            <ion-text slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoices.PEOPLE))"> 
+            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoices.PEOPLE))"> 
               1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule.person}} άτομα 
-            </ion-text>
-            <ion-text slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.rakadika && storeSchedule?.price > 0"> 
+            </ion-label>
+
+            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.rakadika && storeSchedule?.price > 0"> 
               {{ peopleNum }} άτομο x {{storeSchedule.price}}€
-            </ion-text>
+            </ion-label>
+            
+            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.rakadika && storeSchedule?.price <= 0"> 
+              Καμία ελάχιστη κατανάλωση
+            </ion-label>
           </div>
     
         </ion-item>
