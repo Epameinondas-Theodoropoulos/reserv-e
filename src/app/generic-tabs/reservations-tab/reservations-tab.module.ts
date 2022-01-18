@@ -7,6 +7,8 @@ import { IonicModule } from '@ionic/angular';
 import { ReservationsTabPage } from './reservations-tab.page';
 import { RouterModule, Routes } from '@angular/router';
 import { ReservationsService } from './reservations.service'
+import { ReservationInfoComponent } from 'src/app/shared/components/reservation-info/reservation-info.component';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 
 const routes: Routes = [
@@ -26,9 +28,10 @@ const routes: Routes = [
     CommonModule,
     FormsModule,
     IonicModule,
+    FontAwesomeModule,
     RouterModule.forChild(routes),
   ],
-  declarations: [ReservationsTabPage],
+  declarations: [ReservationsTabPage, ReservationInfoComponent],
   providers: [ReservationsService]
 })
 export class ReservationsTabPageModule {}

@@ -7,7 +7,7 @@ import {
 } from '@angular/common/http';
 import { EMPTY, Observable, throwError } from 'rxjs';
 import { catchError, delay, finalize, map, retryWhen, switchMap, take, tap } from 'rxjs/operators';
-import { ErrorCodes } from '../shared/models/enums.model';
+import { ErrorCodesEnum } from '../shared/models/enums.model';
 import { environment } from 'src/environments/environment';
 import { AuthService } from './auth.service';
 import { AlertController, LoadingController, NavController, ToastController } from '@ionic/angular';
@@ -64,7 +64,7 @@ export class RestInterceptor implements HttpInterceptor {
           // 
           console.log('Rest Error: ', err)
           // this.errorService.presentFailedAlert('Οουπς',err.message)//err.error['msg']
-          return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+          return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
         }),
         finalize(() => {
           // 

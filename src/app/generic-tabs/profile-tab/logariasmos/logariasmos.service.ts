@@ -4,7 +4,7 @@ import { IonIntlTelInputModel } from "ion-intl-tel-input";
 import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingStore } from "src/app/shared/models/ListingStore.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
@@ -50,7 +50,7 @@ export class LogariasmosService {
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού');
                 return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             }),
             tap(userProperties => {
                 // this._userProperties$.next(userProperties);
@@ -74,7 +74,7 @@ export class LogariasmosService {
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του τηλεφώνου');
                 return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -86,7 +86,7 @@ export class LogariasmosService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 const request = {
@@ -99,7 +99,7 @@ export class LogariasmosService {
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αλλαγή τηλεφώνου');
                 return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -111,7 +111,7 @@ export class LogariasmosService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 const request = {
@@ -124,7 +124,7 @@ export class LogariasmosService {
             catchError(error => {
                 this.errorService.generalFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
                 return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -136,7 +136,7 @@ export class LogariasmosService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 const request = {

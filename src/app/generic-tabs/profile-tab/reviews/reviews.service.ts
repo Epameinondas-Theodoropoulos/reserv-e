@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, concatMap, map, mergeMap, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { Review, ReviewReservationResp, ReviewResp } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
@@ -35,7 +35,7 @@ export class ReviewsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 const request = {
@@ -141,7 +141,7 @@ export class ReviewsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 const request = {
@@ -183,7 +183,7 @@ export class ReviewsService {
                     }),
                     switchMap((review: ReviewResp) => {
                         if(!review) {
-                            return throwError(ErrorCodes.NOT_FOUND);
+                            return throwError(ErrorCodesEnum.NOT_FOUND);
                         }
                         return of(ReservationsValidMock.find(r => r.id === reservationId))
                         // return this.appHttpClient.get(environment.endpoints.store.Reservation + '/' + reservationId)
@@ -207,16 +207,17 @@ export class ReviewsService {
                                         phone: reservation.phone,
                                         pointsburned: reservation.pointsburned,
                                         price: reservation.price,
-                                        quantity: reservation.quantity,
+                                        bottles: reservation.bottles,
                                         storeName: reservation.storeName,
                                         storeType: reservation.storeType,
                                         wishDate: reservation.wishDate,
                                         dealId: reservation.dealId,
                                         cancelled: reservation.cancelled,
-                                        pointswon: 250
+                                        pointswon: reservation.pointswon, 
+                                        reservationSeatsInfo: reservation.reservationSeatsInfo
                                     };
                                 } else {
-                                    throw new Error(ErrorCodes.NOT_FOUND);
+                                    throw new Error(ErrorCodesEnum.NOT_FOUND);
                                 }
                                 return reviewReservarion = {
                                     review: review,
@@ -242,7 +243,7 @@ export class ReviewsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
@@ -263,13 +264,14 @@ export class ReviewsService {
                     phone: reservationInfo.phone,
                     pointsburned: reservationInfo.pointsburned,
                     price: reservationInfo.price,
-                    quantity: reservationInfo.quantity,
+                    bottles: reservationInfo.bottles,
                     storeName: reservationInfo.storeName,
                     storeType: reservationInfo.storeType,
                     wishDate: reservationInfo.wishDate,
                     cancelled: reservationInfo.cancelled,
                     dealId: reservationInfo.dealId,
-                    pointswon: 250
+                    pointswon: reservationInfo.pointswon,
+                    reservationSeatsInfo: reservationInfo.reservationSeatsInfo
                 };
 
                 return reservation;

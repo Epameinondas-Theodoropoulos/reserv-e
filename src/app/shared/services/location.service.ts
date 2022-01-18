@@ -8,7 +8,7 @@ import { catchError, delay, map, switchMap, tap } from "rxjs/operators";
 import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
 import { StorageService } from "./storage.service";
-import { ErrorCodes } from "../models/enums.model";
+import { ErrorCodesEnum } from "../models/enums.model";
 import { Platform } from "@ionic/angular";
 
 @Injectable({ providedIn: "root" })
@@ -275,8 +275,8 @@ export class LocationService {
             return cities.currentCity;
           } 
           // return of('athina');
-          return throwError(ErrorCodes.NO_PLACE_FOUND);
-          // throw ErrorCodes.NO_PLACE_FOUND;
+          return throwError(ErrorCodesEnum.NO_PLACE_FOUND);
+          // throw ErrorCodesEnum.NO_PLACE_FOUND;
         }),
         // catchError(err => {
         //   

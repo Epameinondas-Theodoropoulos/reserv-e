@@ -10,11 +10,6 @@
 
 <ion-content>
   <ion-list lines="none" *ngIf="!isLoading">
-    <ion-item class="name">
-      <ion-label class="reservation-text label">
-        Η Κράτηση σου
-      </ion-label>
-    </ion-item>
     
     <ion-item class="name" >
       <ion-label class="ion-text-wrap">
@@ -39,15 +34,24 @@
       </div>
     </ion-item>
 
+    <ion-item lines="full">
+      <ion-label >
+       Η Κράτηση σου
+       </ion-label>
+    </ion-item>
+
     <ion-item-group class="group group-margin border-class">
       <ion-item class="group-item1">
         <ion-label>
           Ημερομηνία
         </ion-label>
-        <ion-label>
+        <ion-label  *ngIf="
+          reservation.storeType === storeTypeIdEnum.clubs ||
+          reservation.storeType === storeTypeIdEnum.rakadika ||
+          (reservation.storeType === storeTypeIdEnum.liveStages && reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
           Άτομα
         </ion-label>
-        <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika">
+        <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.clubs || (reservation.storeType === storeTypeIdEnum.liveStages && reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
           Μπουκάλια
         </ion-label>
         <ion-label >
@@ -59,14 +63,22 @@
         <ion-label>
             {{ reservation.wishDate | date:'d/M/yy':'el' }}
         </ion-label>
-        <ion-label>
+        <ion-label *ngIf="
+          reservation.storeType === storeTypeIdEnum.clubs ||
+          reservation.storeType === storeTypeIdEnum.rakadika ||
+          (reservation.storeType === storeTypeIdEnum.liveStages && reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
           {{ reservation.people }}
          </ion-label>
-        <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika">
-            {{ reservation.quantity }}
+
+        <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.price > 0">
+          {{ reservation.people }} x {{reservation.price}}€
         </ion-label>
+        <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.clubs || (reservation.storeType === storeTypeIdEnum.liveStages && reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
+            {{ reservation.bottles }} x {{reservation.price}}€
+        </ion-label>
+
         <ion-label >
-          {{reservation.wishDate | date:'HH:mm':'el'}}
+          {{reservation.wishDate | date:'shortTime':'el'}}
        </ion-label>
       </ion-item>
 
@@ -82,6 +94,32 @@
         </ion-chip>
       </ion-item>
     </ion-item-group>
+
+    <ion-item lines="full" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0">
+      <ion-label>
+       Επιλεγμένες Θέσεις
+      </ion-label>
+    </ion-item>
+
+    <ion-grid class="grid-seats" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 && reservation.storeType === storeTypeIdEnum.liveStages">
+      <ion-row *ngFor="let slcSeat of reservation.reservationSeatsInfo?.selectedSeatsInfo">
+        <ion-col size="6">
+          <ion-item lines="none" class="seat-item-1">
+            <ion-icon slot="start" name="walk-sharp"></ion-icon>
+            <ion-label class="text">
+              {{slcSeat.minPeople}}-{{slcSeat.maxPeople}} άτομα
+            </ion-label>
+          </ion-item>
+        </ion-col>
+        <ion-col size="6" >
+          <ion-item lines="none" class="seat-item-2">
+            <ion-label class="text ion-text-end">
+              ελάχιστη κατανάλωση {{slcSeat.minPrice}}€
+            </ion-label>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
 
     <ion-item class="native">
       <ion-grid class="underlines">
@@ -174,9 +212,9 @@
 
         <ion-card-content>
           <ion-chip color="tertiary" *ngFor="let detail of review.detail" >
-            <ion-label *ngIf="detail.type === detailType.entairainment">Διασκέδαση</ion-label>
-            <ion-label *ngIf="detail.type === detailType.service">Εξυπηρέτηση</ion-label>
-            <ion-label *ngIf="detail.type === detailType.place">Χώρος</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.entairainment">Διασκέδαση</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.service">Εξυπηρέτηση</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.place">Χώρος</ion-label>
             <ion-text>
                 {{detail.stars}}
             </ion-text>

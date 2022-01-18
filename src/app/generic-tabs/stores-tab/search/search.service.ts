@@ -2,7 +2,7 @@ import { Inject, Injectable } from "@angular/core";
 import { BehaviorSubject, Observable, of, throwError } from "rxjs";
 import { delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentSearch } from "src/app/shared/models/recentSearch.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
@@ -91,7 +91,7 @@ export class SearchService {
             switchMap(userId => {
                 if(!userId) {
                     
-                    return throwError(ErrorCodes.OPTIONAL_AUTHORISATION); //an den einai authnticated den fernei ta results
+                    return throwError(ErrorCodesEnum.OPTIONAL_AUTHORISATION); //an den einai authnticated den fernei ta results
                 }
                 return this.appHttpClient.get(environment.endpoints.search.searchresults);
             }),
@@ -121,7 +121,7 @@ export class SearchService {
             switchMap(userId => {
                 if(!userId) {
                     
-                    return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+                    return throwError(ErrorCodesEnum.OPTIONAL_AUTHORISATION);
                 }
                 const request = {
                     searchtext: recentSearch

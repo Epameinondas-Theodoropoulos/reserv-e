@@ -3,7 +3,7 @@ import { Router } from "@angular/router";
 import { AlertController, LoadingController, NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { leavingAnimation } from "../animation";
-import { Tabs } from "../models/enums.model";
+import { TabsEnum } from "../models/enums.model";
 
 @Injectable({ providedIn: "root" })
 export class ErrorService {
@@ -48,9 +48,9 @@ export class ErrorService {
                 }  else if(from?.includes('step2-profile-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/profile-tab/favourites/store/' + data, options);
                 } else if(from === 'final') {
-                  if(this.router.url.includes(Tabs.STORES)) {
+                  if(this.router.url.includes(TabsEnum.STORES)) {
                     this.navCtrl.navigateBack('/home/tabs/stores-tab/store/' + data.storeId + '?fromTab=stores-tab', options);
-                  } else if(this.router.url.includes(Tabs.PROFILE)) {
+                  } else if(this.router.url.includes(TabsEnum.PROFILE)) {
                     if(this.router.url.includes('profile-tab/favourites')) {
                       this.navCtrl.navigateBack('/home/tabs/profile-tab/favourites', options);
                     } else if(this.router.url.includes('profile-tab/reviews')) {
@@ -58,7 +58,7 @@ export class ErrorService {
                     } else if(this.router.url.includes('profile-tab/points')) {
                       this.navCtrl.navigateBack('/home/tabs/profile-tab/points', options);
                     }
-                  } else if(this.router.url.includes(Tabs.RESERVATIONS)) {
+                  } else if(this.router.url.includes(TabsEnum.RESERVATIONS)) {
                     this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/' + data.id, options);
                   }
                 } else if(from?.includes('connectivity')) {

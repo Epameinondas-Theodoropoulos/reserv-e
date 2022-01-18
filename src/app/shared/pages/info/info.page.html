@@ -92,9 +92,9 @@
             <ion-col size="6">
               <div class="col-review">
                 <ion-chip color="tertiary" *ngFor="let detail of store.reviewsDetail" class="review-chip-general">
-                  <ion-label *ngIf="detail.type === detailType.entairainment">Διασκέδαση</ion-label>
-                  <ion-label *ngIf="detail.type === detailType.service">Εξυπηρέτηση</ion-label>
-                  <ion-label *ngIf="detail.type === detailType.place">Χώρος</ion-label>
+                  <ion-label *ngIf="detail.type === detailTypeEnum.entairainment">Διασκέδαση</ion-label>
+                  <ion-label *ngIf="detail.type === detailTypeEnum.service">Εξυπηρέτηση</ion-label>
+                  <ion-label *ngIf="detail.type === detailTypeEnum.place">Χώρος</ion-label>
                   <ion-text>
                       {{detail.stars}}
                   </ion-text>
@@ -167,9 +167,9 @@
     
             <ion-card-content>
               <ion-chip color="tertiary" *ngFor="let detail of review.detail" class="review-chip">
-                <ion-label *ngIf="detail.type === detailType.entairainment">Διασκέδαση</ion-label>
-                <ion-label *ngIf="detail.type === detailType.service">Εξυπηρέτηση</ion-label>
-                <ion-label *ngIf="detail.type === detailType.place">Χώρος</ion-label>
+                <ion-label *ngIf="detail.type === detailTypeEnum.entairainment">Διασκέδαση</ion-label>
+                <ion-label *ngIf="detail.type === detailTypeEnum.service">Εξυπηρέτηση</ion-label>
+                <ion-label *ngIf="detail.type === detailTypeEnum.place">Χώρος</ion-label>
                 <ion-text>
                     {{detail.stars}}
                 </ion-text>

@@ -4,7 +4,7 @@ import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { BehaviorSubject, EMPTY, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { DetailType, ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingReq } from "src/app/shared/models/listingReq.model";
 import { ListingStore } from "src/app/shared/models/ListingStore.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
@@ -356,7 +356,7 @@ export class StoreTabService {
                 return of([]);
                 
                 // return of(null);
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         );
     }
@@ -396,7 +396,7 @@ export class StoreTabService {
             take(1),
             switchMap((userId: number) => {
                 if(!userId) {
-                    return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+                    return throwError(ErrorCodesEnum.OPTIONAL_AUTHORISATION);
                 }   
                 const request = {
                     storeType
@@ -428,13 +428,13 @@ export class StoreTabService {
                 this._recentReservations.next(recentReservations);
             }),
             catchError(error => {
-                if(!(error === ErrorCodes.OPTIONAL_AUTHORISATION)) {
+                if(!(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION)) {
                     this.errorService.generalFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των πρόσφατων κρατήσεων');
                 }
                 return of(undefined);
                
                 // return of(null);
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
 
@@ -451,7 +451,7 @@ export class StoreTabService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 } 
                  
                 if(!favouriteflag) {
@@ -474,7 +474,7 @@ export class StoreTabService {
     //         switchMap((userId: number) => {
     //             
     //             if(!userId) {
-    //                 return throwError(ErrorCodes.UNAUTHORIZED_USER);
+    //                 return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
     //             }   
     //             return this.appHttpClient.get(environment.endpoints.store.favourite, request);
     //         })

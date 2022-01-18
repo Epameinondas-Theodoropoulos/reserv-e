@@ -5,7 +5,7 @@ import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { throwError, of, EMPTY, Observable } from "rxjs";
 import { take, switchMap, delay, catchError } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { Reservation } from "src/app/shared/models/Reservation.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
@@ -33,7 +33,7 @@ export class ConfirmationService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return of(true);
@@ -42,7 +42,7 @@ export class ConfirmationService {
             catchError(error => {
                 debugger;
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αποστολή της κράτησης', 'confirmation');
-                // if(error === ErrorCodes.UNAUTHORIZED_USER) {
+                // if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
                 //     this.storage.set('redirection', {
                 //       page: 'store-step3',
                 //       url: {

@@ -3,8 +3,7 @@ import { Router } from '@angular/router';
 import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { forkJoin } from 'rxjs';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
-import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ReservationSegmentEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
@@ -23,6 +22,7 @@ export class ReservationsTabPage implements OnInit {
   isLoading: boolean;
   isCancelLoading: boolean;
   storeTypeIdEnum = StoreTypeIdEnum;
+  reservationSegmentEnum = ReservationSegmentEnum;
 
   constructor(
     private storage: StorageService,
@@ -65,8 +65,6 @@ export class ReservationsTabPage implements OnInit {
         }
         
         this.isLoading = false;
-        // this.isCancelLoading = true;
-        // this.cancelReservations = null;
 
         this.loadingCtrl.dismiss();
       },
@@ -76,27 +74,5 @@ export class ReservationsTabPage implements OnInit {
       });
     });
   }
-
-  getIcon(attachmentId: number) {
-    return this.storesService.getIcon(attachmentId);
-  }
-
-  goToReservation(reservation: Reservations) {
-    if(reservation) {
-      let animations: NavigationOptions = {
-        animation: enter_leavingAnimation,
-        // queryParams: {
-        //  selectedSegment: this.selectedSegment
-        // }
-       }
-
-      this.navCtrl.navigateForward(['/', 'home', 'tabs', 'reservations-tab', 'reservation', reservation.id], animations);
- 
-    }
-
-  }
-
-
-
 
 }

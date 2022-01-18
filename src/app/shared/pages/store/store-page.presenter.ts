@@ -8,7 +8,7 @@ import { Deals } from 'src/app/shared/models/deals.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
-import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { StoreTabService } from 'src/app/shared/services/store-tab.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
@@ -223,7 +223,7 @@ export class StorePagePresenter {
           this.favouriteflag = !this.favouriteflag;
         },
         error => {
-          if(error === ErrorCodes.UNAUTHORIZED_USER) {
+          if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
             this.storage.set('redirection', {
               page: 'favourite',
               url: this.router.url

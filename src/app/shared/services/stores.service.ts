@@ -1012,7 +1012,7 @@ export class StoresService {
         //         // 
         //         if(!userId) {
         //             // 
-        //             return throwError(ErrorCodes.OPTIONAL_AUTHORISATION);
+        //             return throwError(ErrorCodesEnum.OPTIONAL_AUTHORISATION);
         //         }   
         //         return this.appHttpClient.get(environment.endpoints.listing.storeListing + '/' + storeId);
         //     }),

@@ -1,8 +1,6 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, MenuController } from '@ionic/angular';
-import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
@@ -80,7 +78,7 @@ export class HomeChoicesPage implements OnInit {
   }
 
   navigateHome(storeType: string): void {
-    if(this.perioxi !== ErrorCodes.NO_PLACE_FOUND) {
+    if(this.perioxi !== ErrorCodesEnum.NO_PLACE_FOUND) {
       this.storage.set('storeType', StoreTypeIdEnum[storeType]);
       this.navCtrl.navigateForward('/home/tabs/stores-tab');
     } else {

@@ -3,7 +3,7 @@ import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators }
 import { Router, ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController } from '@ionic/angular';
 import { Observable } from 'rxjs';
-import { ErrorCodes } from 'src/app/shared/models/enums.model';
+import { ErrorCodesEnum } from 'src/app/shared/models/enums.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthResponseData, AuthService } from '../auth.service';
@@ -172,9 +172,9 @@ export class RegisterPage implements OnInit {
           loadingel.dismiss();
           const code = errRes.error.code;
           let message = 'Δεν μπόρεσε να γίνει η εγγραφή.';
-          if( code === ErrorCodes.USR_01) {
+          if( code === ErrorCodesEnum.USR_01) {
             message = 'Έχετε βάλει λαθος στοιχεία.';
-          } else if ( code === ErrorCodes.USR_02 ) {
+          } else if ( code === ErrorCodesEnum.USR_02 ) {
             message = 'Αυτό το email υπάρχει ήδη.';
           }
           this.credentials.reset();

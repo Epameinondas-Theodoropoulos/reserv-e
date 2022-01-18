@@ -31,7 +31,7 @@ export interface ReviewResp {
 }
 
 export interface ReviewReservationResp {
-    review: ReviewResp,
-    reservation: Reservations
+    review: ReviewResp;
+    reservation: Reservations;
 }
 

@@ -16,7 +16,7 @@ import { Observable } from 'rxjs';
 import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
 import { StorageService } from "../shared/services/storage.service";
 import { LocationService } from "../shared/services/location.service";
-import { ErrorCodes } from "../shared/models/enums.model";
+import { ErrorCodesEnum } from "../shared/models/enums.model";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { ErrorService } from "../shared/services/error.service";
@@ -163,9 +163,9 @@ export class AuthPage implements OnInit {
             else if (code === 'INVALID_PASSWORD') {
               message = 'This password is not correct';
             }
-            else if (code === ErrorCodes.USR_01) {
+            else if (code === ErrorCodesEnum.USR_01) {
               message = 'Wrong Credentials motherfucker';
-            } else if (code === ErrorCodes.NO_CONNECTION_ESTABILISHED) {
+            } else if (code === ErrorCodesEnum.NO_CONNECTION_ESTABILISHED) {
               message = 'Πρόβλημα στην σύνδεση';
             }
           }

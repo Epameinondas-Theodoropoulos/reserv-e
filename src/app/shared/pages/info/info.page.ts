@@ -9,7 +9,7 @@ import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { NativeGeocoder, NativeGeocoderOptions, NativeGeocoderResult } from '@ionic-native/native-geocoder/ngx';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { StoreTabService } from 'src/app/shared/services/store-tab.service';
-import { DetailType, StarsClassificationEnum, StoreTypeIdEnum } from '../../models/enums.model';
+import { DetailTypeEnum, StarsClassificationEnum, StoreTypeIdEnum } from '../../models/enums.model';
 import { ListingStore } from '../../models/ListingStore.model';
 import { Days, StoresService } from '../../services/stores.service';
 import { Subscription } from 'rxjs';
@@ -55,7 +55,7 @@ export class InfoPage implements OnInit, OnDestroy {
   address: string;
   latitude: number;
   longitude: number;
-  detailType: any;
+  detailTypeEnum = DetailTypeEnum;
   onlyWithComments: boolean;
   terms: string;
 
@@ -76,7 +76,6 @@ export class InfoPage implements OnInit, OnDestroy {
     this.days = this.storesService.days;
     this.isLoading = true;
     this.isLoadingReviews = true;
-    this.detailType = DetailType;
     this.classificationValue = this.classificationValues[0];
     this.onlyWithComments = false;
 

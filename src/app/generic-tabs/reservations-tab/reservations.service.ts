@@ -1,12 +1,10 @@
-import { HttpResponse, HttpEvent } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { throwError, of, Observable, EMPTY, Subject, empty, forkJoin, combineLatest, zip } from "rxjs";
-import { take, switchMap, delay, map, catchError, tap, mergeMap } from "rxjs/operators";
+import { throwError, of, Observable, EMPTY, Subject, combineLatest, zip } from "rxjs";
+import { take, switchMap, map, catchError, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
-import { Reservation } from "src/app/shared/models/Reservation.model";
+import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { Reservations } from "src/app/shared/models/Reservations.model";
-import { Review, ReviewResp } from "src/app/shared/models/Review.model";
+import { ReviewResp } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
@@ -36,7 +34,7 @@ export class ReservationsService {
 
     get reviewReservation() {
         return combineLatest([
-            this.reservationById.pipe(),
+            this.reservationById,
             this.checkExistingReview
         ]);
     }
@@ -48,35 +46,27 @@ export class ReservationsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return of(ReservationsValidMock);
                 // return this.appHttpClient.get(environment.endpoints.store.reservation); 
             }),
-            map((reservations: any) => {
-                let mapReservations = [];
-                reservations.forEach((rsrv, index) => {
-                    const newWishDate = this.getUtcOffset(new Date(rsrv.wishDate))
-                    rsrv.wishDate = newWishDate;
-                     
-                    // if(index === 1) {
-                    //     rsrv.dealId = 1
-                    // } else {
-                    //     rsrv.dealId = null;
-                    // }
+            // map((reservations: any) => {
+            //     let mapReservations = [];
+            //     reservations.forEach((rsrv, index) => {
+            //         const newWishDate = this.getUtcOffset(new Date(rsrv.wishDate))
+            //         rsrv.wishDate = newWishDate;
                     
-                    mapReservations.push(rsrv);
-                });
+            //         mapReservations.push(rsrv);
+            //     });
 
-                return mapReservations;
-            }),
+            //     return mapReservations;
+            // }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις έγκυρες κρατήσεις');
                 loadingCtrl.dismiss();
                 return EMPTY;
-                // return of(null);
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -92,7 +82,7 @@ export class ReservationsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return of(ReservationsCancelMock);
@@ -104,7 +94,7 @@ export class ReservationsService {
                 return EMPTY;
                
                 // return of(null);
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -116,15 +106,16 @@ export class ReservationsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                return this.appHttpClient.delete(environment.endpoints.store.reservation + '/' + reservationId);
+                return of(true);
+                // return this.appHttpClient.delete(environment.endpoints.store.reservation + '/' + reservationId);
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην ακύρωση της κράτησης');
                 return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -136,7 +127,7 @@ export class ReservationsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 const request = {
@@ -160,7 +151,7 @@ export class ReservationsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 const request = {
@@ -208,7 +199,7 @@ export class ReservationsService {
             }),
             catchError(err => {
                 this.errorService.presentFailedAlert('Οουπς', ' Πρόβλημα στην εμφάνιση της κριτική σας');
-                return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
                 // return of(null);
             })
         )
@@ -222,7 +213,7 @@ export class ReservationsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 const MockReservations = ReservationsValidMock.concat(ReservationsCancelMock)
@@ -230,7 +221,7 @@ export class ReservationsService {
                 // return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
             }),
             // take(1),
-            map((reservationInfo: any) => {
+            map((reservationInfo: Reservations) => {
                 console.log(reservationInfo)
                 let reservation: Reservations;
 
@@ -249,16 +240,17 @@ export class ReservationsService {
                         phone: reservationInfo.phone,
                         pointsburned: reservationInfo.pointsburned,
                         price: reservationInfo.price,
-                        quantity: reservationInfo.quantity,
+                        bottles: reservationInfo.bottles,
                         storeName: reservationInfo.storeName,
                         storeType: reservationInfo.storeType,
                         wishDate: reservationInfo.wishDate,
                         cancelled: reservationInfo.cancelled,
                         dealId: reservationInfo.dealId,
-                        pointswon: 250
+                        pointswon: reservationInfo.pointswon,
+                        reservationSeatsInfo: reservationInfo.reservationSeatsInfo
                     };
                 } else {
-                    throw new Error(ErrorCodes.NOT_FOUND);
+                    throw new Error(ErrorCodesEnum.NOT_FOUND);
                 }
                 return reservation;
             }),

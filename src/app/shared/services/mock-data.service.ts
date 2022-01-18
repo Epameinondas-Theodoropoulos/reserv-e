@@ -1,6 +1,6 @@
 import { Availability, DealsAvailability } from "../models/Availability.model"
 import { DetailsType } from "../models/DetailsType.model"
-import { DetailType, StoreTypeIdEnum } from "../models/enums.model"
+import { DetailTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
 import { ListingStore } from "../models/ListingStore.model"
 import { ListingStores } from "../models/listingStores.model"
@@ -51257,7 +51257,6 @@ export let ValidReservations: Reservation = {
                 id: 'g1',
                 infoId: 'g1_info_1'
             },
-            
             {
                 id: 'g1',
                 infoId: 'g1_info_2'
@@ -51498,24 +51497,28 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
         {
             id: 'g1',
             isAvailable: true,
-            image: null
+            image: null,
+            userId: 0
         },
         {
             id: 'g2',
             isAvailable: true,
-            image: null
+            image: null,
+            userId: 0
         },
         
         {
             id: 'g3',
             isAvailable: true,
-            image: null
+            image: null,
+            userId: 0
         },
         
         {
             id: 'g4',
             isAvailable: true,
-            image: null
+            image: null,
+            userId: 0
         }
     ]
 }
@@ -51526,24 +51529,28 @@ export let FLOOR_PLAN_INFO_2: FloorPlanInfo = {
         {
             id: 'g1',
             isAvailable: true,
-            image: null
+            image: null,
+            userId: 0
         },
         {
             id: 'g2',
             isAvailable: true,
-            image: null
+            image: null,
+            userId: 0
         },
         
         {
             id: 'g3',
             isAvailable: false,
-            image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c"
+            image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c",
+            userId: 1
         },
         
         {
             id: 'g4',
-            isAvailable: true,
-            image: null
+            isAvailable: false,
+            image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c",
+            userId: 5
         }
     ]
 }
@@ -51567,15 +51574,15 @@ export let StorePageStoreMock: ListingStore[] = [
         reviewsDetail: [
             {
                 stars: 5,
-                type: DetailType.entairainment
+                type: DetailTypeEnum.entairainment
             },
             {
                 stars: 3.8,
-                type: DetailType.service
+                type: DetailTypeEnum.service
             },
             {
                 stars: 4.7,
-                type: DetailType.place
+                type: DetailTypeEnum.place
             }
         ],
         address: {
@@ -51797,15 +51804,15 @@ export let StorePageStoreMock: ListingStore[] = [
         reviewsDetail: [
             {
                 stars: 5,
-                type: DetailType.entairainment
+                type: DetailTypeEnum.entairainment
             },
             {
                 stars: 3.8,
-                type: DetailType.service
+                type: DetailTypeEnum.service
             },
             {
                 stars: 4.7,
-                type: DetailType.place
+                type: DetailTypeEnum.place
             }
         ],
         address: {
@@ -52035,15 +52042,15 @@ export let StorePageStoreMock: ListingStore[] = [
         reviewsDetail: [
             {
                 stars: 5,
-                type: DetailType.entairainment
+                type: DetailTypeEnum.entairainment
             },
             {
                 stars: 3.8,
-                type: DetailType.service
+                type: DetailTypeEnum.service
             },
             {
                 stars: 4.7,
-                type: DetailType.place
+                type: DetailTypeEnum.place
             }
         ],
         address: {
@@ -52232,10 +52239,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
-                                maxPeople: 8,
-                                minPrice: 550,
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
@@ -52264,15 +52271,15 @@ export let StorePageStoreMock: ListingStore[] = [
         reviewsDetail: [
             {
                 stars: 5,
-                type: DetailType.entairainment
+                type: DetailTypeEnum.entairainment
             },
             {
                 stars: 3.8,
-                type: DetailType.service
+                type: DetailTypeEnum.service
             },
             {
                 stars: 4.7,
-                type: DetailType.place
+                type: DetailTypeEnum.place
             }
         ],
         address: {
@@ -52447,15 +52454,15 @@ export let StorePageStoreMock: ListingStore[] = [
         reviewsDetail: [
             {
                 stars: 5,
-                type: DetailType.entairainment
+                type: DetailTypeEnum.entairainment
             },
             {
                 stars: 3.8,
-                type: DetailType.service
+                type: DetailTypeEnum.service
             },
             {
                 stars: 4.7,
-                type: DetailType.place
+                type: DetailTypeEnum.place
             }
         ],
         address: {
@@ -52614,15 +52621,15 @@ export let StorePageStoreMock: ListingStore[] = [
     //     reviewsDetail: [
     //         {
     //             stars: 5,
-    //             type: DetailType.entairainment
+    //             type: DetailTypeEnum.entairainment
     //         },
     //         {
     //             stars: 3.8,
-    //             type: DetailType.service
+    //             type: DetailTypeEnum.service
     //         },
     //         {
     //             stars: 4.7,
-    //             type: DetailType.place
+    //             type: DetailTypeEnum.place
     //         }
     //     ],
     //     address: {
@@ -52794,13 +52801,14 @@ export let ReservationsValidMock: Reservations[] = [
         phone: '6934534567',
         pointsburned: 0,
         price: 140,
-        quantity: 2,
+        bottles: 2,
         storeName: 'Mylos-1',
         storeType: 1,
-        wishDate: new Date('2021-11-28'),
+        wishDate: new Date(2022, 0, 28, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
-        pointswon: 250
+        pointswon: 250,
+        reservationSeatsInfo: null
     },
     {
         id: 2,
@@ -52820,13 +52828,14 @@ export let ReservationsValidMock: Reservations[] = [
         phone: '6934534567',
         pointsburned: 0,
         price: 140,
-        quantity: 2,
+        bottles: 2,
         storeName: 'Mylos-2',
         storeType: 1,
-        wishDate: new Date('2021-11-21'),
+        wishDate: new Date(2022, 0, 28, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
-        pointswon: 250
+        pointswon: 250,
+        reservationSeatsInfo: null
     },
     {
         id: 3,
@@ -52845,23 +52854,23 @@ export let ReservationsValidMock: Reservations[] = [
         people: 8,
         phone: '6934534567',
         pointsburned: 0,
-        price: 80,
-        quantity: 0,
+        price: 0,
+        bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: 2,
-        wishDate: new Date('2021-11-23'),
+        wishDate: new Date(2022, 0, 16, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
-        pointswon: 250
-        
+        pointswon: 250,
+        reservationSeatsInfo: null
     },
     {
         id: 4,
-        dealId: 1,
+        dealId: 0,
         cancelled: false,
         address: {
             address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
+            city: 'Γκάζι',
             postalCode: '13123'
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
@@ -52869,17 +52878,30 @@ export let ReservationsValidMock: Reservations[] = [
         couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
-        people: 10,
+        people: 0,
         phone: '6934534567',
         pointsburned: 0,
         price: 240,
-        quantity: 2,
-        storeName: 'Mpouzoukia-4 kai kapou allou',
+        bottles: 0,
+        storeName: 'Voodoo Live Stage',
         storeType: 3,
-        wishDate: new Date('2021-11-23'),
+        wishDate: new Date(2022, 0, 28, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
-        pointswon: 250
+        pointswon: 250,
+        reservationSeatsInfo: {
+            studentPass: false,
+            selectedSeatsInfo: [
+                {
+                    id: 'g3',
+                    infoId: 'g3_info_1',
+                    people: '5-8 ατόμα',
+                    minPeople: 5,
+                    maxPeople: 8,
+                    minPrice: 550,
+                }
+            ]
+        }
     },
     {
         id: 5,
@@ -52899,13 +52921,14 @@ export let ReservationsValidMock: Reservations[] = [
         phone: '6934534567',
         pointsburned: 0,
         price: 240,
-        quantity: 2,
+        bottles: 2,
         storeName: 'Bar 1',
         storeType: 4,
-        wishDate: new Date('2021-11-23'),
+        wishDate: new Date(2022, 0, 28, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
-        pointswon: 250
+        pointswon: 250,
+        reservationSeatsInfo: null
     },
 ]
 
@@ -52928,13 +52951,14 @@ export let ReservationsCancelMock: Reservations[] = [
         phone: '6934534567',
         pointsburned: 0,
         price: 140,
-        quantity: 2,
+        bottles: 2,
         storeName: 'Mylos-1 - Canceled',
         storeType: 1,
         wishDate: new Date('2021-06-28T23:30:00'),
         companyAttachmentId: 1,
         companyBannerId: 1,
-        pointswon: 0
+        pointswon: 0,
+        reservationSeatsInfo: null
         
     },
     {
@@ -52955,13 +52979,14 @@ export let ReservationsCancelMock: Reservations[] = [
         phone: '6934534567',
         pointsburned: 0,
         price: 140,
-        quantity: 2,
+        bottles: 2,
         storeName: 'Mylos-2 - Canceled',
         storeType: 1,
         wishDate: new Date('2021-06-21'),
         companyAttachmentId: 1,
         companyBannerId: 1,
-        pointswon: 0
+        pointswon: 0,
+        reservationSeatsInfo: null
     },
 //     {
 //         id: 3,
@@ -53026,15 +53051,15 @@ export let ExistingReview: ReviewResp[] = [
         detail: [
             {
                 stars: 4,
-                type: DetailType.entairainment
+                type: DetailTypeEnum.entairainment
             },
             {
                 stars: 5,
-                type: DetailType.place
+                type: DetailTypeEnum.place
             },
             {
                 stars: 4,
-                type: DetailType.service
+                type: DetailTypeEnum.service
             }
         ]
     }
@@ -53053,15 +53078,15 @@ export let UserReviews: {data: ReviewResp[]} = {
             detail: [
                 {
                     stars: 4,
-                    type: DetailType.entairainment
+                    type: DetailTypeEnum.entairainment
                 },
                 {
                     stars: 5,
-                    type: DetailType.place
+                    type: DetailTypeEnum.place
                 },
                 {
                     stars: 4,
-                    type: DetailType.service
+                    type: DetailTypeEnum.service
                 }
             ]
         },
@@ -53076,15 +53101,15 @@ export let UserReviews: {data: ReviewResp[]} = {
             detail: [
                 {
                     stars: 3,
-                    type: DetailType.entairainment
+                    type: DetailTypeEnum.entairainment
                 },
                 {
                     stars: 3,
-                    type: DetailType.place
+                    type: DetailTypeEnum.place
                 },
                 {
                     stars: 4,
-                    type: DetailType.service
+                    type: DetailTypeEnum.service
                 }
             ]
         },
@@ -53099,15 +53124,15 @@ export let UserReviews: {data: ReviewResp[]} = {
             detail: [
                 {
                     stars: 2,
-                    type: DetailType.entairainment
+                    type: DetailTypeEnum.entairainment
                 },
                 {
                     stars: 5,
-                    type: DetailType.place
+                    type: DetailTypeEnum.place
                 },
                 {
                     stars: 4,
-                    type: DetailType.service
+                    type: DetailTypeEnum.service
                 }
             ]
         },
@@ -53128,15 +53153,15 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             detail: [
                 {
                     stars: 4,
-                    type: DetailType.entairainment
+                    type: DetailTypeEnum.entairainment
                 },
                 {
                     stars: 5,
-                    type: DetailType.place
+                    type: DetailTypeEnum.place
                 },
                 {
                     stars: 4,
-                    type: DetailType.service
+                    type: DetailTypeEnum.service
                 }
             ]
         },
@@ -53156,7 +53181,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             phone: '6934534567',
             pointsburned: 0,
             price: 240,
-            quantity: 2,
+            bottles: 2,
             storeName: 'Mpouzoukia-4 kai kapou allou',
             storeType: 3,
             wishDate: new Date('2021-11-23'),
@@ -53164,7 +53189,28 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             companyBannerId: 1,
             pointswon: 250,
             id: 4,
-            dealId: 1
+            dealId: 1,
+            reservationSeatsInfo: {
+                studentPass: false,
+                selectedSeatsInfo: [
+                    {
+                        id: 'g1',
+                        infoId: 'g1_info_1',
+                        people: '4-6 ατόμα',
+                        minPeople: 4,
+                        maxPeople: 6,
+                        minPrice: 300
+                    },
+                    {
+                        id: 'g1',
+                        infoId: 'g1_info_2',
+                        people: '4-6 ατόμα',
+                        minPeople: 5,
+                        maxPeople: 8,
+                        minPrice: 400
+                    }
+                ]
+            }
         }
     },
     {
@@ -53179,15 +53225,15 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             detail: [
                 {
                     stars: 3,
-                    type: DetailType.entairainment
+                    type: DetailTypeEnum.entairainment
                 },
                 {
                     stars: 3,
-                    type: DetailType.place
+                    type: DetailTypeEnum.place
                 },
                 {
                     stars: 4,
-                    type: DetailType.service
+                    type: DetailTypeEnum.service
                 }
             ]
         },
@@ -53209,13 +53255,14 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             phone: '6934534567',
             pointsburned: 0,
             price: 140,
-            quantity: 2,
+            bottles: 2,
             storeName: 'Mylos-2',
             storeType: 1,
             wishDate: new Date('2021-11-21'),
             companyAttachmentId: 1,
             companyBannerId: 1,
-            pointswon: 250
+            pointswon: 250,
+            reservationSeatsInfo: null
         }
     },
     {
@@ -53230,15 +53277,15 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             detail: [
                 {
                     stars: 2,
-                    type: DetailType.entairainment
+                    type: DetailTypeEnum.entairainment
                 },
                 {
                     stars: 5,
-                    type: DetailType.place
+                    type: DetailTypeEnum.place
                 },
                 {
                     stars: 4,
-                    type: DetailType.service
+                    type: DetailTypeEnum.service
                 }
             ]
         },
@@ -53260,13 +53307,14 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             phone: '6934534567',
             pointsburned: 0,
             price: 140,
-            quantity: 2,
+            bottles: 2,
             storeName: 'Mylos-2',
             storeType: 1,
             wishDate: new Date('2021-11-21'),
             companyAttachmentId: 1,
             companyBannerId: 1,
-            pointswon: 250
+            pointswon: 250,
+            reservationSeatsInfo: null
         }
     },
 ]

@@ -4,6 +4,7 @@ import { MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
+import { Reservation } from '../../models/Reservation.model';
 
 @Component({
   selector: 'app-confirmation',
@@ -12,7 +13,7 @@ import { ConfirmationService } from 'src/app/shared/services/confirmation.servic
 })
 export class ConfirmationPage implements OnInit {
 
-  reservation;
+  reservation: Reservation;
   isLoading: boolean;
   storeId: string;
   reservationId: number;

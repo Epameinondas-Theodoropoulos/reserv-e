@@ -138,8 +138,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.presenter.studentPass = studentPass;
   }
 
-  get liveStagesChoices() {
-    return this.presenter.liveStagesChoices;
+  get liveStagesChoicesEnum() {
+    return this.presenter.liveStagesChoicesEnum;
   }
 
   test = new Date(2022, 0, 13, 22, 0)
@@ -175,7 +175,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   ionViewWillEnter() {
     
-    this.presenter.floorPlanEnabled(this.dataContainer);
+    this.presenter.floorPlanEnabled(this.dataContainer, this.rendered);
     this.presenter.willEnter();
     // to svg tha apofthikeuetai olokliro. 
     // An kapoios xristis kanei kratisi kai allazei to eikonidio tote tha apothikeutei pali me tis arxikes eikones

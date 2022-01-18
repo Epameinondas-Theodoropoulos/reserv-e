@@ -5,7 +5,7 @@ import { EMPTY, forkJoin, Observable, of, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { Details } from "src/app/shared/models/Details.model";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { Reservation } from "src/app/shared/models/Reservation.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
@@ -39,7 +39,7 @@ export class StoreStep3Service {
                 console.log('getPointsOffers: ', error);
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των Πόντων');
                 return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
     }
@@ -80,7 +80,7 @@ export class StoreStep3Service {
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού');
                 return EMPTY;
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
     }

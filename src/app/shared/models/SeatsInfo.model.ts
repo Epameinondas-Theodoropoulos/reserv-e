@@ -19,8 +19,3 @@ export interface SelectedSeatsInfo {
     maxPeople: number;
     minPrice: number;
 }
-
-export interface ReservationSeats {
-    id: string;
-    infoId: string;
-}

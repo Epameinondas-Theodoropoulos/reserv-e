@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { EMPTY, forkJoin, Observable, of, ReplaySubject, Subject, throwError } from "rxjs";
 import { catchError, map, mergeMap, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
@@ -53,7 +53,7 @@ export class PointsService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return of(ReservationsValidMock);
@@ -90,7 +90,7 @@ export class PointsService {
             map((allPointsArr: any[]) => {
                 console.log(allPointsArr)
                 if( !allPointsArr || allPointsArr.length < 4) {
-                    throw new Error(ErrorCodes.NOT_FOUND);
+                    throw new Error(ErrorCodesEnum.NOT_FOUND);
                 }
                 const pointsInfo = allPointsArr.filter(points => points.companytype === 0)
                 const allPoints = allPointsArr.filter(points => points.companytype !== 0);

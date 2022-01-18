@@ -7,7 +7,7 @@ import {
 } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { switchMap, take } from 'rxjs/operators';
-import { ErrorCodes } from '../shared/models/enums.model';
+import { ErrorCodesEnum } from '../shared/models/enums.model';
 import { environment } from 'src/environments/environment';
 import { AuthService } from './auth.service';
 

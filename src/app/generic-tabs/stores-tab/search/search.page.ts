@@ -3,7 +3,7 @@ import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavControll
 import {  NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
-import { ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { RecentSearch } from 'src/app/shared/models/recentSearch.model';
 import { Store } from 'src/app/shared/models/store.model';
@@ -78,10 +78,10 @@ export class SearchPage implements OnInit, OnDestroy {
       
 
     },error => {
-      if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
+      if(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION) {
         this.loading = false;
         
-      } else if(error?.statusText === ErrorCodes.UNAUTHORIZED) {
+      } else if(error?.statusText === ErrorCodesEnum.UNAUTHORIZED) {
         this.loading = false;
       }
      
@@ -136,7 +136,7 @@ export class SearchPage implements OnInit, OnDestroy {
     .subscribe(resp => {
       console.log('Load new recent search values')
     }, error => {
-      if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
+      if(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION) {
         
       }
     })

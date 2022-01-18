@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { ToastController } from "@ionic/angular";
 import { EMPTY, of, throwError } from "rxjs";
 import { catchError, switchMap, take } from "rxjs/operators";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { AuthService } from "../auth.service";
 
@@ -21,7 +21,7 @@ export class ForgetPasswordService {
         catchError(error => {
           this.errorService.presentFailedAlert('Οουπς', error);
           return EMPTY;
-          // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+          // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
       })
       )
     }
@@ -32,7 +32,7 @@ export class ForgetPasswordService {
         catchError(error => {
           this.errorService.presentFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
           return EMPTY;
-          // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+          // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
       }))
     }
 
@@ -48,7 +48,7 @@ export class ForgetPasswordService {
         catchError(error => {
           this.errorService.presentFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
           return EMPTY;
-          // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+          // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
       }))
     }
 

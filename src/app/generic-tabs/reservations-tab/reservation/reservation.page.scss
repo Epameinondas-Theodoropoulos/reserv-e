@@ -249,3 +249,23 @@ ion-chip {
     color: red;
     font-weight: bold;
 }
+
+.grid-seats {
+    .seat-item-1 {
+        --padding-start: 0;
+    }
+
+    .seat-item-2 {
+        --padding-end: 0;
+        --inner-padding-end: 0;
+    }
+
+    .text {
+        font-size: 0.6em;
+    }
+
+    ion-icon {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}

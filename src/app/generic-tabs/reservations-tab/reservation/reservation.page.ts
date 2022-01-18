@@ -11,7 +11,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { Review, ReviewResp } from 'src/app/shared/models/Review.model';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { EMPTY, forkJoin, Subscription } from 'rxjs';
-import { DetailType, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DetailTypeEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 
@@ -32,7 +32,7 @@ export class ReservationPage implements OnInit, OnDestroy {
   reservationId: number;
   subs: Subscription[] = [];
   days: Days[] = [];
-  detailType;
+  detailTypeEnum = DetailTypeEnum;
   storeTypeIdEnum = StoreTypeIdEnum;
   
   constructor(
@@ -53,8 +53,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.isLoading = true;
     this.existing = false;
     this.days = this.storesService.days;
-    this.detailType = DetailType;
-    
+ 
     this.activatedRoute.paramMap.subscribe(params => {
       if(!params.has('id')) {
         const animations: NavigationOptions = { 
@@ -64,9 +63,6 @@ export class ReservationPage implements OnInit, OnDestroy {
         return;
       }
       this.reservationId = parseInt(params.get('id'));
-
-
-
     });
 
     this.subs.push(
@@ -81,6 +77,7 @@ export class ReservationPage implements OnInit, OnDestroy {
           this.reservation = reviewReservation[0];
           let dat = new Date(Date.now());
           this.wishDate = new Date(this.reservation.wishDate);
+          debugger;
           let diff: any = dat.getTime() - this.wishDate.getTime() ;
           this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
 
@@ -148,7 +145,8 @@ export class ReservationPage implements OnInit, OnDestroy {
       reservationDealId: this.reservation.dealId,
       currentReservedDay: newWishDate,
       currentReservedPeople: this.reservation.people,
-      currentReservedBottles: this.reservation.quantity
+      currentReservedBottles: this.reservation.bottles,
+      currentReservedSeatsInfo: this.reservation.reservationSeatsInfo
     }
 
     if(this.reservation.dealId) {
@@ -179,11 +177,7 @@ export class ReservationPage implements OnInit, OnDestroy {
   cancelReservation() {
     this.reservationsService.cancelReservation(this.reservation.id).subscribe(resp => {
 
-    }, 
-    // error => {
-    //   this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην ακύρωση της κράτησης')
-    // }
-    )
+    });
   }
 
   goRatings() {
@@ -225,34 +219,27 @@ export class ReservationPage implements OnInit, OnDestroy {
     if(this.reservation) {
       const currentDate = new Date(Date.now());
 
-      //test gia na doume se sxesi me tin hmera pou einai to event an to tsekarei swsta
-      // new Date(this.wishDate.getTime())//
-      // currentDate.setHours(21);
-      // currentDate.setMinutes(31);
-      // currentDate.setSeconds(0);
-      let endDate = new Date(this.wishDate.getTime());
-      // 
-      
-      // prepei na ta parw apo kapoio config pou tha exei to back end
-      endDate.setHours(21,0,0);
-  
-      let check = currentDate > endDate;
-      // 
+      const diff = (this.wishDate.getTime() - currentDate.getTime()) / (1000 * 60 * 60);
+
+      // let check = currentDate > endDate;
+
+      // if difference is less than 3 hours then the user cannot cancel the reservation anymore
+      const check = diff < 3 ? true : false;
       return check;
     }
 
   }
 
   disableEdit() {
-    // if(this.reservation) {
-    //   const currentDate = new Date(Date.now());
-    //   const endDate = new Date(this.wishDate);
+    if(this.reservation) {
+      const currentDate = new Date(Date.now());
+      const endDate = new Date(this.wishDate);
 
-    //   const check = currentDate.getTime() > endDate.getTime();
-    //   return check;
-    // }
+      const check = currentDate.getTime() > endDate.getTime();
+      return check;
+    }
 
-    return false; // gia twra gia emas gia na kanoume epexergasia sinexia
+    // return false; // gia twra gia emas gia na kanoume epexergasia sinexia
   }
 
   navigateToStore() {

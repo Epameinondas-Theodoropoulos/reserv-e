@@ -4,7 +4,7 @@ import { EMPTY, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { StoreTabService } from "src/app/shared/services/store-tab.service";
-import { ErrorCodes, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingSchedule } from "src/app/shared/models/ListingSchedule.model";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { Days, StoresService } from "src/app/shared/services/stores.service";
@@ -40,7 +40,7 @@ export class StoreStepDealsService {
                 switchMap((userId: number) => {
                     
                     if(!userId) {
-                        return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                        return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                     }   
     
                     const request = {
@@ -60,7 +60,7 @@ export class StoreStepDealsService {
                 catchError(error => {
                     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση διαθεσιμότητας');
                     return EMPTY;
-                    // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                    // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
                 })
                 // map((availability: any) => {
                 //     console.log('Step-Deals Availability For Spesific Day: ', availability)

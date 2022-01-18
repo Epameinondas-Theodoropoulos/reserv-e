@@ -16,7 +16,7 @@ import { Schedule } from 'src/app/shared/models/schedule.model';
 import { scheduled } from 'rxjs';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { ListingReq } from 'src/app/shared/models/listingReq.model';
-import { ClassificationEnum, ErrorCodes, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ClassificationEnum, ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { DatePipe } from '@angular/common'
 import { StoreTabService } from '../../shared/services/store-tab.service';
 import {OverlayEventDetail} from '@ionic/core'; 
@@ -250,10 +250,10 @@ export class StoresTabPage implements OnInit {
       }
     },
     // error => {
-    //   if(error === ErrorCodes.OPTIONAL_AUTHORISATION) {
+    //   if(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION) {
     //     this.recentReservationsLoading = true;
     //     this.recentReservationsLoadingSkeleton = false;
-    //   } else if(error?.statusText === ErrorCodes.UNAUTHORIZED) {
+    //   } else if(error?.statusText === ErrorCodesEnum.UNAUTHORIZED) {
     //     this.recentReservationsLoading = true;
     //     this.recentReservationsLoadingSkeleton = false;
     //   }

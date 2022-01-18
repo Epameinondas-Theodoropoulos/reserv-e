@@ -11,20 +11,18 @@
 <ion-content>
 
   <ion-segment [(ngModel)]="selectedSegment"  mode="ios" *ngIf="!isLoading && storeType === storeTypeIdEnum.liveStages">
-    <ion-segment-button [value]="liveStagesChoices.SEAT" (click)="checkReservation()">
+    <ion-segment-button [value]="liveStagesChoicesEnum.SEAT" (click)="checkReservation()">
       <ion-label>Reserve with Seat</ion-label>
     </ion-segment-button>
-    <ion-segment-button [value]="liveStagesChoices.PEOPLE" (click)="checkReservation()">
+    <ion-segment-button [value]="liveStagesChoicesEnum.PEOPLE" (click)="checkReservation()">
       <ion-label>Reserve with People</ion-label>
     </ion-segment-button>
   </ion-segment>
-
- 
   
   <ion-list lines="none"  >
 
     <div [ngSwitch]="selectedSegment" >
-      <div *ngSwitchCase="liveStagesChoices.SEAT" >
+      <div *ngSwitchCase="liveStagesChoicesEnum.SEAT" >
 
         <div *ngIf="!isLoading">
           <ion-item lines="full" class="item-padding">  
@@ -179,7 +177,7 @@
         </ion-grid>
       </div>
   
-      <div *ngSwitchCase="liveStagesChoices.PEOPLE">
+      <div *ngSwitchCase="liveStagesChoicesEnum.PEOPLE">
         <ion-item-group *ngIf="!isLoading" class="group-counters">
           <ion-grid class="grid-counters">
             <ion-row>
@@ -350,12 +348,12 @@
         </ion-accordion>
       </ion-accordion-group>
   
-      <div *ngIf="storeType !== storeTypeIdEnum.liveStages || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoices.PEOPLE)">
+      <div *ngIf="storeType !== storeTypeIdEnum.liveStages || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoicesEnum.PEOPLE)">
         <ion-item lines="full" class="item-padding">  
           <div class="chooce">
             <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
             
-            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoices.PEOPLE))"> 
+            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoicesEnum.PEOPLE))"> 
               1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule.person}} άτομα 
             </ion-label>
 
@@ -470,7 +468,7 @@
         *ngIf="storeType === storeTypeIdEnum.rakadika || 
         storeType === storeTypeIdEnum.bar || 
         storeType === storeTypeIdEnum.clubs || 
-        (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoices.PEOPLE)">
+        (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoicesEnum.PEOPLE)">
         <ion-item class="points-item">
           <ion-chip outline color="primary" [disabled]="enableEvents('deal')"  (click)="eventClicked('deal')">
             <ion-label>Deals</ion-label>
@@ -506,7 +504,7 @@
           </div>
         </ion-item>
 
-        <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika && reservationDay?.inMonth">
+        <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
           <ion-label class="note-arrival-time">(Ώρες και μετά τα μεσάνυχτα)</ion-label>
         </ion-item>
         
@@ -538,7 +536,7 @@
         </ion-note>
       </ion-item>
   
-      <ion-item *ngIf="storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoices.PEOPLE" lines="full">
+      <ion-item *ngIf="storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoicesEnum.PEOPLE" lines="full">
         <ion-label>Φοιτητικό Πάσο</ion-label>
         <ion-checkbox slot="end" [(ngModel)]="studentPass" ></ion-checkbox>
         <div slot="end">

@@ -5,7 +5,7 @@ import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { EMPTY, forkJoin, Observable, of, throwError } from "rxjs";
 import { catchError, delay, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "../models/enums.model";
+import { ErrorCodesEnum } from "../models/enums.model";
 import { ErrorService } from "./error.service";
 
 @Injectable({ providedIn: "root" })
@@ -58,7 +58,7 @@ export class SideMenuService {
             take(1),
             switchMap((userId: number) => {
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return of(true).pipe(delay(2000));
@@ -76,7 +76,7 @@ export class SideMenuService {
             take(1),
             switchMap((userId: number) => {
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return of(true).pipe(delay(2000));

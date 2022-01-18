@@ -2,7 +2,7 @@ import { Component, Injectable, OnDestroy, OnInit } from '@angular/core';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { LoadingController, MenuController, NavController, PickerController } from '@ionic/angular';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
-import { Counters, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { CountersEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { MonthViewDay } from 'calendar-utils';
@@ -333,7 +333,7 @@ export class StoreStepDealsPresenter {
   }
 
   minusClick(minusName: string): void {
-    if(minusName === Counters.MinusPeople) {
+    if(minusName === CountersEnum.MinusPeople) {
       if(this.peopleNum > 0) {
         // if the scedule has been identified then the minimum people is 1
         if( this.peopleNum === 2 ){
@@ -347,7 +347,7 @@ export class StoreStepDealsPresenter {
   }
 
   plusClick(plusName: string): void {
-    if(plusName === Counters.PlusPeople) {
+    if(plusName === CountersEnum.PlusPeople) {
       if(this.peopleNum < (this.dealQuantity*this.dealInfo.maxPeople)) {
         this.peopleNum++;
         this.checkAvailability();

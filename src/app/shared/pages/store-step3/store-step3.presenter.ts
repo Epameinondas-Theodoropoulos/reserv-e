@@ -5,7 +5,7 @@ import { switchMap } from 'rxjs/operators';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { DetailsText, LiveStagesChoices, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DetailsTextEnum, LiveStagesChoicesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Reservation, LiveStagesInfoForm } from '../../models/Reservation.model';
 import { ReservationDetails } from '../../models/ReservationDetails.model';
@@ -17,8 +17,9 @@ import { DetailsModalPage } from '../../pages/details/details-modal.page';
 import { StoreStep3Service } from '../../services/store-step3.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
-import { ReservationSeats, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
+import { SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 import { FinalReservationInfo } from '../../models/FinalReservationInfo.model';
+import { ReservationSeats } from '../../models/ReservationsSeats.model';
 
 @Injectable()
 export class StoreStep3PagePresenter {
@@ -33,7 +34,7 @@ export class StoreStep3PagePresenter {
     details: Details;
     fromPage: string;
     storeTypeIdEnum = StoreTypeIdEnum;
-    liveStagesChoices = LiveStagesChoices;
+    liveStagesChoicesEnum = LiveStagesChoicesEnum;
     selectedSeats: SelectedSeatsInfo[];
 
     init(menuCtrl: MenuController) {
@@ -180,10 +181,10 @@ export class StoreStep3PagePresenter {
         this.openDetails = !this.openDetails;
         let text;
         switch (title){
-          case DetailsText.CANCELATION_AND_CHANGE:
+          case DetailsTextEnum.CANCELATION_AND_CHANGE:
             text = this.details.cancelationChangeReservation
             break;
-          case DetailsText.RULES_OF_STORE:
+          case DetailsTextEnum.RULES_OF_STORE:
             text = this.details.rulesOfStore
             break;
         }

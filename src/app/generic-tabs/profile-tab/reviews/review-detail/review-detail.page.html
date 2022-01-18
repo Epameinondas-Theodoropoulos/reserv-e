@@ -65,7 +65,7 @@
           {{ reservation.people }}
          </ion-label>
         <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika">
-            {{ reservation.quantity }}
+            {{ reservation.bottles }}
         </ion-label>
         <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika">
           {{reservation.wishDate | date:'HH:mm':'el'}}

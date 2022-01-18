@@ -1,5 +1,7 @@
 import { Address } from "./address.model";
 import { StoreTypeIdEnum } from "./enums.model";
+import { LiveStagesInfoForm } from "./Reservation.model";
+import { ReservationSeatsInfo } from "./ReservationsSeatsInfo.model";
 
 export interface Reservations {
     id: number;
@@ -15,11 +17,12 @@ export interface Reservations {
     pointsburned: number;
     discount: string;
     wishDate: Date;
-    quantity: number;
+    bottles: number; //prepei na allaxei kai ssto backend
     price: number;
     people: number;
     comment: string;
     dealId: number;
     cancelled: boolean;
     pointswon: number;
+    reservationSeatsInfo: ReservationSeatsInfo;
 }

@@ -1,4 +1,4 @@
-import { ReservationSeats } from "./SeatsInfo.model";
+import { ReservationSeats } from "./ReservationsSeats.model";
 
 export interface Reservation {
     fullname: string;

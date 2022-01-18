@@ -3,7 +3,7 @@ import { EMPTY, Observable, of, throwError } from "rxjs";
 import { catchError, delay, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { DetailsType } from "src/app/shared/models/DetailsType.model";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { Review } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
@@ -28,7 +28,7 @@ export class ReviewService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return this.appHttpClient.post(environment.endpoints.store.userreview, review);
@@ -48,7 +48,7 @@ export class ReviewService {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 return of(DetailTypes).pipe(delay(500));

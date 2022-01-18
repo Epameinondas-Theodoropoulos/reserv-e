@@ -3,7 +3,7 @@ import { ToastController } from "@ionic/angular";
 import { Observable, of, throwError, EMPTY } from "rxjs";
 import { catchError, debounceTime, delay, distinctUntilChanged, map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodes } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
@@ -37,6 +37,10 @@ export class StoreStep2Service {
         return this.authService.image;
     }
 
+    getUserId(): Observable<number> {
+        return this.authService.userId;
+    }
+
     fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, storeType?: number, reservationId?: number, fromPage?: string): Observable<Availability[]> {
         return this.authService.userId
         .pipe(
@@ -44,7 +48,7 @@ export class StoreStep2Service {
             switchMap((userId: number) => {
                 
                 if(!userId) {
-                    return throwError(ErrorCodes.UNAUTHORIZED_USER);
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 // frn yparxei sto backend to bar
@@ -59,6 +63,8 @@ export class StoreStep2Service {
                     persons,
                     storeType
                 };
+                // otan einai apo reservation ara sto edit, tha prepei i imera pou exei kanei tin kratisi na epistrefei diathesimo sthn arxi sigoura mias kai tha kanei 
+                // epexergasia thn kratisi pou exei idi kanei
                 // provlima stin allagi xronologiaw. Diladi sto 2021 epaize swsta enw tvra sto 2022 den paizei swsta
                 return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
             }),
@@ -156,7 +162,7 @@ export class StoreStep2Service {
                         mapAvailabilityDays.push(av);
                     } 
                     return mapAvailabilityDays;
-                    // throw new Error(ErrorCodes.NO_AVAILABILITY); prosorina off giati den douleuei to apo panw endpoint
+                    // throw new Error(ErrorCodesEnum.NO_AVAILABILITY); prosorina off giati den douleuei to apo panw endpoint
                 }
             }),
             catchError(error => {
@@ -190,7 +196,7 @@ export class StoreStep2Service {
         await toast.present();
     }
 
-    fetchStorePlanInfo(date: Date, rendered: Renderer2): Observable<FloorPlanInfo> {
+    fetchStorePlanInfo(date: Date, storeId: number): Observable<FloorPlanInfo> {
         let n = Math.floor(Math.random() * 10) + 1;
         if( n < 5) {
             console.log('### Fetched Floor Plan 1 for: ', date.toString(), ' ###');
@@ -198,7 +204,7 @@ export class StoreStep2Service {
             console.log('### Fetched Floor Plan 2 for: ', date.toString(), ' ###');
         }
         let plan = n < 5 ? FLOOR_PLAN_INFO_1 : FLOOR_PLAN_INFO_2;
-        return of(plan).pipe(
+        return of(FLOOR_PLAN_INFO_2).pipe(
             delay(1000)
         );
     }

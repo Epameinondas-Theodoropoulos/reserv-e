@@ -4,7 +4,7 @@ import { Observable, ObservableLike, of, throwError } from 'rxjs';
 import { catchError, map, switchMap, take, tap } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { environment } from 'src/environments/environment';
-import { ErrorCodes, StarsClassificationEnum } from '../models/enums.model';
+import { ErrorCodesEnum, StarsClassificationEnum } from '../models/enums.model';
 import { ReviewReservationResp, ReviewResp } from '../models/Review.model';
 import { InfoPageModule } from '../pages/info/info.module';
 import { ApplicationHttpClient } from './base-data.service';
@@ -69,7 +69,7 @@ export class InfoServiceService {
                 return of(null);
                
                 // return of(null);
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
 
         );
@@ -140,7 +140,7 @@ export class InfoServiceService {
                 from = from.includes('stores-tab') ? 'stores-tab' : from;
                 this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
                 return of(null);
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         );
     }
@@ -157,7 +157,7 @@ export class InfoServiceService {
                 from = from.includes('stores-tab') ? 'stores-tab' : from;
                 this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
                 return of(null);
-                // return throwError(ErrorCodes.NO_CONNECTION_ESTABILISHED);
+                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
         )
     }

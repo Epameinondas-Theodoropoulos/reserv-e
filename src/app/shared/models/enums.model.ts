@@ -13,7 +13,7 @@ export enum StoreTypeIdEnum {
     beachBar = 5
 }
 
-export enum ErrorCodes {
+export enum ErrorCodesEnum {
     USR_01 = 'USR_01',
     USR_02 = 'USR_02',
     OPTIONAL_AUTHORISATION = 'OPTIONAL_AUTHORISATION',
@@ -25,18 +25,18 @@ export enum ErrorCodes {
     NO_AVAILABILITY = 'NO_AVAILABILITY'
 }
 
-export enum Counters {
+export enum CountersEnum {
     PlusPeople = 'plusPeople',
     MinusPeople = 'minusPeople',
     PlusBottle ='plusBottle'
 }
 
-export enum DetailsText {
+export enum DetailsTextEnum {
     CANCELATION_AND_CHANGE = 'Ακύρωση/Αλλαγή Κράτησης',
     RULES_OF_STORE = 'Όροι μαγαζιού'
 }
 
-export enum DetailType {
+export enum DetailTypeEnum {
     entairainment = 1,
     service = 2,
     place = 3
@@ -48,15 +48,19 @@ export enum StarsClassificationEnum {
     LessStars = 3,
 }
 
-export enum Tabs {
+export enum TabsEnum {
     PROFILE = 'profile-tab',
     RESERVATIONS = 'reservations-tab',
     STORES = 'stores-tab',
     NOTIFICATIONS = 'notifications-tab'
 }
 
-export enum LiveStagesChoices {
+export enum LiveStagesChoicesEnum {
     PEOPLE = 'people',
     SEAT = 'seat'
+}
 
+export enum ReservationSegmentEnum {
+    VALID = 'valid',
+    CANCEL = 'cancel'
 }
