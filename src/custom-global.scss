@@ -26,7 +26,6 @@
         // h dexia meria tou stroggylou border epeidh epilakiptotan na fainetai kai auti mauri
         .cal-month-view .cal-day-cell:not(:last-child) {
             border-right-color: rgb(255, 255, 255);
-            border-right-width: 2px;
         }
 
         // ta border pou fainontai stroggyla
@@ -41,20 +40,16 @@
             margin-bottom: 5px;
         }
 
-
-        // .cal-month-view .cal-day-cell:focus {
-        //     outline-color: rgb(144, 25, 160);
-        //     outline-style: auto;
-        //     outline-width: 1px;
-        // }
-
-
         .cal-month-view .cal-cell-row .cal-cell:hover, .cal-month-view .cal-cell.cal-has-events.cal-open {
             background-color: transparent;
         }
 
         .cal-month-view .cal-cell-top {
             min-height: 30px !important;
+            
+            @media only screen and (min-width: 912px) and (min-height: 1368px)  {
+                min-height: 50px !important;
+            }
         }
 
         .cal-month-view .cal-day-cell.cal-today .cal-day-number {
@@ -90,6 +85,7 @@
         .cal-day-view .bg-pink {
         background-color: hotpink !important;
         }
+
     
     }
 
@@ -168,4 +164,15 @@ ion-content {
     }
 }
 
+ion-segment {
+    --background: #b9b9b9d6;
+    margin-top: 10px;
+    ion-segment-button {
+        color: white;
+    }
+}
 
+.selected-chip {
+    background-color: #694dcf;
+    color: white;
+}

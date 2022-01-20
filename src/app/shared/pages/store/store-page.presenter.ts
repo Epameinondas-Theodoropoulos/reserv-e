@@ -220,6 +220,7 @@ export class StorePagePresenter {
       favourite() {
         console.log('Favourite')
         this.storeTabService.setFavouriteStore(this.storeListingDetails.id, this.favouriteflag).subscribe(favourite => {
+          debugger;
           this.favouriteflag = !this.favouriteflag;
         },
         error => {

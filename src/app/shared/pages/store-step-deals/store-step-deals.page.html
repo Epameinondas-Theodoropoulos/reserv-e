@@ -3,8 +3,7 @@
     <ion-buttons  slot="start" mode="md" *ngIf="!isLoading">
 			<ion-back-button [defaultHref]="'/home/tabs/' + fromTab" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
-    <ion-title *ngIf="!isLoading"> {{dealInfo.storeName}} </ion-title>
-    <ion-title slot="end" *ngIf="!isLoading">
+    <ion-title  *ngIf="!isLoading">
       Deal {{dealInfo.findDay.value}}
     </ion-title>
   </ion-toolbar>
@@ -55,7 +54,7 @@
     <ion-item class="list-items item-padding">
 
       <ion-slides pager="true" [options]="slideOpts"  (ionSlideDrag)="restoreSelectDeal()">
-        <ion-slide *ngFor="let deals of storeWithTimesSchedule.deals; let i = index" >
+        <ion-slide *ngFor="let deals of dealStoreSchedule.deals; let i = index" >
           <ion-card (click)="selectDeal(deals)" [ngClass]="selectedDeal ? 'selected' : ''">
             <ion-card-header>
               <ion-card-title> {{deals.description}} </ion-card-title>
@@ -63,7 +62,7 @@
             
             <ion-card-content >
               <ion-chip *ngIf="storeType === storeTypeIdEnum.rakadika">
-                Μέγιστα άτομα: {{dealQuantity*deals.maxPeople}}
+                Ανά {{deals.maxPeople}} άτομα
               </ion-chip>
 
               <ion-chip *ngIf="storeType === storeTypeIdEnum.rakadika">
@@ -81,27 +80,6 @@
           </ion-card>
         </ion-slide>
       </ion-slides>
-
-      <!-- <ion-card >
-        <ion-card-header>
-          <ion-card-title> {{dealInfo.description}} </ion-card-title>
-        </ion-card-header>
-        
-        <ion-card-content >
-          <ion-chip *ngIf="storeType === 2">
-            Μέγιστα άτομα: {{dealQuantity*dealInfo.maxPeople}} / {{dealInfo.price}}€
-          </ion-chip>
-
-          <ion-chip *ngIf="storeType !== 2">
-            Μέγιστα άτομα: {{dealQuantity*dealInfo.maxPeople}} 
-          </ion-chip>
-          <ion-chip *ngIf="storeType !== 2">
-            Τιμή: {{dealQuantity*dealInfo.price}}€
-          </ion-chip>
-
-        </ion-card-content>
-      </ion-card> -->
-
     </ion-item>
 
     <ion-item-group class="group-counters">
@@ -114,23 +92,23 @@
             </ion-item>
           </ion-col>
           <ion-col size="3">
-            <ion-item >
+            <div >
               <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
                 <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
               </ion-button>
-            </ion-item>
+            </div>
           </ion-col>
-          <ion-col size="3" >
-            <ion-item class="ion-text-center">
+          <ion-col size="3" class="ion-align-self-center">
+            <div class="ion-text-center">
               <ion-label >{{peopleNum}}</ion-label>
-            </ion-item>
+            </div>
           </ion-col>
           <ion-col size="3">
-            <ion-item >
+            <div >
               <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
                 <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
               </ion-button>
-            </ion-item>
+            </div>
           </ion-col>
         </ion-row>
         <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika">
@@ -140,34 +118,29 @@
               <ion-label>Μπουκάλια</ion-label>
             </ion-item>
           </ion-col>
-          <ion-col size="3" offset="3">
-            <ion-item class="ion-text-center">
+          <ion-col size="3" offset="3" class="ion-align-self-center">
+            <div class="ion-text-center">
               <ion-label >{{bottlesNum}}</ion-label>
+            </div>
+          </ion-col>
+        </ion-row>
+        <ion-row *ngIf="storeType === storeTypeIdEnum.rakadika">
+          <ion-col size="7">
+            <ion-item class="item-padding-start labels">
+              <ion-icon slot="start" name="cart-outline"></ion-icon>
+              <ion-label>Ποσότητα</ion-label>
             </ion-item>
+          </ion-col>
+          <ion-col size="3" offset="3" class="ion-align-self-center">
+            <div class="ion-text-center">
+              <ion-label >{{dealQuantity}}</ion-label>
+            </div>
           </ion-col>
         </ion-row>
       </ion-grid>
     </ion-item-group>
 
     <!-- Not for now. For future development -->
-
-    <!-- <ion-item class="list-items">
-      <ion-title>Ποσότητα Προσφοράς</ion-title>
-    </ion-item> -->
-
-    <!-- <ion-item class="list-items">
-      <div class="deal-quantity">
-        <ion-button color="dark" shape="round" fill="clear" (click)="minusQuantity()" >
-          <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
-        </ion-button>
-        
-        <ion-label>{{dealQuantity}}</ion-label>
-  
-        <ion-button color="dark" shape="round" fill="clear" (click)="plusQuantity()">
-          <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
-        </ion-button>
-      </div>
-    </ion-item> -->
 
     <!-- <ion-item class="list-items">
       <ion-note>
@@ -184,17 +157,42 @@
       </ion-label>
     </ion-item>
 
-    <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
+    <!-- <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
       <div class="time">
-        <ion-chip [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeWithTimesSchedule?.dayTimes" outline color="primary" (click)="attendanceTimeSelection(attendance)">
+        <ion-chip [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of dealStoreSchedule?.dayTimes" outline color="primary" (click)="attendanceTimeSelection(attendance)">
           <ion-label>{{attendance.hours}}:{{attendance.minutes}} </ion-label>
         </ion-chip>
       </div>
-    </ion-item>
+    </ion-item> -->
+    
+    <ion-item-group>
+      <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
+        <div class="time">
+          <ion-chip  [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of dealStoreSchedule?.dayTimes | filterTime:'before'" outline color="primary" (click)="attendanceTimeSelection(attendance)">
+            <ion-label>{{attendance.hours}}:{{attendance.minutes}} μ.μ.</ion-label>
+          </ion-chip>
+        </div>
+      </ion-item>
+
+      <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
+        <ion-label class="note-arrival-time">(Ώρες και μετά τα μεσάνυχτα)</ion-label>
+      </ion-item>
+      
+      <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
+        <div class="time">
+          <ion-chip  [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of dealStoreSchedule?.dayTimes | filterTime:'after'" outline color="primary" (click)="attendanceTimeSelection(attendance)">
+            <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label>
+          </ion-chip>
+        </div>
+      </ion-item>
+    </ion-item-group>
 
     <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="select-time" [ngClass]="disablePreviousDate() || disableNextDate() ? 'btnDisable' : ''"  (click)="showPicker()">
-      <ion-label slot="start">
+      <ion-label slot="start" *ngIf="!time">
         Διάλεξε ώρα
+      </ion-label>
+      <ion-label slot="start" *ngIf="time">
+        Ώρα άφιξης
       </ion-label> 
       <ion-text *ngIf="time" slot="end">
         {{time.hours}}:{{time.minutes}} 
@@ -212,12 +210,12 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="disablePreviousDate() || disableNextDate() || !availability || !attendanceTime" 
+  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="disablePreviousDate() || disableNextDate() || !availability || !attendanceTime || !this.selectedDeal" 
    > 
     Συνέχεια C
   </ion-button>
 
-  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="disablePreviousDate() || disableNextDate() || !time" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="disablePreviousDate() || disableNextDate() || !time || !this.selectedDeal" 
   > 
    Συνέχεια R
  </ion-button>

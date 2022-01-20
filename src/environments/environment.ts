@@ -5,50 +5,51 @@
 export const environment = {
   production: false,
   mapsKey: 'AIzaSyCMKrsFXjc0gkxkmxAY3AQPDKj9FyFVb2s',
-  domain: 'https://backend.res-e-rve.gr/rest/api/',
-  localBackend: 'https://localhost:44368/rest/api/',
+  domain: 'https://backend.res-e-rve.gr/rest/api',
+  // domain: '/rest/api',
+  localBackend: 'https://localhost:44368/rest/api',
   endpoints: {
     auth: {
-      	login: 'user/login',
-        logout: 'user/logout',
-        register: 'user/register',
-        autologin: 'user/autologin',
-        passwordreset: 'passwordreset/changepassword',
+      	login: '/user/login',
+        logout: '/user/logout',
+        register: '/user/register',
+        autologin: '/user/autologin',
+        passwordreset: '/passwordreset/changepassword',
         facebookLogin: {
           part1: 'https://graph.facebook.com/',
           part2: '?fields=id,name,birthday,email&access_token='
         },
-        facebookRegister: 'user/registerFb'
+        facebookRegister: '/user/registerFb'
     },
     shared: {
-      position: 'position',
-      musics: 'musics',
+      position: '/position',
+      musics: '/musics',
     },
     listing: {
-      storeListing: 'listing',
-      attachment: 'attachment',
-      recentReservations: 'listing/reservation/recent',
-      filtersStoreListing: 'filteredListing',
-      musics: 'appmusiccategory/list/active',
-      areas: 'Listing/area/deep'
+      storeListing: '/listing',
+      attachment: '/attachment',
+      recentReservations: '/listing/reservation/recent',
+      filtersStoreListing: '/filteredListing',
+      musics: '/appmusiccategory/list/active',
+      areas: '/Listing/area/deep'
     },
     search: {
-      searchWithLetters: 'searchWithLetters',
-      searchAllStores: 'searchAllStores',
-      searchresults: 'searchresults'
+      searchWithLetters: '/searchWithLetters',
+      searchAllStores: '/searchAllStores',
+      searchresults: '/searchresults'
     },
     store: {
-      favourite: 'favourite',
-      reservation: 'reservation',
-      Reservation: 'Reservation',
-      cancelReservation: 'Reservation/cancelled',
-      pointsConfiguration: 'pointsConfiguration',
-      reviews: 'Userreview/advanced/dto',
-      userreview: 'Userreview',
-      appreviewtype: 'appreviewtype',
-      availability: 'company/availability',
-      availabilityAll: 'company/availability/all',
-      terms: 'terms'
+      favourite: '/favourite',
+      reservation: '/reservation',
+      Reservation: '/Reservation',
+      cancelReservation: '/Reservation/cancelled',
+      pointsConfiguration: '/pointsConfiguration',
+      reviews: '/Userreview/advanced/dto',
+      userreview: '/Userreview',
+      appreviewtype: '/appreviewtype',
+      availability: '/company/availability',
+      availabilityAll: '/company/availability/all',
+      terms: '/terms'
     }
   }
 };

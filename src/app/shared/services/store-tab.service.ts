@@ -330,9 +330,7 @@ export class StoreTabService {
         const request: ListingReq = {
             currentDate: currentDate,
             daysOfWeek: currentDay,
-            storeType: type,
-            // hasDeals: ,
-            // hasParties: 
+            storeType: type
         }
         return of(storesTabStores)
         // return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)

@@ -336,7 +336,10 @@ export class StoreStep2Presenter {
                       // if the user has done a reservation with people and no with the floorplan so the selectedSeats array is empty,
                       // should change the segment to view first the people
                       if(this.selectedSeats.length <= 0) {
+                        debugger;
                         this.selectedSegment = LiveStagesChoicesEnum.PEOPLE;
+                      } else {
+                        this.planLoading = true;
                       }
                     }
                   }
@@ -377,6 +380,7 @@ export class StoreStep2Presenter {
 
                   // Take the default Floor Plan because the user has not selected any day yet.
                   if(this.store.floorPlan.enabled) {
+                    debugger;
                     this._floorPlan.next(this.store.floorPlan.plan);
                   }
                   
@@ -390,6 +394,7 @@ export class StoreStep2Presenter {
   }
 
   floorPlanEnabled(dataContainer: ElementRef, rendered: Renderer2) {
+    debugger;
     // Take the default Floor Plan because the user has not selected any day yet.
       this.subs.push(this._floorPlan.subscribe(floorPlan => {
         this.dataContainer = dataContainer;
@@ -414,6 +419,7 @@ export class StoreStep2Presenter {
     this.planLoading = false;
     this.selectedSegment = LiveStagesChoicesEnum.SEAT;
     this.selectedSeats = [];
+    this.viewPeriod = null;
 
     this.subs.push(this.storeStep2Service.getUserId().subscribe(userId => {
       this.userId = userId;
@@ -636,9 +642,8 @@ export class StoreStep2Presenter {
         } else if(this.selectedSegment === LiveStagesChoicesEnum.PEOPLE) {
           this.renderEvents(scheduleDay, schedule, renderEvent);
         }
-        cdr.detectChanges();
       });
-
+      cdr.detectChanges();
     }
 
     renderEvent.body.forEach((day) => {
@@ -761,8 +766,6 @@ export class StoreStep2Presenter {
           id: "deal"
         });
       });
-
-      debugger;
     }
 
     /**
@@ -1193,7 +1196,6 @@ export class StoreStep2Presenter {
     this.planLoading = false;
     this.selectedSeatsMaximumPeople = 0;
     this.isLiveStagesEdit = false;
-    debugger;
     this.viewPeriod = null;
     if(this.selectedSegment === LiveStagesChoicesEnum.SEAT) {
       if(this.store.floorPlan.enabled) {
@@ -1245,7 +1247,6 @@ export class StoreStep2Presenter {
             if(reservedSeatInfo.isAvailable && !haveAlreadyPickedSeat) {
               this.presentActionSheet(tempSeat, rendered);
             } else if(!reservedSeatInfo.isAvailable && !haveAlreadyPickedSeat && this.fromTab === TabsEnum.RESERVATIONS && reservedSeatInfo.userId === this.userId) {
-              debugger;
               this.presentActionSheet(tempSeat, rendered);
             } else {
               //if The seat is already taken then initialize it again with null
@@ -1383,25 +1384,27 @@ export class StoreStep2Presenter {
                   "store-step-deals"
                 );
 
+                this.selectedSegment = LiveStagesChoicesEnum.SEAT;
+
                 if(this.fromTab === TabsEnum.STORES) {
                     this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step-deals'], animations);
                 } else if(this.fromTab === TabsEnum.PROFILE) {
                     this.navCtrl.navigateForward(['/', 'home', 'tabs', 'profile-tab', this.fromPage, 'store', this.storeId, 'store-step-deals'], animations);
                 } else if(this.fromTab === TabsEnum.RESERVATIONS) {
-                    this.navCtrl.navigateForward(
-                        [
-                          "/",
-                          "home",
-                          "tabs",
-                          "reservations-tab",
-                          "reservation",
-                          this.reservationId,
-                          "editStore",
-                          this.store.id,
-                          "store-step-deals",
-                        ],
-                        animations
-                      );
+                  this.navCtrl.navigateForward(
+                      [
+                        "/",
+                        "home",
+                        "tabs",
+                        "reservations-tab",
+                        "reservation",
+                        this.reservationId,
+                        "editStore",
+                        this.store.id,
+                        "store-step-deals",
+                      ],
+                      animations
+                    );
                 }
 
               });
@@ -1521,7 +1524,6 @@ export class StoreStep2Presenter {
       
             const lastIndexOfSlash: number = this.fromPage.lastIndexOf('/');
             const reviewId: number = Number(this.fromPage.substring(lastIndexOfSlash+1));
-            debugger;
             
             this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', 'reviews', 'review-detail', reviewId], animations);
           } else {
@@ -1557,6 +1559,7 @@ export class StoreStep2Presenter {
   }
 
   onDestroy() {
+    debugger;
     this.subs.forEach(s => s.unsubscribe());
   }
 }

@@ -8,13 +8,14 @@ import { ApplicationHttpClient } from './services/base-data.service';
 import { DealModalPageModule } from './pages/deal-modal/deal-modal.module';
 import { RatingComponent } from './components/rating/rating.component';
 
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { FaIconComponent, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DetailsModalPageModule } from './pages/details/details-modal.module';
 import { PassowordStrengthBarComponent } from './components/password-strength-bar/password-strength-bar.component';
 import { StarsAveragePipe } from './pipes/stars-average.pipe';
 import { InfoPageModule } from './pages/info/info.module';
 import { ConfirmPhoneModalPageModule } from './pages/confirm-phone-modal/confirm-phone-modal.module';
 import { CalendarComponent } from './components/calendar/calendar.component';
+import { FilterTimePipe } from './pipes/filterTime.pipe';
 
 @NgModule({
   declarations: [
@@ -23,7 +24,8 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     RatingComponent,
     PassowordStrengthBarComponent,
     StarsAveragePipe,
-    CalendarComponent
+    CalendarComponent,
+    FilterTimePipe
   ],
   imports: [
     CommonModule,
@@ -35,7 +37,7 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     ConfirmPhoneModalPageModule
     // InfoPageModule
   ],
-  exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe, CalendarComponent],
+  exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe, CalendarComponent, FaIconComponent, FilterTimePipe],
   providers: []
 })
 export class SharedModule { }

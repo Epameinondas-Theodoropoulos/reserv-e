@@ -167,7 +167,6 @@ export class StoreStep2Service {
             }),
             catchError(error => {
                 console.log(error)
-                debugger;
                 if(this.router.url.includes('reservations-tab')) {
                     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση διαθεσιμότητας', 'step2-reservations-tab', reservationId);
                 } else if(this.router.url.includes('stores-tab')) {

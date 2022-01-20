@@ -22,6 +22,11 @@ ion-content {
             font-size: 0.8em;
         }
     }
+
+    div {
+        display: flex;
+        justify-content: center;
+    }
 }
 
 .grid-seats {
@@ -184,6 +189,33 @@ ion-list {
 .month-calendar {
     width: 100%;
     font-size: 0.7em;
+    @media only screen and (min-width: 360px) and(min-height: 640px)  {
+        font-size: 0.7em;
+    }
+    
+    @media only screen and (min-width: 360px) and (min-height: 700px)  {
+        font-size: 0.7em;
+    }
+    
+    @media only screen and (min-width: 375px) and (min-height: 667px)  {
+        font-size: 0.7em;
+    }
+    
+    @media only screen and (min-width: 384px) and (min-height: 640px)  {
+        font-size: 0.7em;
+    }
+    
+    @media only screen and (min-width: 411px)  {
+        font-size: 0.7em;
+    }
+    
+    @media only screen and (min-width: 414px)  {
+        font-size: 0.7em;
+    }
+
+    @media only screen and (min-width: 912px) and (min-height: 1368px)  {
+        font-size: 1em;
+    }
 }
 
 .custom-cell-item1 {
@@ -191,28 +223,26 @@ ion-list {
 }
 
 .custom-cell-item2 {
+    display: flex;
+    justify-content: center;
     font-size: 0.7em;
     font-weight: 400;
     opacity: 1;
     ion-text {
         margin-bottom: 0;
         margin-top: 6px;
+        margin-right: 0;
     }
 }
 
 .color-day-month {
-    color: #694dcf;
+    color: #694dcf !important;
     opacity: 1;
     font-weight: bold;
 }
 
 .custom-cell-item3 {
-    position: relative;
-    .custom-cell-item3-spinner {
-        position: absolute;
-        left: 0;
-        right: 0;
-    }
+    position: absolute;
 }
 
 
@@ -282,10 +312,6 @@ ion-slides {
     margin-top: 2vh;
 }
 
-.selected-chip {
-    background-color: #aa93c1;
-}
-
 ion-accordion-group {
     width: 100%;
 }
@@ -320,4 +346,9 @@ ion-accordion-group {
 .consum-text {
     font-size: 0.8em;
     padding: 3px;
+}
+
+
+.after-midnight {
+    color: #383a3e;
 }

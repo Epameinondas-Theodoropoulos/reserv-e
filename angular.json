@@ -90,7 +90,9 @@
               "browserTarget": "app:build:development"
             },
             "proxy-mock": {
-              "browserTarget": "app:build",
+              "sourceMap": true,
+              "optimization": false,
+              "browserTarget": "app:build:development",
               "proxyConfig": "proxy-mock.conf.json"
             },
             "production": {

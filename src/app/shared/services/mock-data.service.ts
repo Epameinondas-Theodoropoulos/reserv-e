@@ -51325,8 +51325,8 @@ export let storesTabStores: ListingStores[] = [
         city: 'Αθήνα',
         stars: 2,
         starsCount: 7,
-        hasParties: true,
-        hasDeals: true,
+        hasParties: false,
+        hasDeals: false,
         attachmentId: 7,
         minimumReservationPrice: 62,
         minimumReservationPersons: 5,
@@ -52314,10 +52314,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 deals: [
                     {
                         id: 1,
-                        maxPeople: 4,
-                        price: 8,
-                        description: 'Me 2 mpoukalia dvwro mia kanata'
-
+                        maxPeople: 6,
+                        price: 400,
+                        description: 'Me 2 mpoukalia dvwro mia kanata',
+                        quantity: 3
                     },
                 ],
                 eventName: 'Kiamos Live',
@@ -52375,16 +52375,16 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         id: 1,
                         maxPeople: 12,
-                        price: 200,
-                        description: 'Me 2 mpoukalia dvwro mia kanata'
-
+                        price: 500,
+                        description: 'Me 2 mpoukalia dvwro mia kanata',
+                        quantity: 4
                     },
                     {
                         id: 2,
-                        maxPeople: 12,
+                        maxPeople: 8,
                         price: 250,
-                        description: 'Me 2 mpoukalia kai mia mpasketa garyfalla'
-
+                        description: 'Me 2 mpoukalia kai mia mpasketa garyfalla',
+                        quantity: 2
                     }
                 ],
                 eventName: 'Terzis Live',
@@ -53510,8 +53510,10 @@ export let DetailTypes: DetailsType[] = [
     }
 ];
 
+
 export let StepDealsAvailability: DealsAvailability = {
-    availability: (Math.floor(Math.random() * 6) + 18) > 9 ? true : false,
+    
+    availability: ((Math.floor(Math.random() * 10) + 1) > 5) ? true : false,
     dayTimes: []
 }
 
@@ -53554,10 +53556,7 @@ export let StepDealsAvailabilityRakadika: DealsAvailability = {
     //prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp), 
     // tatugxrona an mpei auto eneropoioume kai tin leitourgia tou an perasei ton arithmo atomwn pou exoume orisei tha tou zitaei mia propliromi gia to magazi. 
 export let MaximumPeopleForApp = {
-        clubsNum: 20,
-        rakadikaNum: 20,
-        mpouzoukiaNum: 15
-    }
-
-
-
+    clubsNum: 20,
+    rakadikaNum: 20,
+    mpouzoukiaNum: 15
+}

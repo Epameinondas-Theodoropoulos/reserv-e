@@ -6,7 +6,11 @@
   "scripts": {
     "ng": "ng",
     "e2e": "ng e2e",
+    "start-mock-server": "nodemon --watch './mock-server' --exec ts-node --script-mode ./mock-server/server.ts",
     "start": "ng serve",
+    "start-ionic": "ionic serve --configuration=development",
+    "start-proxy-mock": "ng serve --configuration=proxy-mock",
+    "start-all": "npm-run-all --parallel start-proxy-mock start-mock-server",
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint"
@@ -67,6 +71,7 @@
     "lodash": "^4.17.21",
     "moment": "^2.29.1",
     "ng-otp-input": "^1.8.0",
+    "npm-run-all": "^4.1.5",
     "rrule": "^2.6.8",
     "rxjs": "~6.5.5",
     "tslib": "^2.0.0",
@@ -83,19 +88,22 @@
     "@ionic/angular-toolkit": "^2.3.0",
     "@types/jasmine": "~3.6.0",
     "@types/jasminewd2": "~2.0.3",
+    "@types/json-server": "^0.14.4",
     "@types/node": "^12.11.1",
     "codelyzer": "^6.0.0",
     "jasmine-core": "~3.6.0",
     "jasmine-spec-reporter": "~5.0.0",
+    "json-server": "^0.16.3",
     "karma": "~6.3.9",
     "karma-chrome-launcher": "~3.1.0",
     "karma-coverage-istanbul-reporter": "~3.0.2",
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "^1.5.0",
     "protractor": "~7.0.0",
-    "ts-node": "~8.3.0",
+    "ts-node": "^8.10.2",
     "tslint": "~6.1.0",
-    "typescript": "~4.3.5"
+    "typescript": "~4.3.5",
+    "xliff": "^5.6.0"
   },
   "description": "An Ionic project"
 }

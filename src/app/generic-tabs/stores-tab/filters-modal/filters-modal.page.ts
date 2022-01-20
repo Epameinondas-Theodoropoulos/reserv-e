@@ -65,7 +65,6 @@ export class FiltersModalPage implements OnInit {
   ngOnInit() {
     this.musics = [];
     this.sharedDataService.musicsListObs.subscribe(musicsList => {
-      // 
       if(musicsList) {
         this.musics = musicsList;
       }

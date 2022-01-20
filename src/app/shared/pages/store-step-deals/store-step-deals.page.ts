@@ -27,8 +27,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.storeType;
   }
 
-  get storeWithTimesSchedule() {
-    return this.presenter.storeWithTimesSchedule;
+  get dealStoreSchedule() {
+    return this.presenter.dealStoreSchedule;
   }
 
   get time() {

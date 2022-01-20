@@ -40,7 +40,6 @@ export class ConfirmationService {
                 // return this.appHttpClient.post(environment.endpoints.store.reservation, reservation);
             }),
             catchError(error => {
-                debugger;
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αποστολή της κράτησης', 'confirmation');
                 // if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
                 //     this.storage.set('redirection', {

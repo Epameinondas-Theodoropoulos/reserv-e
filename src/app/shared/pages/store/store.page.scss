@@ -109,9 +109,9 @@ ion-content {
 
 
 .informations {
-
-    --border-width: 2px;
-    --border-color: #aa93c1;
+    --background: #a9a9a930;
+    // --border-width: 2px;
+    // --border-color: #aa93c1;
     --ripple-color: rgb(233, 215, 250);
     margin-top: 10px;
     font-size: 1em;
@@ -214,18 +214,112 @@ ion-content {
 }
 
 .row-list {
-    ion-label,ion-button,ion-badge {
+    ion-label, ion-button {
         font-size: 0.55em;
+        @media only screen and (min-width: 360px) and(min-height: 640px)  {
+            font-size: 0.55em;
+        }
+        
+        @media only screen and (min-width: 360px) and (min-height: 700px)  {
+            font-size: 0.55em;
+        }
+        
+        @media only screen and (min-width: 375px) and (min-height: 667px)  {
+            font-size: 0.55em;
+        }
+        
+        @media only screen and (min-width: 384px) and (min-height: 640px)  {
+            font-size: 0.6em;
+        }
+        
+        @media only screen and (min-width: 411px)  {
+            font-size: 0.6em;
+        }
+        
+        @media only screen and (min-width: 414px)  {
+            font-size: 0.6em;
+        }
+                        
+        @media only screen and (min-width: 600px)  {
+            font-size: 0.8em;
+        }
+        
+        @media only screen and (min-width: 768px)  {
+            font-size: 1em;
+        }
+
     }
     ion-chip {
         height: fit-content;
         ion-label {
             font-size: 0.55em;
+            @media only screen and (min-width: 360px) and(min-height: 640px)  {
+                font-size: 0.55em;
+            }
+            
+            @media only screen and (min-width: 360px) and (min-height: 700px)  {
+                font-size: 0.55em;
+            }
+            
+            @media only screen and (min-width: 375px) and (min-height: 667px)  {
+                font-size: 0.55em;
+            }
+            
+            @media only screen and (min-width: 384px) and (min-height: 640px)  {
+                font-size: 0.6em;
+            }
+            
+            @media only screen and (min-width: 411px)  {
+                font-size: 0.6em;
+            }
+            
+            @media only screen and (min-width: 414px)  {
+                font-size: 0.6em;
+            }
+                        
+            @media only screen and (min-width: 600px)  {
+                font-size: 0.8em;
+            }
+            
+            @media only screen and (min-width: 768px)  {
+                font-size: 1em;
+            }
           }
       
           ion-icon {
             font-size: 0.55em;
-          }
+            @media only screen and (min-width: 360px) and(min-height: 640px)  {
+                font-size: 0.55em;
+            }
+            
+            @media only screen and (min-width: 360px) and (min-height: 700px)  {
+                font-size: 0.55em;
+            }
+            
+            @media only screen and (min-width: 375px) and (min-height: 667px)  {
+                font-size: 0.55em;
+            }
+            
+            @media only screen and (min-width: 384px) and (min-height: 640px)  {
+                font-size: 0.6em;
+            }
+            
+            @media only screen and (min-width: 411px)  {
+                font-size: 0.6em;
+            }
+            
+            @media only screen and (min-width: 414px)  {
+                font-size: 0.6em;
+            }
+                        
+            @media only screen and (min-width: 600px)  {
+                font-size: 0.8em;
+            }
+            
+            @media only screen and (min-width: 768px)  {
+                font-size: 1em;
+            }
+        }
     }
 
     .deal-button {
@@ -243,6 +337,14 @@ ion-content {
 
         @media only screen and (min-width: 360px) and(min-height: 640px)  {
             width: 19.2vw;
+        }
+                                
+        @media only screen and (min-width: 600px)  {
+            width: 15.2vw;
+        }
+        
+        @media only screen and (min-width: 768px)  {
+            width: 14.2vw;
         }
     }
 

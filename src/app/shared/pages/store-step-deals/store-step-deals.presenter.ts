@@ -27,6 +27,7 @@ import { DealModal } from '../../models/DealModal.model';
 import { Hours, Minutes } from '../../models/Times.model';
 import * as _ from 'lodash';
 import { DayTimes } from '../../models/DayTimes.model';
+import { DealStoreSchedule } from '../../models/DealStoreSchedule.model';
 
 @Injectable()
 export class StoreStepDealsPresenter {
@@ -36,7 +37,7 @@ export class StoreStepDealsPresenter {
   bottlesNum: number;
   storeType: StoreTypeIdEnum;
   reservationDay: MonthViewDay = null;
-  storeWithTimesSchedule: ListingSchedule;
+  dealStoreSchedule: DealStoreSchedule;
   time: DayTimes;
   storeId: number;
   days: Days[]= []; 
@@ -154,9 +155,9 @@ export class StoreStepDealsPresenter {
 
       // yparxei periptvsei na gyrisei undefined epeidh i imera kratisi einai diaforetiki apo thn imera pou einia anoixto to magazi. Pragma poy exei thema sto mock
       // h' ta data. 
-      this.storeWithTimesSchedule = storeDealsSchedule;
+      this.dealStoreSchedule = storeDealsSchedule;
       
-      if(!this.storeWithTimesSchedule) {
+      if(!this.dealStoreSchedule) {
         if(this.url.includes('stores-tab')) {
           const animations: NavigationOptions = {
             animation: leavingAnimation,
@@ -181,15 +182,15 @@ export class StoreStepDealsPresenter {
 
       let deal: Deals;
       if(this.firstModal) {
-        deal = this.storeWithTimesSchedule.deals.find(deal => deal.id === this.dealModal.dealId);
-        const fromIndex = this.storeWithTimesSchedule.deals.findIndex(deal => deal.id === this.dealModal.dealId)
+        deal = this.dealStoreSchedule.deals.find(deal => deal.id === this.dealModal.dealId);
+        const fromIndex = this.dealStoreSchedule.deals.findIndex(deal => deal.id === this.dealModal.dealId)
         if(fromIndex > 0) {
-          this.storeWithTimesSchedule.deals.splice(fromIndex, 1);
-          this.storeWithTimesSchedule.deals.splice(0,0,deal);
+          this.dealStoreSchedule.deals.splice(fromIndex, 1);
+          this.dealStoreSchedule.deals.splice(0,0,deal);
         }
         this.selectedDeal = true;
       } else {
-        deal = this.storeWithTimesSchedule.deals.find(deal => deal.id === this.dealModal.dealId);
+        deal = this.dealStoreSchedule.deals.find(deal => deal.id === this.dealModal.dealId);
       }
       
       this.dealInfo = {
@@ -197,8 +198,8 @@ export class StoreStepDealsPresenter {
         description: deal.description,
         price: deal.price,
         maxPeople: deal.maxPeople,
-        eventName: this.storeWithTimesSchedule.eventName,
-        hasEvent: this.storeWithTimesSchedule.hasEvent,
+        eventName: this.dealStoreSchedule.eventName,
+        hasEvent: this.dealStoreSchedule.hasEvent,
         findDay: this.dealModal.findDay,
         storeName: this.dealModal.name,
         address: this.dealModal.address,
@@ -284,7 +285,9 @@ export class StoreStepDealsPresenter {
               animation: leavingAnimation,
               queryParamsHandling: 'preserve'
              };
-             this.navCtrl.navigateBack(['/home/tabs/stores-tab/store/', this.storeId, '/store-step2'], animations);
+             
+             // with the brackets the queryParams remain in the url
+             this.navCtrl.navigateBack(['/home', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step2'], animations);
            } else if(this.url.includes('reservations-tab')) {
             const animations: NavigationOptions = {
               animation: leavingAnimation,
@@ -295,7 +298,7 @@ export class StoreStepDealsPresenter {
               animation: leavingAnimation,
               queryParamsHandling: 'preserve'
              };
-             this.navCtrl.navigateBack(['/home/tabs/profile-tab/', this.fromPage, '/store/', this.storeId, '/store-step2'], animations);
+             this.navCtrl.navigateBack(['/home', 'tabs', 'profile-tab', this.fromPage, 'store', this.storeId, 'store-step2'], animations);
            }
           this.loadingCtrl.dismiss();
           return;
@@ -325,6 +328,10 @@ export class StoreStepDealsPresenter {
     this.dealInfo.price = deals.price;
     this.dealInfo.maxPeople = deals.maxPeople;
     this.dealInfo.quantity = deals.quantity;
+    this.bottlesNum = this.dealInfo.quantity;
+    this.peopleNum = 2;
+    this.dealQuantity = 1;
+    this.checkAvailability();
     this.selectedDeal = true;
   }
 
@@ -334,22 +341,44 @@ export class StoreStepDealsPresenter {
 
   minusClick(minusName: string): void {
     if(minusName === CountersEnum.MinusPeople) {
-      if(this.peopleNum > 0) {
+      if(this.peopleNum > 1) {
         // if the scedule has been identified then the minimum people is 1
         if( this.peopleNum === 2 ){
           this.peopleNum = 2;
         } else {
           this.peopleNum--;
+          if(this.storeType === StoreTypeIdEnum.rakadika) {
+            if (
+              this.dealInfo &&
+              this.peopleNum % this.dealInfo.maxPeople === 0
+            ) {
+              const tempDealQuantity = Math.floor(
+                this.peopleNum / this.dealInfo.maxPeople
+              );
+              this.dealQuantity = tempDealQuantity === 0 ? 1 : tempDealQuantity;
+            }
+          }
+          this.checkAvailability();
         }
-        this.checkAvailability();
+        
       }
     }
   }
 
   plusClick(plusName: string): void {
     if(plusName === CountersEnum.PlusPeople) {
-      if(this.peopleNum < (this.dealQuantity*this.dealInfo.maxPeople)) {
+      if(this.peopleNum < this.dealStoreSchedule.maxPeople) {
         this.peopleNum++;
+        if(this.storeType === StoreTypeIdEnum.rakadika) {
+          if (
+            this.dealInfo &&
+            this.peopleNum % this.dealInfo.maxPeople === 1
+          ) {
+            this.dealQuantity = Math.ceil(
+              this.peopleNum / this.dealInfo.maxPeople
+            );
+          }
+        }
         this.checkAvailability();
       }
     }
@@ -388,7 +417,7 @@ export class StoreStepDealsPresenter {
         // if the store has available times
         this.availiableTimes = daytimesNow.length <= 0 ? false : true;
 
-        this.storeWithTimesSchedule.dayTimes = daytimesNow;
+        this.dealStoreSchedule.dayTimes = daytimesNow;
   
         // New times now. So the hours and minutes that are available maybe have changed. 
         // We should set it to null, so the user open and select the new ones
@@ -400,18 +429,19 @@ export class StoreStepDealsPresenter {
           this.currentSelectedHours = {
             Hours: {
               //an vgazei error den exei gia simera programma pou exei parei to schedule. den exei ftiaxtei plirws gia allagi me to this.schedule
-              value: this.storeWithTimesSchedule.dayTimes[0].hours
+              value: this.dealStoreSchedule.dayTimes[0].hours
             }
           };
   
           this.currentSelectedMinutes = {
             Minutes: {
-              value: this.storeWithTimesSchedule.dayTimes[0].minutes
+              value: this.dealStoreSchedule.dayTimes[0].minutes
             }
           };
         }
         
       } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.bar) {
+        console.log('---Deals Availiability---', availability.availability);
         this.availability = availability.availability;
         if(!availability) {
           this.storeStepDealsService.availabilityToast();
@@ -502,7 +532,7 @@ export class StoreStepDealsPresenter {
     selectedHoursIndex = hours.findIndex(elm => elm.value === this.currentSelectedHours.Hours.value);
     selectedMinutesIndex = minutes.findIndex(elm => elm.value === this.currentSelectedMinutes.Minutes.value);
   
-    let filteredHours = this.storeWithTimesSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
+    let filteredHours = this.dealStoreSchedule.dayTimes.filter(times => times.hours === this.currentSelectedHours.Hours.value);
 
     //find the index to the minute value that do not appera in minutes array
     let index = minutes.findIndex(min => (filteredHours.find(filtered => min.value !== filtered.minutes)) );
@@ -534,7 +564,7 @@ export class StoreStepDealsPresenter {
 
   getHours(): PickerColumnOption[] {
     let options: PickerColumnOption[] = [];
-    let allowedHours = this.storeWithTimesSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
+    let allowedHours = this.dealStoreSchedule.dayTimes.map(times => times.hours).filter((value, index, self) => self.indexOf(value) === index);
     allowedHours.sort((a, b) =>  Number(a) - Number(b));
     allowedHours
     .forEach(element => {
@@ -563,7 +593,7 @@ export class StoreStepDealsPresenter {
   continueStep3() {
     let preReservationDetails: ReservationDetails ;
 
-    if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.bar) {
+    if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bar) {
       preReservationDetails = {
         id: this.storeId,
         name: this.dealInfo.storeName,
@@ -571,7 +601,7 @@ export class StoreStepDealsPresenter {
         address: this.dealInfo.address,
         reservationDay: this.reservationDay,
         people: this.peopleNum,
-        price: (this.dealQuantity * this.dealInfo.price), //allagi
+        price:this.dealInfo.price, //allagi
         bottles: this.bottlesNum,
         time: this.attendanceTime,
         dealInfo: {
@@ -582,6 +612,28 @@ export class StoreStepDealsPresenter {
         },
         liveStagesInfo: null
       };
+    } else if (this.storeType === StoreTypeIdEnum.liveStages) {
+      preReservationDetails = {
+        id: this.storeId,
+        name: this.dealInfo.storeName,
+        storeType: this.storeType,
+        address: this.dealInfo.address,
+        reservationDay: this.reservationDay,
+        people: this.peopleNum,
+        price: this.dealInfo.price, //allagi
+        bottles: this.bottlesNum,
+        time: this.attendanceTime,
+        dealInfo: {
+          id: this.dealInfo.id,
+          description: this.dealInfo.description,
+          eventName: this.dealInfo.eventName,
+          hasEvent: this.dealInfo.hasEvent
+        },
+        liveStagesInfo: {
+          selectedSeats: [],
+          studentPass: false
+        }
+      };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
         id: this.storeId,
@@ -590,13 +642,14 @@ export class StoreStepDealsPresenter {
         address: this.dealInfo.address,
         reservationDay: this.reservationDay,
         people: this.peopleNum,
-        price: (this.dealQuantity * this.dealInfo.price), //allagi
+        price: this.dealInfo.price*this.dealInfo.maxPeople*this.dealQuantity, //allagi
         time: this.time,
         dealInfo: {
           id: this.dealInfo.id,
           description: this.dealInfo.description,
           eventName: this.dealInfo.eventName,
-          hasEvent: this.dealInfo.hasEvent
+          hasEvent: this.dealInfo.hasEvent,
+          dealQuantity: this.dealQuantity
         },
         liveStagesInfo: null
       };

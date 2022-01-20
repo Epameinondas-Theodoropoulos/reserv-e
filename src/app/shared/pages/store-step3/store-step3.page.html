@@ -29,6 +29,9 @@
           (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.PEOPLE)" >
           Άτομα
         </ion-label>
+        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.dealInfo" >
+          Τιμή
+        </ion-label>
         <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.PEOPLE)">
           Μπουκάλια
         </ion-label>
@@ -44,12 +47,16 @@
         <ion-label *ngIf="
           preReservationDetails.storeType === storeTypeIdEnum.clubs ||
           (preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price <= 0) ||
+          (preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price > 0 && preReservationDetails.dealInfo) ||
           (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.PEOPLE)" >
           {{ preReservationDetails.people }}
          </ion-label>
-         <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price > 0" >
+         <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price > 0 && !preReservationDetails.dealInfo" >
          {{ preReservationDetails.people }} x {{preReservationDetails.price}}€
         </ion-label>
+        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price > 0 && preReservationDetails.dealInfo" >
+          {{preReservationDetails.price}}€
+         </ion-label>
         <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.PEOPLE)">
             {{ preReservationDetails.bottles }} x {{preReservationDetails.price}}€
         </ion-label>
@@ -58,21 +65,34 @@
        </ion-label>
       </ion-item>
 
-      <ion-item *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.time.discount !== '0' && !preReservationDetails.dealInfo" class="discount">
+      <!-- <ion-item *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.time.discount !== '0' && !preReservationDetails.dealInfo" class="discount">
         <ion-label>
           Έκπτωση <span> {{preReservationDetails.time.discount}}% </span> στον τελικό λογαριασμό
         </ion-label>
-      </ion-item>
-
-      <ion-item *ngIf="preReservationDetails.dealInfo" class="dealInfo">
-        <ion-chip color="success" >
-          <ion-label>Deal</ion-label>
-        </ion-chip> 
-
-        <ion-label class="dealInfo-description"> {{preReservationDetails.dealInfo.description}} </ion-label>
-
-      </ion-item>
+      </ion-item> -->
     </ion-item-group>
+
+    <ion-item lines="full" *ngIf="preReservationDetails.dealInfo" class="dealInfo">
+        <ion-label>Το <ion-text color="success">Deal</ion-text> σου <span *ngIf="preReservationDetails.dealInfo.dealQuantity > 1">x{{preReservationDetails.dealInfo.dealQuantity}}</span> </ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="preReservationDetails.dealInfo" class="dealInfo">
+      <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+      <ion-label class="dealInfo-description ion-text-wrap"> {{preReservationDetails.dealInfo.description}} </ion-label>
+    </ion-item>
+
+    <ion-item lines="full" *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.time.discount !== '0' && !preReservationDetails.dealInfo">
+      <ion-label>
+       Κερδισμένη έκπτωση
+      </ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.time.discount !== '0' && !preReservationDetails.dealInfo" class="discount">
+      <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+      <ion-label>
+        Έκπτωση <span> {{preReservationDetails.time.discount}}% </span> στον τελικό λογαριασμό
+      </ion-label>
+    </ion-item>
 
     <ion-item lines="full" *ngIf="selectedSeats?.length > 0">
       <ion-label>

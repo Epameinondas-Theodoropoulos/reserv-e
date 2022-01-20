@@ -17,17 +17,19 @@ import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step2.presenter';
 import { FocusHideDirective } from './test.directive';
 import { FilterTimePipe } from '../../pipes/filterTime.pipe';
+import { SharedModule } from '../../shared.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    FontAwesomeModule,
+    // FontAwesomeModule,
     StoreStep2PageRoutingModule,
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
+    SharedModule
   ],
-  declarations: [StoreStep2Page, FocusHideDirective, FilterTimePipe],
+  declarations: [StoreStep2Page, FocusHideDirective],
   providers: [StoreStep2Service, StoreStep2Presenter]
 })
 export class StoreStep2PageModule {}

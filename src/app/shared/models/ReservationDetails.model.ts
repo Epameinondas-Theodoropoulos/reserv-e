@@ -14,17 +14,18 @@ export class ReservationDetails {
     price: number;
     bottles?: number;
     time: DayTimes;
-    dealInfo?: {
+    dealInfo: {
         id: number;
         description: string;
         eventName: string;
         hasEvent:boolean;
+        dealQuantity?: number;
     };
     liveStagesInfo: LiveStagesInfo;
 }
 
 export interface LiveStagesInfo {
-    segment: string;
+    segment?: string;
     studentPass: boolean;
     selectedSeats: SelectedSeatsInfo[];
 }

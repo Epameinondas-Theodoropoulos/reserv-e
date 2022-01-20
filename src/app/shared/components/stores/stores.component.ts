@@ -16,7 +16,7 @@ import { Days, StoresService } from '../../services/stores.service';
   templateUrl: './stores.component.html',
   styleUrls: ['./stores.component.scss'],
 })
-export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked, AfterContentInit {
+export class StoresComponent implements OnInit {
 
 
   @Input('ListingStores') ListingStores: ListingStores[];
@@ -43,36 +43,6 @@ export class StoresComponent implements OnInit, AfterViewInit, AfterViewChecked,
   ngOnInit() {
     console.log('Stores Oninit')
     this.days = this.storesService.days;
-  }
-
-  reducer(acc:string , item:any) {
-    if(acc === '') {
-      return acc + item;
-    }
-    return acc + '-'+item;
-  }
-
-  ngAfterViewInit() {
-    console.log('Stores AfterViewInit')
-
-   
-  }
-
-  ngAfterContentInit() {
-    console.log('Stores AfterContentInit')
-  }
-  ngAfterViewChecked() {
-    // console.log('Stores AfterViewChecked')
-
-    // this.stores = [];
-        // this.initRegularPostsSubscription = this.postsService.fetchPosts(false).subscribe(() => {
-    //   this.isLoading = false;
-       
-    //  });
-
-    
-
-
   }
 
   onClickStore(store: ListingStores) {

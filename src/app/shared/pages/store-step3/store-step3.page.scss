@@ -32,25 +32,39 @@ ion-list {
     }
 
     .discount {
-        font-size: 0.8em !important;
+        // font-size: 0.8em !important;
         span {
             color: var(--ion-color-success);
+        }
+
+        ion-icon {
+            color: var(--ion-color-success);
+        }
+
+        ion-label {
+            font-size: 0.8em;
         }
     }
 
     .dealInfo {
         // font-size: 0.8em !important;
-        ion-chip {
-            font-size: 0.7em;
-        }
+        // ion-chip {
+        //     font-size: 0.7em;
+        // }
+
         .dealInfo-description {
-            font-size: 0.6em;
+            font-size: 0.8em;
+        }
+
+        ion-icon {
+            color: var(--ion-color-success);
         }
     }
 
     .item-border {
-        --border-width: 2px;
-        --border-color: #aa93c1;
+        --background: #a9a9a930;
+        // --border-width: 2px;
+        // --border-color: #aa93c1;
         --ripple-color: rgb(233, 215, 250);
     }
 
@@ -115,6 +129,10 @@ ion-list {
         margin-top: 4vh;
         .details {
             font-size: 0.6em;
+        }
+
+        ion-label {
+            padding-left: 10px;
         }
 
     }

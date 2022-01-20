@@ -4,7 +4,6 @@ import { Music } from "./Music.model";
 
 export interface ListingSchedule {
     day: number;
-    hours?: string;
     deals: Deals[];
     eventName: string;
     price: number;
@@ -12,7 +11,5 @@ export interface ListingSchedule {
     musics: Music[];
     hasEvent: boolean;
     isOpen: boolean;
-    hoursfrom?: Date;
-    hoursto?: Date;
     dayTimes: DayTimes[];
 }

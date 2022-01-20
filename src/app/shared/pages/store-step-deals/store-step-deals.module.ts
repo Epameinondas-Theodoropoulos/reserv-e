@@ -13,6 +13,7 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { StoreStepDealsService } from 'src/app/shared/services/store-step-deals.service';
 import { StoreStepDealsPresenter } from './store-step-deals.presenter';
+import { SharedModule } from '../../shared.module';
 
 
 @NgModule({
@@ -21,8 +22,9 @@ import { StoreStepDealsPresenter } from './store-step-deals.presenter';
     FormsModule,
     IonicModule,
     StoreStepDealsPageRoutingModule,
-    FontAwesomeModule,
+    // FontAwesomeModule,
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
+    SharedModule
   ],
   declarations: [StoreStepDealsPage],
   providers: [StoreStepDealsService, StoreStepDealsPresenter]

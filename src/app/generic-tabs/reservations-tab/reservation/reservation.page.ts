@@ -77,7 +77,6 @@ export class ReservationPage implements OnInit, OnDestroy {
           this.reservation = reviewReservation[0];
           let dat = new Date(Date.now());
           this.wishDate = new Date(this.reservation.wishDate);
-          debugger;
           let diff: any = dat.getTime() - this.wishDate.getTime() ;
           this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
 

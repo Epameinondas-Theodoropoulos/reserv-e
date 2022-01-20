@@ -10,12 +10,13 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { Days, StoresService } from "src/app/shared/services/stores.service";
 import { DealsAvailability } from "../models/Availability.model";
 import { StepDealsAvailability, StepDealsAvailabilityRakadika } from "./mock-data.service";
+import { DealStoreSchedule } from "../models/DealStoreSchedule.model";
 
 @Injectable()
 export class StoreStepDealsService {
 
     days: Days[]= [];
-    private _storeDealsSchedule = new Subject<ListingSchedule>();
+    private _storeDealsSchedule = new Subject<DealStoreSchedule>();
     constructor(
         private authService: AuthService,
         private toastCtrl: ToastController,
@@ -123,15 +124,18 @@ export class StoreStepDealsService {
             return this.storesService.fetchStepStoreDetails(storeId)
             .pipe(
                 map(store => {
-                    const storeSchedule: ListingSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
-                    return storeSchedule;
+                    let storeSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
+                    let mapStoreSchedule = {
+                        ...storeSchedule,
+                        maxPeople: store.maxPeople
+                    }
+                    return mapStoreSchedule;
                 }),
-                tap((storeSchedule: ListingSchedule) => {
-                    
+                tap((storeSchedule: DealStoreSchedule) => {
                     this._storeDealsSchedule.next(storeSchedule);
                 }),
                 catchError(err => {
-                    this.errorService.presentFailedAlert('Πρόβλημα στην εύρεση προγράμματος για το μαγαζί', err);
+                    this.errorService.presentFailedAlert('Πρόβλημα στην εύρεση των deals για το μαγαζι', err);
                     return EMPTY;
                 })
             )

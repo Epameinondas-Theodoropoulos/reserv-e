@@ -78,10 +78,10 @@
                 </div>
                 <div class="custom-cell-item2">
                   <ion-text [ngClass]="day.inMonth ? 'color-day-month' : ''" class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</ion-text>
-                </div>
-                <div class="custom-cell-item3">
-                  <div class="custom-cell-item3-spinner ion-text-center">
-                    <ion-spinner *ngIf="availabilityLoading && ckeck(day)"  name="circles"></ion-spinner>
+                  <div class="custom-cell-item3">
+                    <div class="ion-text-center">
+                      <ion-spinner *ngIf="availabilityLoading && ckeck(day)"  name="circles"></ion-spinner>
+                    </div>
                   </div>
                 </div>
                 <!-- <div>{{day.date === reservationDay?.date}}</div> -->
@@ -139,7 +139,7 @@
             <div [ngClass]="!reservationDay || planLoading ? 'svg-close' : null"  id="dataContainer" #dataContainer>
             </div>
             <div class="floor-plan-spinner ion-text-center">
-              <ion-spinner color="danger" name="circles" *ngIf="planLoading"></ion-spinner>
+              <ion-spinner color="tertiary" name="circles" *ngIf="planLoading"></ion-spinner>
             </div>
           </div>
         </div>
@@ -188,23 +188,23 @@
                 </ion-item>
               </ion-col>
               <ion-col size="3">
-                <ion-item lines="none">
+                <div>
                   <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
                     <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
                   </ion-button>
-                </ion-item>
+                </div>
               </ion-col>
-              <ion-col size="3" >
-                <ion-item class="ion-text-center" lines="none">
+              <ion-col size="3" class="ion-align-self-center">
+                <div class="ion-text-center">
                   <ion-label >{{peopleNum}}</ion-label>
-                </ion-item>
+                </div>
               </ion-col>
               <ion-col size="3">
-                <ion-item lines="none">
+                <div>
                   <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
                     <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
                   </ion-button>
-                </ion-item>
+                </div>
               </ion-col>
             </ion-row>
             <ion-row >
@@ -214,10 +214,10 @@
                   <ion-label>Μπουκάλια</ion-label>
                 </ion-item>
               </ion-col>
-              <ion-col size="5" offset="2">
-                <ion-item class="ion-text-center" lines="none">
+              <ion-col size="5" offset="2" class="ion-align-self-center">
+                <div class="ion-text-center">
                   <ion-label >{{bottlesNum}} x {{storeSchedule?.price ? storeSchedule?.price : 0}}€</ion-label>
-                </ion-item>
+                </div>
               </ion-col>
             </ion-row>
           </ion-grid>
@@ -237,23 +237,23 @@
               </ion-item>
             </ion-col>
             <ion-col size="3">
-              <ion-item lines="none">
+              <div >
                 <ion-button color="dark" shape="round" fill="clear" (click)="minusClick('minusPeople')">
                   <ion-icon slot="icon-only" name="remove-circle-outline" ></ion-icon>
                 </ion-button>
-              </ion-item>
+              </div>
             </ion-col>
-            <ion-col size="3" >
-              <ion-item class="ion-text-center" lines="none">
+            <ion-col size="3" class="ion-align-self-center">
+              <div class="ion-text-center">
                 <ion-label >{{peopleNum}}</ion-label>
-              </ion-item>
+              </div>
             </ion-col>
             <ion-col size="3">
-              <ion-item lines="none">
+              <div >
                 <ion-button color="dark" shape="round" fill="clear" (click)="plusClick('plusPeople')">
                   <ion-icon slot="icon-only" name="add-circle-outline" ></ion-icon>
                 </ion-button>
-              </ion-item>
+              </div>
             </ion-col>
           </ion-row>
           <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika && storeType !== storeTypeIdEnum.bar">
@@ -263,14 +263,15 @@
                 <ion-label>Μπουκάλια</ion-label>
               </ion-item>
             </ion-col>
-            <ion-col size="5" offset="2">
-              <ion-item class="ion-text-center" lines="none">
+            <ion-col size="5" offset="2" class="ion-align-self-center">
+              <div class="ion-text-center">
                 <ion-label >{{bottlesNum}} x {{storeSchedule?.price ? storeSchedule?.price : 0}}€</ion-label>
-              </ion-item>
+              </div>
             </ion-col>
           </ion-row>
         </ion-grid>
       </ion-item-group>
+      
   
       <!-- Basic -->
       <ion-accordion-group *ngIf="storeType === storeTypeIdEnum.bar">
@@ -414,12 +415,13 @@
               </div>
               <div class="custom-cell-item2">
                 <ion-text [ngClass]="day.inMonth ? 'color-day-month' : ''" class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</ion-text>
-              </div>
-              <div class="custom-cell-item3">
-                <div class="custom-cell-item3-spinner ion-text-center">
-                  <ion-spinner *ngIf="availabilityLoading && ckeck(day)"  name="circles"></ion-spinner>
+                <div class="custom-cell-item3">
+                  <div class="ion-text-center">
+                    <ion-spinner *ngIf="availabilityLoading && ckeck(day)" name="circles"></ion-spinner>
+                  </div>
                 </div>
               </div>
+
               <!-- <div>{{day.date === reservationDay?.date}}</div> -->
     
             <!-- <span>{{ day.date | date:'MMM':'el'}}</span>
@@ -498,19 +500,19 @@
       <ion-item-group>
         <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
           <div class="time">
-            <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'before'" outline color="primary" (click)="attendanceTimeSelection(attendance)">
+            <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'before'" outline color="dark" (click)="attendanceTimeSelection(attendance)">
               <ion-label>{{attendance.hours}}:{{attendance.minutes}} μ.μ.</ion-label>
             </ion-chip>
           </div>
         </ion-item>
 
         <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
-          <ion-label class="note-arrival-time">(Ώρες και μετά τα μεσάνυχτα)</ion-label>
+          <ion-label [ngClass]="!reservationDay?.inMonth ? 'after-midnight' : null" class="note-arrival-time">(Ώρες και μετά τα μεσάνυχτα)</ion-label>
         </ion-item>
         
         <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
           <div class="time">
-            <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'after'" outline color="primary" (click)="attendanceTimeSelection(attendance)">
+            <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'after'" outline color="dark" (click)="attendanceTimeSelection(attendance)">
               <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label>
             </ion-chip>
           </div>
@@ -519,8 +521,11 @@
 
   
       <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
-        <ion-label slot="start">
+        <ion-label slot="start" *ngIf="!rakadikaTime">
           Διάλεξε ώρα
+        </ion-label> 
+        <ion-label slot="start" *ngIf="rakadikaTime">
+          Ώρα άφιξης
         </ion-label> 
         <ion-text *ngIf="rakadikaTime" slot="end">
           {{rakadikaTime.hours}}:{{rakadikaTime.minutes}} 

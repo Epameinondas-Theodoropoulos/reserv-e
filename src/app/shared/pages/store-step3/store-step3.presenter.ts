@@ -265,7 +265,6 @@ export class StoreStep3PagePresenter {
         const url = router.url.replace('store-step3', 'store-step2');
         navCtrl.navigateBack(url, animations);
     }
-    
 
     completeReservation(from: string, reservationForm: FormGroup, router: Router, navCtrl: NavController, reservationId: number, route: ActivatedRoute, storage: StorageService) {
 
