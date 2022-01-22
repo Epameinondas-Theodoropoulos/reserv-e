@@ -64,7 +64,7 @@ export class AppComponent implements OnInit, OnDestroy {
     console.log('userIsAuthneticated ngonint 1')
     this.storage.remove('perioxiData');
     this.storage.remove('filtersData');
-    this.storage.remove('map_perioxi');
+    this.storage.remove('map_current_city');
     this.storage.remove('currentDay');
     this.storage.remove('perioxesList');
     this.storage.remove('redirection');
@@ -159,18 +159,13 @@ export class AppComponent implements OnInit, OnDestroy {
             
           }
         });
-        this.storage.set('perioxesList', this.locationService.perioxes.perioxes); //prosorino
-        this.storage.set('map_perioxi', 'Αττικής'); //prosorino
         /******/
       } else {
+        this.storage.set('map_current_city', {id: 1, name: 'Αθήνα'}); // prosorino
+        this.locationService.updateCity({id: 1, name: 'Αθήνα'}); // prosorino
         this.locationService.getCurrentCoordinates();
       }
-      
-
       this.sharedDataService.fetchSharedData();
-
-      
-
     });
   }
 

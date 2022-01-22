@@ -32,7 +32,7 @@
       
           </ion-item>
       
-          <ng-template
+          <!-- <ng-template
             #headerTemplate
             >
             <div class="header">
@@ -72,7 +72,6 @@
             let-tooltipTemplate="tooltipTemplate"
             let-tooltipAppendToBody="tooltipAppendToBody">
             <div class="cal-cell-top" >
-              <!-- <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{ day.badgeTotal }}</span> -->
                 <div class="custom-cell-item1">
                   <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
                 </div>
@@ -84,11 +83,6 @@
                     </div>
                   </div>
                 </div>
-                <!-- <div>{{day.date === reservationDay?.date}}</div> -->
-      
-              <!-- <span>{{ day.date | date:'MMM':'el'}}</span>
-              <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</span> -->
-              <!-- <span>{{ day.date | calendarDate:'monthViewTitle':'el' | date:'MMM' }}</span> -->
               
             </div>
             <div class="cal-events" *ngIf="day.events.length > 0">
@@ -124,7 +118,16 @@
             [refresh]="refresh" 
             >
             </mwl-calendar-month-view>
-          </ion-item>
+          </ion-item> -->
+
+          <app-calendar
+          [calendarEvents]="calendarEvents"
+          [refresh]="refresh"
+          [availabilityLoading]="availabilityLoading"
+          [reservationDay]="reservationDay"
+          (renderEvent$)="beforeMonthViewRender($event)"
+          (selectedDay$)="selectedDay($event)"
+          > </app-calendar>
         </div>
 
         <ion-item lines="full">
@@ -369,7 +372,7 @@
     
         </ion-item>
     
-        <ng-template
+        <!-- <ng-template
           #headerTemplate
           >
           <div class="header">
@@ -409,11 +412,11 @@
           let-tooltipTemplate="tooltipTemplate"
           let-tooltipAppendToBody="tooltipAppendToBody">
           <div class="cal-cell-top" >
-            <!-- <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{ day.badgeTotal }}</span> -->
               <div class="custom-cell-item1">
                 <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
               </div>
               <div class="custom-cell-item2">
+                
                 <ion-text [ngClass]="day.inMonth ? 'color-day-month' : ''" class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</ion-text>
                 <div class="custom-cell-item3">
                   <div class="ion-text-center">
@@ -422,11 +425,8 @@
                 </div>
               </div>
 
-              <!-- <div>{{day.date === reservationDay?.date}}</div> -->
-    
-            <!-- <span>{{ day.date | date:'MMM':'el'}}</span>
-            <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</span> -->
-            <!-- <span>{{ day.date | calendarDate:'monthViewTitle':'el' | date:'MMM' }}</span> -->
+            <!- - <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</span> - ->
+            <!- - <span>{{ day.date | calendarDate:'monthViewTitle':'el' | date:'MMM' }}</span> - ->
             
           </div>
           <div class="cal-events" *ngIf="day.events.length > 0">
@@ -462,8 +462,16 @@
           [refresh]="refresh" 
           >
           </mwl-calendar-month-view>
-        </ion-item>
-
+        </ion-item> -->
+        
+        <app-calendar
+        [calendarEvents]="calendarEvents"
+        [refresh]="refresh"
+        [availabilityLoading]="availabilityLoading"
+        [reservationDay]="reservationDay"
+        (renderEvent$)="beforeMonthViewRender($event)"
+        (selectedDay$)="selectedDay($event)"
+        ></app-calendar>
       </div>
     
       <ion-item-group class="points" 

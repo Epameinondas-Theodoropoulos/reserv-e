@@ -18,6 +18,7 @@ import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step
 import { FocusHideDirective } from './test.directive';
 import { FilterTimePipe } from '../../pipes/filterTime.pipe';
 import { SharedModule } from '../../shared.module';
+import { CalendarComponent } from '../../components/calendar/calendar.component';
 
 @NgModule({
   imports: [
@@ -29,7 +30,7 @@ import { SharedModule } from '../../shared.module';
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
     SharedModule
   ],
-  declarations: [StoreStep2Page, FocusHideDirective],
+  declarations: [StoreStep2Page, FocusHideDirective, CalendarComponent],
   providers: [StoreStep2Service, StoreStep2Presenter]
 })
 export class StoreStep2PageModule {}

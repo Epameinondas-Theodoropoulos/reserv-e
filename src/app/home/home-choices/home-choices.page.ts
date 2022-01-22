@@ -1,6 +1,7 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, MenuController } from '@ionic/angular';
 import { ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { CitiesData } from 'src/app/shared/models/location.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
@@ -11,7 +12,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 })
 export class HomeChoicesPage implements OnInit {
 
-  perioxi: string = 'Αθήνα';
+  perioxi: CitiesData;
   open: boolean;
   @ViewChild('clubs') clubs;
   @ViewChild('liveStages') liveStages;
@@ -43,16 +44,11 @@ export class HomeChoicesPage implements OnInit {
     this.open = false;
     // this.locationService.getCurrentCoordinates();
     this.locationService.address.subscribe(perioxi => {
-
       if(perioxi) {
         this.perioxi = perioxi;
       }
       
-      this.storage.set('map_perioxi', this.perioxi);
-
-    })
-    
-   
+    });
   }
 
   ionViewWillEnter(): void {
@@ -78,7 +74,7 @@ export class HomeChoicesPage implements OnInit {
   }
 
   navigateHome(storeType: string): void {
-    if(this.perioxi !== ErrorCodesEnum.NO_PLACE_FOUND) {
+    if(this.perioxi) {
       this.storage.set('storeType', StoreTypeIdEnum[storeType]);
       this.navCtrl.navigateForward('/home/tabs/stores-tab');
     } else {

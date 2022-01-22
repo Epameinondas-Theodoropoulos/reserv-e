@@ -148,7 +148,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   // <ion-label>{{test2 | date: 'shortTime'}} </ion-label>
 
   // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
-  // @ViewChild('monthCalendar') monthCalendar: CalendarMonthViewComponent
 
   clubsImages: string[] = [
     '../../../../assets/img/clubs/1.jpg',
@@ -212,7 +211,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   selectedDay(selected: any): void {
-    this.presenter.selectedDay(selected, this.dataContainer, this.rendered);
+    this.presenter.selectedDay(selected);
   }
   
   eventClicked(id: string): void {

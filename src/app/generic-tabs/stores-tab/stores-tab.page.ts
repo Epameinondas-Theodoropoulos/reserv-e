@@ -13,7 +13,7 @@ import { Store } from '../../shared/models/store.model';
 import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { Schedule } from 'src/app/shared/models/schedule.model';
-import { scheduled } from 'rxjs';
+import { scheduled, Subscription } from 'rxjs';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { ListingReq } from 'src/app/shared/models/listingReq.model';
 import { ClassificationEnum, ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
@@ -24,6 +24,8 @@ import { MusicFilters } from "src/app/shared/models/music-filters.model";
 import { RecentReservations } from 'src/app/shared/models/RecentReservations.model';
 import { FiltersData } from 'src/app/shared/models/FiltersData.model';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
+import { LocationService } from 'src/app/shared/services/location.service';
+import { CitiesData } from 'src/app/shared/models/location.model';
 
 
 @Component({
@@ -68,7 +70,7 @@ export class StoresTabPage implements OnInit {
   suggested: Store[]; //Magazia pou exoun plirwsei gia na fainontai panw panw. Analoga me to filtro tha fainontai kai ta analoga
   storeType: StoreTypeIdEnum;
   open: boolean;
-  perioxi: string = '';
+  perioxi: CitiesData = null;
   areas = [];
   subAreas: string[] = [];
   @ViewChild('tabss') tabss : IonTabs;
@@ -82,6 +84,7 @@ export class StoresTabPage implements OnInit {
   recentReservations: RecentReservations[];
   recentReservationsLoading: boolean;
   recentReservationsLoadingSkeleton: boolean;
+  subs: Subscription[] = [];
 
   constructor(
     private modalCtrl: ModalController,
@@ -99,7 +102,8 @@ export class StoresTabPage implements OnInit {
     private storeTabService: StoreTabService,
     private alertCtrl: AlertController,
     private menuCtrl: MenuController,
-    private loadingController: LoadingController
+    private loadingController: LoadingController,
+    private locationService: LocationService
     
   ) {
 
@@ -172,7 +176,7 @@ export class StoresTabPage implements OnInit {
 
 
 
-  ngOnInit() {
+  ngOnInit(): void {
     console.log("StoreTab on int")
     this.days = this.storesService.days;
     this.listingStores = [];
@@ -191,43 +195,31 @@ export class StoresTabPage implements OnInit {
     this.currentDay = itemDay.id;
     this.storage.set('currentDay', this.currentDay);
 
-    this.storeTabService.listingStoresObs.subscribe(listingStores => {
+    this.subs.push(this.storeTabService.listingStoresObs.subscribe(listingStores => {
       this.listingStores = listingStores;
       this.storeLoading = false;
-    });
+    }));
 
-    this.storeTabService.recentReservationsObs.subscribe(recentReservations => {
+    this.subs.push(this.storeTabService.recentReservationsObs.subscribe(recentReservations => {
       this.recentReservations = recentReservations;
       this.recentReservationsLoading = false;
       this.recentReservationsLoadingSkeleton = false;
-    });
+    }));
     
   }
 
-
-  ionViewDidEnter() {
-    console.log('StoreTab DidEnter')
-    
-  }
-
-  ionViewDidLoad() {
-    console.log("StoreTab Did load")
-
-    // Fired only when a view is stored in memory. This event is NOT fired on entering a view that is already cached. It’s a nice place for init related tasks.
-  }
-
-  ionViewWillEnter() {
+  ionViewWillEnter(): void {
     console.log("StoreTab will enter")
     this.menuCtrl.enable(false, 'm1');
 
     this.storeLoading = true;
     this.storage.remove('filtersData');
-    // this.storage.remove('perioxiData');
     
-
-    this.storage.get('map_perioxi').then((perioxi) => {
-      this.perioxi = perioxi;
-    })
+    this.subs.push(this.locationService.address.subscribe(perioxi => {
+      if(perioxi) {
+        this.perioxi = perioxi;
+      }
+    }));
 
     this.storage.get('storeType').then((storeType) => {
       return this.storeType = storeType;
@@ -235,15 +227,15 @@ export class StoresTabPage implements OnInit {
 
       // Isws axizei na ta valw se forkJoin opws to exw kai allou me to combineLatest sto reservations.service.ts
 
-      this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, storeType).subscribe(resp => {
+      this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, storeType, this.perioxi.id).subscribe(resp => {
        
         console.log('fetchListingStores called');
-      });
+      }));
     })
 
     this.recentReservationsLoading = true;
     this.recentReservationsLoadingSkeleton = true;
-    this.storeTabService.fetchRecentReservations(this.storeType).subscribe(resp => {
+    this.subs.push(this.storeTabService.fetchRecentReservations(this.storeType).subscribe(resp => {
       if(resp === undefined) {
         this.recentReservationsLoading = false;
         this.recentReservationsLoadingSkeleton = false;
@@ -258,11 +250,11 @@ export class StoresTabPage implements OnInit {
     //     this.recentReservationsLoadingSkeleton = false;
     //   }
     // }
-    )
+    ));
 
   }
 
-  storeTypeText() {
+  storeTypeText(): string {
     if(this.storeType === StoreTypeIdEnum.clubs) {
       return 'Clubs';
     } else if(this.storeType === StoreTypeIdEnum.liveStages) {
@@ -274,15 +266,14 @@ export class StoresTabPage implements OnInit {
     }
   }
 
-
-  goSearch() {
+  goSearch(): void {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation
     }
     this.navCtrl.navigateForward('/home/tabs/stores-tab/search', animations);
   }
 
-  perioxes(){
+  perioxes(): void {
     this.open = true;
     this.storage.get('perioxesList')
     .then(perioxesList => {
@@ -290,7 +281,7 @@ export class StoresTabPage implements OnInit {
         this.modalCtrl.create({
           component: ModalCitiesPage,
           componentProps: {
-            map_perioxi: this.perioxi,
+            map_current_city: this.perioxi,
             perioxesList: perioxesList
           },
           showBackdrop: true,
@@ -302,17 +293,26 @@ export class StoresTabPage implements OnInit {
             
             if(data.data) {
               if(data.data.perioxiData) {
-                this.perioxi = data.data.perioxiData.perioxi;
+                debugger;
+                this.perioxi = data.data.perioxiData;
                 if(data.data.perioxiData.Areas) {
                   this.areas = data.data.perioxiData.Areas;
                 } else {
                   this.areas = [];
                 }
+
+                this.locationService.updateCity(this.perioxi);
+                
+                this.storeLoading = true;
+                this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id).subscribe(resp => {
+       
+                  console.log('fetchListingStores called change perioxes');
+                }));
                 //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
               }
             } else {
-              this.storage.get('map_perioxi').then(map_perioxi => {
-                this.perioxi = map_perioxi;
+              this.storage.get('map_current_city').then(map_current_city => {
+                this.perioxi = map_current_city;
               })
               this.areas = [];
             }
@@ -348,7 +348,7 @@ export class StoresTabPage implements OnInit {
 
   }
 
-  getListingStores() {
+  getListingStores(): ListingStores[]  {
     if(this.listingStoresFiltered.length > 0) {
       return this.listingStoresFiltered;
     } else {
@@ -370,9 +370,7 @@ export class StoresTabPage implements OnInit {
     // return tabStores.filter(store => store.type === this.storeType);
   }
 
-  getFilteredFlag() {
-
-    // if(this.filterStoresScheduling.length > 0 ) {
+  getFilteredFlag(): boolean {
       if(this.listingStoresFiltered.length > 0) {
       return true;
     }
@@ -380,8 +378,7 @@ export class StoresTabPage implements OnInit {
     return false;
   }
 
-
-  showFiltra(){
+  showFiltra(): void {
     console.log('Filtra')
     this.modalCtrl.create({
       component: FiltersModalPage,
@@ -406,7 +403,7 @@ export class StoresTabPage implements OnInit {
     });
   }
 
-  filterProcessing(filterData) {
+  filterProcessing(filterData): Promise<ListingStores[]> {
     const data: FiltersData = filterData.data;
     this.storeLoading = true;
     if(data && data.numOfFilters > 0) {
@@ -577,12 +574,11 @@ export class StoresTabPage implements OnInit {
       let dat = new Date(Date.now())
       let itemDay = this.days.find(day => day.id === dat.getDay());
       this.currentDay = itemDay.id;
-      return this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType).toPromise();
+      return this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id).toPromise();
     }
   }
 
-  deleteFilter(filter) {
-    
+  deleteFilter(filter): void {
     this.numOfFilters--;
     const index = this.filtersNames.indexOf(filter);
     this.filtersNames.splice(index,1);
@@ -631,7 +627,7 @@ export class StoresTabPage implements OnInit {
     })
   }
 
-  goToStore(reservation: RecentReservations) {
+  goToStore(reservation: RecentReservations): void {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       relativeTo: this.route,
@@ -642,24 +638,24 @@ export class StoresTabPage implements OnInit {
     this.navCtrl.navigateForward(['../store', reservation.companyId], animations); 
   }
 
-  getIcon(attachmentId: number) {
+  getIcon(attachmentId: number): string {
     return this.storesService.getIcon(attachmentId);
   }
 
 
-  doRefresh(event) {
+  doRefresh(event): void {
     console.log("Begin async operation");
     this.refresh = true;
     this.storeLoading = true;
-    this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType).subscribe(resp => {
+    this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id).subscribe(resp => {
       this.storeLoading = false;
       event.target.complete();
       
       console.log('fetchListingStores called');
-    });
+    }));
   }
 
-  back() {
+  back(): void {
     let animations: NavigationOptions = {
       animation: leavingAnimation
     }

@@ -1100,8 +1100,7 @@ export class StoreStep2Presenter {
     }
   }
 
-  selectedDay(selected: {day: MonthViewDay, sourceEvent: any}, dataContainer: ElementRef, rendered: Renderer2): void {
-    console.log(selected.sourceEvent.currentTarget.classList);
+  selectedDay(selected: {day: MonthViewDay, sourceEvent: any}): void {
     this.attendanceTime = null;
     this.selectedEvent = null;
 
@@ -1173,8 +1172,6 @@ export class StoreStep2Presenter {
           this.fetchStorePlanInfo();
         }
       }
-
-    } else {
 
     }
   }

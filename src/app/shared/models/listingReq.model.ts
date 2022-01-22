@@ -5,7 +5,7 @@ export interface ListingReq {
     storeType: StoreTypeIdEnum;
     currentDate: string;
     daysOfWeek: number;
-    cityIds?: number[];
+    cityId?: number;
     areasIds?: number[];
     subAreasIds?: number[];
     hasDeals?: boolean;

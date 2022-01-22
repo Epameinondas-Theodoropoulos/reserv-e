@@ -179,7 +179,6 @@ ion-list {
 
 .angular-calendar {
     --inner-padding-end: 0;
-   
 }
 
 .angular-calendar::part(native) {
@@ -245,8 +244,6 @@ ion-list {
     position: absolute;
 }
 
-
-
 .points {
     display: flex;
     justify-content: space-evenly;
@@ -303,7 +300,6 @@ ion-slides {
     margin-left: 5vw;
 }
 
-
 .step3-button {
     margin: 0;
 }
@@ -347,7 +343,6 @@ ion-accordion-group {
     font-size: 0.8em;
     padding: 3px;
 }
-
 
 .after-midnight {
     color: #383a3e;

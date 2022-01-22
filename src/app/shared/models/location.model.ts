@@ -29,7 +29,8 @@ export interface SubAreas {
   }
   
   export interface CitiesData {
-    perioxi:string
+    id: number;
+    name:string
     Areas?: [
       {
         area: string;

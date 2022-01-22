@@ -25,7 +25,7 @@ export class ModalCitiesPage implements OnInit {
 
   subPerioxesArr: Areas[] = [];
   subMeroiArr: SubAreas[] = [];
-  @Input() map_perioxi: string;
+  @Input() map_current_city: CitiesData;
   @Input() perioxesList = [];
   firstTime: boolean = true;
   radioValue = 'Θεσσαλονίκη';
@@ -110,7 +110,8 @@ export class ModalCitiesPage implements OnInit {
  
         
         this.Cities = mapPerioxes;
-        let index = this.Cities.findIndex(perioxi => perioxi.name === this.map_perioxi);
+        let index = this.Cities.findIndex(perioxi => perioxi.id === this.map_current_city.id);
+        debugger
         if(index > -1) {
           this.Cities[index].open = true;
           this.currentCity =  this.Cities[index];
@@ -119,10 +120,11 @@ export class ModalCitiesPage implements OnInit {
           if(!this.currentCity.areas) {
             this.singleEfarmogi = true;
           }
-
+         
           if(data) {
             const perioxiData: CitiesData = data.perioxiData;
-            if(perioxiData.perioxi === this.currentCity.name) {
+            debugger
+            if(perioxiData.id === this.currentCity.id) {
               if(this.currentCity.areas && perioxiData.Areas) {
                 this.currentCity.areas.map(area => {
     
@@ -360,7 +362,6 @@ export class ModalCitiesPage implements OnInit {
     }
   }
 
-
   closeModalPerioxes() {
     this.storage.get('perioxiData').then(perioxiData => {
       let data = {}
@@ -383,7 +384,7 @@ export class ModalCitiesPage implements OnInit {
     if(this.currentCity.areas) {
       let areasChecked = this.currentCity.areas.filter(subPerioxi => subPerioxi.isChecked === true || subPerioxi.indeterPerioxes === true);
       if(areasChecked.length === this.currentCity.areas.length || areasChecked.length === 0) {
-        perioxiData["perioxi"] = this.currentCity.name;
+        perioxiData["name"] = this.currentCity.name;
       } else { // Athina: Dytika Proastia, Peiraias
         let areasData = [];
         areasChecked.forEach(area => {
@@ -391,14 +392,14 @@ export class ModalCitiesPage implements OnInit {
           if(area.subAreas) {
             let subAreasChecked = area.subAreas.filter(subArea => subArea.isChecked === true);
             if(subAreasChecked.length === area.subAreas.length) {
-              perioxiData["perioxi"] = this.currentCity.name;
+              perioxiData["name"] = this.currentCity.name;
               areasData.push({
                 area: area.name
               })
               perioxiData["Areas"] = areasData;
             } else { // Ilion, Petroupoli
               let subAreasData: string[] = subAreasChecked.map(subArea => subArea.name);
-              perioxiData["perioxi"] = this.currentCity.name;
+              perioxiData["name"] = this.currentCity.name;
               areasData.push({
                 area: area.name,
                 subAreas: subAreasData
@@ -406,7 +407,7 @@ export class ModalCitiesPage implements OnInit {
               perioxiData["Areas"] = areasData;
             }
           } else {//den exei SubAreas opote pairnei mono to name
-            perioxiData["perioxi"] = this.currentCity.name;
+            perioxiData["name"] = this.currentCity.name;
             areasData.push({
               area: area.name
             })
@@ -417,7 +418,8 @@ export class ModalCitiesPage implements OnInit {
 
       }
     } else { //den exei Areas opote pairnei mono to name
-      perioxiData["perioxi"] = this.currentCity.name;
+      perioxiData["name"] = this.currentCity.name;
+      perioxiData["id"] = this.currentCity.id;
     }
 
     if(Object.keys(perioxiData).length === 0) {

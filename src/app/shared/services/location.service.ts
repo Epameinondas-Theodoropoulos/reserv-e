@@ -10,13 +10,16 @@ import { environment } from "src/environments/environment";
 import { StorageService } from "./storage.service";
 import { ErrorCodesEnum } from "../models/enums.model";
 import { Platform } from "@ionic/angular";
+import { CITIES } from "./mock-data.service";
+import { ErrorService } from "./error.service";
+import { CitiesData } from "../models/location.model";
 
 @Injectable({ providedIn: "root" })
 export class LocationService {
 
     latitude: any = 0; //latitude
     longitude: any = 0; //longitude
-    _address = new BehaviorSubject<string>('');
+    _address = new BehaviorSubject<CitiesData>(null);
     _position = new Subject<NativeGeocoderResult>();
     private geolocation: Geolocation = new Geolocation();
     private nativeGeocoder: NativeGeocoder = new NativeGeocoder();
@@ -29,7 +32,8 @@ export class LocationService {
       constructor(
         private appHttpClient: ApplicationHttpClient,
         private storage: StorageService,
-        private platform: Platform
+        private platform: Platform,
+        private errorService: ErrorService
     ) {}
 
     get address() {
@@ -61,7 +65,7 @@ export class LocationService {
 
 
     // get address using coordinates
-    getAddress(lat,long){
+    getAddress(lat,long) {
        return this.nativeGeocoder.reverseGeocode(lat, long, this.nativeGeocoderOptions)
         .then((res: NativeGeocoderResult[]) => {
             
@@ -71,7 +75,7 @@ export class LocationService {
 
             return this.getPerioxi(res[0])
             .subscribe({
-              next: (perioxi: string) => {
+              next: (perioxi: CitiesData) => {
                 
                 this._address.next(perioxi);
               },
@@ -86,155 +90,9 @@ export class LocationService {
         });
     }
 
-    _perioxes = [
-        {
-          id: 1,
-          onoma: 'Αθήνα',
-          subPerioxes: [
-            {
-                id: 1.1,
-              onoma: 'Ανατολική Αττική'
-            },
-            {
-                id: 1.2,
-              onoma: 'Κέντρο'
-            },
-            {
-                id: 1.3,
-              onoma: 'Δυτικά Προάστια',
-              subMeroi: [
-                {
-                    id: 1.31,
-                  onoma: 'Ίλιον'
-                },
-                {
-                    id: 1.32,
-                  onoma: 'Πετρούπολη'
-                },
-                {
-                    id: 1.33,
-                  onoma: 'Αιγάλεω'
-                },
-                {
-                    id: 1.34,
-                  onoma: 'Χαιδάρι'
-                },
-                {
-                    id: 1.35,
-                  onoma: 'Καματερό'
-                },
-                {
-                    id: 1.36,
-                  onoma: 'Άγιοι Ανάργυροι'
-                },
-              ]
-            },
-            {
-                id: 1.4,
-              onoma: 'Νότια Προάστια'
-            },
-            {
-                id: 1.5,
-              onoma: 'Μεσόγεια'
-            },
-            {
-                id: 1.6,
-              onoma: 'Πειραιάς και Περίχωρα'
-            },
-            {
-                id: 1.7,
-              onoma: 'Βόρεια Προάστια',
-              subMeroi: [
-                {
-                    id: 1.71,
-                  onoma: 'Κηφησιά'
-                },
-                {
-                    id: 1.72,
-                  onoma: 'Άνοιξη'
-                },
-                {
-                    id: 1.73,
-                  onoma: 'Χαλάνδρι'
-                },
-              ]
-            },
-            {
-                id: 1.8,
-              onoma: 'Βορειοδυτικά Προάστια'
-            },
-          ]
-        },
-        {
-            id: 2,
-          onoma: 'Θεσσαλονίκη',
-          subPerioxes: [
-            {
-                id: 2.1,
-              onoma: 'Ανατολική Θεσσαλονίκη',
-              subMeroi: [
-                {
-                    id: 2.11,
-                  onoma: 'Ανάληψη'
-                },
-                {
-                    id: 2.12,
-                  onoma: 'Χαριλάου'
-                },
-                {
-                    id: 2.13,
-                  onoma: 'Καλαμαριά'
-                },
-                {
-                    id: 2.14,
-                  onoma: 'Τούμπα'
-                },
-              ]
-            },
-            {
-                id: 2.2,
-              onoma: 'Δυτική Θεσσαλονίκη',
-              subMeroi: [
-                {
-                    id: 2.21,
-                  onoma: 'Διαβατά'
-                },
-                {
-                    id: 2.22,
-                  onoma: 'ΑνάΕύοσμοςληψη'
-                },
-                {
-                    id: 2.23,
-                  onoma: 'Νεάπολη'
-                },
-              ]
-            },
-            {
-                id: 2.3,
-              onoma: 'Κεντρική Θεσσαλονίκη'
-            },
-            {
-                id: 2.4,
-              onoma: 'Περίχωρα Θεσσαλονίκης'
-            },
-            {
-                id: 2.5,
-              onoma: 'Υπόλοιπο Νομού Θεσσαλονίκης'
-            },
-          ]
-        },
-        {
-            id: 3,
-          onoma: 'Πάτρα'
-        }
-    ]
-
-    perioxes = {
-        currentCityId: 1,
-        currentCity: 'Αθήνα',
-        perioxes: this._perioxes
+    updateCity(city: CitiesData) {
+      this._address.next(city);
     }
-
 
 
     getPerioxi(position?: NativeGeocoderResult) {
@@ -259,8 +117,8 @@ export class LocationService {
         };
       }
 
-
-      return this.appHttpClient.post(environment.endpoints.listing.areas, geocoder) //epistrefei me to kinito tis poleis, apla den epistrefei ta swsta dedomena gia Athina
+      return of(CITIES)
+      // return this.appHttpClient.post(environment.endpoints.listing.areas, geocoder) //epistrefei me to kinito tis poleis, apla den epistrefei ta swsta dedomena gia Athina
       .pipe(
         tap((cities: any) => {
           // 
@@ -270,19 +128,22 @@ export class LocationService {
           }
         }),
         map((cities: any) => {
-          console.log(cities)
+          console.log('CITIES: ',cities);
+          console.log('Current City: ',cities.currentCity);
           if(cities) { //to vazeis (false) an theleis na elenxeis ti ginetai an den vriskei perioxi
+            this.storage.set('map_current_city', cities.currentCity);
+            this._address.next(cities.currentCity); // prosorino
             return cities.currentCity;
           } 
-          // return of('athina');
           return throwError(ErrorCodesEnum.NO_PLACE_FOUND);
           // throw ErrorCodesEnum.NO_PLACE_FOUND;
         }),
-        // catchError(err => {
-        //   
-        //   // this._address.next(err); //test an den vrethei perioxi
-        //   return EMPTY;
-        // }),
+        catchError(err => {
+          
+          // this._address.next(err); //test an den vrethei perioxi
+          this.errorService.generalFailedAlert('Οουπς...', 'Δεν μπορούμε να βρούμε σε πιο μέρος βρίσκεστε');
+          return EMPTY;
+        }),
 
       );
     }
