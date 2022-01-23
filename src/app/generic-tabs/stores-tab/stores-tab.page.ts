@@ -293,7 +293,7 @@ export class StoresTabPage implements OnInit {
             
             if(data.data) {
               if(data.data.perioxiData) {
-                debugger;
+
                 this.perioxi = data.data.perioxiData;
                 if(data.data.perioxiData.Areas) {
                   this.areas = data.data.perioxiData.Areas;

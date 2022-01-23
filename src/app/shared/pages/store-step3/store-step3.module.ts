@@ -12,7 +12,7 @@ import { DetailsModalPage } from 'src/app/shared/pages/details/details-modal.pag
 import { ConfirmPhoneModalPage } from 'src/app/shared/pages/confirm-phone-modal/confirm-phone-modal.page';
 import { IonIntlTelInputModule } from 'ion-intl-tel-input';
 import { StoreStep3PagePresenter } from './store-step3.presenter';
-
+import { CountdownModule } from 'ngx-countdown';
 @NgModule({
   imports: [
     CommonModule,
@@ -20,7 +20,8 @@ import { StoreStep3PagePresenter } from './store-step3.presenter';
     IonicModule,
     ReactiveFormsModule,
     StoreStep3PageRoutingModule,
-    IonIntlTelInputModule
+    IonIntlTelInputModule,
+    CountdownModule
   ],
   declarations: [StoreStep3Page],
   providers: [StoreStep3Service, StoreStep3PagePresenter],

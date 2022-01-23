@@ -20,316 +20,435 @@ import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 import { FinalReservationInfo } from '../../models/FinalReservationInfo.model';
 import { ReservationSeats } from '../../models/ReservationsSeats.model';
+import { CountdownComponent, CountdownConfig } from 'ngx-countdown';
+import { Subscription } from 'rxjs';
+import { TempSeats } from '../../models/TempSeats.model';
 
 @Injectable()
 export class StoreStep3PagePresenter {
-    userProfilePhone: string;
-    phoneValidation: boolean;
-    isLoading: boolean = true;
-    storeId: string;
-    preReservationDetails: ReservationDetails;
-    openDetails: boolean;
-    userPoints: number;
-    points: any;
-    details: Details;
-    fromPage: string;
-    storeTypeIdEnum = StoreTypeIdEnum;
-    liveStagesChoicesEnum = LiveStagesChoicesEnum;
-    selectedSeats: SelectedSeatsInfo[];
+  userProfilePhone: string;
+  phoneValidation: boolean;
+  isLoading: boolean = true;
+  storeId: string;
+  preReservationDetails: ReservationDetails;
+  openDetails: boolean;
+  userPoints: number;
+  points: any;
+  details: Details;
+  fromPage: string;
+  storeTypeIdEnum = StoreTypeIdEnum;
+  liveStagesChoicesEnum = LiveStagesChoicesEnum;
 
-    init(menuCtrl: MenuController) {
-        this.phoneValidation = false;
-        this.isLoading = true;
-        this.openDetails= true;
-        this.details = null;
-        this.userPoints = 0;
-        this.points = 0;
-        this.userProfilePhone = null;
-        menuCtrl.enable(false, 'm1'); 
-    }
+  selectedSeats: SelectedSeatsInfo[];
+  reservationForm: FormGroup;
+  reservationId: number;
+  url: string;
+  config: CountdownConfig = { 
+    leftTime: 10, 
+    format: 'mm:ss',
+    demand: true
+  };
 
-    initForm(fb: FormBuilder): FormGroup {
-      let reservationForm = fb.group({
-          fullname: [null, [Validators.required, Validators.minLength(5)]],
-          phone: [null, [Validators.required, IonIntlTelInputValidators.phone] ],
-          couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
-          pointsburned: [null],
-          discount: ['0'],
-          companyId: [null, Validators.required],
-          wishdate: [null, Validators.required],
-          bottles: [null], ///sta rakadika den exoume mpoukalia
-          price: [null, Validators.required],
-          people: [null, Validators.required],
-          comment: [null],
-          dealInfo: [null],
-          liveStagesInfo: [null]
-        });
-        return reservationForm;
-    }
+  subs: Subscription[] = [];
+  enableCountdown: boolean = true;
 
-    initInformationsStep3(storage: StorageService, router: Router, navCtrl: NavController, loadingCtrl: LoadingController, storeStep3Service: StoreStep3Service, reservationForm: FormGroup) {
-        loadingCtrl
-        .create({ keyboardClose: true })
-        .then(loadingel => {
-          
-          loadingel.present();
-          storage.get('preReservationDetails').then(preReservationDetails => {
-     
-            if(!preReservationDetails) {
+  get fullname () {
+    return this.reservationForm.get('fullname');
+  }
+
+  get phone() {
+    return this.reservationForm.get('phone');
+  }
+
+  get couponcode() {
+    return this.reservationForm.get('couponcode');
+  }
+
+  constructor(
+    private router: Router,
+    private navCtrl: NavController,
+    private storage: StorageService,
+    private fb: FormBuilder,
+    private modalCtrl: ModalController,
+    private storeStep3Service: StoreStep3Service,
+    private loadingCtrl: LoadingController,
+    private menuCtrl: MenuController, 
+    private logariasmosService: LogariasmosService,
+    private geolocation: Geolocation,
+    private launchNavigator: LaunchNavigator,
+  ) {}
+
+  init(route: ActivatedRoute) {
+      this.phoneValidation = false;
+      this.isLoading = true;
+      this.openDetails= true;
+      this.details = null;
+      this.userPoints = 0;
+      this.points = 0;
+      this.userProfilePhone = null;
+      this.menuCtrl.enable(false, 'm1'); 
+      this.enableCountdown = true;
+
+      this.subs.push(route.queryParams.subscribe(queryParams => {
+        this.fromPage = queryParams.fromPage;
+      }));
+  
+      this.subs.push(route.paramMap.subscribe({
+        next: (paramMap) => {
+          this.url = this.router.url;
+          if(this.url.includes('reservations-tab')) {
+            if(!paramMap.has('id')) {
               const animations: NavigationOptions = { 
                 animation: leavingAnimation,
-                queryParamsHandling: 'preserve'
               }
-              const url = router.url.replace('store-step3', 'store-step2');
-              navCtrl.navigateBack(url, animations);
-              // this.isLoading = false;
-              loadingCtrl.dismiss();
+              this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
               return;
             }
-      
-            this.preReservationDetails = preReservationDetails;
-      
-            storeStep3Service.getUserPoints()
-            .pipe(
-              switchMap(userPoints => {
-                this.userPoints = userPoints;
-                return storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
-              }),
-              switchMap(points => {
-                if(points) {
-                  this.points = points;
-                }
-                return storeStep3Service.fetchUserProperties();
-              }),
-              switchMap(userProperties => {
-                const fullName = userProperties.fullname.firstname + ' ' + userProperties.fullname.lastname;
-                reservationForm.patchValue({fullname: fullName});
-                this.userProfilePhone = userProperties.phone?.internationalNumber.length === 0 ? null : userProperties.phone?.internationalNumber;
-      
-                if(userProperties.phone?.internationalNumber.length > 0) {
-                  reservationForm.patchValue({phone: userProperties.phone});
-                  this.phoneValidation = true;
-                }
-                
-                return storeStep3Service.getDetails(this.preReservationDetails.id);
-              })
-            ).subscribe(details => {
-              this.details = details;
-              this.isLoading = false;
-              this.openDetails = false;
-              loadingCtrl.dismiss();
-            },
-            error => {
-              this.isLoading = false;
-              this.openDetails = false;
-              loadingCtrl.dismiss();
+          }
+  
+          if (!paramMap.has("storeId")) {
+  
+            if(this.url.includes('profile-tab')) {
               const animations: NavigationOptions = { 
                 animation: leavingAnimation,
                 queryParamsHandling: 'preserve'
               }
-              const url = router.url.replace('store-step3', 'store-step2');
-              navCtrl.navigateBack(url, animations);
-            })
-      
-            reservationForm.patchValue({companyId: this.preReservationDetails.id});
-           
-            reservationForm.patchValue({people: this.preReservationDetails.people});
-      
-            reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
-
-            let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
-            wishdate.setHours( parseInt(this.preReservationDetails.time.hours),  parseInt(this.preReservationDetails.time.minutes));
-            reservationForm.patchValue({wishdate: wishdate}); 
-      
-            if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs) {
-              reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
-              const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
-              reservationForm.patchValue({price: totalPrice.toString()});
-            }
-
-            if(this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages) {
-              this.selectedSeats = this.preReservationDetails.liveStagesInfo.selectedSeats;
-              const seats: ReservationSeats[] = this.preReservationDetails.liveStagesInfo.selectedSeats.map(s => {
-                return  {
-                  id: s.id,
-                  infoId: s.infoId
-                }
-              })
-              
-              const livestages: LiveStagesInfoForm = {
-                studentPass: this.preReservationDetails.liveStagesInfo.studentPass,
-                reservationSeats: seats
+              this.navCtrl.navigateBack("/home/tabs/profile-tab", animations);
+            } else if(this.url.includes('reservations-tab')) {
+              const animations: NavigationOptions = { 
+                animation: leavingAnimation
               }
-              reservationForm.patchValue({liveStagesInfo: livestages});
-              reservationForm.patchValue({quantity: this.preReservationDetails.bottles}); 
-              const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
-              reservationForm.patchValue({price: totalPrice.toString()});
+              this.navCtrl.navigateBack("/home/reservations-tab", animations);
+            } else if (this.url.includes('stores-tab')) {
+              const animations: NavigationOptions = { 
+                animation: leavingAnimation
+              }
+              this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
             }
-            
-            if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
-              const discount: number = parseInt(this.preReservationDetails.time.discount) ;
-              reservationForm.patchValue({discount : discount.toString()})
-              const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
-              reservationForm.patchValue({price: totalPrice.toString()});
-            }
-            
-        });
+  
+            return;
+          }
+          this.storeId = paramMap.get("storeId");
+          if(this.url.includes('reservations-tab')) {
+            this.reservationId = Number(paramMap.get("id"));
+          }
+          
+        }
+      }));
+
+      this.subs.push(this.storeStep3Service.tempSeats.subscribe(resp => {
+        console.log('TempSeats: ', resp);
+      }));
+  }
+
+  initForm(): void {
+    this.reservationForm = this.fb.group({
+        fullname: [null, [Validators.required, Validators.minLength(5)]],
+        phone: [null, [Validators.required, IonIntlTelInputValidators.phone] ],
+        couponcode: [null, Validators.minLength(6)], //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
+        pointsburned: [null],
+        discount: ['0'],
+        companyId: [null, Validators.required],
+        wishdate: [null, Validators.required],
+        bottles: [null],
+        price: [null, Validators.required],
+        people: [null, Validators.required],
+        comment: [null],
+        dealInfo: [null],
+        liveStagesInfo: [null]
       });
+  }
+
+  initInformationsStep3(countdown: CountdownComponent): void {
+    this.loadingCtrl
+      .create({ keyboardClose: true })
+      .then(loadingel => {
+        
+        loadingel.present();
+        this.storage.get('preReservationDetails').then(preReservationDetails => {
+    
+          if(!preReservationDetails) {
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+            }
+            const url = this.router.url.replace('store-step3', 'store-step2');
+            this.navCtrl.navigateBack(url, animations);
+            // this.isLoading = false;
+            this.loadingCtrl.dismiss();
+            return;
+          }
+    
+          this.preReservationDetails = preReservationDetails;
+    
+          this.subs.push(this.storeStep3Service.getUserPoints()
+          .pipe(
+            switchMap(userPoints => {
+              this.userPoints = userPoints;
+              return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
+            }),
+            switchMap(points => {
+              if(points) {
+                this.points = points;
+              }
+              return this.storeStep3Service.fetchUserProperties();
+            }),
+            switchMap(userProperties => {
+              const fullName = userProperties.fullname.firstname + ' ' + userProperties.fullname.lastname;
+              this.reservationForm.patchValue({fullname: fullName});
+              this.userProfilePhone = userProperties.phone?.internationalNumber.length === 0 ? null : userProperties.phone?.internationalNumber;
+    
+              if(userProperties.phone?.internationalNumber.length > 0) {
+                this.reservationForm.patchValue({phone: userProperties.phone});
+                this.phoneValidation = true;
+              }
+              
+              return this.storeStep3Service.getDetails(this.preReservationDetails.id);
+            })
+          ).subscribe(details => {
+            this.details = details;
+            this.isLoading = false;
+            this.openDetails = false;
+            this.loadingCtrl.dismiss();
+            console.log('Form: ', this.reservationForm.value)
+            console.log('Form Validation: ', this.reservationForm.valid)
+          },
+          error => {
+            this.isLoading = false;
+            this.openDetails = false;
+            this.loadingCtrl.dismiss();
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+            }
+            const url = this.router.url.replace('store-step3', 'store-step2');
+            this.navCtrl.navigateBack(url, animations);
+          }));
+    
+          this.reservationForm.patchValue({companyId: this.preReservationDetails.id});
+          
+          this.reservationForm.patchValue({people: this.preReservationDetails.people});
+    
+          this.reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
+
+          let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
+          wishdate.setHours( parseInt(this.preReservationDetails.time.hours),  parseInt(this.preReservationDetails.time.minutes));
+          this.reservationForm.patchValue({wishdate: wishdate}); 
+    
+          if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || (this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages && this.preReservationDetails.liveStagesInfo.selectedSeats.length <= 0)) {
+            this.reservationForm.patchValue({bottles: this.preReservationDetails.bottles}); 
+            const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
+            this.reservationForm.patchValue({price: totalPrice.toString()});
+          }
+
+          if(this.preReservationDetails.liveStagesInfo && this.preReservationDetails.liveStagesInfo.selectedSeats.length > 0) {
+            this.selectedSeats = this.preReservationDetails.liveStagesInfo.selectedSeats;
+            const seats: ReservationSeats[] = this.preReservationDetails.liveStagesInfo.selectedSeats.map(s => {
+              return  {
+                id: s.id,
+                infoId: s.infoId
+              }
+            });
+            
+            const livestages: LiveStagesInfoForm = {
+              studentPass: this.preReservationDetails.liveStagesInfo.studentPass,
+              reservationSeats: seats
+            }
+            this.reservationForm.patchValue({liveStagesInfo: livestages});
+            this.reservationForm.patchValue({bottles: this.preReservationDetails.bottles}); 
+            const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
+            this.reservationForm.patchValue({price: totalPrice.toString()});
+            this.initCountDown(countdown);
+          } else {
+            this.enableCountdown = false;
+          }
+          
+          if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
+            const discount: number = parseInt(this.preReservationDetails.time.discount) ;
+            this.reservationForm.patchValue({discount : discount.toString()})
+            const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
+            this.reservationForm.patchValue({price: totalPrice.toString()});
+          }
+
+      });
+    });
+  }
+
+  toggleDetailsReservation(title: string): void {
+    this.openDetails = !this.openDetails;
+    let text;
+    switch (title){
+      case DetailsTextEnum.CANCELATION_AND_CHANGE:
+        text = this.details.cancelationChangeReservation
+        break;
+      case DetailsTextEnum.RULES_OF_STORE:
+        text = this.details.rulesOfStore
+        break;
     }
 
-    toggleDetailsReservation(title: string, modalCtrl: ModalController ) {
-        this.openDetails = !this.openDetails;
-        let text;
-        switch (title){
-          case DetailsTextEnum.CANCELATION_AND_CHANGE:
-            text = this.details.cancelationChangeReservation
-            break;
-          case DetailsTextEnum.RULES_OF_STORE:
-            text = this.details.rulesOfStore
-            break;
-        }
+    this.modalCtrl.create({
+      component: DetailsModalPage,
+      componentProps: {
+        title: title,
+        text: text,
+        from: 'store-step3'
+      }
+    }).then((modalEl: HTMLIonModalElement) => {
+      modalEl.present();
+    });
+  }
 
-        modalCtrl.create({
-          component: DetailsModalPage,
+  sendSms(): void {
+    if(!this.phone.valid) {
+      return;
+    }
+    
+    this.subs.push(this.logariasmosService.changePhoneSendSms(this.phone.value).subscribe(resp => {
+      if(resp === 'Success') {
+        this.modalCtrl.create({
+          component: ConfirmPhoneModalPage,
           componentProps: {
-            title: title,
-            text: text,
-            from: 'store-step3'
+            phone: this.phone.value
           }
         }).then((modalEl: HTMLIonModalElement) => {
           modalEl.present();
-        });
+
+          modalEl.onWillDismiss().then(resp => {
+            if(resp.data) {
+              this.phoneValidation = true;
+              this.userProfilePhone = this.phone.value.internationalNumber;
+            }
+          })
+        })
       }
-
-    sendSms(phone:  AbstractControl, logariasmosService: LogariasmosService, modalCtrl: ModalController) {
-        if(!phone.valid) {
-          return;
-        }
-        
-        logariasmosService.changePhoneSendSms(phone.value).subscribe(resp => {
-    
-          if(resp === 'Success') {
-            modalCtrl.create({
-              component: ConfirmPhoneModalPage,
-              componentProps: {
-                phone: phone.value
-              }
-            }).then((modalEl: HTMLIonModalElement) => {
-              modalEl.present();
-    
-              modalEl.onWillDismiss().then(resp => {
-                if(resp.data) {
-                  this.phoneValidation = true;
-                  this.userProfilePhone = phone.value.internationalNumber;
-                }
-              })
-            })
-          }
-        });
-    }
-
-    navigateToStore(geolocation: Geolocation, launchNavigator: LaunchNavigator) {
-      geolocation.getCurrentPosition().then((resp) => {
-    
-        // this is the position of the user
-        const latitude = resp.coords.latitude;
-        const longitude = resp.coords.longitude;
-  
-  
-        let options: LaunchNavigatorOptions = {
-          start: [ latitude, longitude],
-          app: launchNavigator.APP.GOOGLE_MAPS
-        }
-        
-        // this is the position of the store
-        launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
-          .then(
-            success => console.log('Launched navigator'),
-            error => console.log('Error launching navigator', error)
-          );
-  
-  
-      }).catch((error) => {
-        console.log('Error getting location', error);
-      });
-  
+    }));
   }
 
-    back(storage: StorageService, router: Router, navCtrl: NavController) {
-        storage.remove('preReservationDetails');
-    
-        const animations: NavigationOptions = { 
-          animation: leavingAnimation,
-          queryParamsHandling: 'preserve'
-        };
-        const url = router.url.replace('store-step3', 'store-step2');
-        navCtrl.navigateBack(url, animations);
+  navigateToStore(): void {
+    this.geolocation.getCurrentPosition().then((resp) => {
+  
+      // this is the position of the user
+      const latitude = resp.coords.latitude;
+      const longitude = resp.coords.longitude;
+
+
+      let options: LaunchNavigatorOptions = {
+        start: [ latitude, longitude],
+        app: this.launchNavigator.APP.GOOGLE_MAPS
+      }
+      
+      // this is the position of the store
+      this.launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+        .then(
+          success => console.log('Launched navigator'),
+          error => console.log('Error launching navigator', error)
+        );
+
+
+    }).catch((error) => {
+      console.log('Error getting location', error);
+    });
+  }
+
+  back(): void {
+    this.storage.remove('preReservationDetails');
+  
+      const animations: NavigationOptions = { 
+        animation: leavingAnimation,
+        queryParamsHandling: 'preserve'
+      };
+      const url = this.router.url.replace('store-step3', 'store-step2');
+
+      if(this.selectedSeats?.length > 0) {
+        const tempSeats: TempSeats = {
+          seats: this.selectedSeats,
+          tempReserved: false
+        }
+        this.storeStep3Service.reserveTempSeats(tempSeats);
+      }
+      this.navCtrl.navigateBack(url, animations);
+  }
+
+  completeReservation(from: string, reservationId: number, route: ActivatedRoute): void {
+
+    if(!this.reservationForm.valid) {
+      return;
     }
 
-    completeReservation(from: string, reservationForm: FormGroup, router: Router, navCtrl: NavController, reservationId: number, route: ActivatedRoute, storage: StorageService) {
+    const formValue = this.reservationForm.value;
+    const reservation: Reservation = {
+      fullname: formValue.fullname,
+      phone: formValue.phone,
+      couponcode: formValue.couponcode,
+      pointsburned: parseInt(formValue.pointsburned),
+      discount: formValue.discount,
+      companyId: parseInt(formValue.companyId),
+      wishDate: formValue.wishdate,
+      bottles: parseInt(formValue.bottles),
+      price: parseInt(formValue.price),
+      people: parseInt(formValue.people),
+      comment: formValue.comment,
+      dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
+      id: reservationId,
+      liveStagesInfo: formValue.liveStagesInfo
+    }
 
-      if(!reservationForm.valid) {
-        return;
+    this.storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
+      const finalReservationInfo: FinalReservationInfo = {
+        wishDate: reservation.wishDate,
+        storeName: preReservationDetails.name,
+        storeType: preReservationDetails.storeType,
+        address: preReservationDetails.address
       }
+      this.storage.set('finalReservationInfo', finalReservationInfo);
+      this.storage.remove('preReservationDetails');
+    });
 
-      const formValue = reservationForm.value;
-      const reservation: Reservation = {
-        fullname: formValue.fullname,
-        phone: formValue.phone,
-        couponcode: formValue.couponcode,
-        pointsburned: parseInt(formValue.pointsburned),
-        discount: formValue.discount,
-        companyId: parseInt(formValue.companyId),
-        wishDate: formValue.wishdate,
-        bottles: parseInt(formValue.quantity),
-        price: parseInt(formValue.price),
-        people: parseInt(formValue.people),
-        comment: formValue.comment,
-        dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
-        id: reservationId,
-        liveStagesInfo: formValue.liveStagesInfo
-      }
+    
+    let animations: NavigationOptions;
 
-      storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
-        const finalReservationInfo: FinalReservationInfo = {
-          wishDate: reservation.wishDate,
-          storeName: preReservationDetails.name,
-          storeType: preReservationDetails.storeType,
-          address: preReservationDetails.address
-        }
-        storage.set('finalReservationInfo', finalReservationInfo);
-        storage.remove('preReservationDetails');
-      });
-
-      
-      let animations: NavigationOptions;
-
-      if(from === 'profile-tab') {
-          animations = {
-            relativeTo: route,
-              animation: enteringAnimation,
-              // deixnei ta params giati apo katw to vazw san string
-              // queryParamsHandling: 'merge',
-              // queryParams: {
-              //   fromPage: null,
-              //   fromTab: null
-              // },
-              state: {
-                reservation
-              }
-            } 
-      } else {
+    if(from === 'profile-tab') {
         animations = {
-            animation: enter_leavingAnimation,
+          relativeTo: route,
+            animation: enteringAnimation,
+            // deixnei ta params giati apo katw to vazw san string
+            // queryParamsHandling: 'merge',
+            // queryParams: {
+            //   fromPage: null,
+            //   fromTab: null
+            // },
             state: {
               reservation
             }
+          } 
+    } else {
+      animations = {
+          animation: enter_leavingAnimation,
+          state: {
+            reservation
           }
-      }
-      
-      const url = router.url.replace('store-step3', 'confirmation');
-      navCtrl.navigateForward(url, animations).then(() => {
-        reservationForm.reset();
-      });
+        }
     }
+    
+    const url = this.router.url.replace('store-step3', 'confirmation');
+    this.navCtrl.navigateForward(url, animations).then(() => {
+      this.reservationForm.reset();
+    });
+  }
+
+  onDestroy() {
+    this.subs.forEach(s => s.unsubscribe());
+  }
+  
+  private initCountDown(countdown: CountdownComponent): void {
+    if(this.selectedSeats?.length > 0) {
+      countdown.begin();
+
+      const tempSeats: TempSeats = {
+        seats: this.selectedSeats,
+        tempReserved: true
+      }
+      this.storeStep3Service.reserveTempSeats(tempSeats);
+    }
+  }
 }

@@ -1,4 +1,5 @@
 import { Availability, DealsAvailability } from "../models/Availability.model"
+import { Details } from "../models/Details.model"
 import { DetailsType } from "../models/DetailsType.model"
 import { DetailTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
@@ -53559,6 +53560,11 @@ export let MaximumPeopleForApp = {
     clubsNum: 20,
     rakadikaNum: 20,
     mpouzoukiaNum: 15
+}
+
+export let DETAILS: Details = {
+    cancelationChangeReservation: "megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....",
+    rulesOfStore: "rulesOfStorerulesOfStorerulesOf....StorerulesOfStorerulesOfStorerulesOfStorerul....esOfStorerulesOfStorerulesOfStorerulesOfStorerulesOfStore"
 }
 
 

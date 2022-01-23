@@ -1,10 +1,10 @@
-<ion-header  mode="md" *ngIf="!isLoading">
+<ion-header  mode="md" >
   <ion-toolbar  color="primary">
-    <ion-buttons  slot="start" mode="md">
-			<ion-back-button defaultHref="/home/tabs/profile-tab" mode="md" (click)="back()"></ion-back-button>
+    <ion-buttons slot="start" mode="md" *ngIf="!isLoading">
+			<ion-back-button mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
     <ion-title *ngIf="!isLoading"> {{preReservationDetails.name}} </ion-title>
-    
+    <countdown *ngIf="enableCountdown" class="countdown" #cd slot="end" [config]="config" (event)="countdownEvent($event)"></countdown>
   </ion-toolbar>
 </ion-header>
 
@@ -64,12 +64,6 @@
           {{ preReservationDetails.time.hours }}:{{ preReservationDetails.time.minutes }}
        </ion-label>
       </ion-item>
-
-      <!-- <ion-item *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.time.discount !== '0' && !preReservationDetails.dealInfo" class="discount">
-        <ion-label>
-          Έκπτωση <span> {{preReservationDetails.time.discount}}% </span> στον τελικό λογαριασμό
-        </ion-label>
-      </ion-item> -->
     </ion-item-group>
 
     <ion-item lines="full" *ngIf="preReservationDetails.dealInfo" class="dealInfo">

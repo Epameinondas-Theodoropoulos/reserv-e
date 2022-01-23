@@ -1,7 +1,7 @@
 import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
-import { EMPTY, forkJoin, Observable, of, throwError } from "rxjs";
+import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { Details } from "src/app/shared/models/Details.model";
@@ -9,14 +9,24 @@ import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { Reservation } from "src/app/shared/models/Reservation.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
 import { environment } from "src/environments/environment";
+import { ReservationSeats } from "../models/ReservationsSeats.model";
+import { TempSeats } from "../models/TempSeats.model";
 import { ErrorService } from "./error.service";
+import { DETAILS } from "./mock-data.service";
 
 @Injectable()
 export class StoreStep3Service {
+    
+    private _tempSeats = new Subject<any>();
 
-    details: Details = {
-        cancelationChangeReservation: "megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....",
-        rulesOfStore: "rulesOfStorerulesOfStorerulesOf....StorerulesOfStorerulesOfStorerulesOfStorerul....esOfStorerulesOfStorerulesOfStorerulesOfStorerulesOfStore"
+    get tempSeats() {
+        return this._tempSeats.pipe(
+            switchMap(tempSeats => this.updateTempSeats(tempSeats)),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην κράτηση των θέσεων');
+                return EMPTY;
+            })
+        );
     }
 
     constructor(
@@ -85,12 +95,20 @@ export class StoreStep3Service {
         )
     }
 
-
     getDetails(companyId: number) { 
-        return of(this.details).pipe(
+        return of(DETAILS).pipe(
             delay(200)
         );
     }
 
+    updateTempSeats(tempSeats: TempSeats) {
+        //pios xristis pairnetai apo to token pou tha pigainei mazi sto backend
+        return of(tempSeats.tempReserved).pipe(
+            delay(200)
+        );
+    }
 
+    reserveTempSeats(tempSeats: TempSeats) {
+        this._tempSeats.next(tempSeats);
+    }
 }

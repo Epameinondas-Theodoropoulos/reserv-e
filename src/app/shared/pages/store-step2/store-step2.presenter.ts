@@ -8,6 +8,7 @@ import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import {
   ActionSheetButton,
   ActionSheetController,
+  AlertController,
   LoadingController,
   MenuController,
   ModalController,
@@ -203,7 +204,8 @@ export class StoreStep2Presenter {
     private storeTabService: StoreTabService,
     private loadingCtrl: LoadingController,
     private router: Router,
-    private actionSheetController: ActionSheetController
+    private actionSheetController: ActionSheetController,
+    private alertCtrl: AlertController
   ) {}
 
   init(route: ActivatedRoute) {
@@ -336,7 +338,6 @@ export class StoreStep2Presenter {
                       // if the user has done a reservation with people and no with the floorplan so the selectedSeats array is empty,
                       // should change the segment to view first the people
                       if(this.selectedSeats.length <= 0) {
-                        debugger;
                         this.selectedSegment = LiveStagesChoicesEnum.PEOPLE;
                       } else {
                         this.planLoading = true;
@@ -380,7 +381,6 @@ export class StoreStep2Presenter {
 
                   // Take the default Floor Plan because the user has not selected any day yet.
                   if(this.store.floorPlan.enabled) {
-                    debugger;
                     this._floorPlan.next(this.store.floorPlan.plan);
                   }
                   
@@ -393,8 +393,7 @@ export class StoreStep2Presenter {
     });
   }
 
-  floorPlanEnabled(dataContainer: ElementRef, rendered: Renderer2) {
-    debugger;
+  floorPlanEnabled(dataContainer: ElementRef, rendered: Renderer2) {    
     // Take the default Floor Plan because the user has not selected any day yet.
       this.subs.push(this._floorPlan.subscribe(floorPlan => {
         this.dataContainer = dataContainer;
@@ -1416,6 +1415,95 @@ export class StoreStep2Presenter {
   }
 
   continueStep3(): void {
+
+    if(this.selectedSeats?.length > 0) {
+      this.alertCtrl.create({
+        keyboardClose: true,
+        backdropDismiss: false,
+        header: 'Ενημέρωση',
+        message: 'Η θέση σου έχει προσωρινά δεσμευτεί.Θα έχεις 3 λέπτα για να ολοκληρώσεις την κράτηση.',
+        buttons: [
+          {
+            text: 'OK',
+            handler: () => {
+              this.continueStep3Details();
+            }
+          },
+          {
+            text: 'Ακύρωση',
+            handler: () => {
+  
+            }
+          }
+        ]
+      }).then((alertElement: HTMLIonAlertElement) => {
+        alertElement.present();
+      });
+    } else {
+      this.continueStep3Details();
+    }
+
+  }
+
+  back(): void {
+    if(this.fromTab === TabsEnum.STORES) {
+        const animations: NavigationOptions = { 
+            animation: leavingAnimation,
+            queryParamsHandling: 'preserve'
+        }
+        this.storage.set('back-to-store', true);
+        this.navCtrl.navigateBack(['/', 'home', 'tabs','stores-tab', 'store', this.store.id], animations);
+    } else if(this.fromTab === TabsEnum.PROFILE) {
+        if(this.fromPage.includes('reviews/review-detail')) {
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+              queryParamsHandling: 'merge',
+              queryParams: {
+                fromPage: null
+              }
+            };
+      
+            const lastIndexOfSlash: number = this.fromPage.lastIndexOf('/');
+            const reviewId: number = Number(this.fromPage.substring(lastIndexOfSlash+1));
+            
+            this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', 'reviews', 'review-detail', reviewId], animations);
+          } else {
+            const animations: NavigationOptions = { 
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+            };
+            this.storage.set('back-to-store', true);
+            this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', this.fromPage, 'store', this.store.id], animations);
+        }
+    } else if(this.fromTab === TabsEnum.RESERVATIONS) {
+        const animations: NavigationOptions = {
+            animation: leavingAnimation,
+            queryParamsHandling: "merge",
+            queryParams: {
+              fromTab: null,
+            },
+        };
+        this.navCtrl.navigateBack(
+            [
+              "/",
+              "home",
+              "tabs",
+              "reservations-tab",
+              "reservation",
+              this.reservationId,
+            ],
+            animations
+        );
+        this.storage.remove("reservationInfo");
+    }
+
+  }
+
+  onDestroy() { 
+    this.subs.forEach(s => s.unsubscribe());
+  }
+
+  private continueStep3Details() {
     let preReservationDetails: ReservationDetails;
 
     if (
@@ -1432,7 +1520,11 @@ export class StoreStep2Presenter {
         bottles: this.bottlesNum,
         time: this.attendanceTime,
         dealInfo: null,
-        liveStagesInfo: null
+        liveStagesInfo: {
+          segment: this.selectedSegment,
+          studentPass: this.studentPass,
+          selectedSeats: []
+        }
       };
     } else if (this.storeType === StoreTypeIdEnum.liveStages) {
       if(this.selectedSegment === LiveStagesChoicesEnum.SEAT) {
@@ -1499,64 +1591,5 @@ export class StoreStep2Presenter {
         const url = this.router.url.replace("store-step2", "store-step3");
         this.navCtrl.navigateForward(url, animations);
       });
-  }
-
-  back(): void {
-    if(this.fromTab === TabsEnum.STORES) {
-        const animations: NavigationOptions = { 
-            animation: leavingAnimation,
-            queryParamsHandling: 'preserve'
-        }
-        this.storage.set('back-to-store', true);
-        this.navCtrl.navigateBack(['/', 'home', 'tabs','stores-tab', 'store', this.store.id], animations);
-    } else if(this.fromTab === TabsEnum.PROFILE) {
-        if(this.fromPage.includes('reviews/review-detail')) {
-            const animations: NavigationOptions = { 
-              animation: leavingAnimation,
-              queryParamsHandling: 'merge',
-              queryParams: {
-                fromPage: null
-              }
-            };
-      
-            const lastIndexOfSlash: number = this.fromPage.lastIndexOf('/');
-            const reviewId: number = Number(this.fromPage.substring(lastIndexOfSlash+1));
-            
-            this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', 'reviews', 'review-detail', reviewId], animations);
-          } else {
-            const animations: NavigationOptions = { 
-              animation: leavingAnimation,
-              queryParamsHandling: 'preserve'
-            };
-            this.storage.set('back-to-store', true);
-            this.navCtrl.navigateBack(['/', 'home', 'tabs','profile-tab', this.fromPage, 'store', this.store.id], animations);
-        }
-    } else if(this.fromTab === TabsEnum.RESERVATIONS) {
-        const animations: NavigationOptions = {
-            animation: leavingAnimation,
-            queryParamsHandling: "merge",
-            queryParams: {
-              fromTab: null,
-            },
-        };
-        this.navCtrl.navigateBack(
-            [
-              "/",
-              "home",
-              "tabs",
-              "reservations-tab",
-              "reservation",
-              this.reservationId,
-            ],
-            animations
-        );
-        this.storage.remove("reservationInfo");
-    }
-
-  }
-
-  onDestroy() {
-    debugger;
-    this.subs.forEach(s => s.unsubscribe());
   }
 }

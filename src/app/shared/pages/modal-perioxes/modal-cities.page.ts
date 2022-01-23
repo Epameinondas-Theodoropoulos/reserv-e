@@ -111,7 +111,7 @@ export class ModalCitiesPage implements OnInit {
         
         this.Cities = mapPerioxes;
         let index = this.Cities.findIndex(perioxi => perioxi.id === this.map_current_city.id);
-        debugger
+
         if(index > -1) {
           this.Cities[index].open = true;
           this.currentCity =  this.Cities[index];
@@ -123,7 +123,7 @@ export class ModalCitiesPage implements OnInit {
          
           if(data) {
             const perioxiData: CitiesData = data.perioxiData;
-            debugger
+
             if(perioxiData.id === this.currentCity.id) {
               if(this.currentCity.areas && perioxiData.Areas) {
                 this.currentCity.areas.map(area => {

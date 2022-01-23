@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
@@ -10,6 +10,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoreStep3Service } from '../../../shared/services/store-step3.service';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos/logariasmos.service';
+import { CountdownComponent, CountdownConfig, CountdownEvent, CountdownStatus } from 'ngx-countdown';
 
 @Component({
   selector: 'app-store-step3',
@@ -18,11 +19,7 @@ import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos
 })
 export class StoreStep3Page implements OnInit, OnDestroy {
 
-  storeId: string;
-  reservationForm: FormGroup
-  fromPage: string;
-  reservationId: number;
-  url: string;
+  @ViewChild('cd', { static: false }) private countdown: CountdownComponent;
 
   get isLoading() {
     return this.presenter.isLoading;
@@ -57,15 +54,15 @@ export class StoreStep3Page implements OnInit, OnDestroy {
   }
 
   get fullname () {
-    return this.reservationForm.get('fullname');
+    return this.presenter.fullname;
   }
 
   get phone() {
-    return this.reservationForm.get('phone');
+    return this.presenter.phone;
   }
 
   get couponcode() {
-    return this.reservationForm.get('couponcode');
+    return this.presenter.couponcode;
   }
 
   get storeTypeIdEnum() {
@@ -80,105 +77,76 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.selectedSeats;
   }
 
+  get reservationForm() {
+    return this.presenter.reservationForm;
+  }
+
+  get url() {
+    return this.presenter.url;
+  }
+
+  get config() {
+    return this.presenter.config;
+  }
+
+  get reservationId() {
+    return this.presenter.reservationId;
+  }
+
+  get enableCountdown() {
+    return this.presenter.enableCountdown;
+  }
+
   constructor(
     private route: ActivatedRoute,
-    private router: Router,
-    private navCtrl: NavController,
-    private storage: StorageService,
-    private fb: FormBuilder,
-    private modalCtrl: ModalController,
-    private storeStep3Service: StoreStep3Service,
-    private loadingCtrl: LoadingController,
-    private menuCtrl: MenuController, 
-    private logariasmosService: LogariasmosService,
-    private presenter: StoreStep3PagePresenter,
-    private geolocation: Geolocation,
-    private launchNavigator: LaunchNavigator,
+    private presenter: StoreStep3PagePresenter
   ) { 
   }
 
   ngOnInit() {
-    
-    this.route.queryParams.subscribe(queryParams => {
-      this.fromPage = queryParams.fromPage;
-    });
 
-    this.route.paramMap.subscribe({
-      next: (paramMap) => {
-        this.url = this.router.url;
-        if(this.url.includes('reservations-tab')) {
-          if(!paramMap.has('id')) {
-            const animations: NavigationOptions = { 
-              animation: leavingAnimation,
-            }
-            this.navCtrl.navigateBack("/home/tabs/reservations-tab", animations);
-            return;
-          }
-        }
-
-        if (!paramMap.has("storeId")) {
-
-          if(this.url.includes('profile-tab')) {
-            const animations: NavigationOptions = { 
-              animation: leavingAnimation,
-              queryParamsHandling: 'preserve'
-            }
-            this.navCtrl.navigateBack("/home/tabs/profile-tab", animations);
-          } else if(this.url.includes('reservations-tab')) {
-            const animations: NavigationOptions = { 
-              animation: leavingAnimation
-            }
-            this.navCtrl.navigateBack("/home/reservations-tab", animations);
-          } else if (this.url.includes('stores-tab')) {
-            const animations: NavigationOptions = { 
-              animation: leavingAnimation
-            }
-            this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
-          }
-
-          return;
-        }
-        this.storeId = paramMap.get("storeId");
-        if(this.url.includes('reservations-tab')) {
-          this.reservationId = Number(paramMap.get("id"));
-        }
-        this.presenter.init(this.menuCtrl);
-      }
-    });
+    this.presenter.init(this.route);
   }
 
   ionViewWillEnter() {
-    this.reservationForm = this.presenter.initForm(this.fb);
-    this.presenter.initInformationsStep3(this.storage, this.router, this.navCtrl, this.loadingCtrl, this.storeStep3Service, this.reservationForm);
+    this.presenter.initForm();
+    this.presenter.initInformationsStep3(this.countdown);
   }
 
   back() {
-    this.presenter.back(this.storage, this.router, this.navCtrl);
+    this.presenter.back();
   }
 
   toggleDetailsReservation(title: string) {
-    this.presenter.toggleDetailsReservation(title, this.modalCtrl);
+    this.presenter.toggleDetailsReservation(title);
   }
 
   sendSms() {
-    this.presenter.sendSms(this.phone, this.logariasmosService, this.modalCtrl);
+    this.presenter.sendSms();
   }
 
   completeReservation() {
     if (this.url.includes('profile-tab')) {
-      this.presenter.completeReservation('profile-tab', this.reservationForm, this.router, this.navCtrl, 0, this.route, this.storage);
+      this.presenter.completeReservation('profile-tab', 0, this.route);
     } else if (this.url.includes('reservations-tab')) {
-      this.presenter.completeReservation('reservations-tab', this.reservationForm, this.router, this.navCtrl, this.reservationId, this.route, this.storage);
+      this.presenter.completeReservation('reservations-tab', this.reservationId, this.route);
     } else if (this.url.includes('stores-tab')) {
-      this.presenter.completeReservation('stores-tab', this.reservationForm, this.router, this.navCtrl, 0, this.route, this.storage);
+      this.presenter.completeReservation('stores-tab', 0, this.route);
     }
   }
 
   navigateToStore() {
-    this.presenter.navigateToStore(this.geolocation, this.launchNavigator);
+    this.presenter.navigateToStore();
   }
 
   ngOnDestroy() {
+    this.presenter.onDestroy();
+;  }
+
+  countdownEvent(event: CountdownEvent) {
+    if(event.status === CountdownStatus.done) {
+      this.back();
+    }
   }
 
 }
