@@ -77,11 +77,14 @@ export class FinalPresenter {
         }
         
         const location =  this.finalReservationInfo.address.address + ', ' +  this.finalReservationInfo.address.city;
-        const wishDate: Date = new Date( this.finalReservationInfo.wishDate);
-        debugger;
-        let newDate = new Date( wishDate.getTime() + (1000 * 60 * 60 * 24));
-        newDate.setHours(0,0,0,0);
-        debugger;
+        let wishDate: Date = new Date( this.finalReservationInfo.wishDate);
+        wishDate.setHours(0,0,0);
+        
+        let newDate = new Date(wishDate.getTime());
+        newDate.setHours(23,59,0);
+        // let newDate = new Date( wishDate.getTime() + (1000 * 60 * 60 * 24));
+        // newDate.setHours(0,0,0,0);
+
         const endDate: Date = newDate;
         // this.calendar.createCalendar(title).then(resp => {
         //   
@@ -111,7 +114,7 @@ export class FinalPresenter {
         else {
             this.addToCalendar();
         }
-        })
+        });
       }
 
       destroy() {

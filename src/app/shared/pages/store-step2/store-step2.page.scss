@@ -286,14 +286,14 @@ ion-slides {
 }
 
 .select-time {
-    --border-width: 2px;
-    --border-color: #aa93c1;
     --ripple-color: rgb(233, 215, 250);
+    --background: #ffffff;
+    color: black;
 }
 
 .btnDisable {
     color: #00000042 !important;
-    --border-color: #aa93c142 !important;
+    --background: #ffffff6c;
 } 
 
 .discount-text {

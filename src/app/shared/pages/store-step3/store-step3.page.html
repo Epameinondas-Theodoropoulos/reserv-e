@@ -113,7 +113,6 @@
         </ion-col>
       </ion-row>
     </ion-grid>
-    
 
     <ion-item class="map-btn map item-border" button (click)="navigateToStore()">
       <div class="map-text">
@@ -127,17 +126,37 @@
     <ion-item >
       <form [formGroup]="reservationForm"> 
 
-        <ion-item lines="full" class="form-item">
+        <ion-item lines="full" class="form-item" *ngIf="preReservationDetails.participationPoints">
           <ion-label slot="start">Διαθέσιμοι Πόντοι: {{userPoints}}</ion-label>
           <ion-label slot="end">Κερδίζεις</ion-label>
         </ion-item>
 
-        <ion-item-group class="points-flex" *ngIf="points">
+        <!-- <ion-item-group class="points-flex" *ngIf="points">
           <ion-radio-group  formControlName="pointsburned">
             <ion-item *ngFor="let point of points" [disabled]="point.value > userPoints ? true : false">
-              <ion-label> {{point.value}} πόντοι </ion-label>
               <ion-radio slot="start" color="tertiary" [value]="point.value.toString()"></ion-radio>
+              <ion-label> {{point.value}} πόντοι </ion-label>
               <ion-label slot="end" class="ion-text-end ion-text-wrap"> {{point.text}} </ion-label>
+            </ion-item>
+          </ion-radio-group>
+        </ion-item-group> -->
+
+        <ion-item-group class="points-flex" *ngIf="points">
+          <ion-radio-group  formControlName="pointsburned">
+            <ion-item >
+              <ion-grid>
+                <ion-row *ngFor="let point of points" >
+                  <ion-col size="2" class="ion-align-self-center">
+                    <ion-radio [disabled]="point.value > userPoints ? true : false" color="tertiary" [value]="point.value.toString()"></ion-radio>
+                  </ion-col>
+                  <ion-col size="4" class="ion-align-self-center">
+                    <ion-label> {{point.value}} πόντοι </ion-label>
+                  </ion-col>
+                  <ion-col size="6" class="ion-align-self-center">
+                    <ion-label class="ion-text-end ion-text-wrap"> {{point.text}} </ion-label>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
             </ion-item>
           </ion-radio-group>
         </ion-item-group>
@@ -164,14 +183,6 @@
           <ion-label position="stacked">Τηλέφωνο</ion-label>
           <ion-input readonly [value]="userProfilePhone"  ></ion-input>
         </ion-item>
-
-        <!-- <div *ngIf="phone.dirty && phone.errors" class="errors">
-          <span *ngIf="phone.errors?.required">Το τηλέφωνο είναι απαραίτητο</span>
-          <span *ngIf="phone.errors?.pattern">Δεν είναι η σωστή μορφή τηλεφώνου</span>
-          <!- - <span *ngIf="phone.errors?.errorLength">Το τηλέφωνο πρέπει να είναι errorLength</span> - ->
-          <!- - <span *ngIf="phone.errors?.minlength?.requiredLength">Το τηλέφωνο πρέπει να είναι 10 νούμερα</span>
-          <span *ngIf="phone.errors?.maxlength?.requiredLength">Το τηλέφωνο πρέπει να είναι 10 νούμερα</span> - ->
-        </div> -->
 
         <div *ngIf="phone.invalid && phone.touched" class="errors">
           <ion-text  *ngIf="phone.errors.required">

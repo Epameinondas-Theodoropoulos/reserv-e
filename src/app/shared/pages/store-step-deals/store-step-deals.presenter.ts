@@ -310,7 +310,8 @@ export class StoreStepDealsPresenter {
           name: dealModal.name,
           address: dealModal.address,
           date: new Date(dealModal.date),
-          storeType: dealModal.storeType
+          storeType: dealModal.storeType,
+          participationPoints: dealModal.participationPoints
         };
 
         this.storeType = dealModal.storeType;
@@ -367,7 +368,8 @@ export class StoreStepDealsPresenter {
 
   plusClick(plusName: string): void {
     if(plusName === CountersEnum.PlusPeople) {
-      if(this.peopleNum < this.dealStoreSchedule.maxPeople) {
+      console.log(this.peopleNum, ' < ', this.dealStoreSchedule.person);
+      if((this.storeType === StoreTypeIdEnum.rakadika && this.peopleNum < this.dealStoreSchedule.maxPeople) || (this.storeType !== StoreTypeIdEnum.rakadika && this.peopleNum < this.dealInfo.maxPeople)) {
         this.peopleNum++;
         if(this.storeType === StoreTypeIdEnum.rakadika) {
           if (
@@ -610,7 +612,8 @@ export class StoreStepDealsPresenter {
           eventName: this.dealInfo.eventName,
           hasEvent: this.dealInfo.hasEvent
         },
-        liveStagesInfo: null
+        liveStagesInfo: null,
+        participationPoints: this.dealModal.participationPoints
       };
     } else if (this.storeType === StoreTypeIdEnum.liveStages) {
       preReservationDetails = {
@@ -632,7 +635,8 @@ export class StoreStepDealsPresenter {
         liveStagesInfo: {
           selectedSeats: [],
           studentPass: false
-        }
+        },
+        participationPoints: this.dealModal.participationPoints
       };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
@@ -651,7 +655,8 @@ export class StoreStepDealsPresenter {
           hasEvent: this.dealInfo.hasEvent,
           dealQuantity: this.dealQuantity
         },
-        liveStagesInfo: null
+        liveStagesInfo: null,
+        participationPoints: this.dealModal.participationPoints
       };
     }
 

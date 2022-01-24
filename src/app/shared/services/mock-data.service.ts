@@ -51572,6 +51572,7 @@ export let StorePageStoreMock: ListingStore[] = [
             enabled: false,
             plan: null
         },
+        participationPoints: true,
         reviewsDetail: [
             {
                 stars: 5,
@@ -51802,6 +51803,7 @@ export let StorePageStoreMock: ListingStore[] = [
             enabled: false,
             plan: null
         },
+        participationPoints: false,
         reviewsDetail: [
             {
                 stars: 5,
@@ -52040,6 +52042,7 @@ export let StorePageStoreMock: ListingStore[] = [
             enabled: false,
             plan: null
         },
+        participationPoints: true,
         reviewsDetail: [
             {
                 stars: 5,
@@ -52269,6 +52272,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             }
         },
+        participationPoints: false,
         reviewsDetail: [
             {
                 stars: 5,
@@ -52452,6 +52456,7 @@ export let StorePageStoreMock: ListingStore[] = [
             enabled: false,
             plan: null
         },
+        participationPoints: true,
         reviewsDetail: [
             {
                 stars: 5,
@@ -53431,6 +53436,69 @@ export let PointsConfiguration = [
         text: 'Κριτική',
         value: 20
     },
+    {
+        companytype: 1,
+        text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
+        value: 4000
+    },
+    {
+        companytype: 1,
+        text: 'Κερδίζετε 2 μπουκάλια',
+        value: 3000
+    },
+    {
+        companytype: 1,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        companytype: 1,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        companytype: 3,
+        text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
+        value: 4000
+    },
+    {
+        companytype: 3,
+        text: 'Κερδίζετε 2 γύρες σφηνάκια',
+        value: 3000
+    },
+    {
+        companytype: 3,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        companytype: 3,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        companytype: 2,
+        text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
+        value: 4000
+    },
+    {
+        companytype: 2,
+        text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
+        value: 3000
+    },
+    {
+        companytype: 2,
+        text: 'Έχετε δώρο μία ποικιλία μεγάλη',
+        value: 2000
+    },
+    {
+        companytype: 2,
+        text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
+        value: 1000
+    },
+];
+
+export let POINTSOFFERS = [
     {
         companytype: 1,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',

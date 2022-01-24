@@ -8,7 +8,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content [scrollEvents]="true">
 
   <ion-segment [(ngModel)]="selectedSegment"  mode="ios" *ngIf="!isLoading && storeType === storeTypeIdEnum.liveStages">
     <ion-segment-button [value]="liveStagesChoicesEnum.SEAT" (click)="checkReservation()">
@@ -130,7 +130,7 @@
           > </app-calendar>
         </div>
 
-        <ion-item lines="full">
+        <ion-item lines="full" id="floorPlan">
           <ion-label>
            Χώρος Καταστήματος
           </ion-label>
@@ -499,7 +499,7 @@
         </ion-item>
       </ion-item-group>
   
-      <ion-item lines="full">
+      <ion-item lines="full" id="arrivalTime">
         <ion-label>
           Ώρα Προσέλευσης
         </ion-label>
@@ -519,7 +519,7 @@
         </ion-item>
         
         <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
-          <div class="time">
+          <div >
             <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'after'" outline color="dark" (click)="attendanceTimeSelection(attendance)">
               <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label>
             </ion-chip>

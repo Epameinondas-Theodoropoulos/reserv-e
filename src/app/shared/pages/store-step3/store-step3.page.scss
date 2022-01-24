@@ -121,6 +121,10 @@ ion-list {
                         font-size: 0.7em;
                     }
                 }
+
+                ion-radio {
+                    margin-right: 10px;
+                }
             }
         }
     }
@@ -169,9 +173,25 @@ ion-list {
 }
 
 .countdown {
-    border: 1.5px solid;
-    border-radius: 15%;
+    animation: countAnimation 1.5s ease-in-out;
+    animation-fill-mode: forwards; //the target will retain the computed values set by the last keyframe encountered during execution
+    animation-iteration-count: 3;
+    animation-direction: alternate;
+    font-weight: bold;
     margin-right: 5vw;
     padding: 2px;
-    box-shadow: 0px 0px 14px 3px rgb(0 0 0 / 75%);
 }
+  
+  @keyframes countAnimation {
+    from {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+  
+    to {
+        border: 1.5px solid;
+        border-radius: 15%;
+        box-shadow: 0px 0px 14px 3px rgb(0 0 0 / 75%);
+    }
+  }

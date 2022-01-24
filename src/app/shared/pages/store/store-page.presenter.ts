@@ -109,12 +109,13 @@ export class StorePagePresenter {
                 if(event.detail.scrollTop >= this.screenInFour && !back) {
         
                   //Set the header style per device
-                    this.devicesStyles(deviceWidth, deviceHeight, header, nameItem, renderer2);
+                  this.devicesStyles(deviceWidth, deviceHeight, header, nameItem, renderer2);
         
                   if(header.el.offsetHeight <= this.originalHeaderHeight) {
                     renderer2.removeStyle(toolbar.el, 'background-image');
                     renderer2.removeClass(toolbar.el, 'toolbar-background');
-                    renderer2.setStyle(toolbar.el, 'background-color', 'rgb(215, 215, 255)');
+                    // renderer2.setStyle(toolbar.el, 'background-color', 'rgb(255, 255, 255)');
+                    renderer2.setAttribute(toolbar.el, 'color', 'primary');
                     this.showTitle = true;
                     if(headerTitle) {
                       renderer2.setStyle(headerTitle.el, 'opacity', '1');
@@ -122,8 +123,8 @@ export class StorePagePresenter {
                   }
                 } else if (event.detail.scrollTop < (this.screenInFour+(this.screenInFour/2))) {
                   this.showTitle = false;
-                  // renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
-                  renderer2.removeStyle(toolbar.el, 'background-color');
+                  // renderer2.removeStyle(toolbar.el, 'background-color');
+                  renderer2.removeAttribute(toolbar.el, 'color');
                   if(this.storeListingDetails.bannerId === 10) {
                     renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
                   } else if(this.storeListingDetails.bannerId === 7) {
@@ -133,8 +134,6 @@ export class StorePagePresenter {
                   }
                   renderer2.addClass(toolbar.el, 'toolbar-background');
                   renderer2.removeStyle(header.el, 'height');
-                  // renderer2.removeStyle(nameItem.el, 'margin-top');
-                  // renderer2.addClass(nameItem.el, 'name-item');
                 }
               }
             });
@@ -164,10 +163,6 @@ export class StorePagePresenter {
         }
       }
     
-      logScrollEnd(event) {
-        //slot="fixed"
-      }
-    
       scrolling(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2) {
         if(this.storeListingDetails.bannerId === 10) {
           renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
@@ -184,8 +179,8 @@ export class StorePagePresenter {
             } else {
               renderer2.setStyle(header.el, 'height', this.originalHeaderHeight+"px");
               this.showTitle = false;
-              // renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.storeDetails.banner+")");
-              renderer2.removeStyle(toolbar.el, 'background-color');
+              // renderer2.removeStyle(toolbar.el, 'background-color');
+              renderer2.removeAttribute(toolbar.el, 'color');
               if(this.storeListingDetails.bannerId === 10) {
                 renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
               } else if(this.storeListingDetails.bannerId === 7) {
@@ -195,8 +190,6 @@ export class StorePagePresenter {
               }
               renderer2.addClass(toolbar.el, 'toolbar-background');
               renderer2.removeStyle(header.el, 'height');
-              // renderer2.removeStyle(nameItem.el, 'margin-top');
-              // renderer2.addClass(nameItem.el, 'name-item');
               this.storage.remove('back-to-store');
             }
           });

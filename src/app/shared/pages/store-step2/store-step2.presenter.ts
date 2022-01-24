@@ -9,6 +9,7 @@ import {
   ActionSheetButton,
   ActionSheetController,
   AlertController,
+  IonContent,
   LoadingController,
   MenuController,
   ModalController,
@@ -192,6 +193,7 @@ export class StoreStep2Presenter {
   rendered: Renderer2;
   isLiveStagesEdit: boolean;
   userId: number;
+  content: IonContent;
 
   constructor(
     private navCtrl: NavController,
@@ -402,7 +404,7 @@ export class StoreStep2Presenter {
       }));
   }
 
-  willEnter() {
+  willEnter(content: IonContent) {
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;
@@ -419,6 +421,7 @@ export class StoreStep2Presenter {
     this.selectedSegment = LiveStagesChoicesEnum.SEAT;
     this.selectedSeats = [];
     this.viewPeriod = null;
+    this.content = content;
 
     this.subs.push(this.storeStep2Service.getUserId().subscribe(userId => {
       this.userId = userId;
@@ -1089,6 +1092,12 @@ export class StoreStep2Presenter {
       this.monthViewDays[reservationDayIndex].cssClass = "selected-day-of-month";
       this.reservationDay.cssClass = "selected-day-of-month"
       this.reservationDay.inMonth = true;
+      
+      if(this.store.floorPlan.enabled && this.selectedSegment === LiveStagesChoicesEnum.SEAT) {
+        this.scrollToFloorPlan();
+      } else {
+        this.ScrollToBottom();
+      }
     } else {
       this.monthViewDays[reservationDayIndex].cssClass = undefined;
       this.reservationDay.cssClass = undefined
@@ -1285,6 +1294,8 @@ export class StoreStep2Presenter {
 
           console.log(this.selectedSeats);
           console.log('Seat reserved');
+          this.ScrollToBottom();
+
         }
       }
       seatsInfoDetails.push(info);
@@ -1368,6 +1379,7 @@ export class StoreStep2Presenter {
                 address: this.store.address,
                 date: new Date(this.selectedEvent.start),
                 storeType: this.store.storeType,
+                participationPoints: this.store.participationPoints
               };
               this.storage.set("dealModal", deal).then((resp) => {
                 const animations: NavigationOptions = {
@@ -1422,6 +1434,7 @@ export class StoreStep2Presenter {
         backdropDismiss: false,
         header: 'Ενημέρωση',
         message: 'Η θέση σου έχει προσωρινά δεσμευτεί.Θα έχεις 3 λέπτα για να ολοκληρώσεις την κράτηση.',
+        cssClass: 'my-alert-class',
         buttons: [
           {
             text: 'OK',
@@ -1502,6 +1515,15 @@ export class StoreStep2Presenter {
   onDestroy() { 
     this.subs.forEach(s => s.unsubscribe());
   }
+  
+  scrollToFloorPlan() {
+    var titleELe = document.getElementById('floorPlan');
+    this.content.scrollToPoint(0, titleELe.offsetTop, 1000);
+  }
+
+  ScrollToBottom() {
+    this.content.scrollToBottom(1500);
+  }
 
   private continueStep3Details() {
     let preReservationDetails: ReservationDetails;
@@ -1524,7 +1546,8 @@ export class StoreStep2Presenter {
           segment: this.selectedSegment,
           studentPass: this.studentPass,
           selectedSeats: []
-        }
+        },
+        participationPoints: this.store.participationPoints
       };
     } else if (this.storeType === StoreTypeIdEnum.liveStages) {
       if(this.selectedSegment === LiveStagesChoicesEnum.SEAT) {
@@ -1543,7 +1566,8 @@ export class StoreStep2Presenter {
             segment: this.selectedSegment,
             studentPass: null,
             selectedSeats: this.selectedSeats
-          }
+          },
+          participationPoints: this.store.participationPoints
         };
       } else if(this.selectedSegment === LiveStagesChoicesEnum.PEOPLE) {
         preReservationDetails = {
@@ -1561,7 +1585,8 @@ export class StoreStep2Presenter {
             segment: this.selectedSegment,
             studentPass: this.studentPass,
             selectedSeats: []
-          }
+          },
+          participationPoints: this.store.participationPoints
         };
       }
       this.selectedSegment = LiveStagesChoicesEnum.SEAT; // if the user click to go back, the floor pln should be open again to rendered
@@ -1576,7 +1601,8 @@ export class StoreStep2Presenter {
         price: this.storeSchedule.price,
         time: this.rakadikaTime,
         dealInfo: null,
-        liveStagesInfo: null
+        liveStagesInfo: null,
+        participationPoints: this.store.participationPoints
       };
     }
 

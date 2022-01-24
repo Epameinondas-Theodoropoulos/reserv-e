@@ -44,7 +44,7 @@ export class StoreStep3PagePresenter {
   reservationId: number;
   url: string;
   config: CountdownConfig = { 
-    leftTime: 10, 
+    leftTime: 180, 
     format: 'mm:ss',
     demand: true
   };
@@ -185,7 +185,7 @@ export class StoreStep3PagePresenter {
           .pipe(
             switchMap(userPoints => {
               this.userPoints = userPoints;
-              return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, true)
+              return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, this.preReservationDetails.participationPoints)
             }),
             switchMap(points => {
               if(points) {

@@ -3,7 +3,6 @@
 }
 
 .toolbar-background {
-    
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -132,7 +131,7 @@ ion-content {
 }
 
 .map {
-    --detail-icon-font-size: 3em;
+    --detail-icon-font-size: 2em;
     .map-text {
         display: flex;
         flex-wrap: wrap;
@@ -141,7 +140,7 @@ ion-content {
         width: 80%;
     }
     .map-icon {
-        font-size: 4em;
+        font-size: 3em;
         margin-inline-end: 12px;
     }
 }

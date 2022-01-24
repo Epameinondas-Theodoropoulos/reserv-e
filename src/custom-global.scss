@@ -158,7 +158,7 @@ ion-content {
     // }
   }
 
-  ion-intl-tel-input {
+ion-intl-tel-input {
     .ion-intl-tel-input-number {
         margin-bottom: 5px !important;
     }
@@ -176,3 +176,26 @@ ion-segment {
     background-color: #694dcf;
     color: white;
 }
+
+ion-footer {
+    ion-button {
+        font-weight: bold;
+    }
+}
+
+.my-alert-class .alert-wrapper {
+    background: #ffffff;
+
+    .alert-head {
+        background: #694dcf94;
+    }
+
+    .alert-title {
+        font-weight: bold;
+        color: black;
+    }
+
+    .alert-message, .alert-button {
+        color: black;
+    }
+  }

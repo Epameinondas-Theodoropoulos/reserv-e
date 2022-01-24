@@ -22,6 +22,7 @@ export class ReservationDetails {
         dealQuantity?: number;
     };
     liveStagesInfo: LiveStagesInfo;
+    participationPoints: boolean;
 }
 
 export interface LiveStagesInfo {

@@ -12,7 +12,7 @@ import { environment } from "src/environments/environment";
 import { ReservationSeats } from "../models/ReservationsSeats.model";
 import { TempSeats } from "../models/TempSeats.model";
 import { ErrorService } from "./error.service";
-import { DETAILS } from "./mock-data.service";
+import { DETAILS, POINTSOFFERS } from "./mock-data.service";
 
 @Injectable()
 export class StoreStep3Service {
@@ -44,14 +44,22 @@ export class StoreStep3Service {
         const options: IRequestOptions = {
             params: params
         }
-        return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options).pipe(
-            catchError(error => {
-                console.log('getPointsOffers: ', error);
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των Πόντων');
-                return EMPTY;
-                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
-            })
-        )
+        if(participationPoints) {
+            let points = POINTSOFFERS.filter(p => p.companytype === storeType);
+            return of(points)
+            // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options)
+            .pipe(
+                catchError(error => {
+                    console.log('getPointsOffers: ', error);
+                    this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των Πόντων');
+                    return EMPTY;
+                    // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
+                })
+            )
+        }
+
+        return of(null);
+
     }
 
     getUserPoints():Observable<any> {

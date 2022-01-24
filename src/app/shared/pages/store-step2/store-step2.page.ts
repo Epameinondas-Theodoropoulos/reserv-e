@@ -15,6 +15,7 @@ import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step
 import { DayTimes } from '../../models/DayTimes.model';
 import { SeatsInfo, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 import { StoreTypeIdEnum } from '../../models/enums.model';
+import { IonContent } from '@ionic/angular';
 
 @Injectable()
 export class MyCalendarUtils extends CalendarUtils {
@@ -41,6 +42,7 @@ export class MyCalendarUtils extends CalendarUtils {
 export class StoreStep2Page implements OnInit, OnDestroy {
 
   @ViewChild('dataContainer') dataContainer: ElementRef;
+  @ViewChild(IonContent, { static: false }) content: IonContent;
 
   get storeDetails() {
     return this.presenter.storeDetails;
@@ -175,7 +177,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   ionViewWillEnter() {
     
     this.presenter.floorPlanEnabled(this.dataContainer, this.rendered);
-    this.presenter.willEnter();
+    this.presenter.willEnter(this.content);
   }
 
   ionViewDidEnter() {
@@ -262,5 +264,4 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   continueDisabled(): boolean {
     return this.presenter.continueDisabled(this.storeType);
   }
-
 }

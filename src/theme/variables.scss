@@ -84,12 +84,12 @@
 
   body[data-theme="dark"] {
 
-    --ion-color-primary: #ececec;
-    --ion-color-primary-rgb: 236, 236, 236; //56, 128, 255;
+    --ion-color-primary: #ffffff; //#ececec;
+    --ion-color-primary-rgb: 255, 255, 255;//236, 236, 236; //56, 128, 255;
     --ion-color-primary-contrast: #0e0e0e;
     --ion-color-primary-contrast-rgb: 14, 14, 14;
     --ion-color-primary-shade: #7a7a7a;
-    --ion-color-primary-tint: #664a94;
+    --ion-color-primary-tint: #a256ff59;
 
     // --ion-color-primary: #428cff;
     // --ion-color-primary-rgb: 66,140,255;
