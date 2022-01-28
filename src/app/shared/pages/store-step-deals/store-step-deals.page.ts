@@ -71,6 +71,10 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.storeTypeIdEnum;
   }
 
+  get slideOptsTimes() {
+    return this.presenter.slideOptsTimes;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private presenter: StoreStepDealsPresenter

@@ -5,7 +5,6 @@ import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { StoreTabService } from "src/app/shared/services/store-tab.service";
 import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
-import { ListingSchedule } from "src/app/shared/models/ListingSchedule.model";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { Days, StoresService } from "src/app/shared/services/stores.service";
 import { DealsAvailability } from "../models/Availability.model";
@@ -52,10 +51,16 @@ export class StoreStepDealsService {
                     }
                     
                     if(storeType === StoreTypeIdEnum.rakadika) {
+                        console.log('Deal Availiability: ', StepDealsAvailabilityRakadika);
+                        if(!StepDealsAvailabilityRakadika.availability) {
+                            StepDealsAvailabilityRakadika.dayTimes = [];
+                        }
                         return of(StepDealsAvailabilityRakadika);
                     } else {
+                        console.log('Deal Availiability: ', StepDealsAvailability);
                         return of(StepDealsAvailability);
                     }
+                    
                     // return this.appHttpClient.post(environment.endpoints.store.availability, request);
                 }),
                 catchError(error => {
@@ -113,7 +118,7 @@ export class StoreStepDealsService {
         async availabilityToast() {
             const toast = await this.toastCtrl.create({
               message: `Μη διαθέσιμη χωρητικότητα`,
-              duration: 1000
+              duration: 3000
             })
             await toast.present();
         }

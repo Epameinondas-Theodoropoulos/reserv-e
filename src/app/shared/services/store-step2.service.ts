@@ -10,8 +10,9 @@ import * as moment from 'moment';
 import { Availability } from "../models/Availability.model";
 import { ErrorService } from "./error.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, SVGTEST } from "./mock-data.service";
+import { BAR_SEATS_INFO_1, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, SVGTEST } from "./mock-data.service";
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model";
+import { BarSeatsInfo } from "../models/BarSeatsInfo.model";
 
 @Injectable()
 export class StoreStep2Service {
@@ -116,51 +117,59 @@ export class StoreStep2Service {
                 } else {
                     let d = new Date().getDate();
 
-                    for(let i = d; i<31; i++) {
+                    for(let i = 1; i<28; i++) {
                         let av: Availability = {
                             availability: false,
                             date: new Date(),
                             dayTimes: [],
                             isOpen: true
                         };
-                        const dayAvailability = this.getUtcOffset(new Date('2022-1-'+i));
+
+                        const dayAvailability = this.getUtcOffset(new Date('2022-2-'+i));
                         av.date = dayAvailability;
-                        av.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
+                        const availability = Math.floor(Math.random() * 21) > 5 ? true : false;
+                        av.availability = availability;
     
-                        av.dayTimes = [
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '5'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '30',
-                                        discount: '10'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '15'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '20'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '30',
-                                        discount: '25'
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '30'
-                                    },
-                                ]
+                        if(!availability) {
+                            av.dayTimes = [];
+                        } else {
+                            av.dayTimes = [
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '00',
+                                    discount: '5'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '30',
+                                    discount: '10'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '00',
+                                    discount: '15'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '00',
+                                    discount: '20'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '30',
+                                    discount: '25'
+                                },
+                                {
+                                    hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                    minutes: '00',
+                                    discount: '30'
+                                },
+                    ]
+                        }
                         mapAvailabilityDays.push(av);
                     } 
+                    console.log(mapAvailabilityDays);
+
                     return mapAvailabilityDays;
                     // throw new Error(ErrorCodesEnum.NO_AVAILABILITY); prosorina off giati den douleuei to apo panw endpoint
                 }
@@ -204,6 +213,12 @@ export class StoreStep2Service {
         }
         let plan = n < 5 ? FLOOR_PLAN_INFO_1 : FLOOR_PLAN_INFO_2;
         return of(FLOOR_PLAN_INFO_2).pipe(
+            delay(1000)
+        );
+    }
+
+    fetchBarSeatsInfo(date: Date, storeId: number): Observable<BarSeatsInfo> {
+        return of(BAR_SEATS_INFO_1).pipe(
             delay(1000)
         );
     }

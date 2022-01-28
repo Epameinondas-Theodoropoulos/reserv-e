@@ -64,3 +64,19 @@ export enum ReservationSegmentEnum {
     VALID = 'valid',
     CANCEL = 'cancel'
 }
+
+// export enum BarPlacesEnum {
+//     INSIDE = 'Εωτερικός χώρος',
+//     OUT = 'Έξωτερικός χώρος',
+//     ROOF = 'Ταράτσα',
+//     YARD = 'Αυλή',
+//     GARDEN = 'Κήπος'
+// }
+
+export enum BarSeatsNameEnum {
+    STAND = 'Στάντ',
+    SOFA = 'Καναπές',
+    TABLE = 'Τραπέζι',
+    BARSEAT = 'Πάσο Bar',
+    ROUNDTABLE = 'Στρογγυλό Τραπέζι'
+}

@@ -1,4 +1,4 @@
-import { Component, Injectable, OnDestroy, OnInit } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { LoadingController, MenuController, NavController, PickerController } from '@ionic/angular';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
@@ -8,7 +8,6 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { MonthViewDay } from 'calendar-utils';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
-
 import {
   endOfWeek,
   addWeeks,
@@ -17,7 +16,6 @@ import { Subject, Subscription } from 'rxjs';
 import {
   CalendarView,
 } from 'angular-calendar';
-import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
 import { PickerOptions } from "@ionic/core";
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { Deals } from 'src/app/shared/models/deals.model';
@@ -82,6 +80,13 @@ export class StoreStepDealsPresenter {
   fromTab: string;
   attendanceTime: DayTimes;
   storeTypeIdEnum = StoreTypeIdEnum;
+
+  slideOptsTimes = {
+    initialSlide: 0,
+    slidesPerView: 3,
+    speed: 400
+  };
+  
 
   constructor(
     private navCtrl: NavController,
@@ -417,7 +422,7 @@ export class StoreStepDealsPresenter {
         // ---- Mporei na ginei kai sto back end auto ---- //
   
         // if the store has available times
-        this.availiableTimes = daytimesNow.length <= 0 ? false : true;
+        this.availiableTimes = availability.availability; //daytimesNow.length <= 0 ? false : true;
 
         this.dealStoreSchedule.dayTimes = daytimesNow;
   
@@ -445,7 +450,7 @@ export class StoreStepDealsPresenter {
       } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.bar) {
         console.log('---Deals Availiability---', availability.availability);
         this.availability = availability.availability;
-        if(!availability) {
+        if(!this.availability) {
           this.storeStepDealsService.availabilityToast();
         }
       }
@@ -453,7 +458,7 @@ export class StoreStepDealsPresenter {
   }
 
   async showPicker(): Promise<void> {
-    if(!this.disablePreviousDate() && !this.disableNextDate()) {
+    if(this.selectedDeal) {
       let options: PickerOptions = {
         buttons: [
           {
@@ -595,7 +600,7 @@ export class StoreStepDealsPresenter {
   continueStep3() {
     let preReservationDetails: ReservationDetails ;
 
-    if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bar) {
+    if(this.storeType === StoreTypeIdEnum.clubs) {
       preReservationDetails = {
         id: this.storeId,
         name: this.dealInfo.storeName,
@@ -613,7 +618,8 @@ export class StoreStepDealsPresenter {
           hasEvent: this.dealInfo.hasEvent
         },
         liveStagesInfo: null,
-        participationPoints: this.dealModal.participationPoints
+        participationPoints: this.dealModal.participationPoints,
+        barSelectedSeats: null
       };
     } else if (this.storeType === StoreTypeIdEnum.liveStages) {
       preReservationDetails = {
@@ -636,7 +642,8 @@ export class StoreStepDealsPresenter {
           selectedSeats: [],
           studentPass: false
         },
-        participationPoints: this.dealModal.participationPoints
+        participationPoints: this.dealModal.participationPoints,
+        barSelectedSeats: null
       };
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
@@ -656,7 +663,29 @@ export class StoreStepDealsPresenter {
           dealQuantity: this.dealQuantity
         },
         liveStagesInfo: null,
-        participationPoints: this.dealModal.participationPoints
+        participationPoints: this.dealModal.participationPoints,
+        barSelectedSeats: null
+      };
+    } else if(this.storeType === StoreTypeIdEnum.bar) {
+      preReservationDetails = {
+        id: this.storeId,
+        name: this.dealInfo.storeName,
+        storeType: this.storeType,
+        address: this.dealInfo.address,
+        reservationDay: this.reservationDay,
+        people: this.peopleNum,
+        price: this.dealInfo.price, //allagi
+        bottles: this.bottlesNum,
+        time: this.attendanceTime,
+        dealInfo: {
+          id: this.dealInfo.id,
+          description: this.dealInfo.description,
+          eventName: this.dealInfo.eventName,
+          hasEvent: this.dealInfo.hasEvent
+        },
+        liveStagesInfo: null,
+        participationPoints: this.dealModal.participationPoints,
+        barSelectedSeats: null
       };
     }
 

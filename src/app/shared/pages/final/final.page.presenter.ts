@@ -29,9 +29,12 @@ export class FinalPresenter {
         this.storage.get('finalReservationInfo').then(finalReservationInfo => {
           this.finalReservationInfo = finalReservationInfo;
           this.loading = false;
-          // this.storage.remove('preReservationDetails');
           this.storage.remove('storeDetails');
-        });
+        }).then(() => {
+          this.storage.remove('finalReservationInfo');
+          this.storage.remove('storeType');
+          this.storage.remove('reservation');
+        })
     
         this.platformSub$ = this.platform.backButton.subscribeWithPriority(1000, () => {
         });

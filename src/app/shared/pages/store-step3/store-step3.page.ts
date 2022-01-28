@@ -97,35 +97,39 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.enableCountdown;
   }
 
+  get barSelectedSeats() {
+    return this.presenter.barSelectedSeats;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private presenter: StoreStep3PagePresenter
   ) { 
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
 
     this.presenter.init(this.route);
   }
 
-  ionViewWillEnter() {
+  ionViewWillEnter(): void {
     this.presenter.initForm();
     this.presenter.initInformationsStep3(this.countdown);
   }
 
-  back() {
+  back(): void {
     this.presenter.back();
   }
 
-  toggleDetailsReservation(title: string) {
+  toggleDetailsReservation(title: string): void {
     this.presenter.toggleDetailsReservation(title);
   }
 
-  sendSms() {
+  sendSms(): void {
     this.presenter.sendSms();
   }
 
-  completeReservation() {
+  completeReservation(): void {
     if (this.url.includes('profile-tab')) {
       this.presenter.completeReservation('profile-tab', 0, this.route);
     } else if (this.url.includes('reservations-tab')) {
@@ -135,18 +139,16 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     }
   }
 
-  navigateToStore() {
+  navigateToStore(): void {
     this.presenter.navigateToStore();
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.presenter.onDestroy();
-;  }
+  }
 
-  countdownEvent(event: CountdownEvent) {
-    if(event.status === CountdownStatus.done) {
-      this.back();
-    }
+  countdownEvent(event: CountdownEvent): void {
+    this.presenter.countdownEvent(event);
   }
 
 }

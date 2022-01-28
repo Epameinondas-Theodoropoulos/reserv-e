@@ -1,7 +1,8 @@
 import { Availability, DealsAvailability } from "../models/Availability.model"
+import { BarSeatsInfo } from "../models/BarSeatsInfo.model"
 import { Details } from "../models/Details.model"
 import { DetailsType } from "../models/DetailsType.model"
-import { DetailTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
+import { BarSeatsNameEnum, DetailTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
 import { ListingStore } from "../models/ListingStore.model"
 import { ListingStores } from "../models/listingStores.model"
@@ -51263,7 +51264,8 @@ export let ValidReservations: Reservation = {
                 infoId: 'g1_info_2'
             }
         ]
-    }
+    },
+    barSelectedSeats: null
 }
 
 export let CancelledReservations: Reservation = {
@@ -51288,7 +51290,8 @@ export let CancelledReservations: Reservation = {
                 infoId: 'g1_info_1'
             },
         ]
-    }
+    },
+    barSelectedSeats: null
 }
 
 export let storesTabStores: ListingStores[] = [
@@ -51350,10 +51353,24 @@ export let storesTabStores: ListingStores[] = [
     },
     {
         id: 5,
-        name: 'Αλχημιστης',
+        name: 'Αλχημιστής',
         city: 'Πετρούπολη',
         stars: 5,
         starsCount: 453,
+        hasParties: false,
+        hasDeals: false,
+        attachmentId: 7,
+        minimumReservationPrice: 64,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.bar,
+        isOpen: true
+    },,
+    {
+        id: 6,
+        name: 'Αλχημιστής 2',
+        city: 'Πετρούπολη 2',
+        stars: 5,
+        starsCount: 43,
         hasParties: false,
         hasDeals: false,
         attachmentId: 7,
@@ -51556,6 +51573,59 @@ export let FLOOR_PLAN_INFO_2: FloorPlanInfo = {
     ]
 }
 
+export let BAR_SEATS_INFO_1: BarSeatsInfo = {
+    reservedSeatsInfo: [
+        {
+            infoId: 'b1',
+            isAvailable: true
+        },
+        {
+            infoId: 'b2',
+            isAvailable: true
+        },
+        {
+            infoId: 'b3',
+            isAvailable: false //gemisan oles oi theseis apo auto kai den exei alles
+        },
+        {
+            infoId: 'b4',
+            isAvailable: false
+        },
+        {
+            infoId: 'b5',
+            isAvailable: true
+        },
+        {
+            infoId: 'b6',
+            isAvailable: false
+        },
+        {
+            infoId: 'b7',
+            isAvailable: true
+        },
+        {
+            infoId: 'b8',
+            isAvailable: false
+        },
+        {
+            infoId: 'b9',
+            isAvailable: true
+        },
+        {
+            infoId: 'b10',
+            isAvailable: true
+        },
+        {
+            infoId: 'b11',
+            isAvailable: true
+        },
+        {
+            infoId: 'b12',
+            isAvailable: false
+        },
+    ]
+}
+
 export let StorePageStoreMock: ListingStore[] = [
     {
         id: 1,
@@ -51569,6 +51639,7 @@ export let StorePageStoreMock: ListingStore[] = [
         storeOpen: true,
         maxPeople: 20,
         floorPlan: {
+            maxSeats: 0,
             enabled: false,
             plan: null
         },
@@ -51800,6 +51871,7 @@ export let StorePageStoreMock: ListingStore[] = [
         storeOpen: false,
         maxPeople: 21,
         floorPlan: {
+            maxSeats: 0,
             enabled: false,
             plan: null
         },
@@ -52039,6 +52111,7 @@ export let StorePageStoreMock: ListingStore[] = [
         storeOpen: true,
         maxPeople: 15,
         floorPlan: {
+            maxSeats: 0,
             enabled: false,
             plan: null
         },
@@ -52321,7 +52394,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         id: 1,
                         maxPeople: 6,
                         price: 400,
-                        description: 'Me 2 mpoukalia dvwro mia kanata',
+                        description: 'Με 3 μπουκάλια δώρο μία κανάτα',
                         quantity: 3
                     },
                 ],
@@ -52381,14 +52454,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         id: 1,
                         maxPeople: 12,
                         price: 500,
-                        description: 'Me 2 mpoukalia dvwro mia kanata',
+                        description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
                         quantity: 4
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
-                        description: 'Me 2 mpoukalia kai mia mpasketa garyfalla',
+                        description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
                         quantity: 2
                     }
                 ],
@@ -52451,10 +52524,362 @@ export let StorePageStoreMock: ListingStore[] = [
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
-        maxPeople: 22,
+        maxPeople: 20,
         floorPlan: {
+            maxSeats: 0,
             enabled: false,
             plan: null
+        },
+        barSeats: {
+            maxSeats: 4,
+            places: [
+                {
+                    id: 1,
+                    name: 'Εσωτερικός χώρος',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b4',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.SOFA
+                        },
+                        {
+                            infoId: 'b5',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.BARSEAT
+                        },
+                        {
+                            infoId: 'b6',
+                            people: '8 άτομα',
+                            minPeople: 8,
+                            maxPeople: 8,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: 'Έξωτερικός χώρος',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b1',
+                            people: '6 άτομα',
+                            minPeople: 6,
+                            maxPeople: 6,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.SOFA
+                        },
+                        {
+                            infoId: 'b2',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 80,
+                            seatName: BarSeatsNameEnum.TABLE
+                        },
+                        {
+                            infoId: 'b3',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: 'Ταράτσα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b7',
+                            people: '3 άτομα',
+                            minPeople: 8,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.STAND
+                        },
+                        {
+                            infoId: 'b8',
+                            people: '2-3 άτομα',
+                            minPeople: 5,
+                            maxPeople: 5,
+                            minPrice: 30,
+                            seatName: BarSeatsNameEnum.BARSEAT
+                        },
+                        {
+                            infoId: 'b9',
+                            people: '4 άτομα',
+                            minPeople: 4,
+                            maxPeople: 4,
+                            minPrice: 40,
+                            seatName: BarSeatsNameEnum.SOFA
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    name: 'Αλχημιστής Αυλή',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b10',
+                            people: '8 άτομα',
+                            minPeople: 8,
+                            maxPeople: 8,
+                            minPrice: 80,
+                            seatName: BarSeatsNameEnum.TABLE
+                        },
+                        {
+                            infoId: 'b11',
+                            people: '5 άτομα',
+                            minPeople: 5,
+                            maxPeople: 5,
+                            minPrice: 50,
+                            seatName: BarSeatsNameEnum.STAND
+                        },
+                        {
+                            infoId: 'b12',
+                            people: '4 άτομα',
+                            minPeople: 4,
+                            maxPeople: 4,
+                            minPrice: 40,
+                            seatName: BarSeatsNameEnum.STAND
+                        }
+                    ]
+                },
+            ]
+        },
+        participationPoints: true,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            }
+        ],
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123'
+        },
+        lastReservations: [
+            {
+                bottles: 3,
+                persons: 10,
+                offerDescription: null
+                
+            },
+            {
+                bottles: 5,
+                persons: 12,
+                offerDescription: null
+            },
+            {
+                bottles: 4,
+                persons: 11,
+                offerDescription: 'ΔΩΡΟ 2 μπασκέτες υποβρήχεια'
+            },
+
+        ],
+        weeklySchedule: [
+            {
+                day: 4,
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                        quantity: 1
+
+                    },
+                ],
+                eventName: 'Τα σπάμε όλα',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: 5,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+                        quantity: 10
+
+                    }
+                ],
+                eventName: 'Jazz βραδιά',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            }
+        ]
+    },      
+    {
+        id: 6,
+        storeType: StoreTypeIdEnum.bar,
+        name: 'Αλχημιστής 2',  
+        attachmentId: 7,
+        bannerId: 7, 
+        isFavourite: true,
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 22,
+        floorPlan: {
+            maxSeats: 4,
+            enabled: true,
+            plan: SVGTEST,
+            seats: {
+                seatsNumber: 44,
+                seatsInfo: [
+                    {
+                        id: 'g1',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g2',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g3',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g4',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    }
+                ]
+            }
         },
         participationPoints: true,
         reviewsDetail: [
@@ -52614,163 +53039,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             }
         ]
-    },       
-    // {
-    //     id: 5,
-    //     storeType: StoreTypeIdEnum.bar,
-    //     name: 'Mylos 3',  
-    //     attachmentId: 7,
-    //     bannerId: 7, 
-    //     isFavourite: true,
-    //     stars: 4.5,
-    //     starsCount: 2345,
-    //     reviewsDetail: [
-    //         {
-    //             stars: 5,
-    //             type: DetailTypeEnum.entairainment
-    //         },
-    //         {
-    //             stars: 3.8,
-    //             type: DetailTypeEnum.service
-    //         },
-    //         {
-    //             stars: 4.7,
-    //             type: DetailTypeEnum.place
-    //         }
-    //     ],
-    //     address: {
-    //         address: 'Κώστα Βάρναλη 67',
-    //         city: 'Πετρούπολη',
-    //         postalCode: '13123'
-    //     },
-    //     lastReservations: [
-    //         {
-    //             bottles: 3,
-    //             persons: 10,
-    //             offerDescription: null
-                
-    //         },
-    //         {
-    //             bottles: 5,
-    //             persons: 12,
-    //             offerDescription: null
-    //         },
-    //         {
-    //             bottles: 4,
-    //             persons: 11,
-    //             offerDescription: 'ΔΩΡΟ 2 μπασκέτες υποβρήχεια'
-    //         },
-
-    //     ],
-    //     weeklySchedule: [
-    //         {
-    //             day: 2,
-    //             isOpen: true,
-    //             hasEvent: true,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 12,
-    //                     price: 240,
-    //                     description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-    //                     quantity: 3
-
-    //                 },
-    //             ],
-    //             eventName: 'Τα σπάμε όλα',
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Mainstream Ελληνικα'
-    //                 },
-    //                 {
-    //                     id: 2,
-    //                     name: 'Λαικα'
-    //                 },
-    //                 {
-    //                     id: 3,
-    //                     name: 'Τσιφτετέλια'
-    //                 }
-    //             ] ,
-    //             person: 6,
-    //             price: 81.1,
-    //             dayTimes: []
-    //         },
-    //         {
-    //             day: 5,
-    //             isOpen: true,
-    //             hasEvent: true,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 12,
-    //                     price: 240,
-    //                     description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-    //                     quantity: 5
-
-    //                 },
-    //                 {
-    //                     id: 2,
-    //                     maxPeople: 12,
-    //                     price: 320,
-    //                     description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-    //                     quantity: 4
-
-    //                 }
-    //             ],
-    //             eventName: 'Τα σπάμε όλα',
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Mainstream Ελληνικα'
-    //                 },
-    //                 {
-    //                     id: 2,
-    //                     name: 'Λαικα'
-    //                 },
-    //                 {
-    //                     id: 3,
-    //                     name: 'Τσιφτετέλια'
-    //                 }
-    //             ] ,
-    //             person: 6,
-    //             price: 82.1,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00',
-    //                     discount: '0'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30',
-    //                     discount: '0'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00',
-    //                     discount: '0'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30',
-    //                     discount: '0'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '30',
-    //                     discount: '0'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '00',
-    //                     discount: '0'
-    //                 },
-                
-    //             ]
-    //         }
-    //     ]
-    // }, 
+    }
 ]
 
 export let mockRecentReservations: RecentReservations[] = [
@@ -52810,7 +53079,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Mylos-1',
         storeType: 1,
-        wishDate: new Date(2022, 0, 28, 1, 30),
+        wishDate: new Date(2022, 1, 18, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -52837,7 +53106,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Mylos-2',
         storeType: 1,
-        wishDate: new Date(2022, 0, 28, 1, 30),
+        wishDate: new Date(2022, 1, 15, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -52853,7 +53122,7 @@ export let ReservationsValidMock: Reservations[] = [
             postalCode: '157 71'
         },
         comment: '',
-        companyId: 5,
+        companyId: 3,
         couponcode: '',
         discount: '10',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -52864,7 +53133,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: 2,
-        wishDate: new Date(2022, 0, 16, 21, 30),
+        wishDate: new Date(2022, 0, 30, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -52891,7 +53160,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Voodoo Live Stage',
         storeType: 3,
-        wishDate: new Date(2022, 0, 28, 1, 30),
+        wishDate: new Date(2022, 1, 15, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -52930,9 +53199,36 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bar 1',
         storeType: 4,
-        wishDate: new Date(2022, 0, 28, 0, 30),
+        wishDate: new Date(2022, 1, 18, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
+        pointswon: 250,
+        reservationSeatsInfo: null
+    },
+    {
+        id: 6,
+        dealId: 0,
+        cancelled: false,
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71'
+        },
+        comment: '',
+        companyId: 3,
+        couponcode: '',
+        discount: '0',
+        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        people: 8,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 0,
+        bottles: 0,
+        storeName: 'Ηλύσια Πεδία',
+        storeType: 2,
+        wishDate: new Date(2022, 0, 30, 21, 30),
+        companyAttachmentId: 9,
+        companyBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null
     },
@@ -53145,7 +53441,6 @@ export let UserReviews: {data: ReviewResp[]} = {
     ]
 }
 
-
 export let UserReviewReservationArray: ReviewReservationResp[] = [
     {
         review: {
@@ -53324,7 +53619,6 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
         }
     },
 ]
-
 
 // export let AvailabilityRakadikaStep2: Availability[] = [
 //     {
@@ -53520,6 +53814,26 @@ export let POINTSOFFERS = [
         value: 1000
     },
     {
+        companytype: 2,
+        text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
+        value: 4000
+    },
+    {
+        companytype: 2,
+        text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
+        value: 3000
+    },
+    {
+        companytype: 2,
+        text: 'Έχετε δώρο μία ποικιλία μεγάλη',
+        value: 2000
+    },
+    {
+        companytype: 2,
+        text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
+        value: 1000
+    },
+    {
         companytype: 3,
         text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
         value: 4000
@@ -53540,22 +53854,22 @@ export let POINTSOFFERS = [
         value: 1000
     },
     {
-        companytype: 2,
-        text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
+        companytype: 4,
+        text: 'Κερδίζετε 30% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        companytype: 2,
-        text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
+        companytype: 4,
+        text: 'Κερδίζετε από 1 coctail ολη η παρέα',
         value: 3000
     },
     {
-        companytype: 2,
-        text: 'Έχετε δώρο μία ποικιλία μεγάλη',
+        companytype: 4,
+        text: 'Κερδίζετε από 1 ποτό όλη η παρέα',
         value: 2000
     },
     {
-        companytype: 2,
+        companytype: 4,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
@@ -53587,7 +53901,7 @@ export let StepDealsAvailability: DealsAvailability = {
 }
 
 export let StepDealsAvailabilityRakadika: DealsAvailability = {
-    availability: (Math.floor(Math.random() * 6) + 18) > 9 ? true : false,
+    availability: (Math.floor(Math.random() * 6)) < 4 ? true : false,
     dayTimes: [
         {
             hours: (Math.floor(Math.random() * 6) + 18).toString(),
@@ -53622,8 +53936,8 @@ export let StepDealsAvailabilityRakadika: DealsAvailability = {
     ]
 }
 
-    //prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp), 
-    // tatugxrona an mpei auto eneropoioume kai tin leitourgia tou an perasei ton arithmo atomwn pou exoume orisei tha tou zitaei mia propliromi gia to magazi. 
+//prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp), 
+// tatugxrona an mpei auto eneropoioume kai tin leitourgia tou an perasei ton arithmo atomwn pou exoume orisei tha tou zitaei mia propliromi gia to magazi. 
 export let MaximumPeopleForApp = {
     clubsNum: 20,
     rakadikaNum: 20,
@@ -53634,7 +53948,6 @@ export let DETAILS: Details = {
     cancelationChangeReservation: "megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....",
     rulesOfStore: "rulesOfStorerulesOfStorerulesOf....StorerulesOfStorerulesOfStorerulesOfStorerul....esOfStorerulesOfStorerulesOfStorerulesOfStorerulesOfStore"
 }
-
 
 export let CITIES = {
     currentCity: {
@@ -53660,7 +53973,6 @@ export let CITIES = {
         }
     ]
 }
-
 
 let _perioxes = [
     {

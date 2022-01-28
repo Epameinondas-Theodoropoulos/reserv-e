@@ -13,7 +13,7 @@ import { GetMonthViewArgs, MonthView } from 'calendar-utils';
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step2.presenter';
 import { DayTimes } from '../../models/DayTimes.model';
-import { SeatsInfo, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
+import { BarSeatsInfoDetails, Places, SeatsInfo, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 import { StoreTypeIdEnum } from '../../models/enums.model';
 import { IonContent } from '@ionic/angular';
 
@@ -41,8 +41,14 @@ export class MyCalendarUtils extends CalendarUtils {
 })
 export class StoreStep2Page implements OnInit, OnDestroy {
 
-  @ViewChild('dataContainer') dataContainer: ElementRef;
+  @ViewChild('floorPlanContainer') floorPlanContainer: ElementRef;
   @ViewChild(IonContent, { static: false }) content: IonContent;
+
+  slideOpts = {
+    initialSlide: 0,
+    slidesPerView: 3,
+    speed: 400
+  };
 
   get storeDetails() {
     return this.presenter.storeDetails;
@@ -144,10 +150,21 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.liveStagesChoicesEnum;
   }
 
-  test = new Date(2022, 0, 13, 22, 0)
-  test2 = new Date(2022, 0, 14, 0, 30)
-  // <ion-label>{{test | date: 'shortTime'}} </ion-label>
-  // <ion-label>{{test2 | date: 'shortTime'}} </ion-label>
+  get barPlacesEnumArr() {
+    return this.presenter.barPlacesEnumArr;
+  }
+
+  get barCurrentSelectedSeat() {
+    return this.presenter.barCurrentSelectedSeat;
+  }
+
+  get barSelectedSeatsInfoIds() {
+    return Array.from(this.presenter.barSelectedSeats, ({infoId}) => infoId);
+  }
+
+  // get canSelectBarSeat() {
+  //   return this.presenter.canSelectBarSeat;
+  // }
 
   // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
 
@@ -176,7 +193,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   ionViewWillEnter() {
     
-    this.presenter.floorPlanEnabled(this.dataContainer, this.rendered);
+    this.presenter.initRender(this.floorPlanContainer, this.rendered);
     this.presenter.willEnter(this.content);
   }
 
@@ -242,7 +259,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   checkReservation() {
-    this.presenter.checkReservation(this.dataContainer, this.rendered);
+    this.presenter.checkReservation(this.floorPlanContainer, this.rendered);
   }
 
   enableEvents(id: string) {
@@ -264,4 +281,18 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   continueDisabled(): boolean {
     return this.presenter.continueDisabled(this.storeType);
   }
+
+  selecteBarSeat(barSeatInfoDetails: BarSeatsInfoDetails) {
+    this.presenter.selecteBarSeat(barSeatInfoDetails);
+  }
+
+  checkSelecteBarClass(barSeatInfoDetails: BarSeatsInfoDetails): string {
+    if((this.barSelectedSeatsInfoIds.find(info => info === barSeatInfoDetails.infoId)) && this.reservationDay?.inMonth) {
+      return 'selected-row';
+    } else {
+      return '';
+    }
+  }
+
+
 }

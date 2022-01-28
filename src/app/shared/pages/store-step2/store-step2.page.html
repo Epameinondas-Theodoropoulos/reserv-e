@@ -10,11 +10,11 @@
 
 <ion-content [scrollEvents]="true">
 
-  <ion-segment [(ngModel)]="selectedSegment"  mode="ios" *ngIf="!isLoading && storeType === storeTypeIdEnum.liveStages">
-    <ion-segment-button [value]="liveStagesChoicesEnum.SEAT" (click)="checkReservation()">
+  <ion-segment [(ngModel)]="selectedSegment"  mode="ios" *ngIf="!isLoading && (storeType === storeTypeIdEnum.liveStages || (storeType === storeTypeIdEnum.bar && store.floorPlan.enabled))">
+    <ion-segment-button [value]="liveStagesChoicesEnum.SEAT" (click)="checkReservation()" *ngIf="storeType === storeTypeIdEnum.liveStages">
       <ion-label>Reserve with Seat</ion-label>
     </ion-segment-button>
-    <ion-segment-button [value]="liveStagesChoicesEnum.PEOPLE" (click)="checkReservation()">
+    <ion-segment-button [value]="liveStagesChoicesEnum.PEOPLE" (click)="checkReservation()" *ngIf="storeType === storeTypeIdEnum.liveStages">
       <ion-label>Reserve with People</ion-label>
     </ion-segment-button>
   </ion-segment>
@@ -31,94 +31,6 @@
             </div>
       
           </ion-item>
-      
-          <!-- <ng-template
-            #headerTemplate
-            >
-            <div class="header">
-              <div class="header-day">
-                Κυρ
-              </div>
-              <div class="header-day">
-                Δευ
-              </div>
-              <div class="header-day">
-                Τρι
-              </div>
-              <div class="header-day">
-                Τετ
-              </div>
-              <div class="header-day">
-                Πεμ
-              </div>
-              <div class="header-day">
-                Παρ
-              </div>
-              <div class="header-day">
-                Σαβ
-              </div>
-            </div>
-          </ng-template>
-      
-          <ng-template
-            #mydefaultTemplate
-            let-day="day"
-            let-openDay="openDay"
-            let-locale="locale"
-            let-tooltipPlacement="tooltipPlacement"
-            let-highlightDay="highlightDay"
-            let-unhighlightDay="unhighlightDay"
-            let-eventClicked="eventClicked"
-            let-tooltipTemplate="tooltipTemplate"
-            let-tooltipAppendToBody="tooltipAppendToBody">
-            <div class="cal-cell-top" >
-                <div class="custom-cell-item1">
-                  <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
-                </div>
-                <div class="custom-cell-item2">
-                  <ion-text [ngClass]="day.inMonth ? 'color-day-month' : ''" class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</ion-text>
-                  <div class="custom-cell-item3">
-                    <div class="ion-text-center">
-                      <ion-spinner *ngIf="availabilityLoading && ckeck(day)"  name="circles"></ion-spinner>
-                    </div>
-                  </div>
-                </div>
-              
-            </div>
-            <div class="cal-events" *ngIf="day.events.length > 0">
-              <div
-                class="cal-event"
-                *ngFor="let event of day.events"
-                [style.backgroundColor]="event.color?.primary"
-                [ngClass]="event?.cssClass"
-                (mouseenter)="highlightDay.emit({event: event})"
-                (mouseleave)="unhighlightDay.emit({event: event})"
-      
-                mwlDraggable
-                [class.cal-draggable]="event.draggable"
-                dragActiveClass="cal-drag-active"
-                [dropData]="{event: event, draggedFrom: day}"
-                [dragAxis]="{x: event.draggable, y: event.draggable}"
-                (mwlClick)="eventClicked.emit({ event: event })">
-              </div>
-            </div>
-          </ng-template>
-      
-          <ion-item class="angular-calendar item-padding" >
-            <mwl-calendar-month-view #monthCalendar
-            (beforeViewRender)="beforeMonthViewRender($event)"
-            
-            (dayClicked)="selectedDay($event)"
-            class="month-calendar"
-            [viewDate]="viewDate"
-            [activeDayIsOpen]="activeDayIsOpen"
-            [headerTemplate]="headerTemplate"
-            [events]="calendarEvents"
-            [cellTemplate]="mydefaultTemplate"
-            [refresh]="refresh" 
-            >
-            </mwl-calendar-month-view>
-          </ion-item> -->
 
           <app-calendar
           [calendarEvents]="calendarEvents"
@@ -139,7 +51,7 @@
         <!-- SVG Floor Plan -->
         <div>
           <div class="floor-plan">
-            <div [ngClass]="!reservationDay || planLoading ? 'svg-close' : null"  id="dataContainer" #dataContainer>
+            <div [ngClass]="!reservationDay || planLoading ? 'svg-close' : null"  id="floorPlanContainer" #floorPlanContainer>
             </div>
             <div class="floor-plan-spinner ion-text-center">
               <ion-spinner color="tertiary" name="circles" *ngIf="planLoading"></ion-spinner>
@@ -226,11 +138,10 @@
           </ion-grid>
         </ion-item-group>
       </div>
-  
     </div>
 
     <div *ngIf="!isLoading">
-      <ion-item-group *ngIf="!isLoading && storeType !== storeTypeIdEnum.liveStages" class="group-counters">
+      <ion-item-group *ngIf="!isLoading && storeType !== storeTypeIdEnum.liveStages && storeType !== storeTypeIdEnum.bar" class="group-counters">
         <ion-grid class="grid-counters" >
           <ion-row>
             <ion-col size="7">
@@ -259,7 +170,7 @@
               </div>
             </ion-col>
           </ion-row>
-          <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika && storeType !== storeTypeIdEnum.bar">
+          <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika">
             <ion-col size="7">
               <ion-item class="item-padding-start labels" lines="none">
                 <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
@@ -274,88 +185,11 @@
           </ion-row>
         </ion-grid>
       </ion-item-group>
-      
   
-      <!-- Basic -->
-      <ion-accordion-group *ngIf="storeType === storeTypeIdEnum.bar">
-        <ion-accordion value="colors">
-          <ion-item slot="header">
-            <ion-label>Τραπέζια</ion-label>
-          </ion-item>
-      
-          <ion-list slot="content">
-            <ion-item>
-              <!-- <ion-label>Μέσα</ion-label> -->
-              <ion-accordion-group>
-                <ion-accordion value="colors">
-                  <ion-item slot="header">
-                    <ion-label>Έξω</ion-label>
-                  </ion-item>
-              
-                  <ion-list slot="content">
-                    <ion-item>
-                      <ion-label>Παγκος 2 ατόμων</ion-label>
-                    </ion-item>
-                    <ion-item>
-                      <ion-label>Τραπέζι 4 ατόμων</ion-label>
-                    </ion-item>
-                    <ion-item>
-                      <ion-label>Στάντ 5 ατόμων</ion-label>
-                    </ion-item>
-                  </ion-list>
-                </ion-accordion>
-              </ion-accordion-group>
-            </ion-item>
-            <ion-item>
-              <ion-accordion-group>
-                <ion-accordion value="colors">
-                  <ion-item slot="header">
-                    <ion-label>Μέσα</ion-label>
-                  </ion-item>
-              
-                  <ion-list slot="content">
-                    <ion-item>
-                      <ion-label>Σταντ 2 ατόμων</ion-label>
-                    </ion-item>
-                    <ion-item>
-                      <ion-label>Σταντ 4 ατόμων</ion-label>
-                    </ion-item>
-                    <ion-item>
-                      <ion-label>Πάγκος 8 ατόμων</ion-label>
-                    </ion-item>
-                  </ion-list>
-                </ion-accordion>
-              </ion-accordion-group>
-            </ion-item>
-            <ion-item>
-              <ion-accordion-group>
-                <ion-accordion value="colors">
-                  <ion-item slot="header">
-                    <ion-label>Ταράτσα</ion-label>
-                  </ion-item>
-              
-                  <ion-list slot="content">
-                    <ion-item>
-                      <ion-label>Τραπέζι 5 ατόμων</ion-label>
-                    </ion-item>
-                    <ion-item>
-                      <ion-label>Σταντ 3 ατόμων</ion-label>
-                    </ion-item>
-                    <ion-item>
-                      <ion-label>Πάγκος 5 ατόμων</ion-label>
-                    </ion-item>
-                  </ion-list>
-                </ion-accordion>
-              </ion-accordion-group>
-            </ion-item>
-          </ion-list>
-        </ion-accordion>
-      </ion-accordion-group>
-  
-      <div *ngIf="storeType !== storeTypeIdEnum.liveStages || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoicesEnum.PEOPLE)">
+      <div *ngIf="(storeType !== storeTypeIdEnum.liveStages && storeType !== storeTypeIdEnum.bar) || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoicesEnum.PEOPLE) || (storeType === storeTypeIdEnum.bar && !store.floorPlan.enabled)">
         <ion-item lines="full" class="item-padding">  
           <div class="chooce">
-            <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
+            <ion-label slot="start" >Επιλέξτε ημέραs</ion-label>
             
             <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoicesEnum.PEOPLE))"> 
               1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule.person}} άτομα 
@@ -372,98 +206,6 @@
     
         </ion-item>
     
-        <!-- <ng-template
-          #headerTemplate
-          >
-          <div class="header">
-            <div class="header-day">
-              Κυρ
-            </div>
-            <div class="header-day">
-              Δευ
-            </div>
-            <div class="header-day">
-              Τρι
-            </div>
-            <div class="header-day">
-              Τετ
-            </div>
-            <div class="header-day">
-              Πεμ
-            </div>
-            <div class="header-day">
-              Παρ
-            </div>
-            <div class="header-day">
-              Σαβ
-            </div>
-          </div>
-        </ng-template>
-    
-        <ng-template
-          #mydefaultTemplate
-          let-day="day"
-          let-openDay="openDay"
-          let-locale="locale"
-          let-tooltipPlacement="tooltipPlacement"
-          let-highlightDay="highlightDay"
-          let-unhighlightDay="unhighlightDay"
-          let-eventClicked="eventClicked"
-          let-tooltipTemplate="tooltipTemplate"
-          let-tooltipAppendToBody="tooltipAppendToBody">
-          <div class="cal-cell-top" >
-              <div class="custom-cell-item1">
-                <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
-              </div>
-              <div class="custom-cell-item2">
-                
-                <ion-text [ngClass]="day.inMonth ? 'color-day-month' : ''" class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</ion-text>
-                <div class="custom-cell-item3">
-                  <div class="ion-text-center">
-                    <ion-spinner *ngIf="availabilityLoading && ckeck(day)" name="circles"></ion-spinner>
-                  </div>
-                </div>
-              </div>
-
-            <!- - <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</span> - ->
-            <!- - <span>{{ day.date | calendarDate:'monthViewTitle':'el' | date:'MMM' }}</span> - ->
-            
-          </div>
-          <div class="cal-events" *ngIf="day.events.length > 0">
-            <div
-              class="cal-event"
-              *ngFor="let event of day.events"
-              [style.backgroundColor]="event.color?.primary"
-              [ngClass]="event?.cssClass"
-              (mouseenter)="highlightDay.emit({event: event})"
-              (mouseleave)="unhighlightDay.emit({event: event})"
-    
-              mwlDraggable
-              [class.cal-draggable]="event.draggable"
-              dragActiveClass="cal-drag-active"
-              [dropData]="{event: event, draggedFrom: day}"
-              [dragAxis]="{x: event.draggable, y: event.draggable}"
-              (mwlClick)="eventClicked.emit({ event: event })">
-            </div>
-          </div>
-        </ng-template>
-    
-        <ion-item class="angular-calendar item-padding" >
-          <mwl-calendar-month-view #monthCalendar
-          (beforeViewRender)="beforeMonthViewRender($event)"
-          
-          (dayClicked)="selectedDay($event)"
-          class="month-calendar"
-          [viewDate]="viewDate"
-          [activeDayIsOpen]="activeDayIsOpen"
-          [headerTemplate]="headerTemplate"
-          [events]="calendarEvents"
-          [cellTemplate]="mydefaultTemplate"
-          [refresh]="refresh" 
-          >
-          </mwl-calendar-month-view>
-        </ion-item> -->
-        
         <app-calendar
         [calendarEvents]="calendarEvents"
         [refresh]="refresh"
@@ -498,6 +240,86 @@
           </ion-chip>
         </ion-item>
       </ion-item-group>
+
+      <ion-item lines="full" *ngIf="storeType === storeTypeIdEnum.bar && !store.floorPlan.enabled" id="barSeats">
+        <ion-label>
+         Επιλέξτε Θέσεις
+        </ion-label>
+      </ion-item>
+      
+      <ion-list *ngIf="storeType === storeTypeIdEnum.bar && !store.floorPlan.enabled" >
+        <ion-item class="accordion-seats" lines="none">
+          <!---->
+          <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
+            <ion-accordion class="accordion-item" [disabled]="!reservationDay?.inMonth" [value]="place.name" *ngFor="let place of store.barSeats?.places">
+              <ion-item slot="header">
+                <ion-label>{{place.name}}</ion-label>
+              </ion-item>
+              <ion-grid slot="content" class="grid-accordion" *ngFor="let barSeatsInfoDetails of place.barSeatsInfoDetails" >
+                <ion-row [id]="barSeatsInfoDetails.infoId" (click)="selecteBarSeat(barSeatsInfoDetails)" [ngClass]="checkSelecteBarClass(barSeatsInfoDetails)"> 
+                  <ion-col size="4">
+                    <ion-grid>
+                      <ion-row>
+                        <ion-col>
+                          <ion-item >
+                            <ion-label>{{barSeatsInfoDetails.seatName}}</ion-label>
+                          </ion-item>
+                        </ion-col>
+                      </ion-row>
+                      <ion-row>
+                        <ion-col>
+                          <ion-item >
+                            <ion-label *ngIf="barSeatsInfoDetails.minPeople !== barSeatsInfoDetails.maxPeople">
+                              {{barSeatsInfoDetails.minPeople}}-{{barSeatsInfoDetails.maxPeople}} άτομα
+                            </ion-label>
+                            <ion-label *ngIf="barSeatsInfoDetails.minPeople === barSeatsInfoDetails.maxPeople">
+                              {{barSeatsInfoDetails.maxPeople}} άτομα
+                            </ion-label>
+                          </ion-item>
+                        </ion-col>
+                      </ion-row>
+                    </ion-grid>
+                  </ion-col>
+                  <ion-col size="8">
+                    <ion-grid *ngIf="barSeatsInfoDetails.minPrice !== 0">
+                      <ion-row>
+                        <ion-col>
+                          <ion-item >
+                            <ion-label class="ion-text-end"> {{barSeatsInfoDetails.minPrice}}€</ion-label>
+                          </ion-item>
+                        </ion-col>
+                      </ion-row>
+                      <ion-row>
+                        <ion-col>
+                          <ion-item >
+                            <ion-label class="ion-text-end">Ελάχιστη τιμή</ion-label>
+                          </ion-item>
+                        </ion-col>
+                      </ion-row>
+                    </ion-grid>
+                    <ion-grid *ngIf="barSeatsInfoDetails.minPrice === 0">
+                      <ion-row>
+                        <ion-col>
+                          <ion-item >
+                            <ion-label class="ion-text-end">-</ion-label>
+                          </ion-item>
+                        </ion-col>
+                      </ion-row>
+                      <ion-row>
+                        <ion-col>
+                          <ion-item >
+                            <ion-label class="ion-text-end">Χωρίς ελάχιστη τιμή</ion-label>
+                          </ion-item>
+                        </ion-col>
+                      </ion-row>
+                    </ion-grid>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-accordion>
+          </ion-accordion-group>
+        </ion-item>
+      </ion-list>
   
       <ion-item lines="full" id="arrivalTime">
         <ion-label>
@@ -506,27 +328,30 @@
       </ion-item>
 
       <ion-item-group>
-        <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
-          <div class="time">
-            <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'before'" outline color="dark" (click)="attendanceTimeSelection(attendance)">
-              <ion-label>{{attendance.hours}}:{{attendance.minutes}} μ.μ.</ion-label>
-            </ion-chip>
-          </div>
-        </ion-item>
+        <ion-slides pager="false" [options]="slideOpts" *ngIf="storeType !== storeTypeIdEnum.rakadika">
+          <ion-slide *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'before'" >
+            <div class="time">
+              <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance)" >
+                <ion-label>{{attendance.hours}}:{{attendance.minutes}} μ.μ.</ion-label>
+              </ion-chip>
+            </div>
+          </ion-slide>
+        </ion-slides>
 
         <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
           <ion-label [ngClass]="!reservationDay?.inMonth ? 'after-midnight' : null" class="note-arrival-time">(Ώρες και μετά τα μεσάνυχτα)</ion-label>
         </ion-item>
-        
-        <ion-item *ngIf="storeType !== storeTypeIdEnum.rakadika">
-          <div >
-            <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'after'" outline color="dark" (click)="attendanceTimeSelection(attendance)">
-              <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label>
-            </ion-chip>
-          </div>
-        </ion-item>
-      </ion-item-group>
 
+        <ion-slides pager="false" [options]="slideOpts" *ngIf="storeType !== storeTypeIdEnum.rakadika">
+          <ion-slide *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'after'" >
+            <div>
+              <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance)" >
+                <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label>
+              </ion-chip>
+            </div>
+          </ion-slide>
+        </ion-slides>
+      </ion-item-group>
   
       <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
         <ion-label slot="start" *ngIf="!rakadikaTime">
@@ -563,10 +388,6 @@
   </ion-list>
   <br>
       
-     <ion-note *ngIf="storeType === storeTypeIdEnum.bar" >
-       <!-- Αν δεν εχει ελαχιστη καταναωλση επιλεγεται αριθμος ατομων, ημερομηνια και ωρα Προσέλευσης. -->
-      Αν εχει/δεν εχει ελαχιστη καταναλωση επιλεγεται απο την λιστα αναλογα το τραπεζι ο αναλογος αριθμος ατομων, χρεωση ανα τραπεζι
-     </ion-note> 
 </ion-content>
 
 
@@ -579,9 +400,13 @@
   [disabled]="continueDisabled()" > 
     Συνέχεια R
   </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.bar" expand="full" (click)="continueStep3()" class="step3-button" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.liveStages" expand="full" (click)="continueStep3()" class="step3-button" 
   [disabled]="continueDisabled()" > 
-    Συνέχεια LB
+    Συνέχεια L
+  </ion-button>
+  <ion-button *ngIf="storeType === storeTypeIdEnum.bar" expand="full" (click)="continueStep3()" class="step3-button" 
+  [disabled]="continueDisabled()" > 
+    Συνέχεια B
   </ion-button>
 </ion-footer>
 

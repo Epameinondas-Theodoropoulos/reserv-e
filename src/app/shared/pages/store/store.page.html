@@ -113,11 +113,11 @@
   
               <ion-col size-sm="4" size-md="4">  
                 <div *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.deals.length > 0; else nobtn">
-                  <ion-button *ngIf="findDay.id === weeklySchedule.day" (click)="showDeal(weeklySchedule.deals, weeklySchedule.eventName, weeklySchedule.hasEvent)" class="deal-button" size="small"  >Reserv-e Deals</ion-button>
+                  <ion-button *ngIf="findDay.id === weeklySchedule.day" (click)="showDeal(weeklySchedule.deals, weeklySchedule.eventName, weeklySchedule.hasEvent)" class="deal-button" size="small"  >Reserve Deals</ion-button>
                 </div>
                 <ng-template #nobtn>
                   <div >
-                    <ion-button class="deal-button no-show" size="small"  >Reserv-e Deals</ion-button>
+                    <ion-button class="deal-button no-show" size="small"  >Reserve Deals</ion-button>
                   </div>
                 </ng-template>
               </ion-col>
@@ -151,8 +151,11 @@
                   </ion-chip>
 
                   <ng-template #nominimum>
-                    <ion-chip class="reservation" color="medium">
+                    <ion-chip *ngIf="storeType !== storeTypeIdEnum.bar" class="reservation" color="medium">
                       <ion-label class="ion-text-wrap">Καμία ελάχιστη κατανάλωση</ion-label>
+                    </ion-chip>
+                    <ion-chip *ngIf="storeType == storeTypeIdEnum.bar" class="reservation" color="success">
+                      <ion-label class="ion-text-wrap">Τιμή ανά θέση</ion-label>
                     </ion-chip>
                   </ng-template>
                 </div>

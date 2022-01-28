@@ -129,9 +129,9 @@ ion-card {
 
 .select-time {
     margin-top: 10px;
-    --border-width: 2px;
-    --border-color: #aa93c1;
     --ripple-color: rgb(233, 215, 250);
+    --background: #ffffff;
+    color: black;
 }
 
 .step3-button {
@@ -153,4 +153,8 @@ ion-card {
 
 .time {
     margin-top: 2vh;
+}
+
+.note-arrival-time {
+    font-size: 0.6em;
 }

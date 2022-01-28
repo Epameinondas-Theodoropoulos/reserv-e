@@ -3,7 +3,7 @@ import { LastReservation } from "./LastReservation.model";
 import { ListingAddress } from "./ListingAddress.model";
 import { ListingSchedule } from "./ListingSchedule.model";
 import { ReviewDetail } from "./Review.model";
-import { SeatsInfo } from "./SeatsInfo.model";
+import { BarSeats, SeatInfoDetails, SeatsInfo } from "./SeatsInfo.model";
 
 export interface ListingStore {
     id: number;
@@ -22,13 +22,14 @@ export interface ListingStore {
     storeOpen: boolean;
     maxPeople: number;
     floorPlan: {
-        maxSeats?: number;
+        maxSeats: number;
         enabled: boolean;
         plan: string;
-        seats?: Seats
-    };
+        seats?: Seats;
+    },
+    barSeats?: BarSeats;
 }
 export interface Seats {
     seatsNumber: number;
-    seatsInfo: SeatsInfo[]
+    seatsInfo: SeatsInfo[];
 }
