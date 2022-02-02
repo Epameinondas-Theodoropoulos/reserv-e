@@ -1,4 +1,4 @@
-import { ReservationSeats } from "./ReservationsSeats.model";
+import { ReservationBarSeats, ReservationSeats } from "./ReservationsSeats.model";
 import { BarSeatsInfoDetails } from "./SeatsInfo.model";
 
 export interface Reservation {
@@ -22,4 +22,8 @@ export interface Reservation {
 export interface LiveStagesInfoForm {
     reservationSeats: ReservationSeats[];
     studentPass: boolean;
+}
+
+export interface BarsInfoForm {
+    barReservationSeats: ReservationBarSeats[];
 }

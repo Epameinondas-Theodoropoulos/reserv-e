@@ -13,7 +13,7 @@
   <ion-virtual-scroll [items]="reservations" >
     <div *virtualItem="let reservation;">
       <ion-item class="head-item" lines="none" detail (click)="goToReservation(reservation)">
-        
+
         <ion-chip color="success" *ngIf="reservation.dealId">
           <ion-label>Deal</ion-label>
         </ion-chip>
@@ -24,58 +24,11 @@
           <ion-img  *ngIf="reservation.companyAttachmentId === 1" src="../../../assets/img/clubs/1.jpg"> </ion-img>
         </ion-thumbnail>
 
-        <ion-item-group>
-          <ion-item lines="none">
-            <ion-text class="header" slot="start"> {{reservation.storeName}} - {{reservation.address.city}} </ion-text>
-          </ion-item>
-          <ion-item lines="none">
-            <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
-            <ion-label> {{reservation.wishDate | date:'d/M/yy':'el'}}- {{reservation.wishDate | date:'shortTime':'el'}} </ion-label> 
-          </ion-item>
-
-          <!-- People -->
-
-          <ion-item lines="none" *ngIf="
-            reservation.storeType === storeTypeIdEnum.clubs ||
-            reservation.storeType === storeTypeIdEnum.rakadika ||
-            (reservation.storeType === storeTypeIdEnum.liveStages && reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
-            <ion-icon slot="start" name="people-circle-outline"></ion-icon>
-            <ion-label> Κράτηση για {{reservation.people}} </ion-label>
-          </ion-item>
-
-          <ion-item lines="none" *ngIf="
-            reservation.storeType === storeTypeIdEnum.liveStages && reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0">
-            <ion-icon slot="start" name="people-circle-outline"></ion-icon>
-            <ion-label> Κράτηση {{reservation.reservationSeatsInfo?.selectedSeatsInfo.length}} τραπεζιών</ion-label>
-          </ion-item>
-
-          <!-- Price -->
-
-          <ion-item lines="none" *ngIf="
-            reservation.storeType === storeTypeIdEnum.clubs ||
-            (reservation.storeType === storeTypeIdEnum.liveStages && reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
-            <ion-icon slot="start" name="cash-outline"></ion-icon>
-            <ion-label> {{ reservation.bottles }} <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> x {{reservation.price}}€ </ion-label>
-          </ion-item>
-
-          <ion-item lines="none" *ngIf="
-            reservation.storeType === storeTypeIdEnum.liveStages && reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0">
-            <ion-icon slot="start" name="cash-outline"></ion-icon>
-            <ion-label> Τιμη: {{sumPriceForSeats(reservation.reservationSeatsInfo?.selectedSeatsInfo)}}€ </ion-label>
-          </ion-item>
-
-          <ion-item lines="none" *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.price > 0">
-            <ion-icon slot="start" name="cash-outline"></ion-icon>
-            <ion-label> {{reservation.price}}€/άτομο </ion-label>
-          </ion-item>
-
-          
-          <ion-item lines="none" *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.price <= 0">
-            <ion-icon slot="start" name="cash-outline"></ion-icon>
-            <ion-label> Όχι ελάχιστη </ion-label>
-          </ion-item>
-
-        </ion-item-group>
+        <app-reservation-detail
+        [reservation]="reservation"
+        >
+        </app-reservation-detail>
+        
       </ion-item>
     </div>
   </ion-virtual-scroll>

@@ -16,10 +16,6 @@ ion-content {
     }
 }
 
-.ratingColor {
-    color: #ffC977;
-}
-
 ion-card {
     width: 100%;
 }
@@ -27,46 +23,45 @@ ion-card {
 
 
 ion-card-header {
+    background: #a256ff59;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    .thumbnail{
-        --inner-padding-start: 0; //gia ios
-        --padding-start: 0;  //gia android
-    }
+    padding-right: 0;
 
+    ion-thumbnail{
+        --border-radius: 50%;
+        --size: 7em;
+    }
+    
 
     ion-card-title {
         margin: 0;
         width: 65%;
-        font-size: 1em;
-
-        ion-item-group {
-            display: flex;
-            justify-content: space-between;
-        }
 
         .title {
-            font-size: 0.8em;
+            font-size: 0.6em;
         }
 
         .title-item1 {
-            // display: inline-block;
             --inner-padding-start: 0;
             --padding-start: 0;  //gia android
             --inner-padding-end: 0; //gia ios
+            --background: transparent;
         }
 
         ion-icon {
-            // display: inline-block;
             margin: 0;
             font-size: 0.8em;
             margin-bottom: 0.3vh;
         }
 
+        .ratingColor {
+            color: #ffC977;
+        }
+
         .text-rating {
             margin-left: 5px;
-            // display: inline-block;
             font-size: 0.8em;
         }
 
@@ -74,12 +69,7 @@ ion-card-header {
             --inner-padding-start: 0;
             --padding-start: 0;  //gia android
             --inner-padding-end: 0; //gia ios
-
-    
-            .date-1 {
-                // display: inline-block;
-                font-size: 0.7em;
-            }
+            --background: transparent;
         }
     }
 }
@@ -90,13 +80,9 @@ ion-card-content {
     // padding-bottom: 0;
     .comment-item {
         font-size: 0.7em;
-        --border-width: 2px;
-        --border-color: #aa93c1;
+        // --border-width: 2px;
+        // --border-color: #aa93c1;
+        --background: transparent;
     }
-}
-
-ion-thumbnail {
-    --border-radius: 50%;
-    --size: 6em;
 }
 

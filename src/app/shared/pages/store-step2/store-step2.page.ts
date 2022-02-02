@@ -13,9 +13,9 @@ import { GetMonthViewArgs, MonthView } from 'calendar-utils';
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { StoreStep2Presenter } from 'src/app/shared/pages/store-step2/store-step2.presenter';
 import { DayTimes } from '../../models/DayTimes.model';
-import { BarSeatsInfoDetails, Places, SeatsInfo, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
-import { StoreTypeIdEnum } from '../../models/enums.model';
+import { BarSeatsInfo, BarSeatsInfoDetails, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 import { IonContent } from '@ionic/angular';
+import { TabsEnum } from '../../models/enums.model';
 
 @Injectable()
 export class MyCalendarUtils extends CalendarUtils {
@@ -43,6 +43,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   @ViewChild('floorPlanContainer') floorPlanContainer: ElementRef;
   @ViewChild(IonContent, { static: false }) content: IonContent;
+
+  tabsEnum = TabsEnum;
 
   slideOpts = {
     initialSlide: 0,
@@ -80,6 +82,10 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   get reservationDay() {
     return this.presenter.reservationDay;
+  }
+
+  get reservationDay$() {
+    return this.presenter.reservationDay$;
   }
   
   get calendarEvents() {
@@ -154,12 +160,16 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.barPlacesEnumArr;
   }
 
-  get barCurrentSelectedSeat() {
-    return this.presenter.barCurrentSelectedSeat;
-  }
+  // get barCurrentSelectedSeat() {
+  //   return this.presenter.barCurrentSelectedSeat;
+  // }
 
   get barSelectedSeatsInfoIds() {
     return Array.from(this.presenter.barSelectedSeats, ({infoId}) => infoId);
+  }
+
+  get after() {
+    return this.presenter.after;
   }
 
   // get canSelectBarSeat() {
@@ -186,22 +196,22 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     private rendered: Renderer2
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     
     this.presenter.init(this.route);
   }
 
-  ionViewWillEnter() {
+  ionViewWillEnter(): void {
     
     this.presenter.initRender(this.floorPlanContainer, this.rendered);
     this.presenter.willEnter(this.content);
   }
 
-  ionViewDidEnter() {
+  ionViewDidEnter(): void {
 
   }
 
-  showPicker() {
+  showPicker(): void {
     this.presenter.showPicker();
   }
 
@@ -237,32 +247,27 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.presenter.eventClicked(id, this.route);
   }
 
-  continueStep3() {
+  continueStep3(): void {
     this.presenter.continueStep3();
   }
 
-  back() {
+  back(): void {
     this.presenter.back();
   }
 
-  attendanceTimeSelection(attendanceTime: DayTimes) {
-    this.presenter.attendanceTimeSelection(attendanceTime);
+  attendanceTimeSelection(attendanceTime: DayTimes, after: boolean): void {
+    this.presenter.attendanceTimeSelection(attendanceTime, after);
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.presenter.onDestroy();
   }
 
-  ckeck(day: any) {
-    let ret = day.date.getTime() === this.reservationDay?.date.getTime();
-    return ret;
-  }
-
-  checkReservation() {
+  checkReservation(): void {
     this.presenter.checkReservation(this.floorPlanContainer, this.rendered);
   }
 
-  enableEvents(id: string) {
+  enableEvents(id: string): boolean {
     if(id === "deal") {
       return !(!!this.reservationDay?.events?.find(e => e.id === 'deal')) || !this.reservationDay?.inMonth;
     } else if(id === 'party') {
@@ -270,11 +275,11 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     }
   }
 
-  removeSeat(selectedSeat: SelectedSeatsInfo) {
+  removeSeat(selectedSeat: SelectedSeatsInfo): void {
     this.presenter.removeSeat(selectedSeat, this.rendered);
   }
 
-  studentPassInfo() {
+  studentPassInfo(): void {
     this.presenter.studentPassInfo();
   }
 
@@ -282,8 +287,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.continueDisabled(this.storeType);
   }
 
-  selecteBarSeat(barSeatInfoDetails: BarSeatsInfoDetails) {
-    this.presenter.selecteBarSeat(barSeatInfoDetails);
+  selecteBarSeat(barSeatsInfo: BarSeatsInfo, infoId: string): void {
+    this.presenter.selecteBarSeat(barSeatsInfo, infoId);
   }
 
   checkSelecteBarClass(barSeatInfoDetails: BarSeatsInfoDetails): string {
@@ -294,5 +299,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     }
   }
 
+  check() {
+    return (this.fromTab === TabsEnum.RESERVATIONS && this.reservationDay) || this.fromTab === TabsEnum.PROFILE || this.fromTab === TabsEnum.STORES;
+  }
 
 }

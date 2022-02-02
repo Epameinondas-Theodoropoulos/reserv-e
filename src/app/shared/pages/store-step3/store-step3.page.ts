@@ -101,6 +101,10 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.barSelectedSeats;
   }
 
+  get wishDate() {
+    return this.presenter.wishDate;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private presenter: StoreStep3PagePresenter

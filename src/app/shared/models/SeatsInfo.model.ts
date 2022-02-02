@@ -20,9 +20,10 @@ export interface SelectedSeatsInfo {
     minPrice: number;
 }
 
-export interface BarSeats {
-    maxSeats: number;
-    places: Places[];
+export interface BarSeatsInfo {
+    id: number;
+    name: string;
+    barSeatsInfoDetails: BarSeatsInfoDetails[];
 }
 export interface BarSeatsInfoDetails {
     infoId: string;
@@ -32,8 +33,14 @@ export interface BarSeatsInfoDetails {
     minPrice: number;
     seatName: string;
 }
-export interface Places {
+
+export interface BarSelectedSeatsInfo {
     id: number;
     name: string;
-    barSeatsInfoDetails: BarSeatsInfoDetails[];
+    infoId: string;
+    people: string;
+    minPeople: number;
+    maxPeople: number;
+    minPrice: number;
+    seatName: string;
 }

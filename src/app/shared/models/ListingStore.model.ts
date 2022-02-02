@@ -3,7 +3,7 @@ import { LastReservation } from "./LastReservation.model";
 import { ListingAddress } from "./ListingAddress.model";
 import { ListingSchedule } from "./ListingSchedule.model";
 import { ReviewDetail } from "./Review.model";
-import { BarSeats, SeatInfoDetails, SeatsInfo } from "./SeatsInfo.model";
+import { BarSeatsInfo, SeatsInfo } from "./SeatsInfo.model";
 
 export interface ListingStore {
     id: number;
@@ -32,4 +32,8 @@ export interface ListingStore {
 export interface Seats {
     seatsNumber: number;
     seatsInfo: SeatsInfo[];
+}
+export interface BarSeats {
+    maxSeats: number;
+    barSeatsInfo: BarSeatsInfo[];
 }

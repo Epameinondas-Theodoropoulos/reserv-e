@@ -2,8 +2,7 @@
 ion-list {
     ion-item {
         --padding-start: 0; //gia android
-        --inner-padding-end: 0; //gia ios
-       
+        --inner-padding-end: 0; //gia io
     }
 
     ion-item.text-item {
@@ -13,7 +12,6 @@ ion-list {
     ion-item.head-item {
         margin-top: 1.5vh;
         --background: #a256ff59;
-        // --background: #2d205a70;
         --border-radius: 5px;
     }
 
@@ -21,17 +19,10 @@ ion-list {
         font-size: 2.5em;
     }
 
-    ion-thumbnail {
-        width: 120px;
-        height: 120px;
-        margin-top: 0;
-        margin-bottom: 0;
-    }
-
     ion-chip {
         font-size: 0.7em;
         height: 22px;
-        background-color: aliceblue;
+        --color: var(--ion-color-success);
         position: absolute;
         top: 0;
         right: 0;
@@ -39,84 +30,9 @@ ion-list {
     }
 }   
 
-ion-item-group {
-    display: flex;
-    flex-direction: column;
-    ion-item{
-        --background: transparent;
-        
-        font-size: 0.6em;
-
-        ion-icon {
-            // margin-top: 7px;
-            // margin-bottom: 7px;
-            margin-top: 0;
-            margin-bottom: 0;
-        }
-        ion-label {
-            margin-top: 0;
-            margin-bottom: 0;
-        }
-
-        .header {
-            font-size: 1em;
-        }
-    }
-
-    ion-item:last-child {
-        margin-bottom: 5px;
-    }
-
-    ion-item:nth-child(2), ion-item:nth-child(3), ion-item:nth-child(4) {
-        --min-height: 0;
-    }
-
-
-}
-
-// Tablets 
-@media only screen and (min-width: 768px) {
-    ion-list {
-        ion-thumbnail {
-            width: 100px;
-            height: 80px;
-            margin-top: 0;
-            margin-bottom: 0;
-        }
-
-        ion-chip {
-            top: initial;
-            right: 100px;
-        }
-    }
-    ion-item-group {
-        flex-direction: row;
-        ion-item{
-            --min-height: 0;
-            .header {
-                font-size: 1.5em;
-                // margin-top: 9px;
-                // margin-bottom: 9px;
-                margin-top: 0;
-                margin-bottom: 0;
-            }
-
-            ion-icon {
-                
-                margin-right: 10px;
-            }
-        }
-
-        ion-item:nth-child(3), ion-item:nth-child(4) {
-            ion-icon {
-                margin-left: 32px;
-            }
-        }
-
-
-    }
-}
-
-.wine-icon-result {
-    font-size: 0.9em;
+ion-thumbnail {
+    width: 120px;
+    height: 120px;
+    margin-top: 0;
+    margin-bottom: 0;
 }

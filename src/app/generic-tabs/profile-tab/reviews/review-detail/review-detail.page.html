@@ -29,7 +29,7 @@
     </ion-item>
 
     <ion-item lines="full" >
-      <ion-label slot="start" class="label">Διεύθυνση</ion-label>
+      <ion-label slot="start">Διεύθυνση</ion-label>
     </ion-item>
 
     <ion-item  class="map" button detail (click)="navigateToStore()">
@@ -41,7 +41,7 @@
       </div>
     </ion-item>
 
-    <ion-item-group class="group group-margin border-class">
+    <ion-item-group class="group group-margin">
       <ion-item class="group-item1">
         <ion-label>
           Ημερομηνία
@@ -160,7 +160,7 @@
         </ion-card-header>
 
         <ion-card-content>
-          <ion-chip color="tertiary" *ngFor="let detail of review.detail">
+          <ion-chip *ngFor="let detail of review.detail">
             <ion-label *ngIf="detail.type === 1">Διασκέδαση</ion-label>
             <ion-label *ngIf="detail.type === 2">Εξυπηρέτηση</ion-label>
             <ion-label *ngIf="detail.type === 3">Χώρος</ion-label>

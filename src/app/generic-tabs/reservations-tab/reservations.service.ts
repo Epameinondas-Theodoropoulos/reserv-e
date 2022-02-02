@@ -216,7 +216,8 @@ export class ReservationsService {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                const MockReservations = ReservationsValidMock.concat(ReservationsCancelMock)
+                
+                const MockReservations = ReservationsValidMock.concat(ReservationsCancelMock);
                 return of(MockReservations.find(r => r.id === reservationId))
                 // return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
             }),
@@ -247,7 +248,8 @@ export class ReservationsService {
                         cancelled: reservationInfo.cancelled,
                         dealId: reservationInfo.dealId,
                         pointswon: reservationInfo.pointswon,
-                        reservationSeatsInfo: reservationInfo.reservationSeatsInfo
+                        reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
+                        reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo
                     };
                 } else {
                     throw new Error(ErrorCodesEnum.NOT_FOUND);

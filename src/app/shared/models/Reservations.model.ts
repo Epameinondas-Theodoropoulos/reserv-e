@@ -1,6 +1,6 @@
 import { Address } from "./address.model";
 import { StoreTypeIdEnum } from "./enums.model";
-import { LiveStagesInfoForm } from "./Reservation.model";
+import { ReservationBarSeatsInfo } from "./ReservationBarSeatsInfo.model";
 import { ReservationSeatsInfo } from "./ReservationsSeatsInfo.model";
 
 export interface Reservations {
@@ -25,4 +25,5 @@ export interface Reservations {
     cancelled: boolean;
     pointswon: number;
     reservationSeatsInfo: ReservationSeatsInfo;
+    reservationBarSeatsInfo: ReservationBarSeatsInfo;
 }

@@ -35,38 +35,22 @@
 
     <ion-virtual-scroll [items]="reservations" >
       <div *virtualItem="let reservation">
-        <ion-item class="head-item"  lines="none" (click)="goToStore(reservation)">
+        <ion-item class="head-item"  lines="none" detail (click)="goToStore(reservation)">
+
+          <ion-chip color="success">
+            <ion-label>+{{reservation.pointswon}}</ion-label>
+          </ion-chip>
+
           <ion-thumbnail slot="start">
             <ion-img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)"> </ion-img>
             <ion-img *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg"> </ion-img>
           </ion-thumbnail>
-          <ion-item-group>
-            <ion-item lines="none">
-              <ion-grid>
-                <ion-row>
-                  <ion-col size="9" class="ion-text-start address">
-                    <ion-text class="header" > {{reservation.storeName}}-{{reservation.address.city}} </ion-text>
-                  </ion-col>
-                  <ion-col size="3" class="ion-text-end">
-                    <ion-text class="header points " > +{{reservation.pointswon}} </ion-text>
-                  </ion-col>
-                </ion-row>
-              </ion-grid>
-            </ion-item>
-            <ion-item lines="none">
-              <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
-              <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika"> {{reservation.wishDate | date:'d/M/yy':'el'}} </ion-label>
-              <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika"> {{reservation.wishDate | date:'d/M/yy':'el'}}- {{reservation.wishDate | date:'HH:mm':'el'}} </ion-label> 
-            </ion-item>
-            <ion-item lines="none">
-              <ion-icon slot="start" name="people-circle-outline"></ion-icon>
-              <ion-label> Κράτηση για {{reservation.people}} </ion-label>
-            </ion-item>
-            <ion-item lines="none">
-              <ion-icon slot="start" name="cash-outline"></ion-icon>
-              <ion-label> Τιμη {{reservation.price}}€ </ion-label>
-            </ion-item>
-          </ion-item-group>
+
+          <app-reservation-detail
+          [reservation]="reservation"
+          >
+          </app-reservation-detail>
+          
         </ion-item>
       </div>
 

@@ -41,9 +41,7 @@ export class PointsService {
     // }
 
     fetchPoints() {
-        return this.authService.points.pipe(
-            map(points => points = 3500)
-        );
+        return this.authService.points;
     }
 
     fetchReservations(): Observable<Reservations[]> {

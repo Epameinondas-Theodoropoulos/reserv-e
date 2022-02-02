@@ -214,7 +214,8 @@ export class ReviewsService {
                                         dealId: reservation.dealId,
                                         cancelled: reservation.cancelled,
                                         pointswon: reservation.pointswon, 
-                                        reservationSeatsInfo: reservation.reservationSeatsInfo
+                                        reservationSeatsInfo: reservation.reservationSeatsInfo,
+                                        reservationBarSeatsInfo: reservation.reservationBarSeatsInfo
                                     };
                                 } else {
                                     throw new Error(ErrorCodesEnum.NOT_FOUND);
@@ -248,7 +249,7 @@ export class ReviewsService {
 
                 return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
             }),
-            map((reservationInfo: any) => {
+            map((reservationInfo: Reservations) => {
                 console.log(reservationInfo)
                 let reservation: Reservations = {
                     address: reservationInfo.address,
@@ -271,7 +272,8 @@ export class ReviewsService {
                     cancelled: reservationInfo.cancelled,
                     dealId: reservationInfo.dealId,
                     pointswon: reservationInfo.pointswon,
-                    reservationSeatsInfo: reservationInfo.reservationSeatsInfo
+                    reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
+                    reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo
                 };
 
                 return reservation;

@@ -1,8 +1,8 @@
-import { ReservationSeats } from "./ReservationsSeats.model";
+import { ReservationBarSeats, ReservationSeats } from "./ReservationsSeats.model";
 import { BarSeatsInfoDetails } from "./SeatsInfo.model";
 
 export interface TempSeats{
     seats?: ReservationSeats[];
-    barSeats?: BarSeatsInfoDetails[];
+    barSeats?: ReservationBarSeats[];
     tempReserved: boolean;
 }

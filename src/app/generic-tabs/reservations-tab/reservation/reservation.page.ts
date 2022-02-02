@@ -3,17 +3,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
-import { ErrorService } from 'src/app/shared/services/error.service';
 import { Days, StoresService } from 'src/app/shared/services/stores.service';
 import { ReservationsService } from '../reservations.service';
 import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { Review, ReviewResp } from 'src/app/shared/models/Review.model';
-import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
-import { EMPTY, forkJoin, Subscription } from 'rxjs';
+import { ReviewResp } from 'src/app/shared/models/Review.model';
+import { forkJoin, Subscription } from 'rxjs';
 import { DetailTypeEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { ReservationInfo } from 'src/app/shared/models/ReservationInfo.model';
 
 @Component({
   selector: 'app-reservation',
@@ -22,8 +21,8 @@ import { Geolocation } from '@ionic-native/geolocation/ngx';
 })
 export class ReservationPage implements OnInit, OnDestroy {
 
-  isLoading;
-  reservation: Reservations
+  isLoading: boolean;
+  reservation: Reservations;
   timeDiff: number;
   wishDate: Date;
   @ViewChild("toolbar") toolbar;
@@ -140,12 +139,13 @@ export class ReservationPage implements OnInit, OnDestroy {
     let newWishDate = new Date(this.reservation.wishDate)
     // newWishDate.setMonth(10, 23);
     
-    const reservationInfo = {
+    const reservationInfo: ReservationInfo = {
       reservationDealId: this.reservation.dealId,
       currentReservedDay: newWishDate,
       currentReservedPeople: this.reservation.people,
       currentReservedBottles: this.reservation.bottles,
-      currentReservedSeatsInfo: this.reservation.reservationSeatsInfo
+      currentReservedSeatsInfo: this.reservation.reservationSeatsInfo,
+      currentReservedBarSeatsInfo: this.reservation.reservationBarSeatsInfo
     }
 
     if(this.reservation.dealId) {

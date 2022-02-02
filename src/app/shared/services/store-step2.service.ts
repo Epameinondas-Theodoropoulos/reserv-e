@@ -12,7 +12,7 @@ import { ErrorService } from "./error.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { BAR_SEATS_INFO_1, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, SVGTEST } from "./mock-data.service";
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model";
-import { BarSeatsInfo } from "../models/BarSeatsInfo.model";
+import { BarReservedSeats } from "../models/BarSeatsInfo.model";
 
 @Injectable()
 export class StoreStep2Service {
@@ -75,7 +75,7 @@ export class StoreStep2Service {
 
                 if(availabilityDays && availabilityDays.length > 0 ) {
                     availabilityDays.forEach(day => {
-                        const dayAvailability = this.getUtcOffset(new Date('2022-1-30'));
+                        const dayAvailability = this.getUtcOffset(new Date('2022-2-28'));
                         day.date = dayAvailability;
                         day.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
     
@@ -164,6 +164,16 @@ export class StoreStep2Service {
                                     minutes: '00',
                                     discount: '30'
                                 },
+                                {
+                                    hours: '0',
+                                    minutes: '00',
+                                    discount: '30'
+                                },
+                                {
+                                    hours: '0',
+                                    minutes: '30',
+                                    discount: '30'
+                                },
                     ]
                         }
                         mapAvailabilityDays.push(av);
@@ -217,7 +227,7 @@ export class StoreStep2Service {
         );
     }
 
-    fetchBarSeatsInfo(date: Date, storeId: number): Observable<BarSeatsInfo> {
+    fetchBarSeatsInfo(date: Date, storeId: number): Observable<BarReservedSeats> {
         return of(BAR_SEATS_INFO_1).pipe(
             delay(1000)
         );

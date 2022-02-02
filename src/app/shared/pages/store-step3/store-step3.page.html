@@ -61,7 +61,8 @@
             {{ preReservationDetails.bottles }} x {{preReservationDetails.price}}€
         </ion-label>
         <ion-label >
-          {{ preReservationDetails.time.hours }}:{{ preReservationDetails.time.minutes }}
+          {{wishDate |  date:'shortTime'}}
+          <!-- {{ preReservationDetails.time.hours }}:{{ preReservationDetails.time.minutes }} -->
        </ion-label>
       </ion-item>
     </ion-item-group>
@@ -88,7 +89,7 @@
       </ion-label>
     </ion-item>
 
-    <ion-item lines="full" *ngIf="selectedSeats?.length > 0 || barSelectedSeats.length > 0">
+    <ion-item lines="full" *ngIf="selectedSeats?.length > 0 || barSelectedSeats?.length > 0">
       <ion-label>
        Επιλεγμένες Θέσεις
       </ion-label>
@@ -118,6 +119,80 @@
     </ion-grid>
 
     <ion-grid class="grid-seats" *ngIf="barSelectedSeats?.length > 0 && preReservationDetails.storeType === storeTypeIdEnum.bar">
+      <ion-row *ngFor="let slcBarSeatInfo of barSelectedSeats">
+        <ion-col size="12">
+          <ion-item lines="full" class="seat-label">
+            <ion-label  slot="start">
+              {{slcBarSeatInfo.name}}
+            </ion-label>
+          </ion-item>
+        </ion-col>
+        <ion-grid class="grid-inside">
+          <ion-row class="grid-inside-row" *ngFor="let slcBarSeat of slcBarSeatInfo.barSeatsInfoDetails"> 
+            <ion-col size="4">
+              <ion-grid>
+                <ion-row>
+                  <ion-col>
+                    <ion-item >
+                      <ion-label class="seat">{{slcBarSeat.seatName}}</ion-label>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col>
+                    <ion-item >
+                      <ion-label class="seat" *ngIf="slcBarSeat.minPeople !== slcBarSeat.maxPeople">
+                        {{slcBarSeat.minPeople}}-{{slcBarSeat.maxPeople}} άτομα
+                      </ion-label>
+                      <ion-label class="seat" *ngIf="slcBarSeat.minPeople === slcBarSeat.maxPeople">
+                        {{slcBarSeat.maxPeople}} άτομα
+                      </ion-label>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-col>
+            <ion-col size="8">
+              <ion-grid *ngIf="slcBarSeat.minPrice !== 0">
+                <ion-row>
+                  <ion-col>
+                    <ion-item >
+                      <ion-label class="ion-text-end seat"> {{slcBarSeat.minPrice}}€</ion-label>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col>
+                    <ion-item >
+                      <ion-label class="ion-text-end seat">Ελάχιστη τιμή</ion-label>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+              <ion-grid *ngIf="slcBarSeat.minPrice === 0">
+                <ion-row>
+                  <ion-col>
+                    <ion-item >
+                      <ion-label class="ion-text-end seat">-</ion-label>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col>
+                    <ion-item >
+                      <ion-label class="ion-text-end seat">Χωρίς ελάχιστη τιμή</ion-label>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-row>
+    </ion-grid>
+
+
+    <!-- <ion-grid class="grid-seats" *ngIf="barSelectedSeats?.length > 0 && preReservationDetails.storeType === storeTypeIdEnum.bar">
       <ion-row *ngFor="let slcBarSeat of barSelectedSeats">
         <ion-col size="6">
           <ion-item lines="none" class="seat-item-1">
@@ -141,7 +216,7 @@
           </ion-item>
         </ion-col>
       </ion-row>
-    </ion-grid>
+    </ion-grid> -->
 
     <ion-item class="map-btn map item-border" button (click)="navigateToStore()">
       <div class="map-text">

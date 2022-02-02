@@ -1,0 +1,86 @@
+ion-item {
+    --padding-start: 0; //gia android
+    --inner-padding-end: 0; //gia io
+}
+
+ion-item-group {
+    display: flex;
+    flex-direction: column;
+    ion-item{
+        --background: transparent;
+        
+        font-size: 0.6em;
+
+        ion-icon {
+            // margin-top: 7px;
+            // margin-bottom: 7px;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+        ion-label {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        .header {
+            font-size: 1em;
+        }
+    }
+
+    ion-item:last-child {
+        margin-bottom: 5px;
+    }
+
+    ion-item:nth-child(2), ion-item:nth-child(3), ion-item:nth-child(4) {
+        --min-height: 0;
+    }
+
+
+}
+
+// Tablets 
+@media only screen and (min-width: 768px) {
+    ion-list {
+        ion-thumbnail {
+            width: 100px;
+            height: 80px;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        ion-chip {
+            top: initial;
+            right: 100px;
+        }
+    }
+    ion-item-group {
+        flex-direction: row;
+        ion-item{
+            --min-height: 0;
+            .header {
+                font-size: 1.5em;
+                // margin-top: 9px;
+                // margin-bottom: 9px;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            ion-icon {
+                
+                margin-right: 10px;
+            }
+        }
+
+        ion-item:nth-child(3), ion-item:nth-child(4) {
+            ion-icon {
+                margin-left: 32px;
+            }
+        }
+
+
+    }
+}
+
+.wine-icon-result {
+    font-size: 0.9em;
+}

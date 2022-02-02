@@ -38,9 +38,21 @@ export class CalendarComponent implements OnInit {
   @Input() calendarEvents: CalendarEvent[] = [];
   @Input() refresh: Subject<any> = new Subject();
   @Input() availabilityLoading: boolean = false;
-  @Input() reservationDay: MonthViewDay = null;;
+  @Input() reservationDay: MonthViewDay = {
+    inMonth: false,
+    events: [],
+    badgeTotal: 0,
+    date: new Date(),
+    day: 0,
+    isPast: false,
+    isToday: true,
+    isFuture: false,
+    isWeekend: new Date().getDate() === 0 || new Date().getDate() === 6 ? true : false,
+  };
   @Output() renderEvent$ = new Subject<CalendarMonthViewBeforeRenderEvent>();
   @Output() selectedDay$ = new Subject<{day: MonthViewDay, sourceEvent: any}>();
+  @Output() day$ = new Subject<any>();
+  @Input() day: number;
   activeDayIsOpen: boolean = false;
 
   viewDate: Date = new Date();
@@ -62,7 +74,9 @@ export class CalendarComponent implements OnInit {
     this.selectedDay$.next(selectedDay);
   }
 
-  ckeck(day: any) {
+  ckeck(day: any): boolean {
+    console.log(day.date)
+    console.log(this.reservationDay?.date)
     let ret = day.date.getTime() === this.reservationDay?.date.getTime();
     return ret;
   }

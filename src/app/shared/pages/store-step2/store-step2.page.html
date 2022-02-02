@@ -33,12 +33,13 @@
           </ion-item>
 
           <app-calendar
-          [calendarEvents]="calendarEvents"
-          [refresh]="refresh"
-          [availabilityLoading]="availabilityLoading"
-          [reservationDay]="reservationDay"
-          (renderEvent$)="beforeMonthViewRender($event)"
-          (selectedDay$)="selectedDay($event)"
+            *ngIf="(fromTab === tabsEnum.RESERVATIONS && reservationDay) || fromTab === tabsEnum.PROFILE || fromTab === tabsEnum.STORES"
+            [calendarEvents]="calendarEvents"
+            [refresh]="refresh"
+            [availabilityLoading]="availabilityLoading"
+            [reservationDay]="reservationDay"
+            (renderEvent$)="beforeMonthViewRender($event)"
+            (selectedDay$)="selectedDay($event)"
           > </app-calendar>
         </div>
 
@@ -207,12 +208,13 @@
         </ion-item>
     
         <app-calendar
-        [calendarEvents]="calendarEvents"
-        [refresh]="refresh"
-        [availabilityLoading]="availabilityLoading"
-        [reservationDay]="reservationDay"
-        (renderEvent$)="beforeMonthViewRender($event)"
-        (selectedDay$)="selectedDay($event)"
+          
+          [calendarEvents]="calendarEvents"
+          [refresh]="refresh"
+          [availabilityLoading]="availabilityLoading"
+          [reservationDay]="reservationDay$ | async"
+          (renderEvent$)="beforeMonthViewRender($event)"
+          (selectedDay$)="selectedDay($event)"
         ></app-calendar>
       </div>
     
@@ -249,14 +251,13 @@
       
       <ion-list *ngIf="storeType === storeTypeIdEnum.bar && !store.floorPlan.enabled" >
         <ion-item class="accordion-seats" lines="none">
-          <!---->
           <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
-            <ion-accordion class="accordion-item" [disabled]="!reservationDay?.inMonth" [value]="place.name" *ngFor="let place of store.barSeats?.places">
+            <ion-accordion class="accordion-item" [disabled]="!reservationDay?.inMonth" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of store.barSeats?.barSeatsInfo">
               <ion-item slot="header">
-                <ion-label>{{place.name}}</ion-label>
+                <ion-label>{{barSeatsInfo.name}}</ion-label>
               </ion-item>
-              <ion-grid slot="content" class="grid-accordion" *ngFor="let barSeatsInfoDetails of place.barSeatsInfoDetails" >
-                <ion-row [id]="barSeatsInfoDetails.infoId" (click)="selecteBarSeat(barSeatsInfoDetails)" [ngClass]="checkSelecteBarClass(barSeatsInfoDetails)"> 
+              <ion-grid slot="content" class="grid-accordion" *ngFor="let barSeatsInfoDetails of barSeatsInfo.barSeatsInfoDetails" >
+                <ion-row [id]="barSeatsInfoDetails.infoId" (click)="selecteBarSeat(barSeatsInfo, barSeatsInfoDetails.infoId)" [ngClass]="checkSelecteBarClass(barSeatsInfoDetails)"> 
                   <ion-col size="4">
                     <ion-grid>
                       <ion-row>
@@ -331,7 +332,7 @@
         <ion-slides pager="false" [options]="slideOpts" *ngIf="storeType !== storeTypeIdEnum.rakadika">
           <ion-slide *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'before'" >
             <div class="time">
-              <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance)" >
+              <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && !after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, false)" >
                 <ion-label>{{attendance.hours}}:{{attendance.minutes}} μ.μ.</ion-label>
               </ion-chip>
             </div>
@@ -345,7 +346,7 @@
         <ion-slides pager="false" [options]="slideOpts" *ngIf="storeType !== storeTypeIdEnum.rakadika">
           <ion-slide *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'after'" >
             <div>
-              <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance)" >
+              <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, true)" >
                 <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label>
               </ion-chip>
             </div>

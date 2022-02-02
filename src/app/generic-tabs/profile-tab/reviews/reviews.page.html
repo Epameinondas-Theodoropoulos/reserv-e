@@ -19,45 +19,26 @@
       </ion-text>
     </ion-item>
     <ion-virtual-scroll [items]="reviewReservations" >
-      <ion-item *virtualItem="let reviewReservation;" (click)="goReviewReservation(reviewReservation)" class="virtual">
+      <ion-item *virtualItem="let reviewReservation" (click)="goReviewReservation(reviewReservation)" class="virtual">
         <ion-card>
           <ion-card-header>
               <ion-thumbnail>
-                <img [src]="reviewReservation.review.header.storeAttachmentId">
+                <!-- <ion-img [src]="getIcon(reviewReservation.reservation.companyAttachmentId)"> </ion-img> -->
+                <ion-img  *ngIf="reviewReservation.reservation.companyAttachmentId === 9" src="../../../../assets/img/rakadika/ilisia2.jpg"> </ion-img>
+                <ion-img  *ngIf="reviewReservation.reservation.companyAttachmentId === 1" src="../../../../assets/img/clubs/1.jpg"> </ion-img>
               </ion-thumbnail>
 
             <ion-card-title>
-
-              <!-- <ion-item-group>
-                <ion-item class="title-item1 title">
-                  <ion-text slot="start"> 
-                    {{reviewReservation.reservation?.storeName}} - {{reviewReservation.reservation?.address.city}}
-                  </ion-text>
-                </ion-item>
-
-                
-                <ion-item class="title-item1">
-                  <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
-                  <ion-text slot="end" class="text-rating"  ><b class="ratingColor">{{reviewReservation.review.header.averageStars | number:'1.1-1'}}</b></ion-text>
-                </ion-item>
-              </ion-item-group>
-
-              <ion-item class="title-item2">
-                <ion-text  class="date-1">
-                  Ημ. αξιολόγησης: {{reviewReservation.review.header.createdate | date: 'd/M/yy':'el'}}
-                </ion-text>
-              </ion-item> -->
-
               <ion-grid>
                 <ion-row>
-                  <ion-col size="8">
+                  <ion-col size="9">
                     <ion-item class="title-item1 title" lines="none">
                       <ion-text slot="start"> 
                         {{reviewReservation.reservation?.storeName}} - {{reviewReservation.reservation?.address.city}}
                       </ion-text>
                     </ion-item>
                   </ion-col>
-                  <ion-col size="4" class="ion-text-end">
+                  <ion-col size="3" class="ion-text-end">
                     <ion-item class="title-item1" lines="none">
                       <ion-icon slot="start" name="star" class="ratingColor"></ion-icon> 
                       <ion-text  class="text-rating"  ><b class="ratingColor">{{reviewReservation.review.header.averageStars | number:'1.1-1'}}</b></ion-text>
@@ -65,14 +46,13 @@
                   </ion-col>
                 </ion-row>
                 <ion-row>
-                  <ion-item class="title-item2" lines="none">
+                  <ion-item class="title-item2 title" lines="none">
                     <ion-text  class="date-1">
                       Ημ. αξιολόγησης: {{reviewReservation.review.header.createdate | date: 'd/M/yy':'el'}}
                     </ion-text>
                   </ion-item>
                 </ion-row>
               </ion-grid>
-
             </ion-card-title>
 
             <!-- 

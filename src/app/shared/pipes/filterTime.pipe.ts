@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { DayTimes } from '../models/DayTimes.model';
-
+import * as _ from 'lodash';
 
 @Pipe({
   name: 'filterTime'
@@ -13,9 +13,10 @@ export class FilterTimePipe implements PipeTransform {
     }
 
     if(when === 'before') {
-      return dayTimes.filter(d => parseInt(d.hours) <= 23 && parseInt(d.hours) >= 12);
+      let temp = _.cloneDeep(dayTimes.filter(d => parseInt(d.hours) <= 23 && parseInt(d.hours) >= 12))
+      return temp;
     } else if(when === 'after') {
-      let afterTimes = dayTimes.filter(d => parseInt(d.hours) <= 11 && parseInt(d.hours) >= 0);
+      let afterTimes = _.cloneDeep(dayTimes.filter(d => parseInt(d.hours) <= 11 && parseInt(d.hours) >= 0));
       afterTimes.forEach(a => a.hours === '0' ? a.hours = '12' : a.hours);
       return afterTimes;
     }

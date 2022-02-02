@@ -1,5 +1,5 @@
 import { Availability, DealsAvailability } from "../models/Availability.model"
-import { BarSeatsInfo } from "../models/BarSeatsInfo.model"
+import { BarReservedSeats } from "../models/BarSeatsInfo.model"
 import { Details } from "../models/Details.model"
 import { DetailsType } from "../models/DetailsType.model"
 import { BarSeatsNameEnum, DetailTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
@@ -51573,7 +51573,7 @@ export let FLOOR_PLAN_INFO_2: FloorPlanInfo = {
     ]
 }
 
-export let BAR_SEATS_INFO_1: BarSeatsInfo = {
+export let BAR_SEATS_INFO_1: BarReservedSeats = {
     reservedSeatsInfo: [
         {
             infoId: 'b1',
@@ -52223,6 +52223,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '00',
                         discount: '50'
                     },
+                    {
+                        hours: '0',
+                        minutes: '0',
+                        discount: '50'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                        discount: '50'
+                    },
                 ]
             },
             {
@@ -52532,7 +52542,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         barSeats: {
             maxSeats: 4,
-            places: [
+            barSeatsInfo: [
                 {
                     id: 1,
                     name: 'Εσωτερικός χώρος',
@@ -52750,6 +52760,14 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '0',
                         minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
                     },
                 ]
             },
@@ -53079,11 +53097,12 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Mylos-1',
         storeType: 1,
-        wishDate: new Date(2022, 1, 18, 1, 30),
+        wishDate: new Date(2022, 1, 18, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
-        reservationSeatsInfo: null
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null
     },
     {
         id: 2,
@@ -53110,7 +53129,8 @@ export let ReservationsValidMock: Reservations[] = [
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
-        reservationSeatsInfo: null
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null
     },
     {
         id: 3,
@@ -53133,11 +53153,12 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: 2,
-        wishDate: new Date(2022, 0, 30, 21, 30),
+        wishDate: new Date(2022, 1, 25, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
-        reservationSeatsInfo: null
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null
     },
     {
         id: 4,
@@ -53176,11 +53197,12 @@ export let ReservationsValidMock: Reservations[] = [
                     minPrice: 550,
                 }
             ]
-        }
+        },
+        reservationBarSeatsInfo: null
     },
     {
         id: 5,
-        dealId: 1,
+        dealId: 0,
         cancelled: false,
         address: {
             address: 'Κώστα Βάρναλη 67',
@@ -53188,7 +53210,7 @@ export let ReservationsValidMock: Reservations[] = [
             postalCode: '13123'
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
-        companyId: 4,
+        companyId: 5,
         couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -53199,11 +53221,57 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bar 1',
         storeType: 4,
-        wishDate: new Date(2022, 1, 18, 0, 30),
+        wishDate: new Date(2022, 1, 17, 12, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
-        reservationSeatsInfo: null
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: {
+            selectedBarSeatsInfo: [
+                {
+                    id: 1,
+                    name: 'Εσωτερικός χώρος',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b5',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.BARSEAT
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: 'Ταράτσα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b7',
+                            people: '3 άτομα',
+                            minPeople: 8,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.STAND
+                        },
+                    ]
+                },
+                {
+                    id: 4,
+                    name: 'Αλχημιστής Αυλή',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b10',
+                            people: '8 άτομα',
+                            minPeople: 8,
+                            maxPeople: 8,
+                            minPrice: 80,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                }
+            ]
+        }
     },
     {
         id: 6,
@@ -53224,19 +53292,48 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Ηλύσια Πεδία',
-        storeType: 2,
-        wishDate: new Date(2022, 0, 30, 21, 30),
+        storeName: 'Bar 2',
+        storeType: 4,
+        wishDate: new Date(2022, 1, 17, 22, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
-        reservationSeatsInfo: null
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null
     },
+    {
+        id: 7,
+        dealId: 0,
+        cancelled: false,
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71'
+        },
+        comment: '',
+        companyId: 3,
+        couponcode: '',
+        discount: '10',
+        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        people: 8,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 0,
+        bottles: 0,
+        storeName: 'Ηλύσια Πεδία 2',
+        storeType: 2,
+        wishDate: new Date(2022, 1, 25, 21, 30),
+        companyAttachmentId: 9,
+        companyBannerId: 10,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null
+    }
 ]
 
 export let ReservationsCancelMock: Reservations[] = [
     {
-        id: 5,
+        id: 7,
         dealId: 1,
         cancelled: true,
         address: {
@@ -53260,11 +53357,11 @@ export let ReservationsCancelMock: Reservations[] = [
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 0,
-        reservationSeatsInfo: null
-        
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null
     },
     {
-        id: 6,
+        id: 8,
         dealId: 1,
         cancelled: true,
         address: {
@@ -53288,7 +53385,8 @@ export let ReservationsCancelMock: Reservations[] = [
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 0,
-        reservationSeatsInfo: null
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null
     },
 //     {
 //         id: 3,
@@ -53373,7 +53471,7 @@ export let UserReviews: {data: ReviewResp[]} = {
             header: {
                 companyid:  4,
                 reservationid: 4,
-                comment: 'Πολυ ωραιο μερος 1',
+                comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
                 createdate: new Date('2021-11-20') ,
                 averageStars: 4.5
             },
@@ -53447,7 +53545,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             header: {
                 companyid: 4,
                 averageStars: 4.5,
-                comment: 'Πολυ ωραιο μερος 1',
+                comment: 'Πολυ ωραιο μερος 1. Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
                 createdate: new Date('2021-11-20'),
                 reservationid: 4
             },
@@ -53511,7 +53609,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                         minPrice: 400
                     }
                 ]
-            }
+            },
+            reservationBarSeatsInfo: null
         }
     },
     {
@@ -53563,7 +53662,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             companyAttachmentId: 1,
             companyBannerId: 1,
             pointswon: 250,
-            reservationSeatsInfo: null
+            reservationSeatsInfo: null,
+            reservationBarSeatsInfo: null
         }
     },
     {
@@ -53615,7 +53715,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             companyAttachmentId: 1,
             companyBannerId: 1,
             pointswon: 250,
-            reservationSeatsInfo: null
+            reservationSeatsInfo: null,
+            reservationBarSeatsInfo: null
         }
     },
 ]
