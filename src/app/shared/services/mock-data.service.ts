@@ -51358,7 +51358,7 @@ export let storesTabStores: ListingStores[] = [
         stars: 5,
         starsCount: 453,
         hasParties: false,
-        hasDeals: false,
+        hasDeals: true,
         attachmentId: 7,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
@@ -51577,51 +51577,104 @@ export let BAR_SEATS_INFO_1: BarReservedSeats = {
     reservedSeatsInfo: [
         {
             infoId: 'b1',
-            isAvailable: true
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b2',
-            isAvailable: true
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b3',
-            isAvailable: false //gemisan oles oi theseis apo auto kai den exei alles
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false //gemisan oles oi theseis apo auto kai den exei alles
         },
         {
             infoId: 'b4',
-            isAvailable: false
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b5',
-            isAvailable: true
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b6',
-            isAvailable: false
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b7',
-            isAvailable: true
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b8',
-            isAvailable: false
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b9',
-            isAvailable: true
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b10',
-            isAvailable: true
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b11',
-            isAvailable: true
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
             infoId: 'b12',
-            isAvailable: false
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
+        },
+    ]
+}
+
+export let BAR_SEATS_INFO_2: BarReservedSeats = {
+    reservedSeatsInfo: [
+        {
+            infoId: 'b1',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+        },
+        {
+            infoId: 'b2',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+        },
+        {
+            infoId: 'b3',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false //gemisan oles oi theseis apo auto kai den exei alles
+        },
+        {
+            infoId: 'b4',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+        },
+        {
+            infoId: 'b5',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+        },
+        {
+            infoId: 'b6',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+        },
+        {
+            infoId: 'b7',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+        },
+        {
+            infoId: 'b8',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+        },
+        {
+            infoId: 'b9',
+            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+        },
+        {
+            infoId: 'b10',
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
+        },
+        {
+            infoId: 'b11',
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
+        },
+        {
+            infoId: 'b12',
+            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
     ]
 }
@@ -52027,6 +52080,14 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
                         minutes: '00'
                     },
                 ]
@@ -52557,17 +52618,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b5',
-                            people: '6-8 άτομα',
+                            people: '6-9 άτομα',
                             minPeople: 6,
-                            maxPeople: 8,
+                            maxPeople: 9,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.BARSEAT
                         },
                         {
                             infoId: 'b6',
-                            people: '8 άτομα',
-                            minPeople: 8,
-                            maxPeople: 8,
+                            people: '9 άτομα',
+                            minPeople: 9,
+                            maxPeople: 9,
                             minPrice: 60,
                             seatName: BarSeatsNameEnum.TABLE
                         }
@@ -52625,10 +52686,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b9',
-                            people: '4 άτομα',
-                            minPeople: 4,
-                            maxPeople: 4,
-                            minPrice: 40,
+                            people: '10 άτομα',
+                            minPeople: 10,
+                            maxPeople: 10,
+                            minPrice: 100,
                             seatName: BarSeatsNameEnum.SOFA
                         }
                     ]

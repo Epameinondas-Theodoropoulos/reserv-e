@@ -10,7 +10,8 @@ export enum StoreTypeIdEnum {
     rakadika = 2,
     liveStages = 3,
     bar = 4,
-    beachBar = 5
+    clubsWithPlan = 5,
+    barWithPlan = 6
 }
 
 export enum ErrorCodesEnum {

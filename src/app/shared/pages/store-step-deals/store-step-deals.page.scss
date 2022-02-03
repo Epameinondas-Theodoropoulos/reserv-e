@@ -1,38 +1,15 @@
 ion-content {
-    padding-left: 14px;
-    padding-right: 14px;
+    --padding-start: 14px;
+    --padding-end: 14px;
 }
 
-ion-grid {
-    --ion-grid-columns:  16;
-    ion-item {
-        --padding-start: 0;
-    }
 
-    .labels {
-        ion-icon {
-            font-size: 0.9em;
-        }
-
-        fa-icon {
-            font-size: 0.9em;
-        }
-
-        ion-label {
-            font-size: 0.8em;
-        }
-    }
-
-    div {
-        display: flex;
-        justify-content: center;
-    }
-}
 
 .item-padding {
     --inner-padding-start: 0;
     --padding-start: 0;  //gia android
     --inner-padding-end: 0; //gia ios
+    --padding-end: 0;
 }
 
 .list-items {
@@ -55,6 +32,32 @@ ion-grid {
     .single-bottom {
         border-bottom: 2px solid #aa93c1;
     }
+
+    ion-grid {
+        --ion-grid-columns:  16;
+        ion-item {
+            --padding-start: 0;
+        }
+    
+        .labels {
+            ion-icon {
+                font-size: 0.9em;
+            }
+    
+            fa-icon {
+                font-size: 0.9em;
+            }
+    
+            ion-label {
+                font-size: 0.8em;
+            }
+        }
+    
+        div {
+            display: flex;
+            justify-content: center;
+        }
+    }
 }
 
 .counters {
@@ -71,12 +74,12 @@ ion-grid {
         }
     }
 
-    .titlos {
-        margin-top: 10px;
-        // --background: rgb(215, 215, 255);
-        padding-left: 14px;
-        padding-right: 14px;
-    }
+    // .titlos {
+    //     margin-top: 10px;
+    //     // --background: rgb(215, 215, 255);
+    //     padding-left: 14px;
+    //     padding-right: 14px;
+    // }
 }
 
 .date {
@@ -157,4 +160,41 @@ ion-card {
 
 .note-arrival-time {
     font-size: 0.6em;
+}
+
+
+ion-accordion-group {
+    width: 100%;
+}
+
+.accordion-item {
+    ion-item + ion-grid{
+        margin-top: 5px;
+    }
+    --border-color: black !important;
+    border-color: black !important;
+}
+
+.grid-accordion {
+    background: #3530478f;
+    margin-bottom: 5px;
+    padding: 0;
+    border-radius: 10px 2px 10px 2px;
+
+    ion-item {
+        --inner-padding-start: 5px;
+        --padding-start: 5px;  //gia android
+        --inner-padding-end: 5px; //gia ios
+        --padding-end: 5px;
+        --min-height: 10px;
+        --background: transparent;
+    }
+
+    ion-label {
+        font-size: 0.7em;
+    }
+
+    ion-col {
+        padding: 0;
+    }
 }

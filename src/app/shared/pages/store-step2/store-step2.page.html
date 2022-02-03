@@ -252,7 +252,7 @@
       <ion-list *ngIf="storeType === storeTypeIdEnum.bar && !store.floorPlan.enabled" >
         <ion-item class="accordion-seats" lines="none">
           <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
-            <ion-accordion class="accordion-item" [disabled]="!reservationDay?.inMonth" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of store.barSeats?.barSeatsInfo">
+            <ion-accordion class="accordion-item" [disabled]="!reservationDay?.inMonth || !barSeatsReservedSeats" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of store.barSeats?.barSeatsInfo">
               <ion-item slot="header">
                 <ion-label>{{barSeatsInfo.name}}</ion-label>
               </ion-item>
@@ -281,7 +281,10 @@
                       </ion-row>
                     </ion-grid>
                   </ion-col>
-                  <ion-col size="8">
+                  <ion-col size="2">
+                    <ion-spinner color="tertiary" name="circles" *ngIf="barSeatsLoading"></ion-spinner>
+                  </ion-col>
+                  <ion-col size="6">
                     <ion-grid *ngIf="barSeatsInfoDetails.minPrice !== 0">
                       <ion-row>
                         <ion-col>

@@ -18,7 +18,7 @@ import {
 } from "@ionic/angular";
 import { MonthViewDay } from "calendar-utils";
 import { ActivatedRoute, Router } from "@angular/router";
-import { BehaviorSubject, Subject, Subscription } from "rxjs";
+import { BehaviorSubject, interval, Subject, Subscription } from "rxjs";
 import {
   CalendarEvent,
   CalendarMonthViewBeforeRenderEvent,
@@ -52,6 +52,7 @@ import { DetailsModalPage } from "../details/details-modal.page";
 import { LOGO_IMAGE } from "../../services/mock-data.service";
 import { BarReservedSeats, BarReservedSeatsInfo } from "../../models/BarSeatsInfo.model";
 import { ReservationInfo } from "../../models/ReservationInfo.model";
+import { filter, mergeMap, timeInterval } from "rxjs/operators";
 
 const colors: any = {
   red: {
@@ -209,8 +210,10 @@ export class StoreStep2Presenter {
   barPlacesEnumArr: string[] = [];
   barSelectedSeats: BarSelectedSeatsInfo[] = [];
   // barCurrentSelectedSeat: BarSeatsInfoDetails;
-  barSeatsInfo: BarReservedSeats;
+  barSeatsReservedSeats: BarReservedSeats;
   fetchBarSeatsSubject$ = new Subject<boolean>();
+  fetchBarSeatsInfoSub: Subscription;
+  barSeatsLoading: boolean = false;
 
   constructor(
     private navCtrl: NavController,
@@ -336,7 +339,7 @@ export class StoreStep2Presenter {
                   if(this.fromTab === TabsEnum.RESERVATIONS) {
                     
                     this.currentReservedDay = new Date(
-                    this.reservationInfo.currentReservedDay
+                      this.reservationInfo.currentReservedDay
                     );
 
                     this.attendanceTime = {
@@ -1103,8 +1106,6 @@ export class StoreStep2Presenter {
             }
           }
 
-          console.log(this.storeSchedule);
-
           this.refreshSelectedDayInCalendar();
         }
 
@@ -1240,11 +1241,17 @@ export class StoreStep2Presenter {
       } else if(this.storeType === StoreTypeIdEnum.bar && !this.store.floorPlan.enabled) {
         this.barSelectedSeats = [];
         this.checkAvailability();
-        this.fetchBarSeatsSubject$.subscribe(resp => {
-          this.fetchBarSeatsInfo();
-        });
+        this.fetchBarSeats();
       }
     }
+  }
+
+  fetchBarSeats() {
+    this.subs.push(this.fetchBarSeatsSubject$.subscribe(resp => {
+      // every time that the day changes should unsubscribe and begin a new interval
+      // this.fetchBarSeatsInfoSub?.unsubscribe();
+      this.fetchBarSeatsInfo();
+    }));
   }
 
   attendanceTimeSelection(attendanceTime: DayTimes, after: boolean): void {
@@ -1398,40 +1405,71 @@ export class StoreStep2Presenter {
   
   }
 
-  selecteBarSeat(barSeatsInfo: BarSeatsInfo, infoId: string) {
-    const reservedSeatInfo: BarReservedSeatsInfo = this.barSeatsInfo.reservedSeatsInfo.find(b => b.infoId === infoId);
-    // const haveAlreadyPickedPlace: BarSeatsInfo = this.barSelectedSeats.find(b => b.id === barSeatsInfo.id);
-
+  selecteBarSeat(barSeatsInfo: BarSeatsInfo, infoId: string): void {
+    const reservedSeatInfoPrevious: BarReservedSeatsInfo = this.barSeatsReservedSeats.reservedSeatsInfo.find(b => b.infoId === infoId);
     const haveAlreadyPickedBarSeat: BarSelectedSeatsInfo = this.barSelectedSeats.find(b => b.infoId === infoId);
-    
-    let tempBarSeat: BarSeatsInfoDetails = barSeatsInfo.barSeatsInfoDetails.find(b => b.infoId === infoId);
 
-    if(tempBarSeat && this.reservationDay?.inMonth && reservedSeatInfo.isAvailable) {
-      if(!haveAlreadyPickedBarSeat && this.store.barSeats?.maxSeats > this.barSelectedSeats.length) {
-        // this.barSelectedSeats.push(barSeatInfoDetails);
-        this.barSelectedSeats.push({
-          id: barSeatsInfo.id,
-          name: barSeatsInfo.name,
-          ...tempBarSeat
+    if(reservedSeatInfoPrevious.isAvailable && !haveAlreadyPickedBarSeat && this.store.barSeats?.maxSeats > this.barSelectedSeats.length) {
+      this.barSeatsLoading = true;
+      this.subs.push(this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id).subscribe(barSeatsReservedSeats => {
+        console.log('---FetchBarInfo---');
+        this.barSeatsReservedSeats = barSeatsReservedSeats;
+        barSeatsReservedSeats.reservedSeatsInfo.forEach(b => {
+          if(!b.isAvailable) {
+            this.rendered.setStyle(document.getElementById(b.infoId), 'opacity', '0.5');
+            this.rendered.removeClass(document.getElementById(b.infoId), 'selected-row');
+          }
         });
-
-      } else if (haveAlreadyPickedBarSeat && this.store.barSeats?.maxSeats >= this.barSelectedSeats.length && this.barSelectedSeats.length > 0) {
-        const index = this.barSelectedSeats.indexOf(haveAlreadyPickedBarSeat);
-        this.barSelectedSeats.splice(index, 1);
-      }
+        
+        const reservedSeatInfo: BarReservedSeatsInfo = this.barSeatsReservedSeats.reservedSeatsInfo.find(b => b.infoId === infoId);
+      
+        let tempBarSeat: BarSeatsInfoDetails = barSeatsInfo.barSeatsInfoDetails.find(b => b.infoId === infoId);
+    
+        if(tempBarSeat && this.reservationDay?.inMonth && reservedSeatInfo.isAvailable) {
+          this.barSelectedSeats.push({
+            id: barSeatsInfo.id,
+            name: barSeatsInfo.name,
+            ...tempBarSeat
+          });
+        }
+        this.barSeatsLoading = false;
+      }));
+    } else if (haveAlreadyPickedBarSeat && this.store.barSeats?.maxSeats >= this.barSelectedSeats.length && this.barSelectedSeats.length > 0) {
+      const index = this.barSelectedSeats.indexOf(haveAlreadyPickedBarSeat);
+      this.barSelectedSeats.splice(index, 1);
     }
+
   }
 
-  fetchBarSeatsInfo() {
+  fetchBarSeatsInfo(): void {
     if(this.reservationDay?.inMonth) {
-      this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id).subscribe(barSeatsInfo => {
-        this.barSeatsInfo = barSeatsInfo;
-        barSeatsInfo.reservedSeatsInfo.forEach(b => {
+      // this.barSeatsLoading = true;
+      // this.barSeatsReservedSeats = null;
+      // let timer = interval(5*1000);
+      // this.fetchBarSeatsInfoSub = timer.pipe(
+      //   timeInterval(),
+      //   filter(() => this.reservationDay?.inMonth ? true : false),
+      //   mergeMap(() => this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id))
+      // ).subscribe(barSeatsReservedSeats => {
+      //   console.log('---FetchBarInfo every 30sec---');
+      //   this.barSeatsReservedSeats = barSeatsReservedSeats;
+      //   barSeatsReservedSeats.reservedSeatsInfo.forEach(b => {
+      //     if(!b.isAvailable) {
+      //       this.rendered.setStyle(document.getElementById(b.infoId), 'opacity', '0.5');
+      //     }
+      //   });
+      //   this.barSeatsLoading = false;
+      // });
+
+      this.subs.push(this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id).subscribe(barSeatsReservedSeats => {
+        console.log('---FetchBarInfo---');
+        this.barSeatsReservedSeats = barSeatsReservedSeats;
+        barSeatsReservedSeats.reservedSeatsInfo.forEach(b => {
           if(!b.isAvailable) {
             this.rendered.setStyle(document.getElementById(b.infoId), 'opacity', '0.5');
           }
         });
-      });
+      }));
     }
   }
 
@@ -1477,7 +1515,7 @@ export class StoreStep2Presenter {
           modalEl.present();
           modalEl.onWillDismiss().then((data) => {
             if (data.data.open) {
-              const deal: DealModal = {
+              let deal: DealModal = {
                 dealId: data.data.deal.id,
                 findDay: findDay,
                 name: this.store.name,
@@ -1486,6 +1524,15 @@ export class StoreStep2Presenter {
                 storeType: this.store.storeType,
                 participationPoints: this.store.participationPoints
               };
+
+              if(this.storeType === StoreTypeIdEnum.bar) {
+                deal.barDealInfo = {
+                  barPlacesEnumArr: this.barPlacesEnumArr,
+                  barSeatsInfo: this.store.barSeats.barSeatsInfo,
+                  barMaxSeats: this.store.barSeats.maxSeats
+                }
+              }
+
               this.storage.set("dealModal", deal).then((resp) => {
                 const animations: NavigationOptions = {
                   animation: enter_leavingAnimation,
@@ -1533,6 +1580,7 @@ export class StoreStep2Presenter {
 
   continueStep3(): void {
     if(this.selectedSeats?.length > 0 || this.barSelectedSeats.length > 0) {
+
       this.alertCtrl.create({
         keyboardClose: true,
         backdropDismiss: false,
@@ -1617,6 +1665,7 @@ export class StoreStep2Presenter {
   }
 
   onDestroy(): void { 
+    this.fetchBarSeatsInfoSub?.unsubscribe();
     this.subs.forEach(s => s.unsubscribe());
   }
   

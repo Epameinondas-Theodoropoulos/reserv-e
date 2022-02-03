@@ -1,8 +1,9 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { Deals } from 'src/app/shared/models/deals.model';
 import { DayTimes } from '../../models/DayTimes.model';
+import { BarSeatsInfo, BarSeatsInfoDetails } from '../../models/SeatsInfo.model';
 import { StoreStepDealsPresenter } from './store-step-deals.presenter';
 @Component({
   selector: 'app-store-step-deals',
@@ -31,8 +32,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.dealStoreSchedule;
   }
 
-  get time() {
-    return this.presenter.time;
+  get rakadikaTime() {
+    return this.presenter.rakadikaTime;
   }
 
   get availability() {
@@ -75,9 +76,38 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.slideOptsTimes;
   }
 
+  get barSeatsReservedSeats() {
+    return this.presenter.barSeatsReservedSeats;
+  }
+
+  get barPlacesEnumArr() {
+    return this.presenter.barPlacesEnumArr;
+  }
+
+  get barSeatsInfo() {
+    return this.presenter.barSeatsInfo;
+  }
+
+  get barSelectedSeatsInfoIds() {
+    return Array.from(this.presenter.barSelectedSeats, ({infoId}) => infoId);
+  }
+
+  get barSelectedSeats() {
+    return this.presenter.barSelectedSeats;
+  }
+
+  get barSeatsLoading() {
+    return this.presenter.barSeatsLoading;
+  }
+
+  get after() {
+    return this.presenter.after;
+  }
+
   constructor(
     private route: ActivatedRoute,
-    private presenter: StoreStepDealsPresenter
+    private presenter: StoreStepDealsPresenter,
+    private rendered: Renderer2
   ) { }
 
   ngOnInit() {
@@ -85,7 +115,7 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
   }
 
   ionViewWillEnter() {
-    this.presenter.willEnter();
+    this.presenter.willEnter(this.rendered);
   }
 
   selectDeal(deals: Deals): void {
@@ -132,8 +162,8 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.getMinutes(hours);
   }
 
-  attendanceTimeSelection(attendanceTime: DayTimes) {
-    this.presenter.attendanceTimeSelection(attendanceTime);
+  attendanceTimeSelection(attendanceTime: DayTimes, after: boolean) {
+    this.presenter.attendanceTimeSelection(attendanceTime, after);
   }
 
   continueStep3() {
@@ -142,6 +172,18 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
 
   back() {
     this.presenter.back();
+  }
+
+  checkSelecteBarClass(barSeatInfoDetails: BarSeatsInfoDetails): string {
+    if((this.barSelectedSeatsInfoIds.find(info => info === barSeatInfoDetails.infoId))) {
+      return 'selected-row';
+    } else {
+      return '';
+    }
+  }
+
+  selecteBarSeat(barSeatsInfo: BarSeatsInfo, infoId: string, maxPeople: number): void {
+    this.presenter.selecteBarSeat(barSeatsInfo, infoId, maxPeople);
   }
 
   ngOnDestroy() {

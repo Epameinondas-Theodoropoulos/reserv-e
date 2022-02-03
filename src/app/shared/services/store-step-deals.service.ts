@@ -8,8 +8,9 @@ import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.mod
 import { ErrorService } from "src/app/shared/services/error.service";
 import { Days, StoresService } from "src/app/shared/services/stores.service";
 import { DealsAvailability } from "../models/Availability.model";
-import { StepDealsAvailability, StepDealsAvailabilityRakadika } from "./mock-data.service";
+import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, StepDealsAvailability, StepDealsAvailabilityRakadika } from "./mock-data.service";
 import { DealStoreSchedule } from "../models/DealStoreSchedule.model";
+import { BarReservedSeats } from "../models/BarSeatsInfo.model";
 
 @Injectable()
 export class StoreStepDealsService {
@@ -123,28 +124,35 @@ export class StoreStepDealsService {
             await toast.present();
         }
 
-        fetchStoreDealsSchedule(storeId: number, dayId: number) {
-            this.days = this.storesService.days;
-            //dokimi an den exei deals ti ginetai na kanw
-            return this.storesService.fetchStepStoreDetails(storeId)
-            .pipe(
-                map(store => {
-                    let storeSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
-                    let mapStoreSchedule = {
-                        ...storeSchedule,
-                        maxPeople: store.maxPeople
-                    }
-                    return mapStoreSchedule;
-                }),
-                tap((storeSchedule: DealStoreSchedule) => {
-                    this._storeDealsSchedule.next(storeSchedule);
-                }),
-                catchError(err => {
-                    this.errorService.presentFailedAlert('Πρόβλημα στην εύρεση των deals για το μαγαζι', err);
-                    return EMPTY;
-                })
-            )
-        }
+    fetchStoreDealsSchedule(storeId: number, dayId: number) {
+        this.days = this.storesService.days;
+        //dokimi an den exei deals ti ginetai na kanw
+        return this.storesService.fetchStepStoreDetails(storeId)
+        .pipe(
+            map(store => {
+                let storeSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
+                let mapStoreSchedule = {
+                    ...storeSchedule,
+                    maxPeople: store.maxPeople
+                }
+                return mapStoreSchedule;
+            }),
+            tap((storeSchedule: DealStoreSchedule) => {
+                this._storeDealsSchedule.next(storeSchedule);
+            }),
+            catchError(err => {
+                this.errorService.presentFailedAlert('Πρόβλημα στην εύρεση των deals για το μαγαζι', err);
+                return EMPTY;
+            })
+        )
+    }
+
+    fetchBarSeatsInfo(date: Date, storeId: number): Observable<BarReservedSeats> {
+        let seats = Math.floor(Math.random() * 10) > 5 ? BAR_SEATS_INFO_1 : BAR_SEATS_INFO_2
+        return of(seats).pipe(
+            delay(1000)
+        );
+    }
 }
 
 // 29-12-2021

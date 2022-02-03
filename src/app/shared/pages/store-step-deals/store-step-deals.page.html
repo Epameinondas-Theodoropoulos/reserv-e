@@ -82,7 +82,7 @@
       </ion-slides>
     </ion-item>
 
-    <ion-item-group class="group-counters">
+    <ion-item-group class="group-counters" *ngIf="storeType !== storeTypeIdEnum.bar">
       <ion-grid>
         <ion-row>
           <ion-col size="7">
@@ -111,7 +111,7 @@
             </div>
           </ion-col>
         </ion-row>
-        <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika && storeType !== storeTypeIdEnum.bar">
+        <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika">
           <ion-col size="7">
             <ion-item class="item-padding-start labels">
               <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
@@ -140,6 +140,71 @@
       </ion-grid>
     </ion-item-group>
 
+    <ion-item lines="full" *ngIf="storeType === storeTypeIdEnum.bar" id="barSeats">
+      <ion-label>
+       Επιλέξτε Θέσεις
+      </ion-label>
+    </ion-item>
+    
+    <ion-list *ngIf="storeType === storeTypeIdEnum.bar" >
+      <ion-item class="item-padding" lines="none">
+        <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
+          <ion-accordion class="accordion-item" [disabled]="!barSeatsReservedSeats" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of barSeatsInfo">
+            <ion-item slot="header">
+              <ion-label>{{barSeatsInfo.name}}</ion-label>
+            </ion-item>
+            <ion-grid slot="content" class="grid-accordion" *ngFor="let barSeatsInfoDetails of barSeatsInfo.barSeatsInfoDetails" >
+              <ion-row 
+                [id]="'d'+barSeatsInfoDetails.infoId"
+                (click)="selecteBarSeat(barSeatsInfo, barSeatsInfoDetails.infoId, barSeatsInfoDetails.maxPeople)"
+                [ngClass]="checkSelecteBarClass(barSeatsInfoDetails)" 
+                *ngIf="dealInfo.maxPeople <= barSeatsInfoDetails.maxPeople"> 
+                <ion-col size="4">
+                  <ion-item >
+                    <ion-label>{{barSeatsInfoDetails.seatName}}</ion-label>
+                  </ion-item>
+                  <!-- <ion-grid>
+                    <ion-row>
+                      <ion-col>
+                        <ion-item >
+                          <ion-label>{{barSeatsInfoDetails.seatName}}</ion-label>
+                        </ion-item>
+                      </ion-col>
+                    </ion-row>
+                    <ion-row>
+                      <ion-col>
+                        <ion-item >
+                          <ion-label *ngIf="barSeatsInfoDetails.minPeople !== barSeatsInfoDetails.maxPeople">
+                            {{barSeatsInfoDetails.minPeople}}-{{barSeatsInfoDetails.maxPeople}} άτομα
+                          </ion-label>
+                          <ion-label *ngIf="barSeatsInfoDetails.minPeople === barSeatsInfoDetails.maxPeople">
+                            {{barSeatsInfoDetails.maxPeople}} άτομα
+                          </ion-label>
+                        </ion-item>
+                      </ion-col>
+                    </ion-row>
+                  </ion-grid> -->
+                </ion-col>
+                <ion-col size="2">
+                  <ion-spinner color="tertiary" name="circles" *ngIf="barSeatsLoading"></ion-spinner>
+                </ion-col>
+                <ion-col size="6"> 
+                  <ion-item >
+                    <ion-label class="ion-text-end" *ngIf="barSeatsInfoDetails.minPeople !== barSeatsInfoDetails.maxPeople">
+                      {{barSeatsInfoDetails.minPeople}}-{{barSeatsInfoDetails.maxPeople}} άτομα
+                    </ion-label>
+                    <ion-label class="ion-text-end" *ngIf="barSeatsInfoDetails.minPeople === barSeatsInfoDetails.maxPeople">
+                      {{barSeatsInfoDetails.maxPeople}} άτομα
+                    </ion-label>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-accordion>
+        </ion-accordion-group>
+      </ion-item>
+    </ion-list>
+
     <!-- Not for now. For future development -->
 
     <!-- <ion-item class="list-items">
@@ -161,7 +226,7 @@
       <ion-slides pager="false" [options]="slideOptsTimes" *ngIf="storeType !== storeTypeIdEnum.rakadika">
         <ion-slide *ngFor="let attendance of dealStoreSchedule?.dayTimes | filterTime:'before'" >
           <div class="time">
-            <ion-chip [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance)" >
+            <ion-chip [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && !after  ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, false)" >
               <ion-label>{{attendance.hours}}:{{attendance.minutes}} μ.μ.</ion-label>
             </ion-chip>
           </div>
@@ -175,7 +240,7 @@
       <ion-slides pager="false" [options]="slideOptsTimes" *ngIf="storeType !== storeTypeIdEnum.rakadika">
         <ion-slide *ngFor="let attendance of dealStoreSchedule?.dayTimes | filterTime:'after'" >
           <div>
-            <ion-chip [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance)" >
+            <ion-chip [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, true)" >
               <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label>
             </ion-chip>
           </div>
@@ -184,35 +249,33 @@
     </ion-item-group>
 
     <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="select-time" [ngClass]="!selectedDeal ? 'btnDisable' : ''"  (click)="showPicker()">
-      <ion-label slot="start" *ngIf="!time">
+      <ion-label slot="start" *ngIf="!rakadikaTime">
         Διάλεξε ώρα
       </ion-label>
-      <ion-label slot="start" *ngIf="time">
+      <ion-label slot="start" *ngIf="rakadikaTime">
         Ώρα άφιξης
       </ion-label> 
-      <ion-text *ngIf="time" slot="end">
-        {{time.hours}}:{{time.minutes}} 
+      <ion-text *ngIf="rakadikaTime" slot="end">
+        {{rakadikaTime.hours}}:{{rakadikaTime.minutes}} 
       </ion-text>
     </ion-item>
-
-    <!-- <ion-item class="item-padding"  *ngIf="storeType === storeTypeIdEnum.rakadika">
-      <div class="ion-text-center note">
-        <ion-note>Θα εμφανίζει μόνο τις διαθέσιμες ώρες</ion-note>
-      </div>
-    </ion-item> -->
     
   </ion-list>
 </ion-content>
 
 
 <ion-footer>
-  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.bar ) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!availability || !attendanceTime || !this.selectedDeal" 
+  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!availability || !attendanceTime || !selectedDeal" 
    > 
-    Συνέχεια CLB
+    Συνέχεια CL
   </ion-button>
 
-  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!time || !this.selectedDeal" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!rakadikaTime || !selectedDeal" 
   > 
    Συνέχεια R
  </ion-button>
+ <ion-button *ngIf="(storeType === storeTypeIdEnum.bar ) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!attendanceTime || !selectedDeal || barSelectedSeats.length <= 0" 
+ > 
+  Συνέχεια B
+</ion-button>
 </ion-footer>

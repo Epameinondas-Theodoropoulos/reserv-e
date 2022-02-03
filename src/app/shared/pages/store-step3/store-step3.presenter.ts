@@ -68,6 +68,10 @@ export class StoreStep3PagePresenter {
     return this.reservationForm.get('couponcode');
   }
 
+  get comment() {
+    return this.reservationForm.get('comment');
+  }
+
   wishDate: Date;
 
   constructor(

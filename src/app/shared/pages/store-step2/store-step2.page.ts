@@ -172,6 +172,14 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.after;
   }
 
+  get barSeatsLoading() {
+    return this.presenter.barSeatsLoading;
+  }
+
+  get barSeatsReservedSeats() {
+    return this.presenter.barSeatsReservedSeats;
+  }
+
   // get canSelectBarSeat() {
   //   return this.presenter.canSelectBarSeat;
   // }
@@ -295,7 +303,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     if((this.barSelectedSeatsInfoIds.find(info => info === barSeatInfoDetails.infoId)) && this.reservationDay?.inMonth) {
       return 'selected-row';
     } else {
-      return '';
+      return null;
     }
   }
 

@@ -40,6 +40,8 @@ export class ConfirmationService {
                 // return this.appHttpClient.post(environment.endpoints.store.reservation, reservation);
             }),
             catchError(error => {
+                // Prepei na epistrefei error se periptwsi pou egine kratisi alla i thesi i i diathesimotita den einai pleon  diathesimi. Me ayto to 
+                // error tha ton gyrname pisw sthn kratisi sto step2 me ena minima: 'I diathesimotita teleiwse gia thn thesi pou epilexate'
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αποστολή της κράτησης', 'confirmation');
                 // if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
                 //     this.storage.set('redirection', {

@@ -105,6 +105,10 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.wishDate;
   }
 
+  get comment() {
+    return this.presenter.comment;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private presenter: StoreStep3PagePresenter
