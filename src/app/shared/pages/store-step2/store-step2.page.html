@@ -33,11 +33,11 @@
           </ion-item>
 
           <app-calendar
-            *ngIf="(fromTab === tabsEnum.RESERVATIONS && reservationDay) || fromTab === tabsEnum.PROFILE || fromTab === tabsEnum.STORES"
+            *ngIf="(fromTab === tabsEnum.RESERVATIONS && (reservationDay$ | async)) || fromTab === tabsEnum.PROFILE || fromTab === tabsEnum.STORES"
             [calendarEvents]="calendarEvents"
             [refresh]="refresh"
             [availabilityLoading]="availabilityLoading"
-            [reservationDay]="reservationDay"
+            [reservationDay]="reservationDay$ | async"
             (renderEvent$)="beforeMonthViewRender($event)"
             (selectedDay$)="selectedDay($event)"
           > </app-calendar>
@@ -208,7 +208,6 @@
         </ion-item>
     
         <app-calendar
-          
           [calendarEvents]="calendarEvents"
           [refresh]="refresh"
           [availabilityLoading]="availabilityLoading"

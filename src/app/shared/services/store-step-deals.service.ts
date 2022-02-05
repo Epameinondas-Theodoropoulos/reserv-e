@@ -52,7 +52,7 @@ export class StoreStepDealsService {
                     }
                     
                     if(storeType === StoreTypeIdEnum.rakadika) {
-                        console.log('Deal Availiability: ', StepDealsAvailabilityRakadika);
+                        console.log('Deal Availiability Rakadika: ', StepDealsAvailabilityRakadika);
                         if(!StepDealsAvailabilityRakadika.availability) {
                             StepDealsAvailabilityRakadika.dayTimes = [];
                         }

@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title >{{eventName}} </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">
+        <ion-icon name="close-circle-outline" ></ion-icon>      
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content >
+
+
+    <ion-card *ngIf="viewEntered">
+      <!-- <ion-card-header>
+        <ion-card-title> {{deal.description}} </ion-card-title>
+      </ion-card-header> -->
+      
+      <ion-card-content [ngClass]="open === true ? 'isOpened' : 'notOpened'">
+        <ion-text>Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event </ion-text>
+        <ion-text>Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event </ion-text>
+        <ion-text>Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event </ion-text>
+        <!-- <ion-chip *ngIf="storeType === storeTypeIdEnum.rakadika">
+          Ανά {{deal.maxPeople}} άτομα
+        </ion-chip>
+        <ion-chip *ngIf="storeType === storeTypeIdEnum.rakadika">
+          Τιμή ανά άτομο: {{deal.price}}€
+        </ion-chip>
+        <ion-chip *ngIf="storeType !== storeTypeIdEnum.rakadika">
+          Μέγιστα άτομα: {{deal.maxPeople}} Τιμή: {{deal.price}}€
+        </ion-chip> -->
+      </ion-card-content>
+    </ion-card>
+
+
+
+</ion-content>

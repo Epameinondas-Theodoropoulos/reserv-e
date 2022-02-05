@@ -61,7 +61,6 @@ export class AppComponent implements OnInit, OnDestroy {
   connectivity: boolean;
 
   ngOnInit() {
-    console.log('userIsAuthneticated ngonint 1')
     this.storage.remove('perioxiData');
     this.storage.remove('filtersData');
     this.storage.remove('map_current_city');
@@ -90,7 +89,6 @@ export class AppComponent implements OnInit, OnDestroy {
          this.navCtrl.navigateRoot('auth', options);
       }
       this.previousAuthState = isAuth;
-      console.log('userIsAuthneticated ngonint')
     });
   }
 

@@ -25,8 +25,6 @@ import { StorageService } from "src/app/shared/services/storage.service";
           state: RouterStateSnapshot
         ): Observable<boolean> | Promise<boolean> | boolean
       {
-
-        console.log('Store Step3 Guard')
         return this.authService.userIsAuthneticated
         .pipe(
           take(1),

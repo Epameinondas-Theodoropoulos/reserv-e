@@ -145,7 +145,8 @@ export class ReservationPage implements OnInit, OnDestroy {
       currentReservedPeople: this.reservation.people,
       currentReservedBottles: this.reservation.bottles,
       currentReservedSeatsInfo: this.reservation.reservationSeatsInfo,
-      currentReservedBarSeatsInfo: this.reservation.reservationBarSeatsInfo
+      currentReservedBarSeatsInfo: this.reservation.reservationBarSeatsInfo,
+      discount: this.reservation.discount
     }
 
     if(this.reservation.dealId) {

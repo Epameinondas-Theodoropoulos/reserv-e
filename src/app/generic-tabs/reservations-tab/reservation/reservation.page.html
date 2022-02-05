@@ -82,19 +82,24 @@
        </ion-label>
       </ion-item>
 
+      <ion-item *ngIf="reservation.dealId" class="deal">
+        <ion-chip slot="start" color="success" >
+          <ion-label>Deal</ion-label>
+        </ion-chip>
+        <ion-label slot="end" class="ion-text-wrap"> {{reservation.dealDescription}} </ion-label>
+      </ion-item>
+
       <ion-item *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.discount !== '0'" class="discount">
-        <ion-label>
-          Έκπτωση <span> {{reservation.discount}}% </span> στον τελικό λογαριασμό
+        <ion-chip slot="start" color="success" >
+          <ion-label>Έκπτωση</ion-label>
+        </ion-chip>
+        <ion-label slot="end" class="ion-text-wrap">
+          <span> {{reservation.discount}}% </span> στον τελικό λογαριασμό
         </ion-label>
       </ion-item>
 
-      <ion-item *ngIf="reservation.dealId" class="deal">
-        <ion-chip color="success" >
-          <ion-label>Έκανες κράτηση με Deal</ion-label>
-        </ion-chip>
-      </ion-item>
     </ion-item-group>
-
+    
     <ion-item lines="full" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 || reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0">
       <ion-label>
        Επιλεγμένες Θέσεις

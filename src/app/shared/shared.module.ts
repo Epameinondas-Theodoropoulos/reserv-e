@@ -16,6 +16,7 @@ import { InfoPageModule } from './pages/info/info.module';
 import { ConfirmPhoneModalPageModule } from './pages/confirm-phone-modal/confirm-phone-modal.module';
 import { FilterTimePipe } from './pipes/filterTime.pipe';
 import { ReservationDetailComponent } from './components/reservation-detail/reservation-detail.component';
+import { EventModalPageModule } from './pages/event-modal/event-modal.module';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import { ReservationDetailComponent } from './components/reservation-detail/rese
     DealModalPageModule,
     FontAwesomeModule,
     DetailsModalPageModule,
-    ConfirmPhoneModalPageModule
+    ConfirmPhoneModalPageModule,
+    EventModalPageModule
     // InfoPageModule
   ],
   exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe, FaIconComponent, FilterTimePipe, ReservationDetailComponent],

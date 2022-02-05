@@ -191,33 +191,6 @@
       </ion-row>
     </ion-grid>
 
-
-    <!-- <ion-grid class="grid-seats" *ngIf="barSelectedSeats?.length > 0 && preReservationDetails.storeType === storeTypeIdEnum.bar">
-      <ion-row *ngFor="let slcBarSeat of barSelectedSeats">
-        <ion-col size="6">
-          <ion-item lines="none" class="seat-item-1">
-            <ion-icon slot="start" name="walk-sharp"></ion-icon>
-            <ion-label class="text" *ngIf="slcBarSeat.minPeople !== slcBarSeat.maxPeople">
-              {{slcBarSeat.minPeople}}-{{slcBarSeat.maxPeople}} άτομα
-            </ion-label>
-            <ion-label class="text" *ngIf="slcBarSeat.minPeople === slcBarSeat.maxPeople">
-              {{slcBarSeat.maxPeople}} άτομα
-            </ion-label>
-          </ion-item>
-        </ion-col>
-        <ion-col size="6" >
-          <ion-item lines="none" class="seat-item-2">
-            <ion-label class="text ion-text-end" *ngIf="slcBarSeat.minPrice > 0">
-              ελάχιστη κατανάλωση {{slcBarSeat.minPrice}}€
-            </ion-label>
-            <ion-label class="text ion-text-end" *ngIf="slcBarSeat.minPrice <= 0">
-              Χωρίς ελάχιστη κατανάλωση
-            </ion-label>
-          </ion-item>
-        </ion-col>
-      </ion-row>
-    </ion-grid> -->
-
     <ion-item class="map-btn map item-border" button (click)="navigateToStore()">
       <div class="map-text">
         <ion-label class="map-label1" >{{preReservationDetails.address.address}},</ion-label>

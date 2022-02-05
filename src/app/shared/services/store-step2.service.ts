@@ -10,9 +10,10 @@ import * as moment from 'moment';
 import { Availability } from "../models/Availability.model";
 import { ErrorService } from "./error.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { BAR_SEATS_INFO_1, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, SVGTEST } from "./mock-data.service";
+import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, SVGTEST } from "./mock-data.service";
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model";
 import { BarReservedSeats } from "../models/BarSeatsInfo.model";
+import { MonthViewDay } from "calendar-utils";
 
 @Injectable()
 export class StoreStep2Service {
@@ -42,7 +43,7 @@ export class StoreStep2Service {
         return this.authService.userId;
     }
 
-    fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, storeType?: number, reservationId?: number, fromPage?: string): Observable<Availability[]> {
+    fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, reservationDay: MonthViewDay<any>, storeType?: number, reservationId?: number, fromPage?: string): Observable<Availability[]> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -75,7 +76,8 @@ export class StoreStep2Service {
 
                 if(availabilityDays && availabilityDays.length > 0 ) {
                     availabilityDays.forEach(day => {
-                        const dayAvailability = this.getUtcOffset(new Date('2022-2-28'));
+                        // const dayAvailability = this.getUtcOffset(new Date('2022-2-28'));
+                        const dayAvailability = new Date('2022-2-28');
                         day.date = dayAvailability;
                         day.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
     
@@ -113,6 +115,61 @@ export class StoreStep2Service {
                                 ]
                         mapAvailabilityDays.push(day);
                     });
+                    if(reservationId) {
+                        debugger;
+                        const rDate = reservationDay.date;
+                        const rMonth = rDate.getMonth();
+                        const rDay = rDate.getDate();
+                        const rYear = rDate.getFullYear();
+                        mapAvailabilityDays.forEach(m => {
+                            if(m.date.getTime() === reservationDay.date.getTime()) {
+                                debugger;
+                                m.availability = true;
+                                m.dayTimes = [
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '5'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '10'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '15'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '20'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '25'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '30'
+                                    },
+                                    {
+                                        hours: '0',
+                                        minutes: '00',
+                                        discount: '30'
+                                    },
+                                    {
+                                        hours: '0',
+                                        minutes: '30',
+                                        discount: '30'
+                                    },
+                                ]
+                            }
+                        })
+                    }
                     return mapAvailabilityDays;
                 } else {
                     let d = new Date().getDate();
@@ -125,7 +182,8 @@ export class StoreStep2Service {
                             isOpen: true
                         };
 
-                        const dayAvailability = this.getUtcOffset(new Date('2022-2-'+i));
+                        // const dayAvailability = this.getUtcOffset(new Date('2022-2-'+i));
+                        const dayAvailability = new Date('2022-2-'+i);
                         av.date = dayAvailability;
                         const availability = Math.floor(Math.random() * 21) > 5 ? true : false;
                         av.availability = availability;
@@ -174,12 +232,76 @@ export class StoreStep2Service {
                                     minutes: '30',
                                     discount: '30'
                                 },
-                    ]
+                                {
+                                    hours: '21',
+                                    minutes: '30',
+                                    discount: '30'
+                                },
+                            ]
                         }
                         mapAvailabilityDays.push(av);
                     } 
                     console.log(mapAvailabilityDays);
 
+                    if(reservationId) {
+                        const rDate = reservationDay.date;
+                        const rMonth = rDate.getMonth();
+                        const rDay = rDate.getDate();
+                        const rYear = rDate.getFullYear();
+                        mapAvailabilityDays.forEach(m => {
+                            if(m.date.getTime() === reservationDay.date.getTime()) {
+                                debugger;
+                                m.availability = true;
+                                m.dayTimes = [
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '5'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '10'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '15'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '20'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '25'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '30'
+                                    },
+                                    {
+                                        hours: '0',
+                                        minutes: '00',
+                                        discount: '30'
+                                    },
+                                    {
+                                        hours: '0',
+                                        minutes: '30',
+                                        discount: '30'
+                                    },
+                                    {
+                                        hours: '21',
+                                        minutes: '30',
+                                        discount: '30'
+                                    },
+                                ]
+                            }
+                        })
+                    }
                     return mapAvailabilityDays;
                     // throw new Error(ErrorCodesEnum.NO_AVAILABILITY); prosorina off giati den douleuei to apo panw endpoint
                 }
@@ -206,9 +328,17 @@ export class StoreStep2Service {
         return of(MaximumPeopleForApp).pipe(delay(500));
     }
 
-    async availabilityToast() {
+    async availabilityToast(): Promise<void> {
         const toast = await this.toastCtrl.create({
           message: `Μη διαθέσιμη χωρητικότητα`,
+          duration: 1000
+        })
+        await toast.present();
+    }
+
+    async maxSeatsToast(maxSeats: number): Promise<void> {
+        const toast = await this.toastCtrl.create({
+          message: `Μπορείς να επιλέξεις μόνο ` + maxSeats + ` θέσεις`,
           duration: 1000
         })
         await toast.present();
@@ -222,14 +352,22 @@ export class StoreStep2Service {
             console.log('### Fetched Floor Plan 2 for: ', date.toString(), ' ###');
         }
         let plan = n < 5 ? FLOOR_PLAN_INFO_1 : FLOOR_PLAN_INFO_2;
-        return of(FLOOR_PLAN_INFO_2).pipe(
+        return of(plan).pipe(
             delay(1000)
         );
     }
 
     fetchBarSeatsInfo(date: Date, storeId: number): Observable<BarReservedSeats> {
-        return of(BAR_SEATS_INFO_1).pipe(
-            delay(1000)
+        let n = Math.floor(Math.random() * 10) + 1;
+        if (n<5) {
+            console.log('### Fetched Bar Seats 1 for: ', date.toString(), ' ###');
+        } else {
+            console.log('### Fetched Bar Seats 2 for: ', date.toString(), ' ###');
+        }
+
+        let seats = n < 5 ? BAR_SEATS_INFO_1 : BAR_SEATS_INFO_2
+        return of(seats).pipe(
+            delay(500)
         );
     }
 }

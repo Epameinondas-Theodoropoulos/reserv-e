@@ -25,8 +25,6 @@ export class ReservationsTabGuard implements CanActivate {
         state: RouterStateSnapshot
     ): Observable<boolean> | Promise<boolean> | boolean
   {
-    
-    console.log('REservations Tab Guard')
     return this.authServiceOld.userIsAuthneticated
     .pipe(
       take(1),

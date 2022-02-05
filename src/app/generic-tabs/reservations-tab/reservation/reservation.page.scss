@@ -92,16 +92,20 @@ ion-list {
     }
 
     .discount {
-        font-size: 0.4em !important;
+        font-size: 0.5em !important;
+        --background: transparent;
         span {
             color: var(--ion-color-success);
+            font-weight: bold;
         }
     }
 
     .deal {
-        font-size: 0.2em !important;
-        align-self: center;
+        font-size: 0.5em !important;
         --background: transparent;
+        ion-icon {
+            color: var(--ion-color-success);
+        }
     }
 }
 

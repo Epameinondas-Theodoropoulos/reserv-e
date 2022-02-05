@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, Injectable, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Injectable, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
   CalendarEvent,
@@ -12,6 +12,7 @@ import {
 import { GetMonthViewArgs, MonthView, MonthViewDay } from 'calendar-utils';
 import { CountersEnum, LiveStagesChoicesEnum, StoreTypeIdEnum } from '../../models/enums.model';
 import { Subject } from 'rxjs';
+import { first } from 'rxjs/operators';
 @Injectable()
 export class MyCalendarUtils extends CalendarUtils {
   getMonthView(args: GetMonthViewArgs): MonthView {
@@ -49,13 +50,14 @@ export class CalendarComponent implements OnInit {
     isFuture: false,
     isWeekend: new Date().getDate() === 0 || new Date().getDate() === 6 ? true : false,
   };
-  @Output() renderEvent$ = new Subject<CalendarMonthViewBeforeRenderEvent>();
-  @Output() selectedDay$ = new Subject<{day: MonthViewDay, sourceEvent: any}>();
+  @Output() renderEvent$ = new EventEmitter<CalendarMonthViewBeforeRenderEvent>();
+  @Output() selectedDay$ = new EventEmitter<{day: MonthViewDay, sourceEvent: any}>();
   @Output() day$ = new Subject<any>();
   @Input() day: number;
   activeDayIsOpen: boolean = false;
-
   viewDate: Date = new Date();
+
+  @Input() emitOnlyOne: boolean = true;
 
   @ViewChild('dataContainer') dataContainer: ElementRef;
 
@@ -67,7 +69,13 @@ export class CalendarComponent implements OnInit {
   ngOnInit() {}
 
   beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
-    this.renderEvent$.next(renderEvent);
+    if(this.emitOnlyOne) {
+      console.log('----------emitOnlyOne--------------')
+      this.renderEvent$.next(renderEvent);
+      
+      
+    }
+    
   }
 
   selectedDay(selectedDay: any): void {
@@ -75,8 +83,6 @@ export class CalendarComponent implements OnInit {
   }
 
   ckeck(day: any): boolean {
-    console.log(day.date)
-    console.log(this.reservationDay?.date)
     let ret = day.date.getTime() === this.reservationDay?.date.getTime();
     return ret;
   }

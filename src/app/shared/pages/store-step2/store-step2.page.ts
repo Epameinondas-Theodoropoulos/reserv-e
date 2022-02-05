@@ -180,10 +180,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.barSeatsReservedSeats;
   }
 
-  // get canSelectBarSeat() {
-  //   return this.presenter.canSelectBarSeat;
-  // }
-
   // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
 
   clubsImages: string[] = [
@@ -284,7 +280,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   removeSeat(selectedSeat: SelectedSeatsInfo): void {
-    this.presenter.removeSeat(selectedSeat, this.rendered);
+    this.presenter.removeSeat(selectedSeat, false);
   }
 
   studentPassInfo(): void {

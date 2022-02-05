@@ -22,6 +22,7 @@ export interface Reservations {
     people: number;
     comment: string;
     dealId: number;
+    dealDescription: string;
     cancelled: boolean;
     pointswon: number;
     reservationSeatsInfo: ReservationSeatsInfo;

@@ -58,8 +58,6 @@ export class AuthService implements OnDestroy {
   }
 
   get userIsAuthneticated() {
-    console.log("get gia userIsAuthneticated");
-    // return this._userIsAuthneticated;
     return this._user.asObservable().pipe(
       map(user => {
         if (user) {

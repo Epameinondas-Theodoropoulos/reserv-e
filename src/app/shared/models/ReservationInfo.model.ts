@@ -8,4 +8,5 @@ export interface ReservationInfo {
     currentReservedBottles: number;
     currentReservedSeatsInfo: ReservationSeatsInfo; 
     currentReservedBarSeatsInfo: ReservationBarSeatsInfo;
+    discount: string;
 }

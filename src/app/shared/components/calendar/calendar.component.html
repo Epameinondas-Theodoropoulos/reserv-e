@@ -78,7 +78,6 @@
 <ion-item class="angular-calendar item-padding" >
   <mwl-calendar-month-view
   (beforeViewRender)="beforeMonthViewRender($event)"
-
   (dayClicked)="selectedDay($event)"
   class="month-calendar"
   [viewDate]="viewDate"
@@ -86,7 +85,7 @@
   [headerTemplate]="headerTemplate"
   [events]="calendarEvents"
   [cellTemplate]="mydefaultTemplate"
-  [refresh]="refresh" 
+  [refresh]="refresh"
   >
   </mwl-calendar-month-view>
 </ion-item>

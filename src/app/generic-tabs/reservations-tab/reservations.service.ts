@@ -247,6 +247,7 @@ export class ReservationsService {
                         wishDate: reservationInfo.wishDate,
                         cancelled: reservationInfo.cancelled,
                         dealId: reservationInfo.dealId,
+                        dealDescription: reservationInfo.dealDescription,
                         pointswon: reservationInfo.pointswon,
                         reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
                         reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo
