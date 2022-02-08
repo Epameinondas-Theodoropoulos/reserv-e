@@ -409,11 +409,7 @@ export class StoreStep2Presenter {
                     
                   }
 
-                  if (this.fromTab === TabsEnum.STORES || this.fromTab === TabsEnum.PROFILE) {
-                    this.storeSchedule = _.cloneDeep(store.weeklySchedule.find(
-                      (storeSchedule) => storeSchedule.day === this.currentDay
-                    ));
-                  } else if (this.fromTab === TabsEnum.RESERVATIONS) {
+                  if (this.fromTab === TabsEnum.RESERVATIONS) {
                     this.storeSchedule = _.cloneDeep(store.weeklySchedule.find(
                       (storeSchedule) =>
                         storeSchedule.day === this.currentReservedDay.getDay()
@@ -779,8 +775,7 @@ export class StoreStep2Presenter {
         this.reservationDay$.next(this.reservationDay);
 
         console.log('ReservationDay(Reservations Tab): ', this.reservationDay)
-        debugger;
-;
+
         if(this.storeType === StoreTypeIdEnum.bar) {
           this.fetchBarSeatsInfo();
         }
@@ -1068,7 +1063,6 @@ export class StoreStep2Presenter {
             const nowYear = nowDate.getFullYear();
             let daytimesNow: DayTimes[] = [];
 
-            debugger;
             if (avDay) {
               // Check for the time, if the date is today. So you cannot do reservation if the time has passed
               if (rMonth === nowMonth && rDay === nowDay && rYear === nowYear) {
@@ -1179,7 +1173,6 @@ export class StoreStep2Presenter {
         monthDay.date.getTime() === this.reservationDay.date.getTime()
     );
 
-    debugger;
     if (this.monthViewDays[reservationDayIndex].inMonth) {
       this.monthViewDays[reservationDayIndex].cssClass = "selected-day-of-month";
       this.reservationDay.cssClass = "selected-day-of-month"

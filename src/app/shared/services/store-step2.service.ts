@@ -116,14 +116,12 @@ export class StoreStep2Service {
                         mapAvailabilityDays.push(day);
                     });
                     if(reservationId) {
-                        debugger;
                         const rDate = reservationDay.date;
                         const rMonth = rDate.getMonth();
                         const rDay = rDate.getDate();
                         const rYear = rDate.getFullYear();
                         mapAvailabilityDays.forEach(m => {
                             if(m.date.getTime() === reservationDay.date.getTime()) {
-                                debugger;
                                 m.availability = true;
                                 m.dayTimes = [
                                     {
@@ -250,7 +248,6 @@ export class StoreStep2Service {
                         const rYear = rDate.getFullYear();
                         mapAvailabilityDays.forEach(m => {
                             if(m.date.getTime() === reservationDay.date.getTime()) {
-                                debugger;
                                 m.availability = true;
                                 m.dayTimes = [
                                     {

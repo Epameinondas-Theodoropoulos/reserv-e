@@ -209,7 +209,7 @@
         </ion-item>
 
         <ion-item-group class="points-flex" *ngIf="points">
-          <ion-radio-group formControlName="pointsburned">
+          <ion-radio-group formControlName="pointsburned" allowEmptySelection>
             <ion-item >
               <ion-grid>
                 <ion-row *ngFor="let point of points" >
@@ -300,7 +300,7 @@
 
 <ion-footer >
   {{reservationForm?.errors}}
-  <ion-button expand="full" (click)="completeReservation()" [disabled]="!reservationForm?.valid || !phoneValidation" class="complete-button"  > 
+  <ion-button expand="full" (click)="completeReservation()" [disabled]="!reservationForm?.valid || !phoneValidation"> 
     Ολοκλήρωση Κράτησης
   </ion-button>
 </ion-footer>

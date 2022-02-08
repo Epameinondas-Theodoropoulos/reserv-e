@@ -193,11 +193,11 @@
             <ion-label slot="start" >Επιλέξτε ημέραs</ion-label>
             
             <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs || (storeType === storeTypeIdEnum.liveStages && selectedSegment === liveStagesChoicesEnum.PEOPLE))"> 
-              1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule.person}} άτομα 
+              1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule?.person}} άτομα 
             </ion-label>
 
             <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.rakadika && storeSchedule?.price > 0"> 
-              {{ peopleNum }} άτομο x {{storeSchedule.price}}€
+              {{ peopleNum }} άτομο x {{storeSchedule?.price}}€
             </ion-label>
             
             <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.rakadika && storeSchedule?.price <= 0"> 
@@ -395,19 +395,19 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.clubs" expand="full" (click)="continueStep3()" class="step3-button" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.clubs" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
     Συνέχεια C
   </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika" expand="full" (click)="continueStep3()" class="step3-button" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
     Συνέχεια R
   </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.liveStages" expand="full" (click)="continueStep3()" class="step3-button" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.liveStages" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
     Συνέχεια L
   </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.bar" expand="full" (click)="continueStep3()" class="step3-button" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.bar" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
     Συνέχεια B
   </ion-button>

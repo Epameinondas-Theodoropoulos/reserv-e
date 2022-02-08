@@ -265,16 +265,16 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!availability || !attendanceTime || !selectedDeal" 
+  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages) && !isLoading" expand="full" (click)="continueStep3()" [disabled]="!availability || !attendanceTime || !selectedDeal" 
    > 
     Συνέχεια CL
   </ion-button>
 
-  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!rakadikaTime || !selectedDeal" 
+  <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika && !isLoading" expand="full" (click)="continueStep3()" [disabled]="!rakadikaTime || !selectedDeal" 
   > 
    Συνέχεια R
  </ion-button>
- <ion-button *ngIf="(storeType === storeTypeIdEnum.bar ) && !isLoading" expand="full" (click)="continueStep3()" class="step3-button" [disabled]="!attendanceTime || !selectedDeal || barSelectedSeats.length <= 0" 
+ <ion-button *ngIf="(storeType === storeTypeIdEnum.bar ) && !isLoading" expand="full" (click)="continueStep3()"  [disabled]="!attendanceTime || !selectedDeal || barSelectedSeats.length <= 0" 
  > 
   Συνέχεια B
 </ion-button>

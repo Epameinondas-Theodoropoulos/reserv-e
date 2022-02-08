@@ -278,8 +278,6 @@ export class StoreStepDealsPresenter {
         this.fetchBarSeatsInfo();
       }
 
-      console.log(this.isRakadikaTimeReservation)
-      debugger;
       if(this.storeType !== StoreTypeIdEnum.bar) {
         this.checkAvailability();
       }
@@ -367,19 +365,22 @@ export class StoreStepDealsPresenter {
         this.storeType = dealModal.storeType;
 
         
-        if(this.storeType !== StoreTypeIdEnum.rakadika) {
-          this.attendanceTime = {
-            hours: this.currentReservedDay.getHours().toString() === '0' ? '12' : this.currentReservedDay.getHours().toString(),
-            minutes: this.currentReservedDay.getMinutes().toString(),
+        if(this.reservationDealId) { 
+          if(this.storeType !== StoreTypeIdEnum.rakadika) {
+            this.attendanceTime = {
+              hours: this.currentReservedDay.getHours().toString() === '0' ? '12' : this.currentReservedDay.getHours().toString(),
+              minutes: this.currentReservedDay.getMinutes().toString(),
+            }
+          } else {
+            this.rakadikaTime = {
+              hours: this.currentReservedDay.getHours().toString() === '0' ? '24' : this.currentReservedDay.getHours().toString(),
+              minutes: this.currentReservedDay.getMinutes().toString(),
+              discount: this.discount
+            }
+            this.isRakadikaTimeReservation = true;
           }
-        } else {
-          this.rakadikaTime = {
-            hours: this.currentReservedDay.getHours().toString() === '0' ? '24' : this.currentReservedDay.getHours().toString(),
-            minutes: this.currentReservedDay.getMinutes().toString(),
-            discount: this.discount
-          }
-          this.isRakadikaTimeReservation = true;
         }
+
 
         this.rendered = rendered;
 
@@ -496,11 +497,11 @@ export class StoreStepDealsPresenter {
           // We should set it to null, so the user open and select the new ones
           this.rakadikaTime = null;
         }
-        debugger;
+
         //if has availiable times
         if(this.availiableTimes) {
           if(!this.isRakadikaTimeReservation) { 
-            debugger;
+
             //Take the first possible time for reservation for this rakomeladiko
             this.currentSelectedHours = {
               Hours: {
@@ -515,7 +516,7 @@ export class StoreStepDealsPresenter {
               }
             };
           } else {
-            debugger;
+
             const daytime: DayTimes = this.dealStoreSchedule.dayTimes.find(day => day.hours === this.rakadikaTime.hours && day.minutes === this.rakadikaTime.minutes);
             this.currentSelectedHours = {
               Hours: {

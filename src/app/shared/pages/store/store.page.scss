@@ -96,10 +96,6 @@ ion-toolbar {
 }
 
 
-ion-thumbnail {
-    --border-radius: 50%;
-}
-
 ion-content {
     --padding-start: 14px;
     --padding-end: 14px;
@@ -350,6 +346,6 @@ ion-content {
 }
 
 .reservation-button {
-    margin: 0;
+    // margin: 0;
 }
 

@@ -31,11 +31,11 @@
         <ion-label slot="start" class="name ion-text-wrap">
           {{storeListingDetails.name}} - {{ storeListingDetails.address.city }}
         </ion-label>
-        <ion-thumbnail slot="end">
+        <ion-avatar slot="end">
           <!-- <img *ngIf="storeListingDetails.attachmentId !== 9"  [src]="getIcon(storeListingDetails.attachmentId)"> -->
           <img *ngIf="storeListingDetails.attachmentId === 7"  src="../../../../assets/img/clubs/1.jpg">
           <img *ngIf="storeListingDetails.attachmentId === 9"  src="../../../../assets/img/rakadika/ilisia2.jpg">
-        </ion-thumbnail>
+        </ion-avatar>
       </ion-item>
 
       <ion-item class="informations" button detail (click)="goReviews()">

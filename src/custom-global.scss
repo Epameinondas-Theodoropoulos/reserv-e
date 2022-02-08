@@ -94,7 +94,7 @@
     }
     
     .selected-day-of-month {
-        outline-color: rgb(218,165,32) !important;
+        outline-color: #694dcf !important;
         outline-style: auto !important;
         outline-width: 1px !important;
         background-color: #8777be5e !important;
@@ -185,6 +185,8 @@ ion-segment {
 ion-footer {
     ion-button {
         font-weight: bold;
+        font-size: 1.1em;
+        box-shadow: 0px 0px 5px 3px #694dcf;
     }
 }
 
