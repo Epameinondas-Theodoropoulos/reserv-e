@@ -8,30 +8,36 @@
 </ion-header>
 
 <ion-content>
-  <ion-list lines="none" *ngIf="!loading">
+  <form [formGroup]="form"> 
+    <ion-list lines="none" *ngIf="!loading">
 
-    <ion-label class="header"> {{storeName}} </ion-label>
-
-    <ion-item-group *ngFor="let details of detailsType" class="stars-counters general">
-
-      <ion-item class="top-line">
-        <ion-label >{{details.name}}</ion-label>
-        <ion-note> {{details.description}} ;</ion-note>
+      <ion-item >
+        <ion-label class="ion-text-center header"> {{storeName}} </ion-label>
       </ion-item>
-      
-
-      <ion-item class="bottom-line" >
-        <app-rating class="bottom-item"  (ratingChange)="ratingChange($event, details.code)"></app-rating>
+  
+      <ion-item-group *ngFor="let details of detailsType" class="stars-counters general">
+  
+        <ion-item class="top-line">
+          <ion-label >{{details.name}}</ion-label>
+          <ion-note> {{details.description}}</ion-note>
+        </ion-item>
+        
+  
+        <ion-item class="bottom-line" lines="full">
+          <app-rating class="bottom-item"  (ratingChange)="ratingChange($event, details.code)"></app-rating>
+        </ion-item>
+  
+      </ion-item-group>
+  
+      <ion-item class="general" lines="full">
+        <ion-textarea formControlName="comment" #area inputmode="text" wrap="soft" rows="4" maxlength="150" placeholder="Γράψε κάποιο σχόλιο">
+        </ion-textarea>
       </ion-item>
-
-    </ion-item-group>
-
-    <ion-item class="area general">
-      <ion-textarea #area rows="5" placeholder="Γράψε κάποιο σχόλιο">
-      </ion-textarea>
-    </ion-item>
-
-  </ion-list>
+  
+    </ion-list>
+  </form>
+  <br>
+  <br>
 </ion-content>
 
 <ion-footer *ngIf="!loading">

@@ -98,6 +98,28 @@ ion-list {
             color: var(--ion-color-success);
             font-weight: bold;
         }
+
+        .dis-label {
+            @media only screen and (min-width: 360px) and(min-height: 640px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 360px) and (min-height: 700px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 384px) and (min-height: 640px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 411px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 414px)  {
+                font-size: 1em;
+            }
+        }
     }
 
     .deal {
@@ -105,6 +127,28 @@ ion-list {
         --background: transparent;
         ion-icon {
             color: var(--ion-color-success);
+        }
+
+        .deal-label {
+            @media only screen and (min-width: 360px) and(min-height: 640px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 360px) and (min-height: 700px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 384px) and (min-height: 640px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 411px)  {
+                font-size: 1em;
+            }
+            
+            @media only screen and (min-width: 414px)  {
+                font-size: 1em;
+            }
         }
     }
 }
@@ -124,13 +168,11 @@ ion-thumbnail {
     margin-bottom: 0;
 }
 
-// .native::part(native) {
-//     padding-left: 0;
-// }
-
 .native {
+    --inner-padding-start: 0;
     --padding-start: 0;  //gia android
     --inner-padding-end: 0; //gia ios
+    --padding-end: 0;
 }
 
 .map {
@@ -168,25 +210,16 @@ ion-thumbnail {
 }
 
 .rating {
+    --inner-padding-end: 0; //gia ios
+    --padding-end: 0;
     --background: #a9a9a930;
     div {
         display: flex;
         flex-direction: column;
         ion-text, ion-note {
-            font-size: 0.9em;
+            font-size: 0.8em;
         }
         
-    }
-
-    ion-icon {
-        margin-top: 0;
-        margin-bottom: 0;
-    }
-}
-
-ion-footer {
-    ion-button {
-        width: 100%;
     }
 }
 
@@ -195,11 +228,14 @@ ion-card {
 }
 
 ion-card-header {
+    background: #a256ff59;
     .header-item {
         margin-top: 0;
         --inner-padding-start: 0;
         --padding-start: 0;  //gia android
         --inner-padding-end: 0; //gia ios
+        --padding-end: 0;
+        --background: transparent;
     }
     
     .title {
@@ -207,7 +243,6 @@ ion-card-header {
     }
 
     ion-icon {
-        // display: inline-block;
         font-size: 0.7em;
         margin: 0;
         margin-bottom: 0.3vh;
@@ -216,14 +251,18 @@ ion-card-header {
     .text-rating {
         margin-left: 5px;
         margin-right: 0;
-        // display: inline-block;
         font-size: 0.8em;
     }
 
     .comment-item {
         font-size: 0.7em;
-        --border-width: 2px;
-        --border-color: #aa93c1;
+        // --border-width: 2px;
+        // --border-color: #aa93c1;
+        --background: transparent;
+        --inner-padding-start: 0;
+        --padding-start: 0;  //gia android
+        --inner-padding-end: 0; //gia ios
+        --padding-end: 0;
     }
 }
 
@@ -234,11 +273,15 @@ ion-card-header {
 ion-card-content {
     display: flex;
     justify-content: space-between;
-    padding-bottom: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    ion-label, ion-text {
+        font-size: 0.7em;
+    }
 }
 
 ion-chip {
-    font-size: 0.6em;
+    font-size: 1em;
     height: 3vh;
     ion-text {
         margin-left: 5px;
@@ -302,5 +345,13 @@ ion-chip {
         .grid-inside-row {
             background: #a9a9a930;
         }
+    }
+}
+
+ion-footer {
+    ion-button {
+        font-weight: bold;
+        font-size: 0.9em;
+        width: 100%;
     }
 }

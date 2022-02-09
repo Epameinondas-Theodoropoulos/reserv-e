@@ -188,7 +188,7 @@ export class ReservationPage implements OnInit, OnDestroy {
        { 
          storeName: this.reservation.storeName,
          companyId: this.reservation.companyId,
-         reservationId: this.reservation.id
+        //  reservationId: this.reservation.id
 
        }
        )

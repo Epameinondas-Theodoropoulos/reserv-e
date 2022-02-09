@@ -35,7 +35,7 @@ export class ReviewService {
                 // return of(true);
             }),
             catchError(err => {
-                this.errorService.presentFailedAlert('Πρόβλημα με την αξιολόγηση',err);
+                this.errorService.presentFailedAlert('Πρόβλημα με την αξιολόγηση', err);
                 return EMPTY;
             })
         )

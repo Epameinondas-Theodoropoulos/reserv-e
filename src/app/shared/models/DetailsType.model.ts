@@ -1,5 +1,7 @@
+import { DetailTypeEnum } from "./enums.model";
+
 export interface DetailsType {
-    code: number;
+    code: DetailTypeEnum;
     name: string;
     description: string;
 }

@@ -1,3 +1,4 @@
+import { DetailTypeEnum } from "./enums.model";
 import { Reservation } from "./Reservation.model";
 import { Reservations } from "./Reservations.model";
 
@@ -17,7 +18,7 @@ export interface ReviewHeaderResp {
 
 export interface ReviewDetail {
     stars: number;
-    type: number;
+    type: DetailTypeEnum;
 }
 
 export interface Review {

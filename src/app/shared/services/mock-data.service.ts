@@ -51709,6 +51709,10 @@ export let StorePageStoreMock: ListingStore[] = [
             {
                 stars: 4.7,
                 type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
             }
         ],
         address: {
@@ -51941,6 +51945,10 @@ export let StorePageStoreMock: ListingStore[] = [
             {
                 stars: 4.7,
                 type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
             }
         ],
         address: {
@@ -52189,6 +52197,10 @@ export let StorePageStoreMock: ListingStore[] = [
             {
                 stars: 4.7,
                 type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
             }
         ],
         address: {
@@ -52444,6 +52456,10 @@ export let StorePageStoreMock: ListingStore[] = [
             {
                 stars: 4.7,
                 type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
             }
         ],
         address: {
@@ -52754,6 +52770,10 @@ export let StorePageStoreMock: ListingStore[] = [
             {
                 stars: 4.7,
                 type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
             }
         ],
         address: {
@@ -52988,6 +53008,10 @@ export let StorePageStoreMock: ListingStore[] = [
             {
                 stars: 4.7,
                 type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
             }
         ],
         address: {
@@ -53411,6 +53435,35 @@ export let ReservationsValidMock: Reservations[] = [
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null
+    },
+    {
+        id: 8,
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71'
+        },
+        comment: '',
+        companyId: 3,
+        couponcode: '',
+        discount: '10',
+        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        people: 8,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 0,
+        bottles: 0,
+        storeName: 'Ηλύσια Πεδία 3 no deal test review',
+        storeType: 2,
+        wishDate: new Date(2022, 0, 25, 21, 30),
+        companyAttachmentId: 9,
+        companyBannerId: 10,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null
     }
 ]
 
@@ -53529,7 +53582,7 @@ export let ExistingReview: ReviewResp[] = [
         header: {
             companyid:  4,
             reservationid: 4,
-            comment: 'Πολυ ωραιο μερος',
+            comment: 'Πολυ ωραιο μερος και δεν το περιμενα',
             createdate:new Date('2021-11-20') ,
             averageStars: 4.5
         },
@@ -53545,6 +53598,37 @@ export let ExistingReview: ReviewResp[] = [
             {
                 stars: 4,
                 type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            companyid:  3,
+            reservationid: 3,
+            comment: 'Πολυ ωραιο μερος. Ο Θανος που ειναι ο ιδιοκτητης ηταν παρα πολυ ευγενικος και εξυπηρετικος. Χρειαστικαμε αλλο ενα τραπεζι τελικα γιατι ηρθαν μετα κατι φιλοι μας και μας βοηθησε αμεσως. Το φαγητο εξαιρετικο',
+            createdate:new Date('2021-11-20') ,
+            averageStars: 4.5
+        },
+        detail: [
+            {
+                stars: 4,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
             }
         ]
     }
@@ -53572,6 +53656,10 @@ export let UserReviews: {data: ReviewResp[]} = {
                 {
                     stars: 4,
                     type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
                 }
             ]
         },
@@ -53595,6 +53683,10 @@ export let UserReviews: {data: ReviewResp[]} = {
                 {
                     stars: 4,
                     type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
                 }
             ]
         },
@@ -53618,6 +53710,10 @@ export let UserReviews: {data: ReviewResp[]} = {
                 {
                     stars: 4,
                     type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
                 }
             ]
         },
@@ -53646,6 +53742,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 {
                     stars: 4,
                     type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
                 }
             ]
         },
@@ -53720,6 +53820,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 {
                     stars: 4,
                     type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
                 }
             ]
         },
@@ -53774,6 +53878,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 {
                     stars: 4,
                     type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
                 }
             ]
         },
@@ -54066,19 +54174,24 @@ export let POINTSOFFERS = [
 
 export let DetailTypes: DetailsType[] = [
     {
-        "code":1, //number
-         "name":"Διασκέδαση", //string
-         "description":"mpla mpla blou", //string
+        "code": DetailTypeEnum.entairainment,
+         "name":"Διασκέδαση",
+         "description":"Πώς πέρασες στο μαγαζί;", 
     },
     {
-        "code":2, //number
-        "name":"Εξυπηρέτηση", //string
-        "description":"mpla mpla blou", //string
+        "code": DetailTypeEnum.service, 
+        "name":"Εξυπηρέτηση", 
+        "description":"Πώς ήταν η εξυπηρέτηση που είχες;", 
     },
     {
-        "code":3, //number
-        "name":"Χώρος", //string
-        "description":"mpla mpla blou", //string
+        "code": DetailTypeEnum.place,
+        "name":"Χώρος",
+        "description":"Πόσο σου άρεσε ο χώρος;",
+    },
+    {
+        "code": DetailTypeEnum.quality,
+        "name":"Ποιότητα",
+        "description":"Πόσο καλή ήταν η ποιότητα των προιόντων;",
     }
 ];
 
@@ -54311,3 +54424,134 @@ let _perioxes = [
 //     currentCity: 'Αθήνα',
 //     perioxes: this._perioxes
 // }
+
+export let NEW_ENTRY_STORES: ListingStores[] = [
+    {
+        id: 1,
+        name: 'Mylos',
+        city: 'Πετρούπολη',
+        stars: 4.9,
+        starsCount: 1345,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: 1,
+        minimumReservationPrice: 70,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.clubs,
+        isOpen: true
+    },
+    {
+        id: 3,
+        name: 'Ηλύσια Πεδία',
+        city: 'Ζωγράφου',
+        stars: 4.5,
+        starsCount: 2345,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: 9,
+        minimumReservationPrice: 10,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.rakadika,
+        isOpen: true
+    },
+    {
+        id: 2,
+        name: 'Jojo',
+        city: 'Αθήνα',
+        stars: 2,
+        starsCount: 7,
+        hasParties: false,
+        hasDeals: false,
+        attachmentId: 7,
+        minimumReservationPrice: 62,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.clubs,
+        isOpen: false
+    },
+    {
+        id: 4,
+        name: 'Voodoo Live Stage',
+        city: 'Αθήνα',
+        stars: 3.5,
+        starsCount: 34,
+        hasParties: false,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 100,
+        minimumReservationPersons: 4,
+        storeType: StoreTypeIdEnum.liveStages,
+        isOpen: true
+    },
+    {
+        id: 5,
+        name: 'Αλχημιστής',
+        city: 'Πετρούπολη',
+        stars: 5,
+        starsCount: 453,
+        hasParties: false,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 64,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.bar,
+        isOpen: true
+    },
+    {
+        id: 6,
+        name: 'Αλχημιστής 2',
+        city: 'Πετρούπολη 2',
+        stars: 5,
+        starsCount: 43,
+        hasParties: false,
+        hasDeals: false,
+        attachmentId: 7,
+        minimumReservationPrice: 64,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.bar,
+        isOpen: true
+    },
+    // {
+    //     id: 5,
+    //     name: 'Why Sleep',
+    //     city: 'Αθήνα',
+    //     stars: 5,
+    //     starsCount: 6787,
+    //     hasParties: false,
+    //     hasDeals: true,
+    //     attachmentId: 7,
+    //     minimumReservationPrice: 65,
+    //     minimumReservationPersons: 5,
+    //     storeType: 1,
+    //     isOpen: false
+    // },
+    // {
+    //     id: 6,
+    //     name: 'Kolasi',
+    //     city: 'Αθήνα',
+    //     stars: 5,
+    //     starsCount: 123,
+    //     hasParties: true,
+    //     hasDeals: true,
+    //     attachmentId: 7,
+    //     minimumReservationPrice: 66,
+    //     minimumReservationPersons: 5,
+    //     storeType: 1,
+    //     isOpen: true
+    // }
+]
+
+export let HOME_PAGE_IMAGES = [
+   '../../assets/img/clubs/club-image.jpg',
+    '../../assets/img/clubs/mpouzoukia.jpg',
+    '../../assets/img/clubs/rakadika.jpg',
+    '../../assets/img/bar2.jpg',
+]
+
+export let NEW_STORE_IMAGES = [
+    '../../assets/img/clubs/club-image.jpg',
+    '../../assets/img/clubs/mpouzoukia.jpg',
+    '../../assets/img/clubs/rakadika.jpg',
+    '../../assets/img/bar2.jpg',
+    '../../assets/img/rakadika/ilisia1.jpg',
+    '../../assets/img/clubs/nightclub.jpg',
+]

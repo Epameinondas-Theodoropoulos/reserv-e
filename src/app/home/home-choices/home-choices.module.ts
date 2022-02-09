@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { HomeChoicesPageRoutingModule } from './home-choices-routing.module';
 
 import { HomeChoicesPage } from './home-choices.page';
+import { SwiperModule } from 'swiper/angular';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    HomeChoicesPageRoutingModule
+    HomeChoicesPageRoutingModule,
+    SwiperModule
   ],
   declarations: [HomeChoicesPage]
 })

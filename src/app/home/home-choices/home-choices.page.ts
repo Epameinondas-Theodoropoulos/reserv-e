@@ -1,99 +1,73 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
-import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, MenuController } from '@ionic/angular';
-import { ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { CitiesData } from 'src/app/shared/models/location.model';
-import { LocationService } from 'src/app/shared/services/location.service';
-import { StorageService } from 'src/app/shared/services/storage.service';
+import SwiperCore, { Autoplay, Keyboard, Pagination, Scrollbar, SwiperOptions, Zoom } from 'swiper';
+import { IonicSlides } from '@ionic/angular';
+import { HomeChoicesPresenter } from './home-choices.presenter';
+import { ListingStores } from 'src/app/shared/models/listingStores.model';
+import { LOGO_IMAGE, NEW_STORE_IMAGES } from 'src/app/shared/services/mock-data.service';
+import { IonSlides } from '@ionic/angular';
+import { SwiperComponent } from 'swiper/angular';
+
+SwiperCore.use([Autoplay, Keyboard, Pagination, Scrollbar, Zoom, IonicSlides]);
 
 @Component({
   selector: 'app-home-choices',
   templateUrl: './home-choices.page.html',
   styleUrls: ['./home-choices.page.scss'],
+  providers: [HomeChoicesPresenter]
 })
 export class HomeChoicesPage implements OnInit {
 
-  perioxi: CitiesData;
-  open: boolean;
   @ViewChild('clubs') clubs;
   @ViewChild('liveStages') liveStages;
   @ViewChild('rakadika') rakadika;
   @ViewChild('bar') bar;
-  clubsimg = '../../assets/img/clubs/club-image.jpg';
-  liveStagesimg = '../../assets/img/clubs/mpouzoukia.jpg';
-  rakadikaimg = '../../assets/img/clubs/rakadika.jpg';
-  barimg = '../../assets/img/bar2.jpg';
   logo = '../../assets/img/reserve.jpg';
+  newStoreImages = NEW_STORE_IMAGES;
+
+  get slideOpts(): SwiperOptions {
+    return this.presenter.slideOpts
+  }
+
+  get perioxi(): CitiesData {
+    return this.presenter.perioxi;
+  }
+
+  get open(): boolean {
+    return this.presenter.open;
+  }
+
+  get newEntrysStores(): ListingStores[] {
+    return this.presenter.newEntrysStores;
+  }
 
   constructor(
-    private alertCtrl: AlertController,
-    private modalCtrl: ModalController,
-    private routerOutlet: IonRouterOutlet,
-    private navCtrl: NavController,
-    private storage: StorageService,
-    private locationService: LocationService,
     private renderer: Renderer2,
-    private menuCtrl: MenuController,
-    // private iontab: IonTabs
+    private presenter: HomeChoicesPresenter
     
   ) {
 
   }
 
+  @ViewChild('swiper', { static: false }) swiper?: SwiperComponent;
 
   ngOnInit(): void {
-    this.open = false;
-    // this.locationService.getCurrentCoordinates();
-    this.locationService.address.subscribe(perioxi => {
-      if(perioxi) {
-        this.perioxi = perioxi;
-      }
-      
-    });
+    this.presenter.init()
   }
 
   ionViewWillEnter(): void {
-    console.log("Home Choices will enter");  
- 
+    this.presenter.homePageImages(this.renderer, this.bar.el, this.clubs.el, this.liveStages.el, this.rakadika.el) 
   }
 
   ionViewDidEnter(): void {
-    this.menuCtrl.enable(true, 'm1'); 
-
-  }
-
-
-  ngAfterViewInit(): void {
-    this.renderer.setAttribute(this.bar.el, 'style', 'opacity: 0.5')
-    this.renderer.setAttribute(this.clubs.el, 'style', 'background-image: url('+ this.clubsimg +')')
-    this.renderer.setAttribute(this.liveStages.el, 'style', 'background-image: url('+ this.liveStagesimg +')')
-    this.renderer.setAttribute(this.rakadika.el, 'style', 'background-image: url('+ this.rakadikaimg +')')
-    this.renderer.setAttribute(this.bar.el, 'style', 'background-image: url('+ this.barimg +')')
-    
-    console.log(this.liveStages.el)
-  
+    this.presenter.didEnter();
   }
 
   navigateHome(storeType: string): void {
-    if(this.perioxi) {
-      this.storage.set('storeType', StoreTypeIdEnum[storeType]);
-      this.navCtrl.navigateForward('/home/tabs/stores-tab');
-    } else {
-      this.alertCtrl.create({
-        header: 'Ooυπς',
-        message: ' Δεν εντοπίστηκε σε ποιά περιοχή είστε',
-        buttons: [
-          {
-            text: 'ΟΚ',
-            handler: () => {
-            }
-          }
-          
-        ],
-  
-      }).then((alertEl: HTMLIonAlertElement) => {
-          alertEl.present();
-      })
-    }
+    this.presenter.navigateHome(storeType);
+  }
 
+  goToStore(companyId: number) {
+    this.presenter.goToStore(companyId);
   }
 }

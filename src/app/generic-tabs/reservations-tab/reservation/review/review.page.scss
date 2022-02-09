@@ -8,16 +8,11 @@ app-rating {
 }
 
 .header {
-    font-size: 1.5em;
+    font-size: 1.2em;
 }
 
 .general {
     margin-top: 2vh;
-}
-
-.area {
-    --border-width: 2px;
-    --border-color: #aa93c1;
 }
 
 .review-button {
@@ -26,17 +21,17 @@ app-rating {
 
 .stars-counters {
     
-    .bottom-line {
-        border-bottom: 2px solid #aa93c1;
-        border-left: 2px solid #aa93c1;
-        border-right: 2px solid #aa93c1;
-    }
+    // .bottom-line {
+    //     border-bottom: 2px solid #aa93c1;
+    //     border-left: 2px solid #aa93c1;
+    //     border-right: 2px solid #aa93c1;
+    // }
     
-    .top-line {
-        border-top: 2px solid #aa93c1;
-        border-left: 2px solid #aa93c1;
-        border-right: 2px solid #aa93c1;
-    }
+    // .top-line {
+    //     border-top: 2px solid #aa93c1;
+    //     border-left: 2px solid #aa93c1;
+    //     border-right: 2px solid #aa93c1;
+    // }
 
     .top-line::part(native){
         flex-direction: column;

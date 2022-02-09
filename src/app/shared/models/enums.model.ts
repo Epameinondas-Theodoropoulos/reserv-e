@@ -40,7 +40,8 @@ export enum DetailsTextEnum {
 export enum DetailTypeEnum {
     entairainment = 1,
     service = 2,
-    place = 3
+    place = 3,
+    quality = 4
 }
 
 export enum StarsClassificationEnum {
