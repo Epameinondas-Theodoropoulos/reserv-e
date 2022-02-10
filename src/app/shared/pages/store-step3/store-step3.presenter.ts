@@ -29,7 +29,7 @@ export class StoreStep3PagePresenter {
   userProfilePhone: string;
   phoneValidation: boolean;
   isLoading: boolean = true;
-  storeId: string;
+  storeId: number;
   preReservationDetails: ReservationDetails;
   openDetails: boolean;
   userPoints: number;
@@ -138,7 +138,7 @@ export class StoreStep3PagePresenter {
   
             return;
           }
-          this.storeId = paramMap.get("storeId");
+          this.storeId = Number(paramMap.get("storeId"));
           if(this.url.includes('reservations-tab')) {
             this.reservationId = Number(paramMap.get("id"));
           }
@@ -198,7 +198,7 @@ export class StoreStep3PagePresenter {
           .pipe(
             switchMap(userPoints => {
               this.userPoints = userPoints;
-              return this.storeStep3Service.getPointsOffers(this.preReservationDetails.storeType, this.preReservationDetails.participationPoints)
+              return this.storeStep3Service.getPointsOffers(this.storeId, this.preReservationDetails.participationPoints)
             }),
             switchMap(points => {
               if(points) {

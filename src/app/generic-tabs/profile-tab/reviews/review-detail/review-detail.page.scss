@@ -187,9 +187,9 @@ ion-card {
 }
 
 ion-card-header {
-    padding-left: 0;
-    padding-right: 0;
-    
+    // padding-left: 0;
+    // padding-right: 0;
+    background: #a256ff59;
     .header-item {
         margin-top: 0;
         --inner-padding-start: 0;
@@ -217,8 +217,12 @@ ion-card-header {
     .comment-item {
         --background: transparent;
         font-size: 0.7em;
-        --border-width: 2px;
-        --border-color: white;
+        // --border-width: 2px;
+        // --border-color: white;
+        --inner-padding-start: 0;
+        --padding-start: 0;  //gia android
+        --inner-padding-end: 0; //gia ios
+        --padding-end: 0;
     }
 }
 
@@ -229,7 +233,11 @@ ion-card-header {
 ion-card-content {
     display: flex;
     justify-content: space-between;
-    padding-bottom: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    ion-label, ion-text {
+        font-size: 0.7em;
+    }
 }
 
 ion-chip {

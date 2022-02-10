@@ -6,6 +6,8 @@ import { BarSeatsNameEnum, DetailTypeEnum, StoreTypeIdEnum } from "../models/enu
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
 import { ListingStore } from "../models/ListingStore.model"
 import { ListingStores } from "../models/listingStores.model"
+import { Music } from "../models/Music.model"
+import { PointsConfiguration } from "../models/PointsOffers.model"
 import { RecentReservations } from "../models/RecentReservations.model"
 import { Reservation } from "../models/Reservation.model"
 import { Reservations } from "../models/Reservations.model"
@@ -51318,7 +51320,7 @@ export let storesTabStores: ListingStores[] = [
         hasParties: true,
         hasDeals: true,
         attachmentId: 9,
-        minimumReservationPrice: 10,
+        minimumReservationPrice: 0,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.rakadika,
         isOpen: true
@@ -52130,13 +52132,13 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         id: 2,
-                        name: 'Λαικα'
+                        name: 'Λαικά'
                     },
                     {
                         id: 3,
                         name: 'Τσιφτετέλια'
                     }
-                ] ,
+                ],
                 person: 6,
                 price: 82.1,
                 dayTimes: [
@@ -52242,7 +52244,16 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                 ],
                 eventName: 'Τα τρώμε όλα 2',
-                musics: [] ,
+                musics:[
+                    {
+                        id: 2,
+                        name: 'Λαικά'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ], 
                 person: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0 
                 price: 0,
                 dayTimes: [
@@ -53469,7 +53480,7 @@ export let ReservationsValidMock: Reservations[] = [
 
 export let ReservationsCancelMock: Reservations[] = [
     {
-        id: 7,
+        id: 10,
         dealId: 1,
         dealDescription: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
         cancelled: true,
@@ -53498,7 +53509,7 @@ export let ReservationsCancelMock: Reservations[] = [
         reservationBarSeatsInfo: null
     },
     {
-        id: 8,
+        id: 11,
         dealId: 1,
         dealDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί',
         cancelled: true,
@@ -54011,7 +54022,7 @@ export let SearchListingStores: ListingStores[] = [
     }
 ]
 
-export let PointsConfiguration = [
+export let POINTS_CONFIGURATION = [
     {
         companytype: 0,
         text: 'Πρώτη κράτηση',
@@ -54027,146 +54038,166 @@ export let PointsConfiguration = [
         text: 'Κριτική',
         value: 20
     },
-    {
-        companytype: 1,
-        text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
-        value: 4000
-    },
-    {
-        companytype: 1,
-        text: 'Κερδίζετε 2 μπουκάλια',
-        value: 3000
-    },
-    {
-        companytype: 1,
-        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
-        value: 2000
-    },
-    {
-        companytype: 1,
-        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
-        value: 1000
-    },
-    {
-        companytype: 3,
-        text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
-        value: 4000
-    },
-    {
-        companytype: 3,
-        text: 'Κερδίζετε 2 γύρες σφηνάκια',
-        value: 3000
-    },
-    {
-        companytype: 3,
-        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
-        value: 2000
-    },
-    {
-        companytype: 3,
-        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
-        value: 1000
-    },
-    {
-        companytype: 2,
-        text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
-        value: 4000
-    },
-    {
-        companytype: 2,
-        text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
-        value: 3000
-    },
-    {
-        companytype: 2,
-        text: 'Έχετε δώρο μία ποικιλία μεγάλη',
-        value: 2000
-    },
-    {
-        companytype: 2,
-        text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
-        value: 1000
-    },
+    // {
+    //     companytype: 1,
+    //     text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
+    //     value: 4000
+    // },
+    // {
+    //     companytype: 1,
+    //     text: 'Κερδίζετε 2 μπουκάλια',
+    //     value: 3000
+    // },
+    // {
+    //     companytype: 1,
+    //     text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+    //     value: 2000
+    // },
+    // {
+    //     companytype: 1,
+    //     text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+    //     value: 1000
+    // },
+    // {
+    //     companytype: 3,
+    //     text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
+    //     value: 4000
+    // },
+    // {
+    //     companytype: 3,
+    //     text: 'Κερδίζετε 2 γύρες σφηνάκια',
+    //     value: 3000
+    // },
+    // {
+    //     companytype: 3,
+    //     text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+    //     value: 2000
+    // },
+    // {
+    //     companytype: 3,
+    //     text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+    //     value: 1000
+    // },
+    // {
+    //     companytype: 2,
+    //     text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
+    //     value: 4000
+    // },
+    // {
+    //     companytype: 2,
+    //     text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
+    //     value: 3000
+    // },
+    // {
+    //     companytype: 2,
+    //     text: 'Έχετε δώρο μία ποικιλία μεγάλη',
+    //     value: 2000
+    // },
+    // {
+    //     companytype: 2,
+    //     text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
+    //     value: 1000
+    // },
 ];
 
-export let POINTSOFFERS = [
+export let POINTS_OFFERS: PointsConfiguration[] = [
     {
-        companytype: 1,
+        companyId: 1,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        companytype: 1,
+        companyId: 1,
         text: 'Κερδίζετε 2 μπουκάλια',
         value: 3000
     },
     {
-        companytype: 1,
+        companyId: 1,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        companytype: 1,
+        companyId: 1,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        companytype: 2,
+        companyId: 2,
+        text: 'Κερδίζετε 35% έκπτωση στον λογαριασμό σας',
+        value: 4000
+    },
+    {
+        companyId: 2,
+        text: 'Κερδίζετε 1.5 μπουκάλια',
+        value: 3000
+    },
+    {
+        companyId: 2,
+        text: 'Έχετε έκπτωση 22€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        companyId: 2,
+        text: 'Έχετε έκπτωση 12€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        companyId: 3,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        companytype: 2,
+        companyId: 3,
         text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
         value: 3000
     },
     {
-        companytype: 2,
+        companyId: 3,
         text: 'Έχετε δώρο μία ποικιλία μεγάλη',
         value: 2000
     },
     {
-        companytype: 2,
+        companyId: 3,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
+    // {
+    //     companyId: 4,
+    //     text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
+    //     value: 4000
+    // },
+    // {
+    //     companyId: 4,
+    //     text: 'Κερδίζετε 2 γύρες σφηνάκια',
+    //     value: 3000
+    // },
     {
-        companytype: 3,
-        text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
-        value: 4000
-    },
-    {
-        companytype: 3,
-        text: 'Κερδίζετε 2 γύρες σφηνάκια',
-        value: 3000
-    },
-    {
-        companytype: 3,
+        companyId: 4,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        companytype: 3,
+        companyId: 4,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        companytype: 4,
+        companyId: 5,
         text: 'Κερδίζετε 30% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        companytype: 4,
+        companyId: 5,
         text: 'Κερδίζετε από 1 coctail ολη η παρέα',
         value: 3000
     },
     {
-        companytype: 4,
+        companyId: 5,
         text: 'Κερδίζετε από 1 ποτό όλη η παρέα',
         value: 2000
     },
     {
-        companytype: 4,
+        companyId: 5,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
@@ -54554,4 +54585,47 @@ export let NEW_STORE_IMAGES = [
     '../../assets/img/bar2.jpg',
     '../../assets/img/rakadika/ilisia1.jpg',
     '../../assets/img/clubs/nightclub.jpg',
+]
+
+export let MUSIC: Music[] = [
+    {
+        id: 1,
+        name: 'Rnb'
+    },
+    {
+        id: 2,
+        name: 'Ελληνικά'
+    },
+    {
+        id: 3,
+        name: 'Pop'
+    },
+    {
+        id: 4,
+        name: 'Rock'
+    },
+    {
+        id: 5,
+        name: 'House'
+    },
+    {
+        id: 6,
+        name: 'Drum `n` Bass'
+    },
+    {
+        id: 7,
+        name: 'Τσιφτετελια'
+    },
+    {
+        id: 8,
+        name: 'Έντεχνα'
+    },
+    {
+        id: 9,
+        name: 'Λαικά'
+    },
+    {
+        id: 10,
+        name: 'Mainstream Ελληνικα'
+    }
 ]

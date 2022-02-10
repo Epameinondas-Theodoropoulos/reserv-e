@@ -28,9 +28,9 @@ export class DetailsModalPage implements OnInit {
   ngOnInit() {
     console.log(this.pointsOffers)
     if(this.from === 'points') {
-      this.pointsClubs = this.pointsOffers.points.filter(point => point.companytype === 1);
-      this.pointsRakadika = this.pointsOffers.points.filter(point => point.companytype === 2);
-      this.pointsLiveStages = this.pointsOffers.points.filter(point => point.companytype === 3);
+      // this.pointsClubs = this.pointsOffers.points.filter(point => point.companytype === 1);
+      // this.pointsRakadika = this.pointsOffers.points.filter(point => point.companytype === 2);
+      // this.pointsLiveStages = this.pointsOffers.points.filter(point => point.companytype === 3);
     } else if(this.from === 'store-step3') {
       
     } else if(this.from === 'student-pass-info') {

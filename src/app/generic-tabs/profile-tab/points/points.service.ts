@@ -8,7 +8,7 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
 import { HttpParams } from "@angular/common/http";
-import { PointsConfiguration, ReservationsValidMock } from "src/app/shared/services/mock-data.service";
+import { POINTS_CONFIGURATION, ReservationsValidMock } from "src/app/shared/services/mock-data.service";
 import { Reservations } from "src/app/shared/models/Reservations.model";
 import { PointsOffers } from "src/app/shared/models/PointsOffers.model";
 
@@ -82,18 +82,17 @@ export class PointsService {
     }
 
     fetchAllPointsOffersOneEndPoint(): Observable<PointsOffers> {
-        return of(PointsConfiguration)
+        return of(POINTS_CONFIGURATION)
         // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration)
         .pipe(
             map((allPointsArr: any[]) => {
-                console.log(allPointsArr)
-                if( !allPointsArr || allPointsArr.length < 4) {
+                if( !allPointsArr || allPointsArr.length < 1) {
                     throw new Error(ErrorCodesEnum.NOT_FOUND);
                 }
                 const pointsInfo = allPointsArr.filter(points => points.companytype === 0)
                 const allPoints = allPointsArr.filter(points => points.companytype !== 0);
                 const pointsOffers: PointsOffers = {
-                    points: allPoints,
+                    // points: allPoints,
                     pointsInfo: pointsInfo
                 }
                 return pointsOffers;

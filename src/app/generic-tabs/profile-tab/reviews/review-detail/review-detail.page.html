@@ -160,14 +160,15 @@
         </ion-card-header>
 
         <ion-card-content>
-          <ion-chip *ngFor="let detail of review.detail">
-            <ion-label *ngIf="detail.type === 1">Διασκέδαση</ion-label>
-            <ion-label *ngIf="detail.type === 2">Εξυπηρέτηση</ion-label>
-            <ion-label *ngIf="detail.type === 3">Χώρος</ion-label>
-            <ion-text>
+          <ion-badge color="tertiary" *ngFor="let detail of review.detail" >
+            <ion-label *ngIf="detail.type === detailTypeEnum.entairainment">Διασκέδαση {{detail.stars}}</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.service">Εξυπηρέτηση {{detail.stars}}</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.place">Χώρος {{detail.stars}}</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.quality">Ποιότητα {{detail.stars}}</ion-label>
+            <!-- <ion-text>
                 {{detail.stars}}
-            </ion-text>
-          </ion-chip>
+            </ion-text> -->
+          </ion-badge >
         </ion-card-content>
       </ion-card>
     </ion-item>

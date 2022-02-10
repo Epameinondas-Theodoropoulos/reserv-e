@@ -8,7 +8,7 @@ import { MusicFilters } from "../models/music-filters.model";
 import { Music } from "../models/Music.model";
 import { LocationService } from "./location.service";
 import * as moment from 'moment';
-import { HOME_PAGE_IMAGES, NEW_ENTRY_STORES } from "./mock-data.service";
+import { HOME_PAGE_IMAGES, MUSIC, NEW_ENTRY_STORES } from "./mock-data.service";
 import { ListingStores } from "../models/listingStores.model";
 
 @Injectable({ providedIn: "root" })
@@ -66,8 +66,10 @@ export class SharedDataService {
 
     private fetchMusic(): Observable<any> {
 
-        return this.appHttpClient.get(environment.endpoints.listing.musics)
+      return of(MUSIC)
+        // return this.appHttpClient.get(environment.endpoints.listing.musics)
         .pipe(
+          delay(1000),
             map((musics: Music[]) => {
                let musicFilters: MusicFilters [] = [];
                musics.forEach(music => {

@@ -12,7 +12,7 @@ import { environment } from "src/environments/environment";
 import { ReservationSeats } from "../models/ReservationsSeats.model";
 import { TempSeats } from "../models/TempSeats.model";
 import { ErrorService } from "./error.service";
-import { DETAILS, POINTSOFFERS } from "./mock-data.service";
+import { DETAILS, POINTS_OFFERS } from "./mock-data.service";
 
 @Injectable()
 export class StoreStep3Service {
@@ -35,7 +35,7 @@ export class StoreStep3Service {
         private errorService: ErrorService
     ){}
 
-    getPointsOffers(storeType: number, participationPoints: boolean): Observable<any> {
+    getPointsOffers(companyId: number, participationPoints: boolean): Observable<any> {
         const request = {
             participationPoints: participationPoints
         }
@@ -44,8 +44,9 @@ export class StoreStep3Service {
         const options: IRequestOptions = {
             params: params
         }
+
         if(participationPoints) {
-            let points = POINTSOFFERS.filter(p => p.companytype === storeType);
+            let points = POINTS_OFFERS.filter(p => p.companyId === companyId);
             return of(points)
             // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options)
             .pipe(
@@ -59,7 +60,6 @@ export class StoreStep3Service {
         }
 
         return of(null);
-
     }
 
     getUserPoints():Observable<any> {

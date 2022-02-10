@@ -15,13 +15,23 @@
             <ion-text class="text">{{store.stars | number:'1.1-1'}}  ({{store.starsCount}})</ion-text>
             <br>
               <ion-text class="text" >
-                <span *ngIf="store.isOpen && store.storeType !== storeTypeIdEnum.rakadika" >
-                  Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα
+                <span *ngIf="store.isOpen && store.storeType == storeTypeIdEnum.clubs" >
+                  Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα σήμερα
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.rakadika" >
-                  Ελάχιστη το άτομο {{store.minimumReservationPrice}}€ 
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.liveStages" >
+                  Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα σήμερα
+                </span>
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.bar" >
+                  Κατανάλωση ανάλογα την θέση
+                </span>
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.rakadika && store.minimumReservationPrice > 0" >
+                  Ελάχιστη το άτομο {{store.minimumReservationPrice}}€ σήμερα
+                </span>
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.rakadika && store.minimumReservationPrice <= 0" >
+                  Χωρίς ελάχιστη κατανάλωση σήμερα
                 </span>
                 <span *ngIf="!store.isOpen" #noopen>
+                  Το μαγαζί είναι κλειστό σήμερα
                   Κάνε click για να δεις το πρόγραμμα και τις τιμές για να κλείσεις για τις επόμενες ημέρες.
                 </span>
               </ion-text>
