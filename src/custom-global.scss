@@ -185,7 +185,9 @@ ion-segment {
 ion-footer {
     ion-button {
         font-weight: bold;
-        font-size: 1.1em;
+        --background: #694dcf;
+        --color: white;
+        margin: 0;
         // box-shadow: 0px 0px 5px 3px #694dcf;
     }
 }
@@ -211,4 +213,8 @@ ion-footer {
     // background: #6346814f;
     display: flex;
     flex-direction: column;
+}
+
+ng-otp-input {
+    color: black;
 }

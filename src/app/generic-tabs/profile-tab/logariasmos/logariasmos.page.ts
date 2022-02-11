@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AnimationBuilder, AnimationController, IonRouterOutlet, MenuController, ModalController, NavController } from '@ionic/angular';
+import { AnimationBuilder, AnimationController, IonNav, IonRouterOutlet, MenuController, ModalController, NavController } from '@ionic/angular';
 import { ModalBaseComponent } from '../../../shared/components/modal-base/modal-base.component';
 import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../../../shared/animation';
@@ -54,10 +54,10 @@ export class LogariasmosPage implements OnInit {
     private logariasmosService: LogariasmosService,
     private navCtrl: NavController,
     private menuCtrl: MenuController,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
     ) { }
 
-  ngOnInit(  ) {
+  ngOnInit(): void {
     this.leavingAnimation = leavingAnimation;
     this.loading = true;
     this.openSave = true;
@@ -105,68 +105,45 @@ export class LogariasmosPage implements OnInit {
     });
   }
 
-  ionViewWillEnter() {
-    console.log('will enter logariasmo')
+  ionViewWillEnter(): void {
     // this.logariasmosService.fetchUserProperties().subscribe();
     this.menuCtrl.enable(false, 'm1');
   }
 
-  goChangePassword() {
+  goChangePassword(): void {
     const modal = this.modalCtrl.create({
       presentingElement: this.routerOutlet.nativeEl,
-      enterAnimation: enterAnimation.bind(this),
-      leaveAnimation: leaveAnimation.bind(this),
+      // enterAnimation: enterAnimation.bind(this),
+      // leaveAnimation: leaveAnimation.bind(this),
       component: ModalBaseComponent,
       componentProps: {
         rootPage: ChangePasswordComponent
       },
       keyboardClose: false,
-      mode:"md",
+      backdropDismiss: false
     })
     .then((modalEl : HTMLIonModalElement) => {
       modalEl.present();
-    })
-
+    });
   }
 
-  goChangePhone() {
+  goChangePhone(): void {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       relativeTo: this.route
     }
 
     this.navCtrl.navigateForward(['change-phone'], animations);
-    // this.modalCtrl.create({
-    //   presentingElement: this.routerOutlet.nativeEl,
-    //   enterAnimation: enterAnimation.bind(this),
-    //   leaveAnimation: leaveAnimation.bind(this),
-    //   component: ModalBaseComponent,
-    //   componentProps: {
-    //     rootPage: ChangePhoneComponent
-    //   },
-    //   keyboardClose: false,
-    //   mode:"md",
-    // })
-    // .then((modalEl : HTMLIonModalElement) => {
-    //   modalEl.present();
-    //   modalEl.onWillDismiss().then(data => {
-    //     if(data.data) {
-    //       this.phone.patchValue(data.data)
-    //     }
-        
-    //   })
-    // })
   }
 
-  onSubmit() {
-
+  onSubmit(): void {
+    if(!this.logariasmosForm.valid) {
+      return;
+    }
+    this.logariasmosService.submitProfileChanges(this.logariasmosForm).subscribe();
   }
-
-  checkSave() {
-    
-  }
-
-  back() {
+  
+  back(): void {
     let animations: NavigationOptions = {
       animation: leavingAnimation
     }

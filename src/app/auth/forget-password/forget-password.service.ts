@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { ToastController } from "@ionic/angular";
 import { EMPTY, of, throwError } from "rxjs";
 import { catchError, switchMap, take } from "rxjs/operators";
-import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
+import { ErrorCodesEnum, ServerRespEnum } from "src/app/shared/models/enums.model";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { AuthService } from "../auth.service";
 
@@ -27,7 +27,7 @@ export class ForgetPasswordService {
     }
 
     confirmPassword(password: string) {
-      return of('Success')
+      return of(ServerRespEnum.SUCCESS)
       .pipe(
         catchError(error => {
           this.errorService.presentFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
@@ -43,7 +43,7 @@ export class ForgetPasswordService {
       };
 
       // return this.appHttpClient.post(environment.endpoints.store., request);
-      return of('Success')
+      return of(ServerRespEnum.SUCCESS)
       .pipe(
         catchError(error => {
           this.errorService.presentFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');

@@ -1,29 +1,24 @@
-import { AfterViewInit, Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnimationController, IonRouterOutlet, ModalController, NavController, Animation, createAnimation, IonSlides, IonSegment, IonTabs, IonTabButton, AlertController, MenuController, LoadingController } from '@ionic/angular';
-import { ModalBaseComponent } from '../../shared/components/modal-base/modal-base.component';
-import { Item } from '../../shared/models/item.model';
+import { AnimationController, IonRouterOutlet, ModalController, NavController, IonSlides, IonTabs, IonTabButton, AlertController, MenuController, LoadingController } from '@ionic/angular';
 import { StorageService } from '../../shared/services/storage.service';
-import { NativePageTransitions, NativeTransitionOptions } from '@ionic-native/native-page-transitions/ngx';
-import { AnimationOptions, NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { NativePageTransitions } from '@ionic-native/native-page-transitions/ngx';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { ModalCitiesPage } from '../../shared/pages/modal-perioxes/modal-cities.page';
 import { enter_leavingAnimation, leavingAnimation } from '../../shared/animation';
 import { Days, StoresService } from '../../shared/services/stores.service';
 import { Store } from '../../shared/models/store.model';
 import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
-import { Schedule } from 'src/app/shared/models/schedule.model';
-import { scheduled, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
-import { ListingReq } from 'src/app/shared/models/listingReq.model';
-import { ClassificationEnum, ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ClassificationEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { DatePipe } from '@angular/common'
 import { StoreTabService } from '../../shared/services/store-tab.service';
 import {OverlayEventDetail} from '@ionic/core'; 
 import { MusicFilters } from "src/app/shared/models/music-filters.model";
 import { RecentReservations } from 'src/app/shared/models/RecentReservations.model';
 import { FiltersData } from 'src/app/shared/models/FiltersData.model';
-import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { CitiesData } from 'src/app/shared/models/location.model';
 

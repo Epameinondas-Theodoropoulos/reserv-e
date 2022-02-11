@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { IonIntlTelInputModel } from 'ion-intl-tel-input';
 import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos/logariasmos.service';
+import { ServerRespEnum } from '../../models/enums.model';
 
 @Component({
   selector: 'app-confirm-phone-modal',
@@ -30,7 +31,7 @@ export class ConfirmPhoneModalPage implements OnInit {
 
   sendAgain() {
     this.logariasmosService.changePhoneSendSms(this.phone).subscribe(resp => {
-      if(resp === 'Success') {
+      if(resp === ServerRespEnum.SUCCESS) {
         
       }
     });
@@ -42,7 +43,7 @@ export class ConfirmPhoneModalPage implements OnInit {
 
   continue() {
     this.logariasmosService.confirmationUuidSms(this.optInput).subscribe(resp => {
-      if(resp === 'Success') {
+      if(resp === ServerRespEnum.SUCCESS) {
         this.modalCtrl.dismiss(true);
       }
     })

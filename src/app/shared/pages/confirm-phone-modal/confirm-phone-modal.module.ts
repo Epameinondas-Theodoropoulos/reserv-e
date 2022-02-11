@@ -6,7 +6,6 @@ import { IonicModule } from '@ionic/angular';
 
 
 import { ConfirmPhoneModalPage } from './confirm-phone-modal.page';
-import { IonIntlTelInputModule } from 'ion-intl-tel-input';
 import { NgOtpInputModule } from 'ng-otp-input';
 
 @NgModule({

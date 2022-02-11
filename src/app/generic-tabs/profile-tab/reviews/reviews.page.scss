@@ -7,6 +7,7 @@ ion-content {
     --inner-padding-start: 0;
     --padding-start: 0;  //gia android
     --inner-padding-end: 0; //gia ios
+    --padding-end: 0; //gia android
 }
 
 .text-item{
@@ -40,13 +41,37 @@ ion-card-header {
         width: 65%;
 
         .title {
-            font-size: 0.6em;
+            @media only screen and (min-width: 360px) and(min-height: 640px)  {
+                font-size: 0.6em;
+            }
+            
+            @media only screen and (min-width: 360px) and (min-height: 700px)  {
+                font-size: 0.6em;
+            }
+            
+            @media only screen and (min-width: 384px) and (min-height: 640px)  {
+                font-size: 0.6em;
+            }
+
+            @media only screen and (min-width: 375px) and (min-height: 667px)  {
+                font-size: 0.4em;
+            }
+            
+            @media only screen and (min-width: 411px)  {
+                font-size: 0.4em;
+            }
+            
+            @media only screen and (min-width: 414px)  {
+                font-size: 0.4em;
+            }
+            
         }
 
         .title-item1 {
             --inner-padding-start: 0;
             --padding-start: 0;  //gia android
             --inner-padding-end: 0; //gia ios
+            // --padding-end: 0; //gia android
             --background: transparent;
         }
 
@@ -69,19 +94,15 @@ ion-card-header {
             --inner-padding-start: 0;
             --padding-start: 0;  //gia android
             --inner-padding-end: 0; //gia ios
+            --padding-end: 0; //gia android
             --background: transparent;
         }
     }
 }
 
 ion-card-content {
-    // display: flex;
-    // justify-content: space-between;
-    // padding-bottom: 0;
     .comment-item {
         font-size: 0.7em;
-        // --border-width: 2px;
-        // --border-color: #aa93c1;
         --background: transparent;
     }
 }

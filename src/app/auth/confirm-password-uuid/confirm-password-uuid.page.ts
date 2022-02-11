@@ -6,6 +6,7 @@ import { AuthService } from '../auth.service';
 import { ForgetPasswordService } from '../forget-password/forget-password.service';
 import { ModalController, NavController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
+import { ServerRespEnum } from 'src/app/shared/models/enums.model';
 
 @Component({
   selector: 'app-confirm-password-uuid',
@@ -47,7 +48,7 @@ export class ConfirmPasswordUuidPage implements OnInit {
   continue() {
 
     this.forgetPasswordService.confirmationSendUuidFromEmail(this.optInput).subscribe(resp => {
-      if(resp === 'Success') {
+      if(resp === ServerRespEnum.SUCCESS) {
         let animations: NavigationOptions = {
           animation: enter_leavingAnimation
         }

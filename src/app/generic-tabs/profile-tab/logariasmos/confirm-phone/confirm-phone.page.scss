@@ -24,11 +24,10 @@ ion-item {
 }
 
 .footer-item{
-    --padding-start: 14px;
-    --padding-end: 14px;
-
-    font-size: 0.8em;
-
+    ion-label {
+        font-size: 0.8em;
+    }
+    
     span {
         font-weight: bold;
     }

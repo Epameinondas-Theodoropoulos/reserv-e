@@ -5,7 +5,7 @@ import { switchMap } from 'rxjs/operators';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { DetailsTextEnum, LiveStagesChoicesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DetailsTextEnum, LiveStagesChoicesEnum, ServerRespEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Reservation, LiveStagesInfoForm, BarsInfoForm } from '../../models/Reservation.model';
 import { ReservationDetails } from '../../models/ReservationDetails.model';
@@ -331,7 +331,7 @@ export class StoreStep3PagePresenter {
     }
     
     this.subs.push(this.logariasmosService.changePhoneSendSms(this.phone.value).subscribe(resp => {
-      if(resp === 'Success') {
+      if(resp === ServerRespEnum.SUCCESS) {
         this.modalCtrl.create({
           component: ConfirmPhoneModalPage,
           componentProps: {

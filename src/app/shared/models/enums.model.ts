@@ -26,6 +26,11 @@ export enum ErrorCodesEnum {
     NO_AVAILABILITY = 'NO_AVAILABILITY'
 }
 
+export enum ServerRespEnum {
+    SUCCESS = 'success',
+    NOT_SUCCESS = 'not-success'
+}
+
 export enum CountersEnum {
     PlusPeople = 'plusPeople',
     MinusPeople = 'minusPeople',

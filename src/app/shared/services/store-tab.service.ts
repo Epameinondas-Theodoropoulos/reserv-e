@@ -6,7 +6,6 @@ import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ListingReq } from "src/app/shared/models/listingReq.model";
-import { ListingStore } from "src/app/shared/models/ListingStore.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { RecentReservations } from "src/app/shared/models/RecentReservations.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
@@ -51,7 +50,7 @@ export class StoreTabService {
         return of(storesTabStores)
         // return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
         .pipe (
-            delay(1500),
+            delay(500),
             tap((stores: ListingStores[]) =>{
                 
                 if(type === StoreTypeIdEnum.clubs) {

@@ -17,6 +17,7 @@ import { ConfirmPhoneModalPageModule } from './pages/confirm-phone-modal/confirm
 import { FilterTimePipe } from './pipes/filterTime.pipe';
 import { ReservationDetailComponent } from './components/reservation-detail/reservation-detail.component';
 import { EventModalPageModule } from './pages/event-modal/event-modal.module';
+import { UserReviewComponent } from './components/user-review/user-review.component';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,8 @@ import { EventModalPageModule } from './pages/event-modal/event-modal.module';
     PassowordStrengthBarComponent,
     StarsAveragePipe,
     FilterTimePipe,
-    ReservationDetailComponent
+    ReservationDetailComponent,
+    UserReviewComponent
   ],
   imports: [
     CommonModule,
@@ -39,7 +41,17 @@ import { EventModalPageModule } from './pages/event-modal/event-modal.module';
     EventModalPageModule
     // InfoPageModule
   ],
-  exports: [ModalBaseComponent, StoresComponent, RatingComponent, PassowordStrengthBarComponent, StarsAveragePipe, FaIconComponent, FilterTimePipe, ReservationDetailComponent],
+  exports: [
+    ModalBaseComponent,
+    StoresComponent,
+    RatingComponent,
+    PassowordStrengthBarComponent,
+    StarsAveragePipe,
+    FaIconComponent,
+    FilterTimePipe,
+    ReservationDetailComponent,
+    UserReviewComponent
+  ],
   providers: []
 })
 export class SharedModule { }

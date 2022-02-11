@@ -5,6 +5,7 @@ import { ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { IonIntlTelInputModel, IonIntlTelInputValidators } from 'ion-intl-tel-input';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
+import { ServerRespEnum } from 'src/app/shared/models/enums.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { LogariasmosService } from '../logariasmos.service';
 
@@ -76,7 +77,7 @@ export class ChangePhonePage implements OnInit {
 
     this.logariasmosService.changePhoneSendSms(this.phone.value).subscribe(resp => {
 
-      if(resp === 'Success') {
+      if(resp === ServerRespEnum.SUCCESS) {
         // this.modalCtrl.dismiss(this.phone.value);
         const phone = this.phone.value;
         let animations: NavigationOptions = {

@@ -11,7 +11,8 @@ const routes: Routes = [
   {
     path: 'change-phone',
     loadChildren: () => import('./change-phone/change-phone.module').then( m => m.ChangePhonePageModule)
-  },  {
+  },
+  {
     path: 'confirm-phone',
     loadChildren: () => import('./confirm-phone/confirm-phone.module').then( m => m.ConfirmPhonePageModule)
   }

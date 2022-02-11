@@ -51,8 +51,7 @@
 </ion-content>
 <!-- !form.valid || (!form.valid && !openSendSms) -->
 <ion-footer>
-  <ion-button type="button" class="ion-text-start" expand="block" (click)="onSubmit()" color="tertiary" [disabled]="!form.valid || (form.valid && openSendSms)" >
-    <!-- <ion-icon name="save-outline" slot="end"></ion-icon> -->
+  <ion-button type="button" expand="full" (click)="onSubmit()" color="tertiary" [disabled]="!form.valid || (form.valid && openSendSms)" >
     Αποστολή κωδικού
   </ion-button>
 </ion-footer>

@@ -1,20 +1,16 @@
 import { Injectable } from "@angular/core";
+import { FormGroup } from "@angular/forms";
 import { ToastController } from "@ionic/angular";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
 import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
-import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
-import { ListingStore } from "src/app/shared/models/ListingStore.model";
-import { ListingStores } from "src/app/shared/models/listingStores.model";
-import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
+import { ErrorCodesEnum, ServerRespEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ErrorService } from "src/app/shared/services/error.service";
-import { environment } from "src/environments/environment";
 
 @Injectable({ providedIn: "root" })
 export class LogariasmosService {
     constructor(
-        private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
         private errorService: ErrorService,
         private toastCtrl: ToastController
@@ -94,7 +90,7 @@ export class LogariasmosService {
                 }
 
                 // return this.appHttpClient.post(environment.endpoints.store., request);
-                return of('Success')
+                return of(ServerRespEnum.SUCCESS)
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αλλαγή τηλεφώνου');
@@ -119,7 +115,7 @@ export class LogariasmosService {
                 }
 
                 // return this.appHttpClient.post(environment.endpoints.store., request);
-                return of('Success')
+                return of(ServerRespEnum.SUCCESS)
             }),
             catchError(error => {
                 this.errorService.generalFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
@@ -144,9 +140,9 @@ export class LogariasmosService {
                     confPassword
                 }
 
-                return this.appHttpClient.post(environment.endpoints.auth.passwordreset, request);
+                // return this.appHttpClient.post(environment.endpoints.auth.passwordreset, request);
                 // // return throwError('Προβλημα με τον προηγούμενο κωδικό');
-                // return of(true);
+                return of(true);
             }),
             tap(resp => {
                 if(!resp) {
@@ -162,12 +158,56 @@ export class LogariasmosService {
         )
     }
 
+    submitProfileChanges(logariasmosForm: FormGroup) {
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                
+                if(!userId) {
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
+                }   
+
+                const request = {
+                    email: logariasmosForm.value.email,
+                    firstname: logariasmosForm.value.firstname,
+                    lastname: logariasmosForm.value.lastname,
+                    phone: logariasmosForm.value.phone
+                }
+                return of(true);
+            }),
+            tap(resp => {
+                this.logariasmoChangeToast(resp);
+            }),
+            catchError(error => {
+                
+                this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με την αλλαγές σας');
+                return of(false);
+            })
+        )
+    }
+
     async passwordChangeToast(success: boolean) {
         let message: string;
         if(success) {
             message = `Ο κωδικός σας άλλαξε με επιτυχία`;
         } else {
             message = `Εισάγατε λάθος τον τρέχον κωδικό σας`;
+        }
+        const toast = await this.toastCtrl.create({
+          message: message,
+          duration: 1000,
+          position: "bottom"
+        })
+        await toast.present();
+    }
+
+    async logariasmoChangeToast(success: boolean) {
+        let message: string;
+        if(success) {
+            message = `Οι αλλαγές σας αποθηκεύτικαν με επιτυχία`;
+        } else {
+            message = `Έχετε εισάγει λάθος στοιχεία`;
         }
         const toast = await this.toastCtrl.create({
           message: message,

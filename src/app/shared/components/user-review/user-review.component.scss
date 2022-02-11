@@ -1,0 +1,90 @@
+ion-card {
+    width: 100%;
+    margin-left: 0;
+}
+
+ion-card-header {
+    // padding-left: 0;
+    // padding-right: 0;
+    background: #a256ff59;
+    .header-item {
+        margin-top: 0;
+        --inner-padding-start: 0;
+        --padding-start: 0;  //gia android
+        --inner-padding-end: 0; //gia ios
+        --background: transparent;
+    }
+
+    .title {
+        font-size: 0.8em;
+    }
+
+    ion-icon {
+        font-size: 0.7em;
+        margin: 0;
+        margin-bottom: 0.3vh;
+    }
+
+    .text-rating {
+        margin-left: 5px;
+        margin-right: 0;
+        font-size: 0.8em;
+    }
+    
+    .comment-item {
+        font-size: 0.7em;
+        // --border-width: 2px;
+        // --border-color: white;
+        --background: transparent;
+        --inner-padding-start: 0;
+        --padding-start: 0;  //gia android
+        --inner-padding-end: 0; //gia ios
+        --padding-end: 0;
+    }
+}
+
+.ratingColor {
+    color: #ffC977;
+}
+
+ion-card-content {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    ion-label, ion-text {
+        @media only screen and (min-width: 360px) and(min-height: 640px)  {
+            font-size: 0.7em;
+        }
+        
+        @media only screen and (min-width: 360px) and (min-height: 700px)  {
+            font-size: 0.7;
+        }
+        
+        @media only screen and (min-width: 384px) and (min-height: 640px)  {
+            font-size: 0.7;
+        }
+
+        @media only screen and (min-width: 375px) and (min-height: 667px)  {
+            font-size: 0.65em;
+        }
+        
+        @media only screen and (min-width: 411px)  {
+            font-size: 0.65em;
+        }
+        
+        @media only screen and (min-width: 414px)  {
+            font-size: 0.65em;
+        }
+    }
+}
+
+ion-chip {
+    font-size: 0.6em;
+    font-weight: bold;
+    height: 3vh;
+    --background: #a256ff59;
+    ion-text {
+        margin-left: 5px;
+    }
+}

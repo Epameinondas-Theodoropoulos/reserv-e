@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AnimationBuilder, IonNav, IonNavLink, ModalController } from '@ionic/angular';
 import { leavingAnimation } from '../../../../shared/animation';
 import { LogariasmosService } from '../logariasmos.service';
@@ -12,7 +12,7 @@ import { LogariasmosService } from '../logariasmos.service';
 export class ChangePasswordComponent implements OnInit {
 
   // level: number = 0;
-  leavingAnimation:AnimationBuilder = null;
+  leavingAnimation = leavingAnimation;
   passwordsForm: FormGroup;
 
 
@@ -23,11 +23,7 @@ export class ChangePasswordComponent implements OnInit {
     private logariasmosService: LogariasmosService
     ) { }
 
-  ngOnInit() {
-
-    this.leavingAnimation = leavingAnimation;
-
-
+  ngOnInit(): void {
     this.passwordsForm = this.fb.group({
       oldPassword: ['aaaaaaaaaaa', [Validators.required, Validators.minLength(8)]],
       newPassword: ['Aa1!45Fda', [Validators.required, Validators.minLength(8)]]
@@ -46,7 +42,6 @@ export class ChangePasswordComponent implements OnInit {
       }
       console.log(this.newPassword.errors)
     });
-
   }
 
   private checkPassword(pass): boolean {
@@ -57,29 +52,30 @@ export class ChangePasswordComponent implements OnInit {
     return digits && lower && upper && special;
   }
 
-  close() {
+  close(): void {
     this.modalController.dismiss();
   }
 
-  onSubmit() {
+  onSubmit(): void {
     if(!this.passwordsForm.valid) {
       return;
     }
 
     this.logariasmosService.changePassword(this.oldPassword.value, this.newPassword.value).subscribe(resp => {
-      
       if(resp) {
-        this.logariasmosService.passwordChangeToast(resp);
+        this.logariasmosService.passwordChangeToast(resp).then(() => {
+          this.close();
+        });
       }
     })
 
   }
 
-  get oldPassword() {
+  get oldPassword(): AbstractControl {
     return this.passwordsForm.get('oldPassword');
   }
 
-  get newPassword() {
+  get newPassword(): AbstractControl {
     return this.passwordsForm.get('newPassword');
   }
 

@@ -1,14 +1,11 @@
-import { AfterContentInit, AfterViewChecked, AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
-import { enteringAnimation, enter_leavingAnimation } from '../../animation';
+import { enter_leavingAnimation } from '../../animation';
 import { StoreTypeIdEnum } from '../../models/enums.model';
 import { ListingStores } from '../../models/listingStores.model';
-import { MinimumReservation } from '../../models/minimumReservation.model';
-import { Schedule } from '../../models/schedule.model';
 import { Store } from '../../models/store.model';
-import { StorageService } from '../../services/storage.service';
 import { Days, StoresService } from '../../services/stores.service';
 
 @Component({
@@ -36,17 +33,14 @@ export class StoresComponent implements OnInit {
   constructor(
     private storesService: StoresService,
     private navCtrl: NavController,
-    private router: Router,
     private route: ActivatedRoute
   ) { }
 
-  ngOnInit() {
-    console.log('Stores Oninit')
+  ngOnInit(): void {
     this.days = this.storesService.days;
   }
 
-  onClickStore(store: ListingStores) {
-    console.log("from Store Component ---> to Store Page");
+  onClickStore(store: ListingStores): void {
     let animations: NavigationOptions;
 
     if(this.fromTab) {
@@ -70,7 +64,7 @@ export class StoresComponent implements OnInit {
   }
 
   //   // fortwnei siga siga to infinitive scroll
-  loadData(event) {
+  loadData(event): void {
     console.log("loadData");
 
     // this.postsService.fetchPosts(false).subscribe(reguralPosts => {
@@ -86,7 +80,7 @@ export class StoresComponent implements OnInit {
     // });
   }
 
-  getIcon(attachmentId: number) {
+  getIcon(attachmentId: number): string {
     return this.storesService.getIcon(attachmentId);
   }
 

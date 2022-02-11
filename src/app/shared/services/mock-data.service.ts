@@ -52933,7 +52933,7 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 6,
         storeType: StoreTypeIdEnum.bar,
-        name: 'Αλχημιστής 2',  
+        name: 'Bar with Plan',  
         attachmentId: 7,
         bannerId: 7, 
         isFavourite: true,
@@ -53409,7 +53409,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Bar 2',
+        storeName: 'Bar With Plan',
         storeType: 4,
         wishDate: new Date(2022, 1, 17, 22, 30),
         companyAttachmentId: 9,

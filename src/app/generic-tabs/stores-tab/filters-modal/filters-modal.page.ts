@@ -1,5 +1,6 @@
-import { Component, EventEmitter, OnInit, Output, } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, } from '@angular/core';
 import { MenuController, ModalController } from '@ionic/angular';
+import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { Classification } from 'src/app/shared/models/Classification.model';
 import { ClassificationEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
@@ -14,7 +15,7 @@ import { Days, StoresService } from 'src/app/shared/services/stores.service';
   templateUrl: './filters-modal.page.html',
   styleUrls: ['./filters-modal.page.scss'],
 })
-export class FiltersModalPage implements OnInit {
+export class FiltersModalPage implements OnInit, OnDestroy {
 
   selectedSegment: string = 'music';
   checked: boolean = false;
@@ -53,6 +54,7 @@ export class FiltersModalPage implements OnInit {
   resetFlag: boolean = false;
   storeType: StoreTypeIdEnum;
   storeTypeIdEnum = StoreTypeIdEnum;
+  subs: Subscription[] = [];
 
   constructor(
     private modalCtrl: ModalController,
@@ -62,60 +64,61 @@ export class FiltersModalPage implements OnInit {
     private menuCtrl: MenuController
     ) { }
 
-  ngOnInit() {
-    this.musics = [];
-    this.sharedDataService.musicsListObs.subscribe(musicsList => {
-      if(musicsList) {
-        this.musics = musicsList;
-      }
-    })
-    this.classificationValue = this.classificationValues[0];
+  ngOnInit(): void {
     this.days = this.storesService.days;
-    this.radioDaySelection = null;
   }
 
-  ionViewWillEnter() {
+  ionViewWillEnter(): void {
     this.loadMusic = true;
+    this.musics = [];
+    this.classificationValue = this.classificationValues[0];
+    this.radioDaySelection = null;
+    this.subs.push(this.sharedDataService.musicsListObs.subscribe(musicsList => {
+      if(musicsList) {
+        this.musics = musicsList;
 
-    this.storage.get('storeType').then(storeType => {
+        this.storage.get('storeType').then(storeType => {
       
-      if(storeType) {
-        this.storeType = storeType;
-        if(this.storeType === StoreTypeIdEnum.rakadika || this.storeType === StoreTypeIdEnum.liveStages) {
-          this.selectedSegment = 'choices';
-        }
+          if(storeType) {
+            this.storeType = storeType;
+            if(this.storeType === StoreTypeIdEnum.rakadika || this.storeType === StoreTypeIdEnum.liveStages) {
+              this.selectedSegment = 'choices';
+            }
+          }
+        });
+        this.storage.get('filtersData')
+        .then((filtersData) => {
+          
+          if(filtersData) {
+            this.optionsFilters = filtersData.optionsFilters.filters;
+            this.musicFilters = filtersData.musicFilters as MusicFilters[];
+            
+            this.musics.filter(music => this.musicFilters.some(m => m.id === music.id)).forEach(m => m.isChecked = true);
+            this.musics.filter(music => !(this.musicFilters.some(m => m.id === music.id))).forEach(m => m.isChecked = false);
+    
+            this.deals.isChecked = this.optionsFilters.includes('Deals') ? true : false;
+            if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bar) {
+              this.party.isChecked = this.optionsFilters.includes('Parties')  ? true : false;
+            } else {
+              this.live.isChecked = this.optionsFilters.includes('Lives')  ? true : false;
+            }
+    
+            this.radioDaySelection = filtersData.optionsFilters.daySelection;
+    
+            this.live.isChecked = false;
+            this.prosfores.isChecked = this.optionsFilters.includes('Προσφορά') ? true : false;
+            this.classificationValue = filtersData.classification;
+          }
+    
+        });
       }
-    });
-    this.storage.get('filtersData')
-    .then((filtersData) => {
-      
-      if(filtersData) {
-        this.optionsFilters = filtersData.optionsFilters.filters;
-        this.musicFilters = filtersData.musicFilters as MusicFilters[];
-        
-        this.musics.filter(music => this.musicFilters.some(m => m.id === music.id)).forEach(m => m.isChecked = true);
-        this.musics.filter(music => !(this.musicFilters.some(m => m.id === music.id))).forEach(m => m.isChecked = false);
+    }));
 
-        this.deals.isChecked = this.optionsFilters.includes('Deals') ? true : false;
-        if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bar) {
-          this.party.isChecked = this.optionsFilters.includes('Parties')  ? true : false;
-        } else {
-          this.live.isChecked = this.optionsFilters.includes('Lives')  ? true : false;
-        }
-
-        this.radioDaySelection = filtersData.optionsFilters.daySelection;
-
-        this.live.isChecked = false;
-        this.prosfores.isChecked = this.optionsFilters.includes('Προσφορά') ? true : false;
-        this.classificationValue = filtersData.classification;
-      }
-
-    });
 
     this.menuCtrl.enable(false, 'm1');
   }
 
-  changeMusicFilters(music: MusicFilters) {
+  changeMusicFilters(music: MusicFilters): void {
     if(music.isChecked) {
       const index = this.musicFilters.indexOf(music);
       if(index === -1) {
@@ -130,7 +133,7 @@ export class FiltersModalPage implements OnInit {
     }
   }
 
-  changeOptionsFilters(filter: {label: string, isChecked: boolean}) {
+  changeOptionsFilters(filter: {label: string, isChecked: boolean}): void {
     // if(filter.label !== 'Parties' && filter.label !== 'Lives') 
     {
       if(filter.isChecked) {
@@ -147,16 +150,16 @@ export class FiltersModalPage implements OnInit {
     }
   }
 
-  radioValueGroup(id: any, label: string) {
+  radioValueGroup(id: any, label: string): void {
     this.classificationValue = {value: id.value, label: label};
   }
 
-  filtersDayChange(event) {
+  filtersDayChange(event): void {
     this.radioDaySelection = event.detail.value;
 
   }
 
-  efarmogi() {
+  efarmogi(): void {
     if(this.resetFlag) {
       this.storage.remove('filtersData');
       this.resetFlag = false;
@@ -185,7 +188,7 @@ export class FiltersModalPage implements OnInit {
 
   }
 
-  reset() {
+  reset(): void {
     this.optionsFilters = [];
     this.musicFilters = [];
     this. musics.forEach(music => music.isChecked = false);
@@ -199,7 +202,7 @@ export class FiltersModalPage implements OnInit {
     
   }
 
-  checkDisabled() {
+  checkDisabled(): boolean {
     
     if(this.optionsFilters.length > 0 || 
       this.musicFilters.length > 0 || 
@@ -211,7 +214,7 @@ export class FiltersModalPage implements OnInit {
       return true;
   }
 
-  closeFilters(){
+  closeFilters(): void {
     this.storage.get('filtersData')
     .then((filtersData) => {
       let data = {};
@@ -233,6 +236,10 @@ export class FiltersModalPage implements OnInit {
       }
       this.modalCtrl.dismiss(data);
     });
+  }
+
+  ngOnDestroy(): void {
+      this.subs.forEach(s => s.unsubscribe());
   }
 
 }
