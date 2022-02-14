@@ -1,12 +1,8 @@
 import { Injectable } from "@angular/core";
-import { NativeGeocoderResult } from "@ionic-native/native-geocoder/ngx";
 import { BehaviorSubject, EMPTY, Observable, of } from "rxjs";
 import { catchError, delay, map, tap } from "rxjs/operators";
-import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
-import { environment } from "src/environments/environment";
 import { MusicFilters } from "../models/music-filters.model";
 import { Music } from "../models/Music.model";
-import { LocationService } from "./location.service";
 import * as moment from 'moment';
 import { HOME_PAGE_IMAGES, MUSIC, NEW_ENTRY_STORES } from "./mock-data.service";
 import { ListingStores } from "../models/listingStores.model";
@@ -35,8 +31,6 @@ export class SharedDataService {
     }
 
     constructor(
-        private appHttpClient: ApplicationHttpClient,
-        private locationService: LocationService
     ) {}
 
     fetchSharedData() {

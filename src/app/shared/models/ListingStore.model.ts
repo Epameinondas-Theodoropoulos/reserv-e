@@ -28,6 +28,10 @@ export interface ListingStore {
         seats?: Seats;
     },
     barSeats?: BarSeats;
+    info: {
+        about: string[];
+        terms: string[];
+    }
 }
 export interface Seats {
     seatsNumber: number;

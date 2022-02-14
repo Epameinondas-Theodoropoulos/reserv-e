@@ -11,6 +11,7 @@ import { ApplicationHttpClient } from './base-data.service';
 import * as moment from 'moment';
 import { ClassificationStars } from '../models/Classification.model';
 import { ErrorService } from './error.service';
+import { USER_REVIEWS_SPESIFIC_STORE } from './mock-data.service';
 
 @Injectable()
 export class InfoServiceService {
@@ -42,17 +43,18 @@ export class InfoServiceService {
             ]
         };
 
-        return this.appHttpClient.post(environment.endpoints.store.reviews, request).pipe(
-            map((reviews: any) => {
+        return of(USER_REVIEWS_SPESIFIC_STORE).pipe(
+        // return this.appHttpClient.post(environment.endpoints.store.reviews, request).pipe(
+            map((reviews: {data: ReviewResp[]}) => {
                 let mappedReviews: ReviewResp[] = [];
                 reviews.data.forEach((review, index) => {
                     let mappedReview: ReviewResp = {
                         header: {
                             comment: index % 2 === 0 ? review.header.comment : null ,
-                            companyid: review.header.companyid,
+                            companyid: companyid, //prosorona gia na exw gia kathe magazi //review.header.companyid,
                             createdate: this.getUtcOffset(new Date(review.header.createdate)),
                             reservationid: review.header.reservationid,
-                            averageStars: review.header.stars
+                            averageStars: review.header.averageStars
                         },
                         detail: review.detail
                     }
@@ -60,16 +62,10 @@ export class InfoServiceService {
                 });
                 return mappedReviews;
             }),
-            // tap((reviews: ReviewResp[]) => {
-            
-            // }),
             catchError(error => {
                 from = from.includes('stores-tab') ? 'stores-tab' : from;
                 this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
                 return of(null);
-               
-                // return of(null);
-                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })
 
         );
@@ -155,7 +151,7 @@ export class InfoServiceService {
         .pipe(
             catchError(error => {
                 from = from.includes('stores-tab') ? 'stores-tab' : from;
-                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
+                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των όρων', from, companyid);
                 return of(null);
                 // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })

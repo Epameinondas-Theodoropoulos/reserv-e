@@ -3,9 +3,12 @@
             <ion-grid>
               <ion-row>
                 <ion-col size="8">
-                  <ion-item class="header-item title" lines="none">
-                    <ion-text slot="start" >
+                  <ion-item class="header-item title" lines="none" >
+                    <ion-text slot="start" *ngIf="!isInfo">
                       Ημ. αξιολόγησης: {{review.header.createdate | date: 'd/M/yy':'el'}}
+                    </ion-text>
+                    <ion-text slot="start"*ngIf="isInfo" >
+                      Epameinondas
                     </ion-text>
                   </ion-item>
                 </ion-col>
@@ -16,11 +19,23 @@
                   </ion-item>
                 </ion-col>
               </ion-row>
+              <ion-row *ngIf="isInfo">
+                <ion-col size="12">
+                  <!-- <ion-item class="header-item title"> -->
+                    <ion-text class="date-1 title">
+                      Ημ. αξιολόγησης: {{review.header.createdate | date: 'd/M/yy':'el'}}
+                    </ion-text>
+                  <!-- </ion-item> -->
+                </ion-col>
+              </ion-row>
               <ion-row>
                 <ion-col >
                   <ion-item class="comment-item" lines="none">
-                    <ion-text >
+                    <ion-text *ngIf="review.header.comment">
                       {{review.header.comment}}
+                    </ion-text>
+                    <ion-text *ngIf="!review.header.comment">
+                      Ο χρήστης δεν έχει αφήσει κάποιο σχόλιο
                     </ion-text>
                   </ion-item> 
                 </ion-col>
@@ -30,10 +45,10 @@
 
         <ion-card-content>
           <ion-badge color="tertiary" *ngFor="let detail of review.detail" >
-            <ion-label *ngIf="detail.type === detailTypeEnum.entairainment">Διασκέδαση {{detail.stars}}</ion-label>
-            <ion-label *ngIf="detail.type === detailTypeEnum.service">Εξυπηρέτηση {{detail.stars}}</ion-label>
-            <ion-label *ngIf="detail.type === detailTypeEnum.place">Χώρος {{detail.stars}}</ion-label>
-            <ion-label *ngIf="detail.type === detailTypeEnum.quality">Ποιότητα {{detail.stars}}</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.entairainment">Διασκέδαση: {{detail.stars}}</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.service">Εξυπηρέτηση: {{detail.stars}}</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.place">Χώρος: {{detail.stars}}</ion-label>
+            <ion-label *ngIf="detail.type === detailTypeEnum.quality">Ποιότητα: {{detail.stars}}</ion-label>
           </ion-badge >
         </ion-card-content>
       </ion-card>

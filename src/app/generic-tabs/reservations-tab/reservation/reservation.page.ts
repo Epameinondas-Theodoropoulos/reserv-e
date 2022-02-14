@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
-import { Days, StoresService } from 'src/app/shared/services/stores.service';
+import { StoresService } from 'src/app/shared/services/stores.service';
 import { ReservationsService } from '../reservations.service';
 import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -13,6 +13,7 @@ import { DetailTypeEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.mod
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { ReservationInfo } from 'src/app/shared/models/ReservationInfo.model';
+import { Days } from 'src/app/shared/models/Days.model';
 
 @Component({
   selector: 'app-reservation',
@@ -170,8 +171,6 @@ export class ReservationPage implements OnInit, OnDestroy {
       // this.navCtrl.navigateForward(['../../../../../../stores-tab/store/1/store-step2'], animations); //douleuei
       this.navCtrl.navigateForward(['home/tabs/reservations-tab/reservation/'+ this.reservation.id +'/editStore/'+ this.reservation.companyId +'/store-step2'], animations); 
     }
-
-
   }
 
   cancelReservation() {
@@ -181,7 +180,6 @@ export class ReservationPage implements OnInit, OnDestroy {
   }
 
   goRatings() {
-    
     // mono otan exoyn perasei 6 ores apo thn wra kratisis
     if(this.timeDiff > 6) {
       this.storage.set('reviewed-store-details',
@@ -266,7 +264,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     }).catch((error) => {
       console.log('Error getting location', error);
     });
-}
+  }
 
   ngOnDestroy() {
     this.subs.forEach(sub => sub.unsubscribe());

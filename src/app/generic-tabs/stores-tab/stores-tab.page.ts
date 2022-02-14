@@ -6,7 +6,7 @@ import { NativePageTransitions } from '@ionic-native/native-page-transitions/ngx
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { ModalCitiesPage } from '../../shared/pages/modal-perioxes/modal-cities.page';
 import { enter_leavingAnimation, leavingAnimation } from '../../shared/animation';
-import { Days, StoresService } from '../../shared/services/stores.service';
+import { StoresService } from '../../shared/services/stores.service';
 import { Store } from '../../shared/models/store.model';
 import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
@@ -21,6 +21,7 @@ import { RecentReservations } from 'src/app/shared/models/RecentReservations.mod
 import { FiltersData } from 'src/app/shared/models/FiltersData.model';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { CitiesData } from 'src/app/shared/models/location.model';
+import { Days } from 'src/app/shared/models/Days.model';
 
 
 @Component({
@@ -250,13 +251,13 @@ export class StoresTabPage implements OnInit {
   }
 
   storeTypeText(): string {
-    if(this.storeType === StoreTypeIdEnum.clubs) {
+    if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.clubsWithPlan) {
       return 'Clubs';
     } else if(this.storeType === StoreTypeIdEnum.liveStages) {
       return 'Μπουζούκια';
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       return 'Ρακάδικα';
-    } else if(this.storeType === StoreTypeIdEnum.bar) {
+    } else if(this.storeType === StoreTypeIdEnum.bars) {
       return 'Bar';
     }
   }

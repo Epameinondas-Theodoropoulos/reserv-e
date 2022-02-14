@@ -1,12 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, NavController } from '@ionic/angular';
-import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { enter_leavingAnimation } from 'src/app/shared/animation';
-import { Deals } from 'src/app/shared/models/deals.model';
-import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { PartiesLives } from 'src/app/shared/models/parties.model';
-import { Days } from 'src/app/shared/services/stores.service';
+import { Deals } from '../../../shared/models/deals.model';
+import { StoreTypeIdEnum } from '../../../shared/models/enums.model';
+import { PartiesLives } from '../../../shared/models/parties.model';
+import { Days } from '../../models/Days.model';
 
 @Component({
   selector: 'app-deal-modal',

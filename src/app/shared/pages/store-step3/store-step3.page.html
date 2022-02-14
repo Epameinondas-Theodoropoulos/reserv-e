@@ -26,13 +26,13 @@
         <ion-label *ngIf="
           preReservationDetails.storeType === storeTypeIdEnum.clubs ||
           preReservationDetails.storeType === storeTypeIdEnum.rakadika ||
-          (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.PEOPLE)" >
+          ((preReservationDetails.storeType === storeTypeIdEnum.liveStages || preReservationDetails.storeType === storeTypeIdEnum.clubsWithPlan) && preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.PEOPLE)" >
           Άτομα
         </ion-label>
         <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.dealInfo" >
           Τιμή
         </ion-label>
-        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.PEOPLE)">
+        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || ((preReservationDetails.storeType === storeTypeIdEnum.liveStages || preReservationDetails.storeType === storeTypeIdEnum.clubsWithPlan) && preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.PEOPLE)">
           Μπουκάλια
         </ion-label>
         <ion-label >
@@ -48,7 +48,7 @@
           preReservationDetails.storeType === storeTypeIdEnum.clubs ||
           (preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price <= 0) ||
           (preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price > 0 && preReservationDetails.dealInfo) ||
-          (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.PEOPLE)" >
+          ((preReservationDetails.storeType === storeTypeIdEnum.liveStages || preReservationDetails.storeType === storeTypeIdEnum.clubsWithPlan) && preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.PEOPLE)" >
           {{ preReservationDetails.people }}
          </ion-label>
          <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price > 0 && !preReservationDetails.dealInfo" >
@@ -57,7 +57,7 @@
         <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.rakadika && preReservationDetails.price > 0 && preReservationDetails.dealInfo" >
           {{preReservationDetails.price}}€
          </ion-label>
-        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || (preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.PEOPLE)">
+        <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.clubs || ((preReservationDetails.storeType === storeTypeIdEnum.liveStages || preReservationDetails.storeType === storeTypeIdEnum.clubsWithPlan) && preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.PEOPLE)">
             {{ preReservationDetails.bottles }} x {{preReservationDetails.price}}€
         </ion-label>
         <ion-label >
@@ -95,7 +95,7 @@
       </ion-label>
     </ion-item>
 
-    <ion-grid class="grid-seats" *ngIf="selectedSeats?.length > 0 && preReservationDetails.storeType === storeTypeIdEnum.liveStages && preReservationDetails.liveStagesInfo?.segment === liveStagesChoicesEnum.SEAT">
+    <ion-grid class="grid-seats" *ngIf="selectedSeats?.length > 0 && (preReservationDetails.storeType === storeTypeIdEnum.liveStages || preReservationDetails.storeType === storeTypeIdEnum.clubsWithPlan) && preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.SEAT">
       <ion-row *ngFor="let slcSeat of selectedSeats">
         <ion-col size="6">
           <ion-item lines="none" class="seat-item-1">
@@ -118,7 +118,7 @@
       </ion-row>
     </ion-grid>
 
-    <ion-grid class="grid-seats" *ngIf="barSelectedSeats?.length > 0 && preReservationDetails.storeType === storeTypeIdEnum.bar">
+    <ion-grid class="grid-seats" *ngIf="barSelectedSeats?.length > 0 && preReservationDetails.storeType === storeTypeIdEnum.bars">
       <ion-row *ngFor="let slcBarSeatInfo of barSelectedSeats">
         <ion-col size="12">
           <ion-item lines="full" class="seat-label">

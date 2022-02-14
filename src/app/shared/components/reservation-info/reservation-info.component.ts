@@ -4,7 +4,7 @@ import { Reservations } from '../../models/Reservations.model';
 import { StoresService } from '../../services/stores.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { NavController } from '@ionic/angular';
-import { LiveStagesChoicesEnum, ReservationSegmentEnum, StoreTypeIdEnum } from '../../models/enums.model';
+import { FloorPlanChoicesEnum, ReservationSegmentEnum, StoreTypeIdEnum } from '../../models/enums.model';
 import { SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 
 @Component({
@@ -19,7 +19,7 @@ export class ReservationInfoComponent implements OnInit {
   @Input() from: string;
   reservationSegmentEnum = ReservationSegmentEnum;
   storeTypeIdEnum = StoreTypeIdEnum;
-  liveStagesChoicesEnum = LiveStagesChoicesEnum;
+  floorPlanChoicesEnum = FloorPlanChoicesEnum;
 
   constructor(
     private storesService: StoresService,

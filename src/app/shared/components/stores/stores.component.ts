@@ -1,12 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { enter_leavingAnimation } from '../../animation';
+import { Days } from '../../models/Days.model';
 import { StoreTypeIdEnum } from '../../models/enums.model';
 import { ListingStores } from '../../models/listingStores.model';
 import { Store } from '../../models/store.model';
-import { Days, StoresService } from '../../services/stores.service';
+import { StoresService } from '../../services/stores.service';
 
 @Component({
   selector: 'app-stores',
@@ -23,7 +24,7 @@ export class StoresComponent implements OnInit {
   @Input('fromTab') fromTab: string;
   @Input('fromPage') fromPage: string;
 
-  days: Days[] = [] ;
+  days: Days[] = [];
   
   stores: Store[];
   refresh: boolean = false;

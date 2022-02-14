@@ -84,9 +84,9 @@ export class HomeChoicesPresenter {
             message: ' Δεν εντοπίστηκε σε ποιά περιοχή είστε',
             buttons: [
                 {
-                text: 'ΟΚ',
-                handler: () => {
-                }
+                    text: 'ΟΚ',
+                    handler: () => {
+                    }
                 }
                 
             ],

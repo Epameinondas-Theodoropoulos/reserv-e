@@ -152,8 +152,8 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     this.presenter.studentPass = studentPass;
   }
 
-  get liveStagesChoicesEnum() {
-    return this.presenter.liveStagesChoicesEnum;
+  get floorPlanChoicesEnum() {
+    return this.presenter.floorPlanChoicesEnum;
   }
 
   get barPlacesEnumArr() {

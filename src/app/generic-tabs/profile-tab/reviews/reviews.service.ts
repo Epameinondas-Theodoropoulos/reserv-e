@@ -9,7 +9,7 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
 import { Reservations } from "src/app/shared/models/Reservations.model";
-import { ReservationsValidMock, UserReviewReservationArray, UserReviews } from "src/app/shared/services/mock-data.service";
+import { ReservationsValidMock, UserReviewReservationArray, USER_REVIEWS } from "src/app/shared/services/mock-data.service";
 
 @Injectable()
 export class ReviewsService {
@@ -54,7 +54,7 @@ export class ReviewsService {
                         }
                     ]
                 }
-                return of(UserReviews)
+                return of(USER_REVIEWS)
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
                     map((reviews: any) => {
@@ -161,7 +161,7 @@ export class ReviewsService {
                     ]
                 }
 
-                return of({data: [UserReviews.data.find(u => u.header.reservationid === reservationId)]})
+                return of({data: [USER_REVIEWS.data.find(u => u.header.reservationid === reservationId)]})
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
                     map((review: any) => {

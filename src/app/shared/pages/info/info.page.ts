@@ -11,11 +11,12 @@ import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-na
 import { StoreTabService } from 'src/app/shared/services/store-tab.service';
 import { DetailTypeEnum, StarsClassificationEnum, StoreTypeIdEnum } from '../../models/enums.model';
 import { ListingStore } from '../../models/ListingStore.model';
-import { Days, StoresService } from '../../services/stores.service';
+import { StoresService } from '../../services/stores.service';
 import { Subscription } from 'rxjs';
 import { ReviewResp } from '../../models/Review.model';
 import { ClassificationStars } from '../../models/Classification.model';
 import { StorageService } from '../../services/storage.service';
+import { Days } from '../../models/Days.model';
 
 
 
@@ -93,7 +94,6 @@ export class InfoPage implements OnInit, OnDestroy {
 
     this.route.paramMap.subscribe({
       next: (paramMap) => {
-                  //
         if (!paramMap.has("storeId")) {
           this.navCtrl.navigateBack("/home/tabs/" + this.fromTab);
           return;
@@ -175,8 +175,11 @@ export class InfoPage implements OnInit, OnDestroy {
       case StoreTypeIdEnum.rakadika: 
          store = 'Ρακάδικο'
          break;
-      case StoreTypeIdEnum.bar: 
+      case StoreTypeIdEnum.bars: 
         store = 'Bar'
+        break;
+      case StoreTypeIdEnum.clubsWithPlan:
+        store = 'Club'
         break;
     }
 

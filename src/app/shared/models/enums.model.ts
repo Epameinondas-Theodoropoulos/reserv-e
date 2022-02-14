@@ -9,9 +9,9 @@ export enum StoreTypeIdEnum {
     clubs = 1,
     rakadika = 2,
     liveStages = 3,
-    bar = 4,
+    bars = 4,
     clubsWithPlan = 5,
-    barWithPlan = 6
+    barsWithPlan = 6
 }
 
 export enum ErrorCodesEnum {
@@ -62,7 +62,7 @@ export enum TabsEnum {
     NOTIFICATIONS = 'notifications-tab'
 }
 
-export enum LiveStagesChoicesEnum {
+export enum FloorPlanChoicesEnum {
     PEOPLE = 'people',
     SEAT = 'seat'
 }
@@ -71,14 +71,6 @@ export enum ReservationSegmentEnum {
     VALID = 'valid',
     CANCEL = 'cancel'
 }
-
-// export enum BarPlacesEnum {
-//     INSIDE = 'Εωτερικός χώρος',
-//     OUT = 'Έξωτερικός χώρος',
-//     ROOF = 'Ταράτσα',
-//     YARD = 'Αυλή',
-//     GARDEN = 'Κήπος'
-// }
 
 export enum BarSeatsNameEnum {
     STAND = 'Στάντ',

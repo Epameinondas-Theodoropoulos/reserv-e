@@ -69,7 +69,13 @@
         </ion-item>
 
         <ion-item *ngIf="!isLoading">
-          σχετικα
+          <ion-grid>
+            <ion-row *ngFor="let ab of store.info.about">
+              <ion-col size="12">
+                {{ab}}
+              </ion-col>
+            </ion-row>
+          </ion-grid>
         </ion-item>
 
       </ion-list>
@@ -77,8 +83,7 @@
     </div>
     <div *ngSwitchCase="'reviews'" class="reviews">
       <ion-list lines="none" *ngIf="!isLoadingReviews">
-
-        <ion-grid >
+        <ion-grid class="general-grid">
           <ion-row>
             <ion-col size="6">
               <div class="col-review">
@@ -95,6 +100,7 @@
                   <ion-label *ngIf="detail.type === detailTypeEnum.entairainment">Διασκέδαση</ion-label>
                   <ion-label *ngIf="detail.type === detailTypeEnum.service">Εξυπηρέτηση</ion-label>
                   <ion-label *ngIf="detail.type === detailTypeEnum.place">Χώρος</ion-label>
+                  <ion-label *ngIf="detail.type === detailTypeEnum.quality">Ποιότητα</ion-label>
                   <ion-text>
                       {{detail.stars}}
                   </ion-text>
@@ -138,60 +144,33 @@
           </ion-radio-group>
         </ion-item>
 
-        <!-- <ion-virtual-scroll></ion-virtual-scroll> -->
-        <ion-item *ngFor="let review of reviews" >
-          <ion-card *ngIf="!isLoadingReviews">
-            <ion-card-header>
-              <ion-item class="header-item header-item-1">
-                <ion-text slot="start" class="date-1">
-                  Epameinondas
-                </ion-text>
-                <ion-icon slot="end" name="star" class="ratingColor"></ion-icon> 
-                <ion-text class="text-rating" slot="end" ><b class="ratingColor">{{review.header.averageStars | number:'1.1-1'}}</b></ion-text>
-              </ion-item>
-              <ion-item class="header-item header-item-2">
-                <ion-label slot="start" class="date-1">
-                  Ημ. αξιολόγησης: {{review.header.createdate | date: 'd/M/yy':'el'}}
-                </ion-label>
-              </ion-item>
-    
-              <ion-item class="comment-item">
-                <ion-text *ngIf="review.header.comment">
-                  {{review.header.comment}}
-                </ion-text>
-                <ion-text *ngIf="!review.header.comment">
-                  Ο χρήστης δεν έχει αφήσει κάποιο σχόλιο
-                </ion-text>
-              </ion-item>
-            </ion-card-header>
-    
-            <ion-card-content>
-              <ion-chip color="tertiary" *ngFor="let detail of review.detail" class="review-chip">
-                <ion-label *ngIf="detail.type === detailTypeEnum.entairainment">Διασκέδαση</ion-label>
-                <ion-label *ngIf="detail.type === detailTypeEnum.service">Εξυπηρέτηση</ion-label>
-                <ion-label *ngIf="detail.type === detailTypeEnum.place">Χώρος</ion-label>
-                <ion-text>
-                    {{detail.stars}}
-                </ion-text>
-              </ion-chip>
-            </ion-card-content>
-          </ion-card>
+        <div *ngIf="!isLoadingReviews">
+          <ion-item *ngFor="let review of reviews" class="card-grid" lines="none">
+            <app-user-review
+              [review]="review"
+              [isInfo]="true"
+            >
+          </app-user-review>
         </ion-item>
+        </div>
+
       </ion-list>
     </div>
+    
     <div *ngSwitchCase="'terms'">
-
       <ion-list lines="none"  > 
-
           <ion-item  lines="full" class="item-label" *ngIf="!isLoading">
             <ion-label>Όροι μαγαζιού</ion-label>
           </ion-item>
 
           <ion-item *ngIf="!isLoading">
-            <ion-text>
-              Πληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιουΠληροφοριες για τοους ορους του μαγαζιου
-
-            </ion-text>
+            <ion-grid>
+              <ion-row *ngFor="let te of store.info.terms">
+                <ion-col size="12">
+                  {{te}}
+                </ion-col>
+              </ion-row>
+            </ion-grid>
           </ion-item>
         </ion-list>
     </div>

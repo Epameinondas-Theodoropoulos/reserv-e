@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Renderer2 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
-import { Days, StoresService } from 'src/app/shared/services/stores.service';
+import { StoresService } from 'src/app/shared/services/stores.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { Deals } from 'src/app/shared/models/deals.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
@@ -13,6 +13,7 @@ import { StoreTabService } from 'src/app/shared/services/store-tab.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { DealModalPage } from '../deal-modal/deal-modal.page';
+import { Days } from '../../models/Days.model';
 
 @Injectable()
 export class StorePagePresenter {

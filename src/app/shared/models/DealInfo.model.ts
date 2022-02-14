@@ -1,4 +1,4 @@
-import { Days } from "../services/stores.service";
+import { Days } from "./Days.model";
 import { ListingAddress } from "./ListingAddress.model";
 
 export interface DealInfo {

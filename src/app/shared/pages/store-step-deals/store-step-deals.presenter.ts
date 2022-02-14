@@ -7,7 +7,7 @@ import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animati
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { MonthViewDay } from 'calendar-utils';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Days, StoresService } from 'src/app/shared/services/stores.service';
+import { StoresService } from 'src/app/shared/services/stores.service';
 import {
   endOfWeek,
   addWeeks,
@@ -29,6 +29,7 @@ import { DealStoreSchedule } from '../../models/DealStoreSchedule.model';
 import { BarSeatsInfo, BarSeatsInfoDetails, BarSelectedSeatsInfo } from '../../models/SeatsInfo.model';
 import { BarReservedSeats, BarReservedSeatsInfo } from '../../models/BarSeatsInfo.model';
 import { ReservationInfo } from '../../models/ReservationInfo.model';
+import { Days } from '../../models/Days.model';
 
 @Injectable()
 export class StoreStepDealsPresenter {
@@ -274,11 +275,11 @@ export class StoreStepDealsPresenter {
         this.availiableTimes = true;
       }
       
-      if(this.storeType === StoreTypeIdEnum.bar) {
+      if(this.storeType === StoreTypeIdEnum.bars) {
         this.fetchBarSeatsInfo();
       }
 
-      if(this.storeType !== StoreTypeIdEnum.bar) {
+      if(this.storeType !== StoreTypeIdEnum.bars) {
         this.checkAvailability();
       }
       
@@ -356,7 +357,7 @@ export class StoreStepDealsPresenter {
           participationPoints: dealModal.participationPoints
         };
 
-        if(dealModal.storeType === StoreTypeIdEnum.bar) {
+        if(dealModal.storeType === StoreTypeIdEnum.bars) {
             this.barPlacesEnumArr = dealModal.barDealInfo.barPlacesEnumArr,
             this.barSeatsInfo = dealModal.barDealInfo.barSeatsInfo,
             this.barMaxSeats = dealModal.barDealInfo.barMaxSeats
@@ -400,7 +401,7 @@ export class StoreStepDealsPresenter {
     this.bottlesNum = this.dealInfo.quantity;
     this.peopleNum = 2;
     this.dealQuantity = 1;
-    if(this.storeType !== StoreTypeIdEnum.bar) {
+    if(this.storeType !== StoreTypeIdEnum.bars) {
       this.checkAvailability();
     }
     this.selectedDeal = true;
@@ -535,7 +536,7 @@ export class StoreStepDealsPresenter {
 
         }
         
-      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages) {
+      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan) {
         console.log('---Deals Availiability---', availability.availability);
         this.availability = availability.availability;
         if(!this.availability) {
@@ -831,7 +832,7 @@ export class StoreStepDealsPresenter {
         participationPoints: this.dealModal.participationPoints,
         barSelectedSeats: null
       };
-    } else if (this.storeType === StoreTypeIdEnum.liveStages) {
+    } else if (this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan) {
       preReservationDetails = {
         id: this.storeId,
         name: this.dealInfo.storeName,
@@ -876,7 +877,7 @@ export class StoreStepDealsPresenter {
         participationPoints: this.dealModal.participationPoints,
         barSelectedSeats: null
       };
-    } else if(this.storeType === StoreTypeIdEnum.bar) {
+    } else if(this.storeType === StoreTypeIdEnum.bars) {
       let barSeats: BarSeatsInfo[] = Array.from(new Set(this.barSelectedSeats.map(s => s.id))).map(id => {
         return {
           id: this.barSelectedSeats.find(s => s.id === id).id,

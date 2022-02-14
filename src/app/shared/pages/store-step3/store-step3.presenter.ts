@@ -5,7 +5,7 @@ import { switchMap } from 'rxjs/operators';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { DetailsTextEnum, LiveStagesChoicesEnum, ServerRespEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DetailsTextEnum, FloorPlanChoicesEnum, ServerRespEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Reservation, LiveStagesInfoForm, BarsInfoForm } from '../../models/Reservation.model';
 import { ReservationDetails } from '../../models/ReservationDetails.model';
@@ -37,7 +37,7 @@ export class StoreStep3PagePresenter {
   details: Details;
   fromPage: string;
   storeTypeIdEnum = StoreTypeIdEnum;
-  liveStagesChoicesEnum = LiveStagesChoicesEnum;
+  floorPlanChoicesEnum = FloorPlanChoicesEnum;
 
   selectedSeats: SelectedSeatsInfo[];
   reservationForm: FormGroup;
@@ -247,7 +247,7 @@ export class StoreStep3PagePresenter {
           this.reservationForm.patchValue({wishdate: wishdate});
           this.wishDate = wishdate;
     
-          if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || (this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages && this.preReservationDetails.liveStagesInfo.selectedSeats.length <= 0)) {
+          if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || ((this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsWithPlan) && this.preReservationDetails.liveStagesInfo.selectedSeats.length <= 0)) {
             this.reservationForm.patchValue({bottles: this.preReservationDetails.bottles}); 
             const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
             this.reservationForm.patchValue({price: totalPrice.toString()});
@@ -270,7 +270,7 @@ export class StoreStep3PagePresenter {
             this.reservationForm.patchValue({bottles: 0}); 
             this.reservationForm.patchValue({price:0});
             this.initCountDown(countdown);
-          } else if(this.preReservationDetails.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bar) {
+          } else if(this.preReservationDetails.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
             this.barSelectedSeats = this.preReservationDetails.barSelectedSeats;
             this.barSeats = this.preReservationDetails.barSelectedSeats.map(s => {
               return  {
@@ -468,7 +468,7 @@ export class StoreStep3PagePresenter {
     if(event.status === CountdownStatus.done) {
       
       let tempSeats: TempSeats;
-      if(this.barSelectedSeats.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bar) {
+      if(this.barSelectedSeats.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
         tempSeats = {
           barSeats: this.barSeats,
           tempReserved: false
@@ -498,7 +498,7 @@ export class StoreStep3PagePresenter {
         tempReserved: true
       }
       this.storeStep3Service.reserveTempSeats(tempSeats);
-    } else if(this.barSelectedSeats.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bar) {
+    } else if(this.barSelectedSeats.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
       countdown.begin();      
       
       const tempSeats: TempSeats = {

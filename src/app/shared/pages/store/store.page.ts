@@ -1,8 +1,8 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { IonContent } from '@ionic/angular';
-import { Days } from 'src/app/shared/services/stores.service';
-import { Deals } from 'src/app/shared/models/deals.model';
+import { Deals } from '../../../shared/models/deals.model';
+import { Days } from '../../models/Days.model';
 import { StorePagePresenter } from './store-page.presenter';
 
 @Component({

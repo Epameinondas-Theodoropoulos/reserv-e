@@ -7,6 +7,7 @@ import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { LOGO_IMAGE, NEW_STORE_IMAGES } from 'src/app/shared/services/mock-data.service';
 import { IonSlides } from '@ionic/angular';
 import { SwiperComponent } from 'swiper/angular';
+import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 
 SwiperCore.use([Autoplay, Keyboard, Pagination, Scrollbar, Zoom, IonicSlides]);
 
@@ -24,6 +25,7 @@ export class HomeChoicesPage implements OnInit {
   @ViewChild('bar') bar;
   logo = '../../assets/img/reserve.jpg';
   newStoreImages = NEW_STORE_IMAGES;
+  storeTypeIdEnum = StoreTypeIdEnum;
 
   get slideOpts(): SwiperOptions {
     return this.presenter.slideOpts

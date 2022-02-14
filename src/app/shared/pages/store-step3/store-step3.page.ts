@@ -69,8 +69,8 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.storeTypeIdEnum;
   }
 
-  get liveStagesChoicesEnum() {
-    return this.presenter.liveStagesChoicesEnum;
+  get floorPlanChoicesEnum() {
+    return this.presenter.floorPlanChoicesEnum;
   }
 
   get selectedSeats() {

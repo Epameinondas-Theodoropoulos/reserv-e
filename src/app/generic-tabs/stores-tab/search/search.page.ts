@@ -2,13 +2,12 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavController, MenuController } from '@ionic/angular';
 import {  NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
-import { map, switchMap, take } from 'rxjs/operators';
+import { Days } from 'src/app/shared/models/Days.model';
 import { ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { RecentSearch } from 'src/app/shared/models/recentSearch.model';
-import { Store } from 'src/app/shared/models/store.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { Days, StoresService } from 'src/app/shared/services/stores.service';
+import { StoresService } from 'src/app/shared/services/stores.service';
 import { enter_leavingAnimation, leavingAnimation } from '../../../shared/animation';
 import { SearchService } from './search.service';
 

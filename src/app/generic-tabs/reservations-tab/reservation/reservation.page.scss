@@ -293,8 +293,19 @@ ion-chip {
 
 ion-footer {
     ion-button {
-        font-weight: bold;
         font-size: 0.9em;
         width: 100%;
     }
+
+    ion-grid {
+        padding: 0;
+        ion-col{
+            padding-top: 0;
+            // padding-bottom: 0;
+        }
+    }
+}
+
+.ratingColor {
+    color: #ffC977;
 }

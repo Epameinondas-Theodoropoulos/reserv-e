@@ -1,13 +1,13 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output, } from '@angular/core';
 import { MenuController, ModalController } from '@ionic/angular';
 import { Subscription } from 'rxjs';
-import { filter } from 'rxjs/operators';
 import { Classification } from 'src/app/shared/models/Classification.model';
+import { Days } from 'src/app/shared/models/Days.model';
 import { ClassificationEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { MusicFilters } from 'src/app/shared/models/music-filters.model';
 import { SharedDataService } from 'src/app/shared/services/shared-data.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { Days, StoresService } from 'src/app/shared/services/stores.service';
+import { StoresService } from 'src/app/shared/services/stores.service';
 
 
 @Component({
@@ -97,7 +97,7 @@ export class FiltersModalPage implements OnInit, OnDestroy {
             this.musics.filter(music => !(this.musicFilters.some(m => m.id === music.id))).forEach(m => m.isChecked = false);
     
             this.deals.isChecked = this.optionsFilters.includes('Deals') ? true : false;
-            if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bar) {
+            if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bars) {
               this.party.isChecked = this.optionsFilters.includes('Parties')  ? true : false;
             } else {
               this.live.isChecked = this.optionsFilters.includes('Lives')  ? true : false;

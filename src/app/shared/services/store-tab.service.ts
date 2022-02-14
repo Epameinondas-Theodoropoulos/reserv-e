@@ -54,16 +54,15 @@ export class StoreTabService {
             tap((stores: ListingStores[]) =>{
                 
                 if(type === StoreTypeIdEnum.clubs) {
-                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs)
+                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs || s.storeType === StoreTypeIdEnum.clubsWithPlan)
                     this._listingStores.next(s);
-                } else if(type === StoreTypeIdEnum.rakadika){
+                } else if(type === StoreTypeIdEnum.rakadika) {
                     this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.rakadika));
-                } else if(type === StoreTypeIdEnum.liveStages){
+                } else if(type === StoreTypeIdEnum.liveStages) {
                     this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.liveStages));
-                } else if(type === StoreTypeIdEnum.bar){
-                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.bar));
+                } else if(type === StoreTypeIdEnum.bars || type === StoreTypeIdEnum.barsWithPlan) {
+                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.bars));
                 }
-                // this._listingStores.next(stores);
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση μαγαζιών');

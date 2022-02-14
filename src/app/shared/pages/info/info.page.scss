@@ -66,8 +66,8 @@ ion-content {
       --inner-padding-end: 0; //gia ios
   }
 
-  ion-grid {
-    background-color: aliceblue;
+  .general-grid {
+    background-color: #a9a9a930;
     margin-top: 1.5vh;
     
     .col-review {
@@ -91,7 +91,7 @@ ion-content {
       display: flex;
       flex-direction: column;
       align-items: center;
-      background-color: rgb(215, 215, 255);
+      background-color: #a256ff59;
       border-radius: 50%;
   
       ion-icon {
@@ -137,75 +137,8 @@ ion-content {
 
     }
   }
-
-  ion-card {
-    width: 100%;
-  }
-
-  ion-card-header {
-    .header-item {
-        margin-top: 0;
-        --inner-padding-start: 0;
-        --padding-start: 0;  //gia android
-        --inner-padding-end: 0; //gia ios
-        --min-height: 1vh;
-
-        .date-1 {
-          font-size: 0.7em;
-          margin-inline-end: 5px;
-      }
-    }
-
-    .header-item-1 {
-      ion-icon {
-        display: inline-block;
-        font-size: 0.7em;
-        margin: 0;
-        margin-bottom: 0.3vh;
-      }
-
-      .text-rating {
-          margin-left: 5px;
-          display: inline-block;
-          font-size: 0.8em;
-      }
-
-
-    }
-
-    .comment-item {
-          font-size: 0.7em;
-          --border-width: 2px;
-          --border-color: #aa93c1;
-      }
-  }
-
-  .ratingColor {
-      color: #ffC977;
-  }
-
-  ion-card-content {
-      display: flex;
-      justify-content: space-between;
-      padding-bottom: 0;
-
-      ion-chip.review-chip {
-        font-size: 0.6em;
-        height: 3vh;
-        ion-text {
-            margin-left: 5px;
-        }
-    }
-  }
-
-
-
-
-
 }
 
-
-
-
-
-
+app-user-review {
+  width: 100%;
+}

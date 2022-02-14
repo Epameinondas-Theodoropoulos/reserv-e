@@ -15,13 +15,13 @@
             <ion-text class="text">{{store.stars | number:'1.1-1'}}  ({{store.starsCount}})</ion-text>
             <br>
               <ion-text class="text" >
-                <span *ngIf="store.isOpen && store.storeType == storeTypeIdEnum.clubs" >
+                <span *ngIf="store.isOpen && (store.storeType === storeTypeIdEnum.clubs || store.storeType === storeTypeIdEnum.clubsWithPlan)" >
                   Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα σήμερα
                 </span>
                 <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.liveStages" >
                   Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα σήμερα
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.bar" >
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.bars" >
                   Κατανάλωση ανάλογα την θέση
                 </span>
                 <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.rakadika && store.minimumReservationPrice > 0" >

@@ -19,7 +19,7 @@ export class StoreStep3Service {
     
     private _tempSeats = new Subject<any>();
 
-    get tempSeats() {
+    get tempSeats(): Observable<boolean> {
         return this._tempSeats.pipe(
             switchMap(tempSeats => this.updateTempSeats(tempSeats)),
             catchError(error => {

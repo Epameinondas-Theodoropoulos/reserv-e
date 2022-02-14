@@ -51364,51 +51364,23 @@ export let storesTabStores: ListingStores[] = [
         attachmentId: 7,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
-        storeType: StoreTypeIdEnum.bar,
+        storeType: StoreTypeIdEnum.bars,
         isOpen: true
-    },,
+    },
     {
         id: 6,
-        name: 'Αλχημιστής 2',
+        name: 'Club with Plan',
         city: 'Πετρούπολη 2',
         stars: 5,
-        starsCount: 43,
-        hasParties: false,
+        starsCount: 436,
+        hasParties: true,
         hasDeals: false,
         attachmentId: 7,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
-        storeType: StoreTypeIdEnum.bar,
+        storeType: StoreTypeIdEnum.clubsWithPlan,
         isOpen: true
     },
-    // {
-    //     id: 5,
-    //     name: 'Why Sleep',
-    //     city: 'Αθήνα',
-    //     stars: 5,
-    //     starsCount: 6787,
-    //     hasParties: false,
-    //     hasDeals: true,
-    //     attachmentId: 7,
-    //     minimumReservationPrice: 65,
-    //     minimumReservationPersons: 5,
-    //     storeType: 1,
-    //     isOpen: false
-    // },
-    // {
-    //     id: 6,
-    //     name: 'Kolasi',
-    //     city: 'Αθήνα',
-    //     stars: 5,
-    //     starsCount: 123,
-    //     hasParties: true,
-    //     hasDeals: true,
-    //     attachmentId: 7,
-    //     minimumReservationPrice: 66,
-    //     minimumReservationPersons: 5,
-    //     storeType: 1,
-    //     isOpen: true
-    // }
 ]
 
 export let FilteredStores: ListingStores[] = [
@@ -51698,6 +51670,10 @@ export let StorePageStoreMock: ListingStore[] = [
             enabled: false,
             plan: null
         },
+        info: {
+            about: ['Το Mylos club υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+        },
         participationPoints: true,
         reviewsDetail: [
             {
@@ -51933,6 +51909,10 @@ export let StorePageStoreMock: ListingStore[] = [
             maxSeats: 0,
             enabled: false,
             plan: null
+        },
+        info: {
+            about: ['Το Mylos club υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
         },
         participationPoints: false,
         reviewsDetail: [
@@ -52185,6 +52165,10 @@ export let StorePageStoreMock: ListingStore[] = [
             maxSeats: 0,
             enabled: false,
             plan: null
+        },
+        info: {
+            about: ['Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
         },
         participationPoints: true,
         reviewsDetail: [
@@ -52454,6 +52438,11 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             }
         },
+        
+        info: {
+            about: ['Το Voodoo υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+        },
         participationPoints: false,
         reviewsDetail: [
             {
@@ -52629,7 +52618,7 @@ export let StorePageStoreMock: ListingStore[] = [
     },     
     {
         id: 5,
-        storeType: StoreTypeIdEnum.bar,
+        storeType: StoreTypeIdEnum.bars,
         name: 'Αλχημιστής',  
         attachmentId: 7,
         bannerId: 7, 
@@ -52642,6 +52631,10 @@ export let StorePageStoreMock: ListingStore[] = [
             maxSeats: 0,
             enabled: false,
             plan: null
+        },
+        info: {
+            about: ['Ο Αλχημιστης υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
         },
         barSeats: {
             maxSeats: 4,
@@ -52932,8 +52925,8 @@ export let StorePageStoreMock: ListingStore[] = [
     },      
     {
         id: 6,
-        storeType: StoreTypeIdEnum.bar,
-        name: 'Bar with Plan',  
+        storeType: StoreTypeIdEnum.clubsWithPlan,
+        name: 'Club with Plan',  
         attachmentId: 7,
         bannerId: 7, 
         isFavourite: true,
@@ -53005,6 +52998,11 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ]
             }
+        },
+        
+        info: {
+            about: ['Το Club with Plan υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
         },
         participationPoints: true,
         reviewsDetail: [
@@ -53079,8 +53077,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 0,
-                price: 0,
+                person: 5,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -53099,11 +53097,11 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '30'
                     },
                     {
-                        hours: '12',
+                        hours: '0',
                         minutes: '30'
                     },
                     {
-                        hours: '12',
+                        hours: '0',
                         minutes: '00'
                     },
                 ]
@@ -53130,7 +53128,7 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Jazz βραδιά',
+                eventName: 'Τσιφτετελια Time',
                 musics: [
                     {
                         id: 1,
@@ -53157,11 +53155,11 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '30'
                     },
                     {
-                        hours: '12',
+                        hours: '0',
                         minutes: '30'
                     },
                     {
-                        hours: '12',
+                        hours: '0',
                         minutes: '00'
                     },
                 
@@ -53295,7 +53293,7 @@ export let ReservationsValidMock: Reservations[] = [
         price: 240,
         bottles: 0,
         storeName: 'Voodoo Live Stage',
-        storeType: 3,
+        storeType: StoreTypeIdEnum.liveStages,
         wishDate: new Date(2022, 1, 15, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
@@ -53410,7 +53408,7 @@ export let ReservationsValidMock: Reservations[] = [
         price: 0,
         bottles: 0,
         storeName: 'Bar With Plan',
-        storeType: 4,
+        storeType: StoreTypeIdEnum.barsWithPlan,
         wishDate: new Date(2022, 1, 17, 22, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
@@ -53439,7 +53437,7 @@ export let ReservationsValidMock: Reservations[] = [
         price: 0,
         bottles: 0,
         storeName: 'Ηλύσια Πεδία 2 no deal',
-        storeType: 2,
+        storeType: StoreTypeIdEnum.rakadika,
         wishDate: new Date(2022, 1, 25, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
@@ -53468,14 +53466,55 @@ export let ReservationsValidMock: Reservations[] = [
         price: 0,
         bottles: 0,
         storeName: 'Ηλύσια Πεδία 3 no deal test review',
-        storeType: 2,
+        storeType: StoreTypeIdEnum.rakadika,
         wishDate: new Date(2022, 0, 25, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null
-    }
+    },
+    {
+        id: 9,
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Γκάζι',
+            postalCode: '13123'
+        },
+        comment: 'Ηταν πολύ ωραία η βραδιά',
+        companyId: 6,
+        couponcode: '95jf93',
+        discount: '',
+        fullname: 'Epameinondas Theodoropoulos',
+        people: 0,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 240,
+        bottles: 0,
+        storeName: 'Club with Plan',
+        storeType: StoreTypeIdEnum.clubsWithPlan,
+        wishDate: new Date(2022, 1, 25, 0, 30),
+        companyAttachmentId: 1,
+        companyBannerId: 1,
+        pointswon: 250,
+        reservationSeatsInfo: {
+            studentPass: false,
+            selectedSeatsInfo: [
+                {
+                    id: 'g2',
+                    infoId: 'g2_info_1',
+                    people: '5-6 ατόμα',
+                    minPeople: 5,
+                    maxPeople: 6,
+                    minPrice: 350
+                }
+            ]
+        },
+        reservationBarSeatsInfo: null
+    },
 ]
 
 export let ReservationsCancelMock: Reservations[] = [
@@ -53645,7 +53684,7 @@ export let ExistingReview: ReviewResp[] = [
     }
 ]
 
-export let UserReviews: {data: ReviewResp[]} = {
+export let USER_REVIEWS: {data: ReviewResp[]} = {
     data: [
         {
             header: {
@@ -53704,6 +53743,92 @@ export let UserReviews: {data: ReviewResp[]} = {
         {
             header: {
                 companyid:  2,
+                reservationid: 2,
+                comment: 'Πολυ ωραιο μερος 3',
+                createdate: new Date('2021-11-20') ,
+                averageStars: 3.8
+            },
+            detail: [
+                {
+                    stars: 2,
+                    type: DetailTypeEnum.entairainment
+                },
+                {
+                    stars: 5,
+                    type: DetailTypeEnum.place
+                },
+                {
+                    stars: 4,
+                    type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
+                }
+            ]
+        },
+    ]
+}
+
+export let USER_REVIEWS_SPESIFIC_STORE: {data: ReviewResp[]} = {
+    data: [
+        {
+            header: {
+                companyid:  1,
+                reservationid: 4,
+                comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
+                createdate: new Date('2021-11-20') ,
+                averageStars: 4.5
+            },
+            detail: [
+                {
+                    stars: 4,
+                    type: DetailTypeEnum.entairainment
+                },
+                {
+                    stars: 5,
+                    type: DetailTypeEnum.place
+                },
+                {
+                    stars: 4,
+                    type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
+                }
+            ]
+        },
+        {
+            header: {
+                companyid:  1,
+                reservationid: 2,
+                comment: 'Πολυ ωραιο μερος 2',
+                createdate: new Date('2021-11-20') ,
+                averageStars: 3.6
+            },
+            detail: [
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.entairainment
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.place
+                },
+                {
+                    stars: 4,
+                    type: DetailTypeEnum.service
+                },
+                {
+                    stars: 3,
+                    type: DetailTypeEnum.quality
+                }
+            ]
+        },
+        {
+            header: {
+                companyid:  1,
                 reservationid: 2,
                 comment: 'Πολυ ωραιο μερος 3',
                 createdate: new Date('2021-11-20') ,
@@ -54524,7 +54649,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         attachmentId: 7,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
-        storeType: StoreTypeIdEnum.bar,
+        storeType: StoreTypeIdEnum.bars,
         isOpen: true
     },
     {
@@ -54538,7 +54663,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         attachmentId: 7,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
-        storeType: StoreTypeIdEnum.bar,
+        storeType: StoreTypeIdEnum.bars,
         isOpen: true
     },
     // {

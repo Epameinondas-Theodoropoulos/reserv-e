@@ -1,5 +1,4 @@
-import { Days } from "../services/stores.service";
-import { BarReservedSeats } from "./BarSeatsInfo.model";
+import { Days } from "./Days.model";
 import { StoreTypeIdEnum } from "./enums.model";
 import { ListingAddress } from "./ListingAddress.model";
 import { BarSeatsInfo } from "./SeatsInfo.model";

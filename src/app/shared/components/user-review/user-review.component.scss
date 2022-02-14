@@ -4,8 +4,8 @@ ion-card {
 }
 
 ion-card-header {
-    // padding-left: 0;
-    // padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
     background: #a256ff59;
     .header-item {
         margin-top: 0;
@@ -40,6 +40,10 @@ ion-card-header {
         --padding-start: 0;  //gia android
         --inner-padding-end: 0; //gia ios
         --padding-end: 0;
+    }
+
+    ion-text {
+        color: white;
     }
 }
 

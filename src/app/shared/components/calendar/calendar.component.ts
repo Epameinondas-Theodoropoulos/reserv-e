@@ -10,7 +10,7 @@ import {
   addWeeks,
 } from 'date-fns';
 import { GetMonthViewArgs, MonthView, MonthViewDay } from 'calendar-utils';
-import { CountersEnum, LiveStagesChoicesEnum, StoreTypeIdEnum } from '../../models/enums.model';
+import { CountersEnum, FloorPlanChoicesEnum, StoreTypeIdEnum } from '../../models/enums.model';
 import { Subject } from 'rxjs';
 import { first } from 'rxjs/operators';
 @Injectable()

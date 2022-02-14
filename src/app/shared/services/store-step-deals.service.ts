@@ -6,11 +6,12 @@ import { AuthService } from "src/app/auth/auth.service";
 import { StoreTabService } from "src/app/shared/services/store-tab.service";
 import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ErrorService } from "src/app/shared/services/error.service";
-import { Days, StoresService } from "src/app/shared/services/stores.service";
+import { StoresService } from "src/app/shared/services/stores.service";
 import { DealsAvailability } from "../models/Availability.model";
 import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, StepDealsAvailability, StepDealsAvailabilityRakadika } from "./mock-data.service";
 import { DealStoreSchedule } from "../models/DealStoreSchedule.model";
 import { BarReservedSeats } from "../models/BarSeatsInfo.model";
+import { Days } from "../models/Days.model";
 
 @Injectable()
 export class StoreStepDealsService {
