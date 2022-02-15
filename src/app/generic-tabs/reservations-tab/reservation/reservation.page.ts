@@ -254,7 +254,7 @@ export class ReservationPage implements OnInit, OnDestroy {
       };
       
       // this is the position of the store
-      this.launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+      this.launchNavigator.navigate([this.reservation.address.coordinates.lat, this.reservation.address.coordinates.lon], options)
         .then(
           success => console.log('Launched navigator'),
           error => console.log('Error launching navigator', error)

@@ -1,6 +1,6 @@
+import { Address } from "./address.model";
 import { StoreTypeIdEnum } from "./enums.model";
 import { LastReservation } from "./LastReservation.model";
-import { ListingAddress } from "./ListingAddress.model";
 import { ListingSchedule } from "./ListingSchedule.model";
 import { ReviewDetail } from "./Review.model";
 import { BarSeatsInfo, SeatsInfo } from "./SeatsInfo.model";
@@ -16,7 +16,7 @@ export interface ListingStore {
     isFavourite: boolean;
     lastReservations: LastReservation[];
     weeklySchedule: ListingSchedule[];
-    address: ListingAddress;
+    address: Address;
     participationPoints: boolean;
     reviewsDetail: ReviewDetail[];
     storeOpen: boolean;

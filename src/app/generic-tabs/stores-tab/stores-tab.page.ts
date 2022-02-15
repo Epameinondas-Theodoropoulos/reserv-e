@@ -102,76 +102,7 @@ export class StoresTabPage implements OnInit {
     private locationService: LocationService
     
   ) {
-
-    this.sliderThree =
-    {
-      isBeginningSlide: true,
-      isEndSlide: false,
-      slidesItems: [
-        {
-          id: 643
-        },
-        {
-          id: 532
-        },
-        {
-          id: 232
-        },
-        {
-          id: 874
-        },
-        {
-          id: 193
-        }
-      ]
-    };
   }
-
-  sliderThree: any;
-  //Configuration for each Slider
-  slideOptsThree = {
-    initialSlide: 0,
-    slidesPerView: 3
-  };
-
-  //Move to Next slide
-  slideNext(object, slideView) {
-    slideView.slideNext(500).then(() => {
-      this.checkIfNavDisabled(object, slideView);
-    });
-  }
-
-  //Move to previous slide
-  slidePrev(object, slideView) {
-    slideView.slidePrev(500).then(() => {
-      this.checkIfNavDisabled(object, slideView);
-    });;
-  }
-
-  //Method called when slide is changed by drag or navigation
-  SlideDidChange(object, slideView) {
-    this.checkIfNavDisabled(object, slideView);
-  }
-
-  //Call methods to check if slide is first or last to enable disbale navigation  
-  checkIfNavDisabled(object, slideView) {
-    this.checkisBeginning(object, slideView);
-    this.checkisEnd(object, slideView);
-  }
-
-  checkisBeginning(object, slideView) {
-    slideView.isBeginning().then((istrue) => {
-      object.isBeginningSlide = istrue;
-    });
-  }
-  checkisEnd(object, slideView) {
-    slideView.isEnd().then((istrue) => {
-      object.isEndSlide = istrue;
-    });
-  }
-
-
-
   ngOnInit(): void {
     console.log("StoreTab on int")
     this.days = this.storesService.days;

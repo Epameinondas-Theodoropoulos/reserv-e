@@ -1,5 +1,5 @@
+import { Address } from "./address.model";
 import { Days } from "./Days.model";
-import { ListingAddress } from "./ListingAddress.model";
 
 export interface DealInfo {
     id: number,
@@ -10,7 +10,7 @@ export interface DealInfo {
     hasEvent: boolean,
     findDay: Days,
     storeName: string,
-    address: ListingAddress,
+    address: Address,
     date: Date,
     quantity: number
   }

@@ -6,7 +6,7 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { DetailsTextEnum, FloorPlanChoicesEnum, ServerRespEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
-import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Reservation, LiveStagesInfoForm, BarsInfoForm } from '../../models/Reservation.model';
 import { ReservationDetails } from '../../models/ReservationDetails.model';
 import { Details } from '../../models/Details.model';
@@ -38,7 +38,6 @@ export class StoreStep3PagePresenter {
   fromPage: string;
   storeTypeIdEnum = StoreTypeIdEnum;
   floorPlanChoicesEnum = FloorPlanChoicesEnum;
-
   selectedSeats: SelectedSeatsInfo[];
   reservationForm: FormGroup;
   reservationId: number;
@@ -48,11 +47,9 @@ export class StoreStep3PagePresenter {
     format: 'mm:ss',
     demand: true
   };
-
   subs: Subscription[] = [];
   enableCountdown: boolean = true;
   barSelectedSeats: BarSeatsInfo[];
-
   seats: ReservationSeats[] = [];
   barSeats: ReservationBarSeats[] = [];
 
@@ -117,7 +114,6 @@ export class StoreStep3PagePresenter {
           }
   
           if (!paramMap.has("storeId")) {
-  
             if(this.url.includes('profile-tab')) {
               const animations: NavigationOptions = { 
                 animation: leavingAnimation,
@@ -135,7 +131,6 @@ export class StoreStep3PagePresenter {
               }
               this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
             }
-  
             return;
           }
           this.storeId = Number(paramMap.get("storeId"));
@@ -169,7 +164,7 @@ export class StoreStep3PagePresenter {
         dealInfo: [null],
         liveStagesInfo: [null],
         barSelectedSeats: [null]
-      });
+    });
   }
 
   initInformationsStep3(countdown: CountdownComponent): void {
@@ -365,7 +360,7 @@ export class StoreStep3PagePresenter {
       }
       
       // this is the position of the store
-      this.launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+      this.launchNavigator.navigate([this.preReservationDetails.address.coordinates.lat, this.preReservationDetails.address.coordinates.lon], options)
         .then(
           success => console.log('Launched navigator'),
           error => console.log('Error launching navigator', error)
@@ -485,7 +480,7 @@ export class StoreStep3PagePresenter {
     }
   }
 
-  onDestroy() {
+  onDestroy(): void {
     this.subs.forEach(s => s.unsubscribe());
   }
   

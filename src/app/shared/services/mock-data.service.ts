@@ -51362,7 +51362,7 @@ export let storesTabStores: ListingStores[] = [
         hasParties: false,
         hasDeals: true,
         attachmentId: 7,
-        minimumReservationPrice: 64,
+        minimumReservationPrice: 15,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.bars,
         isOpen: true
@@ -51379,6 +51379,20 @@ export let storesTabStores: ListingStores[] = [
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.clubsWithPlan,
+        isOpen: true
+    },
+    {
+        id: 6,
+        name: 'Bar with Plan',
+        city: 'Πετρούπολη 2',
+        stars: 5,
+        starsCount: 436,
+        hasParties: true,
+        hasDeals: false,
+        attachmentId: 7,
+        minimumReservationPrice: 0,
+        minimumReservationPersons: 0,
+        storeType: StoreTypeIdEnum.barsWithPlan,
         isOpen: true
     },
 ]
@@ -51673,6 +51687,7 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: ['Το Mylos club υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
             terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+
         },
         participationPoints: true,
         reviewsDetail: [
@@ -51696,7 +51711,11 @@ export let StorePageStoreMock: ListingStore[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         lastReservations: [
             {
@@ -51913,6 +51932,7 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: ['Το Mylos club υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
             terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+
         },
         participationPoints: false,
         reviewsDetail: [
@@ -51936,7 +51956,11 @@ export let StorePageStoreMock: ListingStore[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         lastReservations: [
             {
@@ -52168,7 +52192,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: ['Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
         },
         participationPoints: true,
         reviewsDetail: [
@@ -52192,7 +52216,11 @@ export let StorePageStoreMock: ListingStore[] = [
         address: {
             address: 'Αδελφών Πιερράκου 50',
             city: 'Ζωγράφου',
-            postalCode: '157 71'
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         lastReservations: [
             {
@@ -52441,7 +52469,7 @@ export let StorePageStoreMock: ListingStore[] = [
         
         info: {
             about: ['Το Voodoo υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
         },
         participationPoints: false,
         reviewsDetail: [
@@ -52465,7 +52493,11 @@ export let StorePageStoreMock: ListingStore[] = [
         address: {
             address: 'Αδελφών Πιερράκου 50',
             city: 'Ζωγράφου',
-            postalCode: '157 71'
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         lastReservations: [
             {
@@ -52634,7 +52666,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: ['Ο Αλχημιστης υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
         },
         barSeats: {
             maxSeats: 4,
@@ -52783,7 +52815,11 @@ export let StorePageStoreMock: ListingStore[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         lastReservations: [
             {
@@ -53002,7 +53038,7 @@ export let StorePageStoreMock: ListingStore[] = [
         
         info: {
             about: ['Το Club with Plan υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
         },
         participationPoints: true,
         reviewsDetail: [
@@ -53026,7 +53062,11 @@ export let StorePageStoreMock: ListingStore[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         lastReservations: [
             {
@@ -53193,7 +53233,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: '',
         companyId: 1,
@@ -53212,7 +53256,7 @@ export let ReservationsValidMock: Reservations[] = [
         companyBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
-        reservationBarSeatsInfo: null
+        reservationBarSeatsInfo: null,
     },
     {
         id: 2,
@@ -53222,7 +53266,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: '',
         companyId: 2,
@@ -53251,7 +53299,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Αδελφών Πιερράκου 50',
             city: 'Ζωγράφου',
-            postalCode: '157 71'
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: '',
         companyId: 3,
@@ -53280,7 +53332,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Γκάζι',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
         companyId: 4,
@@ -53321,7 +53377,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
         companyId: 5,
@@ -53395,7 +53455,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Αδελφών Πιερράκου 50',
             city: 'Ζωγράφου',
-            postalCode: '157 71'
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: '',
         companyId: 3,
@@ -53424,7 +53488,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Αδελφών Πιερράκου 50',
             city: 'Ζωγράφου',
-            postalCode: '157 71'
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: '',
         companyId: 3,
@@ -53453,7 +53521,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Αδελφών Πιερράκου 50',
             city: 'Ζωγράφου',
-            postalCode: '157 71'
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: '',
         companyId: 3,
@@ -53482,7 +53554,11 @@ export let ReservationsValidMock: Reservations[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Γκάζι',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
         companyId: 6,
@@ -53526,7 +53602,11 @@ export let ReservationsCancelMock: Reservations[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: '',
         companyId: 1,
@@ -53555,7 +53635,11 @@ export let ReservationsCancelMock: Reservations[] = [
         address: {
             address: 'Κώστα Βάρναλη 67',
             city: 'Πετρούπολη',
-            postalCode: '13123'
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
         comment: '',
         companyId: 1,
@@ -53890,7 +53974,11 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             address: {
                 address: 'Κώστα Βάρναλη 67',
                 city: 'Πετρούπολη',
-                postalCode: '13123'
+                postalCode: '13123',
+                coordinates: {
+                    lat: 38.041344903423834,
+                    lon: 23.688295746809814
+                }
             },
             comment: '',
             companyId: 4,
@@ -53971,7 +54059,11 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             address: {
                 address: 'Κώστα Βάρναλη 67',
                 city: 'Πετρούπολη',
-                postalCode: '13123'
+                postalCode: '13123',
+                coordinates: {
+                    lat: 38.041344903423834,
+                    lon: 23.688295746809814
+                }
             },
             comment: '',
             companyId: 2,
@@ -54029,7 +54121,11 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             address: {
                 address: 'Κώστα Βάρναλη 67',
                 city: 'Πετρούπολη',
-                postalCode: '13123'
+                postalCode: '13123',
+                coordinates: {
+                    lat: 38.041344903423834,
+                    lon: 23.688295746809814
+                }
             },
             comment: '',
             companyId: 2,

@@ -219,7 +219,7 @@ export class InfoPage implements OnInit, OnDestroy {
         app: this.launchNavigator.APP.GOOGLE_MAPS
       }
       
-      this.launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+      this.launchNavigator.navigate([this.store.address.coordinates.lat, this.store.address.coordinates.lon], options)
         .then(
           success => console.log('Launched navigator'),
           error => console.log('Error launching navigator', error)

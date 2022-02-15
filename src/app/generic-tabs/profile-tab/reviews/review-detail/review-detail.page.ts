@@ -1,13 +1,11 @@
-import { Component, Input, OnInit, Renderer2, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { NavController, LoadingController, ModalController, MenuController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { ReviewResp } from 'src/app/shared/models/Review.model';
-import { ErrorService } from 'src/app/shared/services/error.service';
-import { StorageService } from 'src/app/shared/services/storage.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
 import { ReviewsService } from '../reviews.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
@@ -49,7 +47,7 @@ export class ReviewDetailPage implements OnInit {
     private launchNavigator: LaunchNavigator,
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.loading = true;
     this.route.paramMap.subscribe(paramMap => {
       
@@ -75,29 +73,21 @@ export class ReviewDetailPage implements OnInit {
 
           this.loadingCtrl.dismiss();
       });
-
-  
       });
-
-
     });
-
-
-    
   }
 
-  ionViewWillEnter(){
+  ionViewWillEnter(): void {
     this.menuCtrl.enable(false, 'm1');
   }
 
-  getIcon(attachmentId: number) {
+  getIcon(attachmentId: number): string {
     if(attachmentId) {
       return this.storesService.getIcon(attachmentId);
     }
-   
   }
 
-  reservationAgain() {
+  reservationAgain(): void {
     this.fromPage = 'reviews/review-detail/' + this.reservation.id;
     this.fromTab = 'profile-tab';
     const animations: NavigationOptions = { 
@@ -107,14 +97,11 @@ export class ReviewDetailPage implements OnInit {
         fromPage: this.fromPage,
         fromTab: this.fromTab
       },
-
     }
-       
     this.navCtrl.navigateForward(['../store', this.reservation.companyId, 'store-step2'], animations);
-      
   }
 
-  navigateToStore() {
+  navigateToStore(): void {
     this.geolocation.getCurrentPosition().then((resp) => {
   
       // this is the position of the user
@@ -123,12 +110,12 @@ export class ReviewDetailPage implements OnInit {
 
 
       let options: LaunchNavigatorOptions = {
-        start: [ latitude, longitude],
+        start: [latitude, longitude],
         app: this.launchNavigator.APP.GOOGLE_MAPS
       };
       
       // this is the position of the store
-      this.launchNavigator.navigate([38.041344903423834, 23.688295746809814], options)
+      this.launchNavigator.navigate([this.reservation.address.coordinates.lat, this.reservation.address.coordinates.lon], options)
         .then(
           success => console.log('Launched navigator'),
           error => console.log('Error launching navigator', error)
@@ -138,10 +125,9 @@ export class ReviewDetailPage implements OnInit {
     }).catch((error) => {
       console.log('Error getting location', error);
     });
-}
+  }
 
-  back() {
-
+  back(): void {
     const animations: NavigationOptions = { 
       animation: leavingAnimation
     }
@@ -149,10 +135,7 @@ export class ReviewDetailPage implements OnInit {
     this.navCtrl.navigateBack(['/home/tabs/profile-tab/reviews'], animations);
   }
 
-  ngOnDestroy() {
-    
+  ngOnDestroy(): void {
     this.subs.forEach(sub => sub.unsubscribe());
   }
-
-
 }
