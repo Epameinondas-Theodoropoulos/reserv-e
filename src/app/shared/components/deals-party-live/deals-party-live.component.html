@@ -1,0 +1,21 @@
+<ion-item-group class="depali" 
+>
+<ion-item class="depali-item">
+  <ion-chip outline color="primary" [disabled]="enableEvents('deal')"  (click)="eventClicked('deal')">
+    <ion-label>Deals</ion-label>
+    <div class="deal-depali">
+    </div>
+    <ion-ripple-effect></ion-ripple-effect>
+  </ion-chip>
+</ion-item>
+
+<ion-item class="depali-item">
+  <ion-chip outline color="primary" [disabled]="enableEvents('party')" (click)="eventClicked('party')">
+    <ion-label *ngIf="storeType !== storeTypeIdEnum.rakadika">Party</ion-label>
+    <ion-label *ngIf="storeType === storeTypeIdEnum.rakadika">Live</ion-label>
+    <div class="party-depali">
+    </div>
+    <ion-ripple-effect></ion-ripple-effect>
+  </ion-chip>
+</ion-item>
+</ion-item-group>

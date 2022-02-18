@@ -84,21 +84,14 @@ export class StoresTabPage implements OnInit {
 
   constructor(
     private modalCtrl: ModalController,
-    private routerOutlet: IonRouterOutlet,
-    private router: Router,
     private navCtrl: NavController,
     private route: ActivatedRoute,
     private storage: StorageService,
-    private nativePageTransitions: NativePageTransitions,
-    private animationCtrl: AnimationController,
     private storesService: StoresService,
-    private rd: Renderer2,
-    private elementRef: ElementRef,
     private datepipe: DatePipe,
     private storeTabService: StoreTabService,
     private alertCtrl: AlertController,
     private menuCtrl: MenuController,
-    private loadingController: LoadingController,
     private locationService: LocationService
     
   ) {
@@ -188,8 +181,8 @@ export class StoresTabPage implements OnInit {
       return 'Μπουζούκια';
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       return 'Ρακάδικα';
-    } else if(this.storeType === StoreTypeIdEnum.bars) {
-      return 'Bar';
+    } else if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.barsWithPlan) {
+      return 'Bars-Beach Bars';
     }
   }
 

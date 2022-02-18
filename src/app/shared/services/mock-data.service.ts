@@ -51382,8 +51382,8 @@ export let storesTabStores: ListingStores[] = [
         isOpen: true
     },
     {
-        id: 6,
-        name: 'Bar with Plan',
+        id: 7,
+        name: 'Αλχημιστης with Plan',
         city: 'Πετρούπολη 2',
         stars: 5,
         starsCount: 436,
@@ -53034,8 +53034,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ]
             }
-        },
-        
+        },     
         info: {
             about: ['Το Club with Plan υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
             terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
@@ -53206,7 +53205,387 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             }
         ]
-    }
+    },     
+    {
+        id: 7,
+        storeType: StoreTypeIdEnum.barsWithPlan,
+        name: 'Αλχημιστής with Plan',  
+        attachmentId: 7,
+        bannerId: 7, 
+        isFavourite: true,
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 20,
+        floorPlan: {
+            maxSeats: 4,
+            enabled: true,
+            plan: SVGTEST,
+            seats: {
+                seatsNumber: 44,
+                seatsInfo: [
+                    {
+                        id: 'g1',
+                        name: 'Εσωτερικός χώρος',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g2',
+                        name: 'Έξωτερικός χώρος',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g3',
+                        name: 'Ταράτσα',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g4',
+                        name: 'Αλχημιστής Αυλή',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        info: {
+            about: ['Ο Αλχημιστης υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+        },
+        // barSeats: {
+        //     maxSeats: 4,
+        //     barSeatsInfo: [
+        //         {
+        //             id: 1,
+        //             name: 'Εσωτερικός χώρος',
+        //             barSeatsInfoDetails: [
+        //                 {
+        //                     infoId: 'b4',
+        //                     people: '6-8 άτομα',
+        //                     minPeople: 6,
+        //                     maxPeople: 8,
+        //                     minPrice: 0,
+        //                     seatName: BarSeatsNameEnum.SOFA
+        //                 },
+        //                 {
+        //                     infoId: 'b5',
+        //                     people: '6-9 άτομα',
+        //                     minPeople: 6,
+        //                     maxPeople: 9,
+        //                     minPrice: 0,
+        //                     seatName: BarSeatsNameEnum.BARSEAT
+        //                 },
+        //                 {
+        //                     infoId: 'b6',
+        //                     people: '9 άτομα',
+        //                     minPeople: 9,
+        //                     maxPeople: 9,
+        //                     minPrice: 60,
+        //                     seatName: BarSeatsNameEnum.TABLE
+        //                 }
+        //             ]
+        //         },
+        //         {
+        //             id: 2,
+        //             name: 'Έξωτερικός χώρος',
+        //             barSeatsInfoDetails: [
+        //                 {
+        //                     infoId: 'b1',
+        //                     people: '6 άτομα',
+        //                     minPeople: 6,
+        //                     maxPeople: 6,
+        //                     minPrice: 60,
+        //                     seatName: BarSeatsNameEnum.SOFA
+        //                 },
+        //                 {
+        //                     infoId: 'b2',
+        //                     people: '6-8 άτομα',
+        //                     minPeople: 6,
+        //                     maxPeople: 8,
+        //                     minPrice: 80,
+        //                     seatName: BarSeatsNameEnum.TABLE
+        //                 },
+        //                 {
+        //                     infoId: 'b3',
+        //                     people: '6-8 άτομα',
+        //                     minPeople: 6,
+        //                     maxPeople: 8,
+        //                     minPrice: 0,
+        //                     seatName: BarSeatsNameEnum.TABLE
+        //                 }
+        //             ]
+        //         },
+        //         {
+        //             id: 3,
+        //             name: 'Ταράτσα',
+        //             barSeatsInfoDetails: [
+        //                 {
+        //                     infoId: 'b7',
+        //                     people: '3 άτομα',
+        //                     minPeople: 8,
+        //                     maxPeople: 8,
+        //                     minPrice: 0,
+        //                     seatName: BarSeatsNameEnum.STAND
+        //                 },
+        //                 {
+        //                     infoId: 'b8',
+        //                     people: '2-3 άτομα',
+        //                     minPeople: 5,
+        //                     maxPeople: 5,
+        //                     minPrice: 30,
+        //                     seatName: BarSeatsNameEnum.BARSEAT
+        //                 },
+        //                 {
+        //                     infoId: 'b9',
+        //                     people: '10 άτομα',
+        //                     minPeople: 10,
+        //                     maxPeople: 10,
+        //                     minPrice: 100,
+        //                     seatName: BarSeatsNameEnum.SOFA
+        //                 }
+        //             ]
+        //         },
+        //         {
+        //             id: 4,
+        //             name: 'Αλχημιστής Αυλή',
+        //             barSeatsInfoDetails: [
+        //                 {
+        //                     infoId: 'b10',
+        //                     people: '8 άτομα-',
+        //                     minPeople: 8,
+        //                     maxPeople: 8,
+        //                     minPrice: 80,
+        //                     seatName: BarSeatsNameEnum.TABLE
+        //                 },
+        //                 {
+        //                     infoId: 'b11',
+        //                     people: '5 άτομα-',
+        //                     minPeople: 5,
+        //                     maxPeople: 5,
+        //                     minPrice: 50,
+        //                     seatName: BarSeatsNameEnum.STAND
+        //                 },
+        //                 {
+        //                     infoId: 'b12',
+        //                     people: '4 άτομα-',
+        //                     minPeople: 4,
+        //                     maxPeople: 4,
+        //                     minPrice: 40,
+        //                     seatName: BarSeatsNameEnum.STAND
+        //                 }
+        //             ]
+        //         },
+        //     ]
+        // },
+        participationPoints: false,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
+            }
+        ],
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        lastReservations: [
+            {
+                bottles: 3,
+                persons: 10,
+                offerDescription: null
+                
+            },
+            {
+                bottles: 5,
+                persons: 12,
+                offerDescription: null
+            },
+            {
+                bottles: 4,
+                persons: 11,
+                offerDescription: 'ΔΩΡΟ 2 μπασκέτες υποβρήχεια'
+            },
+
+        ],
+        weeklySchedule: [
+            {
+                day: 4,
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                        quantity: 1
+
+                    },
+                ],
+                eventName: 'Τα σπάμε όλα',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                day: 5,
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+                        quantity: 10
+
+                    }
+                ],
+                eventName: 'Jazz βραδιά',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            }
+        ]
+    }, 
 ]
 
 export let mockRecentReservations: RecentReservations[] = [
@@ -53284,7 +53663,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 3,
         storeName: 'Mylos-2',
         storeType: 1,
-        wishDate: new Date(2022, 1, 15, 1, 30),
+        wishDate: new Date(2022, 1, 22, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -53350,7 +53729,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.liveStages,
-        wishDate: new Date(2022, 1, 15, 1, 30),
+        wishDate: new Date(2022, 1, 22, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -53395,7 +53774,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bar 1',
         storeType: 4,
-        wishDate: new Date(2022, 1, 17, 12, 30),
+        wishDate: new Date(2022, 1, 24, 12, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -53473,7 +53852,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Bar With Plan',
         storeType: StoreTypeIdEnum.barsWithPlan,
-        wishDate: new Date(2022, 1, 17, 22, 30),
+        wishDate: new Date(2022, 1, 24, 22, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,

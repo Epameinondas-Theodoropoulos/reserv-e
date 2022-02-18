@@ -18,6 +18,7 @@ import { FilterTimePipe } from './pipes/filterTime.pipe';
 import { ReservationDetailComponent } from './components/reservation-detail/reservation-detail.component';
 import { EventModalPageModule } from './pages/event-modal/event-modal.module';
 import { UserReviewComponent } from './components/user-review/user-review.component';
+import { DealsPartyLiveComponent } from './components/deals-party-live/deals-party-live.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,8 @@ import { UserReviewComponent } from './components/user-review/user-review.compon
     StarsAveragePipe,
     FilterTimePipe,
     ReservationDetailComponent,
-    UserReviewComponent
+    UserReviewComponent,
+    DealsPartyLiveComponent
   ],
   imports: [
     CommonModule,
@@ -50,7 +52,8 @@ import { UserReviewComponent } from './components/user-review/user-review.compon
     FaIconComponent,
     FilterTimePipe,
     ReservationDetailComponent,
-    UserReviewComponent
+    UserReviewComponent,
+    DealsPartyLiveComponent
   ],
   providers: []
 })

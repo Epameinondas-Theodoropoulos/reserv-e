@@ -160,10 +160,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.barPlacesEnumArr;
   }
 
-  // get barCurrentSelectedSeat() {
-  //   return this.presenter.barCurrentSelectedSeat;
-  // }
-
   get barSelectedSeatsInfoIds() {
     return Array.from(this.presenter.barSelectedSeats, ({infoId}) => infoId);
   }
@@ -180,7 +176,21 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.barSeatsReservedSeats;
   }
 
-  // @ViewChild('datetimePicker') private pickerDate: IonDatetime;
+  get days() {
+    return this.presenter.days;
+  }
+
+  get storeId() {
+    return this.presenter.storeId;
+  }
+
+  get reservationId() {
+    return this.presenter.reservationId;
+  }
+
+  get fromPage() {
+    return this.presenter.fromPage;
+  }
 
   clubsImages: string[] = [
     '../../../../assets/img/clubs/1.jpg',
@@ -245,10 +255,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   selectedDay(selected: any): void {
     this.presenter.selectedDay(selected);
-  }
-  
-  eventClicked(id: string): void {
-    this.presenter.eventClicked(id, this.route);
   }
 
   continueStep3(): void {

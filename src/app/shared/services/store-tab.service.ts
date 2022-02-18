@@ -54,14 +54,15 @@ export class StoreTabService {
             tap((stores: ListingStores[]) =>{
                 
                 if(type === StoreTypeIdEnum.clubs) {
-                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs || s.storeType === StoreTypeIdEnum.clubsWithPlan)
+                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs || s.storeType === StoreTypeIdEnum.clubsWithPlan);
                     this._listingStores.next(s);
                 } else if(type === StoreTypeIdEnum.rakadika) {
                     this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.rakadika));
                 } else if(type === StoreTypeIdEnum.liveStages) {
                     this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.liveStages));
                 } else if(type === StoreTypeIdEnum.bars || type === StoreTypeIdEnum.barsWithPlan) {
-                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.bars));
+                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.bars || s.storeType === StoreTypeIdEnum.barsWithPlan);
+                    this._listingStores.next(s);
                 }
             }),
             catchError(error => {

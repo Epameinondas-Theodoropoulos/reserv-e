@@ -265,9 +265,9 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.clubsWithPlan) && !isLoading" expand="full" (click)="continueStep3()" [disabled]="!availability || !attendanceTime || !selectedDeal" 
+  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.clubsWithPlan || storeType === storeTypeIdEnum.barsWithPlan) && !isLoading" expand="full" (click)="continueStep3()" [disabled]="!availability || !attendanceTime || !selectedDeal" 
    > 
-    Συνέχεια CL
+    Συνέχεια CLBB
   </ion-button>
 
   <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika && !isLoading" expand="full" (click)="continueStep3()" [disabled]="!rakadikaTime || !selectedDeal" 

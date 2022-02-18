@@ -1,5 +1,8 @@
+import { BarSeatsNameEnum } from "./enums.model";
+
 export interface SeatsInfo {
     id: string;
+    name?: string;
     seatInfoDetails: SeatInfoDetails[];
 }
 
@@ -9,6 +12,7 @@ export interface SeatInfoDetails {
     minPeople: number;
     maxPeople: number;
     minPrice: number;
+    seatName?: BarSeatsNameEnum;
 }
 
 export interface SelectedSeatsInfo {

@@ -97,7 +97,7 @@
               </ion-item>
             </ion-col>
             <ion-col size="6">
-              <ion-item class="noBottomBorder" *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.clubsWithPlan">
+              <ion-item class="noBottomBorder" *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.clubsWithPlan || storeType === storeTypeIdEnum.barsWithPlan">
                 <ion-label>{{party.label}}</ion-label>
                 <ion-checkbox slot="start" [disabled]="radioDaySelection === null" color="success" (ionChange)="changeOptionsFilters(party)" [(ngModel)]="party.isChecked"></ion-checkbox>
               </ion-item>

@@ -77,5 +77,8 @@ export enum BarSeatsNameEnum {
     SOFA = 'Καναπές',
     TABLE = 'Τραπέζι',
     BARSEAT = 'Πάσο Bar',
-    ROUNDTABLE = 'Στρογγυλό Τραπέζι'
+    ROUNDTABLE = 'Στρογγυλό Τραπέζι',
+    SUNBEDS = 'Ξαπλώστρες',
+    POUF = 'Πουφ',
+    BED = 'Κρεβάτι'
 }

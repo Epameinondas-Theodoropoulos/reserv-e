@@ -23,151 +23,143 @@
 (ionScroll)="logScrolling($event)"
 (ionScrollEnd)="logScrollEnd($event)"
 >
+  <ion-list *ngIf="!isLoading" lines="none">
 
-  <!-- <div  > -->
-    <ion-list *ngIf="!isLoading" lines="none">
+    <ion-item #nameItem id="nameItem" >
+      <ion-label slot="start" class="name ion-text-wrap">
+        {{storeListingDetails.name}} - {{ storeListingDetails.address.city }}
+      </ion-label>
+      <ion-avatar slot="end">
+        <!-- <img *ngIf="storeListingDetails.attachmentId !== 9"  [src]="getIcon(storeListingDetails.attachmentId)"> -->
+        <img *ngIf="storeListingDetails.attachmentId === 7"  src="../../../../assets/img/clubs/1.jpg">
+        <img *ngIf="storeListingDetails.attachmentId === 9"  src="../../../../assets/img/rakadika/ilisia2.jpg">
+      </ion-avatar>
+    </ion-item>
 
-      <ion-item #nameItem id="nameItem" >
-        <ion-label slot="start" class="name ion-text-wrap">
-          {{storeListingDetails.name}} - {{ storeListingDetails.address.city }}
-        </ion-label>
-        <ion-avatar slot="end">
-          <!-- <img *ngIf="storeListingDetails.attachmentId !== 9"  [src]="getIcon(storeListingDetails.attachmentId)"> -->
-          <img *ngIf="storeListingDetails.attachmentId === 7"  src="../../../../assets/img/clubs/1.jpg">
-          <img *ngIf="storeListingDetails.attachmentId === 9"  src="../../../../assets/img/rakadika/ilisia2.jpg">
-        </ion-avatar>
-      </ion-item>
+    <ion-item class="informations" button detail (click)="goReviews()">
+      <ion-icon slot="start" name="star" class="icon"></ion-icon> 
+      <ion-label >Αξιολογήσεις</ion-label>
+      <ion-text class="text-rating"  ><b class="ratingColor">{{storeListingDetails.stars | number:'1.1-1'}}</b>  <b> ({{storeListingDetails.starsCount > 0? storeListingDetails.starsCount : 0}})</b></ion-text>
+    </ion-item> 
 
-      <ion-item class="informations" button detail (click)="goReviews()">
-        <ion-icon slot="start" name="star" class="icon"></ion-icon> 
-        <ion-label >Αξιολογήσεις</ion-label>
-        <ion-text class="text-rating"  ><b class="ratingColor">{{storeListingDetails.stars | number:'1.1-1'}}</b>  <b> ({{storeListingDetails.starsCount > 0? storeListingDetails.starsCount : 0}})</b></ion-text>
-      </ion-item> 
+    <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="informations" button detail>
+      <ion-icon slot="start" name="book-outline"></ion-icon>
+      <ion-label >Μενού</ion-label>
+    </ion-item> 
 
-      <!-- <ion-item class="informations" button detail>
-        <ion-icon  slot="start" name="information-circle-outline"></ion-icon>
-        <ion-label >Πληροφορίες</ion-label>
-      </ion-item>  -->
+    <ion-item class="informations" button detail>
+      <ion-icon slot="start" name="images-outline"></ion-icon>
+      <ion-label >Περιήγηση</ion-label>
+    </ion-item> 
+    
+    <ion-item lines="full" class="titlos native">
+      <ion-label slot="start">Διεύθυνση</ion-label>
+    </ion-item>
 
-      <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="informations" button detail>
-        <ion-icon slot="start" name="book-outline"></ion-icon>
-        <ion-label >Μενού</ion-label>
-      </ion-item> 
+    <ion-item class="informations map" button detail (click)="navigateToStore()">
+      <ion-icon class="map-icon" slot="start" name="map-outline"></ion-icon>
+      <div class="map-text">
+        <ion-label class="map-label1" >{{storeListingDetails.address.address}},</ion-label>
+        <ion-label class="map-label2">{{storeListingDetails.address.city}}  </ion-label>
+        <ion-label class="map-label3">{{storeListingDetails.address.postalCode}}</ion-label>
+      </div>
+    </ion-item>
 
-      <ion-item class="informations" button detail>
-        <ion-icon slot="start" name="images-outline"></ion-icon>
-        <ion-label >Περιήγηση</ion-label>
-      </ion-item> 
-      
-      <ion-item lines="full" class="titlos native">
-        <ion-label slot="start">Διεύθυνση</ion-label>
-      </ion-item>
-
-      <ion-item class="informations map" button detail (click)="navigateToStore()">
-        <ion-icon class="map-icon" slot="start" name="map-outline"></ion-icon>
-        <div class="map-text">
-          <ion-label class="map-label1" >{{storeListingDetails.address.address}},</ion-label>
-          <ion-label class="map-label2">{{storeListingDetails.address.city}}  </ion-label>
-          <ion-label class="map-label3">{{storeListingDetails.address.postalCode}}</ion-label>
-        </div>
-      </ion-item>
-
-      <!-- 
-        - Future feature
-        - The users could see their previous 5 reservations to the spesific store
-              <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.lastReservations">
-        <ion-label slot="start" > Κλείστε Ξανά</ion-label>
-      </ion-item>
-      <ion-item id="slidesItem" *ngIf="storeListingDetails.lastReservations">
-        <ion-slides pager="false" [options]="slideOpts">
-          <ion-slide *ngFor="let lastReservations of storeListingDetails.lastReservations | slice:0:5; let i = index">
-            <ion-card>
-              <div class="card-informations">
-                <div class="card-informations-people">
-                  <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
-                  <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
-                </div>
-                <ion-text > 
-                  {{lastReservations.persons}} άτομα x <b>{{lastReservations.bottles}} μπουκάλια</b>
-                </ion-text>
-                <ion-text *ngIf="lastReservations.offerDescription && lastReservations.offerDescription !== ''">  {{lastReservations.offerDescription}} </ion-text>
-                <ion-note> Λεπτομέρειες </ion-note>
-                
+    <!-- 
+      - Future feature
+      - The users could see their previous 5 reservations to the spesific store
+            <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.lastReservations">
+      <ion-label slot="start" > Κλείστε Ξανά</ion-label>
+    </ion-item>
+    <ion-item id="slidesItem" *ngIf="storeListingDetails.lastReservations">
+      <ion-slides pager="false" [options]="slideOpts">
+        <ion-slide *ngFor="let lastReservations of storeListingDetails.lastReservations | slice:0:5; let i = index">
+          <ion-card>
+            <div class="card-informations">
+              <div class="card-informations-people">
+                <ion-icon name="walk-outline" style="display: inline-block;" ></ion-icon>
+                <ion-label style="display: inline-block;" ><b>Άτομα:</b> 10</ion-label>
               </div>
-            </ion-card>
-          </ion-slide>
-        </ion-slides>
-      </ion-item>
-      -->
+              <ion-text > 
+                {{lastReservations.persons}} άτομα x <b>{{lastReservations.bottles}} μπουκάλια</b>
+              </ion-text>
+              <ion-text *ngIf="lastReservations.offerDescription && lastReservations.offerDescription !== ''">  {{lastReservations.offerDescription}} </ion-text>
+              <ion-note> Λεπτομέρειες </ion-note>
+              
+            </div>
+          </ion-card>
+        </ion-slide>
+      </ion-slides>
+    </ion-item>
+    -->
 
-      <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
-        <ion-label slot="start" >Πρόγραμμα</ion-label>
-      </ion-item>
-      <ion-item class="native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
-        <ion-grid class="program">
-          <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeListingDetails.weeklySchedule" >
+    <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
+      <ion-label slot="start" >Πρόγραμμα</ion-label>
+    </ion-item>
+    <ion-item class="native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
+      <ion-grid class="program">
+        <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeListingDetails.weeklySchedule" >
 
-              <ion-col size-sm="3" size-md="3" *ngIf="checkDay(weeklySchedule.day)"> 
-                  <ion-label  > {{findDay.value}} </ion-label>
-              </ion-col>
-  
-              <ion-col size-sm="4" size-md="4">  
-                <div *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.deals.length > 0; else nobtn">
-                  <ion-button *ngIf="findDay.id === weeklySchedule.day" (click)="showDeal(weeklySchedule.deals, weeklySchedule.eventName, weeklySchedule.hasEvent)" class="deal-button" size="small"  >Reserve Deals</ion-button>
+            <ion-col size-sm="3" size-md="3" *ngIf="checkDay(weeklySchedule.day)"> 
+                <ion-label  > {{findDay.value}} </ion-label>
+            </ion-col>
+
+            <ion-col size-sm="4" size-md="4">  
+              <div *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.deals.length > 0; else nobtn">
+                <ion-button *ngIf="findDay.id === weeklySchedule.day" (click)="showDeal(weeklySchedule.deals, weeklySchedule.eventName, weeklySchedule.hasEvent)" class="deal-button" size="small"  >Reserve Deals</ion-button>
+              </div>
+              <ng-template #nobtn>
+                <div >
+                  <ion-button class="deal-button no-show" size="small"  >Reserve Deals</ion-button>
                 </div>
-                <ng-template #nobtn>
-                  <div >
-                    <ion-button class="deal-button no-show" size="small"  >Reserve Deals</ion-button>
-                  </div>
-                </ng-template>
-              </ion-col>
-  
-              <ion-col size-sm="3" size-md="3"> 
-                <div  *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.hasEvent; else noparty">
-                  <span *ngIf="findDay.id === weeklySchedule.day">
-                    <ion-chip  color="tertiary" >
+              </ng-template>
+            </ion-col>
+
+            <ion-col size-sm="3" size-md="3"> 
+              <div  *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.hasEvent; else noparty">
+                <span *ngIf="findDay.id === weeklySchedule.day">
+                  <ion-chip  color="tertiary" >
+                    <ion-icon name="wine"></ion-icon>
+                    <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika ? 'Live' : 'Party'}}</ion-label>
+                  </ion-chip>
+                </span>
+              </div>
+              <ng-template #noparty>
+                <div >
+                  <span class="no-show">
+                    <ion-chip color="tertiary" >
                       <ion-icon name="wine"></ion-icon>
                       <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika ? 'Live' : 'Party'}}</ion-label>
                     </ion-chip>
                   </span>
                 </div>
-                <ng-template #noparty>
-                  <div >
-                    <span class="no-show">
-                      <ion-chip color="tertiary" >
-                        <ion-icon name="wine"></ion-icon>
-                        <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika ? 'Live' : 'Party'}}</ion-label>
-                      </ion-chip>
-                    </span>
-                  </div>
-                </ng-template>
-              </ion-col>
-  
-              <ion-col size-sm="3" size-md="3" offset-md="1"> 
-                <div>
-                  <ion-chip *ngIf="weeklySchedule.price > 0; else nominimum" class="reservation" color="success">
-                    <ion-label *ngIf="storeType === storeTypeIdEnum.rakadika">{{weeklySchedule.price}}€ / άτομο</ion-label>
-                    <ion-label 
-                      *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.clubsWithPlan">
-                      {{weeklySchedule.price}}€/{{weeklySchedule.person}} άτομα
-                    </ion-label>
-                  </ion-chip>
+              </ng-template>
+            </ion-col>
 
-                  <ng-template #nominimum>
-                    <ion-chip *ngIf="storeType !== storeTypeIdEnum.bars" class="reservation" color="medium">
-                      <ion-label class="ion-text-wrap">Καμία ελάχιστη κατανάλωση</ion-label>
-                    </ion-chip>
-                    <ion-chip *ngIf="storeType == storeTypeIdEnum.bars" class="reservation" color="success">
-                      <ion-label class="ion-text-wrap">Τιμή ανά θέση</ion-label>
-                    </ion-chip>
-                  </ng-template>
-                </div>
-              </ion-col>
-          </ion-row>
-        </ion-grid>
-      </ion-item>
-    </ion-list>
-  <!-- </div> -->
+            <ion-col size-sm="3" size-md="3" offset-md="1"> 
+              <div>
+                <ion-chip *ngIf="weeklySchedule.price > 0; else nominimum" class="reservation" color="success">
+                  <ion-label *ngIf="storeType === storeTypeIdEnum.rakadika">{{weeklySchedule.price}}€ / άτομο</ion-label>
+                  <ion-label 
+                    *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages">
+                    {{weeklySchedule.price}}€/{{weeklySchedule.person}} άτομα
+                  </ion-label>
+                </ion-chip>
+
+                <ng-template #nominimum>
+                  <ion-chip *ngIf="storeType !== storeTypeIdEnum.bars && storeType !== storeTypeIdEnum.barsWithPlan" class="reservation" color="medium">
+                    <ion-label class="ion-text-wrap">Καμία ελάχιστη κατανάλωση</ion-label>
+                  </ion-chip>
+                  <ion-chip *ngIf="storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.barsWithPlan" class="reservation" color="success">
+                    <ion-label class="ion-text-wrap">Τιμή ανά θέση</ion-label>
+                  </ion-chip>
+                </ng-template>
+              </div>
+            </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+  </ion-list>
   <br>
   <br>
   <br>

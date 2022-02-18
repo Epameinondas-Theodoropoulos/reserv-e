@@ -536,7 +536,7 @@ export class StoreStepDealsPresenter {
 
         }
         
-      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan) {
+      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) {
         console.log('---Deals Availiability---', availability.availability);
         this.availability = availability.availability;
         if(!this.availability) {
@@ -832,7 +832,7 @@ export class StoreStepDealsPresenter {
         participationPoints: this.dealModal.participationPoints,
         barSelectedSeats: null
       };
-    } else if (this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan) {
+    } else if (this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) {
       preReservationDetails = {
         id: this.storeId,
         name: this.dealInfo.storeName,

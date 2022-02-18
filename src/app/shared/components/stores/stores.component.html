@@ -21,7 +21,7 @@
                 <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.liveStages" >
                   Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα σήμερα
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.bars" >
+                <span *ngIf="store.isOpen && (store.storeType === storeTypeIdEnum.bars || store.storeType === storeTypeIdEnum.barsWithPlan)" >
                   Κατανάλωση ανάλογα την θέση
                 </span>
                 <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.rakadika && store.minimumReservationPrice > 0" >

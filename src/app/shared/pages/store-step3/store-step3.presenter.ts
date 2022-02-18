@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { switchMap } from 'rxjs/operators';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
@@ -70,6 +70,9 @@ export class StoreStep3PagePresenter {
   }
 
   wishDate: Date;
+  private countdown: CountdownComponent;
+  timeFinished: boolean = false;
+  isBack: boolean = false;
 
   constructor(
     private router: Router,
@@ -83,6 +86,7 @@ export class StoreStep3PagePresenter {
     private logariasmosService: LogariasmosService,
     private geolocation: Geolocation,
     private launchNavigator: LaunchNavigator,
+    private alertCtrl: AlertController
   ) {}
 
   init(route: ActivatedRoute) {
@@ -95,6 +99,8 @@ export class StoreStep3PagePresenter {
       this.userProfilePhone = null;
       this.menuCtrl.enable(false, 'm1'); 
       this.enableCountdown = true;
+      this.timeFinished = false;
+      this.isBack = false;
 
       this.subs.push(route.queryParams.subscribe(queryParams => {
         this.fromPage = queryParams.fromPage;
@@ -142,8 +148,29 @@ export class StoreStep3PagePresenter {
       }));
 
       this.subs.push(this.storeStep3Service.tempSeats.subscribe(resp => {
-        if(!resp) {
+        if(!resp && !this.timeFinished && !this.isBack) {
+          this.alertCtrl.create({
+            keyboardClose: true,
+            backdropDismiss: false,
+            header: 'Ενημέρωση',
+            message: ' Δυστηχώς η θέση δεσμεύτηκε από άλλον χρήστη. Δοκιμάστε κάποια άλλη θέση',
+            cssClass: 'my-alert-class',
+            buttons: [
+              {
+                text: 'OK',
+                handler: () => {
+                  this.back();
+                }
+              }
+            ]
+          }).then((alertElement: HTMLIonAlertElement) => {
+            alertElement.present();
+          });
+          
+        } else if(this.timeFinished && !this.isBack) {
           this.back();
+        } else if(resp) {
+          this.countdown.begin();
         }
       }));
   }
@@ -242,11 +269,19 @@ export class StoreStep3PagePresenter {
           this.reservationForm.patchValue({wishdate: wishdate});
           this.wishDate = wishdate;
     
-          if(this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || ((this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsWithPlan) && this.preReservationDetails.liveStagesInfo.selectedSeats.length <= 0)) {
+          if
+          (
+            this.preReservationDetails.storeType === StoreTypeIdEnum.clubs ||
+            ((this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages ||
+              this.preReservationDetails.storeType === StoreTypeIdEnum.clubsWithPlan) &&
+              this.preReservationDetails.liveStagesInfo.selectedSeats.length <= 0)
+          ) {
             this.reservationForm.patchValue({bottles: this.preReservationDetails.bottles}); 
             const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
             this.reservationForm.patchValue({price: totalPrice.toString()});
           }
+
+          this.countdown = countdown;
 
           if(this.preReservationDetails.liveStagesInfo && this.preReservationDetails.liveStagesInfo.selectedSeats.length > 0) {
             this.selectedSeats = this.preReservationDetails.liveStagesInfo.selectedSeats;
@@ -264,7 +299,7 @@ export class StoreStep3PagePresenter {
             this.reservationForm.patchValue({liveStagesInfo: livestages});
             this.reservationForm.patchValue({bottles: 0}); 
             this.reservationForm.patchValue({price:0});
-            this.initCountDown(countdown);
+            this.initCountDown();
           } else if(this.preReservationDetails.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
             this.barSelectedSeats = this.preReservationDetails.barSelectedSeats;
             this.barSeats = this.preReservationDetails.barSelectedSeats.map(s => {
@@ -281,7 +316,7 @@ export class StoreStep3PagePresenter {
             this.reservationForm.patchValue({barSelectedSeats: barsInfoForm});
             this.reservationForm.patchValue({bottles: 0}); 
             this.reservationForm.patchValue({price: 0});
-            this.initCountDown(countdown);
+            this.initCountDown();
           } else {
             this.enableCountdown = false;
           }
@@ -374,21 +409,27 @@ export class StoreStep3PagePresenter {
 
   back(): void {
     this.storage.remove('preReservationDetails');
-  
-      const animations: NavigationOptions = { 
-        animation: leavingAnimation,
-        queryParamsHandling: 'preserve'
-      };
-      const url = this.router.url.replace('store-step3', 'store-step2');
-
-      if(this.selectedSeats?.length > 0) {
-        const tempSeats: TempSeats = {
-          seats: this.selectedSeats,
-          tempReserved: false
-        }
-        this.storeStep3Service.reserveTempSeats(tempSeats);
+    this.isBack = true;
+    if(this.selectedSeats?.length > 0) {
+      const tempSeats: TempSeats = {
+        seats: this.selectedSeats,
+        tempReserved: false
       }
-      this.navCtrl.navigateBack(url, animations);
+      this.storeStep3Service.reserveTempSeats(tempSeats);
+    } else if(this.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {   
+      const tempSeats: TempSeats = {
+        barSeats: this.barSeats,
+        tempReserved: true
+      }
+      this.storeStep3Service.reserveTempSeats(tempSeats);
+    }
+  
+    const animations: NavigationOptions = { 
+      animation: leavingAnimation,
+      queryParamsHandling: 'preserve'
+    };
+    const url = this.router.url.replace('store-step3', 'store-step2');
+    this.navCtrl.navigateBack(url, animations);
   }
 
   completeReservation(from: string, reservationId: number, route: ActivatedRoute): void {
@@ -463,7 +504,7 @@ export class StoreStep3PagePresenter {
     if(event.status === CountdownStatus.done) {
       
       let tempSeats: TempSeats;
-      if(this.barSelectedSeats.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
+      if(this.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
         tempSeats = {
           barSeats: this.barSeats,
           tempReserved: false
@@ -474,8 +515,7 @@ export class StoreStep3PagePresenter {
           tempReserved: false
         }
       }
-
-      this.back();
+      this.timeFinished = true;
       this.storeStep3Service.reserveTempSeats(tempSeats);
     }
   }
@@ -484,17 +524,16 @@ export class StoreStep3PagePresenter {
     this.subs.forEach(s => s.unsubscribe());
   }
   
-  private initCountDown(countdown: CountdownComponent): void {
+  private initCountDown(): void {
     if(this.selectedSeats?.length > 0) {
-      countdown.begin();
-
+      
       const tempSeats: TempSeats = {
         seats: this.seats,
         tempReserved: true
       }
       this.storeStep3Service.reserveTempSeats(tempSeats);
-    } else if(this.barSelectedSeats.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
-      countdown.begin();      
+    } else if(this.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
+      // countdown.begin();      
       
       const tempSeats: TempSeats = {
         barSeats: this.barSeats,

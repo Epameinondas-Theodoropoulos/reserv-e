@@ -62,11 +62,11 @@ export class StoreStep3Service {
         return of(null);
     }
 
-    getUserPoints():Observable<any> {
+    getUserPoints(): Observable<any> {
         return this.authService.points;
     }
 
-    getFullname():Observable<{
+    getFullname(): Observable<{
         firstname: string;
         lastname: string
       }> {
@@ -103,20 +103,20 @@ export class StoreStep3Service {
         )
     }
 
-    getDetails(companyId: number) { 
+    getDetails(companyId: number): Observable<Details> { 
         return of(DETAILS).pipe(
             delay(200)
         );
     }
 
-    updateTempSeats(tempSeats: TempSeats) {
+    updateTempSeats(tempSeats: TempSeats): Observable<boolean> {
         //pios xristis pairnetai apo to token pou tha pigainei mazi sto backend
         return of(tempSeats.tempReserved).pipe(
             delay(200)
         );
     }
 
-    reserveTempSeats(tempSeats: TempSeats) {
+    reserveTempSeats(tempSeats: TempSeats): void {
         this._tempSeats.next(tempSeats);
     }
 }

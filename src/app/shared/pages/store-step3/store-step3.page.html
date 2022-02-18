@@ -95,23 +95,32 @@
       </ion-label>
     </ion-item>
 
-    <ion-grid class="grid-seats" *ngIf="selectedSeats?.length > 0 && (preReservationDetails.storeType === storeTypeIdEnum.liveStages || preReservationDetails.storeType === storeTypeIdEnum.clubsWithPlan) && preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.SEAT">
+    <ion-grid 
+      class="grid-seats" 
+      *ngIf="
+        selectedSeats?.length > 0 &&
+        (preReservationDetails.storeType === storeTypeIdEnum.liveStages || preReservationDetails.storeType === storeTypeIdEnum.clubsWithPlan || preReservationDetails.storeType === storeTypeIdEnum.barsWithPlan) &&
+        preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.SEAT">
       <ion-row *ngFor="let slcSeat of selectedSeats">
         <ion-col size="6">
-          <ion-item lines="none" class="seat-item-1">
-            <ion-icon slot="start" name="walk-sharp"></ion-icon>
-            <ion-label class="text" *ngIf="slcSeat.slcSeat !== slcSeat.maxPeople">
+          <ion-item  lines="none" class="seat-item-1">
+            <ion-icon *ngIf="preReservationDetails.storeType !== storeTypeIdEnum.barsWithPlan" slot="start" name="walk-sharp"></ion-icon>
+            <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.barsWithPlan" class="text">{{slcSeat.seatName}}:</ion-label>
+            <ion-label class="text people-range" slot="end" *ngIf="slcSeat.minPeople !== slcSeat.maxPeople">
               {{slcSeat.minPeople}}-{{slcSeat.maxPeople}} άτομα
             </ion-label>
-            <ion-label class="text" *ngIf="slcSeat.slcSeat === slcSeat.maxPeople">
-              {{slcSeat.minPeople}}-{{slcSeat.maxPeople}} άτομα
+            <ion-label class="text  people-range" slot="end" *ngIf="slcSeat.minPeople === slcSeat.maxPeople">
+              {{slcSeat.maxPeople}} άτομα
             </ion-label>
           </ion-item>
         </ion-col>
         <ion-col size="6" >
           <ion-item lines="none" class="seat-item-2">
-            <ion-label class="text ion-text-end">
+            <ion-label *ngIf="slcSeat.minPrice > 0" class="text ion-text-end">
               ελάχιστη κατανάλωση {{slcSeat.minPrice}}€
+            </ion-label>
+            <ion-label *ngIf="slcSeat.minPrice <= 0" class="text ion-text-end">
+              χωρίς ελάχιστη κατανάλωση
             </ion-label>
           </ion-item>
         </ion-col>
