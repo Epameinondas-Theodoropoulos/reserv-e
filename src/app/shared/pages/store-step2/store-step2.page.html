@@ -10,23 +10,35 @@
 
 <ion-content [scrollEvents]="true">
 
-  <ion-segment [(ngModel)]="selectedSegment"  mode="ios" *ngIf="!isLoading && (storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.clubsWithPlan)">
-    <ion-segment-button [value]="floorPlanChoicesEnum.SEAT" (click)="checkReservation()" >
+  <ion-segment
+    [(ngModel)]="selectedSegment" 
+    mode="ios"
+    *ngIf="!isLoading &&
+    store.floorPlanEnabled"
+  >
+    <ion-segment-button 
+      [value]="floorPlanChoicesEnum.SEAT"
+      (click)="checkReservation()"
+      *ngIf="store.floorPlanEnabled && store.peopleEnabled"
+     >
       <ion-label>Reserve with Seat</ion-label>
     </ion-segment-button>
-    <ion-segment-button [value]="floorPlanChoicesEnum.PEOPLE" (click)="checkReservation()" >
+    <ion-segment-button 
+      [value]="floorPlanChoicesEnum.PEOPLE" 
+      (click)="checkReservation()" 
+      *ngIf="store.floorPlanEnabled && store.peopleEnabled"
+    >
       <ion-label>Reserve with People</ion-label>
     </ion-segment-button>
   </ion-segment>
   
   <ion-list lines="none"  >
-
     <div [ngSwitch]="selectedSegment" >
-      <div>
+      <div >
         <div *ngSwitchCase="floorPlanChoicesEnum.SEAT" >
 
           <div *ngIf="!isLoading">
-            <ion-item lines="full" class="item-padding">  
+            <ion-item lines="full" class="item-margin">  
               <div class="chooce">
                 <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
               </div>
@@ -49,66 +61,40 @@
              Χώρος Καταστήματος
             </ion-label>
           </ion-item>
-  
-          <!-- SVG Floor Plan -->
-          <div>
-            <div class="floor-plan">
-              <div [ngClass]="!reservationDay || planLoading ? 'svg-close' : null"  id="floorPlanContainer" #floorPlanContainer>
-              </div>
-              <div class="floor-plan-spinner ion-text-center">
-                <ion-spinner color="tertiary" name="circles" *ngIf="planLoading"></ion-spinner>
-              </div>
-            </div>
-          </div>
 
-          <ion-item lines="full" *ngIf="selectedSeats?.length > 0">
-            <ion-label>
-             Επιλεγμένες Θέσεις
-            </ion-label>
-          </ion-item>
-    
-          <ion-grid class="grid-seats" *ngIf="selectedSeats?.length > 0">
-            <ion-row *ngFor="let slcSeat of selectedSeats">
-              <ion-col size="5">
-                <ion-item  lines="none" class="seat-item-1">
-                  <ion-icon *ngIf="storeType !== storeTypeIdEnum.barsWithPlan" slot="start" name="walk-sharp"></ion-icon>
-                  <ion-label *ngIf="storeType === storeTypeIdEnum.barsWithPlan" class="text">{{slcSeat.seatName}}:</ion-label>
-                  <ion-label class="text people-range" slot="end" *ngIf="slcSeat.minPeople !== slcSeat.maxPeople">
-                    {{slcSeat.minPeople}}-{{slcSeat.maxPeople}} άτομα
-                  </ion-label>
-                  <ion-label class="text people-range" slot="end" *ngIf="slcSeat.minPeople === slcSeat.maxPeople">
-                    {{slcSeat.maxPeople}} άτομα
-                  </ion-label>
-                </ion-item>
-              </ion-col>
-              <ion-col size="5" >
-                <ion-item lines="none" class="seat-item-2">
-                  <ion-label *ngIf="slcSeat.minPrice > 0" class="text ion-text-end">
-                    ελάχιστη κατανάλωση {{slcSeat.minPrice}}€
-                  </ion-label>
-                  <ion-label *ngIf="slcSeat.minPrice <= 0" class="text ion-text-end">
-                    χωρίς ελάχιστη κατανάλωση
-                  </ion-label>
-                </ion-item>
-              </ion-col>
-              <ion-col size="2" >
-                <ion-item lines="none" class="seat-item-3" (click)="removeSeat(slcSeat)">
-                  <ion-icon slot="end" name="close-circle-sharp">
-                  </ion-icon>
-                </ion-item>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
+          <!-- SVG Floor Plan -->
+          <app-floor-plan
+            [reservationDay$]="reservationDay$"
+            [storeType]="storeType"
+            [selectedSegment]="selectedSegment"
+            [_floorPlan]="_floorPlan"
+            [refresh]="refresh"
+            [store]="store"
+            [fromTab]="fromTab"
+            [userId]="userId"
+            [selectedSeats]="selectedSeats"
+            [planLoading]="planLoading"
+            [_fetchStorePlanInfoSubject]="_fetchStorePlanInfoSubject"
+            (selectedSeatsEvent)="updateSelectedSeats($event)"
+            (availabilityLoadingEvent)="updateAvailabilityLoading($event)"
+            (planLoadingEvent)="updatePlanLoading($event)"
+            (plus_minus_clickedEvent)="updatePlus_Minus_Clicked($event)"
+            (triggerScrollToBottomEvent)="triggerScrollToBottom($event)"
+          > </app-floor-plan>
+
         </div>
       </div>
 
-      <div *ngIf="storeType !== storeTypeIdEnum.barsWithPlan">
+      <div *ngIf="!isLoading &&
+        ((storeType === storeTypeIdEnum.liveStages && store.floorPlanEnabled && store.peopleEnabled) || 
+          (storeType === storeTypeIdEnum.clubs && store.floorPlanEnabled && store.peopleEnabled) || 
+          (storeType === storeTypeIdEnum.barClubs && store.floorPlanEnabled && store.peopleEnabled))">
         <div *ngSwitchCase="floorPlanChoicesEnum.PEOPLE">
           <ion-item-group *ngIf="!isLoading" class="group-counters">
             <ion-grid class="grid-counters">
               <ion-row>
                 <ion-col size="7">
-                  <ion-item class="item-padding-start labels" lines="none">
+                  <ion-item class="item-margin-start labels" lines="none">
                     <ion-icon slot="start" name="people-circle"></ion-icon>
                     <ion-label>Άτομαs</ion-label>
                   </ion-item>
@@ -135,7 +121,7 @@
               </ion-row>
               <ion-row >
                 <ion-col size="7">
-                  <ion-item class="item-padding-start labels" lines="none">
+                  <ion-item class="item-margin-start labels" lines="none">
                     <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
                     <ion-label>Μπουκάλια</ion-label>
                   </ion-item>
@@ -153,11 +139,18 @@
     </div>
 
     <div *ngIf="!isLoading">
-      <ion-item-group *ngIf="!isLoading && storeType !== storeTypeIdEnum.liveStages && storeType !== storeTypeIdEnum.bars && storeType !== storeTypeIdEnum.clubsWithPlan && storeType !== storeTypeIdEnum.barsWithPlan" class="group-counters">
+      <ion-item-group 
+      *ngIf="
+        storeType === storeTypeIdEnum.rakadika ||
+        (storeType === storeTypeIdEnum.liveStages && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.clubs && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.barClubs && !store.floorPlanEnabled && store.peopleEnabled)"
+        class="group-counters"
+      >
         <ion-grid class="grid-counters" >
           <ion-row>
             <ion-col size="7">
-              <ion-item class="item-padding-start labels" lines="none">
+              <ion-item class="item-margin-start labels" lines="none">
                 <ion-icon slot="start" name="people-circle"></ion-icon>
                 <ion-label>Άτομα</ion-label>
               </ion-item>
@@ -184,7 +177,7 @@
           </ion-row>
           <ion-row *ngIf="storeType !== storeTypeIdEnum.rakadika">
             <ion-col size="7">
-              <ion-item class="item-padding-start labels" lines="none">
+              <ion-item class="item-margin-start labels" lines="none">
                 <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
                 <ion-label>Μπουκάλια</ion-label>
               </ion-item>
@@ -199,19 +192,29 @@
       </ion-item-group>
   
       <div *ngIf="
-        (storeType !== storeTypeIdEnum.liveStages && storeType !== storeTypeIdEnum.clubsWithPlan && storeType !== storeTypeIdEnum.barsWithPlan) ||
+
+        storeType === storeTypeIdEnum.rakadika ||
+
         (storeType === storeTypeIdEnum.liveStages && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
-        (storeType === storeTypeIdEnum.clubsWithPlan && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
-        (storeType === storeTypeIdEnum.barsWithPlan && selectedSegment === floorPlanChoicesEnum.PEOPLE)">
-        <ion-item lines="full" class="item-padding">  
+        (storeType === storeTypeIdEnum.clubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
+        (storeType === storeTypeIdEnum.barClubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
+        (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+        (storeType === storeTypeIdEnum.liveStages && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.clubs && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.barClubs && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)">
+        <ion-item lines="full" class="item-margin">  
           <div class="chooce">
             <ion-label slot="start" >Επιλέξτε ημέραs</ion-label>
             
             <ion-label class="consum-text ion-text-right" slot="end" 
-              *ngIf="storeSchedule && (storeType === storeTypeIdEnum.clubs ||
+              *ngIf="storeSchedule && (
               (storeType === storeTypeIdEnum.liveStages && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
-              (storeType === storeTypeIdEnum.clubsWithPlan && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
-              (storeType === storeTypeIdEnum.barsWithPlan && selectedSegment === floorPlanChoicesEnum.PEOPLE))"> 
+              (storeType === storeTypeIdEnum.clubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
+              (storeType === storeTypeIdEnum.barClubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+              (storeType === storeTypeIdEnum.liveStages && !store.floorPlanEnabled && store.peopleEnabled) ||
+              (storeType === storeTypeIdEnum.clubs && !store.floorPlanEnabled && store.peopleEnabled) ||
+              (storeType === storeTypeIdEnum.barClubs && !store.floorPlanEnabled && store.peopleEnabled))"> 
               1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule?.person}} άτομα 
             </ion-label>
 
@@ -237,11 +240,16 @@
       </div>
 
       <app-deals-party-live
-        *ngIf="storeType === storeTypeIdEnum.rakadika || 
-        storeType === storeTypeIdEnum.bars || 
-        storeType === storeTypeIdEnum.clubs || 
+        *ngIf="
+        storeType === storeTypeIdEnum.rakadika || 
         (storeType === storeTypeIdEnum.liveStages && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
-        (storeType === storeTypeIdEnum.clubsWithPlan && selectedSegment === floorPlanChoicesEnum.PEOPLE)"
+        (storeType === storeTypeIdEnum.clubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
+        (storeType === storeTypeIdEnum.barClubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
+        (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+        (storeType === storeTypeIdEnum.liveStages && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.clubs && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.barClubs && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)"
         [storeType]="storeType"
         [reservationDay]="reservationDay"
         [fromTab]="fromTab"
@@ -257,13 +265,17 @@
 
       </app-deals-party-live>
 
-      <ion-item lines="full" *ngIf="storeType === storeTypeIdEnum.bars" id="barSeats">
+      <ion-item lines="full" *ngIf="
+      (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+      (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)" id="barSeats">
         <ion-label>
          Επιλέξτε Θέσεις
         </ion-label>
       </ion-item>
       
-      <ion-list *ngIf="storeType === storeTypeIdEnum.bars" >
+      <ion-list *ngIf="
+      (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+      (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)" >
         <ion-item class="accordion-seats" lines="none">
           <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
             <ion-accordion class="accordion-item" [disabled]="!reservationDay?.inMonth || !barSeatsReservedSeats" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of store.barSeats?.barSeatsInfo">
@@ -371,7 +383,7 @@
         </ion-slides>
       </ion-item-group>
   
-      <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="select-time item-padding" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
+      <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="select-time item-margin" [ngClass]="!reservationDay || !reservationDay.inMonth ? 'btnDisable' : ''" (click)="showPicker()">
         <ion-label slot="start" *ngIf="!rakadikaTime">
           Διάλεξε ώρα
         </ion-label> 
@@ -386,17 +398,21 @@
         </ion-text>
       </ion-item>
   
-      <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika && rakadikaTime && rakadikaTime.discount !== '0'" class="item-padding">
+      <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika && rakadikaTime && rakadikaTime.discount !== '0'" class="item-margin">
         <ion-note >
           Την συγκεκριμένη ώρα κερδίζεις έκπτωση {{rakadikaTime.discount}}% στον τελικό λογαριασμό
         </ion-note>
       </ion-item>
   
-      <ion-item *ngIf="storeType === storeTypeIdEnum.liveStages && selectedSegment === floorPlanChoicesEnum.PEOPLE" lines="full">
-        <ion-label>Φοιτητικό Πάσο</ion-label>
+      <ion-item 
+        class="item-margin"
+        *ngIf="(storeType === storeTypeIdEnum.liveStages &&selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+        (storeType === storeTypeIdEnum.liveStages && !store.floorPlanEnabled && store.peopleEnabled)"
+        lines="full">
+        <ion-label slot="start">Φοιτητικό Πάσο</ion-label>
         <ion-checkbox slot="end" [(ngModel)]="studentPass" ></ion-checkbox>
         <div slot="end">
-          <ion-button color="dark" shape="round" fill="clear" (click)="studentPassInfo()">
+          <ion-button color="dark" shape="round" size="small" fill="clear" (click)="studentPassInfo()">
             <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon> 
           </ion-button>
         </div>
@@ -410,9 +426,9 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.clubs" expand="full" (click)="continueStep3()"
+  <ion-button *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.barClubs" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
-    Συνέχεια C
+    Συνέχεια C BC
   </ion-button>
   <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
@@ -425,14 +441,6 @@
   <ion-button *ngIf="storeType === storeTypeIdEnum.bars" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
     Συνέχεια B
-  </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.clubsWithPlan" expand="full" (click)="continueStep3()"
-  [disabled]="continueDisabled()" > 
-    Συνέχεια CWF
-  </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.barsWithPlan" expand="full" (click)="continueStep3()"
-  [disabled]="continueDisabled()" > 
-    Συνέχεια BWF
   </ion-button>
 </ion-footer>
 

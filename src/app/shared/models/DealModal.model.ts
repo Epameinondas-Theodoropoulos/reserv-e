@@ -16,4 +16,6 @@ export interface DealModal {
         barSeatsInfo: BarSeatsInfo[];
         barMaxSeats: number;
     }
+    floorPlanEnabled: boolean;
+    peopleEnabled: boolean;
 }

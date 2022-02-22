@@ -163,27 +163,6 @@
                   <ion-item >
                     <ion-label>{{barSeatsInfoDetails.seatName}}</ion-label>
                   </ion-item>
-                  <!-- <ion-grid>
-                    <ion-row>
-                      <ion-col>
-                        <ion-item >
-                          <ion-label>{{barSeatsInfoDetails.seatName}}</ion-label>
-                        </ion-item>
-                      </ion-col>
-                    </ion-row>
-                    <ion-row>
-                      <ion-col>
-                        <ion-item >
-                          <ion-label *ngIf="barSeatsInfoDetails.minPeople !== barSeatsInfoDetails.maxPeople">
-                            {{barSeatsInfoDetails.minPeople}}-{{barSeatsInfoDetails.maxPeople}} άτομα
-                          </ion-label>
-                          <ion-label *ngIf="barSeatsInfoDetails.minPeople === barSeatsInfoDetails.maxPeople">
-                            {{barSeatsInfoDetails.maxPeople}} άτομα
-                          </ion-label>
-                        </ion-item>
-                      </ion-col>
-                    </ion-row>
-                  </ion-grid> -->
                 </ion-col>
                 <ion-col size="2">
                   <ion-spinner color="tertiary" name="circles" *ngIf="barSeatsLoading"></ion-spinner>
@@ -265,9 +244,13 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.clubsWithPlan || storeType === storeTypeIdEnum.barsWithPlan) && !isLoading" expand="full" (click)="continueStep3()" [disabled]="!availability || !attendanceTime || !selectedDeal" 
+  <ion-button 
+  *ngIf="(storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.barClubs) && !isLoading" 
+  expand="full" 
+  (click)="continueStep3()" 
+  [disabled]="!availability || !attendanceTime || !selectedDeal" 
    > 
-    Συνέχεια CLBB
+    Συνέχεια CLBC
   </ion-button>
 
   <ion-button *ngIf="storeType === storeTypeIdEnum.rakadika && !isLoading" expand="full" (click)="continueStep3()" [disabled]="!rakadikaTime || !selectedDeal" 

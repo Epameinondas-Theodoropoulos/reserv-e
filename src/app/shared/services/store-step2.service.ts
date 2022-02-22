@@ -67,7 +67,6 @@ export class StoreStep2Service {
                 };
                 // otan einai apo reservation ara sto edit, tha prepei i imera pou exei kanei tin kratisi na epistrefei diathesimo sthn arxi sigoura mias kai tha kanei 
                 // epexergasia thn kratisi pou exei idi kanei
-                // provlima stin allagi xronologiaw. Diladi sto 2021 epaize swsta enw tvra sto 2022 den paizei swsta
                 return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
             }),
             map((availabilityDays: any) => {
@@ -174,7 +173,7 @@ export class StoreStep2Service {
                 {
                     let d = new Date().getDate();
 
-                    for(let i = 1; i<28; i++) {
+                    for(let i = 21; i<28; i++) {
                         let av: Availability = {
                             availability: false,
                             date: new Date(),

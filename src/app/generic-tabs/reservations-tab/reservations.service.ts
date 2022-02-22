@@ -250,7 +250,8 @@ export class ReservationsService {
                         dealDescription: reservationInfo.dealDescription,
                         pointswon: reservationInfo.pointswon,
                         reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
-                        reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo
+                        reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo,
+                        storeOpen: reservationInfo.storeOpen
                     };
                 } else {
                     throw new Error(ErrorCodesEnum.NOT_FOUND);

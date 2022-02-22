@@ -29,59 +29,11 @@ ion-content {
     }
 }
 
-.grid-seats {
-    .seat-item-1 {
-        --padding-start: 0;
-    }
-
-    .seat-item-2 {
-        --padding-end: 0;
-        --inner-padding-end: 0;
-    }
-    
-    .seat-item-3 {
-        --padding-end: 0;
-        --inner-padding-end: 0;
-        ion-icon {
-            @media only screen and (min-width: 360px) and(min-height: 640px)  {
-                font-size: 1em;
-            }
-            
-            @media only screen and (min-width: 360px) and (min-height: 700px)  {
-                font-size: 1em;
-            }
-            
-            @media only screen and (min-width: 375px) and (min-height: 667px)  {
-                font-size: 1.5em;
-            }
-            
-            @media only screen and (min-width: 384px) and (min-height: 640px)  {
-                font-size: 1em;
-            }
-            
-            @media only screen and (min-width: 411px)  {
-                font-size: 1em;
-            }
-            
-            @media only screen and (min-width: 414px)  {
-                font-size: 1em;
-            }
-        }
-    }
-
-    .text {
-        font-size: 0.5em;
-    }
-
-    .people-range {
-        margin-left: 0;
-    }
-}
-
 ion-list {
-    .item-padding {
+    .item-margin {
         margin-top: 10px;
     }
+    
     .group-counters {
         margin-top: 10px;
     }
@@ -155,17 +107,7 @@ ion-list {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    // ion-label {
-    //     flex: 1;
-    // }
-    // ion-text {
-    //     font-size: 0.6em;
-    //     margin-inline-start: 0px;
-    //     flex: 1;
-    // }
 }
-
-
 
 
 .header {
@@ -248,41 +190,6 @@ ion-list {
     position: absolute;
 }
 
-// .depali {
-//     display: flex;
-//     justify-content: space-evenly;
-
-//     .depali-item {
-//         --min-height: 30px;
-//     }
-
-//     .depali-inner {
-//         display: flex;
-//         justify-content: start;
-//     }
-//     .deal-depali {
-//         background-color: rgb(45, 211, 111);
-//         border-color: #d1e8ff;
-//         width: 10px;
-//         height: 10px;
-//         border-radius: 50%;
-//         align-self: center;
-//         margin: 2px;
-//         margin-left: 10px;
-//     }
-
-//     .party-depali {
-//         background-color: rgb(82, 96, 255);
-//         border-color: #d1e8ff;
-//         width: 10px;
-//         height: 10px;
-//         border-radius: 50%;
-//         align-self: center;
-//         margin: 2px;
-//         margin-left: 10px;
-//     }
-// }
-
 ion-slides {
     ion-slide {
         width: 30% !important;
@@ -319,21 +226,6 @@ ion-accordion-group {
 
 #dataContainer {
     margin-top: 10px;
-}
-
-.svg-close {
-    opacity: 0.4;
-}
-
-.floor-plan {
-    position: relative;
-    .floor-plan-spinner {
-        position: absolute;
-        left: 0;
-        right: 0;
-        z-index: 9999;
-        top: 50%;
-    }
 }
 
 .note-arrival-time {

@@ -97,7 +97,7 @@ export class FiltersModalPage implements OnInit, OnDestroy {
             this.musics.filter(music => !(this.musicFilters.some(m => m.id === music.id))).forEach(m => m.isChecked = false);
     
             this.deals.isChecked = this.optionsFilters.includes('Deals') ? true : false;
-            if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bars) {
+            if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.barClubs) {
               this.party.isChecked = this.optionsFilters.includes('Parties')  ? true : false;
             } else {
               this.live.isChecked = this.optionsFilters.includes('Lives')  ? true : false;

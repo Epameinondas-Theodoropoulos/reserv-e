@@ -44,7 +44,6 @@ export class DealsPartyLiveComponent implements OnInit {
 
   enableEvents(id: string): boolean {
     if(id === "deal") {
-      debugger;
       return !(!!this.reservationDay?.events?.find(e => e.id === 'deal')) || !this.reservationDay?.inMonth;
     } else if(id === 'party') {
       return !(!!this.reservationDay?.events?.find(e => e.id === 'party')) || !this.reservationDay?.inMonth;
@@ -84,7 +83,9 @@ export class DealsPartyLiveComponent implements OnInit {
                 address: this.store.address,
                 date: new Date(this.selectedEvent.start),
                 storeType: this.store.storeType,
-                participationPoints: this.store.participationPoints
+                participationPoints: this.store.participationPoints,
+                floorPlanEnabled: this.store.floorPlanEnabled,
+                peopleEnabled: this.store.peopleEnabled
               };
 
               if(this.storeType === StoreTypeIdEnum.bars) {

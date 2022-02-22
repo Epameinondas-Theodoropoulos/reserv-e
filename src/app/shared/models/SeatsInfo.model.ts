@@ -22,6 +22,7 @@ export interface SelectedSeatsInfo {
     minPeople: number;
     maxPeople: number;
     minPrice: number;
+    seatName?: BarSeatsNameEnum;
 }
 
 export interface BarSeatsInfo {

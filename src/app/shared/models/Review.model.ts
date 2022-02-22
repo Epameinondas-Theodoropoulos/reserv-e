@@ -1,4 +1,5 @@
-import { DetailTypeEnum } from "./enums.model";
+import { Address } from "./address.model";
+import { DetailTypeEnum, StoreTypeIdEnum } from "./enums.model";
 import { Reservation } from "./Reservation.model";
 import { Reservations } from "./Reservations.model";
 
@@ -33,6 +34,20 @@ export interface ReviewResp {
 
 export interface ReviewReservationResp {
     review: ReviewResp;
+    reservation: ReviewReservation;
+}
+
+export interface ReviewReservationDetailResp {
+    review: ReviewResp;
     reservation: Reservations;
 }
 
+export interface ReviewReservation {
+    id: number;
+    storeType: StoreTypeIdEnum;
+    storeName: string;
+    address: Address;
+    companyId: number;
+    companyAttachmentId: number;
+    companyBannerId: number;
+}

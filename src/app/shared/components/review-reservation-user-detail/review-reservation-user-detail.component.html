@@ -1,0 +1,332 @@
+<ion-item class="name" >
+  <ion-label class="ion-text-wrap">
+    {{reservation.storeName}} - {{ reservation.address.city }}
+  </ion-label>
+  <ion-thumbnail slot="end">
+    <img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)">
+    <img  *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg">
+  </ion-thumbnail>
+</ion-item>
+
+<ion-item lines="full" >
+  <ion-label slot="start">Διεύθυνση</ion-label>
+</ion-item>
+
+<ion-item class="map" button detail (click)="navigateToStore()">
+  <ion-icon class="map-icon" slot="start" name="map-outline"></ion-icon>
+  <div class="map-text">
+    <ion-label>{{reservation.address.address}},</ion-label>
+    <ion-label>{{reservation.address.city}}  </ion-label>
+    <ion-label>{{reservation.address.postalCode}}</ion-label>
+  </div>
+</ion-item>
+
+<ion-item lines="full">
+  <ion-label slot="start">
+   Η Κράτηση σου
+   </ion-label>
+</ion-item>
+
+<ion-item-group class="group group-margin">
+  <ion-item class="group-item1">
+    <ion-label>
+      Ημερομηνία
+    </ion-label>
+    <ion-label  *ngIf="
+      reservation.storeType === storeTypeIdEnum.rakadika ||
+      ((reservation.storeType === storeTypeIdEnum.liveStages ||
+        reservation.storeType === storeTypeIdEnum.clubs ||
+        reservation.storeType === storeTypeIdEnum.barClubs ||
+        reservation.storeType === storeTypeIdEnum.bars) &&
+      reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
+      Άτομα
+    </ion-label>
+    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.dealId" >
+      Τιμή
+    </ion-label>
+    <ion-label *ngIf="
+    ((reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs) &&
+    reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
+      Μπουκάλια
+    </ion-label>
+    <ion-label >
+      Ώρα
+    </ion-label>
+  </ion-item> 
+
+  <ion-item class="group-item2">
+    <ion-label>
+        {{ reservation.wishDate | date:'d/M/yy':'el' }}
+    </ion-label>
+    <ion-label *ngIf="(reservation.storeType === storeTypeIdEnum.rakadika && (reservation.dealId || reservation.price === 0)) ||
+    ((reservation.storeType === storeTypeIdEnum.liveStages ||
+    reservation.storeType === storeTypeIdEnum.clubs ||
+    reservation.storeType === storeTypeIdEnum.barClubs ||
+    reservation.storeType === storeTypeIdEnum.bars) &&
+    reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
+      {{ reservation.people }}
+     </ion-label>
+
+    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.price > 0 && !reservation.dealId">
+      {{ reservation.people }} x {{reservation.price}}€
+    </ion-label>
+    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.price > 0 && reservation.dealId">
+      {{reservation.price}}€
+    </ion-label>
+
+    <ion-label *ngIf="((reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs) &&
+    reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
+        {{ reservation.bottles }} x {{reservation.price}}€
+    </ion-label>
+
+    <ion-label >
+      {{reservation.wishDate | date:'shortTime':'el'}}
+   </ion-label>
+  </ion-item>
+
+  <ion-item *ngIf="reservation.dealId" class="deal">
+    <ion-chip slot="start" color="success" >
+      <ion-label>Deal</ion-label>
+    </ion-chip>
+    <ion-label slot="end" class="ion-text-wrap deal-label"> {{reservation.dealDescription}} </ion-label>
+  </ion-item>
+
+  <ion-item *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.discount !== '0'" class="discount">
+    <ion-chip slot="start" color="success" >
+      <ion-label>Έκπτωση</ion-label>
+    </ion-chip>
+    <ion-label slot="end" class="ion-text-wrap dis-label">
+      <span> {{reservation.discount}}% </span> στον τελικό λογαριασμό
+    </ion-label>
+  </ion-item>
+
+</ion-item-group>
+
+<ion-item lines="full" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 || reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0">
+  <ion-label>
+   Επιλεγμένες Θέσεις
+  </ion-label>
+</ion-item>
+
+<ion-grid class="grid-seats" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 &&
+  (reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs)">
+  <ion-row *ngFor="let slcSeat of reservation.reservationSeatsInfo?.selectedSeatsInfo">
+    <ion-col size="6">
+      <ion-item lines="none" class="seat-item-1">
+        <ion-icon slot="start" name="walk-sharp"></ion-icon>
+        <ion-label class="text">
+          {{slcSeat.minPeople}}-{{slcSeat.maxPeople}} άτομα
+        </ion-label>
+      </ion-item>
+    </ion-col>
+    <ion-col size="6" >
+      <ion-item lines="none" class="seat-item-2">
+        <ion-label class="text ion-text-end">
+          ελάχιστη κατανάλωση {{slcSeat.minPrice}}€
+        </ion-label>
+      </ion-item>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+<ion-grid class="grid-seats" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 && reservation.storeType === storeTypeIdEnum.bars">
+  <ion-row class="row-margin" *ngFor="let slcSeat of reservation.reservationSeatsInfo?.selectedSeatsInfo">
+    <ion-grid class="grid-inside">
+      <ion-row class="grid-inside-row"> 
+        <ion-col size="4">
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="seat">{{slcSeat.seatName}}</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="seat" *ngIf="slcSeat.minPeople !== slcSeat.maxPeople">
+                    {{slcSeat.minPeople}}-{{slcSeat.maxPeople}} άτομα
+                  </ion-label>
+                  <ion-label class="seat" *ngIf="slcSeat.minPeople === slcSeat.maxPeople">
+                    {{slcSeat.maxPeople}} άτομα
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-col>
+        <ion-col size="8">
+          <ion-grid *ngIf="slcSeat.minPrice !== 0">
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="ion-text-end seat"> {{slcSeat.minPrice}}€</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="ion-text-end seat">Ελάχιστη τιμή</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <ion-grid *ngIf="slcSeat.minPrice === 0">
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="ion-text-end seat">-</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="ion-text-end seat">Χωρίς ελάχιστη τιμή</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-row>
+</ion-grid>
+
+<ion-grid class="grid-seats" *ngIf="reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0 && reservation.storeType === storeTypeIdEnum.bars">
+  <ion-row *ngFor="let slcBarSeatInfo of reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo">
+    <ion-col size="12">
+      <ion-item lines="full" class="seat-label">
+        <ion-label  slot="start">
+          {{slcBarSeatInfo.name}}
+        </ion-label>
+      </ion-item>
+    </ion-col>
+    <ion-grid class="grid-inside">
+      <ion-row class="grid-inside-row" *ngFor="let slcBarSeat of slcBarSeatInfo.barSeatsInfoDetails"> 
+        <ion-col size="4">
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="seat">{{slcBarSeat.seatName}}</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="seat" *ngIf="slcBarSeat.minPeople !== slcBarSeat.maxPeople">
+                    {{slcBarSeat.minPeople}}-{{slcBarSeat.maxPeople}} άτομα
+                  </ion-label>
+                  <ion-label class="seat" *ngIf="slcBarSeat.minPeople === slcBarSeat.maxPeople">
+                    {{slcBarSeat.maxPeople}} άτομα
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-col>
+        <ion-col size="8">
+          <ion-grid *ngIf="slcBarSeat.minPrice !== 0">
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="ion-text-end seat"> {{slcBarSeat.minPrice}}€</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="ion-text-end seat">Ελάχιστη τιμή</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <ion-grid *ngIf="slcBarSeat.minPrice === 0">
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="ion-text-end seat">-</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col>
+                <ion-item >
+                  <ion-label class="ion-text-end seat">Χωρίς ελάχιστη τιμή</ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-row>
+</ion-grid>
+
+<ion-item lines="full" >
+  <ion-label>
+   Στοιχεία
+  </ion-label>
+</ion-item>
+
+<ion-item class="native">
+  <ion-grid class="underlines">
+    <ion-row>
+      <ion-col size="5" class="ion-text-start">
+        Όνομα Κράτησης
+      </ion-col>
+      <ion-col size="7" class="ion-text-end">
+        {{reservation.fullname}}
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="5" class="ion-text-start">
+        Τηλέφωνο
+      </ion-col>
+      <ion-col size="7" class="ion-text-end">
+        {{reservation.phone}}
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="5" class="ion-text-start">
+        Κωδικός Κουπονιού
+      </ion-col>
+      <ion-col size="7" *ngIf="reservation.couponcode" class="ion-text-end">
+        {{reservation.couponcode}}
+      </ion-col>
+      <ion-col size="7" *ngIf="!reservation.couponcode" class="ion-text-end">
+        -
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="5" class="ion-text-start">
+        Εξαργύρωση Πόντων
+      </ion-col>
+      <ion-col size="7" *ngIf="reservation.pointsburned>0" class="ion-text-end">
+        {{reservation.pointsburned}}
+      </ion-col>
+      <ion-col size="7" *ngIf="reservation.pointsburned <= 0" class="ion-text-end">
+        -
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="5" class="ion-text-start">
+        Το σχόλιο σας
+      </ion-col>
+      <ion-col size="7" *ngIf="!reservation.comment" class="ion-text-end">
+        -
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="reservation.comment">
+      <ion-col size="12"  class="ion-text-start">
+        <ion-textarea [value]="reservation.comment" inputmode="text" wrap="soft" rows="4" maxlength="250">
+        </ion-textarea>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-item>

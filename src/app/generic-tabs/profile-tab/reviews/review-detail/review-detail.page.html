@@ -1,6 +1,5 @@
 <ion-header id="header" #header  mode="md" >
   <ion-toolbar #toolbar id="toolbar" class="toolbar-background" >
-    <ion-title>  </ion-title>
     <ion-buttons  slot="start" mode="md">
       <ion-button defaultHref="/home/tabs/profile-tab/reviews" (click)="back()" >
         <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
@@ -12,121 +11,11 @@
 
 <ion-content>
   <ion-list lines="none" *ngIf="!loading">
-    <ion-item class="name">
-      <ion-label class="reservation-text label">
-        Η Κράτηση σου
-      </ion-label>
-    </ion-item>
-    
-    <ion-item class="name" >
-      <ion-label class="ion-text-wrap">
-        {{reservation.storeName}} - {{ reservation.address.city }}
-      </ion-label>
-      <ion-thumbnail slot="end">
-        <img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)">
-        <img  *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg">
-      </ion-thumbnail>
-    </ion-item>
 
-    <ion-item lines="full" >
-      <ion-label slot="start">Διεύθυνση</ion-label>
-    </ion-item>
-
-    <ion-item  class="map" button detail (click)="navigateToStore()">
-      <ion-icon class="map-icon" slot="start" name="map-outline"></ion-icon>
-      <div class="map-text">
-        <ion-label class="map-label1" >{{reservation.address.address}},</ion-label>
-        <ion-label class="map-label2">{{reservation.address.city}}  </ion-label>
-        <ion-label class="map-label3">{{reservation.address.postalCode}}</ion-label>
-      </div>
-    </ion-item>
-
-    <ion-item-group class="group group-margin">
-      <ion-item class="group-item1">
-        <ion-label>
-          Ημερομηνία
-        </ion-label>
-        <ion-label>
-          Άτομα
-        </ion-label>
-        <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika">
-          Μπουκάλια
-        </ion-label>
-        <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika">
-          Ώρα
-        </ion-label>
-      </ion-item>
-
-      <ion-item class="group-item2">
-        <ion-label>
-            {{ reservation.wishDate | date:'d/M/yy':'el' }}
-        </ion-label>
-        <ion-label>
-          {{ reservation.people }}
-         </ion-label>
-        <ion-label *ngIf="reservation.storeType !== storeTypeIdEnum.rakadika">
-            {{ reservation.bottles }}
-        </ion-label>
-        <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika">
-          {{reservation.wishDate | date:'HH:mm':'el'}}
-       </ion-label>
-      </ion-item>
-
-      <ion-item *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.discount !== '0'" class="discount">
-        <ion-label>
-          Έκπτωση <span> {{reservation.discount}}% </span> στον τελικό λογαριασμό
-        </ion-label>
-      </ion-item>
-      
-      <ion-item *ngIf="reservation.dealId" class="deal">
-        <ion-chip color="success" >
-          <ion-label>Έκανες κράτηση με Deal</ion-label>
-        </ion-chip>
-      </ion-item>
-    </ion-item-group>
-
-    <ion-item class="native">
-      <ion-grid class="underlines">
-        <ion-row>
-          <ion-col size="5" class="ion-text-start">
-            Όνομα Κράτησης
-          </ion-col>
-          <ion-col size="7" class="ion-text-end">
-            {{reservation.fullname}}
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="5" class="ion-text-start">
-            Τηλέφωνο
-          </ion-col>
-          <ion-col size="7" class="ion-text-end">
-            {{reservation.phone}}
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="5" class="ion-text-start">
-            Κωδικός Κουπονιού
-          </ion-col>
-          <ion-col size="7" *ngIf="reservation.couponcode" class="ion-text-end">
-            {{reservation.couponcode}}
-          </ion-col>
-          <ion-col size="7" *ngIf="!reservation.couponcode" class="ion-text-end">
-            -
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="5" class="ion-text-start">
-            Εξαργύρωση Πόντων
-          </ion-col>
-          <ion-col size="7" *ngIf="reservation.pointsburned>0" class="ion-text-end">
-            {{reservation.pointsburned}}
-          </ion-col>
-          <ion-col size="7" *ngIf="reservation.pointsburned <= 0" class="ion-text-end">
-            -
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </ion-item>
+    <app-review-reservation-user-detail
+      [reservation]="reservation"
+    >
+    </app-review-reservation-user-detail>
 
     <ion-item class="native" >
       <app-user-review [review]="review"></app-user-review>

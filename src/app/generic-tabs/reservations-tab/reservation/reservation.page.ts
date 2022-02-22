@@ -22,11 +22,11 @@ import { Days } from 'src/app/shared/models/Days.model';
 })
 export class ReservationPage implements OnInit, OnDestroy {
 
+  @ViewChild("toolbar") toolbar;
   isLoading: boolean;
   reservation: Reservations;
   timeDiff: number;
   wishDate: Date;
-  @ViewChild("toolbar") toolbar;
   review: ReviewResp;
   existing: boolean;
   reservationId: number;
@@ -49,7 +49,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     private launchNavigator: LaunchNavigator,
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.isLoading = true;
     this.existing = false;
     this.days = this.storesService.days;
@@ -90,11 +90,9 @@ export class ReservationPage implements OnInit, OnDestroy {
         this.loadingCtrl.dismiss();
       })
     );
-
   }
 
-  ionViewWillEnter() {
-
+  ionViewWillEnter(): void {
     this.isLoading = true;
     this.existing = false;
 
@@ -116,17 +114,15 @@ export class ReservationPage implements OnInit, OnDestroy {
       }));
     });
     this.menuCtrl.enable(false, 'm1');
-
   }
 
-  getIcon(attachmentId: number) {
+  getIcon(attachmentId: number): string {
     if(attachmentId) {
       return this.storesService.getIcon(attachmentId);
     }
-   
   }
 
-  editReservation() {
+  editReservation(): void {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       queryParams: {
@@ -173,13 +169,13 @@ export class ReservationPage implements OnInit, OnDestroy {
     }
   }
 
-  cancelReservation() {
+  cancelReservation(): void {
     this.reservationsService.cancelReservation(this.reservation.id).subscribe(resp => {
 
     });
   }
 
-  goRatings() {
+  goRatings(): void {
     // mono otan exoyn perasei 6 ores apo thn wra kratisis
     if(this.timeDiff > 6) {
       this.storage.set('reviewed-store-details',
@@ -200,7 +196,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     }
   }
 
-  back() {
+  back(): void {
     const animations: NavigationOptions = { 
       animation: leavingAnimation
     }
@@ -213,7 +209,7 @@ export class ReservationPage implements OnInit, OnDestroy {
    * to kinito o xristis tha prepei na valei allo kinhto gia na kanei kratisi kai allo email ( too much time gia na to kanei )
    * 
    */
-  disableCancel() {
+  disableCancel(): boolean {
     if(this.reservation) {
       const currentDate = new Date(Date.now());
 
@@ -225,10 +221,9 @@ export class ReservationPage implements OnInit, OnDestroy {
       const check = diff < 3 ? true : false;
       return check;
     }
-
   }
 
-  disableEdit() {
+  disableEdit(): boolean {
     if(this.reservation) {
       const currentDate = new Date(Date.now());
       const endDate = new Date(this.wishDate);
@@ -240,7 +235,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     // return false; // gia twra gia emas gia na kanoume epexergasia sinexia
   }
 
-  navigateToStore() {
+  navigateToStore(): void {
     this.geolocation.getCurrentPosition().then((resp) => {
   
       // this is the position of the user
@@ -266,7 +261,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.subs.forEach(sub => sub.unsubscribe());
   }
 

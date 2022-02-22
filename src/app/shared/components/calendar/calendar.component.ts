@@ -1,5 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Injectable, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, ElementRef, EventEmitter, Injectable, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import {
   CalendarEvent,
   CalendarMonthViewBeforeRenderEvent,
@@ -10,7 +9,6 @@ import {
   addWeeks,
 } from 'date-fns';
 import { GetMonthViewArgs, MonthView, MonthViewDay } from 'calendar-utils';
-import { CountersEnum, FloorPlanChoicesEnum, StoreTypeIdEnum } from '../../models/enums.model';
 import { Subject } from 'rxjs';
 import { first } from 'rxjs/operators';
 @Injectable()
@@ -62,20 +60,14 @@ export class CalendarComponent implements OnInit {
   @ViewChild('dataContainer') dataContainer: ElementRef;
 
   constructor(
-    private cdr: ChangeDetectorRef,
-    private rendered: Renderer2
   ) { }
 
   ngOnInit() {}
 
   beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
     if(this.emitOnlyOne) {
-      console.log('----------emitOnlyOne--------------')
       this.renderEvent$.next(renderEvent);
-      
-      
     }
-    
   }
 
   selectedDay(selectedDay: any): void {

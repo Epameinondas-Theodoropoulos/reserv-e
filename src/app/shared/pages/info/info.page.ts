@@ -175,11 +175,8 @@ export class InfoPage implements OnInit, OnDestroy {
       case StoreTypeIdEnum.rakadika: 
          store = 'Ρακάδικο'
          break;
-      case (StoreTypeIdEnum.bars || StoreTypeIdEnum.barsWithPlan): 
+      case (StoreTypeIdEnum.bars || StoreTypeIdEnum.barClubs): 
         store = 'Bar-Beach Bars'
-        break;
-      case StoreTypeIdEnum.clubsWithPlan:
-        store = 'Club'
         break;
     }
 

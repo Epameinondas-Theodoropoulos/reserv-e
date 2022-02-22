@@ -271,10 +271,8 @@ export class StoreStep3PagePresenter {
     
           if
           (
-            this.preReservationDetails.storeType === StoreTypeIdEnum.clubs ||
-            ((this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages ||
-              this.preReservationDetails.storeType === StoreTypeIdEnum.clubsWithPlan) &&
-              this.preReservationDetails.liveStagesInfo.selectedSeats.length <= 0)
+            (this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages || this.preReservationDetails.storeType === StoreTypeIdEnum.barClubs) &&
+              this.preReservationDetails.liveStagesInfo?.selectedSeats.length <= 0
           ) {
             this.reservationForm.patchValue({bottles: this.preReservationDetails.bottles}); 
             const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
@@ -283,7 +281,7 @@ export class StoreStep3PagePresenter {
 
           this.countdown = countdown;
 
-          if(this.preReservationDetails.liveStagesInfo && this.preReservationDetails.liveStagesInfo.selectedSeats.length > 0) {
+          if(this.preReservationDetails.liveStagesInfo?.selectedSeats.length > 0) {
             this.selectedSeats = this.preReservationDetails.liveStagesInfo.selectedSeats;
             this.seats = this.preReservationDetails.liveStagesInfo.selectedSeats.map(s => {
               return  {
@@ -533,14 +531,11 @@ export class StoreStep3PagePresenter {
       }
       this.storeStep3Service.reserveTempSeats(tempSeats);
     } else if(this.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
-      // countdown.begin();      
-      
       const tempSeats: TempSeats = {
         barSeats: this.barSeats,
         tempReserved: true
       }
       this.storeStep3Service.reserveTempSeats(tempSeats);
     }
-    
   }
 }

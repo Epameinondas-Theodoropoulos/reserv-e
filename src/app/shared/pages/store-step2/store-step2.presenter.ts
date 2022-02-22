@@ -51,7 +51,6 @@ import { DetailsModalPage } from "../details/details-modal.page";
 import { LOGO_IMAGE } from "../../services/mock-data.service";
 import { BarReservedSeats, BarReservedSeatsInfo } from "../../models/BarSeatsInfo.model";
 import { ReservationInfo } from "../../models/ReservationInfo.model";
-import { EventModalPage } from "../event-modal/event-modal.page";
 import { Days } from "../../models/Days.model";
 
 const colors: any = {
@@ -192,12 +191,12 @@ export class StoreStep2Presenter {
 
   selectedSegment: FloorPlanChoicesEnum = FloorPlanChoicesEnum.SEAT;
   selectedSeats: SelectedSeatsInfo[] = [];
-  selectedSeatsMaximumPeople: number = 0; 
+  // selectedSeatsMaximumPeople: number = 0; 
   planLoading: boolean = false;
   studentPass: boolean = false;
   subs: Subscription[] = [];
 
-  private _floorPlan = new Subject<string>();
+  _floorPlan = new Subject<string>();
 
   floorPlanChoicesEnum = FloorPlanChoicesEnum;
   price: number;
@@ -216,6 +215,7 @@ export class StoreStep2Presenter {
   reservedSeatsInfo: ReservedSeatsInfo[];
   isRakadikaTimeReservation: boolean = false;
   isRakadikaTimeReservationNumber: number = 2;
+  _fetchStorePlanInfoSubject = new Subject<boolean>();
 
   constructor(
     private navCtrl: NavController,
@@ -237,6 +237,7 @@ export class StoreStep2Presenter {
     this.isLoading = true;
     this.rakadikaTime = null;
     this.reservationDay = null;
+    // this.reservationDay$.next(null);
     this.days = this.storesService.days;
     let dat = new Date(Date.now());
     let itemDay = this.days.find((day) => day.id === dat.getDay());
@@ -304,7 +305,6 @@ export class StoreStep2Presenter {
                 }
             })
             .then(() => {
-              
               this.storesService
                 .fetchStepStoreDetails(Number(this.storeId))
                 .subscribe((store) => {
@@ -365,7 +365,7 @@ export class StoreStep2Presenter {
                     this.peopleNum = this.reservationInfo.currentReservedPeople;
                     this.bottlesNum = this.reservationInfo.currentReservedBottles;
   
-                    if(this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) {
+                    if(this.store.floorPlanEnabled) {
                       this.isLiveStagesEdit = true;
                       this.selectedSeats = this.reservationInfo.currentReservedSeatsInfo.selectedSeatsInfo;
 
@@ -378,7 +378,8 @@ export class StoreStep2Presenter {
                       }
                     }
 
-                    if(this.storeType === StoreTypeIdEnum.bars) {
+                    if((this.storeType === StoreTypeIdEnum.bars && this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) ||
+                      (this.storeType === StoreTypeIdEnum.bars && !this.store.floorPlanEnabled && this.store.peopleEnabled)) {
                       this.reservationInfo.currentReservedBarSeatsInfo.selectedBarSeatsInfo.forEach(b => {
                         b.barSeatsInfoDetails.forEach(s => {
                           this.barSelectedSeats.push({
@@ -397,7 +398,7 @@ export class StoreStep2Presenter {
                   }
 
                   // We don't care about the selected segment
-                  if(this.storeType !== StoreTypeIdEnum.liveStages && this.storeType !== StoreTypeIdEnum.clubsWithPlan && this.storeType !== StoreTypeIdEnum.barsWithPlan) {
+                  if(!this.store.floorPlanEnabled && this.store.peopleEnabled) {
                     this.selectedSegment = null;
                   }
 
@@ -432,11 +433,11 @@ export class StoreStep2Presenter {
                     }
                   );
 
+                  this._floorPlan.next(null)
                   // Take the default Floor Plan because the user has not selected any day yet.
-                  if(this.store.floorPlan.enabled) {
+                  if(this.store.floorPlanEnabled) {
                     this._floorPlan.next(this.store.floorPlan.plan);
                   }
-                  
                   
                   this.isLoading = false;
                   this.loadingCtrl.dismiss();
@@ -449,13 +450,6 @@ export class StoreStep2Presenter {
 
   initRender(floorPlanContainer: ElementRef, rendered: Renderer2) { 
     this.rendered = rendered;
-
-    // Take the default Floor Plan because the user has not selected any day yet.
-    this.subs.push(this._floorPlan.subscribe(floorPlan => {
-      this.floorPlanContainer = floorPlanContainer;
-      
-      floorPlanContainer.nativeElement.innerHTML = floorPlan;
-    }));
   }
 
   willEnter(content: IonContent) {
@@ -464,6 +458,7 @@ export class StoreStep2Presenter {
     this.isLoading = true;
     this.rakadikaTime = null;
     this.reservationDay = null;
+    // this.reservationDay$.next(null);
     this.previousReservationDay = null;
     this.availiableTimes = true;
     this.plus_minus_clicked = false;
@@ -477,6 +472,7 @@ export class StoreStep2Presenter {
     this.viewPeriod = null;
     this.content = content;
     this.barSelectedSeats = [];
+    this.studentPass = false;
 
     this.subs.push(this.storeStep2Service.getUserId().subscribe(userId => {
       this.userId = userId;
@@ -485,10 +481,6 @@ export class StoreStep2Presenter {
     let dat = new Date(Date.now());
     let itemDay = this.days.find((day) => day.id === dat.getDay());
     this.currentDay = itemDay.id;
-
-    this.subs.push(this.storeStep2Service.getImage().subscribe(userImage => {
-      this.userImage = userImage;
-    }));
   }
 
   async showPicker(): Promise<void> {
@@ -669,7 +661,7 @@ export class StoreStep2Presenter {
     renderEvent: CalendarMonthViewBeforeRenderEvent,
     cdr: ChangeDetectorRef
   ): void {
-    if (!this.viewPeriod && (this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.rakadika || this.storeType === StoreTypeIdEnum.barsWithPlan || this.storeType === StoreTypeIdEnum.bars)) {
+    if (!this.viewPeriod && ((!this.store.floorPlanEnabled && this.store.peopleEnabled) || this.storeType === StoreTypeIdEnum.rakadika || this.storeType === StoreTypeIdEnum.bars)) {
       this.viewPeriod = renderEvent.period;
       this.calendarEvents = [];
       this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
@@ -684,7 +676,7 @@ export class StoreStep2Presenter {
       cdr.detectChanges();
     }
 
-    if (!this.viewPeriod && (this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan)) {
+    if (!this.viewPeriod && (this.store.floorPlanEnabled)) {
       this.viewPeriod = renderEvent.period;
       this.calendarEvents = [];
       this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
@@ -719,9 +711,9 @@ export class StoreStep2Presenter {
           // Pragma pou den to theloume giati tha allazei tin hmera xana, enw idi pirame tin imera pou exei ginei i kratisi otan mpikame.
           // Opote afinoume na mpei thn 1 fora kai meta den to afinoume xana.
           // prepei omvws tin prwti fora na mpei kai na perasei oles tis imerominies 
-          if(this.fromTab === TabsEnum.RESERVATIONS && this.storeType !== StoreTypeIdEnum.liveStages && this.storeType !== StoreTypeIdEnum.clubsWithPlan && this.storeType !== StoreTypeIdEnum.barsWithPlan) {
+          if(this.fromTab === TabsEnum.RESERVATIONS && !this.store.floorPlanEnabled && this.store.peopleEnabled) {
             this.checkTheSelectedDayInReservation(day);
-          } else if (this.fromTab === TabsEnum.RESERVATIONS && (this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) && this.isLiveStagesEdit) {
+          } else if (this.fromTab === TabsEnum.RESERVATIONS && this.store.floorPlanEnabled) {
             this.checkTheSelectedDayInReservation(day);
           }
         } else {
@@ -769,7 +761,6 @@ export class StoreStep2Presenter {
     ) {
         this.previousReservationDay = day;
         this.reservationDay = day;
-
         this.reservationDay$.next(this.reservationDay);
 
         console.log('ReservationDay(Reservations Tab): ', this.reservationDay)
@@ -780,10 +771,11 @@ export class StoreStep2Presenter {
 
         day.cssClass = "selected-day-of-month";
 
-        if(!this.store.floorPlan.enabled || this.selectedSeats.length <= 0) {
+        if(!this.store.floorPlanEnabled || this.selectedSeats.length <= 0) {
           this.checkAvailability();
         } else {
-          this.fetchStorePlanInfo();
+          this._fetchStorePlanInfoSubject.next(true);
+          // this.fetchStorePlanInfo();
         }
     }
   }
@@ -1176,9 +1168,9 @@ export class StoreStep2Presenter {
       this.reservationDay.cssClass = "selected-day-of-month"
       this.reservationDay.inMonth = true;
       
-      if(this.store.floorPlan.enabled && this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
+      if(this.store.floorPlanEnabled && this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
         this.scrollToFloorPlan();
-      } else if (!this.store.floorPlan.enabled && this.storeType === StoreTypeIdEnum.bars) {
+      } else if (!this.store.floorPlanEnabled && this.storeType === StoreTypeIdEnum.bars) {
         this.scrollToBarSeats();
       } else {
         this.scrollToBottom();
@@ -1190,6 +1182,7 @@ export class StoreStep2Presenter {
       this.selectedEvent = null;
       this.attendanceTime = null;
       this.reservationDay = null;
+      this.reservationDay$.next(null);
       if (this.storeType === StoreTypeIdEnum.bars) {
         this.barSelectedSeats = [];
       }
@@ -1217,11 +1210,9 @@ export class StoreStep2Presenter {
         (storeSchedule) => storeSchedule.day === selected.day.day
       );
 
-      if (this.storeType === StoreTypeIdEnum.clubs) {
+      if (!this.store.floorPlanEnabled && (this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.barClubs || this.storeType === StoreTypeIdEnum.liveStages) && this.store.peopleEnabled ) {
           if (this.bottlesNum === 0) {
             this.bottlesNum = 1;
-          } else {
-            
           }
           
           if (this.peopleNum === 0) {
@@ -1234,7 +1225,8 @@ export class StoreStep2Presenter {
             }
             this.checkAvailability();
           }
-      } else if (this.storeType === StoreTypeIdEnum.rakadika) {
+      } else 
+      if (this.storeType === StoreTypeIdEnum.rakadika) {
           this.availiableTimes = true;
           this.rakadikaTime = null;
           if (this.peopleNum === 0) {
@@ -1242,29 +1234,35 @@ export class StoreStep2Presenter {
           } else {
             this.checkAvailability();
           }
-      } else if(this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) {       
+      } else if(this.store.floorPlanEnabled) {       
         if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
-          if (this.bottlesNum === 0) {
-            this.bottlesNum = 1;
-          }
-
-          if (this.peopleNum === 0) {
-            this.plusClick(CountersEnum.PlusPeople);
-          } else {
-            if (this.bottlesNum * this.storeSchedule.person < this.peopleNum) {
-              this.bottlesNum = Math.ceil(
-                this.peopleNum / this.storeSchedule.person
-              );
-            }
+          if(this.storeType === StoreTypeIdEnum.bars) {
+            this.barSelectedSeats = [];
             this.checkAvailability();
+            this.fetchBarSeats();
+          } else {
+            if (this.bottlesNum === 0) {
+              this.bottlesNum = 1;
+            }
+  
+            if (this.peopleNum === 0) {
+              this.plusClick(CountersEnum.PlusPeople);
+            } else {
+              if (this.bottlesNum * this.storeSchedule.person < this.peopleNum) {
+                this.bottlesNum = Math.ceil(
+                  this.peopleNum / this.storeSchedule.person
+                );
+              }
+              this.checkAvailability();
+            }
           }
         } else if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
-            /** 
-           * For the Livestages When the day change, the selectesSeats should be empty because maybe they are already reserved
-           * Also we need to fetch the new Floor Plan for that day, because it will have different reserverved seats
-           */
+          /**
+         * For the Livestages When the day change, the selectesSeats should be empty because maybe they are already reserved
+         * Also we need to fetch the new Floor Plan for that day, because it will have different reserverved seats
+         */
           this.selectedSeats = [];
-          this.fetchStorePlanInfo();
+          this._fetchStorePlanInfoSubject.next(true);
         }
       } else if(this.storeType === StoreTypeIdEnum.bars) {
         this.barSelectedSeats = [];
@@ -1297,203 +1295,26 @@ export class StoreStep2Presenter {
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.reservationDay = null;
+    this.reservationDay$.next(null);
     this.previousReservationDay = null;
     this.monthViewDays = [];
     this.attendanceTime = null;
     this.selectedEvent = null;
     this.storeSchedule = null;
     this.planLoading = false;
-    this.selectedSeatsMaximumPeople = 0;
     this.isLiveStagesEdit = false;
     this.viewPeriod = null;
+    this.studentPass = false;
+    
     if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
-      if(this.store.floorPlan.enabled) {
-        floorPlanContainer.nativeElement.innerHTML = this.store.floorPlan.plan;
+      if(this.store.floorPlanEnabled) {
+        this._floorPlan.next(this.store.floorPlan.plan);
       }
     } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
       this.selectedSeats = [];
     }
 
     this.refresh.next();
-  }
-  
-  fetchStorePlanInfo(): void {
-    this.planLoading = true;
-    this.availabilityLoading = true;
-    this.subs.push(this.storeStep2Service.fetchStorePlanInfo(this.reservationDay.date, this.store.id).subscribe((floorPlanInfo: FloorPlanInfo) => {
-      this.floorPlanContainer.nativeElement.innerHTML = this.store.floorPlan.plan;
-      this.reservedSeatsInfo = floorPlanInfo.reservedSeatsInfo;
-      // Fill the seats in svg with the reserved seats
-      this.reservedSeatsInfo.forEach(rs => {
-        if(!rs.isAvailable) {
-          if(document.querySelector('#'+rs.id+' image')) {
-            this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', rs.image);
-          }
-        } else {
-          // keep the selected seat with the current user image
-          if(document.querySelector('#'+rs.id+' image')) {
-            const floorSeat: SeatsInfo = this.store.floorPlan.seats?.seatsInfo.find(se => se.id === rs.id);
-            const haveAlreadyPickedSeatAndShowItMineAfterRefresh: SelectedSeatsInfo = this.selectedSeats.find(si => si.id === floorSeat.id);
-            if(haveAlreadyPickedSeatAndShowItMineAfterRefresh) {
-              this.rendered.setAttribute(document.querySelector('#'+floorSeat.id+' image'), 'href', this.userImage);
-            }
-          }
-        }
-      });
-      this.listenSeats();
-      
-      this.plus_minus_clicked = true;
-
-      this.checkSameSelectedDay();
-      this.refreshSelectedDayInCalendar();
-
-      this.planLoading = false;
-      this.refresh.next();
-    }));
-  }
-  
-  listenSeats(): void {
-    for( let i = 1; i <= this.store.floorPlan.seats?.seatsNumber; i++) {
-      this.rendered.listen(document.getElementById('g'+i), 'click', (resp) => {
-        if(!this.planLoading) {
-          this.clickedSeat(i);
-        }
-      });
-    }
-  }
-
-  clickedSeat(i: number): void {
-    const reservedSeatInfo: ReservedSeatsInfo = this.reservedSeatsInfo.find(s => s.id === 'g'+i);
-    if(this.reservationDay && reservedSeatInfo.isAvailable) {
-
-      this.planLoading = true;
-
-      // xana kane klisi na deis an isxyei i thesi oti einai diathesimi
-      this.subs.push(this.storeStep2Service.fetchStorePlanInfo(this.reservationDay.date, this.store.id).subscribe((floorPlanInfo: FloorPlanInfo) => {
-        this.floorPlanContainer.nativeElement.innerHTML = this.store.floorPlan.plan;
-        this.reservedSeatsInfo = floorPlanInfo.reservedSeatsInfo;
-
-        // Fill the seats in svg with the reserved seats
-        this.reservedSeatsInfo.forEach(rs => {
-          if(!rs.isAvailable) {
-            if(document.querySelector('#'+rs.id+' image')) {
-              this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', rs.image);
-              const haveAlreadyPickedSeatButNowIsAnvailiable: SelectedSeatsInfo = this.selectedSeats.find(se => se.id === rs.id);
-              if(haveAlreadyPickedSeatButNowIsAnvailiable) {
-                this.removeSeat(haveAlreadyPickedSeatButNowIsAnvailiable, true);
-              }
-            }
-          } else {
-            // keep the selected seat with the current user image
-            if(document.querySelector('#'+rs.id+' image')) {
-              const floorSeat: SeatsInfo = this.store.floorPlan.seats?.seatsInfo.find(se => se.id === rs.id);
-              const haveAlreadyPickedSeatAndShowItMineAfterRefresh: SelectedSeatsInfo = this.selectedSeats.find(si => si.id === floorSeat.id);
-              if(haveAlreadyPickedSeatAndShowItMineAfterRefresh) {
-                this.rendered.setAttribute(document.querySelector('#'+floorSeat.id+' image'), 'href', this.userImage);
-              }
-            }
-          }
-        });
-
-        this.listenSeats();
-
-        let tempSeat: SeatsInfo = this.store.floorPlan.seats?.seatsInfo.find(s => s.id === 'g'+i);
-
-        const reservedSeatInfoNew: ReservedSeatsInfo = this.reservedSeatsInfo.find(s => s.id === 'g'+i);
-  
-        const haveAlreadyPickedSeat: SelectedSeatsInfo  = this.selectedSeats.find(s => s.id === tempSeat.id);
-       
-        if(this.store.floorPlan.maxSeats > this.selectedSeats.length) {
-          if(reservedSeatInfoNew.isAvailable && !haveAlreadyPickedSeat && tempSeat) {
-            this.presentActionSheet(tempSeat);
-          } else if(!reservedSeatInfoNew.isAvailable && !haveAlreadyPickedSeat && this.fromTab === TabsEnum.RESERVATIONS && reservedSeatInfoNew.userId === this.userId) {
-            this.presentActionSheet(tempSeat);
-          } else {
-            //if The seat is already taken then initialize it again with null
-            tempSeat = null;
-          }
-        } else {
-          tempSeat = null;
-          this.storeStep2Service.maxSeatsToast(this.store.floorPlan.maxSeats);
-        } 
-
-        this.planLoading = false;
-      }));
-    }
-  }
-  
-  async presentActionSheet(tempSeat: SeatsInfo): Promise<void> {
-    const actionSheet = await this.actionSheetController.create({
-      header: 'Θέσεις',
-      cssClass: 'seats-action-sheet',
-      buttons: this.seatsInfoDetails(tempSeat)
-    });
-    await actionSheet.present();
-
-    const { role, data } = await actionSheet.onDidDismiss();
-  }
-
-  seatsInfoDetails(tempSeat: SeatsInfo): ActionSheetButton[] {
-    let actionSheetSeatsInfo: ActionSheetButton[] = [];
-    tempSeat.seatInfoDetails.forEach((s: SeatInfoDetails) => {
-      let actionText: string;
-      const text = s.minPeople !== s.maxPeople ? 
-        (s.minPrice > 0 ? 
-          s.minPeople + '-' + s.maxPeople + ' άτομα με ελάχιστη κατανάλωση ' + s.minPrice + '€' : 
-          s.minPeople + '-' + s.maxPeople + ' άτομα χωρίς ελάχιστη κατανάλωση'
-        ) : 
-        (s.minPrice > 0 ? 
-          s.maxPeople + ' άτομα με ελάχιστη κατανάλωση ' + s.minPrice + '€' : 
-          s.maxPeople + ' άτομα χωρίς ελάχιστη κατανάλωση'
-        );
-      
-      let barText: string;
-      if(this.storeType === StoreTypeIdEnum.barsWithPlan) {
-        barText = s.seatName + ': ';
-      }
-
-      actionText = barText ? barText + text : text;
-      
-      let info: ActionSheetButton = {
-        text: actionText,
-        icon: 'accessibility-sharp',
-        data: 'Data value',
-        handler: () => {
-          this.selectedSeats.push({
-            id: tempSeat.id,
-            infoId: s.infoId,
-            ...s
-          });
-          this.rendered.setAttribute(document.querySelector('#'+tempSeat.id+' image'), 'href', this.userImage);
-
-          console.log('Seat reserved: ', this.selectedSeats);
-          this.scrollToBottom();
-
-        }
-      }
-      actionSheetSeatsInfo.push(info);
-    });
-    const closeButton: ActionSheetButton = {
-        text: 'Ακύρωση',
-        icon: 'close',
-        role: 'cancel',
-        handler: () => {
-          console.log('Cancel clicked');
-        }
-    }
-    actionSheetSeatsInfo.push(closeButton);
-    return actionSheetSeatsInfo;
-  }
-
-  removeSeat(selectedSeat: SelectedSeatsInfo, alreadyTaken: boolean): void {
-    const index = this.selectedSeats.indexOf(selectedSeat);
-    if(index > -1) {
-      this.selectedSeats.splice(index, 1);
-      if(!alreadyTaken) {
-        this.rendered.setAttribute(document.querySelector('#'+selectedSeat.id+' image'), 'href', LOGO_IMAGE);
-      }
-      
-    }
   }
 
   studentPassInfo(): void {
@@ -1571,24 +1392,6 @@ export class StoreStep2Presenter {
 
   fetchBarSeatsInfo(): void {
     if(this.reservationDay?.inMonth) {
-      // this.barSeatsLoading = true;
-      // this.barSeatsReservedSeats = null;
-      // let timer = interval(5*1000);
-      // this.fetchBarSeatsInfoSub = timer.pipe(
-      //   timeInterval(),
-      //   filter(() => this.reservationDay?.inMonth ? true : false),
-      //   mergeMap(() => this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id))
-      // ).subscribe(barSeatsReservedSeats => {
-      //   console.log('---FetchBarInfo every 30sec---');
-      //   this.barSeatsReservedSeats = barSeatsReservedSeats;
-      //   barSeatsReservedSeats.reservedSeatsInfo.forEach(b => {
-      //     if(!b.isAvailable) {
-      //       this.rendered.setStyle(document.getElementById(b.infoId), 'opacity', '0.5');
-      //     }
-      //   });
-      //   this.barSeatsLoading = false;
-      // });
-
       this.subs.push(this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id).subscribe(barSeatsReservedSeats => {
         console.log('---FetchBarInfo---');
         this.barSeatsReservedSeats = barSeatsReservedSeats;
@@ -1612,17 +1415,21 @@ export class StoreStep2Presenter {
   }
 
   continueDisabled(storeTypeIdEnum: StoreTypeIdEnum): boolean {
-    if(storeTypeIdEnum === StoreTypeIdEnum.clubs) {
+    if(!this.store.floorPlanEnabled && this.store.peopleEnabled && (storeTypeIdEnum === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.barClubs || this.storeType === StoreTypeIdEnum.liveStages)) {
       return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime) || !(this.peopleNum > 0 || this.availabilityLoading);
     } else if(storeTypeIdEnum === StoreTypeIdEnum.rakadika) {
       return (!this.reservationDay || !this.reservationDay.inMonth || !this.rakadikaTime) || !(this.peopleNum > 0 || this.availabilityLoading);
-    } else if(storeTypeIdEnum === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) {
+    } else if(this.store.floorPlanEnabled) {
       if (this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
         return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime || !(this.selectedSeats.length > 0) || this.planLoading);
       } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
-        return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime) || !(this.peopleNum > 0 || this.availabilityLoading)
+        if(storeTypeIdEnum === StoreTypeIdEnum.bars) {
+          return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime || !(this.barSelectedSeats.length > 0) || this.availabilityLoading);
+        } else {
+          return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime) || !(this.peopleNum > 0 || this.availabilityLoading);
+        }
       }
-    } else if(storeTypeIdEnum === StoreTypeIdEnum.bars) {
+    } else if(!this.store.floorPlanEnabled && this.store.peopleEnabled && storeTypeIdEnum === StoreTypeIdEnum.bars) {
       return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime || !(this.barSelectedSeats.length > 0) || this.availabilityLoading);
     }
   }
@@ -1751,7 +1558,7 @@ export class StoreStep2Presenter {
     
 
     if (
-      this.storeType === StoreTypeIdEnum.clubs
+      !this.store.floorPlanEnabled && this.store.peopleEnabled && (this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.barClubs || this.storeType === StoreTypeIdEnum.liveStages)
     ) {
       preReservationDetails = {
         id: this.store.id,
@@ -1764,6 +1571,8 @@ export class StoreStep2Presenter {
         bottles: this.bottlesNum,
         time: mapAttendanceTime,
         dealInfo: null,
+        floorPlanEnabled: this.store.floorPlanEnabled,
+        peopleEnabled: this.store.peopleEnabled,
         liveStagesInfo: {
           segment: this.selectedSegment,
           studentPass: this.studentPass,
@@ -1772,7 +1581,7 @@ export class StoreStep2Presenter {
         participationPoints: this.store.participationPoints,
         barSelectedSeats: null
       };
-    } else if (this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) {
+    } else if (this.store.floorPlanEnabled) {
       if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
         preReservationDetails = {
           id: this.store.id,
@@ -1785,6 +1594,8 @@ export class StoreStep2Presenter {
           bottles: 0,
           time: mapAttendanceTime,
           dealInfo: null,
+          floorPlanEnabled: this.store.floorPlanEnabled,
+          peopleEnabled: this.store.peopleEnabled,
           liveStagesInfo: {
             segment: this.selectedSegment,
             studentPass: null,
@@ -1793,27 +1604,33 @@ export class StoreStep2Presenter {
           participationPoints: this.store.participationPoints,
           barSelectedSeats: null
         };
-        debugger;
       } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
-        preReservationDetails = {
-          id: this.store.id,
-          name: this.store.name,
-          storeType: this.store.storeType,
-          address: this.store.address,
-          reservationDay: this.reservationDay,
-          people: this.peopleNum,
-          price: this.storeSchedule.price,
-          bottles: this.bottlesNum,
-          time: mapAttendanceTime,
-          dealInfo: null,
-          liveStagesInfo: {
-            segment: this.selectedSegment,
-            studentPass: this.studentPass,
-            selectedSeats: []
-          },
-          participationPoints: this.store.participationPoints,
-          barSelectedSeats: null
-        };
+        if(this.storeType === StoreTypeIdEnum.bars) {
+          preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
+        } else {
+          preReservationDetails = {
+            id: this.store.id,
+            name: this.store.name,
+            storeType: this.store.storeType,
+            address: this.store.address,
+            reservationDay: this.reservationDay,
+            people: this.peopleNum,
+            price: this.storeSchedule.price,
+            bottles: this.bottlesNum,
+            time: mapAttendanceTime,
+            dealInfo: null,
+            floorPlanEnabled: this.store.floorPlanEnabled,
+            peopleEnabled: this.store.peopleEnabled,
+            liveStagesInfo: {
+              segment: this.selectedSegment,
+              studentPass: this.studentPass,
+              selectedSeats: []
+            },
+            participationPoints: this.store.participationPoints,
+            barSelectedSeats: null
+          };
+        }
+
       }
       this.selectedSegment = FloorPlanChoicesEnum.SEAT; // if the user click to go back, the floor pln should be open again to rendered
     } else if (this.storeType === StoreTypeIdEnum.rakadika) {
@@ -1827,45 +1644,14 @@ export class StoreStep2Presenter {
         price: this.storeSchedule.price,
         time: this.rakadikaTime,
         dealInfo: null,
+        floorPlanEnabled: this.store.floorPlanEnabled,
+        peopleEnabled: this.store.peopleEnabled,
         liveStagesInfo: null,
         participationPoints: this.store.participationPoints,
         barSelectedSeats: null
       };
-    } else if (this.storeType === StoreTypeIdEnum.bars) {
-      let barSeats: BarSeatsInfo[] = Array.from(new Set(this.barSelectedSeats.map(s => s.id))).map(id => {
-        return {
-          id: this.barSelectedSeats.find(s => s.id === id).id,
-          name: this.barSelectedSeats.find(s => s.id === id).name,
-          barSeatsInfoDetails: []
-        }
-      });
-
-      this.barSelectedSeats.forEach(b => {
-        let seat = barSeats.find(s => s.id === b.id)
-        seat.barSeatsInfoDetails.push({
-          infoId: b.infoId,
-          people: b.people,
-          minPeople: b.minPeople,
-          maxPeople: b.maxPeople,
-          minPrice: b.minPrice,
-          seatName: b.seatName
-        });
-      });
-
-      preReservationDetails = {
-        id: this.store.id,
-        name: this.store.name,
-        storeType: this.store.storeType,
-        address: this.store.address,
-        reservationDay: this.reservationDay,
-        people: 0,
-        price: 0,
-        time: mapAttendanceTime,
-        dealInfo: null,
-        liveStagesInfo: null,
-        participationPoints: this.store.participationPoints,
-        barSelectedSeats: barSeats
-      };
+    } else if (!this.store.floorPlanEnabled && this.store.peopleEnabled && this.storeType === StoreTypeIdEnum.bars) {
+      preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
     }
 
     this.storage
@@ -1879,5 +1665,46 @@ export class StoreStep2Presenter {
         const url = this.router.url.replace("store-step2", "store-step3");
         this.navCtrl.navigateForward(url, animations);
       });
+  }
+
+  private barPreReservation(preReservationDetails: ReservationDetails, mapAttendanceTime: DayTimes): ReservationDetails {
+    let barSeats: BarSeatsInfo[] = Array.from(new Set(this.barSelectedSeats.map(s => s.id))).map(id => {
+      return {
+        id: this.barSelectedSeats.find(s => s.id === id).id,
+        name: this.barSelectedSeats.find(s => s.id === id).name,
+        barSeatsInfoDetails: []
+      }
+    });
+
+    this.barSelectedSeats.forEach(b => {
+      let seat = barSeats.find(s => s.id === b.id)
+      seat.barSeatsInfoDetails.push({
+        infoId: b.infoId,
+        people: b.people,
+        minPeople: b.minPeople,
+        maxPeople: b.maxPeople,
+        minPrice: b.minPrice,
+        seatName: b.seatName
+      });
+    });
+
+    preReservationDetails = {
+      id: this.store.id,
+      name: this.store.name,
+      storeType: this.store.storeType,
+      address: this.store.address,
+      reservationDay: this.reservationDay,
+      people: 0,
+      price: 0,
+      time: mapAttendanceTime,
+      dealInfo: null,
+      floorPlanEnabled: this.store.floorPlanEnabled,
+      peopleEnabled: this.store.peopleEnabled,
+      liveStagesInfo: null,
+      participationPoints: this.store.participationPoints,
+      barSelectedSeats: barSeats
+    };
+
+    return preReservationDetails;
   }
 }

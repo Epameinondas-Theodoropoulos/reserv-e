@@ -117,13 +117,21 @@ export class StoreStepDealsService {
             )
         }
 
-        async availabilityToast() {
-            const toast = await this.toastCtrl.create({
-              message: `Μη διαθέσιμη χωρητικότητα`,
-              duration: 3000
-            })
-            await toast.present();
-        }
+    async availabilityToast() {
+        const toast = await this.toastCtrl.create({
+            message: `Μη διαθέσιμη χωρητικότητα`,
+            duration: 3000
+        })
+        await toast.present();
+    }
+
+    async availabilityToastBar() {
+        const toast = await this.toastCtrl.create({
+            message: `Οι θέσεις μόλις εξαντλήθηκαν`,
+            duration: 3000
+        })
+        await toast.present();
+    }
 
     fetchStoreDealsSchedule(storeId: number, dayId: number) {
         this.days = this.storesService.days;

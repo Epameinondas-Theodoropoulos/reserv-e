@@ -299,6 +299,7 @@ export class StoreStepDealsPresenter {
     this.availiableTimes = true;
     this.attendanceTime = null;
     this.rakadikaTime = null;
+    this.barSelectedSeats = [];
 
     this.loadingCtrl
     .create({ keyboardClose: true })
@@ -354,7 +355,9 @@ export class StoreStepDealsPresenter {
           address: dealModal.address,
           date: new Date(dealModal.date),
           storeType: dealModal.storeType,
-          participationPoints: dealModal.participationPoints
+          participationPoints: dealModal.participationPoints,
+          floorPlanEnabled: dealModal.floorPlanEnabled,
+          peopleEnabled: dealModal.peopleEnabled
         };
 
         if(dealModal.storeType === StoreTypeIdEnum.bars) {
@@ -536,7 +539,7 @@ export class StoreStepDealsPresenter {
 
         }
         
-      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) {
+      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.barClubs) {
         console.log('---Deals Availiability---', availability.availability);
         this.availability = availability.availability;
         if(!this.availability) {
@@ -718,7 +721,7 @@ export class StoreStepDealsPresenter {
     const reservedSeatInfoPrevious: BarReservedSeatsInfo = this.barSeatsReservedSeats.reservedSeatsInfo.find(b => b.infoId === infoId);
     const haveAlreadyPickedBarSeat: BarSelectedSeatsInfo = this.barSelectedSeats.find(b => b.infoId === infoId);
 
-    if(reservedSeatInfoPrevious.isAvailable && !haveAlreadyPickedBarSeat && 1 > this.barSelectedSeats.length) {
+    if(reservedSeatInfoPrevious.isAvailable && !haveAlreadyPickedBarSeat && 1 > this.barSelectedSeats.length && !this.barSeatsLoading) {
       this.barSeatsLoading = true;
       this.subs.push(this.storeStepDealsService.fetchBarSeatsInfo(this.reservationDay.date, this.storeId).subscribe(barSeatsReservedSeats => {
         this.barSeatsReservedSeats = barSeatsReservedSeats;
@@ -747,6 +750,8 @@ export class StoreStepDealsPresenter {
             name: barSeatsInfo.name,
             ...tempBarSeat
           });
+        } else {
+          this.storeStepDealsService.availabilityToastBar();
         }
         this.barSeatsLoading = false;
       }));
@@ -811,7 +816,7 @@ export class StoreStepDealsPresenter {
       }
     }
 
-    if(this.storeType === StoreTypeIdEnum.clubs) {
+    if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.barClubs || this.storeType === StoreTypeIdEnum.liveStages)) {
       preReservationDetails = {
         id: this.storeId,
         name: this.dealInfo.storeName,
@@ -830,32 +835,41 @@ export class StoreStepDealsPresenter {
         },
         liveStagesInfo: null,
         participationPoints: this.dealModal.participationPoints,
-        barSelectedSeats: null
+        barSelectedSeats: null,
+        floorPlanEnabled: this.dealModal.floorPlanEnabled,
+        peopleEnabled: this.dealModal.peopleEnabled
       };
-    } else if (this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.clubsWithPlan || this.storeType === StoreTypeIdEnum.barsWithPlan) {
-      preReservationDetails = {
-        id: this.storeId,
-        name: this.dealInfo.storeName,
-        storeType: this.storeType,
-        address: this.dealInfo.address,
-        reservationDay: this.reservationDay,
-        people: this.peopleNum,
-        price: this.dealInfo.price, //allagi
-        bottles: this.bottlesNum,
-        time: mapAttendanceTime,
-        dealInfo: {
-          id: this.dealInfo.id,
-          description: this.dealInfo.description,
-          eventName: this.dealInfo.eventName,
-          hasEvent: this.dealInfo.hasEvent
-        },
-        liveStagesInfo: {
-          selectedSeats: [],
-          studentPass: false
-        },
-        participationPoints: this.dealModal.participationPoints,
-        barSelectedSeats: null
-      };
+    } else if (this.dealModal.floorPlanEnabled) {
+
+      if(this.storeType === StoreTypeIdEnum.bars) {
+        preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
+      } else {
+        preReservationDetails = {
+          id: this.storeId,
+          name: this.dealInfo.storeName,
+          storeType: this.storeType,
+          address: this.dealInfo.address,
+          reservationDay: this.reservationDay,
+          people: this.peopleNum,
+          price: this.dealInfo.price, //allagi
+          bottles: this.bottlesNum,
+          time: mapAttendanceTime,
+          dealInfo: {
+            id: this.dealInfo.id,
+            description: this.dealInfo.description,
+            eventName: this.dealInfo.eventName,
+            hasEvent: this.dealInfo.hasEvent
+          },
+          liveStagesInfo: {
+            selectedSeats: [],
+            studentPass: false
+          },
+          participationPoints: this.dealModal.participationPoints,
+          barSelectedSeats: null,
+          floorPlanEnabled: this.dealModal.floorPlanEnabled,
+          peopleEnabled: this.dealModal.peopleEnabled
+        };
+      }
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       preReservationDetails = {
         id: this.storeId,
@@ -875,49 +889,12 @@ export class StoreStepDealsPresenter {
         },
         liveStagesInfo: null,
         participationPoints: this.dealModal.participationPoints,
-        barSelectedSeats: null
+        barSelectedSeats: null,
+        floorPlanEnabled: this.dealModal.floorPlanEnabled,
+        peopleEnabled: this.dealModal.peopleEnabled
       };
-    } else if(this.storeType === StoreTypeIdEnum.bars) {
-      let barSeats: BarSeatsInfo[] = Array.from(new Set(this.barSelectedSeats.map(s => s.id))).map(id => {
-        return {
-          id: this.barSelectedSeats.find(s => s.id === id).id,
-          name: this.barSelectedSeats.find(s => s.id === id).name,
-          barSeatsInfoDetails: []
-        }
-      });
-
-      this.barSelectedSeats.forEach(b => {
-        let seat = barSeats.find(s => s.id === b.id)
-        seat.barSeatsInfoDetails.push({
-          infoId: b.infoId,
-          people: b.people,
-          minPeople: b.minPeople,
-          maxPeople: b.maxPeople,
-          minPrice: b.minPrice,
-          seatName: b.seatName
-        });
-      });
-
-      preReservationDetails = {
-        id: this.storeId,
-        name: this.dealInfo.storeName,
-        storeType: this.storeType,
-        address: this.dealInfo.address,
-        reservationDay: this.reservationDay,
-        people: this.peopleNum,
-        price: this.dealInfo.price, //allagi
-        bottles: this.bottlesNum,
-        time: mapAttendanceTime,
-        dealInfo: {
-          id: this.dealInfo.id,
-          description: this.dealInfo.description,
-          eventName: this.dealInfo.eventName,
-          hasEvent: this.dealInfo.hasEvent
-        },
-        liveStagesInfo: null,
-        participationPoints: this.dealModal.participationPoints,
-        barSelectedSeats: barSeats
-      };
+    } else if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && this.storeType === StoreTypeIdEnum.bars) {
+      preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
     }
 
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
@@ -948,7 +925,7 @@ export class StoreStepDealsPresenter {
     }
   }
 
-  back() {
+  back(): void {
     this.storage.remove('dealModal');
     const animations: NavigationOptions = {
       animation: leavingAnimation,
@@ -957,8 +934,55 @@ export class StoreStepDealsPresenter {
     this.navCtrl.navigateBack(url, animations);
   }
 
-  onDestroy() {
+  onDestroy(): void {
     this.subs.forEach(sub => sub.unsubscribe());
+  }
+
+  private barPreReservation(preReservationDetails: ReservationDetails, mapAttendanceTime: DayTimes): ReservationDetails {
+    let barSeats: BarSeatsInfo[] = Array.from(new Set(this.barSelectedSeats.map(s => s.id))).map(id => {
+      return {
+        id: this.barSelectedSeats.find(s => s.id === id).id,
+        name: this.barSelectedSeats.find(s => s.id === id).name,
+        barSeatsInfoDetails: []
+      }
+    });
+
+    this.barSelectedSeats.forEach(b => {
+      let seat = barSeats.find(s => s.id === b.id)
+      seat.barSeatsInfoDetails.push({
+        infoId: b.infoId,
+        people: b.people,
+        minPeople: b.minPeople,
+        maxPeople: b.maxPeople,
+        minPrice: b.minPrice,
+        seatName: b.seatName
+      });
+    });
+
+    preReservationDetails = {
+      id: this.storeId,
+      name: this.dealInfo.storeName,
+      storeType: this.storeType,
+      address: this.dealInfo.address,
+      reservationDay: this.reservationDay,
+      people: this.peopleNum,
+      price: this.dealInfo.price, //allagi
+      bottles: this.bottlesNum,
+      time: mapAttendanceTime,
+      dealInfo: {
+        id: this.dealInfo.id,
+        description: this.dealInfo.description,
+        eventName: this.dealInfo.eventName,
+        hasEvent: this.dealInfo.hasEvent
+      },
+      liveStagesInfo: null,
+      participationPoints: this.dealModal.participationPoints,
+      barSelectedSeats: barSeats,
+      floorPlanEnabled: this.dealModal.floorPlanEnabled,
+      peopleEnabled: this.dealModal.peopleEnabled
+    };
+
+    return preReservationDetails;
   }
     
 }

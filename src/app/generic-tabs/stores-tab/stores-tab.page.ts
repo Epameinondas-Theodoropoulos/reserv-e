@@ -175,13 +175,13 @@ export class StoresTabPage implements OnInit {
   }
 
   storeTypeText(): string {
-    if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.clubsWithPlan) {
+    if(this.storeType === StoreTypeIdEnum.clubs) {
       return 'Clubs';
     } else if(this.storeType === StoreTypeIdEnum.liveStages) {
       return 'Μπουζούκια';
     } else if(this.storeType === StoreTypeIdEnum.rakadika) {
       return 'Ρακάδικα';
-    } else if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.barsWithPlan) {
+    } else if(this.storeType === StoreTypeIdEnum.bars) {
       return 'Bars-Beach Bars';
     }
   }

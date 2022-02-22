@@ -13,38 +13,40 @@
 
   <!-- People -->
   <ion-item lines="none" *ngIf="
-    reservation.storeType === storeTypeIdEnum.clubs ||
     reservation.storeType === storeTypeIdEnum.rakadika ||
-    ((reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubsWithPlan || reservation.storeType === storeTypeIdEnum.barsWithPlan) &&
+    ((reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
     <ion-icon slot="start" name="people-circle-outline"></ion-icon>
     <ion-label> Κράτηση για {{reservation.people}} </ion-label>
   </ion-item>
 
   <ion-item lines="none" *ngIf="
-    (reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubsWithPlan || reservation.storeType === storeTypeIdEnum.barsWithPlan) &&
+    (reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0">
     <ion-icon slot="start" name="people-circle-outline"></ion-icon>
     <ion-label> Κράτηση {{reservation.reservationSeatsInfo?.selectedSeatsInfo.length}} τραπεζιών</ion-label>
   </ion-item>
 
   <ion-item lines="none" *ngIf="
-    reservation.storeType === storeTypeIdEnum.bars && reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0">
+    reservation.storeType === storeTypeIdEnum.bars && (reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0 || reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0)">
     <ion-icon slot="start" name="people-circle-outline"></ion-icon>
-    <ion-label> Κράτηση {{reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length}} θέσεων</ion-label>
+    <ion-label *ngIf="reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0"> Κράτηση {{reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length}} θέσεων</ion-label>
+    <ion-label *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0"> Κράτηση {{reservation.reservationSeatsInfo?.selectedSeatsInfo.length}} θέσεων</ion-label>
   </ion-item>
 
   <!-- Price -->
   <ion-item lines="none" *ngIf="
-    reservation.storeType === storeTypeIdEnum.clubs ||
-    ((reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubsWithPlan || reservation.storeType === storeTypeIdEnum.barsWithPlan) &&
+    ((reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
     <ion-icon slot="start" name="cash-outline"></ion-icon>
     <ion-label> {{ reservation.bottles }} <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> x {{reservation.price}}€ </ion-label>
   </ion-item>
 
   <ion-item lines="none" *ngIf="
-    (reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubsWithPlan || reservation.storeType === storeTypeIdEnum.barsWithPlan) &&
+    (reservation.storeType === storeTypeIdEnum.liveStages ||
+    reservation.storeType === storeTypeIdEnum.clubs ||
+    reservation.storeType === storeTypeIdEnum.barClubs ||
+    reservation.storeType === storeTypeIdEnum.bars) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0">
     <ion-icon slot="start" name="cash-outline"></ion-icon>
     <ion-label> Τιμη: {{sumPriceForSeats(reservation.reservationSeatsInfo?.selectedSeatsInfo)}}€ </ion-label>

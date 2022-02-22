@@ -3,7 +3,7 @@ import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, concatMap, map, mergeMap, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
-import { Review, ReviewReservationResp, ReviewResp } from "src/app/shared/models/Review.model";
+import { Review, ReviewReservationDetailResp, ReviewReservationResp, ReviewResp } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
@@ -133,7 +133,7 @@ export class ReviewsService {
         )
     }
 
-    fetchUserReviewResrvationById(reservationId: number): Observable<ReviewReservationResp> {
+    fetchUserReviewResrvationById(reservationId: number): Observable<ReviewReservationDetailResp> {
 
         return this.authService.userId
         .pipe(
@@ -216,7 +216,8 @@ export class ReviewsService {
                                         cancelled: reservation.cancelled,
                                         pointswon: reservation.pointswon, 
                                         reservationSeatsInfo: reservation.reservationSeatsInfo,
-                                        reservationBarSeatsInfo: reservation.reservationBarSeatsInfo
+                                        reservationBarSeatsInfo: reservation.reservationBarSeatsInfo,
+                                        storeOpen: reservation.storeOpen
                                     };
                                 } else {
                                     throw new Error(ErrorCodesEnum.NOT_FOUND);
@@ -275,7 +276,8 @@ export class ReviewsService {
                     dealDescription: reservationInfo.dealDescription,
                     pointswon: reservationInfo.pointswon,
                     reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
-                    reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo
+                    reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo,
+                    storeOpen: reservationInfo.storeOpen
                 };
 
                 return reservation;

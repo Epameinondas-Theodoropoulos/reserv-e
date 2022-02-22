@@ -21,11 +21,12 @@ export interface ListingStore {
     reviewsDetail: ReviewDetail[];
     storeOpen: boolean;
     maxPeople: number;
+    floorPlanEnabled: boolean;
+    peopleEnabled: boolean;
     floorPlan: {
         maxSeats: number;
-        enabled: boolean;
         plan: string;
-        seats?: Seats;
+        seats: Seats;
     },
     barSeats?: BarSeats;
     info: {

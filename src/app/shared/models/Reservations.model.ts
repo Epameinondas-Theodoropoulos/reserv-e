@@ -27,4 +27,5 @@ export interface Reservations {
     pointswon: number;
     reservationSeatsInfo: ReservationSeatsInfo;
     reservationBarSeatsInfo: ReservationBarSeatsInfo;
+    storeOpen: boolean;
 }

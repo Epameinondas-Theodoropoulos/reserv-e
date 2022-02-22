@@ -9,7 +9,7 @@
   <ion-grid *ngIf="!loading">
     <ion-row class="title">
       <ion-col size="12" class="ion-text-center">
-        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.clubs || finalReservationInfo.storeType === storeTypeIdEnum.clubsWithPlan || finalReservationInfo.storeType === storeTypeIdEnum.barsWithPlan">Ας παρτάρτουμε</ion-text>
+        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.clubs || finalReservationInfo.storeType === storeTypeIdEnum.barClubs">Ας παρτάρτουμε</ion-text>
         <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.liveStages">Ας χορέψουμε</ion-text>
         <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.rakadika">Ας ξεσαλώσουμε</ion-text>
         <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.bars">Ας το ευχαριστηθούμε</ion-text>

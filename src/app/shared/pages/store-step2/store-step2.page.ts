@@ -16,28 +16,10 @@ import { DayTimes } from '../../models/DayTimes.model';
 import { BarSeatsInfo, BarSeatsInfoDetails, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 import { IonContent } from '@ionic/angular';
 import { TabsEnum } from '../../models/enums.model';
-
-@Injectable()
-export class MyCalendarUtils extends CalendarUtils {
-  getMonthView(args: GetMonthViewArgs): MonthView {
-    
-    args.viewStart = args.viewDate;// subWeeks(startOfMonth(args.viewDate), 2);
-    args.viewEnd =  addWeeks(endOfWeek(args.viewDate) , 3.6);//addMonths(args.viewDate, 1)//  //prepei na stelnetai apo to backend na to rithmizoume emeis poso tha einai anoixto
-    return super.getMonthView(args);
-  }
-}
-
 @Component({
   selector: 'app-store-step2',
   templateUrl: './store-step2.page.html',
   styleUrls: ['./store-step2.page.scss'],
-  providers: [
-    {
-      provide: CalendarUtils,
-      useClass: MyCalendarUtils,
-    },
-    
-  ],
 })
 export class StoreStep2Page implements OnInit, OnDestroy {
 
@@ -203,6 +185,18 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     '../../../../assets/img/clubs/8.jpg',
   ];
 
+  get _floorPlan() {
+    return this.presenter._floorPlan;
+  }
+
+  get userId() {
+    return this.presenter.userId;
+  }
+
+  get _fetchStorePlanInfoSubject() {
+    return this.presenter._fetchStorePlanInfoSubject;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private cdr: ChangeDetectorRef,
@@ -285,9 +279,9 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     }
   }
 
-  removeSeat(selectedSeat: SelectedSeatsInfo): void {
-    this.presenter.removeSeat(selectedSeat, false);
-  }
+  // removeSeat(selectedSeat: SelectedSeatsInfo): void {
+  //   this.presenter.removeSeat(selectedSeat, false);
+  // }
 
   studentPassInfo(): void {
     this.presenter.studentPassInfo();
@@ -311,6 +305,28 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   check() {
     return (this.fromTab === TabsEnum.RESERVATIONS && this.reservationDay) || this.fromTab === TabsEnum.PROFILE || this.fromTab === TabsEnum.STORES;
+  }
+
+  updateSelectedSeats(selectedSeats: SelectedSeatsInfo[]) {
+    this.presenter.selectedSeats = selectedSeats;
+  }
+
+  updateAvailabilityLoading(availabilityLoading: boolean) {
+    this.presenter.availabilityLoading = availabilityLoading;
+  }
+
+  updatePlanLoading(planLoading: boolean) {
+    this.presenter.planLoading = planLoading;
+  }
+
+  updatePlus_Minus_Clicked(plus_minus_clicked: boolean) {
+    this.presenter.plus_minus_clicked = plus_minus_clicked;
+    this.presenter.checkSameSelectedDay();
+    this.presenter.refreshSelectedDayInCalendar();
+  }
+
+  triggerScrollToBottom(event: boolean) {
+    this.presenter.scrollToBottom();
   }
 
 }

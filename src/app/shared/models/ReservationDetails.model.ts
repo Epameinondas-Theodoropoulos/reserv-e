@@ -21,6 +21,8 @@ export class ReservationDetails {
         hasEvent:boolean;
         dealQuantity?: number;
     };
+    floorPlanEnabled: boolean;
+    peopleEnabled: boolean;
     liveStagesInfo: LiveStagesInfo;
     participationPoints: boolean;
     barSelectedSeats: BarSeatsInfo[]; 
