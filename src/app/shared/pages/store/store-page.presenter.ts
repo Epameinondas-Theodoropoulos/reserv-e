@@ -8,7 +8,7 @@ import { Deals } from 'src/app/shared/models/deals.model';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
-import { ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ErrorCodesEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/models/enums.model';
 import { StoreTabService } from 'src/app/shared/services/store-tab.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
@@ -82,7 +82,7 @@ export class StorePagePresenter {
   willEnter(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2) {
     
       this.isLoading = true;
-      this.storesService.fetchStore( Number(this.storeId))
+      this.storesService.fetchStore(Number(this.storeId))
       .subscribe(storeDetails => {
           if(storeDetails) {
           this.storeType = storeDetails.storeType;
@@ -282,7 +282,7 @@ export class StorePagePresenter {
       queryParamsHandling: 'preserve'
     }
 
-    if(this.fromTab === 'profile-tab' || this.fromTab === 'stores-tab') {
+    if(this.fromTab === TabsEnum.PROFILE || this.fromTab === TabsEnum.STORES || this.fromTab === TabsEnum.NOTIFICATIONS) {
       this.storage.remove('reservationInfo');
     }
     this.navCtrl.navigateForward(['store-step2'], animations);
@@ -304,10 +304,12 @@ export class StorePagePresenter {
           fromTab: null
         }
       }
-      if(this.fromTab === 'profile-tab') {
+      if(this.fromTab === TabsEnum.PROFILE) {
           this.navCtrl.navigateBack(['/home/tabs/' + this.fromTab + '/' + this.fromPage], animations);
-      } else if(this.fromTab === 'stores-tab') {
+      } else if(this.fromTab === TabsEnum.STORES) {
           this.navCtrl.navigateBack(['/home/tabs/' + this.fromTab], animations);
+      } else if(this.fromTab === TabsEnum.NOTIFICATIONS) {
+        this.navCtrl.navigateBack(['/home/tabs/' + this.fromTab], animations);
       }
     }
 

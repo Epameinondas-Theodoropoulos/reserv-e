@@ -38,7 +38,7 @@
 
         <ion-item>
           <ion-label position="stacked">Περιγραφή</ion-label>
-          <ion-textarea autoGrow placeholder="Τουλάχιστον 40 χαρακτήρες" inputmode="text" type="text" formControlName="desciption" clearInput></ion-textarea>
+          <ion-textarea rows="7" maxlength="600" autoGrow placeholder="Τουλάχιστον 40 χαρακτήρες" inputmode="text" formControlName="desciption" clearInput></ion-textarea>
         </ion-item>
 
         <div *ngIf="(desciption.dirty || desciption.touched) && desciption.errors" class="errors">

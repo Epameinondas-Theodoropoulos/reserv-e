@@ -6,6 +6,7 @@ import { IonicModule } from '@ionic/angular';
 
 import { NotificationsTabPage } from './notifications-tab.page';
 import { RouterModule, Routes } from '@angular/router';
+import { NotificationsTabService } from './notifications-tab.service';
 
 const routes: Routes = [
   {
@@ -16,6 +17,10 @@ const routes: Routes = [
     path: 'settings',
     loadChildren: () => import('./settings/settings.module').then( m => m.SettingsPageModule)
   },
+  {
+    path: 'store/:storeId',
+    loadChildren: () => import('./store/store.module').then( m => m.StorePageModule)
+  }
 ];
 
 @NgModule({
@@ -25,6 +30,7 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes),
   ],
-  declarations: [NotificationsTabPage]
+  declarations: [NotificationsTabPage],
+  providers: [NotificationsTabService]
 })
 export class NotificationsTabPageModule {}

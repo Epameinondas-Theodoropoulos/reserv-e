@@ -34,13 +34,14 @@ export class ErrorReportPage implements OnInit, OnDestroy {
     private fb: FormBuilder,
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.logariasmosForm = this.fb.group({
       email: [null, [Validators.required, Validators.email]],
       fullname: [null, [Validators.required, Validators.minLength(5)]],
       desciption: [null, [Validators.required, Validators.minLength(40), Validators.maxLength(600)]],
     });
 
+    this.loading = true;
     this.sideMenuService.fetchUserProperties().subscribe(userProperties => {
       if(userProperties) {
         this.logariasmosForm.patchValue({fullname: userProperties.fullname.firstname + ' ' + userProperties.fullname.lastname});
@@ -51,7 +52,7 @@ export class ErrorReportPage implements OnInit, OnDestroy {
   }
 
 
-  onSubmit() {
+  onSubmit(): void {
       if(!this.logariasmosForm.valid) {
         return;
       }
@@ -61,14 +62,14 @@ export class ErrorReportPage implements OnInit, OnDestroy {
       })
   }
 
-  back() {
+  back(): void {
     let animations: NavigationOptions = {
       animation: leavingAnimation,
     }
 
     this.navCtrl.navigateBack(['/home/tabs/home-choices'], animations).finally(() => {
       this.menuCtrl.open('m1');
-    })
+    });
   }
 
   ngOnDestroy() {

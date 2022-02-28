@@ -164,6 +164,9 @@ export class AppComponent implements OnInit, OnDestroy {
         this.locationService.getCurrentCoordinates();
       }
       this.sharedDataService.fetchSharedData();
+      // this.sharedDataService.getGeneralNotifications();
+      // this.sharedDataService.getUserNotifications();
+      this.sharedDataService.getNotifications();
     });
   }
 

@@ -136,6 +136,12 @@ export class StoreStep3PagePresenter {
                 animation: leavingAnimation
               }
               this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
+            } else if (this.url.includes('notifications-tab')) {
+              const animations: NavigationOptions = { 
+                animation: leavingAnimation,
+                queryParamsHandling: 'preserve'
+              }
+              this.navCtrl.navigateBack("/home/tabs/notifications-tab", animations);
             }
             return;
           }

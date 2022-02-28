@@ -46,7 +46,7 @@
             </ion-item>
   
             <app-calendar
-              *ngIf="(fromTab === tabsEnum.RESERVATIONS && (reservationDay$ | async)) || fromTab === tabsEnum.PROFILE || fromTab === tabsEnum.STORES"
+              *ngIf="(fromTab === tabsEnum.RESERVATIONS && (reservationDay$ | async)) || fromTab === tabsEnum.PROFILE || fromTab === tabsEnum.STORES || fromTab === tabsEnum.NOTIFICATIONS"
               [calendarEvents]="calendarEvents"
               [refresh]="refresh"
               [availabilityLoading]="availabilityLoading"

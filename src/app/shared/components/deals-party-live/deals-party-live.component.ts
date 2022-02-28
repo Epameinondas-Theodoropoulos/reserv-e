@@ -128,6 +128,8 @@ export class DealsPartyLiveComponent implements OnInit {
                       ],
                       animations
                     );
+                } else if(this.fromTab === TabsEnum.NOTIFICATIONS) {
+                  this.navCtrl.navigateForward(['/', 'home', 'tabs', 'notifications-tab', 'store', this.storeId, 'store-step-deals'], animations);
                 }
 
               });

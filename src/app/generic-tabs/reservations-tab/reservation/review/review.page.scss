@@ -20,19 +20,6 @@ app-rating {
 }
 
 .stars-counters {
-    
-    // .bottom-line {
-    //     border-bottom: 2px solid #aa93c1;
-    //     border-left: 2px solid #aa93c1;
-    //     border-right: 2px solid #aa93c1;
-    // }
-    
-    // .top-line {
-    //     border-top: 2px solid #aa93c1;
-    //     border-left: 2px solid #aa93c1;
-    //     border-right: 2px solid #aa93c1;
-    // }
-
     .top-line::part(native){
         flex-direction: column;
     }
@@ -42,7 +29,14 @@ app-rating {
     }
 }
 
-
 ion-note {
     font-size: 0.9em;
+    align-self: center;
+}
+
+ion-item {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+    --padding-end: 0;
 }

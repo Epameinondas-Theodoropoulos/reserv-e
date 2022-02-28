@@ -1,6 +1,6 @@
 import { Injectable, Renderer2 } from "@angular/core";
 import { AlertController, MenuController, NavController } from "@ionic/angular";
-import { StoreTypeIdEnum } from "src/app/shared/models/enums.model";
+import { StoreTypeIdEnum, TabsEnum } from "src/app/shared/models/enums.model";
 import { CitiesData } from "src/app/shared/models/location.model";
 import { LocationService } from "src/app/shared/services/location.service";
 import { SharedDataService } from "src/app/shared/services/shared-data.service";
@@ -101,7 +101,7 @@ export class HomeChoicesPresenter {
         let animations: NavigationOptions = {
           animation: enter_leavingAnimation,
           queryParams: {
-            fromTab: 'stores-tab'
+            fromTab: TabsEnum.STORES
           },
         };
         this.navCtrl.navigateForward(['/home/tabs/stores-tab/store', companyId], animations); 

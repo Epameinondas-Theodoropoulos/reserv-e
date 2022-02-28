@@ -1,12 +1,14 @@
 import { Availability, DealsAvailability } from "../models/Availability.model"
 import { BarReservedSeats } from "../models/BarSeatsInfo.model"
+import { CitiesListing } from "../models/CitiesListing.model"
 import { Details } from "../models/Details.model"
 import { DetailsType } from "../models/DetailsType.model"
-import { BarSeatsNameEnum, DetailTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
+import { BarSeatsNameEnum, DetailTypeEnum, NotificationTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
 import { ListingStore } from "../models/ListingStore.model"
 import { ListingStores } from "../models/listingStores.model"
 import { Music } from "../models/Music.model"
+import { Notifications } from "../models/Notifications.model"
 import { PointsConfiguration } from "../models/PointsOffers.model"
 import { RecentReservations } from "../models/RecentReservations.model"
 import { Reservation } from "../models/Reservation.model"
@@ -54655,7 +54657,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Mylos-1',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 1, 18, 0, 30),
+        wishDate: new Date(2022, 2, 18, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -54689,7 +54691,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 3,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 1, 22, 1, 30),
+        wishDate: new Date(2022, 2, 22, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -54723,7 +54725,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: StoreTypeIdEnum.rakadika,
-        wishDate: new Date(2022, 1, 25, 21, 30),
+        wishDate: new Date(2022, 2, 25, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -54757,7 +54759,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.liveStages,
-        wishDate: new Date(2022, 1, 22, 1, 30),
+        wishDate: new Date(2022, 2, 22, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -54803,7 +54805,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bar 1',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 1, 24, 12, 30),
+        wishDate: new Date(2022, 2, 24, 12, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -54882,7 +54884,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Bar With Plan',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 1, 24, 22, 30),
+        wishDate: new Date(2022, 2, 24, 22, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -54997,7 +54999,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club with Plan',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 1, 25, 0, 30),
+        wishDate: new Date(2022, 2, 25, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -55043,7 +55045,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Bolivar with plan',
         storeType: StoreTypeIdEnum.barClubs,
-        wishDate: new Date(2022, 1, 25, 0, 30),
+        wishDate: new Date(2022, 2, 25, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -55089,7 +55091,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bolivar regular',
         storeType: StoreTypeIdEnum.barClubs,
-        wishDate: new Date(2022, 1, 25, 0, 30),
+        wishDate: new Date(2022, 2, 25, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -55965,7 +55967,6 @@ export let DetailTypes: DetailsType[] = [
     }
 ];
 
-
 export let StepDealsAvailability: DealsAvailability = {
     
     availability: ((Math.floor(Math.random() * 10) + 1) > 5) ? true : false,
@@ -56021,7 +56022,7 @@ export let DETAILS: Details = {
     rulesOfStore: "rulesOfStorerulesOfStorerulesOf....StorerulesOfStorerulesOfStorerulesOfStorerul....esOfStorerulesOfStorerulesOfStorerulesOfStorerulesOfStore"
 }
 
-export let CITIES = {
+export let CITIES: CitiesListing = {
     currentCity: {
         id: 1,
         name: 'Αθήνα'
@@ -56045,155 +56046,6 @@ export let CITIES = {
         }
     ]
 }
-
-let _perioxes = [
-    {
-      id: 1,
-      onoma: 'Αθήνα',
-      // subPerioxes: [
-      //   {
-      //       id: 1.1,
-      //     onoma: 'Ανατολική Αττική'
-      //   },
-      //   {
-      //       id: 1.2,
-      //     onoma: 'Κέντρο'
-      //   },
-      //   {
-      //       id: 1.3,
-      //     onoma: 'Δυτικά Προάστια',
-      //     subMeroi: [
-      //       {
-      //           id: 1.31,
-      //         onoma: 'Ίλιον'
-      //       },
-      //       {
-      //           id: 1.32,
-      //         onoma: 'Πετρούπολη'
-      //       },
-      //       {
-      //           id: 1.33,
-      //         onoma: 'Αιγάλεω'
-      //       },
-      //       {
-      //           id: 1.34,
-      //         onoma: 'Χαιδάρι'
-      //       },
-      //       {
-      //           id: 1.35,
-      //         onoma: 'Καματερό'
-      //       },
-      //       {
-      //           id: 1.36,
-      //         onoma: 'Άγιοι Ανάργυροι'
-      //       },
-      //     ]
-      //   },
-      //   {
-      //       id: 1.4,
-      //     onoma: 'Νότια Προάστια'
-      //   },
-      //   {
-      //       id: 1.5,
-      //     onoma: 'Μεσόγεια'
-      //   },
-      //   {
-      //       id: 1.6,
-      //     onoma: 'Πειραιάς και Περίχωρα'
-      //   },
-      //   {
-      //       id: 1.7,
-      //     onoma: 'Βόρεια Προάστια',
-      //     subMeroi: [
-      //       {
-      //           id: 1.71,
-      //         onoma: 'Κηφησιά'
-      //       },
-      //       {
-      //           id: 1.72,
-      //         onoma: 'Άνοιξη'
-      //       },
-      //       {
-      //           id: 1.73,
-      //         onoma: 'Χαλάνδρι'
-      //       },
-      //     ]
-      //   },
-      //   {
-      //       id: 1.8,
-      //     onoma: 'Βορειοδυτικά Προάστια'
-      //   },
-      // ]
-    },
-    {
-        id: 2,
-      onoma: 'Θεσσαλονίκη',
-      // subPerioxes: [
-      //   {
-      //       id: 2.1,
-      //     onoma: 'Ανατολική Θεσσαλονίκη',
-      //     subMeroi: [
-      //       {
-      //           id: 2.11,
-      //         onoma: 'Ανάληψη'
-      //       },
-      //       {
-      //           id: 2.12,
-      //         onoma: 'Χαριλάου'
-      //       },
-      //       {
-      //           id: 2.13,
-      //         onoma: 'Καλαμαριά'
-      //       },
-      //       {
-      //           id: 2.14,
-      //         onoma: 'Τούμπα'
-      //       },
-      //     ]
-      //   },
-      //   {
-      //       id: 2.2,
-      //     onoma: 'Δυτική Θεσσαλονίκη',
-      //     subMeroi: [
-      //       {
-      //           id: 2.21,
-      //         onoma: 'Διαβατά'
-      //       },
-      //       {
-      //           id: 2.22,
-      //         onoma: 'ΑνάΕύοσμοςληψη'
-      //       },
-      //       {
-      //           id: 2.23,
-      //         onoma: 'Νεάπολη'
-      //       },
-      //     ]
-      //   },
-      //   {
-      //       id: 2.3,
-      //     onoma: 'Κεντρική Θεσσαλονίκη'
-      //   },
-      //   {
-      //       id: 2.4,
-      //     onoma: 'Περίχωρα Θεσσαλονίκης'
-      //   },
-      //   {
-      //       id: 2.5,
-      //     onoma: 'Υπόλοιπο Νομού Θεσσαλονίκης'
-      //   },
-      // ]
-    },
-    {
-        id: 3,
-      onoma: 'Πάτρα'
-    }
-]
-
-// let perioxes = {
-//     currentCityId: 1,
-//     currentCity: 'Αθήνα',
-//     perioxes: this._perioxes
-// }
 
 export let NEW_ENTRY_STORES: ListingStores[] = [
     {
@@ -56366,5 +56218,50 @@ export let MUSIC: Music[] = [
     {
         id: 10,
         name: 'Mainstream Ελληνικα'
+    }
+]
+
+// επιστρεφει τις τελευταιες 25 ενημερωσεις. ΘΑ μου ερχονται ηδη μαζι και με general και με user notitifcations. Αν ο χρηστης τις εχει διαβασει ολες ( αυτο θα γινεται στο backeend),
+// θα επιστρεφει αδειο πινακα. Αλλιως αν καποια δεν την εχει διαβασει δεν θα τις εμφανιζει. Θα ερχονται παντα οι 20 πιο προσφατες. Οποτε αν εχει διαβασει απο τις 20 πιο προσφατες τις 10, 
+// θα μου ερθουν μετα οι 10. Δηλαδη δεν θα συμπληρωθουν με πιο παλιες. Ειναι σαν stack. μπαινουν απο πανω και διατηρουμε παντα τον ιδιο αριθμο .
+// ΜΕ το token θα αναγνωριζει αν θα πρεπει να στειλει του χρηστη τις ενημερωσεις που τον αφοορουν ή οχι. 
+export let NOTIFICATIONS: Notifications[] = [
+    {
+        id: 1,
+        title: 'Καλώς ήρθατε στην εφαρμογή μας',
+        content:'Το Reserve σε ευχαριστεί για την εγγραφή σου. Ελπίζουμε να απολάυσεις τα προνόμια που δίνει η εφαρμογή μας. Η εφαρμογή ξεκίνησε όπως όλες οι καλές ιδέες. Μέσα απο συζητήσεις με φίλους και τις παρέες έιδαμε ότι κάτι λείπει από την Ελληνική αγορά. Ελπίζουμε να σε βοηθήσουμε να έχεις πιο ξεκούραστες αλλά και πιο προσιτές κρατήσεις',
+        type: NotificationTypeEnum.GENERAL,
+        storeId: 0
+    },
+    {
+        id: 2,
+        title: 'Ενημέρωση από Mylos Club',
+        content: 'Σας ενημερώνουμε ότι προστέθηκε Deal για την ημέρα Πέμπτη. Σειρετε αριστερα για να δείτε το προγραμμα του μαγαζιού',
+        type: NotificationTypeEnum.STORE,
+        storeId: 1
+    },
+    {
+        id: 3,
+        img: '../../../assets/img/drink.jpg',
+        title: 'Ενημέρωση από Mylos Club',
+        content: 'Σας ενημερώνουμε ότι προστέθηκε Deal για την ημέρα Πέμπτη. Σειρετε αριστερα για να δείτε το προγραμμα του μαγαζιού',
+        type: NotificationTypeEnum.STORE,
+        storeId: 1
+    },
+    {
+        id: 4,
+        img: '../../../assets/img/bar.jpg',
+        title: 'Ενημέρωση από Ηλισια Πεδια',
+        content: 'Σας ενημερώνουμε ότι προστέθηκε Deal για την ημέρα Πέμπτη. Σειρετε αριστερα για να δείτε το προγραμμα του μαγαζιού',
+        type: NotificationTypeEnum.STORE,
+        storeId: 3
+    },
+    {
+        id: 5,
+        img: '../../../assets/img/balloons.png',
+        title: 'Ενημέρωση από Reserve',
+        content: 'Σας ενημερώνουμε ότι λόγο ότι είστε εξαιρετικός χρήστης της εφαρμογής μας σας δίνουμε το κουπόνι AS234fd για να το χρησιμοποιείσεται σε όποια κράτηση θέλετε',
+        type: NotificationTypeEnum.GENERAL,
+        storeId: 0
     }
 ]

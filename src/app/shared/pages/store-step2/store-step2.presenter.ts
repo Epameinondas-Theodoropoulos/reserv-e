@@ -6,7 +6,6 @@ import {
 } from "@angular/core";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import {
-  ActionSheetButton,
   ActionSheetController,
   AlertController,
   IonContent,
@@ -18,7 +17,7 @@ import {
 } from "@ionic/angular";
 import { MonthViewDay } from "calendar-utils";
 import { ActivatedRoute, Router } from "@angular/router";
-import { BehaviorSubject, interval, Subject, Subscription } from "rxjs";
+import { BehaviorSubject, Subject, Subscription } from "rxjs";
 import {
   CalendarEvent,
   CalendarMonthViewBeforeRenderEvent,
@@ -29,26 +28,23 @@ import RRule from "rrule";
 import { ViewPeriod } from "calendar-utils";
 import { PickerOptions } from "@ionic/core";
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
-import { DealModal } from "../../models/DealModal.model";
 import { StoresService } from "../../services/stores.service";
 import { Reservations } from "../../models/Reservations.model";
 import { ListingStore } from "../../models/ListingStore.model";
 import { MinimumReservation } from "../../models/minimumReservation.model";
 import { ListingSchedule } from "../../models/ListingSchedule.model";
-import { BarSeatsNameEnum, CountersEnum, FloorPlanChoicesEnum, StoreTypeIdEnum, TabsEnum } from "../../models/enums.model";
+import { CountersEnum, FloorPlanChoicesEnum, StoreTypeIdEnum, TabsEnum } from "../../models/enums.model";
 import { StorageService } from "../../../shared/services/storage.service";
 import { StoreStep2Service } from "../../../shared/services/store-step2.service";
 import { enter_leavingAnimation, leavingAnimation } from "../../animation";
 import { ReservationDetails } from "../../models/ReservationDetails.model";
-import { DealModalPage } from "../deal-modal/deal-modal.page";
 import { DayTimes } from "../../models/DayTimes.model";
 import { Availability } from "../../models/Availability.model";
 import { RecurringEvent } from "../../models/RecurringEvent.model";
 import * as _ from 'lodash';
-import { BarSeatsInfo, BarSeatsInfoDetails, BarSelectedSeatsInfo, SeatInfoDetails, SeatsInfo, SelectedSeatsInfo } from "../../models/SeatsInfo.model";
-import { FloorPlanInfo, ReservedSeatsInfo } from "../../models/FloorPlanInfo.model";
+import { BarSeatsInfo, BarSeatsInfoDetails, BarSelectedSeatsInfo, SelectedSeatsInfo } from "../../models/SeatsInfo.model";
+import { ReservedSeatsInfo } from "../../models/FloorPlanInfo.model";
 import { DetailsModalPage } from "../details/details-modal.page";
-import { LOGO_IMAGE } from "../../services/mock-data.service";
 import { BarReservedSeats, BarReservedSeatsInfo } from "../../models/BarSeatsInfo.model";
 import { ReservationInfo } from "../../models/ReservationInfo.model";
 import { Days } from "../../models/Days.model";
@@ -227,7 +223,6 @@ export class StoreStep2Presenter {
     private pickerController: PickerController,
     private loadingCtrl: LoadingController,
     private router: Router,
-    private actionSheetController: ActionSheetController,
     private alertCtrl: AlertController
   ) {}
 
@@ -275,13 +270,13 @@ export class StoreStep2Presenter {
               animation: leavingAnimation,
             };
 
-            if (this.fromTab === "profile-tab") {
+            if (this.fromTab === TabsEnum.PROFILE) {
               this.navCtrl.navigateBack(
                 "/home/tabs/profile-tab/" + this.fromPage,
                 animations
               );
             } else {
-              this.navCtrl.navigateBack("/home/" + this.fromTab, animations);
+              this.navCtrl.navigateBack("/home/tabs/" + this.fromTab, animations);
             }
 
             return;
@@ -312,21 +307,27 @@ export class StoreStep2Presenter {
                     const animations: NavigationOptions = {
                       animation: leavingAnimation,
                     };
-                    if (this.fromTab === "stores-tab") {
+                    if (this.fromTab === TabsEnum.STORES) {
                       this.navCtrl.navigateBack(
                         "/home/tabs/stores-tab/store/" + this.storeId
                       );
-                    } else if (this.fromTab === "profile-tab") {
+                    } else if (this.fromTab === TabsEnum.PROFILE) {
                       this.navCtrl.navigateBack(
                         "/home/tabs/profile-tab/" +
                           this.fromPage +
                           "/store/" +
                           this.storeId
                       );
-                    } else if (this.fromTab === "reservations-tab") {
+                    } else if (this.fromTab === TabsEnum.RESERVATIONS) {
                       this.navCtrl.navigateBack(
                         "/home/tabs/reservations-tab/reservation/" +
                           this.reservationId,
+                        animations
+                      );
+                    } else if(this.fromTab === TabsEnum.NOTIFICATIONS) {
+                      this.navCtrl.navigateBack(
+                        "/home/tabs/notifications-tab/store/" +
+                          this.storeId,
                         animations
                       );
                     }
@@ -1516,7 +1517,14 @@ export class StoreStep2Presenter {
             animations
         );
         this.storage.remove("reservationInfo");
-    }
+    } else if(this.fromTab === TabsEnum.NOTIFICATIONS) {
+      const animations: NavigationOptions = { 
+          animation: leavingAnimation,
+          queryParamsHandling: 'preserve'
+      }
+      this.storage.set('back-to-store', true);
+      this.navCtrl.navigateBack(['/', 'home', 'tabs','notifications-tab', 'store', this.store.id], animations);
+  }
 
   }
 

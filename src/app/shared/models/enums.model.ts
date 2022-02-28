@@ -81,3 +81,16 @@ export enum BarSeatsNameEnum {
     POUF = 'Πουφ',
     BED = 'Κρεβάτι'
 }
+
+export enum AboutEnum {
+    WHAT_IS = 'about-whatis',
+    HOW_WORKS = 'about-howWorks',
+    FAQ = 'about-faq',
+    TERM_OF_USE = 'about-termsOfUse',
+    PRIVACY_POLICY = 'about-pivacyPolicy'
+}
+
+export enum NotificationTypeEnum {
+    GENERAL = 'general',
+    STORE = 'store'
+}

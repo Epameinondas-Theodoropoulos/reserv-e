@@ -10,7 +10,7 @@ import { StoresService } from 'src/app/shared/services/stores.service';
 import { ReviewsService } from '../reviews.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
-import { DetailTypeEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DetailTypeEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/models/enums.model';
 
 @Component({
   selector: 'app-review-detail',
@@ -89,7 +89,7 @@ export class ReviewDetailPage implements OnInit {
 
   reservationAgain(): void {
     this.fromPage = 'reviews/review-detail/' + this.reservation.id;
-    this.fromTab = 'profile-tab';
+    this.fromTab = TabsEnum.PROFILE;
     const animations: NavigationOptions = { 
       animation: enter_leavingAnimation,
       relativeTo: this.route,

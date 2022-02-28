@@ -12,7 +12,7 @@ import * as _ from 'lodash';
 import { FiltersModalPage } from './filters-modal/filters-modal.page';
 import { Subscription } from 'rxjs';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
-import { ClassificationEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ClassificationEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/models/enums.model';
 import { DatePipe } from '@angular/common'
 import { StoreTabService } from '../../shared/services/store-tab.service';
 import {OverlayEventDetail} from '@ionic/core'; 
@@ -81,6 +81,7 @@ export class StoresTabPage implements OnInit {
   recentReservationsLoading: boolean;
   recentReservationsLoadingSkeleton: boolean;
   subs: Subscription[] = [];
+  tabsEnum = TabsEnum;
 
   constructor(
     private modalCtrl: ModalController,
@@ -552,7 +553,7 @@ export class StoresTabPage implements OnInit {
       animation: enter_leavingAnimation,
       relativeTo: this.route,
       queryParams: {
-        fromTab: 'stores-tab'
+        fromTab: TabsEnum.STORES
       },
     };
     this.navCtrl.navigateForward(['../store', reservation.companyId], animations); 

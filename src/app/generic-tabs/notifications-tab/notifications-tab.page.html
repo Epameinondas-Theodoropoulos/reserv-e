@@ -3,23 +3,48 @@
     <ion-title slot="start">
       Ειδοποιήσεις
     </ion-title>
-
-    <ion-buttons slot="end" mode="md" >
+    <!-- <ion-buttons slot="end" mode="md" >
       <ion-button class="gear-btn" expand="full" (click)="goSettings()">
         <ion-icon name="cog-outline"></ion-icon>
       </ion-button>
-    </ion-buttons>
+    </ion-buttons> -->
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+  <!-- <ion-item>
+    <ion-label>
+      {{generalNotifications}} - {{userNotifications}}
+    </ion-label>
+  </ion-item> -->
 
-  <div *ngIf="!loading">
-    <ion-virtual-scroll [items]="notifications" >
-      <div *virtualItem="let notification;">
+  <!-- <ion-virtual-scroll *ngIf="!loading" [items]="notifications" approxItemHeight="50px" #virtualScroll> -->
+    <ion-item-sliding *ngFor="let notification of notifications" >
+      <ion-item>
+        <ion-card>
+          <div *ngIf="notification.img" [id]="'image'+notification.id" class="image" >
+            <ion-img [src]="notification.img" ></ion-img>
+          </div>
+          
 
-      </div>
-    </ion-virtual-scroll>
-  </div>
-
+          <ion-card-header>
+            <ion-card-title>{{notification.title}}</ion-card-title>
+            
+          </ion-card-header>
+          <ion-card-content>
+            <ion-text>{{notification.content}}</ion-text>
+          </ion-card-content>
+        </ion-card>
+      </ion-item>
+  
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="deleteNotification(notification)">
+          <ion-icon slot="icon-only" name="trash" ></ion-icon>
+        </ion-item-option>
+        <ion-item-option (click)="goToStore(notification)" *ngIf="notification.type === notificationTypeEnum.STORE">
+          <ion-icon slot="icon-only" name="arrow-redo-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  <!-- </ion-virtual-scroll> -->
 </ion-content>

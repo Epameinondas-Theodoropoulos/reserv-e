@@ -1,9 +1,7 @@
-export class Deals {
-    constructor(
-        public id: number,
-        public price: number,
-        public description: string,
-        public maxPeople: number,
-        public quantity?: number
-    ){}
+export interface Deals {
+    id: number;
+    price: number;
+    description: string;
+    maxPeople: number;
+    quantity?: number;
 }

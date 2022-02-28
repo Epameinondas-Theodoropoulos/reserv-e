@@ -144,6 +144,8 @@ export class StoreStep3Page implements OnInit, OnDestroy {
       this.presenter.completeReservation('reservations-tab', this.reservationId, this.route);
     } else if (this.url.includes('stores-tab')) {
       this.presenter.completeReservation('stores-tab', 0, this.route);
+    } else if (this.url.includes('notifications-tab')) {
+      this.presenter.completeReservation('notifications-tab', 0, this.route);
     }
   }
 

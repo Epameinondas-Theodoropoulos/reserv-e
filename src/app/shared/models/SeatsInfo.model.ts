@@ -36,7 +36,7 @@ export interface BarSeatsInfoDetails {
     minPeople: number;
     maxPeople: number;
     minPrice: number;
-    seatName: string;
+    seatName: BarSeatsNameEnum;
 }
 
 export interface BarSelectedSeatsInfo {
@@ -47,5 +47,5 @@ export interface BarSelectedSeatsInfo {
     minPeople: number;
     maxPeople: number;
     minPrice: number;
-    seatName: string;
+    seatName: BarSeatsNameEnum;
 }

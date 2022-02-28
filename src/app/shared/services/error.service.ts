@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
-import { AlertController, LoadingController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { leavingAnimation } from "../animation";
 import { TabsEnum } from "../models/enums.model";
@@ -13,6 +13,7 @@ export class ErrorService {
         private router: Router,
         private navCtrl: NavController,
         private loadingCtrl: LoadingController,
+        private menuCtrl: MenuController
     ){}
 
     async presentFailedAlert(header: string, msg: string, from?: string, data?: any) {
@@ -29,6 +30,7 @@ export class ErrorService {
                 }
                 // const previous: string = this.router.url.replace('final', 'store-step3')
                 // this.navCtrl.navigateBack(previous);
+                debugger;
                 if(from?.includes('profile-tab/reviews') || from?.includes('profile-tab/points') || from?.includes('profile-tab/favourites')) {
                   if(from?.includes('profile-tab/reviews/review-detail')) {
                     this.navCtrl.navigateBack('/home/tabs/profile-tab/reviews', options);
@@ -45,7 +47,9 @@ export class ErrorService {
                   this.navCtrl.navigateBack('/home/tabs/reservations-tab/reservation/' + data, options);
                 } else if(from?.includes('step2-stores-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/stores-tab/store/' + data, options);
-                }  else if(from?.includes('step2-profile-tab')) {
+                } else if(from?.includes('step2-notifications-tab')) {
+                  this.navCtrl.navigateBack('/home/tabs/notifications-tab/store/' + data, options);
+                } else if(from?.includes('step2-profile-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/profile-tab/favourites/store/' + data, options);
                 } else if(from === 'final') {
                   if(this.router.url.includes(TabsEnum.STORES)) {
@@ -66,6 +70,10 @@ export class ErrorService {
                   this.alertCtrl.dismiss();
                   this.loadingCtrl.create({keyboardClose: true}).then(loadingCtrlEl => {
                     loadingCtrlEl.present();
+                  });
+                }  else if(from?.includes('no-user')) {
+                  this.navCtrl.navigateBack(['/home/tabs/home-choices'], options).finally(() => {
+                    this.menuCtrl.open('m1');
                   });
                 } else if(!this.router.url.includes('auth') && !this.router.url.includes('home-choices')) {
                   const optionsHome: NavigationOptions = {
@@ -104,6 +112,8 @@ export class ErrorService {
                 this.navCtrl.navigateBack(['/home/tabs/profile-tab/favourites/store', companyId], options);
               } else if (from.includes('stores-tab')) {
                 this.navCtrl.navigateBack(['/home/tabs/stores-tab/store/', companyId] , options);
+              } else if (from.includes('notifications-tab')) {
+                this.navCtrl.navigateBack(['/home/tabs/notifications-tab/store/', companyId] , options);
               }
             }
           }

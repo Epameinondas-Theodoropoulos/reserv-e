@@ -63,7 +63,7 @@ export class InfoServiceService {
                 return mappedReviews;
             }),
             catchError(error => {
-                from = from.includes('stores-tab') ? 'stores-tab' : from;
+                from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
                 this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
                 return of(null);
             })
@@ -133,7 +133,7 @@ export class InfoServiceService {
             
             }),
             catchError(error => {
-                from = from.includes('stores-tab') ? 'stores-tab' : from;
+                from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
                 this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
                 return of(null);
                 // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
@@ -150,7 +150,7 @@ export class InfoServiceService {
         return of('terms')
         .pipe(
             catchError(error => {
-                from = from.includes('stores-tab') ? 'stores-tab' : from;
+                from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
                 this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των όρων', from, companyid);
                 return of(null);
                 // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);

@@ -49,8 +49,8 @@
 
 <ion-footer *ngIf="!isLoading && !reservation.cancelled">
   <ion-grid>
-    <ion-row>
-      <ion-col size="6">
+    <ion-row class="ion-align-items-center">
+      <ion-col size="6" >
         <ion-button (click)="cancelReservation()" fill="outline" [disabled]="disableCancel()" >
           Ακύρωση Κράτησης
         </ion-button>

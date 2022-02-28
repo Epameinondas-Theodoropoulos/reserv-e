@@ -30,7 +30,7 @@ export class SideMenuService {
             take(1),
             switchMap((userId: number) => {
                 if(!userId) {
-                    return EMPTY;
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
                 let fullname: Observable<{
@@ -46,7 +46,7 @@ export class SideMenuService {
                 });
             }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού');
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού', 'no-user');
                 return EMPTY;
             })
         );
@@ -64,7 +64,7 @@ export class SideMenuService {
                 return of(true).pipe(delay(2000));
             }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αποθήκευση των επιλογών σας');
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αποθήκευση των επιλογών σας', 'no-user');
                 return EMPTY;
             })
         )
@@ -85,7 +85,7 @@ export class SideMenuService {
                 return this.authService.logout();
             }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην διαγραφή του λογαριασμού');
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην διαγραφή του λογαριασμού', 'no-user');
                 return EMPTY;
             })
         )

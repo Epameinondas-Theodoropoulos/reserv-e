@@ -9,6 +9,8 @@ import { RouteView, StackEvent } from '@ionic/angular/directives/navigation/stac
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { LocationService } from '../shared/services/location.service';
+import { SharedDataService } from '../shared/services/shared-data.service';
+import { Notifications } from '../shared/models/Notifications.model';
 
 @Component({
   selector: 'app-home',
@@ -25,15 +27,14 @@ export class HomePage implements OnInit, OnDestroy {
   showTabs: boolean = true;
   closed$ = new Subject<any>();
   previous: string = '';
+  notificationsNumber: number = 0;
 
   constructor(
     private router: Router,
     private routerOutlet: IonRouterOutlet,
     private storage: StorageService,
-    private locationService: LocationService,
-    private renderer: Renderer2,
-    private menuCtrl: MenuController,
-    private animationCtrl: AnimationController
+    private sharedDataService: SharedDataService,
+    private animationCtrl: AnimationController,
   ) {
   }
 
@@ -52,6 +53,7 @@ export class HomePage implements OnInit, OnDestroy {
       if(
         url.includes('/stores-tab') ||
         url.includes('/reservation/') || 
+        url.includes('/notifications-tab/') ||
         url.includes('/profile-tab/logariasmos') || 
         url.includes('/profile-tab/favourites') || 
         url.includes('/profile-tab/points') || 
@@ -73,10 +75,20 @@ export class HomePage implements OnInit, OnDestroy {
         this.tabTransition(this.tabBar);
       } else if(url.includes('/stores-tab') || this.previous.includes('/stores-tab')) {
         this.tabTransition(this.tabBar);
+      } else if(url.includes('/notifications-tab/') || this.previous.includes('/notifications-tab/')) {
+        this.tabTransition(this.tabBar);
       } 
 
       this.previous = e['url'];
-    })
+    });
+
+    this.sharedDataService.notifications.subscribe(notifications => {
+      if(notifications?.length > 0) {
+        this.notificationsNumber = notifications.length ;
+      } else {
+        this.notificationsNumber = 0;
+      }
+    });
     
   }
 

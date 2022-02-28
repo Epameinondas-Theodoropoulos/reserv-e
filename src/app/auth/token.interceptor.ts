@@ -18,7 +18,6 @@ export class TokenInterceptor implements HttpInterceptor {
   constructor(public authService: AuthService) {}
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
-    // "https://eclubbing-webapi.azurewebsites.net/rest/api/listing" --> etsi fainetai to request.url
     if(
       request.url.includes(environment.domain + environment.endpoints.search.searchresults) ||
       request.url.includes(environment.domain + environment.endpoints.listing.recentReservations) ||

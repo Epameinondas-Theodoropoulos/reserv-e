@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { LoadingController, ModalController } from '@ionic/angular';
+import { Subscription } from 'rxjs';
+import { AboutEnum } from '../../models/enums.model';
 import { PointsConfiguration, PointsOffers } from '../../models/PointsOffers.model';
 import { SideMenuService } from '../../services/side-menu.service';
 
@@ -18,6 +20,7 @@ export class DetailsModalPage implements OnInit {
   pointsRakadika: PointsConfiguration[];
   pointsLiveStages: PointsConfiguration[];
   aboutLoading: boolean;
+  subs: Subscription[] = [];
 
   constructor(
     private modalCtrl: ModalController,
@@ -26,7 +29,16 @@ export class DetailsModalPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    console.log(this.pointsOffers)
+    
+  }
+
+  ionViewWillEnter() {
+    this.modalFunctionality();
+  }
+
+  async modalFunctionality() {
+    console.log(this.from)
+    // console.log(this.pointsOffers)
     if(this.from === 'points') {
       // this.pointsClubs = this.pointsOffers.points.filter(point => point.companytype === 1);
       // this.pointsRakadika = this.pointsOffers.points.filter(point => point.companytype === 2);
@@ -37,57 +49,61 @@ export class DetailsModalPage implements OnInit {
 
     } else {
       this.aboutLoading = true;
-      this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
-        loadingEl.present();
-        switch (this.from) {
-          case 'about-whatis':
-            this.sideMenuService.whatIs('whatIs').subscribe(text => {
-              this.text = text;
-              this.aboutLoading = false;
-              this.loadingCtrl.dismiss();
-            });
-            break;
-        
-          case 'about-howWorks':
-            this.sideMenuService.howWorks('howWorks').subscribe(text => {
-              this.text = text;
-              this.aboutLoading = false;
-              this.loadingCtrl.dismiss();
-            });
-            break;
-              
-          case 'about-faq':
-            this.sideMenuService.faq('faq').subscribe(text => {
-              this.text = text;
-              this.aboutLoading = false;
-              this.loadingCtrl.dismiss();
-            });
-            break;
+      const loader = await this.getLoadingIndicator();
+      switch (this.from) {
+        case AboutEnum.WHAT_IS:
+          this.subs.push(this.sideMenuService.whatIs(AboutEnum.WHAT_IS).subscribe(text => {
+            this.text = text;
+            this.aboutLoading = false;
+            loader.dismiss();
+          }));
+          break;
+      
+        case AboutEnum.HOW_WORKS:
+          this.subs.push(this.sideMenuService.howWorks(AboutEnum.HOW_WORKS).subscribe(text => {
+            this.text = text;
+            this.aboutLoading = false;
+            loader.dismiss();
+          }));
+          break;
             
-          case 'about-termsOfUse':
-            this.sideMenuService.termsOfUse('termsOfUse').subscribe(text => {
-              this.text = text;
-              this.aboutLoading = false;
-              this.loadingCtrl.dismiss();
-            });
-            break;
-            
-          case 'about-pivacyPolicy':
-            this.sideMenuService.pivacyPolicy('pivacyPolicy').subscribe(text => {
-              this.text = text;
-              this.aboutLoading = false;
-              this.loadingCtrl.dismiss();
-            });
-            break;
-        }
-      });
-  
+        case AboutEnum.FAQ:
+          this.subs.push(this.sideMenuService.faq(AboutEnum.FAQ).subscribe(text => {
+            this.text = text;
+            this.aboutLoading = false;
+            loader.dismiss();
+          }));
+          break;
+          
+        case AboutEnum.TERM_OF_USE:
+          this.subs.push(this.sideMenuService.termsOfUse(AboutEnum.TERM_OF_USE).subscribe(text => {
+            this.text = text;
+            this.aboutLoading = false;
+            loader.dismiss();
+          }));
+          break;
+          
+        case AboutEnum.PRIVACY_POLICY:
+          this.subs.push(this.sideMenuService.pivacyPolicy(AboutEnum.PRIVACY_POLICY).subscribe(text => {
+            this.text = text;
+            this.aboutLoading = false;
+            loader.dismiss();
+          }));
+          break;
+      }
     }
-
-
   }
 
-  dismissModal() {
+  async getLoadingIndicator() {
+    const loading = await this.loadingCtrl.create({
+        message: 'Please wait...',
+        keyboardClose: true
+    });
+    loading.present();
+    return loading;
+}
+
+  dismissModal(): void {
     this.modalCtrl.dismiss();
   }
 

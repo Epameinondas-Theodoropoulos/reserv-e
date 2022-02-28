@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { AnimationBuilder, AnimationController, IonNav, IonRouterOutlet, MenuController, ModalController, NavController } from '@ionic/angular';
+import { AnimationBuilder, AnimationController, IonRouterOutlet, MenuController, ModalController, NavController } from '@ionic/angular';
 import { ModalBaseComponent } from '../../../shared/components/modal-base/modal-base.component';
-import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation, leavingAnimation}  from '../../../shared/animation';
-import {enterModalAnimation as enterAnimation}  from '../../../shared/animation';
+import {enter_leavingAnimation, leavingAnimation}  from '../../../shared/animation';
 import { ChangePasswordComponent } from './change-password/change-password.component';
-// import { ChangePhoneComponent } from './change-phone/change-phone.page';
-import { FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { LogariasmosService } from './logariasmos.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 
@@ -50,7 +48,6 @@ export class LogariasmosPage implements OnInit {
     private routerOutlet: IonRouterOutlet,
     private animationCtrl: AnimationController, //xrisimopoieitai mesa sto bind tou animation
     private fb: FormBuilder,
-    private router: Router,
     private logariasmosService: LogariasmosService,
     private navCtrl: NavController,
     private menuCtrl: MenuController,

@@ -8,6 +8,7 @@ import { ProfileTabPage } from './profile-tab.page';
 import { SharedModule } from '../../shared/shared.module';
 import { RouterModule, Routes } from '@angular/router';
 import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
+import { ProfileTabGuard } from './profile-tab.guard';
 
 const routes: Routes = [
   {
@@ -17,19 +18,23 @@ const routes: Routes = [
   },
   {
     path: 'logariasmos',
-    loadChildren: () => import('./logariasmos/logariasmos.module').then( m => m.LogariasmosPageModule)
+    loadChildren: () => import('./logariasmos/logariasmos.module').then( m => m.LogariasmosPageModule),
+    canActivate: [ProfileTabGuard]
   },
   {
     path: 'favourites',
-    loadChildren: () => import('./favourites/favourites.module').then( m => m.FavouritesPageModule)
+    loadChildren: () => import('./favourites/favourites.module').then( m => m.FavouritesPageModule),
+    canActivate: [ProfileTabGuard]
   },
   {
     path: 'points',
-    loadChildren: () => import('./points/points.module').then( m => m.PointsPageModule)
+    loadChildren: () => import('./points/points.module').then( m => m.PointsPageModule),
+    canActivate: [ProfileTabGuard]
   },
   {
     path: 'reviews',
-    loadChildren: () => import('./reviews/reviews.module').then( m => m.ReviewsPageModule)
+    loadChildren: () => import('./reviews/reviews.module').then( m => m.ReviewsPageModule),
+    canActivate: [ProfileTabGuard]
   },
   {
     path: '**',

@@ -9,7 +9,7 @@ import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { NativeGeocoder, NativeGeocoderOptions, NativeGeocoderResult } from '@ionic-native/native-geocoder/ngx';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { StoreTabService } from 'src/app/shared/services/store-tab.service';
-import { DetailTypeEnum, StarsClassificationEnum, StoreTypeIdEnum } from '../../models/enums.model';
+import { DetailTypeEnum, StarsClassificationEnum, StoreTypeIdEnum, TabsEnum } from '../../models/enums.model';
 import { ListingStore } from '../../models/ListingStore.model';
 import { StoresService } from '../../services/stores.service';
 import { Subscription } from 'rxjs';
@@ -278,9 +278,11 @@ export class InfoPage implements OnInit, OnDestroy {
       queryParamsHandling: 'preserve'
     }
     this.storage.set('back-to-store', true);
-    if(this.fromTab === 'profile-tab') {
+    if(this.fromTab === TabsEnum.PROFILE) {
       this.navCtrl.navigateBack(['/', 'home', 'tabs', this.fromTab, this.fromPage, 'store', this.storeId], animations);
-    } else if(this.fromTab === 'stores-tab') {
+    } else if(this.fromTab === TabsEnum.STORES) {
+      this.navCtrl.navigateBack(['/', 'home', 'tabs', this.fromTab, 'store', this.storeId], animations);
+    } else if(this.fromTab === TabsEnum.NOTIFICATIONS) {
       this.navCtrl.navigateBack(['/', 'home', 'tabs', this.fromTab, 'store', this.storeId], animations);
     }
     

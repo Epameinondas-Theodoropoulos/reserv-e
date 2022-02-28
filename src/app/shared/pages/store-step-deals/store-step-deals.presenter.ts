@@ -165,6 +165,12 @@ export class StoreStepDealsPresenter {
               queryParamsHandling: 'preserve'
              };
              this.navCtrl.navigateBack("/home/tabs/profile-tab/" + this.fromPage, animations);
+           } else if(this.url.includes('notifications-tab')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+             };
+             this.navCtrl.navigateBack("/home/tabs/notifications-tab", animations);
            }
           return;
         }
@@ -197,7 +203,13 @@ export class StoreStepDealsPresenter {
             queryParamsHandling: 'preserve'
            };
            this.navCtrl.navigateBack('/home/tabs/profile-tab/'+ this.fromPage + '/store/'+ this.storeId, animations);
-         }
+         } else if(this.url.includes('notifications-tab')) {
+          const animations: NavigationOptions = {
+            animation: leavingAnimation,
+            queryParamsHandling: 'preserve'
+           };
+           this.navCtrl.navigateBack('/home/tabs/notifications-tab/store/'+ this.storeId, animations);
+         } 
         this.loadingCtrl.dismiss();
         return;
       }
@@ -343,6 +355,12 @@ export class StoreStepDealsPresenter {
               queryParamsHandling: 'preserve'
              };
              this.navCtrl.navigateBack(['/home', 'tabs', 'profile-tab', this.fromPage, 'store', this.storeId, 'store-step2'], animations);
+           } else if(this.url.includes('notifications-tab')) {
+            const animations: NavigationOptions = {
+              animation: leavingAnimation,
+              queryParamsHandling: 'preserve'
+             };
+             this.navCtrl.navigateBack(['/home', 'tabs', 'notifications-tab', 'store', this.storeId, 'store-step2'], animations);
            }
           this.loadingCtrl.dismiss();
           return;
@@ -899,7 +917,7 @@ export class StoreStepDealsPresenter {
 
     this.storage.set('preReservationDetails', preReservationDetails).then(() => {
       let animations: NavigationOptions;
-      if(this.url.includes('profile-tab') || this.url.includes('stores-tab')) {
+      if(this.url.includes('profile-tab') || this.url.includes('stores-tab') || this.url.includes('notifications-tab')) {
         animations = {
           animation: enter_leavingAnimation,
           queryParamsHandling: 'preserve'

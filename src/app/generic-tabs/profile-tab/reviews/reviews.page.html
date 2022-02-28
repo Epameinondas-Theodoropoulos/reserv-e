@@ -21,14 +21,14 @@
     <ion-virtual-scroll [items]="reviewReservations" >
       <ion-item *virtualItem="let reviewReservation" (click)="goReviewReservation(reviewReservation)" class="virtual">
         <ion-card>
-          <ion-card-header>
-              <ion-thumbnail>
+          <ion-item class="card-header">
+              <ion-thumbnail slot="start">
                 <!-- <ion-img [src]="getIcon(reviewReservation.reservation.companyAttachmentId)"> </ion-img> -->
                 <ion-img  *ngIf="reviewReservation.reservation.companyAttachmentId === 9" src="../../../../assets/img/rakadika/ilisia2.jpg"> </ion-img>
                 <ion-img  *ngIf="reviewReservation.reservation.companyAttachmentId === 1" src="../../../../assets/img/clubs/1.jpg"> </ion-img>
               </ion-thumbnail>
 
-            <ion-card-title>
+            <ion-card-title slot="end">
               <ion-grid>
                 <ion-row>
                   <ion-col size="9">
@@ -54,7 +54,7 @@
                 </ion-row>
               </ion-grid>
             </ion-card-title>
-          </ion-card-header>
+          </ion-item>
   
           <ion-card-content>
             <ion-item class="comment-item">

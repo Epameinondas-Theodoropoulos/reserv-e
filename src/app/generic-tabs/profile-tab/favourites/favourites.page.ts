@@ -4,6 +4,7 @@ import { LoadingController, MenuController, NavController } from '@ionic/angular
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { leavingAnimation } from 'src/app/shared/animation';
+import { TabsEnum } from 'src/app/shared/models/enums.model';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 import { FavouritesService } from './favourites.service';
 
@@ -17,6 +18,7 @@ export class FavouritesPage implements OnInit, OnDestroy {
   storeLoading: boolean
   listingStores: ListingStore[];
   subs: Subscription[] = [];
+  tabsEnum = TabsEnum;
 
   constructor(
     private favouritesService: FavouritesService,

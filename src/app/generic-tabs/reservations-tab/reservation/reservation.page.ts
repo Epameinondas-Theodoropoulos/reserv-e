@@ -9,7 +9,7 @@ import { LoadingController, MenuController, NavController } from '@ionic/angular
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { ReviewResp } from 'src/app/shared/models/Review.model';
 import { forkJoin, Subscription } from 'rxjs';
-import { DetailTypeEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { DetailTypeEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/models/enums.model';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { ReservationInfo } from 'src/app/shared/models/ReservationInfo.model';
@@ -126,7 +126,7 @@ export class ReservationPage implements OnInit, OnDestroy {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       queryParams: {
-        fromTab: 'reservations-tab'
+        fromTab: TabsEnum.RESERVATIONS
       }
       // relativeTo: this.activatedRoute,
      }

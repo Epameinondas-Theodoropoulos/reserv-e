@@ -1,11 +1,18 @@
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, EMPTY, Observable, of } from "rxjs";
-import { catchError, delay, map, tap } from "rxjs/operators";
+import { BehaviorSubject, EMPTY, Observable, of, throwError, timer } from "rxjs";
+import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { MusicFilters } from "../models/music-filters.model";
 import { Music } from "../models/Music.model";
 import * as moment from 'moment';
-import { HOME_PAGE_IMAGES, MUSIC, NEW_ENTRY_STORES } from "./mock-data.service";
+import { HOME_PAGE_IMAGES, MUSIC, NEW_ENTRY_STORES, NOTIFICATIONS } from "./mock-data.service";
 import { ListingStores } from "../models/listingStores.model";
+import { AuthService } from "src/app/auth/auth.service";
+import { ErrorCodesEnum } from "../models/enums.model";
+import { ApplicationHttpClient } from "./base-data.service";
+import { environment } from "src/environments/environment";
+import { Notifications } from "../models/Notifications.model";
+import * as _ from 'lodash';
+
 
 @Injectable({ providedIn: "root" })
 export class SharedDataService {
@@ -30,7 +37,27 @@ export class SharedDataService {
       return this._newEntrysStores.asObservable();
     }
 
+    private _generalNotifications = new BehaviorSubject<number>(0);
+
+    // get generalNotifications() {
+    //   return this._generalNotifications.asObservable();
+    // }
+
+    // private _userNotifications = new BehaviorSubject<any>('');
+
+    // get userNotifications() {
+    //   return this._userNotifications.asObservable();
+    // }
+
+    private _notifications = new BehaviorSubject<Notifications[]>([]);
+
+    get notifications() {
+      return this._notifications.asObservable();
+    }
+
     constructor(
+      private authService: AuthService,
+      private appHttpClient: ApplicationHttpClient
     ) {}
 
     fetchSharedData() {
@@ -44,11 +71,21 @@ export class SharedDataService {
 
         this.fetchNewEntrysStores().subscribe(newEntrysStores => {
           this._newEntrysStores.next(newEntrysStores);
-        })
+        });
         
         //vazoume kai alla paromoia pou theloume na ta paroume me to pou xekinisei h efarmogi kai na ta kalesoume opou theloume 
         // mesa sthn efarmogi gia na ta paroume kateytheian
     }
+
+    getNotifications(): void {
+      let interval$ = timer(0, 30000);
+      interval$.pipe(
+        switchMap(() => this.fetchNotifications())
+      ).subscribe(userNotifications => {
+        console.log('FETCH_NOTIFICATIONS');
+        this._notifications.next(userNotifications);
+      })
+    } 
 
     private fetchNewEntrysStores(): Observable<ListingStores[]> {
       return of(NEW_ENTRY_STORES).pipe(delay(1000));
@@ -59,7 +96,6 @@ export class SharedDataService {
     }
 
     private fetchMusic(): Observable<any> {
-
       return of(MUSIC)
         // return this.appHttpClient.get(environment.endpoints.listing.musics)
         .pipe(
@@ -83,8 +119,34 @@ export class SharedDataService {
         )
       }
 
-      getUtcOffset(date: Date): Date {
-        return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
+    getUtcOffset(date: Date): Date {
+      return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
+    deleteNotification(notification: Notifications, notifications: Notifications[]) {
+      // this.appHttpClient.delete(notification.id)
+      return of(true).pipe(
+          tap(() => {
+              const index = notifications.indexOf(notification);
+              notifications.splice(index,1);
+              this._notifications.next(notifications);
+          }),
+          catchError(error => {              
+            return EMPTY;
+          })
+      );
+  }
+
+    private fetchNotifications(): Observable<Notifications[]> {
+      const not = _.cloneDeep(NOTIFICATIONS);
+      return of(not)
+      // return this.appHttpClient.get<Notifications[]>(environment.endpoints.listing.musics)
+      .pipe(
+        catchError(error => {
+          // console.log('Error to fetch musics: ' + error);
+          
+          return EMPTY;
+        })
+      );
+    }
 }

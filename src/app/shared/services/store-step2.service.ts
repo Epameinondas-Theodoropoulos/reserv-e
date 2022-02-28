@@ -173,7 +173,7 @@ export class StoreStep2Service {
                 {
                     let d = new Date().getDate();
 
-                    for(let i = 21; i<28; i++) {
+                    for(let i = 1; i<31; i++) {
                         let av: Availability = {
                             availability: false,
                             date: new Date(),
@@ -182,7 +182,7 @@ export class StoreStep2Service {
                         };
 
                         // const dayAvailability = this.getUtcOffset(new Date('2022-2-'+i));
-                        const dayAvailability = new Date('2022-2-'+i);
+                        const dayAvailability = new Date('2022-3-'+i);
                         av.date = dayAvailability;
                         const availability = Math.floor(Math.random() * 21) > 5 ? true : false;
                         av.availability = availability;
@@ -312,6 +312,8 @@ export class StoreStep2Service {
                     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση διαθεσιμότητας', 'step2-stores-tab', storeId);
                 } else if(this.router.url.includes('profile-tab')) {
                     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση διαθεσιμότητας', 'step2-profile-tab', [storeId, fromPage]);
+                }else if(this.router.url.includes('notifications-tab')) {
+                    this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση διαθεσιμότητας', 'step2-notifications-tab', storeId);
                 }
                 return EMPTY;
             })

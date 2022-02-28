@@ -1,10 +1,36 @@
 
 ion-content {
-    padding-left: 14px;
-    padding-right: 14px;
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
 
+ion-item {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+    --padding-end: 0;
 }
 
 .gear-btn {
     font-size: 1.2em;
+}
+
+ion-card {
+    width: 100%;
+}
+
+ion-card-header {
+    background: #a256ff59;
+}
+
+.image {
+    height: 128px;
+    width: 100%;
+    // background-repeat: no-repeat;
+    // background-size: cover;
+    // background-position: center;
+    ion-img {
+        height: 100%;
+        width: 100%;
+    }
 }

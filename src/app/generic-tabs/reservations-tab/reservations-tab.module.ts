@@ -10,6 +10,7 @@ import { ReservationsService } from './reservations.service'
 import { ReservationInfoComponent } from 'src/app/shared/components/reservation-info/reservation-info.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { ReservationsTabGuard } from './reservations-tab.guard';
 
 
 const routes: Routes = [
@@ -19,7 +20,8 @@ const routes: Routes = [
   },
   {
     path: 'reservation/:id',
-    loadChildren: () => import('./reservation/reservation.module').then( m => m.ReservationPageModule)
+    loadChildren: () => import('./reservation/reservation.module').then( m => m.ReservationPageModule),
+    canActivate: [ReservationsTabGuard],
   },
   
 ];

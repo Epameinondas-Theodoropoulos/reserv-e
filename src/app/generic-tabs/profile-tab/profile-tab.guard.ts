@@ -14,7 +14,7 @@ import { AuthService } from 'src/app/auth/auth.service';
 // to CanLoad trexei prin o kwdikas tou lazi load ginei fetch. To theloume epeidh exoume lazy load 
 /// dioti me to CanActivate tha itan lathos. Kai ayto giati me to lazy load tha katevaine o kwdikas
 // prin ektelestei to Guard
-export class ProfileTabGuard implements CanActivate {
+export class ProfileTabGuard implements CanActivate, CanLoad {
   constructor(
       private authServiceOld: AuthService, 
       private router: Router, 
@@ -23,13 +23,37 @@ export class ProfileTabGuard implements CanActivate {
       private activatedRoute: ActivatedRoute,
       ){}
 
-      canActivate(
-        next: ActivatedRouteSnapshot,
-        state: RouterStateSnapshot
-    ): Observable<boolean> | Promise<boolean> | boolean
-  {
-    
-    console.log('Profile Tab Guard')
+  canActivate(next: ActivatedRouteSnapshot,state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+    console.log('Profile Tab canActivate Guard')
+    return this.authServiceOld.userIsAuthneticated
+    .pipe(
+      take(1),
+      switchMap(isAuthneticated=> {
+        if(!isAuthneticated)
+        {
+
+          return this.authServiceOld.autoLogin();
+        }
+        else {
+
+          return of(isAuthneticated);
+        }
+      }),
+      tap(isAuthneticated => {
+        if(!isAuthneticated) {
+          const options: NavigationOptions = {
+            replaceUrl: true
+          }
+          this.navCtrl.navigateForward('/auth', options)
+          // this.router.navigateByUrl('/auth', {replaceUrl: true})
+        }
+
+      })
+    )
+  }
+
+  canLoad(): Observable<boolean> | Promise<boolean> | boolean {
+    console.log('Profile Tab canLoad Guard')
     return this.authServiceOld.userIsAuthneticated
     .pipe(
       take(1),

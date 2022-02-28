@@ -23,12 +23,17 @@ ion-card {
 
 
 
-ion-card-header {
-    background: #a256ff59;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-right: 0;
+.card-header {
+    --background: #a256ff59;
+    width: 100%;
+    // display: flex;
+    // justify-content: space-between;
+    // align-items: center;
+    // padding-right: 0;
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+    --padding-end: 0; //gia android
 
     ion-thumbnail{
         --border-radius: 50%;
@@ -38,7 +43,7 @@ ion-card-header {
 
     ion-card-title {
         margin: 0;
-        width: 65%;
+        width: 100%;
 
         .title {
             @media only screen and (min-width: 360px) and(min-height: 640px)  {

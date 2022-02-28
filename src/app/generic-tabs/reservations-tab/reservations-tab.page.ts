@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { forkJoin } from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
 import { ReservationSegmentEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -23,6 +23,7 @@ export class ReservationsTabPage implements OnInit {
   isCancelLoading: boolean;
   storeTypeIdEnum = StoreTypeIdEnum;
   reservationSegmentEnum = ReservationSegmentEnum;
+  subs: Subscription[] = [];
 
   constructor(
     private storage: StorageService,
@@ -51,7 +52,7 @@ export class ReservationsTabPage implements OnInit {
       loadingel.present();
       let getValidReservations = this.reservationsService.getReservations(this.loadingCtrl);
       let getCancelReservations = this.reservationsService.getCanceledReservations(this.loadingCtrl);
-      const allReservations = forkJoin({
+      this.subs.push(forkJoin({
         getValidReservations, 
         getCancelReservations
       }).subscribe(reservations => {
@@ -71,8 +72,12 @@ export class ReservationsTabPage implements OnInit {
       error => {
         // this.loadingCtrl.dismiss();
         // an steiloume to deutero throwError
-      });
+      }));
     });
+  }
+
+  ionViewWillLeave(): void {
+      this.subs.forEach(s => s.unsubscribe());
   }
 
 }

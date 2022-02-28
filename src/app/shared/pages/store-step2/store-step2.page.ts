@@ -304,7 +304,7 @@ export class StoreStep2Page implements OnInit, OnDestroy {
   }
 
   check() {
-    return (this.fromTab === TabsEnum.RESERVATIONS && this.reservationDay) || this.fromTab === TabsEnum.PROFILE || this.fromTab === TabsEnum.STORES;
+    return (this.fromTab === TabsEnum.RESERVATIONS && this.reservationDay) || this.fromTab === TabsEnum.PROFILE || this.fromTab === TabsEnum.STORES || this.fromTab === TabsEnum.NOTIFICATIONS;
   }
 
   updateSelectedSeats(selectedSeats: SelectedSeatsInfo[]) {

@@ -60,6 +60,8 @@ export class ConfirmationPage implements OnInit {
           this.navCtrl.navigateBack("/home/reservations-tab", animations);
         } else if (url.includes('stores-tab')) {
           this.navCtrl.navigateBack("/home/tabs/stores-tab", animations);
+        } else if (url.includes('notifications-tab')) {
+          this.navCtrl.navigateBack("/home/tabs/notifications-tab", animations);
         }
 
         return;
