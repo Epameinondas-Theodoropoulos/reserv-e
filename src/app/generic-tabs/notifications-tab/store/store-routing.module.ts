@@ -42,6 +42,10 @@ const routes: Routes = [
     loadChildren: () => import('../../../shared/pages/info/info.module').then( m => m.InfoPageModule)
   },
   {
+    path: 'store-navigation',
+    loadChildren: () => import('../../../shared/pages/store-navigation/store-navigation.module').then( m => m.StoreNavigationPageModule)
+  },
+  {
     path: '**',
     redirectTo: 'profile-tab',
     pathMatch: 'full'

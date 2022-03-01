@@ -68,6 +68,10 @@ export class StorePage implements OnInit {
     return this.presenter.storeTypeIdEnum;
   }
 
+  get alreadyReservation() {
+    return this.presenter.alreadyReservation;
+  }
+
   @ViewChild("header") header;
   @ViewChild("toolbar") toolbar;
   @ViewChild("headerTitle") headerTitle;
@@ -124,10 +128,6 @@ export class StorePage implements OnInit {
     this.presenter.navigateToStore();
   }
 
-  kleiseXana(): void {
-
-  }
-
   showDeal(deals: Deals[], eventName:string, hasEvent: boolean): void {
     this.presenter.showDeal(deals, eventName, hasEvent);
   }
@@ -146,6 +146,10 @@ export class StorePage implements OnInit {
 
   getIcon(attachmentId: number): string {
     return this.presenter.getIcon(attachmentId);
+  }
+
+  goMenuAndTour(goto: string): void {
+    this.presenter.goMenuAndTour(goto, this.route);
   }
 
 }

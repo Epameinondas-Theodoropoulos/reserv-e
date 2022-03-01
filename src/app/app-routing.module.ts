@@ -32,7 +32,11 @@ const routes: Routes = [
   },
 
   // {path: '404', component: NotFoundComponent},
-  {path: '**', redirectTo: 'home'},
+  {path: '**', redirectTo: 'home'},  {
+    path: 'store-navigation',
+    loadChildren: () => import('./shared/pages/store-navigation/store-navigation.module').then( m => m.StoreNavigationPageModule)
+  },
+
 
 
 

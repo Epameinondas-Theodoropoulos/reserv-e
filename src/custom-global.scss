@@ -207,9 +207,9 @@ ion-footer {
     .alert-message, .alert-button {
         color: black;
     }
-  }
+}
 
-  .swiper-slide {
+.swiper-slide {
     // background: #6346814f;
     display: flex;
     flex-direction: column;
@@ -222,3 +222,58 @@ ng-otp-input {
 app-user-review {
     width: 100%;
   }
+
+swiper {
+    .mySwiperSlideMenu {
+        background-position: center !important;
+        background-size: cover !important;
+        width: 350px !important;
+        height: 100% !important;
+
+        @media only screen and (min-width: 360px) and(min-height: 640px)  {
+            width: 300px !important;
+        }
+        
+        @media only screen and (min-width: 360px) and (min-height: 700px)  {
+            width: 300px !important;
+        }
+        
+        @media only screen and (min-width: 375px) and (min-height: 667px)  {
+            width: 330px !important;
+        }
+        
+        @media only screen and (min-width: 384px) and (min-height: 640px)  {
+            width: 330px !important;
+        }
+        
+        @media only screen and (min-width: 411px)  {
+            width: 350px !important;
+        }
+        
+        @media only screen and (min-width: 414px)  {
+            width: 350px !important;
+        }
+
+        @media only screen and (min-width: 768px) {
+            width: 500px !important;
+        }
+    
+        @media only screen and (min-width: 912px) and (min-height: 1368px)  {
+            width: 600px !important;
+        }
+
+    }
+
+    .mySwiperSlideTour {
+        background-position: center !important;
+        background-size: cover !important;
+        height: 100% !important;
+    }
+
+    .mySwiperSlide ion-img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: unset;
+    }
+}

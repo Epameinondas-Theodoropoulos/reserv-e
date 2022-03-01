@@ -101,7 +101,7 @@ export class InfoPage implements OnInit, OnDestroy {
 
         this.storeId = Number(paramMap.get("storeId"));
         this.isLoading = true;
-        this.subs.push(this.storesService.fetchStore( this.storeId)
+        this.subs.push(this.storesService.fetchStore(this.storeId)
         .subscribe(storeDetails => {
           if(storeDetails) {
             this.storeType = storeDetails.storeType;

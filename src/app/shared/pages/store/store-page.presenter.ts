@@ -28,6 +28,7 @@ export class StorePagePresenter {
     speed: 400
   };
   favouriteflag: boolean = false;
+  alreadyReservation: boolean = false;
   storeType: StoreTypeIdEnum;
   currentHeaderHeight: number;
   findDay: Days;
@@ -88,13 +89,19 @@ export class StorePagePresenter {
           this.storeType = storeDetails.storeType;
           this.storeListingDetails = storeDetails;
           this.isLoading = false;
-          this.favouriteflag = this.storeListingDetails.isFavourite;
+          
           this.scrolling(header, content, toolbar, nameItem, renderer2);
           }
       },
       error => {
           
           console.log(error)
+      });
+
+      this.storesService.fetchFavouriteAlreadyReservation(Number(this.storeId))
+      .subscribe(favouriteAlreadyReservation => {
+        this.favouriteflag = favouriteAlreadyReservation.isFavourite;
+        this.alreadyReservation = favouriteAlreadyReservation.alreadyReservation;
       });
   
   }
@@ -341,6 +348,19 @@ export class StorePagePresenter {
       }).catch((error) => {
         console.log('Error getting location', error);
       });
+  }
+
+  goMenuAndTour(goto: string, route: ActivatedRoute): void {
+    let animations: NavigationOptions = {
+      animation: enter_leavingAnimation,
+      relativeTo: route,
+      queryParamsHandling: 'merge',
+      queryParams: {
+        show: goto
+      }
+    }
+
+    this.navCtrl.navigateForward(['store-navigation'], animations);
   }
 
 }

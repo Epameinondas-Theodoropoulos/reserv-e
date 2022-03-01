@@ -13,7 +13,6 @@ export interface ListingStore {
     attachmentId: number;
     storeType: StoreTypeIdEnum;
     bannerId: number;
-    isFavourite: boolean;
     lastReservations: LastReservation[];
     weeklySchedule: ListingSchedule[];
     address: Address;

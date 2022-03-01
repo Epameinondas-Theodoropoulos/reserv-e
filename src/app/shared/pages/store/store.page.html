@@ -42,12 +42,12 @@
       <ion-text class="text-rating"  ><b class="ratingColor">{{storeListingDetails.stars | number:'1.1-1'}}</b>  <b> ({{storeListingDetails.starsCount > 0? storeListingDetails.starsCount : 0}})</b></ion-text>
     </ion-item> 
 
-    <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="informations" button detail>
+    <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="informations" button detail (click)="goMenuAndTour('menu')">
       <ion-icon slot="start" name="book-outline"></ion-icon>
       <ion-label >Μενού</ion-label>
     </ion-item> 
 
-    <ion-item class="informations" button detail>
+    <ion-item class="informations" button detail (click)="goMenuAndTour('tour')">
       <ion-icon slot="start" name="images-outline"></ion-icon>
       <ion-label >Περιήγηση</ion-label>
     </ion-item> 
@@ -166,8 +166,11 @@
 </ion-content>
 
 <ion-footer *ngIf="!isLoading">
-  <ion-button *ngIf="storeListingDetails.storeOpen" expand="full" (click)="reservationNow()" class="reservation-button"> 
+  <ion-button *ngIf="storeListingDetails.storeOpen && !alreadyReservation" expand="full" (click)="reservationNow()" class="reservation-button"> 
     Κάνε κράτηση τώρα
+  </ion-button>
+  <ion-button *ngIf="storeListingDetails.storeOpen && alreadyReservation" expand="full" (click)="reservationNow()" class="reservation-button" [disabled]="alreadyReservation"> 
+    Έχεις ήδη κράτηση σε αναμονή
   </ion-button>
   <ion-button *ngIf="!storeListingDetails.storeOpen" expand="full" class="reservation-button" [disabled]="!storeListingDetails.storeOpen"> 
     Το μαγαζί είναι κλειστό

@@ -1,0 +1,51 @@
+<ion-header  mode="md" *ngIf="!isLoading">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" mode="md">
+			<ion-back-button [defaultHref]="'/home/tabs/' + fromTab" (click)="back()" mode="md"></ion-back-button>
+		</ion-buttons>
+    <ion-title *ngIf="show === 'menu'"> Δείτε το μενού μας </ion-title>
+    <ion-title *ngIf="show === 'tour'"> Περιειγηθείτε στο μαγαζί μας </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <swiper
+    *ngIf="!isLoading && show === 'menu'"
+    [effect]="'coverflow'"
+    [grabCursor]="true"
+    [centeredSlides]="true"
+    [slidesPerView]="'auto'"
+    [coverflowEffect]="{
+      rotate: 50,
+      stretch: 0,
+      depth: 100,
+      modifier: 1,
+      slideShadows: true
+    }"
+    [pagination]="{
+      clickable: true
+    }"
+    class="mySwiper"
+  >
+    <ng-template swiperSlide class="mySwiperSlide mySwiperSlideMenu" *ngFor="let img of imagesArr; let i = index" >
+      <ion-img [src]="img" > </ion-img>
+      <!-- <ion-img [src]="getIcon(imgId)" > </ion-img> -->
+    </ng-template>
+  </swiper>
+
+  <swiper
+    *ngIf="!isLoading && show === 'tour'"
+    [spaceBetween]="30"
+    [effect]="'fade'"
+    [pagination]="{
+      clickable: true
+    }"
+    class="mySwiper"
+  >
+    <ng-template swiperSlide class="mySwiperSlide mySwiperSlideTour"  *ngFor="let img of imagesArr; let i = index" >
+      <ion-img [src]="img" > </ion-img>
+      <!-- <ion-img [src]="getIcon(imgId)" > </ion-img> -->
+    </ng-template>
+  </swiper>
+</ion-content>

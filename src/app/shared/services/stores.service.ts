@@ -6,9 +6,10 @@ import RRule, { Weekday } from 'rrule';
 import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
 import { ListingStore } from "../models/ListingStore.model";
-import { StorePageStoreMock } from "./mock-data.service";
+import { FAVOURITE_ALREADY_RESERVATION, StorePageStoreMock } from "./mock-data.service";
 import { ErrorService } from "./error.service";
 import { Days } from "../models/Days.model";
+import { FavouriteAlreadyReservation } from "../models/FavouriteAlreadyReservation.model";
 
 @Injectable({ providedIn: "root" })
 export class StoresService {
@@ -87,6 +88,31 @@ export class StoresService {
                 return of(null);
             })
         )
+    }
+
+    fetchFavouriteAlreadyReservation(storeId: number): Observable<FavouriteAlreadyReservation> {
+        return of(FAVOURITE_ALREADY_RESERVATION)
+        .pipe(
+            delay(500),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των πληροφοριών');
+                return of(null);
+            })
+        )
+    }
+
+    fetchMenuTourImages(storeId: number, from: string) {
+        return of([
+            'https://swiperjs.com/demos/images/nature-1.jpg',
+            'https://swiperjs.com/demos/images/nature-2.jpg',
+            'https://swiperjs.com/demos/images/nature-3.jpg',
+            'https://swiperjs.com/demos/images/nature-4.jpg',
+            'https://swiperjs.com/demos/images/nature-5.jpg',
+            'https://swiperjs.com/demos/images/nature-6.jpg',
+            'https://swiperjs.com/demos/images/nature-7.jpg',
+            'https://swiperjs.com/demos/images/nature-8.jpg',
+            'https://swiperjs.com/demos/images/nature-9.jpg',
+        ]).pipe(delay(1000));
     }
 
 }

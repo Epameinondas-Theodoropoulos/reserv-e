@@ -4,6 +4,7 @@ import { CitiesListing } from "../models/CitiesListing.model"
 import { Details } from "../models/Details.model"
 import { DetailsType } from "../models/DetailsType.model"
 import { BarSeatsNameEnum, DetailTypeEnum, NotificationTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
+import { FavouriteAlreadyReservation } from "../models/FavouriteAlreadyReservation.model"
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
 import { ListingStore } from "../models/ListingStore.model"
 import { ListingStores } from "../models/listingStores.model"
@@ -51732,7 +51733,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Mylos',  
         attachmentId: 7,
         bannerId: 7, 
-        isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -51979,7 +51979,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Jojo with both',  
         attachmentId: 7,
         bannerId: 7, 
-        isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: false,
@@ -52301,7 +52300,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Ηλύσια Πεδία',  
         attachmentId: 9,
         bannerId: 10, 
-        isFavourite: false,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -52519,7 +52517,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Voodoo Live stage',  
         attachmentId: 9,
         bannerId: 10, 
-        isFavourite: false,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -52778,7 +52775,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Αλχημιστής',  
         attachmentId: 7,
         bannerId: 7, 
-        isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -53091,7 +53087,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Club with Plan',  
         attachmentId: 7,
         bannerId: 7, 
-        isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -53339,7 +53334,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Αλχημιστής with Plan',  
         attachmentId: 7,
         bannerId: 7, 
-        isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -53595,7 +53589,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Αλχημιστής with both',  
         attachmentId: 7,
         bannerId: 7, 
-        isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -53976,7 +53969,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Bolivar with both',  
         attachmentId: 7,
         bannerId: 7, 
-        isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -54232,7 +54224,6 @@ export let StorePageStoreMock: ListingStore[] = [
         name: 'Bolivar with both',  
         attachmentId: 7,
         bannerId: 7, 
-        isFavourite: true,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -54420,7 +54411,6 @@ export let StorePageStoreMock: ListingStore[] = [
     name: 'Voodoo Live stage Regular',  
     attachmentId: 9,
     bannerId: 10, 
-    isFavourite: false,
     stars: 4.5,
     starsCount: 2345,
     storeOpen: true,
@@ -56265,3 +56255,8 @@ export let NOTIFICATIONS: Notifications[] = [
         storeId: 0
     }
 ]
+
+export let FAVOURITE_ALREADY_RESERVATION: FavouriteAlreadyReservation = {
+    isFavourite: Math.floor(Math.random() * 10) > 5 ? true : false,
+    alreadyReservation: Math.floor(Math.random() * 10) > 8 ? true : false
+}
