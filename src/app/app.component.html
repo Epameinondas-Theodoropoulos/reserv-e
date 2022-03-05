@@ -8,7 +8,6 @@
       </ion-toolbar>
     </ion-header>
 
-    
     <ion-content>
         <ion-list>
           <ion-menu-toggle [autoHide]="hide" menu="m1">
@@ -57,7 +56,7 @@
           </ion-item>
           <ion-item lines="none">
             <ion-icon name="flag-outline" slot="start" class="change-margin"></ion-icon>
-            <ion-label>{{language}}</ion-label>
+            <ion-label [translate]="'HOME.title'"></ion-label>
             <ion-toggle id="themeToggle"  (ionChange)="changeLanguage($event)" ></ion-toggle>
           </ion-item>
 

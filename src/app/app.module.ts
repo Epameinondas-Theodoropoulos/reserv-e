@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouteReuseStrategy } from '@angular/router';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
@@ -28,19 +28,38 @@ import { OpenNativeSettings } from '@ionic-native/open-native-settings/ngx';
 import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
 import { AppRate } from '@ionic-native/app-rate/ngx';
 import { Market } from '@ionic-native/market/ngx';
+import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TranslateLoaderService } from './shared/services/translate-loader.service';
 
-registerLocaleData(localeEl, 'el')
+// registerLocaleData(localeEl, 'el')
 @NgModule({
   declarations: [AppComponent, ],
   entryComponents: [],
-  imports: [ HttpClientModule, BrowserAnimationsModule, BrowserModule, IonicModule.forRoot(), FontAwesomeModule, AppRoutingModule, ],
+  imports: [
+    HttpClientModule,
+    BrowserAnimationsModule,
+    BrowserModule,
+    IonicModule.forRoot(),
+    FontAwesomeModule,
+    AppRoutingModule,
+    TranslateModule.forRoot({
+      loader: {
+          provide: TranslateLoader,
+          useClass: TranslateLoaderService,
+          // useFactory: HttpLoaderFactory,
+          deps: [HttpClient]
+      },
+      defaultLanguage: 'en'
+  })
+  ],
   providers: [
     StatusBar,
     SplashScreen,
     Geolocation,
     NativeGeocoder,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    { provide: LOCALE_ID, useValue: "el" },
+    // { provide: LOCALE_ID, useValue: "el" },
     [
       {
         provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true
@@ -54,7 +73,7 @@ registerLocaleData(localeEl, 'el')
     OpenNativeSettings,
     LaunchNavigator,
     Market,
-    AppRate
+    AppRate,
     
   ],
   bootstrap: [AppComponent]
@@ -63,4 +82,9 @@ export class AppModule {
   constructor(library: FaIconLibrary) {
     library.addIconPacks(fas, far);
   }
+}
+
+// required for AOT compilation
+export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
+    return new TranslateHttpLoader(http, 'assets/i18n/', '.json');
 }

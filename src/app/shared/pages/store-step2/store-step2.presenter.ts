@@ -942,7 +942,7 @@ export class StoreStep2Presenter {
   }
 
   plusClick(plusName: string): void {
-
+    debugger;
     if (plusName === CountersEnum.PlusPeople) {
       if (this.peopleNum < this.store.maxPeople) {
 
@@ -960,7 +960,9 @@ export class StoreStep2Presenter {
           );
         }
       } else if (!this.storeSchedule) {
-        this.peopleNum++;
+        if (this.peopleNum < this.store.maxPeople) {
+          this.peopleNum++;
+        }
       }
     } else if (plusName === CountersEnum.PlusBottle) {
       this.bottlesNum++;

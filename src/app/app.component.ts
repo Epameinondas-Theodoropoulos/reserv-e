@@ -19,6 +19,7 @@ import { ErrorService } from './shared/services/error.service';
 import { enter_leavingAnimation } from './shared/animation';
 import { AppRate, AppRatePreferences, AppRateReviewTypeAndroid, AppRateReviewTypeIos } from '@ionic-native/app-rate/ngx';
 import { Market } from '@ionic-native/market/ngx';
+import { TranslateConfigService } from './shared/services/translate-config.service';
 
 
 @Component({
@@ -47,7 +48,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private openNativeSettings: OpenNativeSettings,
     private errorService: ErrorService,
     private market: Market,
-    private appRate: AppRate
+    private appRate: AppRate,
+    private translateConfigService: TranslateConfigService
   ) {
     this.initializeApp();
   }
@@ -57,7 +59,8 @@ export class AppComponent implements OnInit, OnDestroy {
   userId: number;
   hide: boolean = false;
   darkmode: boolean = true;
-  language: string = 'Αλλαγή σε Αγγλικά' 
+  language: string = 'Αλλαγή σε Αγγλικά';
+  selectedLanguage: string;
   connectivity: boolean;
 
   ngOnInit() {
@@ -167,6 +170,7 @@ export class AppComponent implements OnInit, OnDestroy {
       // this.sharedDataService.getGeneralNotifications();
       // this.sharedDataService.getUserNotifications();
       this.sharedDataService.getNotifications();
+      this.selectedLanguage = this.translateConfigService.getDefaultLanguage();
     });
   }
 
@@ -183,17 +187,23 @@ export class AppComponent implements OnInit, OnDestroy {
 
   changeLanguage(event) {
     if(event.detail.checked) {
-      this.language = 'Change to Greek'
+      // let title = 
+      this.translateConfigService.setLanguage('el');
     } else {
-      this.language = 'Αλλαγή σε Αγγλικά'
+      
+      this.translateConfigService.setLanguage('en');
     }
   }
 
-  menuWillOpen() {
+  languageChanged(){
+    this.translateConfigService.setLanguage(this.selectedLanguage);
+  }
+
+  menuWillOpen(): void {
     this.authService.userId.pipe(take(1)).subscribe(userId => this.userId = userId)
   }
 
-  logout() {
+  logout(): void {
     this.loadingCtrl
     .create({ keyboardClose: true, message: "Αποσύνδεση..." })
     .then(loadingel => {
@@ -204,7 +214,7 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
 
-  ratingUs() {
+  ratingUs(): void {
 
     // this.appRate.preferences.storeAppURL = {
     //   android: 'market://details?id=com.refenes.app',

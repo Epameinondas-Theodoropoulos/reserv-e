@@ -23,4 +23,20 @@ export class ReportService {
             TotalResults: '09:34:34:12'
         };
     }
+
+    static getLAnguage(lang: string) {
+        if(lang === 'el') {
+            return {
+                "HOME": {
+                    "title": "Αλλαγή σε Αγγλικά"
+                }
+            }
+        } else if(lang === 'en') {
+            return {
+                "HOME": {
+                    "title": "Change to Greek"
+                }
+            }
+        }
+    }
 }

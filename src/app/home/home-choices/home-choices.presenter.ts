@@ -97,14 +97,22 @@ export class HomeChoicesPresenter {
         }
     }
 
-    goToStore(companyId: number): void {
-        let animations: NavigationOptions = {
+    goToStore(company: ListingStores): void {
+        const animations: NavigationOptions = {
           animation: enter_leavingAnimation,
           queryParams: {
             fromTab: TabsEnum.STORES
           },
         };
-        this.navCtrl.navigateForward(['/home/tabs/stores-tab/store', companyId], animations); 
+        
+        if(company.storeType === StoreTypeIdEnum.barClubs) {
+            this.storage.set('storeType', StoreTypeIdEnum.bars);
+        } else {
+            this.storage.set('storeType', company.storeType);
+        }
+        
+
+        this.navCtrl.navigateForward(['/home/tabs/stores-tab/store', company.id], animations); 
     }
     
 }

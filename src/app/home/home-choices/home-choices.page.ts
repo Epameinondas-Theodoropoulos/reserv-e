@@ -5,7 +5,6 @@ import { IonicSlides } from '@ionic/angular';
 import { HomeChoicesPresenter } from './home-choices.presenter';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { LOGO_IMAGE, NEW_STORE_IMAGES } from 'src/app/shared/services/mock-data.service';
-import { IonSlides } from '@ionic/angular';
 import { SwiperComponent } from 'swiper/angular';
 import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 
@@ -69,7 +68,7 @@ export class HomeChoicesPage implements OnInit {
     this.presenter.navigateHome(storeType);
   }
 
-  goToStore(companyId: number) {
-    this.presenter.goToStore(companyId);
+  goToStore(company: ListingStores): void {
+    this.presenter.goToStore(company);
   }
 }

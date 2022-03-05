@@ -45,7 +45,7 @@ ion-card {
     }
     
     @media only screen and (min-width: 414px)  {
-        height: 20vh;
+        height: 15vh;
     }
 }
 
@@ -88,7 +88,8 @@ swiper {
         top: 0;
         right: 0;
         font-weight: bold;
-        font-size: 1em;
+        font-size: 0.8em;
+        margin-right: 5vw;
     }
 
     ion-img {
@@ -105,4 +106,45 @@ swiper {
 .stars {
     font-size: 1.5em;
     font-weight: bold;
+}
+
+.top-left {
+    // border-radius: 10px 10px 80px 10px;
+}
+
+.top-right {
+    // border-radius: 10px 10px 10px 80px;
+}
+
+.logo {
+    position: absolute;
+    ion-avatar {
+        margin: 0 auto;
+    }
+}
+
+ion-avatar {
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    top: 0;
+    bottom: 0;
+    position: absolute;
+
+    height: 100px;
+    width: 100px;
+    // border: 5px solid black;
+    z-index: 999999;
+}
+
+.bottom-left {
+    // border-radius: 10px 80px 10px 10px;
+}
+
+.bottom-right {
+    // border-radius: 80px 10px 10px 10px;
 }

@@ -51414,7 +51414,7 @@ export let storesTabStores: ListingStores[] = [
     },    
     {
         id: 9,
-        name: 'Bolivar with both',
+        name: 'Bolivar with both as club',
         city: 'Φάληρο',
         stars: 4.9,
         starsCount: 1345,
@@ -51428,7 +51428,7 @@ export let storesTabStores: ListingStores[] = [
     },   
     {
         id: 10,
-        name: 'Bolivar',
+        name: 'Bolivar that is only club',
         city: 'Φάληρο',
         stars: 4.9,
         starsCount: 1345,
@@ -53966,7 +53966,7 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 9,
         storeType: StoreTypeIdEnum.barClubs,
-        name: 'Bolivar with both',  
+        name: 'Bolivar with both as club',  
         attachmentId: 7,
         bannerId: 7, 
         stars: 4.5,
@@ -54221,7 +54221,7 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 10,
         storeType: StoreTypeIdEnum.barClubs,
-        name: 'Bolivar with both',  
+        name: 'Bolivar that is only club',  
         attachmentId: 7,
         bannerId: 7, 
         stars: 4.5,
@@ -56259,4 +56259,16 @@ export let NOTIFICATIONS: Notifications[] = [
 export let FAVOURITE_ALREADY_RESERVATION: FavouriteAlreadyReservation = {
     isFavourite: Math.floor(Math.random() * 10) > 5 ? true : false,
     alreadyReservation: Math.floor(Math.random() * 10) > 8 ? true : false
+}
+
+export let EL_LANG = {
+    "HOME": {
+        "title": "Αλλαγή σε Αγγλικά"
+    }
+}
+
+export let EN_LANG = {
+    "HOME": {
+        "title": "Change to Greek"
+    }
 }

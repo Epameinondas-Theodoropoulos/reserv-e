@@ -17,6 +17,7 @@ export const environment = {
     shared: {
       position: '/position',
       musics: '/musics',
+      receiveLanguage: '/receiveLanguage'
     },
     listing: {
       storeListing: '/listing',

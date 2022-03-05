@@ -274,11 +274,18 @@ export class StoreStep3PagePresenter {
           wishdate.setHours( parseInt(this.preReservationDetails.time.hours),  parseInt(this.preReservationDetails.time.minutes));
           this.reservationForm.patchValue({wishdate: wishdate});
           this.wishDate = wishdate;
-    
+
           if
           (
-            (this.preReservationDetails.storeType === StoreTypeIdEnum.clubs || this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages || this.preReservationDetails.storeType === StoreTypeIdEnum.barClubs) &&
+            (
+              this.preReservationDetails.storeType === StoreTypeIdEnum.clubs ||
+              this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages ||
+              this.preReservationDetails.storeType === StoreTypeIdEnum.barClubs
+            ) &&
+            (
+              !this.preReservationDetails.liveStagesInfo ||
               this.preReservationDetails.liveStagesInfo?.selectedSeats.length <= 0
+            )
           ) {
             this.reservationForm.patchValue({bottles: this.preReservationDetails.bottles}); 
             const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;

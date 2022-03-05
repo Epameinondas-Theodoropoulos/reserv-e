@@ -14,5 +14,12 @@ export class ReportResource {
             res.jsonp('Active indeed');
         });
 
+        server.get(environment.endpoints.shared.receiveLanguage + '/' + ':lang', (req, res, next) =>  {
+            let language: string = req.params.lang as string;
+            console.log(language)
+            const lang = ReportService.getLAnguage(language);
+            res.jsonp(lang);
+        });
+
     }
 }
