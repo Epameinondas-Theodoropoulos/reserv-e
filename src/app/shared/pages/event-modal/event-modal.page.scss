@@ -1,4 +1,3 @@
-
 ion-header {
     ion-toolbar {
         ion-title {
@@ -10,9 +9,6 @@ ion-header {
 ion-content {
     --background: #ffffff;
 }
-
-
-
 
 ion-card {
     // width: 100%;
@@ -30,12 +26,22 @@ ion-card {
     }
 }
 
-
-
 .isOpened {
     // justify-content: space-between;
 }
 
 .notOpened {
     // justify-content: center;
+}
+
+.image {
+    height: 150px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    // ion-img {
+    //     height: 100%;
+    //     width: 100%;
+    // }
 }

@@ -1,6 +1,6 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title >{{eventName}} </ion-title>
+    <ion-title >{{event.eventName}} </ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="close()">
         <ion-icon name="close-circle-outline" ></ion-icon>      
@@ -16,20 +16,13 @@
       <!-- <ion-card-header>
         <ion-card-title> {{deal.description}} </ion-card-title>
       </ion-card-header> -->
+
+      <div class="image" style="background-image: url('https://swiperjs.com/demos/images/nature-1.jpg');" >
+        <!-- <ion-img src="https://swiperjs.com/demos/images/nature-1.jpg" ></ion-img> -->
+      </div>
       
       <ion-card-content [ngClass]="open === true ? 'isOpened' : 'notOpened'">
-        <ion-text>Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event </ion-text>
-        <ion-text>Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event </ion-text>
-        <ion-text>Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event </ion-text>
-        <!-- <ion-chip *ngIf="storeType === storeTypeIdEnum.rakadika">
-          Ανά {{deal.maxPeople}} άτομα
-        </ion-chip>
-        <ion-chip *ngIf="storeType === storeTypeIdEnum.rakadika">
-          Τιμή ανά άτομο: {{deal.price}}€
-        </ion-chip>
-        <ion-chip *ngIf="storeType !== storeTypeIdEnum.rakadika">
-          Μέγιστα άτομα: {{deal.maxPeople}} Τιμή: {{deal.price}}€
-        </ion-chip> -->
+        <ion-text *ngFor="let evtxt of event.eventTexts">{{evtxt}}</ion-text>
       </ion-card-content>
     </ion-card>
 

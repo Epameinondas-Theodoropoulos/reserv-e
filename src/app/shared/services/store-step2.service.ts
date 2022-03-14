@@ -10,7 +10,7 @@ import * as moment from 'moment';
 import { Availability } from "../models/Availability.model";
 import { ErrorService } from "./error.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, SVGTEST } from "./mock-data.service";
+import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, StorePageStoreMock, SVGTEST } from "./mock-data.service";
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model";
 import { BarReservedSeats } from "../models/BarSeatsInfo.model";
 import { MonthViewDay } from "calendar-utils";
@@ -171,9 +171,80 @@ export class StoreStep2Service {
                 // } 
                 // else 
                 {
-                    let d = new Date().getDate();
-
-                    for(let i = 1; i<31; i++) {
+                    // Oi imeres pou den yparxoun sto weeklyschedule me to mock pou exw edw tha fainontai giati einai karfwto se sygkrkimenes imerominies.
+                    // kanonika tha sou gyrnaei to availability analoga tis imerominies pou einai anoixto to magazi
+                    const store = StorePageStoreMock.find(store => store.id === storeId);
+                      store.weeklySchedule.forEach((schedule) => {
+                        if(schedule.day.getDate() >= dateFrom.getDate() && schedule.day.getMonth() === dateFrom.getMonth() || schedule.day.getMonth() > dateFrom.getMonth()) {
+                            let av: Availability = {
+                                availability: false,
+                                date: new Date(),
+                                dayTimes: [],
+                                isOpen: true
+                            };
+    
+                            // const dayAvailability = this.getUtcOffset(new Date('2022-2-'+i));
+                            let monthNumber: number = schedule.day.getMonth()+1
+                            const dayAvailability = new Date('2022-'+ monthNumber +'-'+schedule.day.getDate());
+                            av.date = dayAvailability;
+                            const availability = Math.floor(Math.random() * 21) > 5 ? true : false;
+                            av.availability = availability;
+        
+                            if(!availability) {
+                                av.dayTimes = [];
+                            } else {
+                                av.dayTimes = [
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '5'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '10'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '15'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '20'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '30',
+                                        discount: '25'
+                                    },
+                                    {
+                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
+                                        minutes: '00',
+                                        discount: '30'
+                                    },
+                                    {
+                                        hours: '0',
+                                        minutes: '00',
+                                        discount: '30'
+                                    },
+                                    {
+                                        hours: '0',
+                                        minutes: '30',
+                                        discount: '30'
+                                    },
+                                    {
+                                        hours: '21',
+                                        minutes: '30',
+                                        discount: '30'
+                                    },
+                                ]
+                            }
+                            mapAvailabilityDays.push(av);
+                        }
+                      })
+                    /*for(let i = 9; i<31; i++) {
                         let av: Availability = {
                             availability: false,
                             date: new Date(),
@@ -240,7 +311,8 @@ export class StoreStep2Service {
                         }
                         mapAvailabilityDays.push(av);
                     } 
-                    console.log(mapAvailabilityDays);
+                    */
+                    console.log('mapAvailabilityDays: ', mapAvailabilityDays);
 
                     if(reservationId) {
                         const rDate = reservationDay.date;

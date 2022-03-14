@@ -4,7 +4,7 @@
 			<ion-back-button [defaultHref]="'/home/tabs/' + fromTab" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
     <ion-title  *ngIf="!isLoading">
-      Deal {{dealInfo.findDay.value}}
+      Deal {{dealInfo.date | date: 'EEEE'}}
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -158,7 +158,7 @@
                 [id]="'d'+barSeatsInfoDetails.infoId"
                 (click)="selecteBarSeat(barSeatsInfo, barSeatsInfoDetails.infoId, barSeatsInfoDetails.maxPeople)"
                 [ngClass]="checkSelecteBarClass(barSeatsInfoDetails)" 
-                *ngIf="dealInfo.maxPeople <= barSeatsInfoDetails.maxPeople"> 
+                *ngIf="barSeatsInfoDetails.maxPeople <= dealInfo.maxPeople"> 
                 <ion-col size="4">
                   <ion-item >
                     <ion-label>{{barSeatsInfoDetails.seatName}}</ion-label>

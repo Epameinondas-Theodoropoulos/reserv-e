@@ -95,13 +95,10 @@ ion-toolbar {
     flex-basis: 50%;
 }
 
-
 ion-content {
     --padding-start: 14px;
     --padding-end: 14px;
 }
-
-
 
 .informations {
     --background: #a9a9a930;
@@ -140,7 +137,6 @@ ion-content {
         margin-inline-end: 12px;
     }
 }
-
 
 .ratingColor {
     color: #ffC977;
@@ -206,6 +202,10 @@ ion-content {
 
 .program {
     --ion-grid-columns: 14;
+}
+
+.program-label {
+    margin-right: 0;
 }
 
 .row-list {

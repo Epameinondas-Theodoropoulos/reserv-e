@@ -22,14 +22,13 @@
     <ion-item-sliding *ngFor="let notification of notifications" >
       <ion-item>
         <ion-card>
-          <div *ngIf="notification.img" [id]="'image'+notification.id" class="image" >
+          <!-- <div *ngIf="notification.img" [id]="'image'+notification.id" class="image" >
             <ion-img [src]="notification.img" ></ion-img>
+          </div> -->
+          <div *ngIf="notification.img" style="background-image: url({{notification.img}});" class="image" >
           </div>
-          
-
           <ion-card-header>
             <ion-card-title>{{notification.title}}</ion-card-title>
-            
           </ion-card-header>
           <ion-card-content>
             <ion-text>{{notification.content}}</ion-text>

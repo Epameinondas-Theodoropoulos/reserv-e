@@ -5,3 +5,9 @@ export interface Days {
     value: string, 
     rruleDay: Weekday
 }
+
+export interface DailyDays {
+    id: number, 
+    value: string, 
+    month: number
+}

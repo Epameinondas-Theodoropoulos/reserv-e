@@ -5,6 +5,7 @@ import { Details } from "../models/Details.model"
 import { DetailsType } from "../models/DetailsType.model"
 import { BarSeatsNameEnum, DetailTypeEnum, NotificationTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
 import { FavouriteAlreadyReservation } from "../models/FavouriteAlreadyReservation.model"
+import { FeaturedEvents } from "../models/FeaturedEvents.model"
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
 import { ListingStore } from "../models/ListingStore.model"
 import { ListingStores } from "../models/listingStores.model"
@@ -51798,12 +51799,16 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 0,
+                day: new Date(2022, 2, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
                 ],
-                eventName: 'Τα σπάμε όλα',
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -51848,7 +51853,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 2,
+                day: new Date(2022, 2, 2),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -51861,7 +51866,135 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα',
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            // {
+            //     day: 3,
+            //     isOpen: true,
+            //     hasEvent: true,
+            //     deals: [
+            //         {
+            //             id: 1,
+            //             maxPeople: 12,
+            //             price: 240,
+            //             description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+            //             quantity: 5
+
+            //         },
+            //         {
+            //             id: 2,
+            //             maxPeople: 12,
+            //             price: 320,
+            //             description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+            //             quantity: 4
+
+            //         }
+            //     ],
+            //     event: {
+            //         eventName: 'Τα σπαμε ολα 3',
+            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventImg: 1
+            //     },
+            //     musics: [
+            //         {
+            //             id: 1,
+            //             name: 'Mainstream Ελληνικα'
+            //         },
+            //         {
+            //             id: 2,
+            //             name: 'Λαικα'
+            //         },
+            //         {
+            //             id: 3,
+            //             name: 'Τσιφτετέλια'
+            //         }
+            //     ] ,
+            //     person: 6,
+            //     price: 82.1,
+            //     dayTimes: [
+            //         {
+            //             hours: '23',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '23',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '0',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '0',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '1',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '1',
+            //             minutes: '00'
+            //         },
+            //     ]
+            // },
+            {
+                day: new Date(2022, 2, 4),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -51906,7 +52039,255 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 5),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            // {
+            //     day: 6,
+            //     isOpen: true,
+            //     hasEvent: true,
+            //     deals: [
+            //         {
+            //             id: 1,
+            //             maxPeople: 12,
+            //             price: 240,
+            //             description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+            //             quantity: 5
+
+            //         },
+            //         {
+            //             id: 2,
+            //             maxPeople: 12,
+            //             price: 320,
+            //             description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+            //             quantity: 4
+
+            //         }
+            //     ],
+            //     event: {
+            //         eventName: 'Τα σπαμε ολα 3',
+            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventImg: 1
+            //     },
+            //     musics: [
+            //         {
+            //             id: 1,
+            //             name: 'Mainstream Ελληνικα'
+            //         },
+            //         {
+            //             id: 2,
+            //             name: 'Λαικα'
+            //         },
+            //         {
+            //             id: 3,
+            //             name: 'Τσιφτετέλια'
+            //         }
+            //     ] ,
+            //     person: 6,
+            //     price: 82.1,
+            //     dayTimes: [
+            //         {
+            //             hours: '23',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '23',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '0',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '0',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '1',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '1',
+            //             minutes: '00'
+            //         },
+            //     ]
+            // },
+            {
+                day: new Date(2022, 2, 7),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 8),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -51927,7 +52308,1453 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Τα σπάμε όλα',
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 10),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 11),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 12),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 13),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 14),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 15),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 16),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 17),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 18),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            // {
+            //     day: 19,
+            //     isOpen: true,
+            //     hasEvent: true,
+            //     deals: [
+            //     ],
+            //     event: {
+            //         eventName: 'Τα σπαμε ολα',
+            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventImg: 1
+            //     },
+            //     musics: [
+            //         {
+            //             id: 1,
+            //             name: 'Mainstream Ελληνικα'
+            //         },
+            //         {
+            //             id: 2,
+            //             name: 'Λαικα'
+            //         },
+            //         {
+            //             id: 3,
+            //             name: 'Τσιφτετέλια'
+            //         }
+            //     ] ,
+            //     person: 6,
+            //     price: 81.1,
+            //     dayTimes: [
+            //         {
+            //             hours: '22',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '22',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '23',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '23',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '0', //Ειναι 12 το βραδυ
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '0', //Ειναι 12 το βραδυ
+            //             minutes: '00'
+            //         },
+            //     ]
+            // },
+            {
+                day: new Date(2022, 2, 20),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 21),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 22),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            // {
+            //     day: 23,
+            //     isOpen: true,
+            //     hasEvent: true,
+            //     deals: [
+            //         {
+            //             id: 1,
+            //             maxPeople: 12,
+            //             price: 240,
+            //             description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+            //             quantity: 3
+
+            //         },
+            //     ],
+            //     event: {
+            //         eventName: 'Τα σπαμε ολα 2',
+            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventImg: 1
+            //     },
+            //     musics: [
+            //         {
+            //             id: 1,
+            //             name: 'Mainstream Ελληνικα'
+            //         },
+            //         {
+            //             id: 2,
+            //             name: 'Λαικα'
+            //         },
+            //         {
+            //             id: 3,
+            //             name: 'Τσιφτετέλια'
+            //         }
+            //     ] ,
+            //     person: 6,
+            //     price: 81.1,
+            //     dayTimes: [
+            //         {
+            //             hours: '22',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '22',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '23',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '23',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '0', //Ειναι 12 το βραδυ
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '0', //Ειναι 12 το βραδυ
+            //             minutes: '00'
+            //         },
+            //     ]
+            // },
+            {
+                day: new Date(2022, 2, 24),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 25),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 26),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 27),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            // {
+            //     day: 28,
+            //     isOpen: true,
+            //     hasEvent: true,
+            //     deals: [
+            //     ],
+            //     event: {
+            //         eventName: 'Τα σπαμε ολα',
+            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventImg: 1
+            //     },
+            //     musics: [
+            //         {
+            //             id: 1,
+            //             name: 'Mainstream Ελληνικα'
+            //         },
+            //         {
+            //             id: 2,
+            //             name: 'Λαικα'
+            //         },
+            //         {
+            //             id: 3,
+            //             name: 'Τσιφτετέλια'
+            //         }
+            //     ] ,
+            //     person: 6,
+            //     price: 81.1,
+            //     dayTimes: [
+            //         {
+            //             hours: '22',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '22',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '23',
+            //             minutes: '00'
+            //         },
+            //         {
+            //             hours: '23',
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '0', //Ειναι 12 το βραδυ
+            //             minutes: '30'
+            //         },
+            //         {
+            //             hours: '0', //Ειναι 12 το βραδυ
+            //             minutes: '00'
+            //         },
+            //     ]
+            // },
+            {
+                day: new Date(2022, 2, 29),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 81.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0', //Ειναι 12 το βραδυ
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 30),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 31),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 3, 1),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα 3',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -51981,7 +53808,7 @@ export let StorePageStoreMock: ListingStore[] = [
         bannerId: 7, 
         stars: 4.5,
         starsCount: 2345,
-        storeOpen: false,
+        storeOpen: true,
         maxPeople: 21,
         peopleEnabled: true,
         floorPlanEnabled: true,
@@ -52103,7 +53930,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 0,
+                day: new Date(2022, 2, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52116,7 +53943,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα την Κυριακή',
+                event: {
+                    eventName: 'Τα σπαμε ολα την Κυριακη',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -52161,7 +53992,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 2,
+                day: new Date(2022, 2, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52174,7 +54005,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα την Τρίτη',
+                event: {
+                    eventName: 'Τα σπαμε ολα την Τριτη',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -52227,7 +54062,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52248,7 +54083,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Τα σπάμε όλα την Παρασκευή',
+                event: {
+                    eventName: 'Τα σπαμε ολα την Παρασκευη',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -52288,6 +54127,84 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         hours: '0',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 22),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα την Παρασκευη',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικά'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ],
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
                         minutes: '00'
                     },
                 ]
@@ -52364,7 +54281,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 0,
+                day: new Date(2022, 2, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52376,7 +54293,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα τρώμε όλα 2',
+                event: {
+                    eventName: 'Τα τρωμε ολα',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics:[
                     {
                         id: 2,
@@ -52387,8 +54308,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ], 
-                person: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0 
-                price: 0,
+                person: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0. δηλαδη με ελαχιστη ή οχι καταναλωση
+                price: 0, // 0 ή μεγαλυτερο του μηδενοσ με την απο πανω επεξηγηση
                 dayTimes: [
                     {
                         hours: '22',
@@ -52408,7 +54329,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 2,
+                day: new Date(2022, 2, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52420,7 +54341,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα τρώμε όλα',
+                event: {
+                    eventName: 'Τα τρωμε ολα 2',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [] ,
                 person: 1,
                 price: 10,
@@ -52458,7 +54383,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52477,7 +54402,67 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Το έντεχνο το Live',
+                event: {
+                    eventName: 'Εντεχνη βραδια',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [] ,
+                person: 1,
+                price: 10,
+                dayTimes: [
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        discount: '5'
+                    },
+                    {
+                        hours: '18',
+                        minutes: '30',
+                        discount: '20'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 20),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 6,
+                        price: 10,
+                        description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 6,
+                        price: 10,
+                        description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
+
+                    }
+                ],
+                event: {
+                    eventName: 'Εντεχνη βραδια',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [] ,
                 person: 1,
                 price: 10,
@@ -52641,19 +54626,15 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 2,
+                day: new Date(2022, 2, 9),
                 isOpen: true,
-                hasEvent: false,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 6,
-                        price: 400,
-                        description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        quantity: 3
-                    },
-                ],
-                eventName: 'Kiamos Live',
+                hasEvent: true,
+                deals: [],
+                event: {
+                    eventName: 'Jazz βραδια',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [] ,
                 person: 4,
                 price: 100,
@@ -52701,7 +54682,117 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 10),
+                isOpen: true,
+                hasEvent: false,
+                deals: [],
+                musics: [] ,
+                person: 4,
+                price: 100,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 22),
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 6,
+                        price: 400,
+                        description: 'Με 3 μπουκάλια δώρο μία κανάτα',
+                        quantity: 3
+                    },
+                ],
+                musics: [] ,
+                person: 4,
+                price: 100,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 19),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -52720,7 +54811,6 @@ export let StorePageStoreMock: ListingStore[] = [
                         quantity: 2
                     }
                 ],
-                eventName: 'Terzis Live',
                 musics: [] ,
                 person: 6,
                 price: 190,
@@ -52964,7 +55054,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 4,
+                day: new Date(2022, 2, 24),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -52977,7 +55067,6 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα',
                 musics: [
                     {
                         id: 1,
@@ -53030,7 +55119,72 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 30),
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                        quantity: 1
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53043,7 +55197,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Jazz βραδιά',
+                event: {
+                    eventName: 'Jazz βραδια',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -53210,20 +55368,10 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 4,
+                day: new Date(2022, 2, 9),
                 isOpen: true,
                 hasEvent: false,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 12,
-                        price: 240,
-                        description: 'Στο 1 μπουκάλι δώρο 2 ορεκτικά της επιλογής σας',
-                        quantity: 3
-
-                    },
-                ],
-                eventName: 'Τα σπάμε όλα',
+                deals: [],
                 musics: [
                     {
                         id: 1,
@@ -53268,7 +55416,64 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 10),
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στο 1 μπουκάλι δώρο 2 ορεκτικά της επιλογής σας',
+                        quantity: 3
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 5,
+                price: 90,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53289,7 +55494,74 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Τσιφτετελια Time',
+                event: {
+                    eventName: 'Τα Τσιφτετελια ειναι θρησκεια',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                person: 6,
+                price: 82.1,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                
+                ]
+            },
+            {
+                day: new Date(2022, 2, 25),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 5
+
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        quantity: 4
+
+                    }
+                ],
+                event: {
+                    eventName: 'Τα Τσιφτετελια ειναι θρησκεια',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -53466,7 +55738,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 4,
+                day: new Date(2022, 2, 23),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -53479,7 +55751,6 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα',
                 musics: [
                     {
                         id: 1,
@@ -53532,7 +55803,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53545,7 +55816,65 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Jazz βραδιά',
+                event: {
+                    eventName: 'Jazz Βραδιά',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            },
+            {
+                day: new Date(2022, 2, 25),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+                        quantity: 10
+
+                    }
+                ],
+                event: {
+                    eventName: 'Jazz Βραδιά',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -53742,16 +56071,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         {
                             infoId: 'b7',
                             people: '3 άτομα',
-                            minPeople: 8,
-                            maxPeople: 8,
+                            minPeople: 3,
+                            maxPeople: 3,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.STAND
                         },
                         {
                             infoId: 'b8',
                             people: '2-3 άτομα',
-                            minPeople: 5,
-                            maxPeople: 5,
+                            minPeople: 2,
+                            maxPeople: 3,
                             minPrice: 30,
                             seatName: BarSeatsNameEnum.BARSEAT
                         },
@@ -53846,7 +56175,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 4,
+                day: new Date(2022, 2, 24),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -53859,7 +56188,6 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα',
                 musics: [
                     {
                         id: 1,
@@ -53912,7 +56240,72 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 25),
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                        quantity: 1
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53925,7 +56318,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     }
                 ],
-                eventName: 'Jazz βραδιά',
+                event: {
+                    eventName: 'Ξανά Jazz βραδιά',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -54101,7 +56498,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 4,
+                day: new Date(2022, 2, 25),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -54114,7 +56511,71 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα',
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 4,
+                price: 400,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 27),
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                        quantity: 1
+
+                    },
+                ],
                 musics: [
                     {
                         id: 1,
@@ -54167,7 +56628,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54180,7 +56641,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Jazz βραδιά',
+                event: {
+                    eventName: 'Blues - Jazz βραδιές',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -54288,7 +56753,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: 4,
+                day: new Date(2022, 2, 12),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -54301,7 +56766,6 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Τα σπάμε όλα',
                 musics: [
                     {
                         id: 1,
@@ -54354,7 +56818,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: 5,
+                day: new Date(2022, 2, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54367,7 +56831,11 @@ export let StorePageStoreMock: ListingStore[] = [
 
                     },
                 ],
-                eventName: 'Jazz βραδιά',
+                event: {
+                    eventName: 'Μεγαλή Jazz βραδιά',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
                 musics: [
                     {
                         id: 1,
@@ -54402,207 +56870,325 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '00'
                     }
                 ]
+            },
+            {
+                day: new Date(2022, 2, 25),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
+                        quantity: 3
+
+                    },
+                ],
+                event: {
+                    eventName: 'Μεγαλή Jazz βραδιά',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                person: 8,
+                price: 160,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
             }
         ]
     },
     {
-    id: 11,
-    storeType: StoreTypeIdEnum.liveStages,
-    name: 'Voodoo Live stage Regular',  
-    attachmentId: 9,
-    bannerId: 10, 
-    stars: 4.5,
-    starsCount: 2345,
-    storeOpen: true,
-    maxPeople: 18,
-    peopleEnabled: true,
-    floorPlanEnabled: false,
-    floorPlan: {
-        maxSeats: 3,
-        plan: SVGTEST,
-        seats: null
-    },
-    info: {
-        about: ['Το Voodoo υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-        terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
-    },
-    participationPoints: false,
-    reviewsDetail: [
-        {
-            stars: 5,
-            type: DetailTypeEnum.entairainment
+        id: 11,
+        storeType: StoreTypeIdEnum.liveStages,
+        name: 'Voodoo Live stage Regular as club',  
+        attachmentId: 9,
+        bannerId: 10, 
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 18,
+        peopleEnabled: true,
+        floorPlanEnabled: false,
+        floorPlan: {
+            maxSeats: 3,
+            plan: SVGTEST,
+            seats: null
         },
-        {
-            stars: 3.8,
-            type: DetailTypeEnum.service
+        info: {
+            about: ['Το Voodoo υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
         },
-        {
-            stars: 4.7,
-            type: DetailTypeEnum.place
+        participationPoints: false,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
+            }
+        ],
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
         },
-        {
-            stars: 3.2,
-            type: DetailTypeEnum.quality
-        }
-    ],
-    address: {
-        address: 'Αδελφών Πιερράκου 50',
-        city: 'Ζωγράφου',
-        postalCode: '157 71',
-        coordinates: {
-            lat: 38.041344903423834,
-            lon: 23.688295746809814
-        }
-    },
-    lastReservations: [
-        {
-            bottles: 0,
-            persons: 10,
-            offerDescription: null
-            
-        },
-        {
-            bottles: 0,
-            persons: 12,
-            offerDescription: null
-        },
-        {
-            bottles: 0,
-            persons: 8,
-            offerDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
-        },
+        lastReservations: [
+            {
+                bottles: 0,
+                persons: 10,
+                offerDescription: null
+                
+            },
+            {
+                bottles: 0,
+                persons: 12,
+                offerDescription: null
+            },
+            {
+                bottles: 0,
+                persons: 8,
+                offerDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
+            },
 
-    ],
-    weeklySchedule: [
-        {
-            day: 2,
-            isOpen: true,
-            hasEvent: false,
-            deals: [
-                {
-                    id: 1,
-                    maxPeople: 6,
-                    price: 400,
-                    description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                    quantity: 3
+        ],
+        weeklySchedule: [
+            {
+                day: new Date(2022, 2, 10),
+                isOpen: true,
+                hasEvent: true,
+                deals: [],
+                event: {
+                    eventName: 'Ο Κιάμος στο Live της ζωής του',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
                 },
-            ],
-            eventName: 'Kiamos Live',
-            musics: [] ,
-            person: 4,
-            price: 100,
-            dayTimes: [
-                {
-                    hours: '21',
-                    minutes: '00',
+                musics: [] ,
+                person: 4,
+                price: 100,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 14),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 6,
+                        price: 400,
+                        description: 'Με 3 μπουκάλια δώρο μία κανάτα',
+                        quantity: 3
+                    },
+                ],
+                event: {
+                    eventName: 'Ο Κιάμος στο Live της ζωής του',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
                 },
-                {
-                    hours: '21',
-                    minutes: '30',
+                musics: [] ,
+                person: 4,
+                price: 100,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 15),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 500,
+                        description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
+                        quantity: 4
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 8,
+                        price: 250,
+                        description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
+                        quantity: 2
+                    }
+                ],
+                event: {
+                    eventName: 'Τερζής και χαμός',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
                 },
-                {
-                    hours: '23',
-                    minutes: '00',
-                },
-                {
-                    hours: '23',
-                    minutes: '30',
-                },
-                {
-                    hours: '0',
-                    minutes: '00',
-                },
-                {
-                    hours: '0',
-                    minutes: '30',
-                },
-                {
-                    hours: '1',
-                    minutes: '00',
-                },
-                {
-                    hours: '1',
-                    minutes: '30',
-                },
-                {
-                    hours: '2',
-                    minutes: '00',
-                },
-                {
-                    hours: '2',
-                    minutes: '30',
-                },
-            ]
-        },
-        {
-            day: 5,
-            isOpen: true,
-            hasEvent: false,
-            deals: [
-                {
-                    id: 1,
-                    maxPeople: 12,
-                    price: 500,
-                    description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                    quantity: 4
-                },
-                {
-                    id: 2,
-                    maxPeople: 8,
-                    price: 250,
-                    description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                    quantity: 2
-                }
-            ],
-            eventName: 'Terzis Live',
-            musics: [] ,
-            person: 6,
-            price: 190,
-            dayTimes: [
-                {
-                    hours: '21',
-                    minutes: '00',
-                },
-                {
-                    hours: '21',
-                    minutes: '30',
-                },
-                {
-                    hours: '23',
-                    minutes: '00',
-                },
-                {
-                    hours: '23',
-                    minutes: '30',
-                },
-                {
-                    hours: '0',
-                    minutes: '00',
-                },
-                {
-                    hours: '0',
-                    minutes: '30',
-                },
-                {
-                    hours: '1',
-                    minutes: '00',
-                },
-                {
-                    hours: '1',
-                    minutes: '30',
-                },
-                {
-                    hours: '2',
-                    minutes: '00',
-                },
-                {
-                    hours: '2',
-                    minutes: '30',
-                },
-            ]
-        }
-    ]
-},  
+                musics: [] ,
+                person: 6,
+                price: 190,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            }
+        ]
+    },  
 ]
 
 export let mockRecentReservations: RecentReservations[] = [
@@ -54657,8 +57243,8 @@ export let ReservationsValidMock: Reservations[] = [
     },
     {
         id: 2,
-        dealId: 1,
-        dealDescription: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+        dealId: 0,
+        dealDescription: null,
         cancelled: false,
         address: {
             address: 'Κώστα Βάρναλη 67',
@@ -54677,8 +57263,8 @@ export let ReservationsValidMock: Reservations[] = [
         people: 10,
         phone: '6934534567',
         pointsburned: 0,
-        price: 240,
-        bottles: 3,
+        price: 82.1,
+        bottles: 2,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.clubs,
         wishDate: new Date(2022, 2, 22, 1, 30),
@@ -54706,7 +57292,7 @@ export let ReservationsValidMock: Reservations[] = [
         comment: 'Please this is our first time in your store so we want to have a good position',
         companyId: 3,
         couponcode: '',
-        discount: '10',
+        discount: '0',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
         people: 10,
         phone: '6934534567',
@@ -54783,7 +57369,7 @@ export let ReservationsValidMock: Reservations[] = [
                 lon: 23.688295746809814
             }
         },
-        comment: 'Ηταν πολύ ωραία η βραδιά',
+        comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
         companyId: 5,
         couponcode: '95jf93',
         discount: '',
@@ -54793,7 +57379,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 240,
         bottles: 2,
-        storeName: 'Bar 1',
+        storeName: 'Αλχημιστης',
         storeType: StoreTypeIdEnum.bars,
         wishDate: new Date(2022, 2, 24, 12, 30),
         companyAttachmentId: 1,
@@ -54872,7 +57458,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Bar With Plan',
+        storeName: 'Αλχημιστής with Plan',
         storeType: StoreTypeIdEnum.bars,
         wishDate: new Date(2022, 2, 24, 22, 30),
         companyAttachmentId: 9,
@@ -54921,7 +57507,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία 2 no deal',
         storeType: StoreTypeIdEnum.rakadika,
-        wishDate: new Date(2022, 1, 25, 21, 30),
+        wishDate: new Date(2022, 2, 25, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -55028,12 +57614,12 @@ export let ReservationsValidMock: Reservations[] = [
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
-        people: 6,
+        people: 0,
         phone: '6934534567',
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Bolivar with plan',
+        storeName: 'Bolivar with both as club -> plan',
         storeType: StoreTypeIdEnum.barClubs,
         wishDate: new Date(2022, 2, 25, 0, 30),
         companyAttachmentId: 1,
@@ -55079,7 +57665,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 160,
         bottles: 2,
-        storeName: 'Bolivar regular',
+        storeName: 'Bolivar that is only club',
         storeType: StoreTypeIdEnum.barClubs,
         wishDate: new Date(2022, 2, 25, 0, 30),
         companyAttachmentId: 1,
@@ -55088,6 +57674,319 @@ export let ReservationsValidMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         storeOpen: true
+    },
+    {
+        id: 12,
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: '',
+        companyId: 11,
+        couponcode: '',
+        discount: '',
+        fullname: 'Epameinondas Theodoropoulos',
+        people: 8,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 190,
+        bottles: 2,
+        storeName: 'Voodoo Live stage Regular as club',
+        storeType: StoreTypeIdEnum.liveStages,
+        wishDate: new Date(2022, 2, 15, 0, 30),
+        companyAttachmentId: 1,
+        companyBannerId: 1,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null,
+        storeOpen: true
+    },
+    {
+        id: 13,
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Φάληρο',
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
+        companyId: 9,
+        couponcode: '',
+        discount: '',
+        fullname: 'Epameinondas Theodoropoulos',
+        people: 12,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 400,
+        bottles: 3,
+        storeName: 'Bolivar with both as club -> club',
+        storeType: StoreTypeIdEnum.barClubs,
+        wishDate: new Date(2022, 2, 25, 0, 30),
+        companyAttachmentId: 1,
+        companyBannerId: 1,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null,
+        storeOpen: true
+    },
+    {
+        id: 14,
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: '',
+        companyId: 8,
+        couponcode: '',
+        discount: '0',
+        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        people: 8,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 0,
+        bottles: 0,
+        storeName: 'Αλχημιστής with Both -> Plan',
+        storeType: StoreTypeIdEnum.bars,
+        wishDate: new Date(2022, 2, 24, 22, 30),
+        companyAttachmentId: 9,
+        companyBannerId: 10,
+        pointswon: 250,
+        reservationSeatsInfo: {
+            studentPass: false,
+            selectedSeatsInfo: [
+                {
+                    id: 'g2',
+                    infoId: 'g2_info_1',
+                    people: '5-6 ατόμα',
+                    minPeople: 5,
+                    maxPeople: 6,
+                    minPrice: 350,
+                    seatName: BarSeatsNameEnum.SUNBEDS
+                }
+            ]
+        },
+        reservationBarSeatsInfo: null,
+        storeOpen: true
+    },
+    {
+        id: 15,
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: '',
+        companyId: 8,
+        couponcode: '',
+        discount: '0',
+        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        people: 8,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 0,
+        bottles: 0,
+        storeName: 'Αλχημιστής with Both -> Bar',
+        storeType: StoreTypeIdEnum.bars,
+        wishDate: new Date(2022, 2, 24, 22, 30),
+        companyAttachmentId: 9,
+        companyBannerId: 10,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: {
+            selectedBarSeatsInfo: [
+                {
+                    id: 1,
+                    name: 'Εσωτερικός χώρος',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b5',
+                            people: '6-9 άτομα',
+                            minPeople: 6,
+                            maxPeople: 9,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.BARSEAT
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: 'Ταράτσα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b7',
+                            people: '3 άτομα',
+                            minPeople: 3,
+                            maxPeople: 3,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.STAND
+                        },
+                    ]
+                },
+                {
+                    id: 4,
+                    name: 'Αλχημιστής Αυλή',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b10',
+                            people: '8 άτομα',
+                            minPeople: 8,
+                            maxPeople: 8,
+                            minPrice: 80,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                }
+            ]
+        },
+        storeOpen: true
+    },
+    {
+        id: 16,
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Γκάζι',
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: 'Ηταν πολύ ωραία η βραδιά',
+        companyId: 4,
+        couponcode: '95jf93',
+        discount: '',
+        fullname: 'Epameinondas Theodoropoulos',
+        people: 6,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 100,
+        bottles: 2,
+        storeName: 'Voodoo Live Stage',
+        storeType: StoreTypeIdEnum.liveStages,
+        wishDate: new Date(2022, 2, 22, 1, 30),
+        companyAttachmentId: 1,
+        companyBannerId: 1,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null,
+        storeOpen: true
+    },
+    {
+        id: 17,
+        dealId: 1,
+        dealDescription: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+        cancelled: false,
+        address: {
+            address: 'Αδελφών Πιερράκου 50',
+            city: 'Ζωγράφου',
+            postalCode: '157 71',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: '',
+        companyId: 8,
+        couponcode: '',
+        discount: '0',
+        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        people: 8,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 0,
+        bottles: 0,
+        storeName: 'Αλχημιστής with Both -> Bar',
+        storeType: StoreTypeIdEnum.bars,
+        wishDate: new Date(2022, 2, 24, 22, 30),
+        companyAttachmentId: 9,
+        companyBannerId: 10,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: {
+            selectedBarSeatsInfo: [
+                {
+                    id: 1,
+                    name: 'Εσωτερικός χώρος',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b5',
+                            people: '6-9 άτομα',
+                            minPeople: 6,
+                            maxPeople: 9,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.BARSEAT
+                        }
+                    ]
+                }
+            ]
+        },
+        storeOpen: true
+    },
+    {
+        id: 18,
+        dealId: 1,
+        dealDescription: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
+        cancelled: false,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: '',
+        companyId: 2,
+        couponcode: '',
+        discount: '',
+        fullname: 'Epameinondas Theodoropoulos',
+        people: 10,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 240,
+        bottles: 5,
+        storeName: 'Jojo with both',
+        storeType: StoreTypeIdEnum.clubs,
+        wishDate: new Date(2022, 2, 22, 1, 30),
+        companyAttachmentId: 1,
+        companyBannerId: 1,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null,
+        storeOpen: false
     },
 ]
 
@@ -56150,6 +59049,51 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     //     storeType: 1,
     //     isOpen: true
     // }
+]
+
+export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
+    {
+        id: 1,
+        storeType: StoreTypeIdEnum.clubs,
+        eventName: 'Τα σπαμε ολα την Κυριακη 1',
+        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventImg: 1
+    },
+    {
+        id: 2,
+        storeType: StoreTypeIdEnum.clubs,
+        eventName: 'Τα σπαμε ολα την Κυριακη 2',
+        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventImg: 1
+    },
+    {
+        id: 3,
+        storeType: StoreTypeIdEnum.rakadika,
+        eventName: 'Τα σπαμε ολα την Κυριακη 3',
+        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventImg: 1
+    },
+    {
+        id: 4,
+        storeType: StoreTypeIdEnum.liveStages,
+        eventName: 'Τα σπαμε ολα την Κυριακη 4',
+        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventImg: 1
+    },
+    {
+        id: 5,
+        storeType: StoreTypeIdEnum.bars,
+        eventName: 'Τα σπαμε ολα την Κυριακη 5',
+        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventImg: 1
+    },
+    {
+        id: 6,
+        storeType: StoreTypeIdEnum.bars,
+        eventName: 'Τα σπαμε ολα την Κυριακη 6',
+        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventImg: 1
+    },
 ]
 
 export let HOME_PAGE_IMAGES = [

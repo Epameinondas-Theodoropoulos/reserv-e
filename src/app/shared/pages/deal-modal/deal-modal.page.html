@@ -1,7 +1,6 @@
 <ion-header>
   <ion-toolbar>
-    <!-- <ion-title *ngIf="hasEvent"> {{findDay.value}}: {{eventName}} </ion-title> -->
-    <ion-title > Οι προσφορές της {{findDay.value}}ς </ion-title>
+    <ion-title > Προσφορές: {{findDay | date: 'EEEE, MMMM d'}}</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="close()">
         <ion-icon name="close-circle-outline" ></ion-icon>      

@@ -58,10 +58,8 @@ export class AuthService implements OnDestroy {
   }
 
   get userIsAuthneticated() {
-    // debugger;
     return this._user.asObservable().pipe(
       map(user => {
-        // debugger;
         if (user) {
           return !!user.token;
         } else {
@@ -73,7 +71,6 @@ export class AuthService implements OnDestroy {
 
   get userId() {
     //  return this._userId;
-    // debugger;
     return this._user.asObservable().pipe(
       map(user => {
         if (user) {

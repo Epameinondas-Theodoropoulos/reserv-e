@@ -10,6 +10,7 @@ import { FAVOURITE_ALREADY_RESERVATION, StorePageStoreMock } from "./mock-data.s
 import { ErrorService } from "./error.service";
 import { Days } from "../models/Days.model";
 import { FavouriteAlreadyReservation } from "../models/FavouriteAlreadyReservation.model";
+import { NumberSymbol } from "@angular/common";
 
 @Injectable({ providedIn: "root" })
 export class StoresService {
@@ -42,6 +43,8 @@ export class StoresService {
     }
 
     fetchStore(storeId: number): Observable<ListingStore> {
+
+        //epistrefei apo simera kai gia tiw epomenew 6 imeres. Opote gia 7 imeres sinolika
     
         // return this.authService.userId
         // .pipe(
@@ -78,7 +81,7 @@ export class StoresService {
         );
     }
 
-    fetchStepStoreDetails(storeId: number) {
+    fetchStepStoreDetails(storeId: NumberSymbol, dateFrom: Date, dateTo: Date): Observable<ListingStore> {
         const store = StorePageStoreMock.find(store => store.id === storeId);
         return of(store)
         .pipe(

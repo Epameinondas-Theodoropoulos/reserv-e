@@ -1,11 +1,14 @@
 import { DayTimes } from "./DayTimes.model";
 import { Deals } from "./deals.model";
+import { ScheduleEvent } from "./ListingSchedule.model";
 import { Music } from "./Music.model";
+import { BarSeatsInfo } from "./SeatsInfo.model";
 
 export interface DealStoreSchedule {
-    day: number;
+    // day: number;
+    day: Date;
     deals: Deals[];
-    eventName: string;
+    event: ScheduleEvent;
     price: number;
     person: number;
     musics: Music[];
@@ -13,4 +16,6 @@ export interface DealStoreSchedule {
     isOpen: boolean;
     dayTimes: DayTimes[];
     maxPeople: number;
+    barPlacesEnumArr?: string[];
+    barSeatsInfo?: BarSeatsInfo[];
 }

@@ -14,6 +14,8 @@ import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-na
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { DealModalPage } from '../deal-modal/deal-modal.page';
 import { Days } from '../../models/Days.model';
+import { EventModalPage } from '../event-modal/event-modal.page';
+import { ScheduleEvent } from '../../models/ListingSchedule.model';
 
 @Injectable()
 export class StorePagePresenter {
@@ -56,7 +58,7 @@ export class StorePagePresenter {
     
     ) { }
 
-    init(route: ActivatedRoute) {
+    init(route: ActivatedRoute): void {
       this.days = this.storesService.days;
       route.queryParams.subscribe(queryParams => {
         this.fromTab = queryParams.fromTab
@@ -69,10 +71,7 @@ export class StorePagePresenter {
             this.navCtrl.navigateBack("/home/tabs/" + this.fromTab);
             return;
           }
-          
-          
           this.storeId = paramMap.get("storeId");
-  
         },
         error: (err: any) => {
           console.log(err)
@@ -80,227 +79,237 @@ export class StorePagePresenter {
       });
     }
 
-  willEnter(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2) {
-    
-      this.isLoading = true;
-      this.storesService.fetchStore(Number(this.storeId))
-      .subscribe(storeDetails => {
-          if(storeDetails) {
-          this.storeType = storeDetails.storeType;
-          this.storeListingDetails = storeDetails;
-          this.isLoading = false;
-          
-          this.scrolling(header, content, toolbar, nameItem, renderer2);
+    willEnter(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2): void {
+      
+        this.isLoading = true;
+        this.storesService.fetchStore(Number(this.storeId))
+        .subscribe(storeDetails => {
+            if(storeDetails) {
+            this.storeType = storeDetails.storeType;
+            this.storeListingDetails = storeDetails;
+            this.isLoading = false;
+            
+            this.scrolling(header, content, toolbar, nameItem, renderer2);
           }
+        },
+        error => {
+            
+            console.log(error)
+        });
+
+        this.storesService.fetchFavouriteAlreadyReservation(Number(this.storeId))
+        .subscribe(favouriteAlreadyReservation => {
+          this.favouriteflag = favouriteAlreadyReservation.isFavourite;
+          this.alreadyReservation = favouriteAlreadyReservation.alreadyReservation;
+        });
+    
+    }
+
+    logScrolling(event: any, content: IonContent, toolbar: any, header: any, headerTitle: any, nameItem: any, renderer2: Renderer2): void {
+          
+        this.storage.get('back-to-store').then(back => {
+            content.getScrollElement().then(elem => {
+              if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
+                this.screenInFour = (elem.scrollHeight-elem.clientHeight)/4;
+                let deviceWidth = this.platform.width();
+                let deviceHeight:number = this.platform.height(); 
+                if(event.detail.scrollTop >= this.screenInFour && !back) {
+        
+                  //Set the header style per device
+                  this.devicesStyles(deviceWidth, deviceHeight, header, nameItem, renderer2);
+        
+                  if(header.el.offsetHeight <= this.originalHeaderHeight) {
+                    renderer2.removeStyle(toolbar.el, 'background-image');
+                    renderer2.removeClass(toolbar.el, 'toolbar-background');
+                    // renderer2.setStyle(toolbar.el, 'background-color', 'rgb(255, 255, 255)');
+                    renderer2.setAttribute(toolbar.el, 'color', 'primary');
+                    this.showTitle = true;
+                    if(headerTitle) {
+                      renderer2.setStyle(headerTitle.el, 'opacity', '1');
+                    }
+                  }
+                } else if (event.detail.scrollTop < (this.screenInFour+(this.screenInFour/2))) {
+                  this.showTitle = false;
+                  // renderer2.removeStyle(toolbar.el, 'background-color');
+                  renderer2.removeAttribute(toolbar.el, 'color');
+                  if(this.storeListingDetails.bannerId === 10) {
+                    renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+                  } else if(this.storeListingDetails.bannerId === 7) {
+                    renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
+                  } else {
+                    renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
+                  }
+                  renderer2.addClass(toolbar.el, 'toolbar-background');
+                  renderer2.removeStyle(header.el, 'height');
+                }
+              }
+            });
+        });
+
+    }
+    
+    private devicesStyles(deviceWidth: number, deviceHeight: number, header: any, nameItem: any,  renderer2: Renderer2): void {
+      if(deviceWidth === 360 && deviceHeight === 640) {
+        // renderer2.removeClass(nameItem.el, 'name-item');
+        // renderer2.setStyle(nameItem.el, 'margin-top', 'calc(100vh - ' + 80 +'vh)');
+        renderer2.setStyle(header.el, 'height', 7 + 'vh');
+      } else if(deviceWidth === 360 && deviceHeight === 700) {
+        renderer2.setStyle(header.el, 'height', 5 + 'vh');
+      } else if(deviceWidth === 375 ) {
+        renderer2.setStyle(header.el, 'height', 6.5 + 'vh');
+      } else if(deviceWidth === 384 && deviceHeight === 640) {
+        renderer2.setStyle(header.el, 'height', 7 + 'vh');
+      } else if(deviceWidth === 393) {
+        renderer2.setStyle(header.el, 'height', 7.1 + 'vh');
+      } else if (deviceWidth === 411) {
+        renderer2.setStyle(header.el, 'height', 6 + 'vh');
+      } else if (deviceWidth === 414) {
+        renderer2.setStyle(header.el, 'height', 7 + 'vh');
+      } else if (deviceWidth === 412 ){//&& deviceHeight === 732) {
+        renderer2.setStyle(header.el, 'height', 6 + 'vh');
+      }
+    }
+
+    scrolling(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2): void {
+      if(this.storeListingDetails.bannerId === 10) {
+        renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+      } else if(this.storeListingDetails.bannerId === 7) {
+        renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
+      } else {
+        renderer2.setStyle(toolbar.el, 'background-image', "url("+ this.getIcon(this.storeListingDetails.bannerId)+")");
+      }
+      
+      this.storage.get('back-to-store').then(back => {
+          if(!back) {
+            this.originalHeaderHeight = header.el.offsetHeight;
+    
+          } else {
+            renderer2.setStyle(header.el, 'height', this.originalHeaderHeight+"px");
+            this.showTitle = false;
+            // renderer2.removeStyle(toolbar.el, 'background-color');
+            renderer2.removeAttribute(toolbar.el, 'color');
+            if(this.storeListingDetails.bannerId === 10) {
+              renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
+            } else if(this.storeListingDetails.bannerId === 7) {
+              renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
+            } else {
+              renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
+            }
+            renderer2.addClass(toolbar.el, 'toolbar-background');
+            renderer2.removeStyle(header.el, 'height');
+            this.storage.remove('back-to-store');
+          }
+        });
+
+      content.getScrollElement().then(elem => {
+        if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
+          renderer2.setStyle(header.el, 'transition', '0.4s ease-in-out');
+        } else {
+          console.log('tablet - ipad')
+        }
+      })
+    }
+
+    menu(): void {
+      console.log('Will enter')
+      this.menuCtrl.enable(false, 'm1'); 
+    }
+
+    favourite(): void {
+      console.log('Favourite')
+      this.storeTabService.setFavouriteStore(this.storeListingDetails.id, this.favouriteflag).subscribe(favourite => {
+        this.favouriteflag = !this.favouriteflag;
       },
       error => {
-          
-          console.log(error)
-      });
-
-      this.storesService.fetchFavouriteAlreadyReservation(Number(this.storeId))
-      .subscribe(favouriteAlreadyReservation => {
-        this.favouriteflag = favouriteAlreadyReservation.isFavourite;
-        this.alreadyReservation = favouriteAlreadyReservation.alreadyReservation;
-      });
-  
-  }
-
-  logScrolling(event: any, content: IonContent, toolbar: any, header: any, headerTitle: any, nameItem: any, renderer2: Renderer2) {
-        
-      this.storage.get('back-to-store').then(back => {
-          content.getScrollElement().then(elem => {
-            if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
-              this.screenInFour = (elem.scrollHeight-elem.clientHeight)/4;
-              let deviceWidth = this.platform.width();
-              let deviceHeight:number = this.platform.height(); 
-              if(event.detail.scrollTop >= this.screenInFour && !back) {
-      
-                //Set the header style per device
-                this.devicesStyles(deviceWidth, deviceHeight, header, nameItem, renderer2);
-      
-                if(header.el.offsetHeight <= this.originalHeaderHeight) {
-                  renderer2.removeStyle(toolbar.el, 'background-image');
-                  renderer2.removeClass(toolbar.el, 'toolbar-background');
-                  // renderer2.setStyle(toolbar.el, 'background-color', 'rgb(255, 255, 255)');
-                  renderer2.setAttribute(toolbar.el, 'color', 'primary');
-                  this.showTitle = true;
-                  if(headerTitle) {
-                    renderer2.setStyle(headerTitle.el, 'opacity', '1');
-                  }
-                }
-              } else if (event.detail.scrollTop < (this.screenInFour+(this.screenInFour/2))) {
-                this.showTitle = false;
-                // renderer2.removeStyle(toolbar.el, 'background-color');
-                renderer2.removeAttribute(toolbar.el, 'color');
-                if(this.storeListingDetails.bannerId === 10) {
-                  renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-                } else if(this.storeListingDetails.bannerId === 7) {
-                  renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
-                } else {
-                  renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
-                }
-                renderer2.addClass(toolbar.el, 'toolbar-background');
-                renderer2.removeStyle(header.el, 'height');
-              }
-            }
+        if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
+          this.storage.set('redirection', {
+            page: 'favourite',
+            url: this.router.url
           });
-      });
-
-    }
-  
-  private devicesStyles(deviceWidth: number, deviceHeight: number, header: any, nameItem: any,  renderer2: Renderer2) {
-    if(deviceWidth === 360 && deviceHeight === 640) {
-      // renderer2.removeClass(nameItem.el, 'name-item');
-      // renderer2.setStyle(nameItem.el, 'margin-top', 'calc(100vh - ' + 80 +'vh)');
-      renderer2.setStyle(header.el, 'height', 7 + 'vh');
-    } else if(deviceWidth === 360 && deviceHeight === 700) {
-      renderer2.setStyle(header.el, 'height', 5 + 'vh');
-    } else if(deviceWidth === 375 ) {
-      renderer2.setStyle(header.el, 'height', 6.5 + 'vh');
-    } else if(deviceWidth === 384 && deviceHeight === 640) {
-      renderer2.setStyle(header.el, 'height', 7 + 'vh');
-    } else if(deviceWidth === 393) {
-      renderer2.setStyle(header.el, 'height', 7.1 + 'vh');
-    } else if (deviceWidth === 411) {
-      renderer2.setStyle(header.el, 'height', 6 + 'vh');
-    } else if (deviceWidth === 414) {
-      renderer2.setStyle(header.el, 'height', 7 + 'vh');
-    } else if (deviceWidth === 412 ){//&& deviceHeight === 732) {
-      renderer2.setStyle(header.el, 'height', 6 + 'vh');
-    }
-  }
-
-  scrolling(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2) {
-    if(this.storeListingDetails.bannerId === 10) {
-      renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-    } else if(this.storeListingDetails.bannerId === 7) {
-      renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
-    } else {
-      renderer2.setStyle(toolbar.el, 'background-image', "url("+ this.getIcon(this.storeListingDetails.bannerId)+")");
-    }
-    
-    this.storage.get('back-to-store').then(back => {
-        if(!back) {
-          this.originalHeaderHeight = header.el.offsetHeight;
-  
-        } else {
-          renderer2.setStyle(header.el, 'height', this.originalHeaderHeight+"px");
-          this.showTitle = false;
-          // renderer2.removeStyle(toolbar.el, 'background-color');
-          renderer2.removeAttribute(toolbar.el, 'color');
-          if(this.storeListingDetails.bannerId === 10) {
-            renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-          } else if(this.storeListingDetails.bannerId === 7) {
-            renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
-          } else {
-            renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
+          const options: NavigationOptions = {
+            replaceUrl: true
           }
-          renderer2.addClass(toolbar.el, 'toolbar-background');
-          renderer2.removeStyle(header.el, 'height');
-          this.storage.remove('back-to-store');
+          this.navCtrl.navigateForward('/auth', options);
         }
-      });
+      })
+      
+    }
 
-    content.getScrollElement().then(elem => {
-      if(!this.platform.is("tablet") && !this.platform.is("ipad")) {
-        renderer2.setStyle(header.el, 'transition', '0.4s ease-in-out');
-      } else {
-        console.log('tablet - ipad')
-      }
-    })
-  }
+    goInfo(route: ActivatedRoute): void {
+      console.log('Go Info')
+      let animations: NavigationOptions = {
+        relativeTo: route,
+        queryParamsHandling: 'preserve'
+        }
 
-  menu() {
-    console.log('Will enter')
-    this.menuCtrl.enable(false, 'm1'); 
-  }
+        this.navCtrl.navigateForward(['info'], animations);
+    }
 
+    goReviews(route: ActivatedRoute): void {
+      console.log('Go Reviews')
+      
+      let animations: NavigationOptions = {
+        relativeTo: route,
+        fragment: 'reviews',
+        queryParamsHandling: 'preserve'
+        }
 
-  favourite() {
-    console.log('Favourite')
-    this.storeTabService.setFavouriteStore(this.storeListingDetails.id, this.favouriteflag).subscribe(favourite => {
-      this.favouriteflag = !this.favouriteflag;
-    },
-    error => {
-      if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
-        this.storage.set('redirection', {
-          page: 'favourite',
-          url: this.router.url
+        this.navCtrl.navigateForward(['info'], animations);
+    }
+
+    showDeal(deals: Deals[], day: Date): void {
+      this.modalCtrl.create({
+        component: DealModalPage,
+        componentProps: {
+          deals: deals,
+          storeType: this.storeType,
+          findDay: day, //this.findDay,
+          storeId: this.storeId,
+          open: false
+        },
+        cssClass: 'store-deal-modal'
+      }).then((modalEl: HTMLIonModalElement) => {
+        modalEl.present();
+      })
+    }
+
+    showPartyLive(event: ScheduleEvent): void {
+      this.modalCtrl
+        .create({
+          component: EventModalPage,
+          componentProps: {
+            storeType: this.storeType,
+            open: true,
+            event: event
+            // findDay: this.findDay,
+          },
+          cssClass: "store-deal-modal",
+        })
+        .then((modalEl: HTMLIonModalElement) => {
+          modalEl.present();
         });
-        const options: NavigationOptions = {
-          replaceUrl: true
-        }
-        this.navCtrl.navigateForward('/auth', options);
-      }
-    })
-    
-  }
-
-  goInfo(route: ActivatedRoute) {
-    console.log('Go Info')
-    let animations: NavigationOptions = {
-      relativeTo: route,
-      queryParamsHandling: 'preserve'
-      }
-
-      this.navCtrl.navigateForward(['info'], animations);
-  }
-
-  goReviews(route: ActivatedRoute) {
-    console.log('Go Reviews')
-    
-    let animations: NavigationOptions = {
-      relativeTo: route,
-      fragment: 'reviews',
-      queryParamsHandling: 'preserve'
-      }
-
-      this.navCtrl.navigateForward(['info'], animations);
-  }
-
-  kleiseXana() {
-
-  }
-
-  showDeal(deals: Deals[], eventName:string, hasEvent: boolean) {
-    this.modalCtrl.create({
-      component: DealModalPage,
-      componentProps: {
-        deals: deals,
-        eventName: eventName,
-        hasEvent: hasEvent,
-        storeType: this.storeType,
-        findDay: this.findDay,
-        storeId: this.storeId,
-        open: false
-      },
-      cssClass: 'store-deal-modal'
-    }).then((modalEl: HTMLIonModalElement) => {
-      modalEl.present();
-    })
-  }
-
-  reservationNow(route: ActivatedRoute) {
-
-    let animations: NavigationOptions = {
-      animation: enter_leavingAnimation,
-      relativeTo: route,
-      queryParamsHandling: 'preserve'
     }
 
-    if(this.fromTab === TabsEnum.PROFILE || this.fromTab === TabsEnum.STORES || this.fromTab === TabsEnum.NOTIFICATIONS) {
-      this.storage.remove('reservationInfo');
-    }
-    this.navCtrl.navigateForward(['store-step2'], animations);
-  }
+    reservationNow(route: ActivatedRoute): void {
 
-  checkDay(scheduleDay) {
-    this.findDay = this.days.find(day => day.id === scheduleDay)
-    return this.findDay;
-  }
+      let animations: NavigationOptions = {
+        animation: enter_leavingAnimation,
+        relativeTo: route,
+        queryParamsHandling: 'preserve'
+      }
+
+      if(this.fromTab === TabsEnum.PROFILE || this.fromTab === TabsEnum.STORES || this.fromTab === TabsEnum.NOTIFICATIONS) {
+        this.storage.remove('reservationInfo');
+      }
+      this.navCtrl.navigateForward(['store-step2'], animations);
+    }
+
+    // checkDay(scheduleDay: Date): Days {
+    //   this.findDay = this.days.find(day => day.id === scheduleDay)
+    //   return this.findDay;
+    // }
   
-    back() {
+    back(): void {
       this.storage.remove('tabBarHeight');
   
       const animations: NavigationOptions = { 
@@ -320,11 +329,11 @@ export class StorePagePresenter {
       }
     }
 
-    getIcon(attachmentId: number) {
+    getIcon(attachmentId: number): string {
       return this.storesService.getIcon(attachmentId);
     }
 
-    navigateToStore() {
+    navigateToStore(): void {
       this.geolocation.getCurrentPosition().then((resp) => {
     
         // this is the position of the user
@@ -348,19 +357,19 @@ export class StorePagePresenter {
       }).catch((error) => {
         console.log('Error getting location', error);
       });
-  }
-
-  goMenuAndTour(goto: string, route: ActivatedRoute): void {
-    let animations: NavigationOptions = {
-      animation: enter_leavingAnimation,
-      relativeTo: route,
-      queryParamsHandling: 'merge',
-      queryParams: {
-        show: goto
-      }
     }
 
-    this.navCtrl.navigateForward(['store-navigation'], animations);
-  }
+    goMenuAndTour(goto: string, route: ActivatedRoute): void {
+      let animations: NavigationOptions = {
+        animation: enter_leavingAnimation,
+        relativeTo: route,
+        queryParamsHandling: 'merge',
+        queryParams: {
+          show: goto
+        }
+      }
+
+      this.navCtrl.navigateForward(['store-navigation'], animations);
+    }
 
 }

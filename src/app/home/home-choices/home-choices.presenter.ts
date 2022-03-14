@@ -9,6 +9,7 @@ import { SwiperOptions } from "swiper";
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enter_leavingAnimation, leavingAnimation } from '../../shared/animation';
 import { ListingStores } from "src/app/shared/models/listingStores.model";
+import { FeaturedEvents } from "src/app/shared/models/FeaturedEvents.model";
 
 @Injectable()
 export class HomeChoicesPresenter {
@@ -16,7 +17,7 @@ export class HomeChoicesPresenter {
     perioxi: CitiesData;
     open: boolean;
     slideOpts: SwiperOptions = {
-        initialSlide: 0,
+        // initialSlide: 0,
         slidesPerView: 1,
         speed: 1000,
         loop: true,
@@ -31,6 +32,7 @@ export class HomeChoicesPresenter {
     };
 
     newEntrysStores: ListingStores[] = [];
+    newEntryEvents: FeaturedEvents[] = [];
 
     constructor(
     private alertCtrl: AlertController,
@@ -54,6 +56,13 @@ export class HomeChoicesPresenter {
             if(newEntrysStores) {
                 this.newEntrysStores = newEntrysStores;
                 this.slideOpts.initialSlide = Math.floor(Math.random() * newEntrysStores.length);
+            }
+        });
+
+        this.sharedDataService.newEntrysEventsObs.subscribe(newEntryEvents => {
+            if(newEntryEvents) {
+                this.newEntryEvents = newEntryEvents;
+                this.slideOpts.initialSlide = Math.floor(Math.random() * newEntryEvents.length);
             }
         });
     }

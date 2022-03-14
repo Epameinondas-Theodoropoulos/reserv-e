@@ -7,6 +7,7 @@ import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { LOGO_IMAGE, NEW_STORE_IMAGES } from 'src/app/shared/services/mock-data.service';
 import { SwiperComponent } from 'swiper/angular';
 import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { FeaturedEvents } from 'src/app/shared/models/FeaturedEvents.model';
 
 SwiperCore.use([Autoplay, Keyboard, Pagination, Scrollbar, Zoom, IonicSlides]);
 
@@ -42,6 +43,10 @@ export class HomeChoicesPage implements OnInit {
     return this.presenter.newEntrysStores;
   }
 
+  get newEntryEvents(): FeaturedEvents[]{
+    return this.presenter.newEntryEvents;
+  }
+
   constructor(
     private renderer: Renderer2,
     private presenter: HomeChoicesPresenter
@@ -53,7 +58,7 @@ export class HomeChoicesPage implements OnInit {
   @ViewChild('swiper', { static: false }) swiper?: SwiperComponent;
 
   ngOnInit(): void {
-    this.presenter.init()
+    this.presenter.init();
   }
 
   ionViewWillEnter(): void {

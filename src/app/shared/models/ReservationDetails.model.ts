@@ -17,7 +17,7 @@ export class ReservationDetails {
     dealInfo: {
         id: number;
         description: string;
-        eventName: string;
+        // eventName: string;
         hasEvent:boolean;
         dealQuantity?: number;
     };

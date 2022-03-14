@@ -10,7 +10,7 @@
     </ion-text>
   </ion-item>
   
-  <ion-virtual-scroll [items]="reservations" >
+  <ion-virtual-scroll [items]="reservations" *ngIf="!isLoading">
     <div *virtualItem="let reservation;">
       <ion-item class="head-item" lines="none" detail (click)="goToReservation(reservation)">
 
@@ -25,7 +25,7 @@
         </ion-thumbnail>
 
         <app-reservation-detail
-        [reservation]="reservation"
+          [reservation]="reservation"
         >
         </app-reservation-detail>
         

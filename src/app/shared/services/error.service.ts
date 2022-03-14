@@ -30,7 +30,6 @@ export class ErrorService {
                 }
                 // const previous: string = this.router.url.replace('final', 'store-step3')
                 // this.navCtrl.navigateBack(previous);
-                debugger;
                 if(from?.includes('profile-tab/reviews') || from?.includes('profile-tab/points') || from?.includes('profile-tab/favourites')) {
                   if(from?.includes('profile-tab/reviews/review-detail')) {
                     this.navCtrl.navigateBack('/home/tabs/profile-tab/reviews', options);

@@ -68,8 +68,8 @@ const colors: any = {
   purple: {
     primary: "#5260ff",
   },
-  black: {
-    primary: "#000000"
+  transparent: {
+    primary: "transparent"
   }
 };
 
@@ -147,22 +147,12 @@ export class StoreStep2Presenter {
   monthViewDays: MonthViewDay[] = [];
   renderEvent: CalendarMonthViewBeforeRenderEvent;
   plus_minus_clicked: boolean = false;
-  scheduleDays: Days[];
+  scheduleDays: any[];
   refresh: Subject<any> = new Subject();
   availiableTimes: boolean;
   fromPage: string;
   fromTab: string;
 
-  clubsImages: string[] = [
-    "../../../../assets/img/clubs/1.jpg",
-    "../../../../assets/img/clubs/2.jpg",
-    "../../../../assets/img/clubs/3.jpg",
-    "../../../../assets/img/clubs/4.jpg",
-    "../../../../assets/img/clubs/5.jpg",
-    "../../../../assets/img/clubs/6.jpg",
-    "../../../../assets/img/clubs/7.jpg",
-    "../../../../assets/img/clubs/8.jpg",
-  ];
   slideOpts = {
     initialSlide: 0,
     slidesPerView: 4,
@@ -192,7 +182,7 @@ export class StoreStep2Presenter {
   studentPass: boolean = false;
   subs: Subscription[] = [];
 
-  _floorPlan = new Subject<string>();
+  _floorPlan = new BehaviorSubject<string>(null);
 
   floorPlanChoicesEnum = FloorPlanChoicesEnum;
   price: number;
@@ -226,7 +216,7 @@ export class StoreStep2Presenter {
     private alertCtrl: AlertController
   ) {}
 
-  init(route: ActivatedRoute) {
+  init(route: ActivatedRoute): void {
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;
@@ -300,8 +290,10 @@ export class StoreStep2Presenter {
                 }
             })
             .then(() => {
+              const dateFrom: Date = new Date(Date.now());
+              const dateTo: Date = addWeeks(endOfWeek(dateFrom), 3.6);
               this.storesService
-                .fetchStepStoreDetails(Number(this.storeId))
+                .fetchStepStoreDetails(Number(this.storeId), dateFrom, dateTo)
                 .subscribe((store) => {
                   if (!store) {
                     const animations: NavigationOptions = {
@@ -368,7 +360,9 @@ export class StoreStep2Presenter {
   
                     if(this.store.floorPlanEnabled) {
                       this.isLiveStagesEdit = true;
-                      this.selectedSeats = this.reservationInfo.currentReservedSeatsInfo.selectedSeatsInfo;
+                      this.selectedSeats = this.reservationInfo.currentReservedSeatsInfo?.selectedSeatsInfo ? 
+                                            this.reservationInfo.currentReservedSeatsInfo.selectedSeatsInfo : 
+                                            [];
 
                       // if the user has done a reservation with people and no with the floorplan so the selectedSeats array is empty,
                       // should change the segment to view first the people
@@ -412,8 +406,11 @@ export class StoreStep2Presenter {
 
                   if (this.fromTab === TabsEnum.RESERVATIONS) {
                     this.storeSchedule = _.cloneDeep(store.weeklySchedule.find(
-                      (storeSchedule) =>
-                        storeSchedule.day === this.currentReservedDay.getDay()
+                      (storeSchedule) =>{
+                        return storeSchedule.day.getDate() === this.currentReservedDay.getDate() &&
+                        storeSchedule.day.getMonth() === this.currentReservedDay.getMonth() &&
+                        storeSchedule.day.getFullYear() === this.currentReservedDay.getFullYear()
+                      }
                     ));
                   }
 
@@ -425,12 +422,14 @@ export class StoreStep2Presenter {
                   }
 
                   // The days that the store is open
+                  // pleon lathos giati den xehorizei poios einai o minas
                   this.scheduleDays = this.store.weeklySchedule.map(
                     (schedule) => {
-                      let scheduleDay = this.days.find(
-                        (day) => day.id === schedule.day
-                      );
-                      return scheduleDay;
+                      return  {id: schedule.day.getDate()}
+                      // let scheduleDay = this.days.find(
+                      //   (day) => day.id === schedule.day
+                      // );
+                      // return scheduleDay;
                     }
                   );
 
@@ -449,11 +448,11 @@ export class StoreStep2Presenter {
     });
   }
 
-  initRender(floorPlanContainer: ElementRef, rendered: Renderer2) { 
+  initRender(floorPlanContainer: ElementRef, rendered: Renderer2): void { 
     this.rendered = rendered;
   }
 
-  willEnter(content: IonContent) {
+  willEnter(content: IonContent): void {
     this.peopleNum = 0;
     this.bottlesNum = 0;
     this.isLoading = true;
@@ -662,17 +661,28 @@ export class StoreStep2Presenter {
     renderEvent: CalendarMonthViewBeforeRenderEvent,
     cdr: ChangeDetectorRef
   ): void {
-    if (!this.viewPeriod && ((!this.store.floorPlanEnabled && this.store.peopleEnabled) || this.storeType === StoreTypeIdEnum.rakadika || this.storeType === StoreTypeIdEnum.bars)) {
+    if (!this.viewPeriod && ((!this.store.floorPlanEnabled && this.store.peopleEnabled) || this.storeType === StoreTypeIdEnum.rakadika || (this.storeType === StoreTypeIdEnum.bars && !this.store.floorPlanEnabled && this.store.peopleEnabled))) {
       this.viewPeriod = renderEvent.period;
       this.calendarEvents = [];
-      this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
-        let scheduleDay = this.days.find((day) => day.id === schedule.day);
-        if((!schedule.hasEvent && schedule.deals?.length === 0)) {
-          this.renderNoEvent(renderEvent);
+      // this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
+      //   // let scheduleDay = this.days.find((day) => day.id === schedule.day);
+      //   if((!schedule.hasEvent && schedule.deals?.length === 0)) {
+      //     this.renderNoEvent(renderEvent, schedule.day.getDate());
+      //   } else {
+      //     this.renderEvents(schedule.day.getDate(), schedule, renderEvent);
+      //   }
+      // });
+
+      renderEvent.body.forEach((day: MonthViewDay<any>) => {
+        // let scheduleDay = this.days.find((day) => day.id === schedule.day);
+        let schedule = this.store.weeklySchedule.find(we => { 
+          return we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
+        });
+        if((!schedule?.hasEvent && schedule?.deals?.length === 0) || !schedule) {
+          this.renderNoEvent(renderEvent, day.date.getDate());
         } else {
-          this.renderEvents(scheduleDay, schedule, renderEvent);
+          this.renderEvents(day.date.getDate(), schedule, renderEvent);
         }
-        
       });
       cdr.detectChanges();
     }
@@ -680,22 +690,42 @@ export class StoreStep2Presenter {
     if (!this.viewPeriod && (this.store.floorPlanEnabled)) {
       this.viewPeriod = renderEvent.period;
       this.calendarEvents = [];
-      this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
-        let scheduleDay = this.days.find((day) => day.id === schedule.day);
+      // this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
+      //   // let scheduleDay = this.days.find((day) => day.id === schedule.day);
+      //   if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
+      //     this.renderNoEvent(renderEvent, schedule.day.getDate());
+      //   } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
+      //     this.renderEvents(schedule.day.getDate(), schedule, renderEvent);
+      //   }
+      // });
+      renderEvent.body.forEach((day: MonthViewDay<any>) => {
+        // let scheduleDay = this.days.find((day) => day.id === schedule.day);
+        let schedule = this.store.weeklySchedule.find(we => { 
+          return we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
+        });
+
         if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
-          this.renderNoEvent(renderEvent);
+          this.renderNoEvent(renderEvent, day.date.getDate());
         } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
-          this.renderEvents(scheduleDay, schedule, renderEvent);
+          // this.renderEvents(day.date.getDate(), schedule, renderEvent);
+          if((!schedule?.hasEvent && schedule?.deals?.length === 0) || !schedule) {
+            this.renderNoEvent(renderEvent, day.date.getDate());
+          } else {
+            this.renderEvents(day.date.getDate(), schedule, renderEvent);
+          }
         }
       });
       cdr.detectChanges();
     }
 
     renderEvent.body.forEach((day) => {
-      // day.date.setHours(6); //mou to gyrizei to back-end me autin tin wra kai to ebala kai egw
       if (!this.plus_minus_clicked) {
-        const dayOfMonth = day.date.getDay();
-        const openDay = this.scheduleDays.find((day) => day.id === dayOfMonth);
+        // const dayOfMonth = day.date.getDay();
+        const dayOfMonth = day.date.getDate();
+        // const openDay = this.scheduleDays.find((day) => day.id === dayOfMonth);
+        const openDay = this.store.weeklySchedule.find(we => { 
+          return we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
+        });
         const dateFrom: Date = new Date(Date.now());
 
         if (
@@ -751,14 +781,14 @@ export class StoreStep2Presenter {
     }
   }
 
-  checkTheSelectedDayInReservation(day: MonthViewDay<any>) {
+  checkTheSelectedDayInReservation(day: MonthViewDay<any>): void {
       // Should be selected the day from the edit reservation
       if (
-        day.date.getDate() === this.currentReservedDay.getDate() &&
+        day.date.getDate() === this.currentReservedDay?.getDate() &&
         day.date.getMonth() ===
-        this.currentReservedDay.getMonth() &&
+        this.currentReservedDay?.getMonth() &&
         day.date.getFullYear() ===
-        this.currentReservedDay.getFullYear()
+        this.currentReservedDay?.getFullYear()
     ) {
         this.previousReservationDay = day;
         this.reservationDay = day;
@@ -772,16 +802,20 @@ export class StoreStep2Presenter {
 
         day.cssClass = "selected-day-of-month";
 
-        if(!this.store.floorPlanEnabled || this.selectedSeats.length <= 0) {
+        if(!this.store.floorPlanEnabled) {
           this.checkAvailability();
         } else {
           this._fetchStorePlanInfoSubject.next(true);
-          // this.fetchStorePlanInfo();
         }
+    } else {
+      if (this.store.floorPlanEnabled && !this.currentReservedDay) {
+        // this.reservationDay = null;
+        // this.reservationDay$.next(this.reservationDay);
+      }
     }
   }
 
-  renderEvents(scheduleDay: Days, schedule: ListingSchedule, renderEvent: CalendarMonthViewBeforeRenderEvent): void {
+  renderEvents(scheduleDay: number, schedule: ListingSchedule, renderEvent: CalendarMonthViewBeforeRenderEvent): void {
 
     /**
      * Search for deals and show them with green circle
@@ -791,8 +825,9 @@ export class StoreStep2Presenter {
         color: colors.green,
         title: "Τα deals για σήμερα είναι " + schedule.deals.length,
         rrule: {
-          freq: RRule.WEEKLY,
-          byweekday: [scheduleDay.rruleDay],
+          freq: RRule.DAILY,
+          // byweekday: [scheduleDay.rruleDay],
+          bymonthday: scheduleDay
         },
       };
 
@@ -829,8 +864,9 @@ export class StoreStep2Presenter {
         color: colors.purple,
         title: "Έχουμε Party",
         rrule: {
-          freq: RRule.WEEKLY,
-          byweekday: [scheduleDay.rruleDay],
+          freq: RRule.DAILY,
+          // byweekday: [scheduleDay.rruleDay],
+          bymonthday: scheduleDay
         },
       };
 
@@ -857,19 +893,25 @@ export class StoreStep2Presenter {
         });
       });
     }
+
+    if(schedule.deals.length === 0 && !schedule.hasEvent) {
+      this.renderNoEvent(renderEvent, scheduleDay);
+    }
   }
 
-  renderNoEvent(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
+  renderNoEvent(renderEvent: CalendarMonthViewBeforeRenderEvent, scheduleDay: number): void {
     /**
      * If do not have any deals or party add a default party but be transperent
      * Also if Livestages choice is seat that do not show deals or party
      */
     let recurringEvent: RecurringEvent = {
-      color: colors.black,
+      color: colors.transparent,
       title: "No event",
       rrule: {
-        freq: RRule.WEEKLY,
-        byweekday: [RRule.MO],
+        freq: RRule.DAILY,
+        bymonthday: scheduleDay,
+        // freq: RRule.WEEKLY,
+        // byweekday: [RRule.MO],
       },
     };
 
@@ -888,7 +930,6 @@ export class StoreStep2Presenter {
     const { title, color } = recurringEvent;
 
     rule.all().forEach((date) => {
-      date.setHours(23, 30); //wra apo to back end kai auti
       this.calendarEvents.push({
         title,
         color,
@@ -908,7 +949,6 @@ export class StoreStep2Presenter {
         } else {
           this.peopleNum--;
         }
-
         this.checkAvailability();
 
         if (
@@ -942,7 +982,6 @@ export class StoreStep2Presenter {
   }
 
   plusClick(plusName: string): void {
-    debugger;
     if (plusName === CountersEnum.PlusPeople) {
       if (this.peopleNum < this.store.maxPeople) {
 
@@ -1006,22 +1045,27 @@ export class StoreStep2Presenter {
               }
             );
 
-            const dayOfMonth = monthViewDay.date.getDay();
-            let openDay = this.scheduleDays.find(
-              (day) => day.id === dayOfMonth
-            );
+            // const dayOfMonth = monthViewDay.date.getDate();
+            // let openDay = this.scheduleDays.find(
+            //   (day) => day.id === dayOfMonth
+            // );
+
+
             if (tfind) {
-              if (openDay) {
-                monthViewDay.inMonth = tfind.availability;
-              } else {
-                monthViewDay.inMonth = false;
-              }
+              // if (openDay) {
+              //   monthViewDay.inMonth = tfind.availability;
+              // } else {
+              //   monthViewDay.inMonth = false;
+              // }
+              monthViewDay.inMonth = tfind.availability;
             } else {
               monthViewDay.inMonth = false;
             }
             return monthViewDay;
           });
         }
+
+        console.log('monthViewDays: ', this.monthViewDays)
 
         this.plus_minus_clicked = true;
 
@@ -1141,7 +1185,7 @@ export class StoreStep2Presenter {
       }));
   }
 
-  checkSameSelectedDay() {
+  checkSameSelectedDay(): void {
     // if the day that is selected is not the same then change the ui and appear the new selected day
     if (
       this.previousReservationDay &&
@@ -1159,7 +1203,7 @@ export class StoreStep2Presenter {
     this.previousReservationDay = this.reservationDay;
   }
 
-  refreshSelectedDayInCalendar() {
+  refreshSelectedDayInCalendar(): void {
     //refresh the selected reservation day in calendar days
     const reservationDayIndex = this.monthViewDays.findIndex(
       (monthDay) =>
@@ -1170,10 +1214,9 @@ export class StoreStep2Presenter {
       this.monthViewDays[reservationDayIndex].cssClass = "selected-day-of-month";
       this.reservationDay.cssClass = "selected-day-of-month"
       this.reservationDay.inMonth = true;
-      
       if(this.store.floorPlanEnabled && this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
         this.scrollToFloorPlan();
-      } else if (!this.store.floorPlanEnabled && this.storeType === StoreTypeIdEnum.bars) {
+      } else if ((!this.store.floorPlanEnabled && this.storeType === StoreTypeIdEnum.bars) || (this.storeType === StoreTypeIdEnum.bars && this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) ) {
         this.scrollToBarSeats();
       } else {
         this.scrollToBottom();
@@ -1189,9 +1232,7 @@ export class StoreStep2Presenter {
       if (this.storeType === StoreTypeIdEnum.bars) {
         this.barSelectedSeats = [];
       }
-    }
-
-    
+    }    
   }
 
   selectedDay(selected: {day: MonthViewDay, sourceEvent: any}): void {
@@ -1210,7 +1251,7 @@ export class StoreStep2Presenter {
 
       //diathesimotita kathe fora pou epilegei imera an exei valei idi atoma
       this.storeSchedule = this.store.weeklySchedule.find(
-        (storeSchedule) => storeSchedule.day === selected.day.day
+        (storeSchedule) => storeSchedule.day.getDate() === selected.day.date.getDate()
       );
 
       if (!this.store.floorPlanEnabled && (this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.barClubs || this.storeType === StoreTypeIdEnum.liveStages) && this.store.peopleEnabled ) {
@@ -1275,7 +1316,7 @@ export class StoreStep2Presenter {
     }
   }
 
-  fetchBarSeats() {
+  fetchBarSeats(): void {
     this.fetchBarSeatsInfoSub?.unsubscribe();
     this.fetchBarSeatsInfoSub = this.fetchBarSeatsSubject$.subscribe(resp => {
       // every time that the day changes should unsubscribe and begin a new interval
@@ -1308,6 +1349,7 @@ export class StoreStep2Presenter {
     this.isLiveStagesEdit = false;
     this.viewPeriod = null;
     this.studentPass = false;
+    this.currentReservedDay = null;
     
     if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
       if(this.store.floorPlanEnabled) {
@@ -1530,7 +1572,8 @@ export class StoreStep2Presenter {
 
   }
 
-  onDestroy(): void { 
+  onDestroy(): void {
+    console.log("------------------------Destroy Store Step 2--------------------------")
     this.fetchBarSeatsInfoSub?.unsubscribe();
     this.subs.forEach(s => s.unsubscribe());
   }

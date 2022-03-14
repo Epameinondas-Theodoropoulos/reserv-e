@@ -11,7 +11,7 @@ export class FilterTimePipe implements PipeTransform {
     if(!dayTimes || dayTimes.length === 0) {
       return dayTimes;
     }
-
+    
     if(when === 'before') {
       let temp = _.cloneDeep(dayTimes.filter(d => parseInt(d.hours) <= 23 && parseInt(d.hours) >= 12))
       return temp;

@@ -15,10 +15,8 @@ export class DealModalPage implements OnInit {
 
   @Input() deals: Deals[];
   @Input() partiesLives: PartiesLives;
-  @Input() eventName: string;
-  @Input() hasEvent: boolean;
   @Input() storeType: StoreTypeIdEnum;
-  @Input() findDay: Days;
+  @Input() findDay: Date;
   @Input() storeId: string;
   @Input() open: boolean;
   viewEntered: boolean = false;

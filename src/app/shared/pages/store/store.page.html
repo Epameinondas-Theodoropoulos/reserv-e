@@ -94,19 +94,20 @@
     -->
 
     <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
-      <ion-label slot="start" >Πρόγραμμα</ion-label>
+      <ion-label slot="start" class="program-label">Πρόγραμμα 7 ημερών</ion-label>
     </ion-item>
     <ion-item class="native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
       <ion-grid class="program">
-        <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeListingDetails.weeklySchedule" >
+        <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeListingDetails.weeklySchedule | slice:0:7;" >
 
-            <ion-col size-sm="3" size-md="3" *ngIf="checkDay(weeklySchedule.day)"> 
-                <ion-label  > {{findDay.value}} </ion-label>
+            <ion-col size-sm="3" size-md="3" > 
+                <!-- <ion-label  > {{findDay.value}} </ion-label> -->
+                <ion-label  > {{weeklySchedule.day | date:'EEEE'}} </ion-label>
             </ion-col>
 
             <ion-col size-sm="4" size-md="4">  
-              <div *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.deals.length > 0; else nobtn">
-                <ion-button *ngIf="findDay.id === weeklySchedule.day" (click)="showDeal(weeklySchedule.deals, weeklySchedule.eventName, weeklySchedule.hasEvent)" class="deal-button" size="small"  >Reserve Deals</ion-button>
+              <div *ngIf="weeklySchedule.deals.length > 0; else nobtn">
+                <ion-button  (click)="showDeal(weeklySchedule.deals, weeklySchedule.day)" class="deal-button" size="small"  >Reserve Deals</ion-button>
               </div>
               <ng-template #nobtn>
                 <div >
@@ -116,11 +117,11 @@
             </ion-col>
 
             <ion-col size-sm="3" size-md="3"> 
-              <div  *ngIf="checkDay(weeklySchedule.day) && weeklySchedule.hasEvent; else noparty">
-                <span *ngIf="findDay.id === weeklySchedule.day">
-                  <ion-chip  color="tertiary" >
+              <div  *ngIf="weeklySchedule.hasEvent; else noparty">
+                <span >
+                  <ion-chip  color="tertiary" (click)="showPartyLive(weeklySchedule.event)">
                     <ion-icon name="wine"></ion-icon>
-                    <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika ? 'Live' : 'Party'}}</ion-label>
+                    <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika || storeListingDetails.storeType === storeTypeIdEnum.liveStages ? 'Live' : 'Party'}}</ion-label>
                   </ion-chip>
                 </span>
               </div>
@@ -129,7 +130,7 @@
                   <span class="no-show">
                     <ion-chip color="tertiary" >
                       <ion-icon name="wine"></ion-icon>
-                      <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika ? 'Live' : 'Party'}}</ion-label>
+                      <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika || storeListingDetails.storeType === storeTypeIdEnum.liveStages ? 'Live' : 'Party'}}</ion-label>
                     </ion-chip>
                   </span>
                 </div>

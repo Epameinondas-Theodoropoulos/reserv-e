@@ -4,6 +4,7 @@ import { ModalController, NavController } from '@ionic/angular';
 import { StoreTypeIdEnum } from '../../../shared/models/enums.model';
 import { PartiesLives } from '../../../shared/models/parties.model';
 import { Days } from '../../models/Days.model';
+import { ScheduleEvent } from '../../models/ListingSchedule.model';
 
 @Component({
   selector: 'app-event-modal',
@@ -13,7 +14,7 @@ import { Days } from '../../models/Days.model';
 export class EventModalPage implements OnInit {
 
   @Input() partiesLives: PartiesLives;
-  @Input() eventName: string;
+  @Input() event: ScheduleEvent;
   @Input() hasEvent: boolean;
   @Input() storeType: StoreTypeIdEnum;
   @Input() findDay: Days;

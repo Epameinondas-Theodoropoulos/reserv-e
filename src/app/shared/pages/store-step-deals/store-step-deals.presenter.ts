@@ -97,11 +97,11 @@ export class StoreStepDealsPresenter {
   barSeatsInfo: BarSeatsInfo[] = [];
   barSelectedSeats: BarSelectedSeatsInfo[] = [];
   barSeatsReservedSeats: BarReservedSeats;
-  barMaxSeats: number;
   rendered: Renderer2;
   barSeatsLoading: boolean = false;
   after: boolean;
   isRakadikaTimeReservation: boolean = false;
+  reservationInfo: ReservationInfo;
 
   constructor(
     private navCtrl: NavController,
@@ -134,7 +134,7 @@ export class StoreStepDealsPresenter {
 
     this.subs.push(route.paramMap.subscribe({
       next: (paramMap) => {
-        if(this.url.includes('reservations-tab')) {
+        if(this.url.includes(TabsEnum.RESERVATIONS)) {
           if(!paramMap.has('id')) {
             const animations: NavigationOptions = {
               animation: leavingAnimation,
@@ -232,9 +232,9 @@ export class StoreStepDealsPresenter {
         description: deal.description,
         price: deal.price,
         maxPeople: deal.maxPeople,
-        eventName: this.dealStoreSchedule.eventName,
+        // event: this.dealStoreSchedule.event,
         hasEvent: this.dealStoreSchedule.hasEvent,
-        findDay: this.dealModal.findDay,
+        // findDay: this.dealModal.findDay,
         storeName: this.dealModal.name,
         address: this.dealModal.address,
         date: this.firstModal ? this.dealModal.date : this.dealInfo.date,
@@ -283,6 +283,27 @@ export class StoreStepDealsPresenter {
       }
       // End - Structure of reservation day
 
+      if(this.storeType === StoreTypeIdEnum.bars && this.reservationDealId) {
+        this.barPlacesEnumArr = this.dealStoreSchedule.barPlacesEnumArr;
+        this.barSeatsInfo = this.dealStoreSchedule.barSeatsInfo;
+        this.reservationInfo.currentReservedBarSeatsInfo.selectedBarSeatsInfo.forEach(b => {
+          b.barSeatsInfoDetails.forEach(s => {
+            this.barSelectedSeats.push({
+              id: b.id,
+              name: b.name,
+              infoId: s.infoId,
+              people: s.people,
+              minPeople: s.minPeople,
+              maxPeople: s.maxPeople,
+              minPrice: s.minPrice,
+              seatName: s.seatName
+            });
+          });
+        });
+      }
+      
+
+
       if(this.storeType === StoreTypeIdEnum.rakadika) {
         this.availiableTimes = true;
       }
@@ -318,8 +339,9 @@ export class StoreStepDealsPresenter {
     .then(loadingel => {
       loadingel.present();
 
-      if(this.url.includes('reservations-tab')) {
+      if(this.url.includes(TabsEnum.RESERVATIONS)) {
         this.storage.get('reservationInfo').then((reservationInfo: ReservationInfo) => {
+          this.reservationInfo = reservationInfo;
           this.reservationDealId = reservationInfo.reservationDealId;
           if(this.reservationDealId) {
             this.currentReservedDay = new Date(reservationInfo.currentReservedDay);
@@ -368,7 +390,7 @@ export class StoreStepDealsPresenter {
 
         this.dealModal = {
           dealId: dealModal.dealId,
-          findDay: dealModal.findDay,
+          // findDay: dealModal.findDay,
           name: dealModal.name,
           address: dealModal.address,
           date: new Date(dealModal.date),
@@ -378,14 +400,12 @@ export class StoreStepDealsPresenter {
           peopleEnabled: dealModal.peopleEnabled
         };
 
-        if(dealModal.storeType === StoreTypeIdEnum.bars) {
-            this.barPlacesEnumArr = dealModal.barDealInfo.barPlacesEnumArr,
-            this.barSeatsInfo = dealModal.barDealInfo.barSeatsInfo,
-            this.barMaxSeats = dealModal.barDealInfo.barMaxSeats
+        if(dealModal.storeType === StoreTypeIdEnum.bars && !this.reservationDealId) {
+            this.barPlacesEnumArr = dealModal.barDealInfo.barPlacesEnumArr;
+            this.barSeatsInfo = dealModal.barDealInfo.barSeatsInfo;
         }
 
         this.storeType = dealModal.storeType;
-
         
         if(this.reservationDealId) { 
           if(this.storeType !== StoreTypeIdEnum.rakadika) {
@@ -406,8 +426,11 @@ export class StoreStepDealsPresenter {
 
         this.rendered = rendered;
 
-        this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealModal.findDay.id).subscribe(resp => {
+        this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealModal.date).subscribe(resp => {
           //fetch weekly schedule for this store for this day
+          if (resp === null) {
+            this.loadingCtrl.dismiss();
+          }
         }));
       });
     });
@@ -848,7 +871,7 @@ export class StoreStepDealsPresenter {
         dealInfo: {
           id: this.dealInfo.id,
           description: this.dealInfo.description,
-          eventName: this.dealInfo.eventName,
+          // eventName: this.dealInfo.eventName,
           hasEvent: this.dealInfo.hasEvent
         },
         liveStagesInfo: null,
@@ -875,7 +898,7 @@ export class StoreStepDealsPresenter {
           dealInfo: {
             id: this.dealInfo.id,
             description: this.dealInfo.description,
-            eventName: this.dealInfo.eventName,
+            // eventName: this.dealInfo.eventName,
             hasEvent: this.dealInfo.hasEvent
           },
           liveStagesInfo: {
@@ -901,7 +924,7 @@ export class StoreStepDealsPresenter {
         dealInfo: {
           id: this.dealInfo.id,
           description: this.dealInfo.description,
-          eventName: this.dealInfo.eventName,
+          // eventName: this.dealInfo.eventName,
           hasEvent: this.dealInfo.hasEvent,
           dealQuantity: this.dealQuantity
         },
@@ -990,7 +1013,7 @@ export class StoreStepDealsPresenter {
       dealInfo: {
         id: this.dealInfo.id,
         description: this.dealInfo.description,
-        eventName: this.dealInfo.eventName,
+        // eventName: this.dealInfo.eventName,
         hasEvent: this.dealInfo.hasEvent
       },
       liveStagesInfo: null,

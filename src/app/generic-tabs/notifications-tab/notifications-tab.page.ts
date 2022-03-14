@@ -35,7 +35,6 @@ export class NotificationsTabPage implements OnInit {
   ngOnInit(): void {
     // this.notificationsTabService.notificationsAfter.subscribe(notificationsAfter => {
     //   this.notifications = notificationsAfter;
-    //   debugger;
     // })
   }
 
@@ -75,7 +74,6 @@ export class NotificationsTabPage implements OnInit {
   getImage(notification: Notifications): boolean {
     if(notification.img) {
       let e = document.getElementById('image'+notification.id)
-      debugger;
       this.rendered.setStyle(document.getElementById('image'+notification.id), 'background-image',  'url('+ notification.img +')');
       return true;
     }

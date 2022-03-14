@@ -9,9 +9,54 @@
 
 <ion-content>
 
+  <div class="menu">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-card #clubs class="imageList top-left" (click)="navigateHome('clubs')">
+            <ion-card-header class="ion-text-center">
+              Clubs
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card #liveStages class="imageList top-right" (click)="navigateHome('liveStages')">
+            <ion-card-header class="ion-text-center">
+              <ion-text>Μπουζούκια</ion-text>
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+      <!-- <ion-row class="ion-justify-content-center logo">
+        <ion-col size="4"> -->
+          <ion-avatar>
+            <ion-img src="../../assets/img/c.jpg"> </ion-img>
+          </ion-avatar>
+        <!-- </ion-col>
+      </ion-row> -->
+      <ion-row>
+        <ion-col size="6">
+          <ion-card #rakadika class="imageList bottom-left" (click)="navigateHome('rakadika')">
+            <ion-card-header class="ion-text-center">
+              Ρακάδικα
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card #bar class="imageList bottom-right" (click)="navigateHome('bars')">
+            <ion-card-header class="ion-text-center">
+              Bars-Beach Bars
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+
   <ion-item>
-    <ion-label class="stars">
-      Featured
+    <ion-label class="featured">
+      Featured Stores
     </ion-label>
   </ion-item>
 
@@ -24,48 +69,23 @@
     </ng-template>
   </swiper>
 
+  <ion-item>
+    <ion-label class="featured">
+      Featured Events
+    </ion-label>
+  </ion-item>
+
+  <swiper [autoplay]="true"  [config]="slideOpts" >
+    <ng-template swiperSlide *ngFor="let newEvents of newEntryEvents; let i = index" >
+      <ion-img [src]="newStoreImages[i]" (click)="goToStore(newEvents)"></ion-img>
+      <ion-label>
+        {{newEvents.eventName}}
+      </ion-label>
+    </ng-template>
+  </swiper>
+
 </ion-content>
 
-<ion-footer>
-  <ion-grid>
-    <ion-row>
-      <ion-col size="6">
-        <ion-card #clubs class="imageList top-left" (click)="navigateHome('clubs')">
-          <ion-card-header class="ion-text-center">
-            Clubs
-          </ion-card-header>
-        </ion-card>
-      </ion-col>
-      <ion-col size="6">
-        <ion-card #liveStages class="imageList top-right" (click)="navigateHome('liveStages')">
-          <ion-card-header class="ion-text-center">
-            <ion-text>Μπουζούκια</ion-text>
-          </ion-card-header>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-    <!-- <ion-row class="ion-justify-content-center logo">
-      <ion-col size="4"> -->
-        <ion-avatar>
-          <ion-img src="../../assets/img/c.jpg"> </ion-img>
-        </ion-avatar>
-      <!-- </ion-col>
-    </ion-row> -->
-    <ion-row>
-      <ion-col size="6">
-        <ion-card #rakadika class="imageList bottom-left" (click)="navigateHome('rakadika')">
-          <ion-card-header class="ion-text-center">
-            Ρακάδικα
-          </ion-card-header>
-        </ion-card>
-      </ion-col>
-      <ion-col size="6">
-        <ion-card #bar class="imageList bottom-right" (click)="navigateHome('bars')">
-          <ion-card-header class="ion-text-center">
-            Bars-Beach Bars
-          </ion-card-header>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
-</ion-footer>
+<!-- <ion-footer>
+
+</ion-footer> -->

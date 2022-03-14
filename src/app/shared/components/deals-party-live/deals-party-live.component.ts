@@ -53,21 +53,20 @@ export class DealsPartyLiveComponent implements OnInit {
   eventClicked(id: string): void {
     if (id === "deal") {
       this.selectedEvent = this.reservationDay.events.find(e => e.id === 'deal');
-      const eventDay = this.selectedEvent.start.getDay();
+      // const eventDay = this.selectedEvent.start.getDay();
+      const eventDay = this.selectedEvent.start.getDate();
       const schedule = this.store.weeklySchedule.find(
-        (storeSchedule) => storeSchedule.day === eventDay
+        (storeSchedule) => storeSchedule.day.getDate() === eventDay
       );
-      const findDay = this.days.find((day) => day.id === eventDay);
+      // const findDay = this.days.find((day) => day.id === eventDay);
 
       this.modalCtrl
         .create({
           component: DealModalPage,
           componentProps: {
             deals: schedule.deals,
-            eventName: schedule.eventName,
-            hasEvent: schedule.hasEvent,
             storeType: this.store.storeType,
-            findDay: findDay,
+            findDay: this.selectedEvent.start,
             open: true,
           },
           cssClass: "store-deal-modal",
@@ -78,7 +77,7 @@ export class DealsPartyLiveComponent implements OnInit {
             if (data.data.open) {
               let deal: DealModal = {
                 dealId: data.data.deal.id,
-                findDay: findDay,
+                // findDay: this.selectedEvent.start,
                 name: this.store.name,
                 address: this.store.address,
                 date: new Date(this.selectedEvent.start),
@@ -92,7 +91,6 @@ export class DealsPartyLiveComponent implements OnInit {
                 deal.barDealInfo = {
                   barPlacesEnumArr: this.barPlacesEnumArr,
                   barSeatsInfo: this.store.barSeats.barSeatsInfo,
-                  barMaxSeats: this.store.barSeats.maxSeats
                 }
               }
 
@@ -140,11 +138,12 @@ export class DealsPartyLiveComponent implements OnInit {
         });
     } else if(id === 'party') {
       this.selectedEvent = this.reservationDay.events.find(e => e.id === 'party');
-      const eventDay = this.selectedEvent.start.getDay();
+      // const eventDay = this.selectedEvent.start.getDay();
+      const eventDay = this.selectedEvent.start.getDate();
       const schedule = this.store.weeklySchedule.find(
-        (storeSchedule) => storeSchedule.day === eventDay
+        (storeSchedule) => storeSchedule.day.getDate() === eventDay
       );
-      const findDay = this.days.find((day) => day.id === eventDay);
+      // const findDay = this.days.find((day) => day.id === eventDay);
 
       this.modalCtrl
         .create({
@@ -152,8 +151,8 @@ export class DealsPartyLiveComponent implements OnInit {
           componentProps: {
             storeType: this.store.storeType,
             open: true,
-            eventName: schedule.eventName,
-            findDay: findDay,
+            event: schedule.event,
+            findDay: this.selectedEvent.start,
           },
           cssClass: "store-deal-modal",
         })

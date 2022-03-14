@@ -15,17 +15,18 @@
     mode="ios"
     *ngIf="!isLoading &&
     store.floorPlanEnabled"
+    (ionChange)="checkReservation()"
   >
     <ion-segment-button 
       [value]="floorPlanChoicesEnum.SEAT"
-      (click)="checkReservation()"
+      
       *ngIf="store.floorPlanEnabled && store.peopleEnabled"
      >
       <ion-label>Reserve with Seat</ion-label>
     </ion-segment-button>
     <ion-segment-button 
       [value]="floorPlanChoicesEnum.PEOPLE" 
-      (click)="checkReservation()" 
+       
       *ngIf="store.floorPlanEnabled && store.peopleEnabled"
     >
       <ion-label>Reserve with People</ion-label>
@@ -46,7 +47,7 @@
             </ion-item>
   
             <app-calendar
-              *ngIf="(fromTab === tabsEnum.RESERVATIONS && (reservationDay$ | async)) || fromTab === tabsEnum.PROFILE || fromTab === tabsEnum.STORES || fromTab === tabsEnum.NOTIFICATIONS"
+              *ngIf="(fromTab === tabsEnum.RESERVATIONS) || fromTab === tabsEnum.PROFILE || fromTab === tabsEnum.STORES || fromTab === tabsEnum.NOTIFICATIONS"
               [calendarEvents]="calendarEvents"
               [refresh]="refresh"
               [availabilityLoading]="availabilityLoading"
@@ -267,7 +268,7 @@
 
       <ion-item lines="full" *ngIf="
       (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
-      (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)" id="barSeats">
+      (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)" id="barSeats" #barSeats>
         <ion-label>
          Επιλέξτε Θέσεις
         </ion-label>

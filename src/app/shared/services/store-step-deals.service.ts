@@ -8,7 +8,7 @@ import { ErrorCodesEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.mod
 import { ErrorService } from "src/app/shared/services/error.service";
 import { StoresService } from "src/app/shared/services/stores.service";
 import { DealsAvailability } from "../models/Availability.model";
-import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, StepDealsAvailability, StepDealsAvailabilityRakadika } from "./mock-data.service";
+import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, StepDealsAvailability, StepDealsAvailabilityRakadika, StorePageStoreMock } from "./mock-data.service";
 import { DealStoreSchedule } from "../models/DealStoreSchedule.model";
 import { BarReservedSeats } from "../models/BarSeatsInfo.model";
 import { Days } from "../models/Days.model";
@@ -133,17 +133,37 @@ export class StoreStepDealsService {
         await toast.present();
     }
 
-    fetchStoreDealsSchedule(storeId: number, dayId: number) {
+    fetchStoreDealsSchedule(storeId: number, day: Date) {
         this.days = this.storesService.days;
         //dokimi an den exei deals ti ginetai na kanw
-        return this.storesService.fetchStepStoreDetails(storeId)
+        const store = StorePageStoreMock.find(store => store.id === storeId);
+        const storeSch = store.weeklySchedule.find(storeSchedule => { 
+            return storeSchedule.day.getDate() === day.getDate() && storeSchedule.day.getMonth() === day.getMonth() && storeSchedule.day.getFullYear() === day.getFullYear()
+        });
+        let barPlacesEnumArr: string[] = [];
+        store.barSeats?.barSeatsInfo.forEach(p => {
+            barPlacesEnumArr.push(p.name);
+          })
+        return of(storeSch)
+        // return this.storesService.fetchStepStoreDetails(storeId)
         .pipe(
-            map(store => {
-                let storeSchedule = store.weeklySchedule.find(storeSchedule => storeSchedule.day === dayId);
-                let mapStoreSchedule = {
-                    ...storeSchedule,
-                    maxPeople: store.maxPeople
+            map(storeSchedule => {
+                // let storeSchedule = storeSchedule
+                let mapStoreSchedule;
+                if(store.storeType === StoreTypeIdEnum.bars) {
+                    mapStoreSchedule = {
+                        ...storeSchedule,
+                        maxPeople: store.maxPeople,
+                        barPlacesEnumArr: barPlacesEnumArr,
+                        barSeatsInfo: store.barSeats.barSeatsInfo
+                    }
+                } else {
+                    mapStoreSchedule = {
+                        ...storeSchedule,
+                        maxPeople: store.maxPeople
+                    }
                 }
+
                 return mapStoreSchedule;
             }),
             tap((storeSchedule: DealStoreSchedule) => {
@@ -151,7 +171,7 @@ export class StoreStepDealsService {
             }),
             catchError(err => {
                 this.errorService.presentFailedAlert('Πρόβλημα στην εύρεση των deals για το μαγαζι', err);
-                return EMPTY;
+                return of(null);
             })
         )
     }

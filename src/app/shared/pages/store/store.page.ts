@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { Deals } from '../../../shared/models/deals.model';
 import { Days } from '../../models/Days.model';
+import { ScheduleEvent } from '../../models/ListingSchedule.model';
 import { StorePagePresenter } from './store-page.presenter';
 
 @Component({
@@ -128,17 +129,17 @@ export class StorePage implements OnInit {
     this.presenter.navigateToStore();
   }
 
-  showDeal(deals: Deals[], eventName:string, hasEvent: boolean): void {
-    this.presenter.showDeal(deals, eventName, hasEvent);
+  showDeal(deals: Deals[], day: Date): void {
+    this.presenter.showDeal(deals, day);
   }
 
   reservationNow(): void {
     this.presenter.reservationNow(this.route);
   }
 
-  checkDay(scheduleDay): Days {
-    return this.presenter.checkDay(scheduleDay);
-  }
+  // checkDay(scheduleDay: Date): Days {
+  //   return this.presenter.checkDay(scheduleDay);
+  // }
 
   back(): void {
     this.presenter.back();
@@ -150,6 +151,10 @@ export class StorePage implements OnInit {
 
   goMenuAndTour(goto: string): void {
     this.presenter.goMenuAndTour(goto, this.route);
+  }
+
+  showPartyLive(event: ScheduleEvent): void {
+    this.presenter.showPartyLive(event)
   }
 
 }

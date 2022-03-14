@@ -38,7 +38,8 @@
         reservation.storeType === storeTypeIdEnum.clubs ||
         reservation.storeType === storeTypeIdEnum.barClubs ||
         reservation.storeType === storeTypeIdEnum.bars) &&
-      reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
+      reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0 && 
+      !reservation.reservationBarSeatsInfo)">
       Άτομα
     </ion-label>
     <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.dealId" >
@@ -63,7 +64,8 @@
     reservation.storeType === storeTypeIdEnum.clubs ||
     reservation.storeType === storeTypeIdEnum.barClubs ||
     reservation.storeType === storeTypeIdEnum.bars) &&
-    reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
+    reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0 && 
+    !reservation.reservationBarSeatsInfo)">
       {{ reservation.people }}
      </ion-label>
 
@@ -324,7 +326,7 @@
     </ion-row>
     <ion-row *ngIf="reservation.comment">
       <ion-col size="12"  class="ion-text-start">
-        <ion-textarea [value]="reservation.comment" inputmode="text" wrap="soft" rows="4" maxlength="250">
+        <ion-textarea disabled [value]="reservation.comment" inputmode="text" wrap="soft" rows="4" maxlength="250">
         </ion-textarea>
       </ion-col>
     </ion-row>

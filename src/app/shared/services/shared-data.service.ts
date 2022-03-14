@@ -4,7 +4,7 @@ import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { MusicFilters } from "../models/music-filters.model";
 import { Music } from "../models/Music.model";
 import * as moment from 'moment';
-import { HOME_PAGE_IMAGES, MUSIC, NEW_ENTRY_STORES, NOTIFICATIONS } from "./mock-data.service";
+import { HOME_PAGE_IMAGES, MUSIC, NEW_ENTRY_EVENTS, NEW_ENTRY_STORES, NOTIFICATIONS } from "./mock-data.service";
 import { ListingStores } from "../models/listingStores.model";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodesEnum } from "../models/enums.model";
@@ -12,6 +12,7 @@ import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
 import { Notifications } from "../models/Notifications.model";
 import * as _ from 'lodash';
+import { FeaturedEvents } from "../models/FeaturedEvents.model";
 
 
 @Injectable({ providedIn: "root" })
@@ -35,6 +36,12 @@ export class SharedDataService {
 
     get newEntrysStoresObs() {
       return this._newEntrysStores.asObservable();
+    }
+
+    private _newEntrysEvents = new BehaviorSubject<FeaturedEvents[]>([]);
+
+    get newEntrysEventsObs() {
+      return this._newEntrysEvents.asObservable();
     }
 
     private _generalNotifications = new BehaviorSubject<number>(0);
@@ -72,6 +79,10 @@ export class SharedDataService {
         this.fetchNewEntrysStores().subscribe(newEntrysStores => {
           this._newEntrysStores.next(newEntrysStores);
         });
+
+        this.fetchNewEntrysEvents().subscribe(newEntryEvents => {
+          this._newEntrysEvents.next(newEntryEvents);
+        })
         
         //vazoume kai alla paromoia pou theloume na ta paroume me to pou xekinisei h efarmogi kai na ta kalesoume opou theloume 
         // mesa sthn efarmogi gia na ta paroume kateytheian
@@ -89,6 +100,10 @@ export class SharedDataService {
 
     private fetchNewEntrysStores(): Observable<ListingStores[]> {
       return of(NEW_ENTRY_STORES).pipe(delay(1000));
+    }
+
+    private fetchNewEntrysEvents(): Observable<FeaturedEvents[]> {
+      return of(NEW_ENTRY_EVENTS).pipe(delay(1000));
     }
 
     private fetchHomePageImages(): Observable<string[]> {

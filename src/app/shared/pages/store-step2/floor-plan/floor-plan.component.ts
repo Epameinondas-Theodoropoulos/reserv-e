@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { ActionSheetButton, ActionSheetController } from '@ionic/angular';
 import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 import { FloorPlanChoicesEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/models/enums.model';
@@ -14,14 +14,14 @@ import { ListingStore } from 'src/app/shared/models/ListingStore.model';
   templateUrl: './floor-plan.component.html',
   styleUrls: ['./floor-plan.component.scss'],
 })
-export class FloorPlanComponent implements OnInit, OnDestroy {
+export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
 
   @Input() storeType: StoreTypeIdEnum;
   @Input() selectedSegment: FloorPlanChoicesEnum = FloorPlanChoicesEnum.SEAT;
   @Input() selectedSeats: SelectedSeatsInfo[] = [];
   @Input() planLoading: boolean = false;
   @Input() reservationDay$: BehaviorSubject<MonthViewDay>;
-  @Input() _floorPlan: Subject<string>;
+  @Input() _floorPlan: BehaviorSubject<string>;
   @Input() refresh: Subject<any>;
   @Input() store: ListingStore;
   @Input() fromTab: string;
@@ -48,13 +48,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.first = true;
-    // Take the default Floor Plan because the user has not selected any day yet.
-    this.subs.push(this._floorPlan.subscribe(floorPlan => {
-      if(floorPlan) {
-        this.floorPlanContainer = this.floorPlanContainer;
-        this.floorPlanContainer.nativeElement.innerHTML = floorPlan;
-      }
-    }));
+
 
     this.subs.push(this.storeStep2Service.getImage().subscribe(userImage => {
       this.userImage = userImage;
@@ -71,11 +65,21 @@ export class FloorPlanComponent implements OnInit, OnDestroy {
     })
 
     this.subs.push(this._fetchStorePlanInfoSubject.subscribe(resp => {
-      console.log('Reservation Day:  ',this.reservationDay);
+      console.log('------> Floor Plan Reservation Day:  ',this.reservationDay);
       this.fetchStorePlanInfo();
     }));
   }
 
+  ngAfterViewInit(): void {
+    // Take the default Floor Plan because the user has not selected any day yet.
+    this.subs.push(this._floorPlan.subscribe(floorPlan => {
+      if(floorPlan) {
+        if(this.floorPlanContainer) {
+          this.floorPlanContainer.nativeElement.innerHTML = floorPlan;
+        }
+      }
+    }));
+  }
   
   fetchStorePlanInfo(): void {
     this.planLoading = true;
@@ -103,10 +107,10 @@ export class FloorPlanComponent implements OnInit, OnDestroy {
       });
       this.listenSeats();
       
-      this.plus_minus_clickedEvent.next(true);
-
-
-
+      if(this.reservationDay) {
+        this.plus_minus_clickedEvent.next(true);
+      }
+      
       this.planLoading = false;
       this.planLoadingEvent.next(this.planLoading);
       this.refresh.next();

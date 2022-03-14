@@ -5,7 +5,8 @@ import { BarSeatsInfo } from "./SeatsInfo.model";
 
 export interface DealModal {
     dealId: number;
-    findDay: Days;
+    // findDay: Days;
+    // findDay: Date;
     name: string;
     address: Address;
     date: Date;
@@ -14,7 +15,7 @@ export interface DealModal {
     barDealInfo?: {
         barPlacesEnumArr: string[];
         barSeatsInfo: BarSeatsInfo[];
-        barMaxSeats: number;
+        // barMaxSeats: number;
     }
     floorPlanEnabled: boolean;
     peopleEnabled: boolean;

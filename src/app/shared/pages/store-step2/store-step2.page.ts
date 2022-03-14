@@ -174,17 +174,6 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return this.presenter.fromPage;
   }
 
-  clubsImages: string[] = [
-    '../../../../assets/img/clubs/1.jpg',
-    '../../../../assets/img/clubs/2.jpg',
-    '../../../../assets/img/clubs/3.jpg',
-    '../../../../assets/img/clubs/4.jpg',
-    '../../../../assets/img/clubs/5.jpg',
-    '../../../../assets/img/clubs/6.jpg',
-    '../../../../assets/img/clubs/7.jpg',
-    '../../../../assets/img/clubs/8.jpg',
-  ];
-
   get _floorPlan() {
     return this.presenter._floorPlan;
   }

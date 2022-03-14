@@ -23,14 +23,26 @@ ion-card-header {
     background: #a256ff59;
 }
 
+// .image {
+//     height: 128px;
+//     width: 100%;
+//     // background-repeat: no-repeat;
+//     // background-size: cover;
+//     // background-position: center;
+//     ion-img {
+//         height: 100%;
+//         width: 100%;
+//     }
+// }
+
 .image {
-    height: 128px;
+    height: 150px;
     width: 100%;
-    // background-repeat: no-repeat;
-    // background-size: cover;
-    // background-position: center;
-    ion-img {
-        height: 100%;
-        width: 100%;
-    }
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    // ion-img {
+    //     height: 100%;
+    //     width: 100%;
+    // }
 }

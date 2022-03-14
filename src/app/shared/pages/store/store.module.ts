@@ -7,6 +7,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { DealModalPage } from '../../../shared/pages/deal-modal/deal-modal.page';
 import { InfoPageModule } from 'src/app/shared/pages/info/info.module';
 import { StorePagePresenter } from './store-page.presenter';
+import { EventModalPage } from '../event-modal/event-modal.page';
 @NgModule({
   imports: [
     CommonModule,
@@ -16,7 +17,7 @@ import { StorePagePresenter } from './store-page.presenter';
     InfoPageModule
   ],
   declarations: [StorePage],
-  entryComponents: [DealModalPage],
+  entryComponents: [DealModalPage, EventModalPage],
   providers: [StorePagePresenter]
 })
 export class StorePageModuleShared {}
