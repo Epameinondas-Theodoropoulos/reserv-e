@@ -57992,7 +57992,7 @@ export let ReservationsValidMock: Reservations[] = [
 
 export let ReservationsCancelMock: Reservations[] = [
     {
-        id: 10,
+        id: 20,
         dealId: 1,
         dealDescription: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
         cancelled: true,
@@ -58026,7 +58026,7 @@ export let ReservationsCancelMock: Reservations[] = [
         storeOpen: true
     },
     {
-        id: 11,
+        id: 21,
         dealId: 1,
         dealDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί',
         cancelled: true,

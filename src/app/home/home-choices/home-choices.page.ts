@@ -28,7 +28,11 @@ export class HomeChoicesPage implements OnInit {
   storeTypeIdEnum = StoreTypeIdEnum;
 
   get slideOpts(): SwiperOptions {
-    return this.presenter.slideOpts
+    return this.presenter.slideOpts;
+  }
+
+  get slideOptsEvents(): SwiperOptions {
+    return this.presenter.slideOptsEvents;
   }
 
   get perioxi(): CitiesData {

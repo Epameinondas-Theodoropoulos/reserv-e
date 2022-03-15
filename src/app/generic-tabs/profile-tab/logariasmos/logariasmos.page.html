@@ -11,9 +11,30 @@
 
 
 <ion-content >
+  
   <!-- List of Input Items -->
 <ion-list *ngIf="!loading">
   <form (ngSubmit)="onSubmit()" [formGroup]="logariasmosForm">
+
+    <ion-grid>
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="6" >
+          <!-- <ion-item class="ion-justify-content-center"> -->
+            <ion-avatar class="image-center ion-text-center">
+              <ion-img [src]="selectedImage"> </ion-img>
+            </ion-avatar>
+          <!-- </ion-item> -->
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="6" class="ion-text-center" >
+          <ion-button color="primary" size="small" (click)="selectImage()">
+            Upload
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
     <div class="input-group">
       <ion-item>
         <ion-label position="stacked">Email</ion-label>
@@ -64,13 +85,10 @@
 
   </form>
 </ion-list>
-
-
-<!-- <app-change-password *ngIf="level === 1"></app-change-password> -->
   
 </ion-content>
 
 <ion-footer>
-  
+  <ion-progress-bar *ngIf="progressLoading" type="indeterminate"></ion-progress-bar>
 </ion-footer>
 

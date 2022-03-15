@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AnimationBuilder, AnimationController, IonRouterOutlet, MenuController, ModalController, NavController } from '@ionic/angular';
+import { AnimationBuilder, AnimationController, IonRouterOutlet, LoadingController, MenuController, ModalController, NavController, Platform } from '@ionic/angular';
 import { ModalBaseComponent } from '../../../shared/components/modal-base/modal-base.component';
 import {enter_leavingAnimation, leavingAnimation}  from '../../../shared/animation';
 import { ChangePasswordComponent } from './change-password/change-password.component';
@@ -7,6 +7,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LogariasmosService } from './logariasmos.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { Camera, CameraResultType, CameraSource, Photo } from '@capacitor/camera';
+
 
 @Component({
   selector: 'app-logariasmos',
@@ -23,7 +25,9 @@ export class LogariasmosPage implements OnInit {
   originalLastname: string;
   originalEmail: string;
   originalPhone: string;
+  originalImage: string;
   openSave: boolean;
+  progressLoading: boolean;
 
   
   get email() {
@@ -42,6 +46,12 @@ export class LogariasmosPage implements OnInit {
     return this.logariasmosForm.get('lastname');
   }
 
+  get image() {
+    return this.logariasmosForm.get('image');
+  }
+
+  selectedImage: string = '../../../../assets/img/c.jpg';
+  usePicker = false;
 
   constructor(    
     private modalCtrl: ModalController, 
@@ -52,17 +62,21 @@ export class LogariasmosPage implements OnInit {
     private navCtrl: NavController,
     private menuCtrl: MenuController,
     private route: ActivatedRoute,
+    private loadingCtrl: LoadingController,
+    private platform: Platform
     ) { }
 
   ngOnInit(): void {
     this.leavingAnimation = leavingAnimation;
     this.loading = true;
     this.openSave = true;
+    this.progressLoading = false;
     this.logariasmosForm = this.fb.group({
       email: [null, [Validators.required, Validators.email]],
       firstname: [null, [Validators.required, Validators.minLength(5)]],
       lastname: [null, [Validators.required, Validators.minLength(5)]],
       phone: [null, [Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
+      image: [null, Validators.required]
       /**
        * Otan paw na kanw kratisi the ypoxreotika to kinito. 
        * An den to exei valei edw pera, tote exoume keno kinito. 
@@ -80,11 +94,13 @@ export class LogariasmosPage implements OnInit {
       this.originalLastname = userProperties.fullname.lastname;
       this.originalEmail = userProperties.email;
       this.originalPhone = userProperties.phone //.internationalNumber;
-
+      this.originalImage = userProperties.image;
+      this.selectedImage = userProperties.image;
       this.logariasmosForm.patchValue({firstname: userProperties.fullname.firstname});
       this.logariasmosForm.patchValue({lastname: userProperties.fullname.lastname});
       this.logariasmosForm.patchValue({email: userProperties.email});
       this.logariasmosForm.patchValue({phone: userProperties.phone}); //.internationalNumber
+      this.logariasmosForm.patchValue({image: userProperties.image});
       this.loading = false;
     });
 
@@ -92,7 +108,8 @@ export class LogariasmosPage implements OnInit {
       if(
         this.firstname.value !== this.originalFirstname ||
         this.lastname.value !== this.originalLastname ||
-        this.email.value !== this.originalEmail 
+        this.email.value !== this.originalEmail ||
+        this.image.value !== this.originalImage
       ){
         this.openSave = false;
       } else {
@@ -100,6 +117,14 @@ export class LogariasmosPage implements OnInit {
       }
 
     });
+
+
+      // me ayto ton elegxo xeroume oti trexei se desktop device
+      if(this.platform.is('mobile') && !this.platform.is('hybrid') || this.platform.is('desktop'))
+      {
+        this.usePicker = true;
+      }
+      console.log('usePicker: ', this.usePicker)
   }
 
   ionViewWillEnter(): void {
@@ -137,7 +162,11 @@ export class LogariasmosPage implements OnInit {
     if(!this.logariasmosForm.valid) {
       return;
     }
-    this.logariasmosService.submitProfileChanges(this.logariasmosForm).subscribe();
+    
+    this.progressLoading = true;
+    this.logariasmosService.submitProfileChanges(this.logariasmosForm).subscribe(resp => {
+      this.progressLoading = false;
+    });
   }
   
   back(): void {
@@ -146,6 +175,23 @@ export class LogariasmosPage implements OnInit {
     }
 
     this.navCtrl.navigateBack('/home/tabs/profile-tab', animations);
+  }
+
+  async selectImage() {
+    const image = await Camera.getPhoto({
+        correctOrientation: true,
+        quality: 90,
+        allowEditing: false,
+        source: CameraSource.Prompt, // Camera, Photos or Prompt!
+        resultType: CameraResultType.Base64
+    });
+ 
+    if (image) {
+      this.selectedImage = "data:image/jpeg;base64,"+image.base64String;
+      this.logariasmosForm.patchValue({image: this.selectedImage});
+    } else {
+      return false;
+    }
   }
 
 }

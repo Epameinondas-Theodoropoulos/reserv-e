@@ -17,7 +17,6 @@ export class HomeChoicesPresenter {
     perioxi: CitiesData;
     open: boolean;
     slideOpts: SwiperOptions = {
-        // initialSlide: 0,
         slidesPerView: 1,
         speed: 1000,
         loop: true,
@@ -27,8 +26,22 @@ export class HomeChoicesPresenter {
             loadPrevNext: true
         },
         autoplay: {
-            delay: 2000
-        }
+            delay: 2000,
+            disableOnInteraction: false        }
+    };
+
+    slideOptsEvents: SwiperOptions = {
+        slidesPerView: 1,
+        speed: 1000,
+        loop: true,
+        pagination: { clickable: true },
+        lazy: {
+            enabled: true,
+            loadPrevNext: true
+        },
+        autoplay: {
+            delay: 2000,
+            disableOnInteraction: false        }
     };
 
     newEntrysStores: ListingStores[] = [];
@@ -62,7 +75,7 @@ export class HomeChoicesPresenter {
         this.sharedDataService.newEntrysEventsObs.subscribe(newEntryEvents => {
             if(newEntryEvents) {
                 this.newEntryEvents = newEntryEvents;
-                this.slideOpts.initialSlide = Math.floor(Math.random() * newEntryEvents.length);
+                this.slideOptsEvents.initialSlide = Math.floor(Math.random() * newEntryEvents.length);
             }
         });
     }

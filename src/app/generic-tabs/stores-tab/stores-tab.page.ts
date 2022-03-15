@@ -130,7 +130,6 @@ export class StoresTabPage implements OnInit {
   }
 
   ionViewWillEnter(): void {
-    console.log("StoreTab will enter")
     this.menuCtrl.enable(false, 'm1');
 
     this.storeLoading = true;

@@ -3,7 +3,7 @@ import { FormGroup } from "@angular/forms";
 import { ToastController } from "@ionic/angular";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
 import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
-import { catchError, map, switchMap, take, tap } from "rxjs/operators";
+import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodesEnum, ServerRespEnum, StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { ErrorService } from "src/app/shared/services/error.service";
@@ -28,7 +28,7 @@ export class LogariasmosService {
         return this._userProperties$.asObservable();
     }
 
-    fetchUserProperties(): Observable<{ fullname: { firstname: string; lastname: string; }; email: string; phone: string; }> {
+    fetchUserProperties(): Observable<{ fullname: { firstname: string; lastname: string; }; email: string; phone: string; image: string }> {
 
         let fullname: Observable<{
             firstname: string;
@@ -37,11 +37,13 @@ export class LogariasmosService {
 
         let email: Observable<string> = this.authService.email;
         let phone: Observable<string> = this.authService.phone;
+        let image: Observable<string> = this.authService.image;
 
         return forkJoin({
             fullname: fullname.pipe(take(1)),
             email: email.pipe(take(1)),
             phone: phone.pipe(take(1)),
+            image: image.pipe(take(1))
         }).pipe(
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού');
@@ -159,25 +161,31 @@ export class LogariasmosService {
     }
 
     submitProfileChanges(logariasmosForm: FormGroup) {
+        const request = {
+            email: logariasmosForm.value.email,
+            firstname: logariasmosForm.value.firstname,
+            lastname: logariasmosForm.value.lastname,
+            phone: logariasmosForm.value.phone,
+            image: logariasmosForm.value.image
+        }
         return this.authService.userId
         .pipe(
             take(1),
+            delay(1500),
             switchMap((userId: number) => {
                 
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                const request = {
-                    email: logariasmosForm.value.email,
-                    firstname: logariasmosForm.value.firstname,
-                    lastname: logariasmosForm.value.lastname,
-                    phone: logariasmosForm.value.phone
-                }
+
                 return of(true);
             }),
             tap(resp => {
                 this.logariasmoChangeToast(resp);
+                if(resp) {
+                    this.authService.updateUserInfo(request);
+                }
             }),
             catchError(error => {
                 
@@ -205,7 +213,7 @@ export class LogariasmosService {
     async logariasmoChangeToast(success: boolean) {
         let message: string;
         if(success) {
-            message = `Οι αλλαγές σας αποθηκεύτικαν με επιτυχία`;
+            message = `Οι αλλαγές σας αποθηκεύτηκαν με επιτυχία`;
         } else {
             message = `Έχετε εισάγει λάθος στοιχεία`;
         }

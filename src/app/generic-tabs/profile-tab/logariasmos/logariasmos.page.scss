@@ -24,3 +24,15 @@ ion-item {
     --padding-start: 0;  //gia android
     --inner-padding-end: 0; //gia ios
 }
+
+.unset {
+    display: unset !important;
+}
+
+.image-center{
+    margin:0 auto;
+}
+
+ion-progress-bar {
+    height: 10px;
+}

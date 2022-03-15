@@ -75,7 +75,7 @@
     </ion-label>
   </ion-item>
 
-  <swiper [autoplay]="true"  [config]="slideOpts" >
+  <swiper [autoplay]="true"  [config]="slideOptsEvents" >
     <ng-template swiperSlide *ngFor="let newEvents of newEntryEvents; let i = index" >
       <ion-img [src]="newStoreImages[i]" (click)="goToStore(newEvents)"></ion-img>
       <ion-label>

@@ -512,6 +512,30 @@ export class AuthService implements OnDestroy {
     this.storage.set('authData', data); 
   }
 
+  updateUserInfo(newUserInfo): void {
+    from(this.storage.get('authData'))
+    .subscribe(storedData => {
+      if(!storedData) {
+        return of(null);
+      }
+
+      let userNewMappedData: AuthResponseData = {
+        id: storedData.userId, 
+        email: newUserInfo.email, 
+        token: storedData.token, 
+        points: storedData.points, 
+        fullname: {
+          firstname: newUserInfo.firstname, 
+          lastname: newUserInfo.lastname 
+        },
+        phone: newUserInfo.phone, 
+        image: newUserInfo.image
+      }
+
+      this.setUserData(userNewMappedData);
+    });
+  }
+
   ngOnDestroy()
   {
     // if(this.activeLogoutTimer)

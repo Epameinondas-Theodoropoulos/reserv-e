@@ -211,7 +211,6 @@ export class StorePagePresenter {
     }
 
     menu(): void {
-      console.log('Will enter')
       this.menuCtrl.enable(false, 'm1'); 
     }
 

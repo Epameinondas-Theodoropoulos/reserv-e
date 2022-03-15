@@ -7,12 +7,13 @@ use_frameworks!
 install! 'cocoapods', :disable_input_output_paths => true
 
 def capacitor_pods
-  # Automatic Capacitor Pod dependencies, do not delete
   pod 'Capacitor', :path => '../../node_modules/@capacitor/ios'
   pod 'CapacitorCordova', :path => '../../node_modules/@capacitor/ios'
-  pod 'CapacitorCommunityCapacitorGooglemapsNative', :path => '..\..\node_modules\@capacitor-community\capacitor-googlemaps-native'
+  pod 'CapacitorCommunityFacebookLogin', :path => '..\..\node_modules\@capacitor-community\facebook-login'
+  pod 'CapacitorCamera', :path => '..\..\node_modules\@capacitor\camera'
+  pod 'CapacitorStorage', :path => '..\..\node_modules\@capacitor\storage'
+  pod 'CodetrixStudioCapacitorGoogleAuth', :path => '..\..\node_modules\@codetrix-studio\capacitor-google-auth'
   pod 'CordovaPlugins', :path => '../capacitor-cordova-ios-plugins'
-  # Do not delete
 end
 
 target 'App' do
