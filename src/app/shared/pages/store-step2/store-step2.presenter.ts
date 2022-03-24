@@ -373,8 +373,8 @@ export class StoreStep2Presenter {
                       }
                     }
 
-                    if((this.storeType === StoreTypeIdEnum.bars && this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) ||
-                      (this.storeType === StoreTypeIdEnum.bars && !this.store.floorPlanEnabled && this.store.peopleEnabled)) {
+                    if(((this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) && this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) ||
+                      ((this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) && !this.store.floorPlanEnabled && this.store.peopleEnabled)) {
                       this.reservationInfo.currentReservedBarSeatsInfo.selectedBarSeatsInfo.forEach(b => {
                         b.barSeatsInfoDetails.forEach(s => {
                           this.barSelectedSeats.push({
@@ -397,7 +397,7 @@ export class StoreStep2Presenter {
                     this.selectedSegment = null;
                   }
 
-                  if(this.storeType === StoreTypeIdEnum.bars) {
+                  if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
                     this.store.barSeats?.barSeatsInfo.forEach(p => {
                       this.barPlacesEnumArr.push(p.name);
                     })
@@ -661,7 +661,7 @@ export class StoreStep2Presenter {
     renderEvent: CalendarMonthViewBeforeRenderEvent,
     cdr: ChangeDetectorRef
   ): void {
-    if (!this.viewPeriod && ((!this.store.floorPlanEnabled && this.store.peopleEnabled) || this.storeType === StoreTypeIdEnum.rakadika || (this.storeType === StoreTypeIdEnum.bars && !this.store.floorPlanEnabled && this.store.peopleEnabled))) {
+    if (!this.viewPeriod && ((!this.store.floorPlanEnabled && this.store.peopleEnabled) || this.storeType === StoreTypeIdEnum.rakadika || ((this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) && !this.store.floorPlanEnabled && this.store.peopleEnabled))) {
       this.viewPeriod = renderEvent.period;
       this.calendarEvents = [];
       // this.store.weeklySchedule.forEach((schedule: ListingSchedule) => {
@@ -796,7 +796,7 @@ export class StoreStep2Presenter {
 
         console.log('ReservationDay(Reservations Tab): ', this.reservationDay)
 
-        if(this.storeType === StoreTypeIdEnum.bars) {
+        if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
           this.fetchBarSeatsInfo();
         }
 
@@ -1177,7 +1177,7 @@ export class StoreStep2Presenter {
           this.refreshSelectedDayInCalendar();
         }
 
-        if(this.storeType === StoreTypeIdEnum.bars) {
+        if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
           this.fetchBarSeatsSubject$.next(true);
         }
 
@@ -1216,7 +1216,7 @@ export class StoreStep2Presenter {
       this.reservationDay.inMonth = true;
       if(this.store.floorPlanEnabled && this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
         this.scrollToFloorPlan();
-      } else if ((!this.store.floorPlanEnabled && this.storeType === StoreTypeIdEnum.bars) || (this.storeType === StoreTypeIdEnum.bars && this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) ) {
+      } else if ((!this.store.floorPlanEnabled && (this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars)) || ((this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) && this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) ) {
         this.scrollToBarSeats();
       } else {
         this.scrollToBottom();
@@ -1229,7 +1229,7 @@ export class StoreStep2Presenter {
       this.attendanceTime = null;
       this.reservationDay = null;
       this.reservationDay$.next(null);
-      if (this.storeType === StoreTypeIdEnum.bars) {
+      if (this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
         this.barSelectedSeats = [];
       }
     }    
@@ -1280,7 +1280,7 @@ export class StoreStep2Presenter {
           }
       } else if(this.store.floorPlanEnabled) {       
         if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
-          if(this.storeType === StoreTypeIdEnum.bars) {
+          if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
             this.barSelectedSeats = [];
             this.checkAvailability();
             this.fetchBarSeats();
@@ -1308,7 +1308,7 @@ export class StoreStep2Presenter {
           this.selectedSeats = [];
           this._fetchStorePlanInfoSubject.next(true);
         }
-      } else if(this.storeType === StoreTypeIdEnum.bars) {
+      } else if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
         this.barSelectedSeats = [];
         this.checkAvailability();
         this.fetchBarSeats();
@@ -1468,13 +1468,13 @@ export class StoreStep2Presenter {
       if (this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
         return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime || !(this.selectedSeats.length > 0) || this.planLoading);
       } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
-        if(storeTypeIdEnum === StoreTypeIdEnum.bars) {
+        if(storeTypeIdEnum === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
           return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime || !(this.barSelectedSeats.length > 0) || this.availabilityLoading);
         } else {
           return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime) || !(this.peopleNum > 0 || this.availabilityLoading);
         }
       }
-    } else if(!this.store.floorPlanEnabled && this.store.peopleEnabled && storeTypeIdEnum === StoreTypeIdEnum.bars) {
+    } else if(!this.store.floorPlanEnabled && this.store.peopleEnabled && (storeTypeIdEnum === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars)) {
       return (!this.reservationDay || !this.reservationDay.inMonth || !this.attendanceTime || !(this.barSelectedSeats.length > 0) || this.availabilityLoading);
     }
   }
@@ -1658,7 +1658,7 @@ export class StoreStep2Presenter {
           barSelectedSeats: null
         };
       } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
-        if(this.storeType === StoreTypeIdEnum.bars) {
+        if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
           preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
         } else {
           preReservationDetails = {
@@ -1703,7 +1703,7 @@ export class StoreStep2Presenter {
         participationPoints: this.store.participationPoints,
         barSelectedSeats: null
       };
-    } else if (!this.store.floorPlanEnabled && this.store.peopleEnabled && this.storeType === StoreTypeIdEnum.bars) {
+    } else if (!this.store.floorPlanEnabled && this.store.peopleEnabled && (this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars)) {
       preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
     }
 

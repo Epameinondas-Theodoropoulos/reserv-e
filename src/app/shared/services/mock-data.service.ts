@@ -51305,9 +51305,9 @@ export let storesTabStores: ListingStores[] = [
         id: 1,
         name: 'Mylos',
         city: 'Πετρούπολη',
-        stars: 4.9,
+        stars: 4.9, // synolika stars magaziou
         starsCount: 1345,
-        hasParties: true,
+        hasParties: true, //afora tin imera pou zitaw thn pliroforia. Opote an steilw simera. moy stelnei gia simera an exei party
         hasDeals: true,
         attachmentId: 1,
         minimumReservationPrice: 70,
@@ -51453,6 +51453,20 @@ export let storesTabStores: ListingStores[] = [
         minimumReservationPrice: 100,
         minimumReservationPersons: 4,
         storeType: StoreTypeIdEnum.liveStages,
+        isOpen: true
+    },
+    {
+        id: 12,
+        name: 'Μυλος αλα Bar',
+        city: 'Πετρούπολη',
+        stars: 5,
+        starsCount: 453,
+        hasParties: false,
+        hasDeals: true,
+        attachmentId: 7,
+        minimumReservationPrice: 15,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.clubsBars,
         isOpen: true
     },
 ]
@@ -51802,8 +51816,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 day: new Date(2022, 2, 1),
                 isOpen: true,
                 hasEvent: true,
-                deals: [
-                ],
+                deals: [],
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
@@ -54572,7 +54585,6 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             }
         },
-        
         info: {
             about: ['Το Voodoo υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
             terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
@@ -57188,7 +57200,327 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             }
         ]
-    },  
+    },     
+    {
+        id: 12,
+        storeType: StoreTypeIdEnum.clubsBars,
+        name: 'Μύλος αλα Bar',  
+        attachmentId: 7,
+        bannerId: 7, 
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 20,
+        peopleEnabled: true,
+        floorPlanEnabled: false,
+        floorPlan: {
+            maxSeats: 0,
+            plan: null,
+            seats: null
+        },
+        info: {
+            about: ['Ο μύλος υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
+            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+        },
+        barSeats: {
+            maxSeats: 2,
+            barSeatsInfo: [
+                {
+                    id: 1,
+                    name: 'VIP',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b4',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.SOFA
+                        },
+                        {
+                            infoId: 'b5',
+                            people: '6-9 άτομα',
+                            minPeople: 6,
+                            maxPeople: 9,
+                            minPrice: 120,
+                            seatName: BarSeatsNameEnum.TABLE
+                        },
+                        {
+                            infoId: 'b6',
+                            people: '9 άτομα',
+                            minPeople: 9,
+                            maxPeople: 9,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: 'Κεντρική Αίθουσα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b1',
+                            people: '6 άτομα',
+                            minPeople: 6,
+                            maxPeople: 6,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.SOFA
+                        },
+                        {
+                            infoId: 'b2',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 80,
+                            seatName: BarSeatsNameEnum.TABLE
+                        },
+                        {
+                            infoId: 'b3',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 90,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                }
+            ]
+        },
+        participationPoints: true,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
+            }
+        ],
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        lastReservations: [
+            {
+                bottles: 3,
+                persons: 10,
+                offerDescription: null
+                
+            },
+            {
+                bottles: 5,
+                persons: 12,
+                offerDescription: null
+            },
+            {
+                bottles: 4,
+                persons: 11,
+                offerDescription: 'ΔΩΡΟ 2 μπασκέτες υποβρήχεια'
+            },
+
+        ],
+        weeklySchedule: [
+            {
+                day: new Date(2022, 2, 24),
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                        quantity: 1
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 30),
+                isOpen: true,
+                hasEvent: false,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                        quantity: 1
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                person: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                day: new Date(2022, 2, 31),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+                        quantity: 10
+
+                    }
+                ],
+                event: {
+                    eventName: 'Jazz βραδια',
+                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventImg: 1
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            }
+        ]
+    }, 
 ]
 
 export let mockRecentReservations: RecentReservations[] = [
@@ -57987,6 +58319,122 @@ export let ReservationsValidMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         storeOpen: false
+    },
+    {
+        id: 19,
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
+        companyId: 12,
+        couponcode: '95jf93',
+        discount: '',
+        fullname: 'Epameinondas Theodoropoulos',
+        people: 10,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 240,
+        bottles: 2,
+        storeName: 'Μυλος αλα Bar',
+        storeType: StoreTypeIdEnum.bars,
+        wishDate: new Date(2022, 2, 24, 12, 30),
+        companyAttachmentId: 1,
+        companyBannerId: 1,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: {
+            selectedBarSeatsInfo: [
+                {
+                    id: 1,
+                    name: 'VIP',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b5',
+                            people: '6-9 άτομα',
+                            minPeople: 6,
+                            maxPeople: 9,
+                            minPrice: 120,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: 'Κεντρική Αίθουσα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b3',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 90,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                }
+            ]
+        },
+        storeOpen: true
+    },
+    {
+        id: 20,
+        dealId: 1,
+        dealDescription: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+        cancelled: false,
+        address: {
+            address: 'Κώστα Βάρναλη 67',
+            city: 'Πετρούπολη',
+            postalCode: '13123',
+            coordinates: {
+                lat: 38.041344903423834,
+                lon: 23.688295746809814
+            }
+        },
+        comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
+        companyId: 12,
+        couponcode: '95jf93',
+        discount: '',
+        fullname: 'Epameinondas Theodoropoulos',
+        people: 10,
+        phone: '6934534567',
+        pointsburned: 0,
+        price: 240,
+        bottles: 2,
+        storeName: 'Μυλος αλα Bar',
+        storeType: StoreTypeIdEnum.bars,
+        wishDate: new Date(2022, 2, 24, 12, 30),
+        companyAttachmentId: 1,
+        companyBannerId: 1,
+        pointswon: 250,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: {
+            selectedBarSeatsInfo: [
+                {
+                    id: 1,
+                    name: 'VIP',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b5',
+                            people: '6-9 άτομα',
+                            minPeople: 6,
+                            maxPeople: 9,
+                            minPrice: 100,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                }
+            ]
+        },
+        storeOpen: true
     },
 ]
 

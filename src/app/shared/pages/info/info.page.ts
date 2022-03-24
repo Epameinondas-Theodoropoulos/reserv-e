@@ -18,9 +18,6 @@ import { ClassificationStars } from '../../models/Classification.model';
 import { StorageService } from '../../services/storage.service';
 import { Days } from '../../models/Days.model';
 
-
-
-
 declare var google;
 @Component({
   selector: 'app-info',
@@ -42,7 +39,6 @@ export class InfoPage implements OnInit, OnDestroy {
   reviews: ReviewResp[] = [];
   subs: Subscription[] = [];
   classificationValue: ClassificationStars;
-
 
   classificationValues: ClassificationStars[] = [
     {value: StarsClassificationEnum.default , label: 'Προκαθορισμένο'},
@@ -73,7 +69,7 @@ export class InfoPage implements OnInit, OnDestroy {
     private storage: StorageService
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.days = this.storesService.days;
     this.isLoading = true;
     this.isLoadingReviews = true;
@@ -125,17 +121,11 @@ export class InfoPage implements OnInit, OnDestroy {
     });
   }
 
-  ionViewWillEnter() {
+  ionViewWillEnter(): void {
     this.menuCtrl.enable(false, 'm1'); 
-
-       
   }
 
-  ionViewDidEnter() {
-  }
-
-
-  loadMap() {
+  loadMap(): void {
     let position = new google.maps.LatLng(38.041344903423834, 23.688295746809814);
     let mapOptions = {
       center: position,
@@ -148,7 +138,7 @@ export class InfoPage implements OnInit, OnDestroy {
     this.addMarker(position);
   }
 
-  addMarker(position) {
+  addMarker(position): void {
     let marker = new google.maps.Marker({
       position: position,
       title: this.store.name ,//tooltip,
@@ -162,11 +152,11 @@ export class InfoPage implements OnInit, OnDestroy {
     this.addInfoWindowToMarker(marker);
   }
 
-  addInfoWindowToMarker(marker) {
+  addInfoWindowToMarker(marker): void {
 
     let store: string;
     switch(this.storeType){
-      case StoreTypeIdEnum.clubs:
+      case (StoreTypeIdEnum.clubs || StoreTypeIdEnum.clubsBars):
          store = 'Club'
          break;
       case StoreTypeIdEnum.liveStages: 
@@ -199,17 +189,15 @@ export class InfoPage implements OnInit, OnDestroy {
 
   }
 
-  closeInfoWindow() {
+  closeInfoWindow(): void {
     this.infoWindow.close();
   }
 
-  navigateToStore() {
-     ;
+  navigateToStore(): void {
     this.geolocation.getCurrentPosition().then((resp) => {
       
       this.latitude = resp.coords.latitude;
       this.longitude = resp.coords.longitude;
-
 
       let options: LaunchNavigatorOptions = {
         start: [ this.latitude, this.longitude],
@@ -222,18 +210,16 @@ export class InfoPage implements OnInit, OnDestroy {
           error => console.log('Error launching navigator', error)
         );
 
-
     }).catch((error) => {
       console.log('Error getting location', error);
     });
-
   }
 
-  getInformations() {
+  getInformations(): void {
     this.loadMap();
   }
 
-  getReviews() {
+  getReviews(): void {
     this.isLoadingReviews = true;
     this.classificationValue = this.classificationValues[0];
     this.onlyWithComments = false;
@@ -248,16 +234,16 @@ export class InfoPage implements OnInit, OnDestroy {
 
   }
 
-  checkComment() {
+  checkComment(): void {
     this.filteredReviews();
   }
 
-  radioValueGroup(id: any, label: string) {
+  radioValueGroup(id: any, label: string): void {
     this.classificationValue = this.classificationValues[id];
     this.filteredReviews();
   }
 
-  filteredReviews() {
+  filteredReviews(): void {
     this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
       loadingEl.present();
       this.subs.push(this.infoServiceService.fetchStoreReviewsFiltered(this.store.id, this.onlyWithComments, this.classificationValue, this.fromTab+'/'+this.fromPage).subscribe(reviews => {
@@ -267,13 +253,13 @@ export class InfoPage implements OnInit, OnDestroy {
     });
   }
 
-  getTerms() {
+  getTerms(): void {
     this.subs.push(this.infoServiceService.getTerms(this.store.id, this.fromTab+'/'+this.fromPage).subscribe(terms => {
       this.terms = terms;
     }));
   }
 
-  back() {
+  back(): void {
     const animations: NavigationOptions = { 
       queryParamsHandling: 'preserve'
     }
@@ -288,7 +274,7 @@ export class InfoPage implements OnInit, OnDestroy {
     
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.subs.forEach(sub => sub.unsubscribe());
   }
 

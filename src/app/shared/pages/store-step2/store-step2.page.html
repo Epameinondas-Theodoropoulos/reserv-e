@@ -200,10 +200,12 @@
         (storeType === storeTypeIdEnum.clubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
         (storeType === storeTypeIdEnum.barClubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
         (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+        (storeType === storeTypeIdEnum.clubsBars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
         (storeType === storeTypeIdEnum.liveStages && !store.floorPlanEnabled && store.peopleEnabled) ||
         (storeType === storeTypeIdEnum.clubs && !store.floorPlanEnabled && store.peopleEnabled) ||
         (storeType === storeTypeIdEnum.barClubs && !store.floorPlanEnabled && store.peopleEnabled) ||
-        (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)">
+        (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.clubsBars && !store.floorPlanEnabled && store.peopleEnabled)">
         <ion-item lines="full" class="item-margin">  
           <div class="chooce">
             <ion-label slot="start" >Επιλέξτε ημέραs</ion-label>
@@ -247,10 +249,12 @@
         (storeType === storeTypeIdEnum.clubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
         (storeType === storeTypeIdEnum.barClubs && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
         (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+        (storeType === storeTypeIdEnum.clubsBars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
         (storeType === storeTypeIdEnum.liveStages && !store.floorPlanEnabled && store.peopleEnabled) ||
         (storeType === storeTypeIdEnum.clubs && !store.floorPlanEnabled && store.peopleEnabled) ||
         (storeType === storeTypeIdEnum.barClubs && !store.floorPlanEnabled && store.peopleEnabled) ||
-        (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)"
+        (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled) ||
+        (storeType === storeTypeIdEnum.clubsBars && !store.floorPlanEnabled && store.peopleEnabled)"
         [storeType]="storeType"
         [reservationDay]="reservationDay"
         [fromTab]="fromTab"
@@ -268,7 +272,9 @@
 
       <ion-item lines="full" *ngIf="
       (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
-      (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)" id="barSeats" #barSeats>
+      (storeType === storeTypeIdEnum.clubsBars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+      (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled) ||
+      (storeType === storeTypeIdEnum.clubsBars && !store.floorPlanEnabled && store.peopleEnabled)" id="barSeats" #barSeats>
         <ion-label>
          Επιλέξτε Θέσεις
         </ion-label>
@@ -276,7 +282,9 @@
       
       <ion-list *ngIf="
       (storeType === storeTypeIdEnum.bars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
-      (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled)" >
+      (storeType === storeTypeIdEnum.clubsBars && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
+      (storeType === storeTypeIdEnum.bars && !store.floorPlanEnabled && store.peopleEnabled) ||
+      (storeType === storeTypeIdEnum.clubsBars && !store.floorPlanEnabled && store.peopleEnabled)" >
         <ion-item class="accordion-seats" lines="none">
           <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
             <ion-accordion class="accordion-item" [disabled]="!reservationDay?.inMonth || !barSeatsReservedSeats" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of store.barSeats?.barSeatsInfo">
@@ -439,9 +447,9 @@
   [disabled]="continueDisabled()" > 
     Συνέχεια L
   </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.bars" expand="full" (click)="continueStep3()"
+  <ion-button *ngIf="storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.clubsBars" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
-    Συνέχεια B
+    Συνέχεια B CB
   </ion-button>
 </ion-footer>
 

@@ -3,8 +3,8 @@
     {{reservation.storeName}} - {{ reservation.address.city }}
   </ion-label>
   <ion-thumbnail slot="end">
-    <img *ngIf="reservation.companyAttachmentId !== 9" [src]="getIcon(reservation.companyAttachmentId)">
-    <img  *ngIf="reservation.companyAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg">
+    <!-- <img  [src]="getIcon(reservation.companyAttachmentId)"> -->
+    <img src="../../../assets/img/clubs/1.jpg">
   </ion-thumbnail>
 </ion-item>
 
@@ -37,7 +37,8 @@
       ((reservation.storeType === storeTypeIdEnum.liveStages ||
         reservation.storeType === storeTypeIdEnum.clubs ||
         reservation.storeType === storeTypeIdEnum.barClubs ||
-        reservation.storeType === storeTypeIdEnum.bars) &&
+        reservation.storeType === storeTypeIdEnum.bars ||
+        reservation.storeType === storeTypeIdEnum.clubsBars) &&
       reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0 && 
       !reservation.reservationBarSeatsInfo)">
       Άτομα
@@ -63,7 +64,8 @@
     ((reservation.storeType === storeTypeIdEnum.liveStages ||
     reservation.storeType === storeTypeIdEnum.clubs ||
     reservation.storeType === storeTypeIdEnum.barClubs ||
-    reservation.storeType === storeTypeIdEnum.bars) &&
+    reservation.storeType === storeTypeIdEnum.bars ||
+    reservation.storeType === storeTypeIdEnum.clubsBars) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0 && 
     !reservation.reservationBarSeatsInfo)">
       {{ reservation.people }}
@@ -131,7 +133,7 @@
   </ion-row>
 </ion-grid>
 
-<ion-grid class="grid-seats" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 && reservation.storeType === storeTypeIdEnum.bars">
+<ion-grid class="grid-seats" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 && (reservation.storeType === storeTypeIdEnum.bars || reservation.storeType === storeTypeIdEnum.clubsBars)">
   <ion-row class="row-margin" *ngFor="let slcSeat of reservation.reservationSeatsInfo?.selectedSeatsInfo">
     <ion-grid class="grid-inside">
       <ion-row class="grid-inside-row"> 
@@ -197,7 +199,7 @@
   </ion-row>
 </ion-grid>
 
-<ion-grid class="grid-seats" *ngIf="reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0 && reservation.storeType === storeTypeIdEnum.bars">
+<ion-grid class="grid-seats" *ngIf="reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0 && (reservation.storeType === storeTypeIdEnum.bars || reservation.storeType === storeTypeIdEnum.clubsBars)">
   <ion-row *ngFor="let slcBarSeatInfo of reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo">
     <ion-col size="12">
       <ion-item lines="full" class="seat-label">

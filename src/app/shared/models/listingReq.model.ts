@@ -4,7 +4,7 @@ import { ClassificationEnum, StoreTypeIdEnum } from "./enums.model";
 export interface ListingReq {
     storeType: StoreTypeIdEnum;
     currentDate: string;
-    daysOfWeek: number;
+    // daysOfWeek: number;
     cityId?: number;
     areasIds?: number[];
     subAreasIds?: number[];

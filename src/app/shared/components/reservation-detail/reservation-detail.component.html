@@ -28,7 +28,7 @@
   </ion-item>
 
   <ion-item lines="none" *ngIf="
-    reservation.storeType === storeTypeIdEnum.bars && (reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0 || reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0)">
+    (reservation.storeType === storeTypeIdEnum.bars || reservation.storeType === storeTypeIdEnum.clubsBars) && (reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0 || reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0)">
     <ion-icon slot="start" name="people-circle-outline"></ion-icon>
     <ion-label *ngIf="reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0"> Κράτηση {{reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length}} θέσεων</ion-label>
     <ion-label *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0"> Κράτηση {{reservation.reservationSeatsInfo?.selectedSeatsInfo.length}} θέσεων</ion-label>
@@ -46,14 +46,15 @@
     (reservation.storeType === storeTypeIdEnum.liveStages ||
     reservation.storeType === storeTypeIdEnum.clubs ||
     reservation.storeType === storeTypeIdEnum.barClubs ||
-    reservation.storeType === storeTypeIdEnum.bars) &&
+    reservation.storeType === storeTypeIdEnum.bars || 
+    reservation.storeType === storeTypeIdEnum.clubsBars) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length > 0">
     <ion-icon slot="start" name="cash-outline"></ion-icon>
     <ion-label> Τιμη: {{sumPriceForSeats(reservation.reservationSeatsInfo?.selectedSeatsInfo)}}€ </ion-label>
   </ion-item>
 
   <ion-item lines="none" *ngIf="
-    reservation.storeType === storeTypeIdEnum.bars && reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0">
+    (reservation.storeType === storeTypeIdEnum.bars || reservation.storeType === storeTypeIdEnum.clubsBars) && reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0">
     <ion-icon slot="start" name="cash-outline"></ion-icon>
     <ion-label *ngIf="sumPriceForBarSeats(reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo) > 0"> Τιμη: {{sumPriceForBarSeats(reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo)}}€ </ion-label>
     <ion-label *ngIf="sumPriceForBarSeats(reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo) <= 0"> Όχι ελάχιστη </ion-label>

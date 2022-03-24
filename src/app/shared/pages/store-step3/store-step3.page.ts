@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LaunchNavigator } from '@ionic-native/launch-navigator/ngx';
-import { LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
+import { IonSegment, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { leavingAnimation } from 'src/app/shared/animation';
 import { StoreStep3PagePresenter } from './store-step3.presenter';
@@ -11,6 +11,7 @@ import { StoreStep3Service } from '../../../shared/services/store-step3.service'
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { LogariasmosService } from 'src/app/generic-tabs/profile-tab/logariasmos/logariasmos.service';
 import { CountdownComponent, CountdownConfig, CountdownEvent, CountdownStatus } from 'ngx-countdown';
+import { ChargeEnum } from '../../models/enums.model';
 
 @Component({
   selector: 'app-store-step3',
@@ -20,6 +21,7 @@ import { CountdownComponent, CountdownConfig, CountdownEvent, CountdownStatus } 
 export class StoreStep3Page implements OnInit, OnDestroy {
 
   @ViewChild('cd', { static: false }) private countdown: CountdownComponent;
+  @ViewChild(IonSegment) ionsegment: IonSegment;
 
   get isLoading() {
     return this.presenter.isLoading;
@@ -109,6 +111,18 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.comment;
   }
 
+  get selectedSegment() {
+    return this.presenter.selectedSegment;
+  }
+
+  set selectedSegment(selectedSegment) {
+    this.presenter.selectedSegment = selectedSegment;
+  }
+
+  get chargeEnum() {
+    return this.presenter.chargeEnum;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private presenter: StoreStep3PagePresenter
@@ -121,7 +135,7 @@ export class StoreStep3Page implements OnInit, OnDestroy {
   }
 
   ionViewWillEnter(): void {
-    this.presenter.initForm();
+    this.presenter.initForm(this.ionsegment);
     this.presenter.initInformationsStep3(this.countdown);
   }
 
@@ -159,6 +173,10 @@ export class StoreStep3Page implements OnInit, OnDestroy {
 
   countdownEvent(event: CountdownEvent): void {
     this.presenter.countdownEvent(event);
+  }
+
+  changeSegment(): void {
+    this.presenter.changeSegment(this.ionsegment.value);
   }
 
 }

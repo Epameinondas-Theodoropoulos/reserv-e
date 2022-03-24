@@ -82,7 +82,7 @@
       </ion-slides>
     </ion-item>
 
-    <ion-item-group class="group-counters" *ngIf="storeType !== storeTypeIdEnum.bars">
+    <ion-item-group class="group-counters" *ngIf="storeType !== storeTypeIdEnum.bars && storeType !== storeTypeIdEnum.clubsBars">
       <ion-grid>
         <ion-row>
           <ion-col size="7">
@@ -140,13 +140,13 @@
       </ion-grid>
     </ion-item-group>
 
-    <ion-item lines="full" *ngIf="storeType === storeTypeIdEnum.bars" id="barSeats">
+    <ion-item lines="full" *ngIf="storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.clubsBars" id="barSeats">
       <ion-label>
        Επιλέξτε Θέσεις
       </ion-label>
     </ion-item>
     
-    <ion-list *ngIf="storeType === storeTypeIdEnum.bars" >
+    <ion-list *ngIf="storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.clubsBars" >
       <ion-item class="item-padding" lines="none">
         <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
           <ion-accordion class="accordion-item" [disabled]="!barSeatsReservedSeats" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of barSeatsInfo">
@@ -257,7 +257,7 @@
   > 
    Συνέχεια R
  </ion-button>
- <ion-button *ngIf="(storeType === storeTypeIdEnum.bars ) && !isLoading" expand="full" (click)="continueStep3()"  [disabled]="!attendanceTime || !selectedDeal || barSelectedSeats.length <= 0" 
+ <ion-button *ngIf="(storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.clubsBars) && !isLoading" expand="full" (click)="continueStep3()"  [disabled]="!attendanceTime || !selectedDeal || barSelectedSeats.length <= 0" 
  > 
   Συνέχεια B
 </ion-button>

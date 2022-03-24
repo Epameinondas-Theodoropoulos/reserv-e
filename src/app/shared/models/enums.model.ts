@@ -10,7 +10,8 @@ export enum StoreTypeIdEnum {
     rakadika = 2,
     liveStages = 3,
     bars = 4,
-    barClubs = 5
+    barClubs = 5,
+    clubsBars = 6,
 }
 
 export enum ErrorCodesEnum {
@@ -93,4 +94,9 @@ export enum AboutEnum {
 export enum NotificationTypeEnum {
     GENERAL = 'general',
     STORE = 'store'
+}
+
+export enum ChargeEnum {
+    SIMPLE = 'simple',
+    PRENIUM = 'prenium'
 }

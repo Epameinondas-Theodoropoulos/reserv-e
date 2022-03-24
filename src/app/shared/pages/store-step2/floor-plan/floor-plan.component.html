@@ -19,8 +19,8 @@
   <ion-row *ngFor="let slcSeat of selectedSeats">
     <ion-col size="5">
       <ion-item  lines="none" class="seat-item-1">
-        <ion-icon *ngIf="storeType !== storeTypeIdEnum.bars" slot="start" name="walk-sharp"></ion-icon>
-        <ion-label *ngIf="storeType === storeTypeIdEnum.bars" class="text">{{slcSeat.seatName}}:</ion-label>
+        <ion-icon *ngIf="storeType !== storeTypeIdEnum.bars && storeType !== storeTypeIdEnum.clubsBars" slot="start" name="walk-sharp"></ion-icon>
+        <ion-label *ngIf="storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.clubsBars" class="text">{{slcSeat.seatName}}:</ion-label>
         <ion-label class="text people-range" slot="end" *ngIf="slcSeat.minPeople !== slcSeat.maxPeople">
           {{slcSeat.minPeople}}-{{slcSeat.maxPeople}} άτομα
         </ion-label>

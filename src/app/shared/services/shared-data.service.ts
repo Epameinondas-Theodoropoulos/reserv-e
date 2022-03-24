@@ -155,7 +155,7 @@ export class SharedDataService {
     private fetchNotifications(): Observable<Notifications[]> {
       const not = _.cloneDeep(NOTIFICATIONS);
       return of(not)
-      // return this.appHttpClient.get<Notifications[]>(environment.endpoints.listing.musics)
+      // return this.appHttpClient.get<Notifications[]>()
       .pipe(
         catchError(error => {
           // console.log('Error to fetch musics: ' + error);

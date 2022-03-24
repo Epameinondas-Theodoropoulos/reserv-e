@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AlertController, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
+import { AlertController, IonSegment, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { switchMap } from 'rxjs/operators';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { DetailsTextEnum, FloorPlanChoicesEnum, ServerRespEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ChargeEnum, DetailsTextEnum, FloorPlanChoicesEnum, ServerRespEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Reservation, LiveStagesInfoForm, BarsInfoForm } from '../../models/Reservation.model';
 import { ReservationDetails } from '../../models/ReservationDetails.model';
@@ -52,6 +52,8 @@ export class StoreStep3PagePresenter {
   barSelectedSeats: BarSeatsInfo[];
   seats: ReservationSeats[] = [];
   barSeats: ReservationBarSeats[] = [];
+  selectedSegment: ChargeEnum = ChargeEnum.PRENIUM;
+  chargeEnum = ChargeEnum;
 
   get fullname () {
     return this.reservationForm.get('fullname');
@@ -181,7 +183,7 @@ export class StoreStep3PagePresenter {
       }));
   }
 
-  initForm(): void {
+  initForm(ionsegment: IonSegment): void {
     this.reservationForm = this.fb.group({
         fullname: [null, [Validators.required, Validators.minLength(5)]],
         phone: [null, [Validators.required, IonIntlTelInputValidators.phone] ],
@@ -196,8 +198,19 @@ export class StoreStep3PagePresenter {
         comment: [null],
         dealInfo: [null],
         liveStagesInfo: [null],
-        barSelectedSeats: [null]
+        barSelectedSeats: [null],
+        selectedSegment: [ChargeEnum.PRENIUM, Validators.required]
     });
+
+    // console.log(ionsegment)
+    // ionsegment.value = this.selectedSegment;
+    // debugger;
+
+    // ionsegment.ionChange.subscribe(segme => {
+    //   // this.selectedSegment = segme;
+    //   console.log(segme)
+    //   debugger;
+    // })
   }
 
   initInformationsStep3(countdown: CountdownComponent): void {
@@ -311,7 +324,9 @@ export class StoreStep3PagePresenter {
             this.reservationForm.patchValue({bottles: 0}); 
             this.reservationForm.patchValue({price:0});
             this.initCountDown();
-          } else if(this.preReservationDetails.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
+          } else if(this.preReservationDetails.barSelectedSeats?.length > 0 &&
+            (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)
+            ) {
             this.barSelectedSeats = this.preReservationDetails.barSelectedSeats;
             this.barSeats = this.preReservationDetails.barSelectedSeats.map(s => {
               return  {
@@ -427,7 +442,8 @@ export class StoreStep3PagePresenter {
         tempReserved: false
       }
       this.storeStep3Service.reserveTempSeats(tempSeats);
-    } else if(this.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {   
+    } else if(this.barSelectedSeats?.length > 0 &&
+      (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)) {   
       const tempSeats: TempSeats = {
         barSeats: this.barSeats,
         tempReserved: true
@@ -441,6 +457,11 @@ export class StoreStep3PagePresenter {
     };
     const url = this.router.url.replace('store-step3', 'store-step2');
     this.navCtrl.navigateBack(url, animations);
+  }
+
+  changeSegment(value): void {
+    this.reservationForm.get('selectedSegment').patchValue(value);
+    this.selectedSegment = value;
   }
 
   completeReservation(from: string, reservationId: number, route: ActivatedRoute): void {
@@ -515,7 +536,8 @@ export class StoreStep3PagePresenter {
     if(event.status === CountdownStatus.done) {
       
       let tempSeats: TempSeats;
-      if(this.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
+      if(this.barSelectedSeats?.length > 0 &&
+        (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)) {
         tempSeats = {
           barSeats: this.barSeats,
           tempReserved: false
@@ -543,7 +565,8 @@ export class StoreStep3PagePresenter {
         tempReserved: true
       }
       this.storeStep3Service.reserveTempSeats(tempSeats);
-    } else if(this.barSelectedSeats?.length > 0 && this.preReservationDetails.storeType === StoreTypeIdEnum.bars) {
+    } else if(this.barSelectedSeats?.length > 0 &&
+      (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)) {
       const tempSeats: TempSeats = {
         barSeats: this.barSeats,
         tempReserved: true

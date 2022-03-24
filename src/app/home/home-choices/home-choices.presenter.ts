@@ -129,6 +129,8 @@ export class HomeChoicesPresenter {
         
         if(company.storeType === StoreTypeIdEnum.barClubs) {
             this.storage.set('storeType', StoreTypeIdEnum.bars);
+        } else if(company.storeType === StoreTypeIdEnum.clubsBars) {
+            this.storage.set('storeType', StoreTypeIdEnum.clubs);
         } else {
             this.storage.set('storeType', company.storeType);
         }

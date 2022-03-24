@@ -150,7 +150,7 @@ export class StoreStepDealsService {
             map(storeSchedule => {
                 // let storeSchedule = storeSchedule
                 let mapStoreSchedule;
-                if(store.storeType === StoreTypeIdEnum.bars) {
+                if(store.storeType === StoreTypeIdEnum.bars || store.storeType === StoreTypeIdEnum.clubsBars) {
                     mapStoreSchedule = {
                         ...storeSchedule,
                         maxPeople: store.maxPeople,

@@ -71,7 +71,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('perioxesList');
     this.storage.remove('redirection');
     // this.storage.remove('storeType'); //prosorina sxolio gia na mhn mpainovgainoyme
-    this.storage.remove('preReservationDetails');
+    // this.storage.remove('preReservationDetails'); // porosorino
     this.storage.remove('storeDetails');
     this.storage.remove('dealModal');
     this.storage.remove('reservationDetail'); //prosorina sxolio gia na mhn mpainovgainoyme

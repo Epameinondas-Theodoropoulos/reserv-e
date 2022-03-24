@@ -43,7 +43,7 @@ export class StoreTabService {
     fetchListingStores(currentDate: string, currentDay: number, type: StoreTypeIdEnum, cityId: number): Observable<ListingStores[]> {
         const request: ListingReq = {
             currentDate: currentDate,
-            daysOfWeek: currentDay,
+            // daysOfWeek: currentDay,
             storeType: type,
             cityId: cityId
         }
@@ -53,9 +53,8 @@ export class StoreTabService {
         .pipe (
             delay(500),
             tap((stores: ListingStores[]) =>{
-                
-                if(type === StoreTypeIdEnum.clubs) {
-                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs);
+                if(type === StoreTypeIdEnum.clubs || type === StoreTypeIdEnum.clubsBars) {
+                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs || s.storeType === StoreTypeIdEnum.clubsBars);
                     this._listingStores.next(s);
                 } else if(type === StoreTypeIdEnum.rakadika) {
                     this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.rakadika));
@@ -79,7 +78,7 @@ export class StoreTabService {
     getFilteredListing(currentDate: string, daysOfWeek: number, type: number, hasDeals: boolean, hasParties: boolean, musicIds: number[], sortBy: number): Observable<ListingStores[]> {
         const request: ListingReq = {
             currentDate: currentDate,
-            daysOfWeek: daysOfWeek,
+            // daysOfWeek: daysOfWeek,
             storeType: type,
             hasDeals: hasDeals,
             hasParties: hasParties,

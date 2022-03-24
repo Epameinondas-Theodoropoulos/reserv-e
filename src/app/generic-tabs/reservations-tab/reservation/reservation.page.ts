@@ -83,7 +83,9 @@ export class ReservationPage implements OnInit, OnDestroy {
           if(this.reservation?.companyBannerId === 10) {
             this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
           } else {
-            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
+            // this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
+            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url('https://swiperjs.com/demos/images/nature-1.jpg')");
+            
           }
           this.isLoading = false;
         }

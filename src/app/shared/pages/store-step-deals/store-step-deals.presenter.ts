@@ -283,7 +283,7 @@ export class StoreStepDealsPresenter {
       }
       // End - Structure of reservation day
 
-      if(this.storeType === StoreTypeIdEnum.bars && this.reservationDealId) {
+      if((this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) && this.reservationDealId) {
         this.barPlacesEnumArr = this.dealStoreSchedule.barPlacesEnumArr;
         this.barSeatsInfo = this.dealStoreSchedule.barSeatsInfo;
         this.reservationInfo.currentReservedBarSeatsInfo.selectedBarSeatsInfo.forEach(b => {
@@ -308,11 +308,11 @@ export class StoreStepDealsPresenter {
         this.availiableTimes = true;
       }
       
-      if(this.storeType === StoreTypeIdEnum.bars) {
+      if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
         this.fetchBarSeatsInfo();
       }
 
-      if(this.storeType !== StoreTypeIdEnum.bars) {
+      if(this.storeType !== StoreTypeIdEnum.bars && this.storeType !== StoreTypeIdEnum.clubsBars) {
         this.checkAvailability();
       }
       
@@ -400,7 +400,7 @@ export class StoreStepDealsPresenter {
           peopleEnabled: dealModal.peopleEnabled
         };
 
-        if(dealModal.storeType === StoreTypeIdEnum.bars && !this.reservationDealId) {
+        if((dealModal.storeType === StoreTypeIdEnum.bars || dealModal.storeType === StoreTypeIdEnum.clubsBars) && !this.reservationDealId) {
             this.barPlacesEnumArr = dealModal.barDealInfo.barPlacesEnumArr;
             this.barSeatsInfo = dealModal.barDealInfo.barSeatsInfo;
         }
@@ -445,7 +445,7 @@ export class StoreStepDealsPresenter {
     this.bottlesNum = this.dealInfo.quantity;
     this.peopleNum = 2;
     this.dealQuantity = 1;
-    if(this.storeType !== StoreTypeIdEnum.bars) {
+    if(this.storeType !== StoreTypeIdEnum.bars && this.storeType !== StoreTypeIdEnum.clubsBars) {
       this.checkAvailability();
     }
     this.selectedDeal = true;
@@ -882,7 +882,7 @@ export class StoreStepDealsPresenter {
       };
     } else if (this.dealModal.floorPlanEnabled) {
 
-      if(this.storeType === StoreTypeIdEnum.bars) {
+      if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
         preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
       } else {
         preReservationDetails = {
@@ -934,7 +934,7 @@ export class StoreStepDealsPresenter {
         floorPlanEnabled: this.dealModal.floorPlanEnabled,
         peopleEnabled: this.dealModal.peopleEnabled
       };
-    } else if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && this.storeType === StoreTypeIdEnum.bars) {
+    } else if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars)) {
       preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
     }
 
