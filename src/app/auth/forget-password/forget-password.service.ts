@@ -61,8 +61,10 @@ export class ForgetPasswordService {
       }
       const toast = await this.toastCtrl.create({
         message: message,
-        duration: 1000,
-        position: "bottom"
+        duration: 2000,
+        position: "bottom",
+        cssClass: 'toast-class',
+        animated: true
       })
       await toast.present();
   }

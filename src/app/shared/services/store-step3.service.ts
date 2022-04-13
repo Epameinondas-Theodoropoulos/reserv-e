@@ -80,7 +80,7 @@ export class StoreStep3Service {
             lastname: string;
         }> = this.authService.fullname;
 
-        let phone: Observable<string> = this.authService.phone;
+        let phone: Observable<IonIntlTelInputModel> = this.authService.phone;
 
         return forkJoin({
             fullname: fullname.pipe(take(1)),
@@ -88,9 +88,9 @@ export class StoreStep3Service {
                 map(userProperties => {
                 let phoneBackEnd: IonIntlTelInputModel = {
                     dialCode: '+30',
-                    internationalNumber: '+30 697 066 5990',
+                    internationalNumber: '+306970665990',
                     isoCode: 'gr',
-                    nationalNumber: '697 066 5990'
+                    nationalNumber: '6970665990'
                   }
                   return phoneBackEnd; //null
             }), take(1)),

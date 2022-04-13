@@ -6,8 +6,8 @@ export interface ListingReq {
     currentDate: string;
     // daysOfWeek: number;
     cityId?: number;
-    areasIds?: number[];
-    subAreasIds?: number[];
+    // areasIds?: number[];
+    // subAreasIds?: number[];
     hasDeals?: boolean;
     hasParties?: boolean;
     sortBy?: ClassificationEnum;

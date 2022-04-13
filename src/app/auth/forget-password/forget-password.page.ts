@@ -4,6 +4,7 @@ import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animati
 import { ForgetPasswordService } from './forget-password.service';
 import { ModalController, NavController } from '@ionic/angular';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-forget-password',
@@ -13,6 +14,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class ForgetPasswordPage implements OnInit {
 
   emailForm: FormGroup;
+  subs: Subscription[] = [];
 
   constructor(
     private forgetPasswordService: ForgetPasswordService,
@@ -20,16 +22,16 @@ export class ForgetPasswordPage implements OnInit {
     private fb: FormBuilder
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.emailForm = this.fb.group({
       email: [null, [Validators.required, Validators.email]]
     })
   }
 
   
-  continue() {
+  continue(): void {
 
-    this.forgetPasswordService.forgetPasswordSendUuidToEmail(this.email.value).subscribe(resp => {
+    this.subs.push(this.forgetPasswordService.forgetPasswordSendUuidToEmail(this.email.value).subscribe(resp => {
       if(resp) {
         let animations: NavigationOptions = {
           animation: enter_leavingAnimation,
@@ -40,7 +42,7 @@ export class ForgetPasswordPage implements OnInit {
         }
         this.navCtrl.navigateForward('/auth/confirm-password-uuid', animations);
       }
-    })
+    }));
 
   }
 
@@ -48,8 +50,12 @@ export class ForgetPasswordPage implements OnInit {
     return this.emailForm.get('email');
   }
 
-  back() {
+  back(): void {
     this.navCtrl.navigateBack('/auth');
+  }
+
+  ionViewWillLeave(): void {
+    this.subs.forEach(s => s.unsubscribe());
   }
 
 }

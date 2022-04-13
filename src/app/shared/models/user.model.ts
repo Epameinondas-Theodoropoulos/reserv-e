@@ -1,3 +1,5 @@
+import { IonIntlTelInputModel } from "ion-intl-tel-input";
+
 export class User {
     constructor(
         public id: number,
@@ -7,7 +9,7 @@ export class User {
             firstname: string;
             lastname: string
         },
-        public phone: string,
+        public phone: IonIntlTelInputModel,
         public image: string,
         private _token: string,
         // private tokenExpirationDate: Date

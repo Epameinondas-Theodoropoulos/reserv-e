@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
-import { LoadingController, ToastController } from '@ionic/angular';
-import { Observable, ObservableLike, of, throwError } from 'rxjs';
-import { catchError, map, switchMap, take, tap } from 'rxjs/operators';
+import { ToastController } from '@ionic/angular';
+import { Observable, of } from 'rxjs';
+import { catchError, map, tap } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { environment } from 'src/environments/environment';
-import { ErrorCodesEnum, StarsClassificationEnum } from '../models/enums.model';
-import { ReviewReservationResp, ReviewResp } from '../models/Review.model';
-import { InfoPageModule } from '../pages/info/info.module';
+import { StarsClassificationEnum } from '../models/enums.model';
+import { ReviewResp } from '../models/Review.model';
 import { ApplicationHttpClient } from './base-data.service';
 import * as moment from 'moment';
 import { ClassificationStars } from '../models/Classification.model';
@@ -45,9 +44,9 @@ export class InfoServiceService {
 
         return of(USER_REVIEWS_SPESIFIC_STORE).pipe(
         // return this.appHttpClient.post(environment.endpoints.store.reviews, request).pipe(
-            map((reviews: {data: ReviewResp[]}) => {
+            map((reviews: ReviewResp[]) => {
                 let mappedReviews: ReviewResp[] = [];
-                reviews.data.forEach((review, index) => {
+                reviews.forEach((review, index) => {
                     let mappedReview: ReviewResp = {
                         header: {
                             comment: index % 2 === 0 ? review.header.comment : null ,
@@ -145,17 +144,4 @@ export class InfoServiceService {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
-    getTerms(companyid: number, from: string): Observable<any> {
-        // return this.appHttpClient.get(environment.endpoints.store.terms); //tsekarisma gia to internet kai oti den yparxei san 
-        return of('terms')
-        .pipe(
-            catchError(error => {
-                from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
-                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των όρων', from, companyid);
-                return of(null);
-                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
-            })
-        )
-    }
-  
 }

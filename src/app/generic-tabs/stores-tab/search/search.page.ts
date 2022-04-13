@@ -27,7 +27,7 @@ export class SearchPage implements OnInit, OnDestroy {
   recentSearches: RecentSearch[];
   @ViewChild('bar') searchbar: IonSearchbar;
   clear: boolean = false;
-  storeType: string;
+  storeType: StoreTypeIdEnum;
   filteredFlag: boolean;
   searchAllStoresSubscription: Subscription;
   recentSearchSubscription: Subscription;
@@ -43,7 +43,7 @@ export class SearchPage implements OnInit, OnDestroy {
     private menuCtrl: MenuController
     ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.leavingAnimation = leavingAnimation;
     this.searchValue = null;
     this.recentSearches = [];
@@ -56,12 +56,12 @@ export class SearchPage implements OnInit, OnDestroy {
       if(currentDay) {
         this.currentDay = currentDay;
       }
-    })
+    });
 
     this.storage.get('storeType').then(storeType => {
       this.storeType = storeType
       this.storesTypeText = StoreTypeIdEnum[this.storeType]
-    })
+    });
     
     this.recentSearchSubscription = this.searchService.recentSearchesObs
     .subscribe(recentSearches => {
@@ -71,31 +71,24 @@ export class SearchPage implements OnInit, OnDestroy {
     })
   }
 
-  ionViewWillEnter() {
+  ionViewWillEnter(): void {
     this.loading = true;
     this.searchService.recentSearch().subscribe(resp => {
-      
-
-    },error => {
-      if(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION) {
-        this.loading = false;
-        
-      } else if(error?.statusText === ErrorCodesEnum.UNAUTHORIZED) {
+      if(resp === []) {
         this.loading = false;
       }
-     
     })
 
     this.menuCtrl.enable(false, 'm1');
   }
 
-  setSearch(value: {id: number, searchtext: string}) {
+  setSearch(value: {id: number, searchtext: string}): void {
     this.searchValue = value.searchtext;
     this.searchbar.value = this.searchValue;
     this.searchAll();
   }
 
-  onClear() {
+  onClear(): void {
     this.searchValue = null;
     this.protaseis = [];
     this.allStores = [];
@@ -103,14 +96,14 @@ export class SearchPage implements OnInit, OnDestroy {
     this.clear = true;
   }
 
-  onFocus(event) {
+  onFocus(event): void {
     if(this.allStores.length > 0) {
       this.allStores = [];
       this.searchingFirsts(event);
     }
   }
 
-  searchingFirsts(event) {
+  searchingFirsts(event): void {
     if(!this.clear) {
       if(event.target.value) {
         this.searchValue = event.target.value.trim();
@@ -129,25 +122,20 @@ export class SearchPage implements OnInit, OnDestroy {
     }
   }
 
-  searchAll() {
+  searchAll(): void {
     this.loading = true;
     this.searchService.setRecentSearch(this.searchValue)
     .subscribe(resp => {
       console.log('Load new recent search values')
-    }, error => {
-      if(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION) {
-        
-      }
-    })
+    });
+
     this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.storeType).subscribe(storeData => {
       this.loading = false;
-    
       this.allStores = storeData;
-
-    })
+    });
   }
 
-  goToStore(store: ListingStores) {
+  goToStore(store: ListingStores): void {
     console.log('Go to store')
 
     let animations: NavigationOptions = {
@@ -157,11 +145,11 @@ export class SearchPage implements OnInit, OnDestroy {
     this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', store.id], animations);
   }
 
-  getIcon(attachmentId: number) {
+  getIcon(attachmentId: number): string {
     return this.storesService.getIcon(attachmentId);
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     if (this.recentSearchSubscription) {
       this.recentSearchSubscription.unsubscribe();
     }

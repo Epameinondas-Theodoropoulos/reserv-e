@@ -57,16 +57,16 @@ export class ReviewsService {
                 return of(USER_REVIEWS)
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
-                    map((reviews: any) => {
+                    map((reviews: ReviewResp[]) => {
                         let mappedReviews: ReviewResp[] = [];
-                        reviews.data.forEach(review => {
+                        reviews.forEach(review => {
                             let mappedReview: ReviewResp = {
                                 header: {
                                     comment: review.header.comment,
                                     companyid: review.header.companyid,
                                     createdate: this.getUtcOffset(new Date(review.header.createdate)),
                                     reservationid: review.header.reservationid,
-                                    averageStars: review.header.stars
+                                    averageStars: review.header.averageStars
                                 },
                                 detail: review.detail
                             }
@@ -161,7 +161,7 @@ export class ReviewsService {
                     ]
                 }
 
-                return of({data: [USER_REVIEWS.data.find(u => u.header.reservationid === reservationId)]})
+                return of({data: [USER_REVIEWS.find(u => u.header.reservationid === reservationId)]})
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
                     map((review: any) => {
@@ -238,56 +238,56 @@ export class ReviewsService {
         )
     }
 
-    fetchReservationById(reservationId: number) {
+    // fetchReservationById(reservationId: number) {
         
-        return this.authService.userId
-        .pipe(
-            take(1),
-            switchMap((userId: number) => {
+    //     return this.authService.userId
+    //     .pipe(
+    //         take(1),
+    //         switchMap((userId: number) => {
                 
-                if(!userId) {
-                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
-                }   
+    //             if(!userId) {
+    //                 return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
+    //             }   
 
-                return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
-            }),
-            map((reservationInfo: Reservations) => {
-                console.log(reservationInfo)
-                let reservation: Reservations = {
-                    address: reservationInfo.address,
-                    comment: reservationInfo.comment,
-                    companyAttachmentId: reservationInfo.companyAttachmentId,
-                    companyBannerId: reservationInfo.companyBannerId,
-                    companyId: reservationInfo.companyId,
-                    couponcode: reservationInfo.couponcode,
-                    discount: reservationInfo.discount,
-                    fullname: reservationInfo.fullname,
-                    id: reservationInfo.id,
-                    people: reservationInfo.people,
-                    phone: reservationInfo.phone,
-                    pointsburned: reservationInfo.pointsburned,
-                    price: reservationInfo.price,
-                    bottles: reservationInfo.bottles,
-                    storeName: reservationInfo.storeName,
-                    storeType: reservationInfo.storeType,
-                    wishDate: reservationInfo.wishDate,
-                    cancelled: reservationInfo.cancelled,
-                    dealId: reservationInfo.dealId,
-                    dealDescription: reservationInfo.dealDescription,
-                    pointswon: reservationInfo.pointswon,
-                    reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
-                    reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo,
-                    storeOpen: reservationInfo.storeOpen
-                };
+    //             return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
+    //         }),
+    //         map((reservationInfo: Reservations) => {
+    //             console.log(reservationInfo)
+    //             let reservation: Reservations = {
+    //                 address: reservationInfo.address,
+    //                 comment: reservationInfo.comment,
+    //                 companyAttachmentId: reservationInfo.companyAttachmentId,
+    //                 companyBannerId: reservationInfo.companyBannerId,
+    //                 companyId: reservationInfo.companyId,
+    //                 couponcode: reservationInfo.couponcode,
+    //                 discount: reservationInfo.discount,
+    //                 fullname: reservationInfo.fullname,
+    //                 id: reservationInfo.id,
+    //                 people: reservationInfo.people,
+    //                 phone: reservationInfo.phone,
+    //                 pointsburned: reservationInfo.pointsburned,
+    //                 price: reservationInfo.price,
+    //                 bottles: reservationInfo.bottles,
+    //                 storeName: reservationInfo.storeName,
+    //                 storeType: reservationInfo.storeType,
+    //                 wishDate: reservationInfo.wishDate,
+    //                 cancelled: reservationInfo.cancelled,
+    //                 dealId: reservationInfo.dealId,
+    //                 dealDescription: reservationInfo.dealDescription,
+    //                 pointswon: reservationInfo.pointswon,
+    //                 reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
+    //                 reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo,
+    //                 storeOpen: reservationInfo.storeOpen
+    //             };
 
-                return reservation;
-            }),
-            catchError(err => {
-                this.errorService.presentFailedAlert('Fetch reservation Error', err);
-                return EMPTY;
-            })
-        )
-    }
+    //             return reservation;
+    //         }),
+    //         catchError(err => {
+    //             this.errorService.presentFailedAlert('Fetch reservation Error', err);
+    //             return EMPTY;
+    //         })
+    //     )
+    // }
 
     getUtcOffset(date: Date): Date {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();

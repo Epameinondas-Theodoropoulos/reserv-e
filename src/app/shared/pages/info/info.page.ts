@@ -253,12 +253,6 @@ export class InfoPage implements OnInit, OnDestroy {
     });
   }
 
-  getTerms(): void {
-    this.subs.push(this.infoServiceService.getTerms(this.store.id, this.fromTab+'/'+this.fromPage).subscribe(terms => {
-      this.terms = terms;
-    }));
-  }
-
   back(): void {
     const animations: NavigationOptions = { 
       queryParamsHandling: 'preserve'

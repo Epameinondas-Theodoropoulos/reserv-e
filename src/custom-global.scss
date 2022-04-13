@@ -277,3 +277,11 @@ swiper {
         object-fit: unset;
     }
 }
+
+.string-format {
+    white-space: pre-wrap;
+}
+
+.toast-class::part(container) {
+    background: #694dcf;
+}

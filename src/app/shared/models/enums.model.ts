@@ -12,6 +12,7 @@ export enum StoreTypeIdEnum {
     bars = 4,
     barClubs = 5,
     clubsBars = 6,
+    liveStagesBars = 7
 }
 
 export enum ErrorCodesEnum {
@@ -50,9 +51,9 @@ export enum DetailTypeEnum {
 }
 
 export enum StarsClassificationEnum {
-    default = 1,
-    MoreStars = 2,
-    LessStars = 3,
+    default = 'DEFAULT',
+    MoreStars = 'DESC',
+    LessStars = 'ASC',
 }
 
 export enum TabsEnum {

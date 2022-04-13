@@ -4,6 +4,6 @@ export interface FeaturedEvents {
     id: number;
     storeType: StoreTypeIdEnum;
     eventName: string;
-    eventTexts: string[];
+    eventText: string;
     eventImg: number;
 }

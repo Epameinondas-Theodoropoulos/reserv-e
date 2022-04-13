@@ -48,7 +48,7 @@
               <ion-icon name="caret-forward-outline"></ion-icon>
             </ion-chip>
     
-            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType !== storeTypeIdEnum.rakadika; else noParty">
+            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType !== storeTypeIdEnum.rakadika && store.isOpen; else noParty">
               <ion-icon name="accessibility-outline"></ion-icon>
               <ion-text>
                 Party
@@ -64,7 +64,7 @@
               </ion-chip>
             </ng-template>
 
-            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType === storeTypeIdEnum.rakadika; else noLive">
+            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType === storeTypeIdEnum.rakadika && store.isOpen; else noLive">
               <ion-icon name="accessibility-outline"></ion-icon>
               <ion-text>
                 Live
@@ -81,7 +81,7 @@
             </ng-template>
 
             
-            <ion-chip color="success" *ngIf="store.hasDeals; else noDeal">
+            <ion-chip color="success" *ngIf="store.hasDeals && store.isOpen; else noDeal">
               <ion-icon  name="checkmark"></ion-icon>
               <ion-label>Deals</ion-label>
             </ion-chip>
@@ -92,8 +92,6 @@
                 <ion-label>Κανένα Deal</ion-label>
               </ion-chip>
             </ng-template>
-    
-
     
         </ion-card-content>
       </ion-card>

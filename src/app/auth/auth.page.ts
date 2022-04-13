@@ -86,12 +86,7 @@ export class AuthPage implements OnInit {
 
   }
 
-  ionViewWillEnter() {
-
-  }
-
-
-  ionViewDidEnter() {
+  ionViewDidEnter(): void {
     this.renderer.setAttribute(this.content.el, 'style', '--background: url(' + this.contentimg + ') 0 0/100% 100% no-repeat');
     this.menuCtrl.enable(false, 'm1');
     if (!this.platform.is('android') && !this.platform.is('ios')) {
@@ -100,7 +95,7 @@ export class AuthPage implements OnInit {
 
   }
 
-  onSubmit() {
+  onSubmit(): void {
     if (!this.credentials.valid) {
       return;
     }
@@ -174,11 +169,11 @@ export class AuthPage implements OnInit {
       });
   }
 
-  onSwitchAuthMode() {
+  onSwitchAuthMode(): void {
     this.isLogin = !this.isLogin;
   }
 
-  close() {
+  close(): void {
     this.storage.get('redirection').then((redirection: { page: string, url: string }) => {
       if (redirection && redirection.page === 'favourite') {
         this.navCtrl.navigateForward(redirection.url);
@@ -207,14 +202,14 @@ export class AuthPage implements OnInit {
     return this.credentials.get('password');
   }
 
-  goRegister() {
+  goRegister(): void {
     const options: NavigationOptions = {
       relativeTo: this.activatedRoute
     }
     this.navCtrl.navigateForward(['register'], options);
   }
 
-  goforgetPassword() {
+  goforgetPassword(): void {
     const options: NavigationOptions = {
       relativeTo: this.activatedRoute
     }

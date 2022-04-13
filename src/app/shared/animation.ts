@@ -1,7 +1,6 @@
 import { createAnimation, Animation, AnimationController } from "@ionic/angular";
 
 export const enter_leavingAnimation = (baseEl: HTMLElement, opts?: any): Animation => {
-  console.log('Opts: ', opts)
   if(opts.direction === 'forward') {
     const wrapperAnimation = createAnimation()
     .addElement(opts.enteringEl)

@@ -16,7 +16,9 @@ const routes: Routes = [
   },
   {
     path: 'privacy',
-    loadChildren: () => import('./side-menu/privacy/privacy.module').then( m => m.PrivacyPageModule)
+    loadChildren: () => import('./side-menu/privacy/privacy.module').then( m => m.PrivacyPageModule),
+    canLoad: [AuthGuard],
+    runGuardsAndResolvers: 'always'
   },
   {
     path: 'about',
@@ -32,7 +34,8 @@ const routes: Routes = [
   },
 
   // {path: '404', component: NotFoundComponent},
-  {path: '**', redirectTo: 'home'},  {
+  {path: '**', redirectTo: 'home'},
+  {
     path: 'store-navigation',
     loadChildren: () => import('./shared/pages/store-navigation/store-navigation.module').then( m => m.StoreNavigationPageModule)
   },

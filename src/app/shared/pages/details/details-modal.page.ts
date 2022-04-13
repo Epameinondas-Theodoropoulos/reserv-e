@@ -28,7 +28,7 @@ export class DetailsModalPage implements OnInit {
     private loadingCtrl: LoadingController
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     
   }
 
@@ -84,7 +84,7 @@ export class DetailsModalPage implements OnInit {
           break;
           
         case AboutEnum.PRIVACY_POLICY:
-          this.subs.push(this.sideMenuService.pivacyPolicy(AboutEnum.PRIVACY_POLICY).subscribe(text => {
+          this.subs.push(this.sideMenuService.privacyPolicy(AboutEnum.PRIVACY_POLICY).subscribe(text => {
             this.text = text;
             this.aboutLoading = false;
             loader.dismiss();

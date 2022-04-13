@@ -204,12 +204,10 @@ export class StoreStep3PagePresenter {
 
     // console.log(ionsegment)
     // ionsegment.value = this.selectedSegment;
-    // debugger;
 
     // ionsegment.ionChange.subscribe(segme => {
     //   // this.selectedSegment = segme;
     //   console.log(segme)
-    //   debugger;
     // })
   }
 
@@ -253,7 +251,7 @@ export class StoreStep3PagePresenter {
               this.userProfilePhone = userProperties.phone?.internationalNumber.length === 0 ? null : userProperties.phone?.internationalNumber;
     
               if(userProperties.phone?.internationalNumber.length > 0) {
-                this.reservationForm.patchValue({phone: userProperties.phone});
+                this.reservationForm.patchValue({phone: userProperties.phone.internationalNumber});
                 this.phoneValidation = true;
               }
               
@@ -387,7 +385,7 @@ export class StoreStep3PagePresenter {
     }
     
     this.subs.push(this.logariasmosService.changePhoneSendSms(this.phone.value).subscribe(resp => {
-      if(resp === ServerRespEnum.SUCCESS) {
+      if(resp) {
         this.modalCtrl.create({
           component: ConfirmPhoneModalPage,
           componentProps: {

@@ -14,7 +14,7 @@
     <ion-segment-button value="reviews" (click)="getReviews()">
       <ion-label>Αξιολογήσεις</ion-label>
     </ion-segment-button>
-    <ion-segment-button value="terms" (click)="getTerms()">
+    <ion-segment-button value="terms">
       <ion-label>Όροι</ion-label>
     </ion-segment-button>
   </ion-segment>
@@ -55,7 +55,7 @@
           <ion-grid>
             <ion-row *ngFor="let schedule of store.weeklySchedule | slice:0:7;">
               <ion-col size="7">
-                <ion-label>{{schedule.day | date: 'EEEE, d-MM-yyyy':'el' }}</ion-label>
+                <ion-label>{{schedule.day  }}</ion-label>
               </ion-col>
               <ion-col size="5" class="ion-text-end">
                 23:00 - 08:00
@@ -70,9 +70,9 @@
 
         <ion-item *ngIf="!isLoading">
           <ion-grid>
-            <ion-row *ngFor="let ab of store.info.about">
-              <ion-col size="12">
-                {{ab}}
+            <ion-row >
+              <ion-col size="12" class="string-format">
+                {{store.info.about}}
               </ion-col>
             </ion-row>
           </ion-grid>
@@ -81,6 +81,7 @@
       </ion-list>
 
     </div>
+
     <div *ngSwitchCase="'reviews'" class="reviews">
       <ion-list lines="none" *ngIf="!isLoadingReviews">
         <ion-grid class="general-grid">
@@ -165,9 +166,9 @@
 
           <ion-item *ngIf="!isLoading">
             <ion-grid>
-              <ion-row *ngFor="let te of store.info.terms">
-                <ion-col size="12">
-                  {{te}}
+              <ion-row >
+                <ion-col size="12" class="string-format">
+                  {{store.info.terms}}
                 </ion-col>
               </ion-row>
             </ion-grid>

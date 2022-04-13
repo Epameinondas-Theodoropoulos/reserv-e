@@ -16,8 +16,22 @@ export class SideMenuService {
         private errorService: ErrorService
     ){}
 
-    fetchNewsLetters() {
+    fetchNewsLetters(): Observable<boolean> {
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                if(!userId) {
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
+                }   
 
+                return of(true).pipe(delay(2000));
+            }),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των επιλογών σας', 'no-user');
+                return EMPTY;
+            })
+        )
     }
 
     fetchUserId() {
@@ -70,7 +84,7 @@ export class SideMenuService {
         )
     }
 
-    deleteAccount() {
+    deleteAccount(): Observable<any> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -95,13 +109,21 @@ export class SideMenuService {
         return of(true).pipe(delay(2000));
     }
 
+    // .white-space-pre-wrap {
+    //     white-space: pre-wrap;
+    // }
+    
+    // .white-space-pre-line {
+    //   white-space: pre-line;
+    // }
+
     whatIs(from: string) {
-        const text: string = 'Το reserv-e είναι.....'
+        const text: string = 'Το Reserve είναι.....'
         return of(text).pipe(delay(1000));
     }
     
     howWorks(from: string) {
-        const text: string = 'Το reserv-e δουλεύει με ενα πολυ απλο τροπο.....'
+        const text: string = 'Το Reserve δουλεύει με ενα πολυ απλο τροπο.....'
         return of(text).pipe(delay(1000));
     }
 
@@ -115,7 +137,7 @@ export class SideMenuService {
         return of(text).pipe(delay(1000));
     }
 
-    pivacyPolicy(from: string) {
+    privacyPolicy(from: string) {
         const text: string = 'Η πολιτικη απορρητου είναι.....'
         return of(text).pipe(delay(1000));
     }

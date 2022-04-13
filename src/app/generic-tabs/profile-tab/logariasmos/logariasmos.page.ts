@@ -8,6 +8,8 @@ import { ActivatedRoute } from '@angular/router';
 import { LogariasmosService } from './logariasmos.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Camera, CameraResultType, CameraSource, Photo } from '@capacitor/camera';
+import { Subscription } from 'rxjs';
+import { IonIntlTelInputModel } from 'ion-intl-tel-input';
 
 
 @Component({
@@ -24,11 +26,11 @@ export class LogariasmosPage implements OnInit {
   originalFirstname: string;
   originalLastname: string;
   originalEmail: string;
-  originalPhone: string;
+  // originalPhone: IonIntlTelInputModel;
   originalImage: string;
   openSave: boolean;
   progressLoading: boolean;
-
+  subs: Subscription[] = [];
   
   get email() {
     return this.logariasmosForm.get('email');
@@ -75,7 +77,12 @@ export class LogariasmosPage implements OnInit {
       email: [null, [Validators.required, Validators.email]],
       firstname: [null, [Validators.required, Validators.minLength(5)]],
       lastname: [null, [Validators.required, Validators.minLength(5)]],
-      phone: [null, [Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ],
+      phone: this.fb.group({
+        internationalNumber: [null],
+        nationalNumber: [null],
+        isoCode: [null],
+        dialCode: [null],
+      }),
       image: [null, Validators.required]
       /**
        * Otan paw na kanw kratisi the ypoxreotika to kinito. 
@@ -89,11 +96,11 @@ export class LogariasmosPage implements OnInit {
 
      this.logariasmosService.fetchUserProperties()
     .subscribe(userProperties => {
-
+      console.log(userProperties)
       this.originalFirstname = userProperties.fullname.firstname;
       this.originalLastname = userProperties.fullname.lastname;
       this.originalEmail = userProperties.email;
-      this.originalPhone = userProperties.phone //.internationalNumber;
+      // this.originalPhone = userProperties.phone //.internationalNumber;
       this.originalImage = userProperties.image;
       this.selectedImage = userProperties.image;
       this.logariasmosForm.patchValue({firstname: userProperties.fullname.firstname});
@@ -117,6 +124,12 @@ export class LogariasmosPage implements OnInit {
       }
 
     });
+
+    this.logariasmosService.phoneAccount
+      .subscribe(phoneAccount => {
+        console.log('-------> Update Phone')
+        this.logariasmosForm.patchValue({phone: phoneAccount});
+      });
 
 
       // me ayto ton elegxo xeroume oti trexei se desktop device
@@ -192,6 +205,10 @@ export class LogariasmosPage implements OnInit {
     } else {
       return false;
     }
+  }
+
+  ionViewWillLeave(): void {
+    this.subs.forEach(s => s.unsubscribe());
   }
 
 }

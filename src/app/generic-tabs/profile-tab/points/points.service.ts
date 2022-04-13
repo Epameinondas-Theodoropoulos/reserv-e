@@ -10,7 +10,7 @@ import * as moment from 'moment';
 import { HttpParams } from "@angular/common/http";
 import { POINTS_CONFIGURATION, ReservationsValidMock } from "src/app/shared/services/mock-data.service";
 import { Reservations } from "src/app/shared/models/Reservations.model";
-import { PointsOffers } from "src/app/shared/models/PointsOffers.model";
+import { PointsConfiguration, PointsOffers } from "src/app/shared/models/PointsOffers.model";
 
 
 @Injectable({ providedIn: "root" })
@@ -25,7 +25,10 @@ export class PointsService {
         private errorService: ErrorService
     ) {}
 
-    get reservationsAllPoints() {
+    get reservationsAllPoints(): Observable<{
+        reservations: Reservations[];
+        pointsOffers: PointsOffers;
+    }> {
         return forkJoin({
             reservations: this.fetchReservations(),
             pointsOffers: this.fetchAllPointsOffersOneEndPoint()
@@ -40,7 +43,7 @@ export class PointsService {
     //     return this._allPoints$.asObservable().pipe(take(1));
     // }
 
-    fetchPoints() {
+    fetchPoints(): Observable<number> {
         return this.authService.points;
     }
 
@@ -85,14 +88,14 @@ export class PointsService {
         return of(POINTS_CONFIGURATION)
         // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration)
         .pipe(
-            map((allPointsArr: any[]) => {
+            map((allPointsArr: PointsConfiguration[]) => {
                 if( !allPointsArr || allPointsArr.length < 1) {
                     throw new Error(ErrorCodesEnum.NOT_FOUND);
                 }
-                const pointsInfo = allPointsArr.filter(points => points.companytype === 0)
-                const allPoints = allPointsArr.filter(points => points.companytype !== 0);
+                const pointsInfo = allPointsArr.filter(points => points.companyId === 0)
+                const allPoints = allPointsArr.filter(points => points.companyId !== 0);
                 const pointsOffers: PointsOffers = {
-                    // points: allPoints,
+                    points: allPoints,
                     pointsInfo: pointsInfo
                 }
                 return pointsOffers;

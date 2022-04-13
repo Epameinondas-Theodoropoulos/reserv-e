@@ -66,9 +66,9 @@
         <span *ngIf="lastname.errors?.minlength">Τουλάχιστον 5 χαρακτήρες</span>
       </div>
 
-      <ion-item (click)="goChangePhone()">
+      <ion-item (click)="goChangePhone()" [formGroup]="phone">
         <ion-label position="stacked">Τηλεφωνο</ion-label>
-        <ion-input readonly type="text" inputmode="numeric" formControlName="phone" maxlength="10"></ion-input>
+        <ion-input readonly type="text" inputmode="numeric" formControlName="internationalNumber"></ion-input>
       </ion-item>
     </div>
 

@@ -5,7 +5,6 @@ import { Music } from "./Music.model";
 import { BarSeatsInfo } from "./SeatsInfo.model";
 
 export interface DealStoreSchedule {
-    // day: number;
     day: Date;
     deals: Deals[];
     event: ScheduleEvent;

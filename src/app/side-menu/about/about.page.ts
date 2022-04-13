@@ -44,7 +44,7 @@ export class AboutPage implements OnInit {
     this.openModal(AboutEnum.TERM_OF_USE, 'Όροι χρήσης');
   }
 
-  pivacyPolicy(): void {
+  privacyPolicy(): void {
     this.openModal(AboutEnum.PRIVACY_POLICY, 'Πολιτική απορρήτου');
   }
 

@@ -80,7 +80,7 @@ export class ConfirmPasswordPage implements OnInit {
       
       if(resp) {
         this.forgetPasswordService.passwordChangeToast(!!resp);
-        this.navCtrl.navigateRoot('/auth');
+        this.navCtrl.navigateBack('/auth');
       }
     })
   }

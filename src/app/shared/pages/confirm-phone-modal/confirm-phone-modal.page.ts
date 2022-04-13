@@ -31,7 +31,7 @@ export class ConfirmPhoneModalPage implements OnInit {
 
   sendAgain() {
     this.logariasmosService.changePhoneSendSms(this.phone).subscribe(resp => {
-      if(resp === ServerRespEnum.SUCCESS) {
+      if(resp) {
         
       }
     });
@@ -42,8 +42,8 @@ export class ConfirmPhoneModalPage implements OnInit {
   }
 
   continue() {
-    this.logariasmosService.confirmationUuidSms(this.optInput).subscribe(resp => {
-      if(resp === ServerRespEnum.SUCCESS) {
+    this.logariasmosService.confirmationUuidSms(this.optInput, this.phone).subscribe(resp => {
+      if(resp) {
         this.modalCtrl.dismiss(true);
       }
     })

@@ -24,7 +24,7 @@ export interface AuthResponseData {
     firstname: string;
     lastname: string
   },
-  phone: string;
+  phone: IonIntlTelInputModel;
   image: string;
   // expiresIn: string;
   // registered?: boolean;
@@ -135,12 +135,12 @@ export class AuthService implements OnDestroy {
     return this._user.asObservable().pipe(
       map(user => {
         if(user) {
-          let phoneBackEnd: IonIntlTelInputModel = {
-            dialCode: '+30',
-            internationalNumber: '+30 697 066 5990',
-            isoCode: 'gr',
-            nationalNumber: '697 066 5991'
-          }
+          // let phoneBackEnd: IonIntlTelInputModel = {
+          //   dialCode: '+30',
+          //   internationalNumber: '+306970564560',
+          //   isoCode: 'gr',
+          //   nationalNumber: '6970564560'
+          // }
           return user.phone;
         } else {
           return null;
@@ -212,6 +212,12 @@ export class AuthService implements OnDestroy {
         //   storedData.token,
         // );
         //prosorina giati apo tiw 22/10/21 den douleue to endpoint
+        let phoneBackEnd: IonIntlTelInputModel = {
+          dialCode: '+30',
+          internationalNumber: '+306970564560',
+          isoCode: 'gr',
+          nationalNumber: '6970564560'
+        };
         const user = new User(
           1,
           'nondas90@gmail.com',
@@ -220,7 +226,7 @@ export class AuthService implements OnDestroy {
             firstname: 'Epameinondas',
             lastname: 'Theodoropoulos'
           },
-          '6970564560',
+          phoneBackEnd,
           "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c",
           'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38'
         );
@@ -346,12 +352,14 @@ export class AuthService implements OnDestroy {
     return this.appHttpClient.getFacebook(userId, token)
     .pipe(
       map((resp: any) => {
+        console.table(resp)
         const parseName: any = this.parseName(resp.name);
         const credentials = {
           email: resp.email,
           firstname: parseName.firstName,
           lastname: parseName.lastName,
-          token: token
+          token: token,
+          image: resp.picture.data.url
         }
         this._isLogedWithFacebook = true;
         return credentials;
@@ -383,10 +391,18 @@ export class AuthService implements OnDestroy {
   signupGoogle(credentials: {authentication: {accessToken: string, idToken: string}, email: string, firstname: string, lastname: string, serverAuthCode: string, image: string}) {
     credentials['role'] = 'simpleUser';
     const request = credentials;
+    console.log('Google Credentials: ', credentials)
     // return this.appHttpClient.post(environment.endpoints.auth.googleRegister, request )
     return of(true)
     .pipe(
       map((userData: any) => {
+        let phoneBackEnd: IonIntlTelInputModel = {
+          dialCode: '+30',
+          internationalNumber: '+306970564560',
+          isoCode: 'gr',
+          nationalNumber: '6970564560'
+        };
+
         let userMappedData: AuthResponseData = {
           id: 389, //userData.id, mexri na ftiaxtei
           email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
@@ -396,7 +412,7 @@ export class AuthService implements OnDestroy {
             firstname: credentials.firstname, //kanonika to pairnoume apo to backend
             lastname: credentials.lastname //kanonika to pairnoume apo to backend
           },
-          phone: '6970665992',//userData.phone mexri na ftiaxtei,
+          phone: phoneBackEnd,//userData.phone mexri na ftiaxtei,
           image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
         }
         return userMappedData;
@@ -405,13 +421,21 @@ export class AuthService implements OnDestroy {
     );
   }
 
-  signupFacebook(credentials: {email: string, firstname: string, lastname: string, token: string}) {
+  signupFacebook(credentials: {email: string, firstname: string, lastname: string, token: string, image: string}) {
     credentials['role'] = 'simpleUser';
     const request = credentials;
+    console.log("Facebook Credentials: ", credentials)
     // return this.appHttpClient.post(environment.endpoints.auth.facebookRegister, request )
       return of(true)
       .pipe(
         map((userData: any) => {
+          let phoneBackEnd: IonIntlTelInputModel = {
+            dialCode: '+30',
+            internationalNumber: '+306970564560',
+            isoCode: 'gr',
+            nationalNumber: '6970564560'
+          };
+
           let userMappedData: AuthResponseData = {
             id: 345, //userData.id, mexri na ftiaxtei
             email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
@@ -421,8 +445,8 @@ export class AuthService implements OnDestroy {
               firstname: credentials.firstname, //kanonika to pairnoume apo to backend
               lastname: credentials.lastname //kanonika to pairnoume apo to backend
             },
-            phone: '6970665991', //userData.phone mexri na ftiaxtei
-            image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
+            phone: phoneBackEnd, //userData.phone mexri na ftiaxtei
+            image: credentials.image//"https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
           }
           return userMappedData;
         }),
@@ -497,6 +521,12 @@ export class AuthService implements OnDestroy {
 
   //prosorina giati apo tiw 22/10/21 den douleue to endpoint
   autosetAuthData() {
+    let phoneBackEnd: IonIntlTelInputModel = {
+      dialCode: '+30',
+      internationalNumber: '+306970564560',
+      isoCode: 'gr',
+      nationalNumber: '6970564560'
+    };
     const data = {
       userId: 1,
       token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
@@ -506,7 +536,7 @@ export class AuthService implements OnDestroy {
         firstname: 'Epameinondas',
         lastname: 'Theodoropoulos'
       },
-      phone: '6970564560',
+      phone: phoneBackEnd,
       image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c"
     };
     this.storage.set('authData', data); 
@@ -530,6 +560,26 @@ export class AuthService implements OnDestroy {
         },
         phone: newUserInfo.phone, 
         image: newUserInfo.image
+      }
+
+      this.setUserData(userNewMappedData);
+    });
+  }
+
+  updatePhone(newPhone: IonIntlTelInputModel): void {
+    from(this.storage.get('authData'))
+    .subscribe(storedData => {
+      if(!storedData) {
+        return of(null);
+      }
+      let userNewMappedData: AuthResponseData = {
+        id: storedData.userId, 
+        email: storedData.email, 
+        token: storedData.token, 
+        points: storedData.points, 
+        fullname: storedData.fullname,
+        phone: newPhone, 
+        image: storedData.image
       }
 
       this.setUserData(userNewMappedData);

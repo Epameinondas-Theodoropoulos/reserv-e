@@ -29,8 +29,8 @@ export interface ListingStore {
     },
     barSeats?: BarSeats;
     info: {
-        about: string[];
-        terms: string[];
+        about: string;
+        terms: string;
     }
 }
 export interface Seats {

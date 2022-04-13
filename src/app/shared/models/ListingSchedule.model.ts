@@ -18,5 +18,5 @@ export interface ListingSchedule {
 export interface ScheduleEvent {
     eventName: string;
     eventImg: number;
-    eventTexts: string[];
+    eventText: string;
 }

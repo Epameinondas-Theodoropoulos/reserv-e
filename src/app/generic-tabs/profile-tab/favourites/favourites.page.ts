@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { leavingAnimation } from 'src/app/shared/animation';
 import { TabsEnum } from 'src/app/shared/models/enums.model';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
+import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { FavouritesService } from './favourites.service';
 
 @Component({
@@ -16,7 +17,7 @@ import { FavouritesService } from './favourites.service';
 export class FavouritesPage implements OnInit, OnDestroy {
 
   storeLoading: boolean
-  listingStores: ListingStore[];
+  listingStores: ListingStores[];
   subs: Subscription[] = [];
   tabsEnum = TabsEnum;
 

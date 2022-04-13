@@ -22,7 +22,7 @@
       </div>
       
       <ion-card-content [ngClass]="open === true ? 'isOpened' : 'notOpened'">
-        <ion-text *ngFor="let evtxt of event.eventTexts">{{evtxt}}</ion-text>
+        <ion-text class="string-format" >{{event.eventText}}</ion-text>
       </ion-card-content>
     </ion-card>
 

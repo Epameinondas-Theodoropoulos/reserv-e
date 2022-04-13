@@ -1,9 +1,10 @@
-import { Availability, DealsAvailability } from "../models/Availability.model"
+import { DealsAvailability } from "../models/Availability.model"
 import { BarReservedSeats } from "../models/BarSeatsInfo.model"
 import { CitiesListing } from "../models/CitiesListing.model"
 import { Details } from "../models/Details.model"
 import { DetailsType } from "../models/DetailsType.model"
 import { BarSeatsNameEnum, DetailTypeEnum, NotificationTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
+import { Faq } from "../models/Faq.model"
 import { FavouriteAlreadyReservation } from "../models/FavouriteAlreadyReservation.model"
 import { FeaturedEvents } from "../models/FeaturedEvents.model"
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
@@ -13,6 +14,7 @@ import { Music } from "../models/Music.model"
 import { Notifications } from "../models/Notifications.model"
 import { PointsConfiguration } from "../models/PointsOffers.model"
 import { RecentReservations } from "../models/RecentReservations.model"
+import { RecentSearch } from "../models/recentSearch.model"
 import { Reservation } from "../models/Reservation.model"
 import { Reservations } from "../models/Reservations.model"
 import { ReviewReservationResp, ReviewResp } from "../models/Review.model"
@@ -51500,20 +51502,20 @@ export let FilteredStores: ListingStores[] = [
     //     storeType: 2,
     //     isOpen: true
     // },
-    {
-        id: 2,
-        name: 'Jojo',
-        city: 'Αθήνα',
-        stars: 2,
-        starsCount: 7,
-        hasParties: true,
-        hasDeals: true,
-        attachmentId: 7,
-        minimumReservationPrice: 62,
-        minimumReservationPersons: 5,
-        storeType: 1,
-        isOpen: false
-    },
+    // {
+    //     id: 2,
+    //     name: 'Jojo',
+    //     city: 'Αθήνα',
+    //     stars: 2,
+    //     starsCount: 7,
+    //     hasParties: true,
+    //     hasDeals: true,
+    //     attachmentId: 7,
+    //     minimumReservationPrice: 62,
+    //     minimumReservationPersons: 5,
+    //     storeType: 1,
+    //     isOpen: false
+    // },
     {
         id: 3,
         name: 'Voodoo',
@@ -51760,8 +51762,8 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: ['Το Mylos club υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+            about: 'Το Mylos club υπάρχει εδω και 15 χρόνια. \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
 
         },
         participationPoints: true,
@@ -51813,13 +51815,13 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 1),
+                day: new Date(2022, 3, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -51866,7 +51868,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 2),
+                day: new Date(2022, 3, 2),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -51881,7 +51883,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -51951,7 +51953,7 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ],
             //     event: {
             //         eventName: 'Τα σπαμε ολα 3',
-            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
             //         eventImg: 1
             //     },
             //     musics: [
@@ -51998,14 +52000,14 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ]
             // },
             {
-                day: new Date(2022, 2, 4),
+                day: new Date(2022, 3, 4),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52052,7 +52054,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 5),
+                day: new Date(2022, 3, 5),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52067,7 +52069,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52137,7 +52139,7 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ],
             //     event: {
             //         eventName: 'Τα σπαμε ολα 3',
-            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
             //         eventImg: 1
             //     },
             //     musics: [
@@ -52184,14 +52186,14 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ]
             // },
             {
-                day: new Date(2022, 2, 7),
+                day: new Date(2022, 3, 7),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52238,7 +52240,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 8),
+                day: new Date(2022, 3, 8),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52253,7 +52255,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52300,7 +52302,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 9),
+                day: new Date(2022, 3, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52323,7 +52325,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52370,14 +52372,14 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 10),
+                day: new Date(2022, 3, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52424,7 +52426,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 11),
+                day: new Date(2022, 3, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52439,7 +52441,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52486,7 +52488,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 12),
+                day: new Date(2022, 3, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52509,7 +52511,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52556,14 +52558,14 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 13),
+                day: new Date(2022, 3, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52610,7 +52612,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 14),
+                day: new Date(2022, 3, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52625,7 +52627,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52672,7 +52674,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 15),
+                day: new Date(2022, 3, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52695,7 +52697,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52742,14 +52744,14 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 16),
+                day: new Date(2022, 3, 16),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52796,7 +52798,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 17),
+                day: new Date(2022, 3, 17),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52811,7 +52813,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52858,7 +52860,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 18),
+                day: new Date(2022, 3, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52881,7 +52883,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -52935,7 +52937,7 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ],
             //     event: {
             //         eventName: 'Τα σπαμε ολα',
-            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
             //         eventImg: 1
             //     },
             //     musics: [
@@ -52982,7 +52984,7 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ]
             // },
             {
-                day: new Date(2022, 2, 20),
+                day: new Date(2022, 3, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52997,7 +52999,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53044,7 +53046,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 21),
+                day: new Date(2022, 3, 21),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53067,7 +53069,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53114,14 +53116,14 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 22),
+                day: new Date(2022, 3, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53183,7 +53185,7 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ],
             //     event: {
             //         eventName: 'Τα σπαμε ολα 2',
-            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
             //         eventImg: 1
             //     },
             //     musics: [
@@ -53230,7 +53232,7 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ]
             // },
             {
-                day: new Date(2022, 2, 24),
+                day: new Date(2022, 3, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53253,7 +53255,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53300,14 +53302,14 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 25),
+                day: new Date(2022, 3, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53354,7 +53356,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 26),
+                day: new Date(2022, 3, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53369,7 +53371,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53416,7 +53418,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 27),
+                day: new Date(2022, 3, 27),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53439,7 +53441,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53493,7 +53495,7 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ],
             //     event: {
             //         eventName: 'Τα σπαμε ολα',
-            //         eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+            //         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
             //         eventImg: 1
             //     },
             //     musics: [
@@ -53540,7 +53542,7 @@ export let StorePageStoreMock: ListingStore[] = [
             //     ]
             // },
             {
-                day: new Date(2022, 2, 29),
+                day: new Date(2022, 3, 29),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53555,7 +53557,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53602,7 +53604,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 30),
+                day: new Date(2022, 3, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53625,7 +53627,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53672,7 +53674,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 31),
+                day: new Date(2022, 3, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53695,7 +53697,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53765,7 +53767,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -53890,8 +53892,8 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: ['Το Jojo club υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'], 
+            about: 'Το Jojo club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
 
         },
         participationPoints: false,
@@ -53943,7 +53945,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 10),
+                day: new Date(2022, 3, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53958,7 +53960,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Κυριακη',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -54005,7 +54007,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 11),
+                day: new Date(2022, 3, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54020,7 +54022,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Τριτη',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -54075,7 +54077,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 12),
+                day: new Date(2022, 3, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54098,7 +54100,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Παρασκευη',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -54145,7 +54147,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 22),
+                day: new Date(2022, 3, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54168,7 +54170,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Παρασκευη',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -54242,8 +54244,8 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: ['Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\n\n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         participationPoints: true,
         reviewsDetail: [
@@ -54294,7 +54296,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 10),
+                day: new Date(2022, 3, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54308,7 +54310,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα τρωμε ολα',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics:[
@@ -54342,7 +54344,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 15),
+                day: new Date(2022, 3, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54356,7 +54358,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα τρωμε ολα 2',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [] ,
@@ -54396,7 +54398,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 25),
+                day: new Date(2022, 3, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54417,7 +54419,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Εντεχνη βραδια',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [] ,
@@ -54452,7 +54454,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 20),
+                day: new Date(2022, 3, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54473,7 +54475,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Εντεχνη βραδια',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [] ,
@@ -54586,8 +54588,8 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: ['Το Voodoo υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         participationPoints: false,
         reviewsDetail: [
@@ -54638,13 +54640,13 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 9),
+                day: new Date(2022, 3, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
                 event: {
                     eventName: 'Jazz βραδια',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [] ,
@@ -54694,7 +54696,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 10),
+                day: new Date(2022, 3, 10),
                 isOpen: true,
                 hasEvent: false,
                 deals: [],
@@ -54745,7 +54747,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 22),
+                day: new Date(2022, 3, 22),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -54804,7 +54806,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 19),
+                day: new Date(2022, 3, 19),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -54889,8 +54891,8 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: ['Ο Αλχημιστης υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         barSeats: {
             maxSeats: 4,
@@ -55066,7 +55068,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 24),
+                day: new Date(2022, 3, 24),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -55131,7 +55133,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 30),
+                day: new Date(2022, 3, 30),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -55196,7 +55198,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 31),
+                day: new Date(2022, 3, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55211,7 +55213,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Jazz βραδια',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -55328,8 +55330,8 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },     
         info: {
-            about: ['Το Club with Plan υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Το Club with Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         participationPoints: true,
         reviewsDetail: [
@@ -55380,7 +55382,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 9),
+                day: new Date(2022, 3, 9),
                 isOpen: true,
                 hasEvent: false,
                 deals: [],
@@ -55428,7 +55430,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 10),
+                day: new Date(2022, 3, 10),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -55485,7 +55487,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 18),
+                day: new Date(2022, 3, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55508,7 +55510,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα Τσιφτετελια ειναι θρησκεια',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -55548,7 +55550,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 25),
+                day: new Date(2022, 3, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55571,7 +55573,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα Τσιφτετελια ειναι θρησκεια',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -55698,8 +55700,8 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: ['Ο Αλχημιστης υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         participationPoints: false,
         reviewsDetail: [
@@ -55750,7 +55752,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 23),
+                day: new Date(2022, 3, 23),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -55815,7 +55817,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 24),
+                day: new Date(2022, 3, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55830,7 +55832,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Jazz Βραδιά',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -55869,7 +55871,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 25),
+                day: new Date(2022, 3, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55884,7 +55886,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Jazz Βραδιά',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -56010,8 +56012,8 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: ['Ο Αλχημιστης υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         barSeats: {
             maxSeats: 4,
@@ -56187,7 +56189,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 24),
+                day: new Date(2022, 3, 24),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -56252,7 +56254,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 25),
+                day: new Date(2022, 3, 25),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -56317,7 +56319,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 26),
+                day: new Date(2022, 3, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56332,7 +56334,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Ξανά Jazz βραδιά',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -56458,8 +56460,8 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: ['Το Bolivar υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Το Bolivar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         participationPoints: false,
         reviewsDetail: [
@@ -56510,7 +56512,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 25),
+                day: new Date(2022, 3, 25),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -56575,7 +56577,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 27),
+                day: new Date(2022, 3, 27),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -56640,7 +56642,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 28),
+                day: new Date(2022, 3, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56655,7 +56657,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Blues - Jazz βραδιές',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -56713,8 +56715,8 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: ['Το Bolivar υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Το Bolivar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         participationPoints: false,
         reviewsDetail: [
@@ -56765,7 +56767,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 12),
+                day: new Date(2022, 3, 12),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -56830,7 +56832,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 13),
+                day: new Date(2022, 3, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56845,7 +56847,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Μεγαλή Jazz βραδιά',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -56884,7 +56886,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 25),
+                day: new Date(2022, 3, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56899,7 +56901,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Μεγαλή Jazz βραδιά',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -56957,8 +56959,8 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: ['Το Voodoo υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         participationPoints: false,
         reviewsDetail: [
@@ -57009,13 +57011,13 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 10),
+                day: new Date(2022, 3, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
                 event: {
                     eventName: 'Ο Κιάμος στο Live της ζωής του',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [] ,
@@ -57065,7 +57067,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 14),
+                day: new Date(2022, 3, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -57079,7 +57081,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Ο Κιάμος στο Live της ζωής του',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [] ,
@@ -57129,7 +57131,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 15),
+                day: new Date(2022, 3, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -57150,7 +57152,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τερζής και χαμός',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [] ,
@@ -57219,8 +57221,8 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: ['Ο μύλος υπάρχει εδω και 15 χρόνια', 'Ειναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα'],
-            terms: ['Το μαγαζί έχει ενδυματολογικούς περιορισμούς.' , 'Απαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία.', 'Το μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.'],  
+            about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
         },
         barSeats: {
             maxSeats: 2,
@@ -57336,7 +57338,7 @@ export let StorePageStoreMock: ListingStore[] = [
         ],
         weeklySchedule: [
             {
-                day: new Date(2022, 2, 24),
+                day: new Date(2022, 3, 24),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -57401,7 +57403,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 30),
+                day: new Date(2022, 3, 30),
                 isOpen: true,
                 hasEvent: false,
                 deals: [
@@ -57466,7 +57468,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 2, 31),
+                day: new Date(2022, 3, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -57481,7 +57483,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Jazz βραδια',
-                    eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
                     eventImg: 1
                 },
                 musics: [
@@ -57565,7 +57567,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Mylos-1',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 2, 18, 0, 30),
+        wishDate: new Date(2022, 3, 18, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -57599,7 +57601,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 2, 22, 1, 30),
+        wishDate: new Date(2022, 3, 22, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -57633,7 +57635,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: StoreTypeIdEnum.rakadika,
-        wishDate: new Date(2022, 2, 25, 21, 30),
+        wishDate: new Date(2022, 3, 25, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -57667,7 +57669,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.liveStages,
-        wishDate: new Date(2022, 2, 22, 1, 30),
+        wishDate: new Date(2022, 3, 22, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -57713,7 +57715,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Αλχημιστης',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 2, 24, 12, 30),
+        wishDate: new Date(2022, 3, 24, 12, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -57792,7 +57794,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Plan',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 2, 24, 22, 30),
+        wishDate: new Date(2022, 3, 24, 22, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -57839,7 +57841,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία 2 no deal',
         storeType: StoreTypeIdEnum.rakadika,
-        wishDate: new Date(2022, 2, 25, 21, 30),
+        wishDate: new Date(2022, 3, 25, 21, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -57907,7 +57909,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club with Plan',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 2, 25, 0, 30),
+        wishDate: new Date(2022, 3, 25, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -57953,7 +57955,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Bolivar with both as club -> plan',
         storeType: StoreTypeIdEnum.barClubs,
-        wishDate: new Date(2022, 2, 25, 0, 30),
+        wishDate: new Date(2022, 3, 25, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -57999,7 +58001,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bolivar that is only club',
         storeType: StoreTypeIdEnum.barClubs,
-        wishDate: new Date(2022, 2, 25, 0, 30),
+        wishDate: new Date(2022, 3, 25, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -58033,7 +58035,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Voodoo Live stage Regular as club',
         storeType: StoreTypeIdEnum.liveStages,
-        wishDate: new Date(2022, 2, 15, 0, 30),
+        wishDate: new Date(2022, 3, 15, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -58067,7 +58069,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 3,
         storeName: 'Bolivar with both as club -> club',
         storeType: StoreTypeIdEnum.barClubs,
-        wishDate: new Date(2022, 2, 25, 0, 30),
+        wishDate: new Date(2022, 3, 25, 0, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -58101,7 +58103,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Plan',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 2, 24, 22, 30),
+        wishDate: new Date(2022, 3, 24, 22, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -58148,7 +58150,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 2, 24, 22, 30),
+        wishDate: new Date(2022, 3, 24, 22, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -58227,7 +58229,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.liveStages,
-        wishDate: new Date(2022, 2, 22, 1, 30),
+        wishDate: new Date(2022, 3, 22, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -58261,7 +58263,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 2, 24, 22, 30),
+        wishDate: new Date(2022, 3, 24, 22, 30),
         companyAttachmentId: 9,
         companyBannerId: 10,
         pointswon: 250,
@@ -58312,7 +58314,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 5,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 2, 22, 1, 30),
+        wishDate: new Date(2022, 3, 22, 1, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -58346,7 +58348,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 2, 24, 12, 30),
+        wishDate: new Date(2022, 3, 24, 12, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -58411,7 +58413,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 2, 24, 12, 30),
+        wishDate: new Date(2022, 3, 24, 12, 30),
         companyAttachmentId: 1,
         companyBannerId: 1,
         pointswon: 250,
@@ -58615,177 +58617,173 @@ export let ExistingReview: ReviewResp[] = [
     }
 ]
 
-export let USER_REVIEWS: {data: ReviewResp[]} = {
-    data: [
-        {
-            header: {
-                companyid:  4,
-                reservationid: 4,
-                comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
-                createdate: new Date('2021-11-20') ,
-                averageStars: 4.5
-            },
-            detail: [
-                {
-                    stars: 4,
-                    type: DetailTypeEnum.entairainment
-                },
-                {
-                    stars: 5,
-                    type: DetailTypeEnum.place
-                },
-                {
-                    stars: 4,
-                    type: DetailTypeEnum.service
-                },
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.quality
-                }
-            ]
+export let USER_REVIEWS: ReviewResp[] = [
+    {
+        header: {
+            companyid:  4,
+            reservationid: 4,
+            comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 4.5
         },
-        {
-            header: {
-                companyid:  1,
-                reservationid: 2,
-                comment: 'Πολυ ωραιο μερος 2',
-                createdate: new Date('2021-11-20') ,
-                averageStars: 3.6
+        detail: [
+            {
+                stars: 4,
+                type: DetailTypeEnum.entairainment
             },
-            detail: [
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.entairainment
-                },
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.place
-                },
-                {
-                    stars: 4,
-                    type: DetailTypeEnum.service
-                },
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.quality
-                }
-            ]
-        },
-        {
-            header: {
-                companyid:  2,
-                reservationid: 2,
-                comment: 'Πολυ ωραιο μερος 3',
-                createdate: new Date('2021-11-20') ,
-                averageStars: 3.8
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
             },
-            detail: [
-                {
-                    stars: 2,
-                    type: DetailTypeEnum.entairainment
-                },
-                {
-                    stars: 5,
-                    type: DetailTypeEnum.place
-                },
-                {
-                    stars: 4,
-                    type: DetailTypeEnum.service
-                },
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.quality
-                }
-            ]
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            companyid:  1,
+            reservationid: 2,
+            comment: 'Πολυ ωραιο μερος 2',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.6
         },
-    ]
-}
+        detail: [
+            {
+                stars: 3,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            companyid:  2,
+            reservationid: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+];
 
-export let USER_REVIEWS_SPESIFIC_STORE: {data: ReviewResp[]} = {
-    data: [
-        {
-            header: {
-                companyid:  1,
-                reservationid: 4,
-                comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
-                createdate: new Date('2021-11-20') ,
-                averageStars: 4.5
-            },
-            detail: [
-                {
-                    stars: 4,
-                    type: DetailTypeEnum.entairainment
-                },
-                {
-                    stars: 5,
-                    type: DetailTypeEnum.place
-                },
-                {
-                    stars: 4,
-                    type: DetailTypeEnum.service
-                },
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.quality
-                }
-            ]
+export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
+    {
+        header: {
+            companyid:  1,
+            reservationid: 4,
+            comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 4.5
         },
-        {
-            header: {
-                companyid:  1,
-                reservationid: 2,
-                comment: 'Πολυ ωραιο μερος 2',
-                createdate: new Date('2021-11-20') ,
-                averageStars: 3.6
+        detail: [
+            {
+                stars: 4,
+                type: DetailTypeEnum.entairainment
             },
-            detail: [
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.entairainment
-                },
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.place
-                },
-                {
-                    stars: 4,
-                    type: DetailTypeEnum.service
-                },
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.quality
-                }
-            ]
-        },
-        {
-            header: {
-                companyid:  1,
-                reservationid: 2,
-                comment: 'Πολυ ωραιο μερος 3',
-                createdate: new Date('2021-11-20') ,
-                averageStars: 3.8
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
             },
-            detail: [
-                {
-                    stars: 2,
-                    type: DetailTypeEnum.entairainment
-                },
-                {
-                    stars: 5,
-                    type: DetailTypeEnum.place
-                },
-                {
-                    stars: 4,
-                    type: DetailTypeEnum.service
-                },
-                {
-                    stars: 3,
-                    type: DetailTypeEnum.quality
-                }
-            ]
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            companyid:  1,
+            reservationid: 2,
+            comment: 'Πολυ ωραιο μερος 2',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.6
         },
-    ]
-}
+        detail: [
+            {
+                stars: 3,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            companyid:  1,
+            reservationid: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+]
 
 export let UserReviewReservationArray: ReviewReservationResp[] = [
     {
@@ -59090,21 +59088,46 @@ export let SearchListingStores: ListingStores[] = [
     }
 ]
 
-export let POINTS_CONFIGURATION = [
+export let POINTS_CONFIGURATION: PointsConfiguration[] = [
     {
-        companytype: 0,
+        companyId: 0,
         text: 'Πρώτη κράτηση',
         value: 300
     },
+    // {
+    //     companytype: 0,
+    //     text: 'Επόμενες κρατήσεις',
+    //     value: 250
+    // },
     {
-        companytype: 0,
-        text: 'Επόμενες κρατήσεις',
+        companyId: 0,
+        text: 'Κριτική',
+        value: 20
+    },
+    {
+        companyId: 3,
+        text: 'Μπουζούκια',
         value: 250
     },
     {
-        companytype: 0,
-        text: 'Κριτική',
-        value: 20
+        companyId: 1,
+        text: 'Clubs',
+        value: 150
+    },
+    {
+        companyId: 5,
+        text: 'Beach Bars',
+        value: 150
+    },
+    {
+        companyId: 4,
+        text: 'Bars',
+        value: 100
+    },
+    {
+        companyId: 2,
+        text: 'Ρακάδικα',
+        value: 100
     },
     // {
     //     companytype: 1,
@@ -59347,12 +59370,6 @@ export let StepDealsAvailabilityRakadika: DealsAvailability = {
 }
 
 //prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp), 
-// tatugxrona an mpei auto eneropoioume kai tin leitourgia tou an perasei ton arithmo atomwn pou exoume orisei tha tou zitaei mia propliromi gia to magazi. 
-export let MaximumPeopleForApp = {
-    clubsNum: 20,
-    rakadikaNum: 20,
-    mpouzoukiaNum: 15
-}
 
 export let DETAILS: Details = {
     cancelationChangeReservation: "megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....megalo text...megalo text....",
@@ -59504,42 +59521,42 @@ export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
         id: 1,
         storeType: StoreTypeIdEnum.clubs,
         eventName: 'Τα σπαμε ολα την Κυριακη 1',
-        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
         eventImg: 1
     },
     {
         id: 2,
         storeType: StoreTypeIdEnum.clubs,
         eventName: 'Τα σπαμε ολα την Κυριακη 2',
-        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
         eventImg: 1
     },
     {
         id: 3,
         storeType: StoreTypeIdEnum.rakadika,
         eventName: 'Τα σπαμε ολα την Κυριακη 3',
-        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
         eventImg: 1
     },
     {
         id: 4,
         storeType: StoreTypeIdEnum.liveStages,
         eventName: 'Τα σπαμε ολα την Κυριακη 4',
-        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
         eventImg: 1
     },
     {
         id: 5,
         storeType: StoreTypeIdEnum.bars,
         eventName: 'Τα σπαμε ολα την Κυριακη 5',
-        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
         eventImg: 1
     },
     {
         id: 6,
         storeType: StoreTypeIdEnum.bars,
         eventName: 'Τα σπαμε ολα την Κυριακη 6',
-        eventTexts: ['Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event', 'Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event Περιγραφή event'],
+        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
         eventImg: 1
     },
 ]
@@ -59599,7 +59616,7 @@ export let MUSIC: Music[] = [
     },
     {
         id: 10,
-        name: 'Mainstream Ελληνικα'
+        name: 'Mainstream Ελληνικά'
     }
 ]
 
@@ -59664,3 +59681,42 @@ export let EN_LANG = {
         "title": "Change to Greek"
     }
 }
+
+export let FAQ: Faq[] = [
+    {
+        question: 'Πως κάνω κράτηση στο Reserve;',
+        answer: 'Μπορείς να κάνεις κράτηση με 2 τρόπους. \n Είτε με την κανονική κράτηση είτε με την κράτηση μέσω κάποιο Deal'
+    },
+    {
+        question: 'Τα λεφτά που προπληρώνω αφαιρούνται απο το λογαριασμό;',
+        answer: 'Σωστά, με την προκαταβολή που δίνεις τα λεφτά αυτά αφαιρούνται από τον τελικό λογαριασμό. \n Το μαγαζί νιώθει ασφάλεια ότι πραγματικά θα έρθει στην κράτηση και εσύ εξασφαλίζεις TOKENS για να κερδίσεις προσφορές στις επόμενες αγορές σου.'
+    },
+    {
+        question: 'Μπορώ να επεξεργαστώ την κράτηση μου όσες φορές θέλω;',
+        answer: 'Δεν υπάρχει κανένα όριο στο πόσρες φορές θα μπορείς να πεξεργαστείς μία κράτηση αρκεί να υπάρχει διαθέσιμος χώρος αν θα βάλεις παραπάνω άτομα'
+    },
+
+];
+
+export let RECENT_SEARCH: RecentSearch[] = [
+    {
+        id: 1,
+        searchtext: 'text1'
+    },
+    {
+        id: 2,
+        searchtext: 'text2'
+    },
+    {
+        id: 3,
+        searchtext: 'text3'
+    },
+    {
+        id: 4,
+        searchtext: 'text4'
+    },
+    {
+        id: 5,
+        searchtext: 'text5'
+    }
+]

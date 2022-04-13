@@ -4,8 +4,8 @@ import { ActivatedRoute } from '@angular/router';
 import { ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { IonIntlTelInputModel, IonIntlTelInputValidators } from 'ion-intl-tel-input';
+import { Subscription } from 'rxjs';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { ServerRespEnum } from 'src/app/shared/models/enums.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { LogariasmosService } from '../logariasmos.service';
 
@@ -20,6 +20,7 @@ export class ChangePhonePage implements OnInit {
   originalPhone: IonIntlTelInputModel;
   openSendSms: boolean;
   selectedSegment: string;
+  subs: Subscription[] = [];
 
   constructor(
     private modalController: ModalController,
@@ -31,55 +32,53 @@ export class ChangePhonePage implements OnInit {
     private storage: StorageService
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
 
     this.openSendSms = true;
     this.form = this.fb.group({ 
-      // phone:  [null, [Validators.required, Validators.pattern(/^69[0-9]{8}$/),  Validators.minLength(10),  Validators.maxLength(10)] ]
       phone:  [null, [Validators.required, IonIntlTelInputValidators.phone] ]
     });
 
-    this.logariasmosService.phone
+    this.subs.push(this.logariasmosService.phone
     .subscribe(phone => {
       this.originalPhone = phone;
       this.form.patchValue({phone: phone});
-    });
+    }));
 
-    this.form.valueChanges.subscribe(changes => {
-      if(this.phone.value?.nationalNumber !== this.originalPhone?.nationalNumber) {
-        this.openSendSms = false;
-      } else {
-        this.openSendSms = true;
+    this.subs.push(this.form.valueChanges.subscribe(changes => {
+      if(this.phone.value && this.originalPhone) {
+        let trimNationalNumber = this.phone.value?.nationalNumber.replace(/\s/g, '');
+        if(trimNationalNumber !== this.originalPhone?.nationalNumber) {
+          this.openSendSms = false;
+        } else {
+          this.openSendSms = true;
+        }
       }
-      
-    })
+    }));
   }
 
-  ionViewWillEnter() {
-    this.logariasmosService.fetchPhone().subscribe();
+  ionViewWillEnter(): void {
+    this.subs.push(this.logariasmosService.fetchPhone().subscribe());
   }
 
-  back() {
-
+  back(): void {
     let animations: NavigationOptions = {
       animation: leavingAnimation,
-
     }
     this.navCtrl.navigateBack('/home/tabs/profile-tab/logariasmos', animations);
-
   }
 
-  onSubmit() {
+  onSubmit(): void {
     
     if(!this.form.valid) {
       return;
     }
 
-    this.logariasmosService.changePhoneSendSms(this.phone.value).subscribe(resp => {
+    this.subs.push(this.logariasmosService.changePhoneSendSms(this.phone.value).subscribe(resp => {
 
-      if(resp === ServerRespEnum.SUCCESS) {
+      if(resp) {
         // this.modalCtrl.dismiss(this.phone.value);
-        const phone = this.phone.value;
+        const phone: IonIntlTelInputModel = this.phone.value;
         let animations: NavigationOptions = {
           animation: enter_leavingAnimation,
           queryParams: {
@@ -90,12 +89,15 @@ export class ChangePhonePage implements OnInit {
     
         this.navCtrl.navigateForward('/home/tabs/profile-tab/logariasmos/confirm-phone', animations);
       }
-    });
-
+    }));
   }
 
   get phone() {
     return this.form.get('phone');
+  }
+
+  ionViewWillLeave(): void {
+    this.subs.forEach(s => s.unsubscribe());
   }
 
 }

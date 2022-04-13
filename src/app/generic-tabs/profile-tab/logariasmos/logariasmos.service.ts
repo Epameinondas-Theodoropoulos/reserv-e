@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { ToastController } from "@ionic/angular";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
+import { upperFirst } from "lodash";
 import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
@@ -28,7 +29,13 @@ export class LogariasmosService {
         return this._userProperties$.asObservable();
     }
 
-    fetchUserProperties(): Observable<{ fullname: { firstname: string; lastname: string; }; email: string; phone: string; image: string }> {
+    private _phoneAccount$ = new Subject<IonIntlTelInputModel>();
+
+    get phoneAccount () {
+        return this._phoneAccount$.asObservable();
+    }
+
+    fetchUserProperties(): Observable<{ fullname: { firstname: string; lastname: string; }; email: string; phone: IonIntlTelInputModel; image: string }> {
 
         let fullname: Observable<{
             firstname: string;
@@ -36,7 +43,7 @@ export class LogariasmosService {
         }> = this.authService.fullname;
 
         let email: Observable<string> = this.authService.email;
-        let phone: Observable<string> = this.authService.phone;
+        let phone: Observable<IonIntlTelInputModel> = this.authService.phone;
         let image: Observable<string> = this.authService.image;
 
         return forkJoin({
@@ -61,13 +68,13 @@ export class LogariasmosService {
         .pipe(
             take(1),
             tap(phone => {
-                let phoneBackEnd: IonIntlTelInputModel = {
-                    dialCode: '+30',
-                    internationalNumber: '+30 697 066 5990',
-                    isoCode: 'gr',
-                    nationalNumber: '697 066 5991'
-                  }
-                this._phone$.next(phoneBackEnd);
+                // let phoneBackEnd: IonIntlTelInputModel = {
+                //     dialCode: '+30',
+                //     internationalNumber: '+306970564560',
+                //     isoCode: 'gr',
+                //     nationalNumber: '6970564560'
+                //   }
+                this._phone$.next(phone);
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του τηλεφώνου');
@@ -77,7 +84,7 @@ export class LogariasmosService {
         )
     }
 
-    changePhoneSendSms(phone: IonIntlTelInputModel): Observable<any> {
+    changePhoneSendSms(phone: IonIntlTelInputModel): Observable<boolean> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -92,7 +99,7 @@ export class LogariasmosService {
                 }
 
                 // return this.appHttpClient.post(environment.endpoints.store., request);
-                return of(ServerRespEnum.SUCCESS)
+                return of(true)
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην αλλαγή τηλεφώνου');
@@ -102,7 +109,7 @@ export class LogariasmosService {
         )
     }
 
-    confirmationUuidSms(smsCode: string) {
+    confirmationUuidSms(smsCode: string, phone: IonIntlTelInputModel) {
         return this.authService.userId
         .pipe(
             take(1),
@@ -113,11 +120,26 @@ export class LogariasmosService {
                 }   
 
                 const request = {
-                    smsCode
+                    smsCode: smsCode,
+                    phone: phone
+                }
+                // return this.appHttpClient.post(environment.endpoints.store., request);
+                return of(true)
+            }),
+            tap((resp) => {
+                if(resp) {
+                    const trimedPhone: IonIntlTelInputModel = {
+                        dialCode: phone.dialCode,
+                        isoCode: phone.isoCode,
+                        internationalNumber: phone.internationalNumber.replace(/\s/g, ''),
+                        nationalNumber: phone.nationalNumber.replace(/\s/g, '')
+                    }
+                    this._phoneAccount$.next(trimedPhone);
+                    this.authService.updatePhone(trimedPhone);
+                } else {
+                    throw new Error();
                 }
 
-                // return this.appHttpClient.post(environment.endpoints.store., request);
-                return of(ServerRespEnum.SUCCESS)
             }),
             catchError(error => {
                 this.errorService.generalFailedAlert('Οουπς', 'Βάλατε λάθος κωδικό');
@@ -150,10 +172,8 @@ export class LogariasmosService {
                 if(!resp) {
                     this.errorService.generalFailedAlert('Οουπς', 'Λαθος ισχύον κωδικός');
                 }
-                
             }),
             catchError(error => {
-                
                 this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με την αλλαγή κωδικού');
                 return of(false);
             })
@@ -165,20 +185,18 @@ export class LogariasmosService {
             email: logariasmosForm.value.email,
             firstname: logariasmosForm.value.firstname,
             lastname: logariasmosForm.value.lastname,
-            phone: logariasmosForm.value.phone,
+            // phone: logariasmosForm.value.phone,
             image: logariasmosForm.value.image
         }
+        console.log(request)
         return this.authService.userId
         .pipe(
             take(1),
             delay(1500),
             switchMap((userId: number) => {
-                
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
-
-
                 return of(true);
             }),
             tap(resp => {
@@ -188,7 +206,6 @@ export class LogariasmosService {
                 }
             }),
             catchError(error => {
-                
                 this.errorService.generalFailedAlert('Οουπς', 'Προβλημα με την αλλαγές σας');
                 return of(false);
             })

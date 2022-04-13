@@ -45,7 +45,7 @@ export class ConfirmPhonePage implements OnInit {
 
   sendAgain() {
     this.logariasmosService.changePhoneSendSms(this.phone).subscribe(resp => {
-      if(resp === ServerRespEnum.SUCCESS) {
+      if(resp) {
       }
     });
   }
@@ -57,13 +57,13 @@ export class ConfirmPhonePage implements OnInit {
       keyboardClose: true
     }).then((alertEl: HTMLIonAlertElement) => {
       alertEl.present();
-      this.logariasmosService.confirmationUuidSms(this.optInput).subscribe(resp => {
-        if(resp === ServerRespEnum.SUCCESS) {
+      this.logariasmosService.confirmationUuidSms(this.optInput, this.phone).subscribe(resp => {
+        if(resp) {
           this.alertController.dismiss();
           let animations: NavigationOptions = {
             animation: leavingAnimation
           }
-          this.navCtrl.navigateRoot('/home/tabs/profile-tab/logariasmos/', animations);
+          this.navCtrl.navigateBack('/home/tabs/profile-tab/logariasmos', animations);
         }
       });
     });

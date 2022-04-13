@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/auth/auth.service';
 import { leavingAnimation } from 'src/app/shared/animation';
 import { SideMenuService } from 'src/app/shared/services/side-menu.service';
@@ -14,7 +15,8 @@ import { DeleteModalComponent } from './delete-modal/delete-modal.component';
 })
 export class PrivacyPage implements OnInit {
 
-  newsletters: boolean;
+  newsLetters: boolean;
+  subs: Subscription[] = [];
 
   constructor(
     private sideMenuService: SideMenuService,
@@ -26,11 +28,17 @@ export class PrivacyPage implements OnInit {
     private authService: AuthService
   ) { }
 
-  ngOnInit() {
-    
+  ngOnInit(): void {
+    this.loadingCtrl.create({showBackdrop: true, backdropDismiss: true}).then(loadingEl => {
+      loadingEl.present();
+      this.sideMenuService.fetchNewsLetters().subscribe(newsLetters => {
+        this.newsLetters = newsLetters;
+        this.loadingCtrl.dismiss();
+      });
+    });
   }
 
-  deleteAccount() {
+  deleteAccount(): void {
     this.modalCtrl.create({
       component: DeleteModalComponent,
       showBackdrop: true,
@@ -39,12 +47,12 @@ export class PrivacyPage implements OnInit {
       modalEl.present();
       modalEl.onWillDismiss().then((isDeleted) => {
         if(isDeleted.data) {
-          this.loadingCtrl.create({showBackdrop: true}).then(loadingEl => {
+          this.loadingCtrl.create({showBackdrop: true, backdropDismiss: false}).then(loadingEl => {
             loadingEl.present();
             this.sideMenuService.deleteAccount().subscribe(resp => {
               this.loadingCtrl.dismiss();
             });
-          })
+          });
           
         }
       })
@@ -52,11 +60,11 @@ export class PrivacyPage implements OnInit {
     
   }
 
-  saveNewsLetter() {
-    this.sideMenuService.saveNewsLetters(this.newsletters).subscribe();
+  saveNewsLetter(): void {
+    this.sideMenuService.saveNewsLetters(this.newsLetters).subscribe();
   }
 
-  back() {
+  back(): void {
     let animations: NavigationOptions = {
       animation: leavingAnimation,
     }

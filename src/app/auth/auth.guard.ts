@@ -31,18 +31,9 @@ export class AuthGuard implements CanLoad {
     segments: UrlSegment[],
     ): Observable<boolean> | Promise<boolean> | boolean
   {
-    
     console.log('Auth Guard')
-    // if(!this.authService.userIsAuthneticated)
-    // {
-    //   this.router.navigateByUrl('/auth');
-    // }
-    // return this.authService.userIsAuthneticated;
-    // return this.authService.autoLogin('AuthGuard');
-
     return this.storage.get('auth-page').then(login => {
       let obs: Observable<boolean>;
-      // 
       //When you click 'Παραλειψη' and you want to go on without logged in. It always return true to let you go to the page
       if(login) {
         // εδω το εβαλα γιατι νομιζω γινεται πιο σωστα το autologin

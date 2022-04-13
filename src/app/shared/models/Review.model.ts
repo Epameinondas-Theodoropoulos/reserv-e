@@ -1,6 +1,5 @@
 import { Address } from "./address.model";
 import { DetailTypeEnum, StoreTypeIdEnum } from "./enums.model";
-import { Reservation } from "./Reservation.model";
 import { Reservations } from "./Reservations.model";
 
 export interface ReviewHeader {
@@ -9,7 +8,7 @@ export interface ReviewHeader {
     comment: string;
 }
 
-export interface ReviewHeaderResp {
+export interface ReviewGeneralInformation {
     companyid: number ;
     reservationid: number;
     comment: string;
@@ -28,7 +27,7 @@ export interface Review {
 }
 
 export interface ReviewResp {
-    header: ReviewHeaderResp;
+    header: ReviewGeneralInformation;
     detail: ReviewDetail[];
 }
 

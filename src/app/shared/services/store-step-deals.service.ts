@@ -150,7 +150,7 @@ export class StoreStepDealsService {
             map(storeSchedule => {
                 // let storeSchedule = storeSchedule
                 let mapStoreSchedule;
-                if(store.storeType === StoreTypeIdEnum.bars || store.storeType === StoreTypeIdEnum.clubsBars) {
+                if(store.storeType === StoreTypeIdEnum.bars || store.storeType === StoreTypeIdEnum.clubsBars || store.storeType === StoreTypeIdEnum.liveStagesBars) {
                     mapStoreSchedule = {
                         ...storeSchedule,
                         maxPeople: store.maxPeople,
@@ -167,6 +167,7 @@ export class StoreStepDealsService {
                 return mapStoreSchedule;
             }),
             tap((storeSchedule: DealStoreSchedule) => {
+                console.log(storeSchedule)
                 this._storeDealsSchedule.next(storeSchedule);
             }),
             catchError(err => {

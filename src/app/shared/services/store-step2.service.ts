@@ -10,7 +10,7 @@ import * as moment from 'moment';
 import { Availability } from "../models/Availability.model";
 import { ErrorService } from "./error.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, MaximumPeopleForApp, StorePageStoreMock, SVGTEST } from "./mock-data.service";
+import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, StorePageStoreMock, SVGTEST } from "./mock-data.service";
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model";
 import { BarReservedSeats } from "../models/BarSeatsInfo.model";
 import { MonthViewDay } from "calendar-utils";
@@ -394,10 +394,6 @@ export class StoreStep2Service {
 
     getUtcOffset(date: Date): Date {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
-    }
-
-    fetchMaximumPeopleForApp() {
-        return of(MaximumPeopleForApp).pipe(delay(500));
     }
 
     async availabilityToast(): Promise<void> {

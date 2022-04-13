@@ -1,9 +1,13 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController } from '@ionic/angular';
+import { FacebookLogin, FacebookLoginPlugin } from '@capacitor-community/facebook-login';
+import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
+import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, Platform } from '@ionic/angular';
+import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { Observable } from 'rxjs';
 import { ErrorCodesEnum } from 'src/app/shared/models/enums.model';
+import { ErrorService } from 'src/app/shared/services/error.service';
 import { LocationService } from 'src/app/shared/services/location.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { AuthResponseData, AuthService } from '../auth.service';
@@ -79,6 +83,7 @@ export class RegisterPage implements OnInit {
   contentimg = '../../assets/img/clubs/auth_club2.jpg';
   @ViewChild('content') content;
   isLoading: boolean = false;
+  private fbLogin: FacebookLoginPlugin;
 
   constructor(
     private authService: AuthService,
@@ -90,8 +95,12 @@ export class RegisterPage implements OnInit {
     private navCtrl: NavController,
     private renderer: Renderer2,
     private fb: FormBuilder,
-    private activatedRoute: ActivatedRoute
-  ) { }
+    private activatedRoute: ActivatedRoute,
+    private platform: Platform,
+    private errorService: ErrorService
+  ) {
+    this.setupFbLogin();
+   }
 
 
   ngOnInit() {
@@ -118,7 +127,10 @@ export class RegisterPage implements OnInit {
   }
 
   ionViewDidEnter() {
-    this.renderer.setAttribute(this.content.el, 'style', '--background: url(' + this.contentimg + ') 0 0/100% 100% no-repeat')
+    this.renderer.setAttribute(this.content.el, 'style', '--background: url(' + this.contentimg + ') 0 0/100% 100% no-repeat');
+    if (!this.platform.is('android') && !this.platform.is('ios')) {
+      GoogleAuth.init();
+    }
   }
 
   get email() {
@@ -137,7 +149,7 @@ export class RegisterPage implements OnInit {
     return this.credentials.get('lastname');
   }
 
-  onSubmit() {
+  onSubmit(): void {
 
     if (!this.credentials.valid) {
       return;
@@ -183,8 +195,67 @@ export class RegisterPage implements OnInit {
       });
   }
 
-  private showAlert(message: string)
-  {
+  async setupFbLogin() {
+    this.fbLogin = FacebookLogin;
+  }
+
+  // hash key error
+  async signUpFacebook() {
+    const FACEBOOK_PERMISSIONS = this.authService.FACEBOOK_PERMISSIONS;
+    const result = await this.fbLogin.login({ permissions: FACEBOOK_PERMISSIONS });
+    if (result.accessToken && result.accessToken.userId) {
+      const accessToken = result.accessToken;
+      this.loadUserData(accessToken);
+    } else if (result.accessToken && !result.accessToken.userId) {
+      // Web only gets the token but not the user ID
+      // Directly call get token to retrieve it now
+      this.getCurrentToken();
+    } else {
+      // Login failed
+    }
+  }
+
+  private async getCurrentToken() {
+    const result = await this.fbLogin.getCurrentAccessToken();
+    if (result.accessToken) {
+      const accessToken = result.accessToken;
+      this.loadUserData(accessToken);
+    } else {
+      // Not logged in.
+    }
+  }
+
+  private async loadUserData(accessToken) {
+    if (accessToken?.userId && accessToken?.token) {
+      this.authService.loginFacebook(accessToken.userId, accessToken.token).subscribe(user => {
+        const options: NavigationOptions = {
+          animated: true,
+          animationDirection: 'forward'
+        }
+        this.navCtrl.navigateRoot("/home", options);
+      });
+    } else {
+      this.errorService.generalFailedAlert('Ουπς', 'Υπάρχει πρόβλημα με την σύνδεση στον λογαριασμό σας στο Facebook');
+    }
+
+  }
+
+  async googleSignUp() {
+    const user = await GoogleAuth.signIn();
+    if (user?.id && user?.authentication?.idToken) {
+      this.authService.loginGoogle(user).subscribe(user => {
+        const options: NavigationOptions = {
+          animated: true,
+          animationDirection: 'forward'
+        }
+        this.navCtrl.navigateRoot("/home", options);
+      });
+    } else {
+      this.errorService.generalFailedAlert('Ουπς', 'Υπάρχει πρόβλημα με την σύνδεση στον λογαριασμό σας στην Google');
+    }
+  }
+
+  private showAlert(message: string): void {
     this.alertCtrl.create({
       header: 'Η εγγραφή απέτυχε, παρακαλούμε προσπαθήστε ξανά', 
       message: message,

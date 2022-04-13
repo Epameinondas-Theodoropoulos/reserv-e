@@ -57,11 +57,11 @@
     <ion-button type="submit" expand="block" [disabled]="!credentials.valid">Εγγραφή</ion-button>
     
 
-    <ion-button type="button" expand="block" color="tertiary">
+    <ion-button type="button" expand="block" color="tertiary" (click)="googleSignUp()">
       <ion-icon name="logo-google" slot="start"></ion-icon>
       Εγγραφή με Google
     </ion-button>
-    <ion-button type="button" expand="block" color="tertiary">
+    <ion-button type="button" expand="block" color="tertiary" (click)="signUpFacebook()">
       <ion-icon name="logo-facebook" slot="start"></ion-icon>
       Εγγραφή με Facebook
     </ion-button>

@@ -20,6 +20,7 @@ import { enter_leavingAnimation } from './shared/animation';
 import { AppRate, AppRatePreferences, AppRateReviewTypeAndroid, AppRateReviewTypeIos } from '@ionic-native/app-rate/ngx';
 import { Market } from '@ionic-native/market/ngx';
 import { TranslateConfigService } from './shared/services/translate-config.service';
+import { CITIES } from './shared/services/mock-data.service';
 
 
 @Component({
@@ -164,11 +165,10 @@ export class AppComponent implements OnInit, OnDestroy {
       } else {
         this.storage.set('map_current_city', {id: 1, name: 'Αθήνα'}); // prosorino
         this.locationService.updateCity({id: 1, name: 'Αθήνα'}); // prosorino
+        this.storage.set('perioxesList', CITIES.cities);  // prosorino
         this.locationService.getCurrentCoordinates();
       }
       this.sharedDataService.fetchSharedData();
-      // this.sharedDataService.getGeneralNotifications();
-      // this.sharedDataService.getUserNotifications();
       this.sharedDataService.getNotifications();
       this.selectedLanguage = this.translateConfigService.getDefaultLanguage();
     });

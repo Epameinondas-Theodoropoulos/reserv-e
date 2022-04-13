@@ -64,14 +64,14 @@ h3 {
      background:rgb(255, 255, 255); 
      padding:0 10px; 
      border-radius: 50%;
-
+    color: black;
  }
 
  ion-item-divider {
      min-height: 1px;
-     max-height: 1px;
+    //  max-height: 1px;
      margin-top: 10px;
      margin-bottom: 10px;
+     --color: rgb(255, 255, 255);
+     --background: rgb(255, 255, 255);
  }
-
-

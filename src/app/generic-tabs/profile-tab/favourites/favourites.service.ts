@@ -3,8 +3,9 @@ import { Observable, of, throwError } from "rxjs";
 import { catchError, map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
+import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { ErrorService } from "src/app/shared/services/error.service";
-import { StorePageStoreMock } from "src/app/shared/services/mock-data.service";
+import { SearchListingStores, StorePageStoreMock } from "src/app/shared/services/mock-data.service";
 
 @Injectable({ providedIn: "root" })
 export class FavouritesService {
@@ -13,7 +14,7 @@ export class FavouritesService {
         private errorService: ErrorService
     ){}
 
-    getFavouritesStores(): Observable<any> {
+    getFavouritesStores(): Observable<ListingStores[]> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -23,7 +24,7 @@ export class FavouritesService {
                 }   
 
                 // return this.appHttpClient.get(environment.endpoints.store.favourite); 
-                return of(StorePageStoreMock);
+                return of(SearchListingStores);
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Προβλημα με την εύρεση των Αγαπημέων σας μαγαζιών','profile-tab/favourites');

@@ -51,6 +51,34 @@
 
   </ion-item>
 
+  <ion-item-divider class="generic" *ngIf="from === 'points'">
+    <ion-label>Πόντοι από Μαγαζιά</ion-label>
+  </ion-item-divider>
+
+  <ion-item lines="none" class="points-explanation generic" *ngIf="from === 'points'">
+    <ion-item-group  class="points-flex">
+      <ion-item lines="none">
+        <ion-label>
+          Μαγαζί
+        </ion-label>
+
+        <ion-text slot="end">
+          Ποντοι
+        </ion-text>
+      </ion-item>
+
+      <ion-item class="points-info"  *ngFor="let point of pointsOffers.points">
+        <ion-label >
+          {{point.text}}
+        </ion-label>
+
+        <ion-text slot="end" >
+          {{point.value}}
+        </ion-text>
+      </ion-item>
+    </ion-item-group>
+  </ion-item>
+
   <!-- <ion-item-divider class="generic" *ngIf="from === 'points'">
     <ion-text>Clubs</ion-text>
   </ion-item-divider>

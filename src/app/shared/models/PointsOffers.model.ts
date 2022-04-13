@@ -1,5 +1,5 @@
 export interface PointsOffers {
-    // points: PointsConfiguration[];
+    points: PointsConfiguration[];
     pointsInfo: PointsConfiguration[];
 }
 
