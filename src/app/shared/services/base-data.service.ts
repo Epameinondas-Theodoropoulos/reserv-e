@@ -46,6 +46,10 @@ export class ApplicationHttpClient {
         return this.http.post<T>(this.api + endPoint, params, options);
     }
 
+    public post2<T>(endPoint: string, params: Object, options?: IRequestOptions): Observable<T> {
+        return this.http.post<T>(endPoint, params, options);
+    }
+
     /**
      * PUT request
      * @param {string} endPoint end point of the api

@@ -188,7 +188,7 @@ export class LogariasmosService {
             // phone: logariasmosForm.value.phone,
             image: logariasmosForm.value.image
         }
-        console.log(request)
+
         return this.authService.userId
         .pipe(
             take(1),

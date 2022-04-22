@@ -13,15 +13,12 @@ import {
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton, IonToggle, IonCard, AnimationController, Platform, MenuController } from "@ionic/angular";
 import { FormBuilder, FormGroup, NgForm, Validators } from "@angular/forms";
 import { Observable } from 'rxjs';
-import { ModalBaseComponent } from "../shared/components/modal-base/modal-base.component";
 import { StorageService } from "../shared/services/storage.service";
-import { LocationService } from "../shared/services/location.service";
 import { ErrorCodesEnum } from "../shared/models/enums.model";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { ErrorService } from "../shared/services/error.service";
 import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
-import { isPlatform } from '@ionic/angular';
 import { FacebookLogin, FacebookLoginResponse } from '@capacitor-community/facebook-login';
 import { HttpClient } from '@angular/common/http';
 import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';

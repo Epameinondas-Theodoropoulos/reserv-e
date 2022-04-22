@@ -4,7 +4,7 @@ export interface Availability {
     availability: boolean;
     date: Date;
     dayTimes: DayTimes[];
-    isOpen: boolean;
+    // isOpen: boolean;
 }
 
 export interface DealsAvailability {

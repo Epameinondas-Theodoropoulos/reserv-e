@@ -7,7 +7,6 @@ import { Reservations } from "src/app/shared/models/Reservations.model";
 import { ReviewResp } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
-import { environment } from "src/environments/environment";
 import * as moment from 'moment';
 import { LoadingController } from "@ionic/angular";
 import { ExistingReview, ReservationsCancelMock, ReservationsValidMock } from "src/app/shared/services/mock-data.service";
@@ -120,6 +119,7 @@ export class ReservationsService {
         )
     }
 
+    /*
     editReservation(reservationId: number) {
         return this.authService.userId
         .pipe(
@@ -142,9 +142,9 @@ export class ReservationsService {
             })
         )
     }
+    */
 
     checkForExistingReview(reservationId: number): Observable<ReviewResp> {
-
         return this.authService.userId
         .pipe(
             take(1),
@@ -205,8 +205,7 @@ export class ReservationsService {
         )
     }
 
-    fetchReservationById(reservationId: number) {
-        
+    fetchReservationById(reservationId: number): Observable<Reservations> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -251,7 +250,7 @@ export class ReservationsService {
                         pointswon: reservationInfo.pointswon,
                         reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
                         reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo,
-                        storeOpen: reservationInfo.storeOpen
+                        // storeOpen: reservationInfo.storeOpen
                     };
                 } else {
                     throw new Error(ErrorCodesEnum.NOT_FOUND);
@@ -267,6 +266,4 @@ export class ReservationsService {
             })
         )
     }
-
-    
 }

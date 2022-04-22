@@ -105,7 +105,7 @@ export class SideMenuService {
         )
     }
 
-    sendErrorReport() {
+    sendErrorReport(report: any) {
         return of(true).pipe(delay(2000));
     }
 

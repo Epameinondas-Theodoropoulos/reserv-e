@@ -111,13 +111,13 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     return this.presenter.comment;
   }
 
-  get selectedSegment() {
-    return this.presenter.selectedSegment;
-  }
+  // get selectedSegment() {
+  //   return this.presenter.selectedSegment;
+  // }
 
-  set selectedSegment(selectedSegment) {
-    this.presenter.selectedSegment = selectedSegment;
-  }
+  // set selectedSegment(selectedSegment) {
+  //   this.presenter.selectedSegment = selectedSegment;
+  // }
 
   get chargeEnum() {
     return this.presenter.chargeEnum;
@@ -175,9 +175,9 @@ export class StoreStep3Page implements OnInit, OnDestroy {
     this.presenter.countdownEvent(event);
   }
 
-  changeSegment(): void {
-    this.presenter.changeSegment(this.ionsegment.value);
-  }
+  // changeSegment(): void {
+  //   this.presenter.changeSegment(this.ionsegment.value);
+  // }
 
 }
 

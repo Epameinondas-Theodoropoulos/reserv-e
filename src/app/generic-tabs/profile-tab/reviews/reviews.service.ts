@@ -189,7 +189,7 @@ export class ReviewsService {
                         // return this.appHttpClient.get(environment.endpoints.store.Reservation + '/' + reservationId)
                         .pipe(
                             map((reservation: any) => {
-                                let reviewReservarion: ReviewReservationResp;
+                                let reviewReservarion: ReviewReservationDetailResp;
                                 let mappedReservation: Reservations;
 
                                 if(reservation) {
@@ -217,7 +217,7 @@ export class ReviewsService {
                                         pointswon: reservation.pointswon, 
                                         reservationSeatsInfo: reservation.reservationSeatsInfo,
                                         reservationBarSeatsInfo: reservation.reservationBarSeatsInfo,
-                                        storeOpen: reservation.storeOpen
+                                        // storeOpen: reservation.storeOpen
                                     };
                                 } else {
                                     throw new Error(ErrorCodesEnum.NOT_FOUND);

@@ -1,15 +1,12 @@
 import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
-import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
+import { EMPTY, forkJoin, Observable, of, Subject } from "rxjs";
 import { catchError, delay, map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { Details } from "src/app/shared/models/Details.model";
-import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
-import { Reservation } from "src/app/shared/models/Reservation.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
-import { environment } from "src/environments/environment";
-import { ReservationSeats } from "../models/ReservationsSeats.model";
+import { PointsConfiguration } from "../models/PointsOffers.model";
 import { TempSeats } from "../models/TempSeats.model";
 import { ErrorService } from "./error.service";
 import { DETAILS, POINTS_OFFERS } from "./mock-data.service";
@@ -21,7 +18,7 @@ export class StoreStep3Service {
 
     get tempSeats(): Observable<boolean> {
         return this._tempSeats.pipe(
-            switchMap(tempSeats => this.updateTempSeats(tempSeats)),
+            switchMap((tempSeats: TempSeats) => this.updateTempSeats(tempSeats)),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην κράτηση των θέσεων');
                 return EMPTY;
@@ -35,7 +32,7 @@ export class StoreStep3Service {
         private errorService: ErrorService
     ){}
 
-    getPointsOffers(companyId: number, participationPoints: boolean): Observable<any> {
+    getPointsOffers(companyId: number, participationPoints: boolean): Observable<PointsConfiguration[]> {
         const request = {
             participationPoints: participationPoints
         }
@@ -62,7 +59,7 @@ export class StoreStep3Service {
         return of(null);
     }
 
-    getUserPoints(): Observable<any> {
+    getUserPoints(): Observable<number> {
         return this.authService.points;
     }
 

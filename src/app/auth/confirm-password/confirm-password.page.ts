@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ModalController, NavController } from '@ionic/angular';
+import { Subscription } from 'rxjs';
 import { ForgetPasswordService } from '../forget-password/forget-password.service';
 
 @Component({
@@ -8,9 +9,10 @@ import { ForgetPasswordService } from '../forget-password/forget-password.servic
   templateUrl: './confirm-password.page.html',
   styleUrls: ['./confirm-password.page.scss'],
 })
-export class ConfirmPasswordPage implements OnInit {
+export class ConfirmPasswordPage implements OnInit, OnDestroy {
 
   passwordsForm: FormGroup;
+  subs: Subscription[] = [];
 
   get newPassword() {
     return this.passwordsForm.get('newPassword');
@@ -27,7 +29,7 @@ export class ConfirmPasswordPage implements OnInit {
     private navCtrl: NavController,
     ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.passwordsForm = this.fb.group({
       newPassword: ['aaaaaaaaaaa', [Validators.required, Validators.minLength(8)]],
       confirmNewPassword: ['Aa1!45Fda', [Validators.required, Validators.minLength(8)]]
@@ -71,23 +73,25 @@ export class ConfirmPasswordPage implements OnInit {
     return digits && lower && upper && special;
   }
 
-  onSubmit() {
+  onSubmit(): void {
     if(!this.passwordsForm.valid) {
       return;
     }
 
-    this.forgetPasswordService.confirmPassword(this.confirmNewPassword.value).subscribe(resp => {
-      
+    this.subs.push(this.forgetPasswordService.confirmPassword(this.confirmNewPassword.value).subscribe(resp => {
       if(resp) {
         this.forgetPasswordService.passwordChangeToast(!!resp);
         this.navCtrl.navigateBack('/auth');
       }
-    })
+    }));
   }
 
-  back() {
-
+  ngOnDestroy(): void {
+      this.subs.forEach(s => s.unsubscribe());
   }
-  
+
+  ionViewWillLeave(): void {
+    this.subs.forEach(s => s.unsubscribe());
+  }
 
 }

@@ -30,7 +30,6 @@ export class ForgetPasswordPage implements OnInit {
 
   
   continue(): void {
-
     this.subs.push(this.forgetPasswordService.forgetPasswordSendUuidToEmail(this.email.value).subscribe(resp => {
       if(resp) {
         let animations: NavigationOptions = {

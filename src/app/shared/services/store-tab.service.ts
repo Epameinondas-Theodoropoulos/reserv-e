@@ -43,15 +43,21 @@ export class StoreTabService {
     fetchListingStores(currentDate: string, currentDay: number, type: StoreTypeIdEnum, cityId: number): Observable<ListingStores[]> {
         const request: ListingReq = {
             currentDate: currentDate,
-            // daysOfWeek: currentDay,
             storeType: type,
             cityId: cityId
         }
 
+        const requestTest: ListingReq = {
+            currentDate: "2022-04-18",
+            storeType: 1,
+            sortBy: 2
+        }
+
         return of(storesTabStores)
         // return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
+        // return this.appHttpClient.post2('https://reserve-backend-app.herokuapp.com/api/listing/storeListing', requestTest)
         .pipe (
-            delay(500),
+            // delay(500),
             tap((stores: ListingStores[]) =>{
                 if(type === StoreTypeIdEnum.clubs || type === StoreTypeIdEnum.clubsBars) {
                     let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs || s.storeType === StoreTypeIdEnum.clubsBars);
@@ -75,10 +81,10 @@ export class StoreTabService {
         );
     }
 
-    getFilteredListing(currentDate: string, daysOfWeek: number, type: number, hasDeals: boolean, hasParties: boolean, musicIds: number[], sortBy: number): Observable<ListingStores[]> {
+    getFilteredListing(currentDate: string, daysOfWeek: number, type: number, hasDeals: boolean, hasParties: boolean, musicIds: number[], sortBy: number, cityId: number): Observable<ListingStores[]> {
         const request: ListingReq = {
             currentDate: currentDate,
-            // daysOfWeek: daysOfWeek,
+            cityId: cityId,
             storeType: type,
             hasDeals: hasDeals,
             hasParties: hasParties,

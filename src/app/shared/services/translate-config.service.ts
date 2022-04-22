@@ -18,13 +18,13 @@ export class TranslateConfigService {
 
    }
 
-  getDefaultLanguage(){
+  getDefaultLanguage(): string {
     let language = this.translate.getDefaultLang()//this.translate.getBrowserLang();
     this.translate.setDefaultLang(language);
     return language;
   }
 
-  setLanguage(setLang) {
+  setLanguage(setLang): void {
     this.translate.use(setLang);
   }
 

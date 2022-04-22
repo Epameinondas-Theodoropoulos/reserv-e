@@ -1170,10 +1170,7 @@ export class StoreStep2Presenter {
                 this.isRakadikaTimeReservationNumber--;
               }
             }
-
-
           }
-
           this.refreshSelectedDayInCalendar();
         }
 
@@ -1651,7 +1648,7 @@ export class StoreStep2Presenter {
           peopleEnabled: this.store.peopleEnabled,
           liveStagesInfo: {
             segment: this.selectedSegment,
-            studentPass: null,
+            studentPass: false,
             selectedSeats: this.selectedSeats
           },
           participationPoints: this.store.participationPoints,

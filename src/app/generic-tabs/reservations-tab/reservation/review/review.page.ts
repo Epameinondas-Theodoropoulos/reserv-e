@@ -68,7 +68,7 @@ export class ReviewPage implements OnInit {
         this.navCtrl.navigateBack("/home/tabs/reservations-tab/reservation/" + this.reservationId );
       }
     })
-    this.reviewService.fetchReviewDetailTypes().subscribe((detailsType: any) => {
+    this.reviewService.fetchReviewDetailTypes().subscribe((detailsType: DetailsType[]) => {
       if(detailsType) {
         this.detailsType = detailsType;
         this.detailsType.forEach(type => this.reviewDetail.push({stars: 0, type: type.code}))

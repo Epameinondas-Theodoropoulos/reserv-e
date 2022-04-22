@@ -23,6 +23,7 @@ import { ReservationBarSeats, ReservationSeats } from '../../models/Reservations
 import { CountdownComponent, CountdownConfig, CountdownEvent, CountdownStatus } from 'ngx-countdown';
 import { Subscription } from 'rxjs';
 import { TempSeats } from '../../models/TempSeats.model';
+import { PointsConfiguration } from '../../models/PointsOffers.model';
 
 @Injectable()
 export class StoreStep3PagePresenter {
@@ -33,7 +34,7 @@ export class StoreStep3PagePresenter {
   preReservationDetails: ReservationDetails;
   openDetails: boolean;
   userPoints: number;
-  points: any;
+  points: PointsConfiguration[];
   details: Details;
   fromPage: string;
   storeTypeIdEnum = StoreTypeIdEnum;
@@ -97,7 +98,6 @@ export class StoreStep3PagePresenter {
       this.openDetails= true;
       this.details = null;
       this.userPoints = 0;
-      this.points = 0;
       this.userProfilePhone = null;
       this.menuCtrl.enable(false, 'm1'); 
       this.enableCountdown = true;
@@ -199,7 +199,7 @@ export class StoreStep3PagePresenter {
         dealInfo: [null],
         liveStagesInfo: [null],
         barSelectedSeats: [null],
-        selectedSegment: [ChargeEnum.PRENIUM, Validators.required]
+        // selectedSegment: [ChargeEnum.PRENIUM, Validators.required]
     });
 
     // console.log(ionsegment)
@@ -249,9 +249,9 @@ export class StoreStep3PagePresenter {
               const fullName = userProperties.fullname.firstname + ' ' + userProperties.fullname.lastname;
               this.reservationForm.patchValue({fullname: fullName});
               this.userProfilePhone = userProperties.phone?.internationalNumber.length === 0 ? null : userProperties.phone?.internationalNumber;
-    
+
               if(userProperties.phone?.internationalNumber.length > 0) {
-                this.reservationForm.patchValue({phone: userProperties.phone.internationalNumber});
+                this.reservationForm.patchValue({phone: userProperties.phone});
                 this.phoneValidation = true;
               }
               
@@ -320,7 +320,7 @@ export class StoreStep3PagePresenter {
             }
             this.reservationForm.patchValue({liveStagesInfo: livestages});
             this.reservationForm.patchValue({bottles: 0}); 
-            this.reservationForm.patchValue({price:0});
+            this.reservationForm.patchValue({price: 0});
             this.initCountDown();
           } else if(this.preReservationDetails.barSelectedSeats?.length > 0 &&
             (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)
@@ -351,6 +351,8 @@ export class StoreStep3PagePresenter {
             const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
             this.reservationForm.patchValue({price: totalPrice.toString()});
           }
+
+          console.log(this.reservationForm)
       });
     });
   }
@@ -457,10 +459,10 @@ export class StoreStep3PagePresenter {
     this.navCtrl.navigateBack(url, animations);
   }
 
-  changeSegment(value): void {
-    this.reservationForm.get('selectedSegment').patchValue(value);
-    this.selectedSegment = value;
-  }
+  // changeSegment(value): void {
+  //   this.reservationForm.get('selectedSegment').patchValue(value);
+  //   this.selectedSegment = value;
+  // }
 
   completeReservation(from: string, reservationId: number, route: ActivatedRoute): void {
 

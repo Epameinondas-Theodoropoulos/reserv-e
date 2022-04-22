@@ -43,7 +43,7 @@ export class StoreStep2Service {
         return this.authService.userId;
     }
 
-    fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, persons: number, reservationDay: MonthViewDay<any>, storeType?: number, reservationId?: number, fromPage?: string): Observable<Availability[]> {
+    fetchPeopleAvailability(storeId: number, dateFrom: Date, dateTo: Date, people: number, reservationDay: MonthViewDay<any>, storeType?: number, reservationId?: number, fromPage?: string): Observable<Availability[]> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -62,8 +62,8 @@ export class StoreStep2Service {
                     storeId,
                     dateFrom,
                     dateTo,
-                    persons,
-                    storeType
+                    people,
+                    storeType,
                 };
                 // otan einai apo reservation ara sto edit, tha prepei i imera pou exei kanei tin kratisi na epistrefei diathesimo sthn arxi sigoura mias kai tha kanei 
                 // epexergasia thn kratisi pou exei idi kanei
@@ -180,7 +180,7 @@ export class StoreStep2Service {
                                 availability: false,
                                 date: new Date(),
                                 dayTimes: [],
-                                isOpen: true
+                                // isOpen: true
                             };
     
                             // const dayAvailability = this.getUtcOffset(new Date('2022-2-'+i));
@@ -420,7 +420,7 @@ export class StoreStep2Service {
             console.log('### Fetched Floor Plan 2 for: ', date.toString(), ' ###');
         }
         let plan = n < 5 ? FLOOR_PLAN_INFO_1 : FLOOR_PLAN_INFO_2;
-        return of(plan).pipe(
+        return of(FLOOR_PLAN_INFO_1).pipe(
             delay(1000)
         );
     }

@@ -5,7 +5,7 @@ import { FloorPlanChoicesEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/
 import { SeatInfoDetails, SeatsInfo, SelectedSeatsInfo } from 'src/app/shared/models/SeatsInfo.model';
 import { MonthViewDay } from "calendar-utils";
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
-import { LOGO_IMAGE } from 'src/app/shared/services/mock-data.service';
+import { LOGO_ANAVAILABLE, LOGO_IMAGE } from 'src/app/shared/services/mock-data.service';
 import { FloorPlanInfo, ReservedSeatsInfo } from 'src/app/shared/models/FloorPlanInfo.model';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 
@@ -91,8 +91,14 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
       // Fill the seats in svg with the reserved seats
       this.reservedSeatsInfo.forEach(rs => {
         if(!rs.isAvailable) {
-          if(document.querySelector('#'+rs.id+' image')) {
-            this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', rs.image);
+          if(rs.image === null) {
+            if(document.querySelector('#'+rs.id+' image')) {
+              this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', LOGO_ANAVAILABLE);
+            }
+          } else if(rs.image){
+            if(document.querySelector('#'+rs.id+' image')) {
+              this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', rs.image);
+            }
           }
         } else {
           // keep the selected seat with the current user image
@@ -141,13 +147,19 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
         // Fill the seats in svg with the reserved seats
         this.reservedSeatsInfo.forEach(rs => {
           if(!rs.isAvailable) {
-            if(document.querySelector('#'+rs.id+' image')) {
-              this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', rs.image);
-              const haveAlreadyPickedSeatButNowIsAnvailiable: SelectedSeatsInfo = this.selectedSeats.find(se => se.id === rs.id);
-              if(haveAlreadyPickedSeatButNowIsAnvailiable) {
-                this.removeSeatDetail(haveAlreadyPickedSeatButNowIsAnvailiable, true);
+            if(rs.image === null) {
+              if(document.querySelector('#'+rs.id+' image')) {
+                this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', LOGO_ANAVAILABLE);
               }
-            }
+            } else if(rs.image) {
+              if(document.querySelector('#'+rs.id+' image')) {
+                this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', rs.image);
+                const haveAlreadyPickedSeatButNowIsAnvailiable: SelectedSeatsInfo = this.selectedSeats.find(se => se.id === rs.id);
+                if(haveAlreadyPickedSeatButNowIsAnvailiable) {
+                  this.removeSeatDetail(haveAlreadyPickedSeatButNowIsAnvailiable, true);
+                }
+              }
+            } 
           } else {
             // keep the selected seat with the current user image
             if(document.querySelector('#'+rs.id+' image')) {

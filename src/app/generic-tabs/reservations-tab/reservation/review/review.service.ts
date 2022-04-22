@@ -10,8 +10,6 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { DetailTypes } from "src/app/shared/services/mock-data.service";
 import { environment } from "src/environments/environment";
 
-
-
 @Injectable()
 export class ReviewService {
 
@@ -21,7 +19,8 @@ export class ReviewService {
         private errorService: ErrorService
     ){}
 
-    sendUserReview(review: Review) {
+    sendUserReview(review: Review): Observable<boolean> {
+        console.table(review);
         return this.authService.userId
         .pipe(
             take(1),
@@ -31,8 +30,8 @@ export class ReviewService {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                return this.appHttpClient.post(environment.endpoints.store.userreview, review);
-                // return of(true);
+                // return this.appHttpClient.post(environment.endpoints.store.userreview, review);
+                return of(true);
             }),
             catchError(err => {
                 this.errorService.presentFailedAlert('Πρόβλημα με την αξιολόγηση', err);
@@ -41,7 +40,7 @@ export class ReviewService {
         )
     }
 
-    fetchReviewDetailTypes(): Observable<any> {
+    fetchReviewDetailTypes(): Observable<DetailsType[]> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -58,6 +57,6 @@ export class ReviewService {
                 this.errorService.presentFailedAlert('Πρόβλημα με την αξιολόγηση',err);
                 return EMPTY;
             })
-        )
+        );
     }
 }

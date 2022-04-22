@@ -6,10 +6,9 @@ import RRule, { Weekday } from 'rrule';
 import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
 import { ListingStore } from "../models/ListingStore.model";
-import { FAVOURITE_ALREADY_RESERVATION, StorePageStoreMock } from "./mock-data.service";
+import { ALREADY_RESERVATION, StorePageStoreMock, USER_FAVOURITE_ALREADY } from "./mock-data.service";
 import { ErrorService } from "./error.service";
 import { Days } from "../models/Days.model";
-import { FavouriteAlreadyReservation } from "../models/FavouriteAlreadyReservation.model";
 import { NumberSymbol } from "@angular/common";
 
 @Injectable({ providedIn: "root" })
@@ -93,8 +92,8 @@ export class StoresService {
         )
     }
 
-    fetchFavouriteAlreadyReservation(storeId: number): Observable<FavouriteAlreadyReservation> {
-        return of(FAVOURITE_ALREADY_RESERVATION)
+    fetchAlreadyReservation(storeId: number): Observable<any> {
+        return of(ALREADY_RESERVATION)
         .pipe(
             delay(500),
             catchError(error => {
@@ -104,7 +103,18 @@ export class StoresService {
         )
     }
 
-    fetchMenuTourImages(storeId: number, from: string) {
+    fetchUserFavourite(storeId: number): Observable<any> {
+        return of(USER_FAVOURITE_ALREADY)
+        .pipe(
+            delay(500),
+            catchError(error => {
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των πληροφοριών');
+                return of(null);
+            })
+        )
+    }
+
+    fetchMenuTourImages(storeId: number, show: string) {
         return of([
             'https://swiperjs.com/demos/images/nature-1.jpg',
             'https://swiperjs.com/demos/images/nature-2.jpg',

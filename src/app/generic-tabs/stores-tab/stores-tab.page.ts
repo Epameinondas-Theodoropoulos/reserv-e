@@ -360,7 +360,7 @@ export class StoresTabPage implements OnInit {
     const sortBy = data.classification.value;
     this.currentDay = day !== null ? day : this.currentDay;
     
-    return this.storeTabService.getFilteredListing(this.currentDate, this.currentDay, this.storeType, hasDeals, hasParties, musicIds, sortBy).toPromise();
+    return this.storeTabService.getFilteredListing(this.currentDate, this.currentDay, this.storeType, hasDeals, hasParties, musicIds, sortBy, this.perioxi.id).toPromise();
       
       // if( data.musicFilters.length > 0) {
       //   // this.filterStoresScheduling = [];

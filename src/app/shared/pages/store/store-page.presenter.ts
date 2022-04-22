@@ -97,10 +97,14 @@ export class StorePagePresenter {
             console.log(error)
         });
 
-        this.storesService.fetchFavouriteAlreadyReservation(Number(this.storeId))
+        this.storesService.fetchAlreadyReservation(Number(this.storeId))
+        .subscribe(favouriteAlreadyReservation => {
+          this.alreadyReservation = favouriteAlreadyReservation.alreadyReservation;
+        });
+
+        this.storesService.fetchUserFavourite(Number(this.storeId))
         .subscribe(favouriteAlreadyReservation => {
           this.favouriteflag = favouriteAlreadyReservation.isFavourite;
-          this.alreadyReservation = favouriteAlreadyReservation.alreadyReservation;
         });
     
     }

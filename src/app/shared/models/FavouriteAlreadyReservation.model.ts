@@ -1,4 +1,4 @@
-export interface FavouriteAlreadyReservation {
-    isFavourite: boolean;
-    alreadyReservation: boolean;
-}
+// export interface FavouriteAlreadyReservation {
+//     isFavourite: boolean;
+//     alreadyReservation: boolean;
+// }

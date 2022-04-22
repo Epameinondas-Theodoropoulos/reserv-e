@@ -7,6 +7,7 @@ import { ForgetPasswordService } from '../forget-password/forget-password.servic
 import { ModalController, NavController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
 import { ServerRespEnum } from 'src/app/shared/models/enums.model';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-confirm-password-uuid',
@@ -19,6 +20,7 @@ export class ConfirmPasswordUuidPage implements OnInit {
   optInput: string;
   isFiveDigits: boolean = false;
   email: string;
+  subs: Subscription[] = [];
 
   constructor(
     private forgetPasswordService: ForgetPasswordService,
@@ -27,43 +29,45 @@ export class ConfirmPasswordUuidPage implements OnInit {
     private route: ActivatedRoute
   ) { }
 
-  ngOnInit() {
-    this.route.queryParams.subscribe(queryParamsEmail => {
+  ngOnInit(): void {
+    this.subs.push(this.route.queryParams.subscribe(queryParamsEmail => {
       this.email = queryParamsEmail.email as string;
-    });
+    }));
   }
 
-  onOtpChange(event) {
+  onOtpChange(event): void {
     this.optInput = event;
     this.isFiveDigits = this.optInput.length === 5;
   }
 
-  sendAgain() {
-    this.forgetPasswordService.forgetPasswordSendUuidToEmail(this.email).subscribe(resp => {
+  sendAgain(): void {
+    this.subs.push(this.forgetPasswordService.forgetPasswordSendUuidToEmail(this.email).subscribe(resp => {
       if(resp) {
       }
-    });
+    }));
   }
 
-  continue() {
-
-    this.forgetPasswordService.confirmationSendUuidFromEmail(this.optInput).subscribe(resp => {
+  continue(): void {
+    this.subs.push(this.forgetPasswordService.confirmationSendUuidFromEmail(this.optInput).subscribe(resp => {
       if(resp === ServerRespEnum.SUCCESS) {
         let animations: NavigationOptions = {
           animation: enter_leavingAnimation
         }
         this.navCtrl.navigateForward('/auth/confirm-password');
       }
-    })
-
+    }));
   }
 
-  back() {
+  back(): void {
     let animations: NavigationOptions = {
       animation: leavingAnimation
     }
 
     this.navCtrl.navigateBack('/auth/forget-password', animations);
+  }
+
+  ionViewWillLeave(): void {
+    this.subs.forEach(s => s.unsubscribe());
   }
 
 }

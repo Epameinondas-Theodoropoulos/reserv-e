@@ -17,7 +17,7 @@ export interface Reservations {
     pointsburned: number;
     discount: string;
     wishDate: Date;
-    bottles: number; //prepei na allaxei kai ssto backend
+    bottles: number;
     price: number;
     people: number;
     comment: string;
@@ -27,5 +27,5 @@ export interface Reservations {
     pointswon: number;
     reservationSeatsInfo: ReservationSeatsInfo;
     reservationBarSeatsInfo: ReservationBarSeatsInfo;
-    storeOpen: boolean;
+    // storeOpen: boolean;
 }
