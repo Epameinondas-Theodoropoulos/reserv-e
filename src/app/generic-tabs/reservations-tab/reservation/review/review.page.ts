@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { leavingAnimation } from 'src/app/shared/animation';
@@ -19,7 +19,7 @@ export class ReviewPage implements OnInit {
 
   storeName: string;
   loading: boolean;
-  companyId: number;
+  storeId: number;
   reservationId: number;
   reviewDetail: ReviewDetail[]
   detailsType: DetailsType[];
@@ -62,9 +62,9 @@ export class ReviewPage implements OnInit {
 
     this.storage.get('reviewed-store-details').then(reviewedSstoreDetails => {
       this.storeName = reviewedSstoreDetails?.storeName;
-      this.companyId = reviewedSstoreDetails?.companyId;
+      this.storeId = reviewedSstoreDetails?.storeId;
       // this.reservationId = reviewedSstoreDetails.reservationId;
-      if(!this.companyId || !this.storeName) {
+      if(!this.storeId || !this.storeName) {
         this.navCtrl.navigateBack("/home/tabs/reservations-tab/reservation/" + this.reservationId );
       }
     })
@@ -109,8 +109,8 @@ export class ReviewPage implements OnInit {
     
     const review: Review = {
       header: {
-        companyid: this.companyId,
-        reservationid: this.reservationId,
+        storeId: this.storeId,
+        reservationId: this.reservationId,
         comment: this.form.get('comment').value
       },
       detail: this.form.get('detail').value

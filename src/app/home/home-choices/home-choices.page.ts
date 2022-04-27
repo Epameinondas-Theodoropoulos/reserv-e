@@ -77,7 +77,7 @@ export class HomeChoicesPage implements OnInit {
     this.presenter.navigateHome(storeType);
   }
 
-  goToStore(company: ListingStores): void {
-    this.presenter.goToStore(company);
+  goToStore(store: ListingStores): void {
+    this.presenter.goToStore(store);
   }
 }

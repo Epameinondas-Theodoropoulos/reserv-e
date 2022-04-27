@@ -63,9 +63,9 @@ export class ReviewsService {
                             let mappedReview: ReviewResp = {
                                 header: {
                                     comment: review.header.comment,
-                                    companyid: review.header.companyid,
+                                    storeId: review.header.storeId,
                                     createdate: this.getUtcOffset(new Date(review.header.createdate)),
-                                    reservationid: review.header.reservationid,
+                                    reservationId: review.header.reservationId,
                                     averageStars: review.header.averageStars
                                 },
                                 detail: review.detail
@@ -88,9 +88,9 @@ export class ReviewsService {
                         //                     mappedReservation = {
                         //                         address: reservation.address,
                         //                         comment: reservation.comment,
-                        //                         companyAttachmentId: reservation.companyAttachmentId,
-                        //                         companyBannerId: reservation.companyBannerId,
-                        //                         companyId: reservation.companyId,
+                        //                         storeAttachmentId: reservation.storeAttachmentId,
+                        //                         storeBannerId: reservation.storeBannerId,
+                        //                         storeId: reservation.storeId,
                         //                         couponcode: reservation.couponcode, 
                         //                         discount: reservation.discount,
                         //                         fullname: reservation.fullname,
@@ -161,7 +161,7 @@ export class ReviewsService {
                     ]
                 }
 
-                return of({data: [USER_REVIEWS.find(u => u.header.reservationid === reservationId)]})
+                return of({data: [USER_REVIEWS.find(u => u.header.reservationId === reservationId)]})
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
                     map((review: any) => {
@@ -170,9 +170,9 @@ export class ReviewsService {
                             mappedReview = {
                                 header: {
                                     comment: review.data[0].header.comment,
-                                    companyid: review.data[0].header.companyId,
+                                    storeId: review.data[0].header.storeId,
                                     createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
-                                    reservationid: review.data[0].header.reservationid,
+                                    reservationId: review.data[0].header.reservationId,
                                     averageStars: review.data[0].header.averageStars
                                 },
                                 detail: review.data[0].detail
@@ -196,9 +196,9 @@ export class ReviewsService {
                                     mappedReservation = {
                                         address: reservation.address,
                                         comment: reservation.comment,
-                                        companyAttachmentId: reservation.companyAttachmentId,
-                                        companyBannerId: reservation.companyBannerId,
-                                        companyId: reservation.companyId,
+                                        storeAttachmentId: reservation.storeAttachmentId,
+                                        storeBannerId: reservation.storeBannerId,
+                                        storeId: reservation.storeId,
                                         couponcode: reservation.couponcode, 
                                         discount: reservation.discount,
                                         fullname: reservation.fullname,
@@ -256,9 +256,9 @@ export class ReviewsService {
     //             let reservation: Reservations = {
     //                 address: reservationInfo.address,
     //                 comment: reservationInfo.comment,
-    //                 companyAttachmentId: reservationInfo.companyAttachmentId,
-    //                 companyBannerId: reservationInfo.companyBannerId,
-    //                 companyId: reservationInfo.companyId,
+    //                 storeAttachmentId: reservationInfo.storeAttachmentId,
+    //                 storeBannerId: reservationInfo.storeBannerId,
+    //                 storeId: reservationInfo.storeId,
     //                 couponcode: reservationInfo.couponcode,
     //                 discount: reservationInfo.discount,
     //                 fullname: reservationInfo.fullname,

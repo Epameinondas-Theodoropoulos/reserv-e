@@ -92,8 +92,8 @@ export class PointsService {
                 if( !allPointsArr || allPointsArr.length < 1) {
                     throw new Error(ErrorCodesEnum.NOT_FOUND);
                 }
-                const pointsInfo = allPointsArr.filter(points => points.companyId === 0)
-                const allPoints = allPointsArr.filter(points => points.companyId !== 0);
+                const pointsInfo = allPointsArr.filter(points => points.storeId === 0)
+                const allPoints = allPointsArr.filter(points => points.storeId !== 0);
                 const pointsOffers: PointsOffers = {
                     points: allPoints,
                     pointsInfo: pointsInfo

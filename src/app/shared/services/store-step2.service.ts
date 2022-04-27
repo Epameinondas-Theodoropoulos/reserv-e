@@ -67,6 +67,7 @@ export class StoreStep2Service {
                 };
                 // otan einai apo reservation ara sto edit, tha prepei i imera pou exei kanei tin kratisi na epistrefei diathesimo sthn arxi sigoura mias kai tha kanei 
                 // epexergasia thn kratisi pou exei idi kanei
+                return of([]);
                 return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
             }),
             map((availabilityDays: any) => {
@@ -313,6 +314,7 @@ export class StoreStep2Service {
                     } 
                     */
                     console.log('mapAvailabilityDays: ', mapAvailabilityDays);
+                    
 
                     if(reservationId) {
                         const rDate = reservationDay.date;

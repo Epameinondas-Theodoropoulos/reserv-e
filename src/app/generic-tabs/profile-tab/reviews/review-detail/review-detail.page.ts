@@ -68,7 +68,7 @@ export class ReviewDetailPage implements OnInit {
             this.reservation = reviewReservarion.reservation ? reviewReservarion.reservation : null;
             this.review = reviewReservarion.review ? reviewReservarion.review : null;
             this.loading = false;
-            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
+            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.storeBannerId)+")");
           }
 
           this.loadingCtrl.dismiss();
@@ -98,7 +98,7 @@ export class ReviewDetailPage implements OnInit {
         fromTab: this.fromTab
       },
     }
-    this.navCtrl.navigateForward(['../store', this.reservation.companyId, 'store-step2'], animations);
+    this.navCtrl.navigateForward(['../store', this.reservation.storeId, 'store-step2'], animations);
   }
 
   navigateToStore(): void {

@@ -104,7 +104,7 @@ export class ReviewsPage implements OnInit {
       
     //       }
     //          
-    //       this.navCtrl.navigateForward(['../store/', reviewReservation.reservation.companyId, 'store-step2'], animations);
+    //       this.navCtrl.navigateForward(['../store/', reviewReservation.reservation.storeId, 'store-step2'], animations);
     //     }
 
     //   })

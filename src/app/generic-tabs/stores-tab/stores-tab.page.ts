@@ -555,7 +555,7 @@ export class StoresTabPage implements OnInit {
         fromTab: TabsEnum.STORES
       },
     };
-    this.navCtrl.navigateForward(['../store', reservation.companyId], animations); 
+    this.navCtrl.navigateForward(['../store', reservation.storeId], animations); 
   }
 
   getIcon(attachmentId: number): string {

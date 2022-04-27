@@ -23,7 +23,7 @@ export class InfoServiceService {
   ) { }
 
 
-    fetchStoreReviews(companyid: number, from: string): Observable<ReviewResp[]> {
+    fetchStoreReviews(storeId: number, from: string): Observable<ReviewResp[]> {
 
         const request = {
             "sortField": "",
@@ -35,9 +35,9 @@ export class InfoServiceService {
             "pageSize": "0",
             "filter": [
                 {
-                    "key": "companyid",
+                    "key": "storeid",
                     "mark": "=",
-                    "value": companyid.toString()
+                    "value": storeId.toString()
                 }
             ]
         };
@@ -50,9 +50,9 @@ export class InfoServiceService {
                     let mappedReview: ReviewResp = {
                         header: {
                             comment: index % 2 === 0 ? review.header.comment : null ,
-                            companyid: companyid, //prosorona gia na exw gia kathe magazi //review.header.companyid,
+                            storeId: storeId, //prosorona gia na exw gia kathe magazi //review.header.storeId,
                             createdate: this.getUtcOffset(new Date(review.header.createdate)),
-                            reservationid: review.header.reservationid,
+                            reservationId: review.header.reservationId,
                             averageStars: review.header.averageStars
                         },
                         detail: review.detail
@@ -63,20 +63,20 @@ export class InfoServiceService {
             }),
             catchError(error => {
                 from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
-                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
+                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, storeId);
                 return of(null);
             })
 
         );
     }
 
-    fetchStoreReviewsFiltered(companyid: number, onlyWithcomments: boolean, classificationValue: ClassificationStars, from: string): Observable<ReviewResp[]> {
+    fetchStoreReviewsFiltered(storeId: number, onlyWithcomments: boolean, classificationValue: ClassificationStars, from: string): Observable<ReviewResp[]> {
 
         let filters = [
             {
-                "key": "companyid",
+                "key": "storeId",
                 "mark": "=",
-                "value": companyid.toString()
+                "value": storeId.toString()
             },
 
         ];
@@ -115,9 +115,9 @@ export class InfoServiceService {
                         let mappedReview: ReviewResp = {
                             header: {
                                 comment: index % 2 === 0 ? review.header.comment : null ,
-                                companyid: review.header.companyid,
+                                storeId: review.header.storeId,
                                 createdate: this.getUtcOffset(new Date(review.header.createdate)),
-                                reservationid: review.header.reservationid,
+                                reservationId: review.header.reservationId,
                                 averageStars: review.header.stars
                             },
                             detail: review.detail
@@ -133,7 +133,7 @@ export class InfoServiceService {
             }),
             catchError(error => {
                 from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
-                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, companyid);
+                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, storeId);
                 return of(null);
                 // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
             })

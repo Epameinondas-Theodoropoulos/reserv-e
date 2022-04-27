@@ -8,9 +8,9 @@ export interface Reservations {
     storeType: StoreTypeIdEnum;
     storeName: string;
     address: Address;
-    companyId: number;
-    companyAttachmentId: number;
-    companyBannerId: number;
+    storeId: number;
+    storeAttachmentId: number;
+    storeBannerId: number;
     fullname: string;
     phone: string;
     couponcode: string;

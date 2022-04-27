@@ -68,7 +68,7 @@ export class PointsPage implements OnInit, OnDestroy {
     return this.storesService.getIcon(attachmentId);
   }
 
-  goToStore(reservation: any): void {
+  goToStore(reservation: Reservations): void {
     this.fromPage = 'points';
     this.fromTab = TabsEnum.PROFILE;
     let animations: NavigationOptions = {
@@ -80,7 +80,7 @@ export class PointsPage implements OnInit, OnDestroy {
       }
     };
 
-    this.navCtrl.navigateForward(['../store/'+reservation.companyId], animations);
+    this.navCtrl.navigateForward(['../store/'+reservation.storeId], animations);
   }
 
   toggleDetailsPoints(title: string): void {

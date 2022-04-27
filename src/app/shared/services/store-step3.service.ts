@@ -32,7 +32,7 @@ export class StoreStep3Service {
         private errorService: ErrorService
     ){}
 
-    getPointsOffers(companyId: number, participationPoints: boolean): Observable<PointsConfiguration[]> {
+    getPointsOffers(storeId: number, participationPoints: boolean): Observable<PointsConfiguration[]> {
         const request = {
             participationPoints: participationPoints
         }
@@ -43,7 +43,7 @@ export class StoreStep3Service {
         }
 
         if(participationPoints) {
-            let points = POINTS_OFFERS.filter(p => p.companyId === companyId);
+            let points = POINTS_OFFERS.filter(p => p.storeId === storeId);
             return of(points)
             // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options)
             .pipe(
@@ -100,7 +100,7 @@ export class StoreStep3Service {
         )
     }
 
-    getDetails(companyId: number): Observable<Details> { 
+    getDetails(storeId: number): Observable<Details> { 
         return of(DETAILS).pipe(
             delay(200)
         );

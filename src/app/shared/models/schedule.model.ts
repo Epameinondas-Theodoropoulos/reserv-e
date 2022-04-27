@@ -12,7 +12,6 @@ export class Schedule {
         public deals?: Deals[],
         public parties_lives?: PartiesLives, //
         //eventName: string,
-        //hasEvent: boolean 
         //musics: Music -> to exw idi to object
     ){}
 }

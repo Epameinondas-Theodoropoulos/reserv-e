@@ -41,8 +41,8 @@ export const environment = {
       reviews: '/Userreview/advanced/dto',
       userreview: '/Userreview',
       appreviewtype: '/appreviewtype',
-      availability: '/company/availability',
-      availabilityAll: '/company/availability/all',
+      availability: '/store/availability',
+      availabilityAll: '/store/availability/all',
       terms: '/terms'
     }
   }

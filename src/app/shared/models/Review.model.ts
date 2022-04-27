@@ -3,14 +3,14 @@ import { DetailTypeEnum, StoreTypeIdEnum } from "./enums.model";
 import { Reservations } from "./Reservations.model";
 
 export interface ReviewHeader {
-    companyid: number ;
-    reservationid: number;
+    storeId: number ;
+    reservationId: number;
     comment: string;
 }
 
 export interface ReviewGeneralInformation {
-    companyid: number ;
-    reservationid: number;
+    storeId: number ;
+    reservationId: number;
     comment: string;
     createdate: Date;
     averageStars: number;
@@ -46,7 +46,7 @@ export interface ReviewReservation {
     storeType: StoreTypeIdEnum;
     storeName: string;
     address: Address;
-    companyId: number;
-    companyAttachmentId: number;
-    companyBannerId: number;
+    storeId: number;
+    storeAttachmentId: number;
+    storeBannerId: number;
 }

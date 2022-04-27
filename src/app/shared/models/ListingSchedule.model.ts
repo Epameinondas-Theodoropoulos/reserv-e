@@ -3,12 +3,11 @@ import { Deals } from "./deals.model";
 import { Music } from "./Music.model";
 
 export interface ListingSchedule {
-    // day: number;
     day: Date;
     deals: Deals[];
-    event?: ScheduleEvent;
+    event: ScheduleEvent;
     price: number;
-    person: number;
+    people: number;
     musics: Music[];
     hasEvent: boolean;
     isOpen: boolean;

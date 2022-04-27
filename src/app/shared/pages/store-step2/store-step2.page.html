@@ -218,7 +218,7 @@
               (storeType === storeTypeIdEnum.liveStages && !store.floorPlanEnabled && store.peopleEnabled) ||
               (storeType === storeTypeIdEnum.clubs && !store.floorPlanEnabled && store.peopleEnabled) ||
               (storeType === storeTypeIdEnum.barClubs && !store.floorPlanEnabled && store.peopleEnabled))"> 
-              1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule?.person}} άτομα 
+              1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule?.people}} άτομα 
             </ion-label>
 
             <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.rakadika && storeSchedule?.price > 0"> 

@@ -8,7 +8,7 @@ export interface Reservation {
     couponcode: string; //xrisimopoieitai mia fora kai kaigetai ayto mexri na ftasoume sto telos olwn ton sindiasmwn kai na xekinisei pali
     pointsburned: number;
     discount: string;
-    companyId: number;
+    storeId: number;
     wishDate: Date;
     bottles: number;
     price: number;

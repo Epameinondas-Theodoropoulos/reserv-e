@@ -484,7 +484,7 @@ export class StoreStepDealsPresenter {
 
   plusClick(plusName: string): void {
     if(plusName === CountersEnum.PlusPeople) {
-      console.log(this.peopleNum, ' < ', this.dealStoreSchedule.person);
+      console.log(this.peopleNum, ' < ', this.dealStoreSchedule.people);
       if((this.storeType === StoreTypeIdEnum.rakadika && this.peopleNum < this.dealStoreSchedule.maxPeople) || (this.storeType !== StoreTypeIdEnum.rakadika && this.peopleNum < this.dealInfo.maxPeople)) {
         this.peopleNum++;
         if(this.storeType === StoreTypeIdEnum.rakadika) {

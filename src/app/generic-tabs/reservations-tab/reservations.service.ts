@@ -171,7 +171,7 @@ export class ReservationsService {
                     ]
                 }
 
-                return of({data: [ExistingReview.find(er => er.header.reservationid === reservationId)]});
+                return of({data: [ExistingReview.find(er => er.header.reservationId === reservationId)]});
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request);
             }),
             // take(1),
@@ -183,9 +183,9 @@ export class ReservationsService {
                     mappedReview = {
                         header: {
                             comment: review.data[0].header.comment,
-                            companyid: review.data[0].header.companyid, //review.data[0].header.companyId,
+                            storeId: review.data[0].header.storeId, //review.data[0].header.storeId,
                             createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
-                            reservationid: review.data[0].header.reservationid,
+                            reservationId: review.data[0].header.reservationId,
                             averageStars: review.data[0].header.averageStars //review.data[0].header.stars
                         },
                         detail: review.data[0].detail
@@ -229,9 +229,9 @@ export class ReservationsService {
                     reservation = {
                         address: reservationInfo.address,
                         comment: reservationInfo.comment,
-                        companyAttachmentId: reservationInfo.companyAttachmentId,
-                        companyBannerId: reservationInfo.companyBannerId,
-                        companyId: reservationInfo.companyId,
+                        storeAttachmentId: reservationInfo.storeAttachmentId,
+                        storeBannerId: reservationInfo.storeBannerId,
+                        storeId: reservationInfo.storeId,
                         couponcode: reservationInfo.couponcode,
                         discount: reservationInfo.discount,
                         fullname: reservationInfo.fullname,

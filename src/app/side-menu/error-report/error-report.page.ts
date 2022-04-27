@@ -57,7 +57,7 @@ export class ErrorReportPage implements OnInit, OnDestroy {
         return;
       }
 
-      this.sideMenuService.sendErrorReport(this.logariasmosForm.valid).subscribe(resp => {
+      this.sideMenuService.sendErrorReport(this.logariasmosForm).subscribe(resp => {
         this.back();
       })
   }

@@ -953,10 +953,10 @@ export class StoreStep2Presenter {
 
         if (
           this.storeSchedule &&
-          this.peopleNum % this.storeSchedule.person === 0
+          this.peopleNum % this.storeSchedule.people === 0
         ) {
           const tempBottleNum = Math.floor(
-            this.peopleNum / this.storeSchedule.person
+            this.peopleNum / this.storeSchedule.people
           );
           this.bottlesNum = tempBottleNum === 0 ? 1 : tempBottleNum;
         }
@@ -973,9 +973,9 @@ export class StoreStep2Presenter {
         //if reduce the bottles and the people number is more, then make the people number the apporpiate for these bottles
         if (
           this.storeSchedule &&
-          this.bottlesNum * this.storeSchedule.person < this.peopleNum
+          this.bottlesNum * this.storeSchedule.people < this.peopleNum
         ) {
-          this.peopleNum = this.bottlesNum * this.storeSchedule.person;
+          this.peopleNum = this.bottlesNum * this.storeSchedule.people;
         }
       }
     }
@@ -991,11 +991,11 @@ export class StoreStep2Presenter {
         // if is 1 person more that the capcity then take the right amount of bottles for this number
         if (
           this.storeSchedule &&
-          this.peopleNum % this.storeSchedule.person === 1 &&
+          this.peopleNum % this.storeSchedule.people === 1 &&
           this.storeType !== StoreTypeIdEnum.rakadika
         ) {
           this.bottlesNum = Math.ceil(
-            this.peopleNum / this.storeSchedule.person
+            this.peopleNum / this.storeSchedule.people
           );
         }
       } else if (!this.storeSchedule) {
@@ -1259,9 +1259,9 @@ export class StoreStep2Presenter {
           if (this.peopleNum === 0) {
             this.plusClick(CountersEnum.PlusPeople);
           } else {
-            if (this.bottlesNum * this.storeSchedule.person < this.peopleNum) {
+            if (this.bottlesNum * this.storeSchedule.people < this.peopleNum) {
               this.bottlesNum = Math.ceil(
-                this.peopleNum / this.storeSchedule.person
+                this.peopleNum / this.storeSchedule.people
               );
             }
             this.checkAvailability();
@@ -1289,9 +1289,9 @@ export class StoreStep2Presenter {
             if (this.peopleNum === 0) {
               this.plusClick(CountersEnum.PlusPeople);
             } else {
-              if (this.bottlesNum * this.storeSchedule.person < this.peopleNum) {
+              if (this.bottlesNum * this.storeSchedule.people < this.peopleNum) {
                 this.bottlesNum = Math.ceil(
-                  this.peopleNum / this.storeSchedule.person
+                  this.peopleNum / this.storeSchedule.people
                 );
               }
               this.checkAvailability();

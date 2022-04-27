@@ -51249,7 +51249,7 @@ AASABwAB8AFAAHgAEAAeAATABwAB4AFAAHgAEAAfAAQktwdX
 export let ValidReservations: Reservation = {
     id: 1,
     comment: 'Mia wraia vradia',
-    companyId: 1,
+    storeId: 1,
     couponcode:  '123f45',
     dealId: 0,
     discount: null,
@@ -51284,7 +51284,7 @@ export let ValidReservations: Reservation = {
 // export let CancelledReservations: Reservation = {
 //     id: 1,
 //     comment: null,
-//     companyId: 1,
+//     storeId: 1,
 //     couponcode:  '123f45',
 //     dealId: 1,
 //     discount: null,
@@ -51801,7 +51801,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 1),
+                day: new Date(2022, 4, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -51824,7 +51824,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -51854,7 +51854,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 2),
+                day: new Date(2022, 4, 2),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -51886,7 +51886,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -51916,7 +51916,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 4),
+                day: new Date(2022, 4, 4),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -51940,7 +51940,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -51970,7 +51970,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 5),
+                day: new Date(2022, 4, 5),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52002,7 +52002,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52032,7 +52032,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 7),
+                day: new Date(2022, 4, 7),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52056,7 +52056,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52086,7 +52086,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 8),
+                day: new Date(2022, 4, 8),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52118,7 +52118,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52148,7 +52148,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 9),
+                day: new Date(2022, 4, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52188,7 +52188,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -52218,7 +52218,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 10),
+                day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52242,7 +52242,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52272,7 +52272,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 11),
+                day: new Date(2022, 4, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52304,7 +52304,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52334,7 +52334,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 12),
+                day: new Date(2022, 4, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52374,7 +52374,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -52404,7 +52404,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 13),
+                day: new Date(2022, 4, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52428,7 +52428,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52458,7 +52458,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 14),
+                day: new Date(2022, 4, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52490,7 +52490,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52520,7 +52520,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 15),
+                day: new Date(2022, 4, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52560,7 +52560,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -52590,7 +52590,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 16),
+                day: new Date(2022, 4, 16),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52614,7 +52614,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52644,7 +52644,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 17),
+                day: new Date(2022, 4, 17),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52676,7 +52676,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52706,7 +52706,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 18),
+                day: new Date(2022, 4, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52746,7 +52746,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -52776,7 +52776,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 20),
+                day: new Date(2022, 4, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52808,7 +52808,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52838,7 +52838,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 21),
+                day: new Date(2022, 4, 21),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52878,7 +52878,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -52908,7 +52908,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 22),
+                day: new Date(2022, 4, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -52932,7 +52932,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -52962,7 +52962,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 24),
+                day: new Date(2022, 4, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53002,7 +53002,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -53032,7 +53032,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 25),
+                day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53056,7 +53056,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -53086,7 +53086,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 26),
+                day: new Date(2022, 4, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53118,7 +53118,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -53148,7 +53148,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 27),
+                day: new Date(2022, 4, 27),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53188,7 +53188,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -53218,7 +53218,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 29),
+                day: new Date(2022, 4, 29),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53250,7 +53250,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -53280,7 +53280,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 30),
+                day: new Date(2022, 4, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53320,7 +53320,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -53350,7 +53350,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 31),
+                day: new Date(2022, 4, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53390,7 +53390,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -53420,7 +53420,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 1),
+                day: new Date(2022, 4, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53460,7 +53460,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -53602,7 +53602,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 10),
+                day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53634,7 +53634,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -53664,7 +53664,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 11),
+                day: new Date(2022, 4, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53696,7 +53696,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 81.1,
                 dayTimes: [
                     {
@@ -53734,7 +53734,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 12),
+                day: new Date(2022, 4, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53774,7 +53774,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ],
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -53804,7 +53804,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 22),
+                day: new Date(2022, 4, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53844,7 +53844,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ],
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -53934,7 +53934,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 10),
+                day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -53961,7 +53961,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ], 
-                person: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0. δηλαδη με ελαχιστη ή οχι καταναλωση
+                people: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0. δηλαδη με ελαχιστη ή οχι καταναλωση
                 price: 0, // 0 ή μεγαλυτερο του μηδενοσ με την απο πανω επεξηγηση
                 dayTimes: [
                     {
@@ -53982,7 +53982,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 15),
+                day: new Date(2022, 4, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54000,7 +54000,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     eventImg: 1
                 },
                 musics: [] ,
-                person: 1,
+                people: 1,
                 price: 10,
                 dayTimes: [
                     {
@@ -54036,7 +54036,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 25),
+                day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54061,7 +54061,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     eventImg: 1
                 },
                 musics: [] ,
-                person: 1,
+                people: 1,
                 price: 10,
                 dayTimes: [
                     {
@@ -54092,7 +54092,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 20),
+                day: new Date(2022, 4, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54117,7 +54117,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     eventImg: 1
                 },
                 musics: [] ,
-                person: 1,
+                people: 1,
                 price: 10,
                 dayTimes: [
                     {
@@ -54259,7 +54259,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 9),
+                day: new Date(2022, 4, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -54269,7 +54269,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     eventImg: 1
                 },
                 musics: [] ,
-                person: 4,
+                people: 4,
                 price: 100,
                 dayTimes: [
                     {
@@ -54315,12 +54315,13 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 10),
+                day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [],
                 musics: [] ,
-                person: 4,
+                people: 4,
                 price: 100,
                 dayTimes: [
                     {
@@ -54366,9 +54367,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 22),
+                day: new Date(2022, 4, 22),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -54379,7 +54381,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                 ],
                 musics: [] ,
-                person: 4,
+                people: 4,
                 price: 100,
                 dayTimes: [
                     {
@@ -54425,9 +54427,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 19),
+                day: new Date(2022, 4, 19),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -54445,7 +54448,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 musics: [] ,
-                person: 6,
+                people: 6,
                 price: 190,
                 dayTimes: [
                     {
@@ -54668,9 +54671,10 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 24),
+                day: new Date(2022, 4, 15),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -54695,7 +54699,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 0,
+                people: 0,
                 price: 0,
                 dayTimes: [
                     {
@@ -54733,9 +54737,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 30),
+                day: new Date(2022, 4, 20),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -54760,7 +54765,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 0,
+                people: 0,
                 price: 0,
                 dayTimes: [
                     {
@@ -54798,7 +54803,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 31),
+                day: new Date(2022, 4, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -54822,7 +54827,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
                 price: 0,
                 dayTimes: [
                     {
@@ -54963,9 +54968,10 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 9),
+                day: new Date(2022, 4, 9),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [],
                 musics: [
                     {
@@ -54981,7 +54987,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 5,
+                people: 5,
                 price: 90,
                 dayTimes: [
                     {
@@ -55011,9 +55017,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 10),
+                day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -55038,7 +55045,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 5,
+                people: 5,
                 price: 90,
                 dayTimes: [
                     {
@@ -55068,7 +55075,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 18),
+                day: new Date(2022, 4, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55100,7 +55107,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -55131,7 +55138,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 25),
+                day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55163,7 +55170,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 82.1,
                 dayTimes: [
                     {
@@ -55314,9 +55321,10 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 23),
+                day: new Date(2022, 4, 23),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -55341,7 +55349,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 0,
+                people: 0,
                 price: 0,
                 dayTimes: [
                     {
@@ -55379,7 +55387,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 24),
+                day: new Date(2022, 4, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55403,7 +55411,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
                 price: 0,
                 dayTimes: [
                     {
@@ -55433,7 +55441,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 25),
+                day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55457,7 +55465,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
                 price: 0,
                 dayTimes: [
                     {
@@ -55732,9 +55740,10 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 24),
+                day: new Date(2022, 4, 24),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -55759,7 +55768,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 0,
+                people: 0,
                 price: 0,
                 dayTimes: [
                     {
@@ -55797,9 +55806,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 25),
+                day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -55824,7 +55834,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 0,
+                people: 0,
                 price: 0,
                 dayTimes: [
                     {
@@ -55862,7 +55872,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 26),
+                day: new Date(2022, 4, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -55886,7 +55896,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
                 price: 0,
                 dayTimes: [
                     {
@@ -56036,9 +56046,10 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 25),
+                day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -56063,7 +56074,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 4,
+                people: 4,
                 price: 400,
                 dayTimes: [
                     {
@@ -56101,9 +56112,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 27),
+                day: new Date(2022, 4, 27),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -56128,7 +56140,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 80,
                 dayTimes: [
                     {
@@ -56166,7 +56178,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 28),
+                day: new Date(2022, 4, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56190,7 +56202,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 8,
+                people: 8,
                 price: 100,
                 dayTimes: [
                     {
@@ -56272,9 +56284,10 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 12),
+                day: new Date(2022, 4, 12),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -56299,7 +56312,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 6,
+                people: 6,
                 price: 80,
                 dayTimes: [
                     {
@@ -56337,7 +56350,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 13),
+                day: new Date(2022, 4, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56361,7 +56374,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 8,
+                people: 8,
                 price: 100,
                 dayTimes: [
                     {
@@ -56391,7 +56404,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 25),
+                day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56415,7 +56428,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 8,
+                people: 8,
                 price: 160,
                 dayTimes: [
                     {
@@ -56497,7 +56510,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 10),
+                day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -56507,7 +56520,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     eventImg: 1
                 },
                 musics: [] ,
-                person: 4,
+                people: 4,
                 price: 100,
                 dayTimes: [
                     {
@@ -56553,7 +56566,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 14),
+                day: new Date(2022, 4, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56571,7 +56584,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     eventImg: 1
                 },
                 musics: [] ,
-                person: 4,
+                people: 4,
                 price: 100,
                 dayTimes: [
                     {
@@ -56617,7 +56630,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 15),
+                day: new Date(2022, 4, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56642,7 +56655,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     eventImg: 1
                 },
                 musics: [] ,
-                person: 6,
+                people: 6,
                 price: 190,
                 dayTimes: [
                     {
@@ -56805,9 +56818,10 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
-                day: new Date(2022, 3, 24),
+                day: new Date(2022, 4, 24),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -56832,7 +56846,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 0,
+                people: 0,
                 price: 0,
                 dayTimes: [
                     {
@@ -56870,9 +56884,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 30),
+                day: new Date(2022, 4, 30),
                 isOpen: true,
                 hasEvent: false,
+                event: null,
                 deals: [
                     {
                         id: 1,
@@ -56897,7 +56912,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                person: 0,
+                people: 0,
                 price: 0,
                 dayTimes: [
                     {
@@ -56935,7 +56950,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
-                day: new Date(2022, 3, 31),
+                day: new Date(2022, 4, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -56959,7 +56974,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                person: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
                 price: 0,
                 dayTimes: [
                     {
@@ -56996,52 +57011,19 @@ export let mockRecentReservations: RecentReservations[] = [
     {
         id: 1,
         name: 'Mylos',
-        companyAttachmentId: 1,
-        companyId: 1
+        storeAttachmentId: 1,
+        storeId: 1
     },
     {
         id: 2,
         name: 'Voodoo',
-        companyAttachmentId: 2,
-        companyId: 2
+        storeAttachmentId: 2,
+        storeId: 2
     }
 ]
 
 export let ReservationsValidMock: Reservations[] = [
-    {
-        id: 1,
-        dealId: 0,
-        dealDescription: null,
-        cancelled: false,
-        address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        comment: '',
-        companyId: 1,
-        couponcode: '',
-        discount: '',
-        fullname: 'Epameinondas Theodoropoulos',
-        people: 8,
-        phone: '6934534567',
-        pointsburned: 0,
-        price: 140,
-        bottles: 2,
-        storeName: 'Mylos-1',
-        storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 3, 18, 0, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
-        pointswon: 250,
-        reservationSeatsInfo: null,
-        reservationBarSeatsInfo: null,
-        // storeOpen: true
-    },
+ 
     {
         id: 2,
         dealId: 0,
@@ -57057,7 +57039,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 2,
+        storeId: 2,
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57068,9 +57050,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 3, 22, 1, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 22, 1, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57091,7 +57073,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Please this is our first time in your store so we want to have a good position',
-        companyId: 3,
+        storeId: 3,
         couponcode: '',
         discount: '0',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -57102,9 +57084,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: StoreTypeIdEnum.rakadika,
-        wishDate: new Date(2022, 3, 25, 21, 30),
-        companyAttachmentId: 9,
-        companyBannerId: 10,
+        wishDate: new Date(2022, 4, 25, 21, 30),
+        storeAttachmentId: 9,
+        storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57125,7 +57107,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
-        companyId: 4,
+        storeId: 4,
         couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57136,9 +57118,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.liveStages,
-        wishDate: new Date(2022, 3, 22, 1, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 22, 1, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: {
             studentPass: false,
@@ -57171,7 +57153,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
-        companyId: 5,
+        storeId: 5,
         couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57182,9 +57164,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Αλχημιστης',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 3, 24, 12, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 24, 12, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
@@ -57250,7 +57232,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 7,
+        storeId: 7,
         couponcode: '',
         discount: '0',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -57261,9 +57243,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Plan',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 3, 24, 22, 30),
-        companyAttachmentId: 9,
-        companyBannerId: 10,
+        wishDate: new Date(2022, 4, 24, 22, 30),
+        storeAttachmentId: 9,
+        storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: {
             studentPass: false,
@@ -57297,7 +57279,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 3,
+        storeId: 3,
         couponcode: '',
         discount: '10',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -57308,9 +57290,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία 2 no deal',
         storeType: StoreTypeIdEnum.rakadika,
-        wishDate: new Date(2022, 3, 25, 21, 30),
-        companyAttachmentId: 9,
-        companyBannerId: 10,
+        wishDate: new Date(2022, 4, 25, 21, 30),
+        storeAttachmentId: 9,
+        storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57331,7 +57313,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 3,
+        storeId: 3,
         couponcode: '',
         discount: '10',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -57343,8 +57325,8 @@ export let ReservationsValidMock: Reservations[] = [
         storeName: 'Ηλύσια Πεδία 3 no deal test review',
         storeType: StoreTypeIdEnum.rakadika,
         wishDate: new Date(2022, 0, 25, 21, 30),
-        companyAttachmentId: 9,
-        companyBannerId: 10,
+        storeAttachmentId: 9,
+        storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57365,7 +57347,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
-        companyId: 6,
+        storeId: 6,
         couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57376,9 +57358,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club with Plan',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 3, 25, 0, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 25, 0, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: {
             studentPass: false,
@@ -57411,7 +57393,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
-        companyId: 9,
+        storeId: 9,
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57422,9 +57404,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Bolivar with both as club -> plan',
         storeType: StoreTypeIdEnum.barClubs,
-        wishDate: new Date(2022, 3, 25, 0, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 25, 0, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: {
             studentPass: false,
@@ -57457,7 +57439,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
-        companyId: 10,
+        storeId: 10,
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57468,9 +57450,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bolivar that is only club',
         storeType: StoreTypeIdEnum.barClubs,
-        wishDate: new Date(2022, 3, 25, 0, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 25, 0, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57491,7 +57473,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 11,
+        storeId: 11,
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57502,9 +57484,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Voodoo Live stage Regular as club',
         storeType: StoreTypeIdEnum.liveStages,
-        wishDate: new Date(2022, 3, 15, 0, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 15, 0, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57525,7 +57507,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
-        companyId: 9,
+        storeId: 9,
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57536,9 +57518,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 3,
         storeName: 'Bolivar with both as club -> club',
         storeType: StoreTypeIdEnum.barClubs,
-        wishDate: new Date(2022, 3, 25, 0, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 25, 0, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57559,7 +57541,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 8,
+        storeId: 8,
         couponcode: '',
         discount: '0',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -57570,9 +57552,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Plan',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 3, 24, 22, 30),
-        companyAttachmentId: 9,
-        companyBannerId: 10,
+        wishDate: new Date(2022, 4, 24, 22, 30),
+        storeAttachmentId: 9,
+        storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: {
             studentPass: false,
@@ -57606,7 +57588,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 8,
+        storeId: 8,
         couponcode: '',
         discount: '0',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -57617,9 +57599,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 3, 24, 22, 30),
-        companyAttachmentId: 9,
-        companyBannerId: 10,
+        wishDate: new Date(2022, 4, 24, 22, 30),
+        storeAttachmentId: 9,
+        storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
@@ -57685,7 +57667,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
-        companyId: 4,
+        storeId: 4,
         couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57696,9 +57678,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.liveStages,
-        wishDate: new Date(2022, 3, 22, 1, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 22, 1, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57719,7 +57701,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 8,
+        storeId: 8,
         couponcode: '',
         discount: '0',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -57730,9 +57712,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 3, 24, 22, 30),
-        companyAttachmentId: 9,
-        companyBannerId: 10,
+        wishDate: new Date(2022, 4, 24, 22, 30),
+        storeAttachmentId: 9,
+        storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
@@ -57770,7 +57752,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 2,
+        storeId: 2,
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57781,9 +57763,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 5,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.clubs,
-        wishDate: new Date(2022, 3, 22, 1, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 22, 1, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57804,7 +57786,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
-        companyId: 12,
+        storeId: 12,
         couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57815,9 +57797,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 3, 24, 12, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 24, 12, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
@@ -57869,7 +57851,7 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
-        companyId: 12,
+        storeId: 12,
         couponcode: '95jf93',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57880,9 +57862,9 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.bars,
-        wishDate: new Date(2022, 3, 24, 12, 30),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        wishDate: new Date(2022, 4, 24, 12, 30),
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
@@ -57923,7 +57905,7 @@ export let ReservationsCancelMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 1,
+        storeId: 1,
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57935,8 +57917,8 @@ export let ReservationsCancelMock: Reservations[] = [
         storeName: 'Mylos-1 - Canceled',
         storeType: 1,
         wishDate: new Date('2021-06-28T23:30:00'),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 0,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57957,7 +57939,7 @@ export let ReservationsCancelMock: Reservations[] = [
             }
         },
         comment: '',
-        companyId: 1,
+        storeId: 1,
         couponcode: '',
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
@@ -57969,8 +57951,8 @@ export let ReservationsCancelMock: Reservations[] = [
         storeName: 'Mylos-2 - Canceled',
         storeType: 1,
         wishDate: new Date('2021-06-21'),
-        companyAttachmentId: 1,
-        companyBannerId: 1,
+        storeAttachmentId: 1,
+        storeBannerId: 1,
         pointswon: 0,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
@@ -57984,7 +57966,7 @@ export let ReservationsCancelMock: Reservations[] = [
 //             postalCode: '157 71'
 //         },
 //         comment: '',
-//         companyId: 5,
+//         storeId: 5,
 //         couponcode: '',
 //         discount: '10',
 //         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
@@ -57996,8 +57978,8 @@ export let ReservationsCancelMock: Reservations[] = [
 //         storeName: 'Ηλύσια Πεδία - Canceled',
 //         storeType: 2,
 //         wishDate: new Date('2021-06-20T19:30:00'),
-//         companyAttachmentId: 9,
-//         companyBannerId: 10,
+//         storeAttachmentId: 9,
+//         storeBannerId: 10,
         // pointswon: 0
         
 //     },
@@ -58009,7 +57991,7 @@ export let ReservationsCancelMock: Reservations[] = [
 //             postalCode: '13123'
 //         },
 //         comment: '',
-//         companyId: 4,
+//         storeId: 4,
 //         couponcode: '',
 //         discount: '',
 //         fullname: 'Epameinondas Theodoropoulos',
@@ -58021,8 +58003,8 @@ export let ReservationsCancelMock: Reservations[] = [
 //         storeName: 'Mpouzoukia-4 - Canceled',
 //         storeType: 3,
 //         wishDate: new Date('2021-06-20'),
-//         companyAttachmentId: 1,
-//         companyBannerId: 1,
+//         storeAttachmentId: 1,
+//         storeBannerId: 1,
         // pointswon: 0
 //     },
 ]
@@ -58030,8 +58012,8 @@ export let ReservationsCancelMock: Reservations[] = [
 export let ExistingReview: ReviewResp[] = [
     {
         header: {
-            companyid:  4,
-            reservationid: 4,
+            storeId:  4,
+            reservationId: 4,
             comment: 'Πολυ ωραιο μερος και δεν το περιμενα',
             createdate:new Date('2021-11-20') ,
             averageStars: 4.5
@@ -58057,8 +58039,8 @@ export let ExistingReview: ReviewResp[] = [
     },
     {
         header: {
-            companyid:  3,
-            reservationid: 3,
+            storeId:  3,
+            reservationId: 3,
             comment: 'Πολυ ωραιο μερος. Ο Θανος που ειναι ο ιδιοκτητης ηταν παρα πολυ ευγενικος και εξυπηρετικος. Χρειαστικαμε αλλο ενα τραπεζι τελικα γιατι ηρθαν μετα κατι φιλοι μας και μας βοηθησε αμεσως. Το φαγητο εξαιρετικο',
             createdate:new Date('2021-11-20') ,
             averageStars: 4.5
@@ -58087,8 +58069,8 @@ export let ExistingReview: ReviewResp[] = [
 export let USER_REVIEWS: ReviewResp[] = [
     {
         header: {
-            companyid:  4,
-            reservationid: 4,
+            storeId:  4,
+            reservationId: 4,
             comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
             createdate: new Date('2021-11-20') ,
             averageStars: 4.5
@@ -58114,8 +58096,8 @@ export let USER_REVIEWS: ReviewResp[] = [
     },
     {
         header: {
-            companyid:  1,
-            reservationid: 2,
+            storeId:  1,
+            reservationId: 2,
             comment: 'Πολυ ωραιο μερος 2',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.6
@@ -58141,8 +58123,8 @@ export let USER_REVIEWS: ReviewResp[] = [
     },
     {
         header: {
-            companyid:  2,
-            reservationid: 2,
+            storeId:  2,
+            reservationId: 2,
             comment: 'Πολυ ωραιο μερος 3',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8
@@ -58171,8 +58153,8 @@ export let USER_REVIEWS: ReviewResp[] = [
 export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
     {
         header: {
-            companyid:  1,
-            reservationid: 4,
+            storeId:  1,
+            reservationId: 4,
             comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
             createdate: new Date('2021-11-20') ,
             averageStars: 4.5
@@ -58198,8 +58180,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
     },
     {
         header: {
-            companyid:  1,
-            reservationid: 2,
+            storeId:  1,
+            reservationId: 2,
             comment: 'Πολυ ωραιο μερος 2',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.6
@@ -58225,8 +58207,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
     },
     {
         header: {
-            companyid:  1,
-            reservationid: 2,
+            storeId:  1,
+            reservationId: 2,
             comment: 'Πολυ ωραιο μερος 3',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8
@@ -58256,11 +58238,11 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
     {
         review: {
             header: {
-                companyid: 4,
+                storeId: 4,
                 averageStars: 4.5,
                 comment: 'Πολυ ωραιο μερος 1. Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
                 createdate: new Date('2021-11-20'),
-                reservationid: 4
+                reservationId: 4
             },
             detail: [
                 {
@@ -58293,7 +58275,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 }
             },
             // comment: '',
-            companyId: 4,
+            storeId: 4,
             // couponcode: '',
             // discount: '',
             // fullname: 'Epameinondas Theodoropoulos',
@@ -58305,8 +58287,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             storeName: 'Mpouzoukia-4 kai kapou allou',
             storeType: 3,
             // wishDate: new Date('2021-11-23'),
-            companyAttachmentId: 1,
-            companyBannerId: 1,
+            storeAttachmentId: 1,
+            storeBannerId: 1,
             // pointswon: 250,
             id: 4,
             // dealId: 1,
@@ -58338,8 +58320,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
     {
         review: {
             header: {
-                companyid:  1,
-                reservationid: 2,
+                storeId:  1,
+                reservationId: 2,
                 comment: 'Πολυ ωραιο μερος 2',
                 createdate: new Date('2021-11-20') ,
                 averageStars: 3.6
@@ -58378,7 +58360,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 }
             },
             // comment: '',
-            companyId: 2,
+            storeId: 2,
             // couponcode: '',
             // discount: '',
             // fullname: 'Epameinondas Theodoropoulos',
@@ -58390,8 +58372,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             storeName: 'Mylos-2',
             storeType: 1,
             // wishDate: new Date('2021-11-21'),
-            companyAttachmentId: 1,
-            companyBannerId: 1,
+            storeAttachmentId: 1,
+            storeBannerId: 1,
             // pointswon: 250,
             // reservationSeatsInfo: null,
             // reservationBarSeatsInfo: null
@@ -58400,8 +58382,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
     {
         review: {
             header: {
-                companyid:  2,
-                reservationid: 2,
+                storeId:  2,
+                reservationId: 2,
                 comment: 'Πολυ ωραιο μερος 3',
                 createdate: new Date('2021-11-20') ,
                 averageStars: 3.8
@@ -58440,7 +58422,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 }
             },
             // comment: '',
-            companyId: 2,
+            storeId: 2,
             // couponcode: '',
             // discount: '',
             // fullname: 'Epameinondas Theodoropoulos',
@@ -58452,8 +58434,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             storeName: 'Mylos-2',
             storeType: 1,
             // wishDate: new Date('2021-11-21'),
-            companyAttachmentId: 1,
-            companyBannerId: 1,
+            storeAttachmentId: 1,
+            storeBannerId: 1,
             // pointswon: 250,
             // reservationSeatsInfo: null,
             // reservationBarSeatsInfo: null
@@ -58557,102 +58539,102 @@ export let SearchListingStores: ListingStores[] = [
 
 export let POINTS_CONFIGURATION: PointsConfiguration[] = [
     {
-        companyId: 0,
+        storeId: 0,
         text: 'Πρώτη κράτηση',
         value: 300
     },
     // {
-    //     companytype: 0,
+    //     storeId: 0,
     //     text: 'Επόμενες κρατήσεις',
     //     value: 250
     // },
     {
-        companyId: 0,
+        storeId: 0,
         text: 'Κριτική',
         value: 20
     },
     {
-        companyId: 3,
+        storeId: 3,
         text: 'Μπουζούκια',
         value: 250
     },
     {
-        companyId: 1,
+        storeId: 1,
         text: 'Clubs',
         value: 150
     },
     {
-        companyId: 5,
+        storeId: 5,
         text: 'Beach Bars',
         value: 150
     },
     {
-        companyId: 4,
+        storeId: 4,
         text: 'Bars',
         value: 100
     },
     {
-        companyId: 2,
+        storeId: 2,
         text: 'Ρακάδικα',
         value: 100
     },
     // {
-    //     companytype: 1,
+    //     storeId: 1,
     //     text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
     //     value: 4000
     // },
     // {
-    //     companytype: 1,
+    //     storeId: 1,
     //     text: 'Κερδίζετε 2 μπουκάλια',
     //     value: 3000
     // },
     // {
-    //     companytype: 1,
+    //     storeId: 1,
     //     text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
     //     value: 2000
     // },
     // {
-    //     companytype: 1,
+    //     storeId: 1,
     //     text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
     //     value: 1000
     // },
     // {
-    //     companytype: 3,
+    //     storeId: 3,
     //     text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
     //     value: 4000
     // },
     // {
-    //     companytype: 3,
+    //     storeId: 3,
     //     text: 'Κερδίζετε 2 γύρες σφηνάκια',
     //     value: 3000
     // },
     // {
-    //     companytype: 3,
+    //     storeId: 3,
     //     text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
     //     value: 2000
     // },
     // {
-    //     companytype: 3,
+    //     storeId: 3,
     //     text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
     //     value: 1000
     // },
     // {
-    //     companytype: 2,
+    //     storeId: 2,
     //     text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
     //     value: 4000
     // },
     // {
-    //     companytype: 2,
+    //     storeId: 2,
     //     text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
     //     value: 3000
     // },
     // {
-    //     companytype: 2,
+    //     storeId: 2,
     //     text: 'Έχετε δώρο μία ποικιλία μεγάλη',
     //     value: 2000
     // },
     // {
-    //     companytype: 2,
+    //     storeId: 2,
     //     text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
     //     value: 1000
     // },
@@ -58660,112 +58642,112 @@ export let POINTS_CONFIGURATION: PointsConfiguration[] = [
 
 export let POINTS_OFFERS: PointsConfiguration[] = [
     {
-        companyId: 1,
+        storeId: 1,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        companyId: 1,
+        storeId: 1,
         text: 'Κερδίζετε 2 μπουκάλια',
         value: 3000
     },
     {
-        companyId: 1,
+        storeId: 1,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        companyId: 1,
+        storeId: 1,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        companyId: 2,
+        storeId: 2,
         text: 'Κερδίζετε 35% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        companyId: 2,
+        storeId: 2,
         text: 'Κερδίζετε 1.5 μπουκάλια',
         value: 3000
     },
     {
-        companyId: 2,
+        storeId: 2,
         text: 'Έχετε έκπτωση 22€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        companyId: 2,
+        storeId: 2,
         text: 'Έχετε έκπτωση 12€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        companyId: 3,
+        storeId: 3,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        companyId: 3,
+        storeId: 3,
         text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
         value: 3000
     },
     {
-        companyId: 3,
+        storeId: 3,
         text: 'Έχετε δώρο μία ποικιλία μεγάλη',
         value: 2000
     },
     {
-        companyId: 3,
+        storeId: 3,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
     // {
-    //     companyId: 4,
+    //     storeId: 4,
     //     text: 'Κερδίζετε ένα απλό μπουκάλι της επιλογή σας',
     //     value: 4000
     // },
     // {
-    //     companyId: 4,
+    //     storeId: 4,
     //     text: 'Κερδίζετε 2 γύρες σφηνάκια',
     //     value: 3000
     // },
     {
-        companyId: 4,
+        storeId: 4,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        companyId: 4,
+        storeId: 4,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        companyId: 5,
+        storeId: 5,
         text: 'Κερδίζετε 30% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        companyId: 5,
+        storeId: 5,
         text: 'Κερδίζετε από 1 coctail ολη η παρέα',
         value: 3000
     },
     {
-        companyId: 5,
+        storeId: 5,
         text: 'Κερδίζετε από 1 ποτό όλη η παρέα',
         value: 2000
     },
     {
-        companyId: 5,
+        storeId: 5,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
     {
-        companyId: 6,
+        storeId: 6,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        companyId: 6,
+        storeId: 6,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },

@@ -93,7 +93,7 @@ export class ErrorService {
       this.loadingCtrl.dismiss();
     }
 
-    async presentFailedAlertInfo(header: string, msg: string, from: string, companyId: number) {
+    async presentFailedAlertInfo(header: string, msg: string, from: string,storeId: number) {
       const alert = await this.alertCtrl.create({
         backdropDismiss: false,
         header: header,
@@ -108,11 +108,11 @@ export class ErrorService {
               }
 
               if(from.includes('profile-tab')) {
-                this.navCtrl.navigateBack(['/home/tabs/profile-tab/favourites/store', companyId], options);
+                this.navCtrl.navigateBack(['/home/tabs/profile-tab/favourites/store', storeId], options);
               } else if (from.includes('stores-tab')) {
-                this.navCtrl.navigateBack(['/home/tabs/stores-tab/store/', companyId] , options);
+                this.navCtrl.navigateBack(['/home/tabs/stores-tab/store/', storeId] , options);
               } else if (from.includes('notifications-tab')) {
-                this.navCtrl.navigateBack(['/home/tabs/notifications-tab/store/', companyId] , options);
+                this.navCtrl.navigateBack(['/home/tabs/notifications-tab/store/', storeId] , options);
               }
             }
           }

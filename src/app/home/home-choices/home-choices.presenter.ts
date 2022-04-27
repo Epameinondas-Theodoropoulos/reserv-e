@@ -119,7 +119,7 @@ export class HomeChoicesPresenter {
         }
     }
 
-    goToStore(company: ListingStores): void {
+    goToStore(store: ListingStores): void {
         const animations: NavigationOptions = {
           animation: enter_leavingAnimation,
           queryParams: {
@@ -127,16 +127,16 @@ export class HomeChoicesPresenter {
           },
         };
         
-        if(company.storeType === StoreTypeIdEnum.barClubs) {
+        if(store.storeType === StoreTypeIdEnum.barClubs) {
             this.storage.set('storeType', StoreTypeIdEnum.bars);
-        } else if(company.storeType === StoreTypeIdEnum.clubsBars) {
+        } else if(store.storeType === StoreTypeIdEnum.clubsBars) {
             this.storage.set('storeType', StoreTypeIdEnum.clubs);
         } else {
-            this.storage.set('storeType', company.storeType);
+            this.storage.set('storeType', store.storeType);
         }
         
 
-        this.navCtrl.navigateForward(['/home/tabs/stores-tab/store', company.id], animations); 
+        this.navCtrl.navigateForward(['/home/tabs/stores-tab/store', store.id], animations); 
     }
     
 }

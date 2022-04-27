@@ -9,7 +9,7 @@ export interface DealStoreSchedule {
     deals: Deals[];
     event: ScheduleEvent;
     price: number;
-    person: number;
+    people: number;
     musics: Music[];
     hasEvent: boolean;
     isOpen: boolean;

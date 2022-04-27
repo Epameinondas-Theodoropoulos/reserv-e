@@ -160,7 +160,7 @@ export class StoreTabService {
 
     setFavouriteStore(storeId: number, favouriteflag: boolean): Observable<any> {
         const request = {
-            companyId: storeId
+            storeId: storeId
         }
 
         return this.authService.userId
@@ -184,7 +184,7 @@ export class StoreTabService {
 
     // getFavouriteStore(storeId: number): Observable<any> {
     //     const request = {
-    //         companyId: storeId
+    //         storeId: storeId
     //     }
     //     return this.authService.userId
     //     .pipe(

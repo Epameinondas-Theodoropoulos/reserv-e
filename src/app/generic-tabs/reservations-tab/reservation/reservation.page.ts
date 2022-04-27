@@ -80,10 +80,10 @@ export class ReservationPage implements OnInit, OnDestroy {
           let diff: any = dat.getTime() - this.wishDate.getTime() ;
           this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
 
-          if(this.reservation?.companyBannerId === 10) {
+          if(this.reservation?.storeBannerId === 10) {
             this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
           } else {
-            // this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.companyBannerId)+")");
+            // this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.storeBannerId)+")");
             this.renderer2.setStyle(this.toolbar.el, 'background-image', "url('https://swiperjs.com/demos/images/nature-1.jpg')");
             
           }
@@ -161,13 +161,13 @@ export class ReservationPage implements OnInit, OnDestroy {
       this.storage.set('dealModal', deal);
       this.storage.set('reservationInfo', reservationInfo);
 
-      this.navCtrl.navigateForward(['home/tabs/reservations-tab/reservation/'+ this.reservation.id +'/editStore/'+ this.reservation.companyId +'/store-step-deals'], animations);
+      this.navCtrl.navigateForward(['home/tabs/reservations-tab/reservation/'+ this.reservation.id +'/editStore/'+ this.reservation.storeId +'/store-step-deals'], animations);
     } else {
       this.storage.set('reservationInfo', reservationInfo);
 
              
       // this.navCtrl.navigateForward(['../../../../../../stores-tab/store/1/store-step2'], animations); //douleuei
-      this.navCtrl.navigateForward(['home/tabs/reservations-tab/reservation/'+ this.reservation.id +'/editStore/'+ this.reservation.companyId +'/store-step2'], animations); 
+      this.navCtrl.navigateForward(['home/tabs/reservations-tab/reservation/'+ this.reservation.id +'/editStore/'+ this.reservation.storeId +'/store-step2'], animations); 
     }
   }
 
@@ -183,7 +183,7 @@ export class ReservationPage implements OnInit, OnDestroy {
       this.storage.set('reviewed-store-details',
        { 
          storeName: this.reservation.storeName,
-         companyId: this.reservation.companyId,
+         storeId: this.reservation.storeId,
         //  reservationId: this.reservation.id
 
        }
