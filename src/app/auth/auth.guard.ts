@@ -83,13 +83,10 @@ export class AuthGuard implements CanLoad {
                   }
                   this.navCtrl.navigateForward('/auth', options);
                 } 
-                
             }
           })
         ),
         catchError(err => {
-          
-          // return of(false);
           return EMPTY;
         })
       }

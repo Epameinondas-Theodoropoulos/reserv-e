@@ -1,6 +1,6 @@
-import { AfterViewInit, Component, ElementRef, Input, OnInit, Renderer2, ViewChild } from "@angular/core";
+import { Component, Input, OnInit, Renderer2, ViewChild } from "@angular/core";
 import { AuthService, AuthResponseData } from "./auth.service";
-import { ActivatedRoute, NavigationExtras, Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import {
   trigger,
   state,
@@ -10,8 +10,8 @@ import {
   keyframes,
   group
 } from "@angular/animations";
-import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, ActionSheetController, IonRadioGroup, IonButton, IonToggle, IonCard, AnimationController, Platform, MenuController } from "@ionic/angular";
-import { FormBuilder, FormGroup, NgForm, Validators } from "@angular/forms";
+import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, Platform, MenuController } from "@ionic/angular";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { StorageService } from "../shared/services/storage.service";
 import { ErrorCodesEnum } from "../shared/models/enums.model";
@@ -20,7 +20,6 @@ import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { ErrorService } from "../shared/services/error.service";
 import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
 import { FacebookLogin, FacebookLoginResponse } from '@capacitor-community/facebook-login';
-import { HttpClient } from '@angular/common/http';
 import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
 import { User } from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
 

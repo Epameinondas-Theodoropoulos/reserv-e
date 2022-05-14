@@ -137,9 +137,9 @@ export class StorePage implements OnInit {
     this.presenter.reservationNow(this.route);
   }
 
-  // checkDay(scheduleDay: Date): Days {
-  //   return this.presenter.checkDay(scheduleDay);
-  // }
+  checkDay(scheduleDay: Date): Days {
+    return this.presenter.checkDay(scheduleDay);
+  }
 
   back(): void {
     this.presenter.back();

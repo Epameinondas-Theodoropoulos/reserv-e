@@ -307,10 +307,10 @@ export class StorePagePresenter {
       this.navCtrl.navigateForward(['store-step2'], animations);
     }
 
-    // checkDay(scheduleDay: Date): Days {
-    //   this.findDay = this.days.find(day => day.id === scheduleDay)
-    //   return this.findDay;
-    // }
+    checkDay(scheduleDay: Date): Days {
+      this.findDay = this.days.find(day => day.id === scheduleDay.getDay())
+      return this.findDay;
+    }
   
     back(): void {
       this.storage.remove('tabBarHeight');

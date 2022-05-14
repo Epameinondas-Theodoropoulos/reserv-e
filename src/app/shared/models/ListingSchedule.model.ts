@@ -12,6 +12,7 @@ export interface ListingSchedule {
     hasEvent: boolean;
     isOpen: boolean;
     dayTimes: DayTimes[];
+    workingHours: string;
 }
 
 export interface ScheduleEvent {

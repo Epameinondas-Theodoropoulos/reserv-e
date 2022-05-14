@@ -102,7 +102,7 @@ export class InfoPage implements OnInit, OnDestroy {
           if(storeDetails) {
             this.storeType = storeDetails.storeType;
             this.store = storeDetails;
-            console.log('Inngo page: ', this.store)
+            console.log('Info page: ', this.store)
             this.isLoading = false;
             if(this.selectedSegment === 'reviews') {
               this.getReviews();

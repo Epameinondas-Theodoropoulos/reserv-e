@@ -51769,7 +51769,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Το Mylos club υπάρχει εδω και 15 χρόνια. \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-
+            phone: '2104903456',
+            facebook: 'https://www.facebook.com/MYLOS-173618299411072',
+            instagram: 'https://www.instagram.com/mylos_petroupoli/'
         },
         participationPoints: true,
         reviewsDetail: [
@@ -51801,6 +51803,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 1),
                 isOpen: true,
                 hasEvent: true,
@@ -51854,6 +51857,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 2),
                 isOpen: true,
                 hasEvent: true,
@@ -51916,6 +51920,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 4),
                 isOpen: true,
                 hasEvent: true,
@@ -51970,6 +51975,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 5),
                 isOpen: true,
                 hasEvent: true,
@@ -52032,6 +52038,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 7),
                 isOpen: true,
                 hasEvent: true,
@@ -52086,6 +52093,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 8),
                 isOpen: true,
                 hasEvent: true,
@@ -52148,6 +52156,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 9),
                 isOpen: true,
                 hasEvent: true,
@@ -52218,6 +52227,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: true,
@@ -52272,6 +52282,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 11),
                 isOpen: true,
                 hasEvent: true,
@@ -52334,6 +52345,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 12),
                 isOpen: true,
                 hasEvent: true,
@@ -52404,6 +52416,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 13),
                 isOpen: true,
                 hasEvent: true,
@@ -52458,6 +52471,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 14),
                 isOpen: true,
                 hasEvent: true,
@@ -52520,6 +52534,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 15),
                 isOpen: true,
                 hasEvent: true,
@@ -52590,6 +52605,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 16),
                 isOpen: true,
                 hasEvent: true,
@@ -52644,6 +52660,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 17),
                 isOpen: true,
                 hasEvent: true,
@@ -52706,6 +52723,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 18),
                 isOpen: true,
                 hasEvent: true,
@@ -52776,6 +52794,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 20),
                 isOpen: true,
                 hasEvent: true,
@@ -52838,6 +52857,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 21),
                 isOpen: true,
                 hasEvent: true,
@@ -52908,6 +52928,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 22),
                 isOpen: true,
                 hasEvent: true,
@@ -52962,6 +52983,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 24),
                 isOpen: true,
                 hasEvent: true,
@@ -53032,6 +53054,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
@@ -53086,6 +53109,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 26),
                 isOpen: true,
                 hasEvent: true,
@@ -53148,6 +53172,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 27),
                 isOpen: true,
                 hasEvent: true,
@@ -53218,6 +53243,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 29),
                 isOpen: true,
                 hasEvent: true,
@@ -53280,6 +53306,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 30),
                 isOpen: true,
                 hasEvent: true,
@@ -53350,6 +53377,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 31),
                 isOpen: true,
                 hasEvent: true,
@@ -53420,6 +53448,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 1),
                 isOpen: true,
                 hasEvent: true,
@@ -53570,7 +53599,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Το Jojo club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-
+            phone: '2104903456',
+            facebook: 'facebook',
+            instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -53602,6 +53633,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: true,
@@ -53664,6 +53696,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 11),
                 isOpen: true,
                 hasEvent: true,
@@ -53734,6 +53767,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 12),
                 isOpen: true,
                 hasEvent: true,
@@ -53804,6 +53838,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 22),
                 isOpen: true,
                 hasEvent: true,
@@ -53903,6 +53938,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\n\n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+            facebook: 'facebook',
+            instagram: 'instagram'
         },
         participationPoints: true,
         reviewsDetail: [
@@ -53934,6 +53972,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: true,
@@ -53982,6 +54021,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 15),
                 isOpen: true,
                 hasEvent: true,
@@ -54036,6 +54076,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
@@ -54092,6 +54133,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 20),
                 isOpen: true,
                 hasEvent: true,
@@ -54228,6 +54270,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+facebook: 'facebook',
+instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -54259,6 +54304,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 9),
                 isOpen: true,
                 hasEvent: true,
@@ -54315,6 +54361,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: false,
@@ -54367,6 +54414,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 22),
                 isOpen: true,
                 hasEvent: false,
@@ -54427,6 +54475,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 19),
                 isOpen: true,
                 hasEvent: false,
@@ -54515,6 +54564,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+facebook: 'facebook',
+instagram: 'instagram'
         },
         barSeats: {
             maxSeats: 4,
@@ -54671,6 +54723,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 15),
                 isOpen: true,
                 hasEvent: false,
@@ -54737,6 +54790,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 20),
                 isOpen: true,
                 hasEvent: false,
@@ -54803,6 +54857,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 31),
                 isOpen: true,
                 hasEvent: true,
@@ -54937,6 +54992,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Το Club with Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+facebook: 'facebook',
+instagram: 'instagram'
         },
         participationPoints: true,
         reviewsDetail: [
@@ -54968,6 +55026,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 9),
                 isOpen: true,
                 hasEvent: false,
@@ -55017,6 +55076,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: false,
@@ -55075,6 +55135,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 18),
                 isOpen: true,
                 hasEvent: true,
@@ -55138,6 +55199,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
@@ -55290,6 +55352,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+            facebook: 'facebook',
+            instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -55321,6 +55386,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 23),
                 isOpen: true,
                 hasEvent: false,
@@ -55387,6 +55453,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 24),
                 isOpen: true,
                 hasEvent: true,
@@ -55441,6 +55508,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
@@ -55584,6 +55652,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+facebook: 'facebook',
+instagram: 'instagram'
         },
         barSeats: {
             maxSeats: 4,
@@ -55740,6 +55811,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 24),
                 isOpen: true,
                 hasEvent: false,
@@ -55806,6 +55878,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: false,
@@ -55872,6 +55945,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 26),
                 isOpen: true,
                 hasEvent: true,
@@ -56015,6 +56089,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Το Bolivar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+facebook: 'facebook',
+instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -56046,6 +56123,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: false,
@@ -56112,6 +56190,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 27),
                 isOpen: true,
                 hasEvent: false,
@@ -56178,6 +56257,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 28),
                 isOpen: true,
                 hasEvent: true,
@@ -56253,6 +56333,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Το Bolivar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+facebook: 'facebook',
+instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -56284,6 +56367,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 12),
                 isOpen: true,
                 hasEvent: false,
@@ -56350,6 +56434,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 13),
                 isOpen: true,
                 hasEvent: true,
@@ -56404,6 +56489,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 25),
                 isOpen: true,
                 hasEvent: true,
@@ -56479,6 +56565,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+facebook: 'facebook',
+instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -56510,6 +56599,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 10),
                 isOpen: true,
                 hasEvent: true,
@@ -56566,6 +56656,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 14),
                 isOpen: true,
                 hasEvent: true,
@@ -56630,6 +56721,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 15),
                 isOpen: true,
                 hasEvent: true,
@@ -56722,6 +56814,9 @@ export let StorePageStoreMock: ListingStore[] = [
         info: {
             about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
+            phone: '2104903456',
+            facebook: 'facebook',
+            instagram: 'instagram'
         },
         barSeats: {
             maxSeats: 2,
@@ -56818,6 +56913,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         weeklySchedule: [
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 24),
                 isOpen: true,
                 hasEvent: false,
@@ -56884,6 +56980,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 30),
                 isOpen: true,
                 hasEvent: false,
@@ -56950,6 +57047,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             },
             {
+                workingHours: '21:00 - 03:00',
                 day: new Date(2022, 4, 31),
                 isOpen: true,
                 hasEvent: true,
@@ -59079,7 +59177,7 @@ export let NOTIFICATIONS: Notifications[] = [
         title: 'Καλώς ήρθατε στην εφαρμογή μας',
         content:'Το Reserve σε ευχαριστεί για την εγγραφή σου. Ελπίζουμε να απολάυσεις τα προνόμια που δίνει η εφαρμογή μας. Η εφαρμογή ξεκίνησε όπως όλες οι καλές ιδέες. Μέσα απο συζητήσεις με φίλους και τις παρέες έιδαμε ότι κάτι λείπει από την Ελληνική αγορά. Ελπίζουμε να σε βοηθήσουμε να έχεις πιο ξεκούραστες αλλά και πιο προσιτές κρατήσεις',
         type: NotificationTypeEnum.GENERAL,
-        storeId: 0
+        storeId: null
     },
     {
         id: 2,
@@ -59110,7 +59208,7 @@ export let NOTIFICATIONS: Notifications[] = [
         title: 'Ενημέρωση από Reserve',
         content: 'Σας ενημερώνουμε ότι λόγο ότι είστε εξαιρετικός χρήστης της εφαρμογής μας σας δίνουμε το κουπόνι AS234fd για να το χρησιμοποιείσεται σε όποια κράτηση θέλετε',
         type: NotificationTypeEnum.GENERAL,
-        storeId: 0
+        storeId: null
     }
 ]
 

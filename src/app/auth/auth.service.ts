@@ -198,8 +198,7 @@ export class AuthService implements OnDestroy {
       }),
       //I will need the map operator to convert that data I'm extracting from the storage to something I can use for actually creating a user object
       map(storedData => {
-        if(!storedData)
-        {
+        if(!storedData) {
           return null;
         }
 
@@ -233,8 +232,7 @@ export class AuthService implements OnDestroy {
         return user;
       }),
       tap((user: User) => {
-        if(user)
-        {
+        if(user) {
           this._user.next(user);
           this.storeAuthData(user);
           // this.autoLogout(user.tokenDuration);
@@ -243,7 +241,7 @@ export class AuthService implements OnDestroy {
       map(user => {
         if(guard === 'AuthGuard') {
             return true;
-          }
+        }
         return !!user;
       })
     );
@@ -320,7 +318,7 @@ export class AuthService implements OnDestroy {
 
   
   signup(credentials: {email, password, firstname, lastname}) {
-    credentials['role'] = 'simpleUser';
+    credentials['role'] = 'simple-user';
     const request = credentials;
     return this.appHttpClient
       .post(environment.endpoints.auth.register, request )

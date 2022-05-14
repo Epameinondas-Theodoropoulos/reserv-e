@@ -94,8 +94,9 @@
     -->
 
     <ion-item lines="full" class="titlos native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
-      <ion-label slot="start" class="program-label">Πρόγραμμα 7 ημερών</ion-label>
+      <ion-label slot="start" class="program-label">Πρόγραμμα</ion-label>
     </ion-item>
+    
     <ion-item class="native" *ngIf="storeListingDetails.weeklySchedule && storeListingDetails.weeklySchedule.length > 0">
       <ion-grid class="program">
         <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeListingDetails.weeklySchedule | slice:0:7;" >

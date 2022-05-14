@@ -1010,6 +1010,7 @@ export class StoreStep2Presenter {
 
   checkAvailability(): void {
     this.availabilityLoading = true;
+    debugger;
     const dateFrom: Date = new Date(Date.now());
     const dateTo: Date = addWeeks(endOfWeek(dateFrom), 3.6);
     this.subs.push(this.storeStep2Service
@@ -1314,6 +1315,7 @@ export class StoreStep2Presenter {
   }
 
   fetchBarSeats(): void {
+    debugger;
     this.fetchBarSeatsInfoSub?.unsubscribe();
     this.fetchBarSeatsInfoSub = this.fetchBarSeatsSubject$.subscribe(resp => {
       // every time that the day changes should unsubscribe and begin a new interval
@@ -1433,6 +1435,7 @@ export class StoreStep2Presenter {
   }
 
   fetchBarSeatsInfo(): void {
+    debugger;
     if(this.reservationDay?.inMonth) {
       this.subs.push(this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id).subscribe(barSeatsReservedSeats => {
         console.log('---FetchBarInfo---');

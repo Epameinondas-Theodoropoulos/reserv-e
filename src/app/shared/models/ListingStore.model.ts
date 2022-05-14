@@ -30,6 +30,9 @@ export interface ListingStore {
     info: {
         about: string;
         terms: string;
+        phone: string;
+        facebook: string;
+        instagram: string;
     }
 }
 export interface Seats {
