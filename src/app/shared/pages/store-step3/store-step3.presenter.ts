@@ -24,6 +24,8 @@ import { CountdownComponent, CountdownConfig, CountdownEvent, CountdownStatus } 
 import { Subscription } from 'rxjs';
 import { TempSeats } from '../../models/TempSeats.model';
 import { PointsConfiguration } from '../../models/PointsOffers.model';
+import { ErrorReportPage } from 'src/app/side-menu/error-report/error-report.page';
+import { environment } from 'src/environments/environment';
 
 @Injectable()
 export class StoreStep3PagePresenter {
@@ -470,70 +472,83 @@ export class StoreStep3PagePresenter {
 
   completeReservation(from: string, reservationId: number, route: ActivatedRoute): void {
 
-    if(!this.reservationForm.valid) {
-      return;
-    }
-
-    const formValue = this.reservationForm.value;
-    const reservation: Reservation = {
-      fullname: formValue.fullname,
-      phone: formValue.phone,
-      couponcode: formValue.couponcode,
-      pointsburned: parseInt(formValue.pointsburned),
-      discount: formValue.discount,
-      storeId: parseInt(formValue.storeId),
-      wishDate: formValue.wishdate,
-      bottles: parseInt(formValue.bottles),
-      price: parseInt(formValue.price),
-      people: parseInt(formValue.people),
-      comment: formValue.comment,
-      dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
-      id: reservationId,
-      liveStagesInfo: formValue.liveStagesInfo,
-      barSelectedSeats: formValue.barSelectedSeats
-    }
-
-    this.storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
-      const finalReservationInfo: FinalReservationInfo = {
-        wishDate: reservation.wishDate,
-        storeName: preReservationDetails.name,
-        storeType: preReservationDetails.storeType,
-        address: preReservationDetails.address
+    if(environment.testingUsers) {
+      this.modalCtrl.create({
+        backdropDismiss: false,
+        component: ErrorReportPage,
+        componentProps: {
+          testUserReport: true
+        }
+      }).then((modalEl: HTMLIonModalElement) => {
+        modalEl.present();
+        
+      })
+    } else {
+      if(!this.reservationForm.valid) {
+        return;
       }
-      this.storage.set('finalReservationInfo', finalReservationInfo);
-      this.storage.remove('preReservationDetails');
-    });
-
-    
-    let animations: NavigationOptions;
-
-    if(from === 'profile-tab') {
+  
+      const formValue = this.reservationForm.value;
+      const reservation: Reservation = {
+        fullname: formValue.fullname,
+        phone: formValue.phone,
+        couponcode: formValue.couponcode,
+        pointsburned: parseInt(formValue.pointsburned),
+        discount: formValue.discount,
+        storeId: parseInt(formValue.storeId),
+        wishDate: formValue.wishdate,
+        bottles: parseInt(formValue.bottles),
+        price: parseInt(formValue.price),
+        people: parseInt(formValue.people),
+        comment: formValue.comment,
+        dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
+        id: reservationId,
+        liveStagesInfo: formValue.liveStagesInfo,
+        barSelectedSeats: formValue.barSelectedSeats
+      }
+  
+      this.storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
+        const finalReservationInfo: FinalReservationInfo = {
+          wishDate: reservation.wishDate,
+          storeName: preReservationDetails.name,
+          storeType: preReservationDetails.storeType,
+          address: preReservationDetails.address
+        }
+        this.storage.set('finalReservationInfo', finalReservationInfo);
+        this.storage.remove('preReservationDetails');
+      });
+  
+      
+      let animations: NavigationOptions;
+  
+      if(from === 'profile-tab') {
+          animations = {
+            relativeTo: route,
+              animation: enteringAnimation,
+              // deixnei ta params giati apo katw to vazw san string
+              // queryParamsHandling: 'merge',
+              // queryParams: {
+              //   fromPage: null,
+              //   fromTab: null
+              // },
+              state: {
+                reservation
+              }
+            } 
+      } else {
         animations = {
-          relativeTo: route,
-            animation: enteringAnimation,
-            // deixnei ta params giati apo katw to vazw san string
-            // queryParamsHandling: 'merge',
-            // queryParams: {
-            //   fromPage: null,
-            //   fromTab: null
-            // },
+            animation: enter_leavingAnimation,
             state: {
               reservation
             }
-          } 
-    } else {
-      animations = {
-          animation: enter_leavingAnimation,
-          state: {
-            reservation
           }
-        }
+      }
+      
+      const url = this.router.url.replace('store-step3', 'confirmation');
+      this.navCtrl.navigateForward(url, animations).then(() => {
+        this.reservationForm.reset();
+      });
     }
-    
-    const url = this.router.url.replace('store-step3', 'confirmation');
-    this.navCtrl.navigateForward(url, animations).then(() => {
-      this.reservationForm.reset();
-    });
   }
 
   countdownEvent(event: CountdownEvent): void {

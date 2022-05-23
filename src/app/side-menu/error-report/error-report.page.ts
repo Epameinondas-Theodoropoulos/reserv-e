@@ -1,6 +1,6 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NavController, MenuController } from '@ionic/angular';
+import { NavController, MenuController, ModalController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { leavingAnimation } from 'src/app/shared/animation';
 import { SideMenuService } from 'src/app/shared/services/side-menu.service';
@@ -14,6 +14,7 @@ export class ErrorReportPage implements OnInit, OnDestroy {
 
   logariasmosForm: FormGroup;
   loading: boolean;
+  @Input() testUserReport: boolean = false;
 
   get email() {
     return this.logariasmosForm.get('email');
@@ -32,13 +33,14 @@ export class ErrorReportPage implements OnInit, OnDestroy {
     private navCtrl: NavController,
     private menuCtrl: MenuController,
     private fb: FormBuilder,
+    private modalCtrl: ModalController,
   ) { }
 
   ngOnInit(): void {
     this.logariasmosForm = this.fb.group({
       email: [null, [Validators.required, Validators.email]],
       fullname: [null, [Validators.required, Validators.minLength(5)]],
-      desciption: [null, [Validators.required, Validators.minLength(40), Validators.maxLength(600)]],
+      desciption: [' ', [Validators.required, Validators.minLength(40), Validators.maxLength(600)]],
     });
 
     this.loading = true;
@@ -63,13 +65,18 @@ export class ErrorReportPage implements OnInit, OnDestroy {
   }
 
   back(): void {
-    let animations: NavigationOptions = {
-      animation: leavingAnimation,
+    if (this.testUserReport) {
+      this.modalCtrl.dismiss();
+    } else {
+      let animations: NavigationOptions = {
+        animation: leavingAnimation,
+      }
+  
+      this.navCtrl.navigateBack(['/home/tabs/home-choices'], animations).finally(() => {
+        this.menuCtrl.open('m1');
+      });
     }
 
-    this.navCtrl.navigateBack(['/home/tabs/home-choices'], animations).finally(() => {
-      this.menuCtrl.open('m1');
-    });
   }
 
   ngOnDestroy() {

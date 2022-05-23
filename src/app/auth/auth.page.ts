@@ -20,9 +20,8 @@ import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { ErrorService } from "../shared/services/error.service";
 import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
 import { FacebookLogin, FacebookLoginResponse } from '@capacitor-community/facebook-login';
+// import { User } from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
 import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
-import { User } from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
-
 
 @Component({
   selector: "app-auth",
@@ -85,10 +84,10 @@ export class AuthPage implements OnInit {
   ionViewDidEnter(): void {
     this.renderer.setAttribute(this.content.el, 'style', '--background: url(' + this.contentimg + ') 0 0/100% 100% no-repeat');
     this.menuCtrl.enable(false, 'm1');
-    if (!this.platform.is('android') && !this.platform.is('ios')) {
-      GoogleAuth.init();
-    }
-
+    // if (!this.platform.is('android') && !this.platform.is('ios')) {
+    //   GoogleAuth.initialize();
+    // }
+    GoogleAuth.initialize();
   }
 
   onSubmit(): void {

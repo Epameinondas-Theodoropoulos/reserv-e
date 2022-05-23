@@ -62,7 +62,8 @@ export class CalendarComponent implements OnInit {
   constructor(
   ) { }
 
-  ngOnInit() {}
+  ngOnInit() {
+  }
 
   beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
     if(this.emitOnlyOne) {

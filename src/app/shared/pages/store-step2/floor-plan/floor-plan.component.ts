@@ -5,7 +5,7 @@ import { FloorPlanChoicesEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/
 import { SeatInfoDetails, SeatsInfo, SelectedSeatsInfo } from 'src/app/shared/models/SeatsInfo.model';
 import { MonthViewDay } from "calendar-utils";
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
-import { LOGO_ANAVAILABLE, LOGO_IMAGE } from 'src/app/shared/services/mock-data.service';
+import { LOGO_ANAVAILABLE, LOGO_IMAGE } from 'src/app/shared/services/Files.service';
 import { FloorPlanInfo, ReservedSeatsInfo } from 'src/app/shared/models/FloorPlanInfo.model';
 import { ListingStore } from 'src/app/shared/models/ListingStore.model';
 

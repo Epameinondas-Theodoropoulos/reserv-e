@@ -11,7 +11,7 @@
     "GoogleAuth": {
       "scopes": ["profile", "email"],
       "serverClientId": "111202837119-2rsbtgl88lrtu3emvvsnb97rpugdv7bi.apps.googleusercontent.com",
-      "forceCodeForRefreshToken" : false
+      "forceCodeForRefreshToken" : true
     }
   },
   "cordova": {}

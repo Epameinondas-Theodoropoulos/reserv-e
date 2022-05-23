@@ -129,7 +129,7 @@ export class RegisterPage implements OnInit {
   ionViewDidEnter() {
     this.renderer.setAttribute(this.content.el, 'style', '--background: url(' + this.contentimg + ') 0 0/100% 100% no-repeat');
     if (!this.platform.is('android') && !this.platform.is('ios')) {
-      GoogleAuth.init();
+      GoogleAuth.initialize();
     }
   }
 

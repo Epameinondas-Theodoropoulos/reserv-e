@@ -60,13 +60,12 @@ export class SideMenuService {
                 });
             }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση του λογαριασμού', 'no-user');
-                return EMPTY;
+                return of({ fullname: { firstname: '', lastname: '', }, email: '' });
             })
         );
     }
 
-    saveNewsLetters(newsletters: boolean) {
+    saveNewsLetters(newsletters: boolean): Observable<boolean> {
         return this.authService.userId
         .pipe(
             take(1),

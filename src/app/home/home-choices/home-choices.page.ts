@@ -4,7 +4,8 @@ import SwiperCore, { Autoplay, Keyboard, Pagination, Scrollbar, SwiperOptions, Z
 import { IonicSlides } from '@ionic/angular';
 import { HomeChoicesPresenter } from './home-choices.presenter';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
-import { LOGO_IMAGE, NEW_STORE_IMAGES } from 'src/app/shared/services/mock-data.service';
+import { NEW_STORE_IMAGES } from 'src/app/shared/services/mock-data.service';
+import { LOGO_IMAGE } from 'src/app/shared/services/Files.service';
 import { SwiperComponent } from 'swiper/angular';
 import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { FeaturedEvents } from 'src/app/shared/models/FeaturedEvents.model';

@@ -10,7 +10,8 @@ import * as moment from 'moment';
 import { Availability } from "../models/Availability.model";
 import { ErrorService } from "./error.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, StorePageStoreMock, SVGTEST } from "./mock-data.service";
+import { BAR_SEATS_INFO_1, BAR_SEATS_INFO_2, FLOOR_PLAN_INFO_1, FLOOR_PLAN_INFO_2, StorePageStoreMock } from "./mock-data.service";
+import { SVGTEST } from "./Files.service";
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model";
 import { BarReservedSeats } from "../models/BarSeatsInfo.model";
 import { MonthViewDay } from "calendar-utils";
@@ -378,6 +379,7 @@ export class StoreStep2Service {
                     // throw new Error(ErrorCodesEnum.NO_AVAILABILITY); prosorina off giati den douleuei to apo panw endpoint
                 }
             }),
+            delay(1500),
             catchError(error => {
                 console.log(error)
                 if(this.router.url.includes('reservations-tab')) {

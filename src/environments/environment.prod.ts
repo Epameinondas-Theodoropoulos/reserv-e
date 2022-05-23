@@ -1,5 +1,7 @@
 export const environment = {
   production: true,
+  mapsKey: 'AIzaSyCMKrsFXjc0gkxkmxAY3AQPDKj9FyFVb2s',
+  testingUsers: true,
   domain: 'https://backend.res-e-rve.gr/rest/api/',
   endpoints: {
     auth: {

@@ -9,9 +9,10 @@ import { ApplicationHttpClient } from "../shared/services/base-data.service";
 import { StorageService } from "../shared/services/storage.service";
 import { faUserGraduate } from "@fortawesome/free-solid-svg-icons";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
-import { User as GoogleUser} from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
+import { User as GoogleUser} from "@codetrix-studio/capacitor-google-auth/dist/esm/definitions";
 import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
-import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
+import { GoogleAuth } from "@codetrix-studio/capacitor-google-auth";
+
 
 export interface AuthResponseData {
   // kind: string;
