@@ -57,8 +57,6 @@ export class CalendarComponent implements OnInit {
 
   @Input() emitOnlyOne: boolean = true;
 
-  @ViewChild('dataContainer') dataContainer: ElementRef;
-
   constructor(
   ) { }
 

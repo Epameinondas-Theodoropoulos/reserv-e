@@ -59,15 +59,15 @@ export class StoreTabService {
         .pipe (
             // delay(500),
             tap((stores: ListingStores[]) =>{
-                if(type === StoreTypeIdEnum.clubs || type === StoreTypeIdEnum.clubsBars) {
-                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.clubs || s.storeType === StoreTypeIdEnum.clubsBars);
+                if(type === StoreTypeIdEnum.CLUBS || type === StoreTypeIdEnum.CLUBS_BARS) {
+                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.CLUBS || s.storeType === StoreTypeIdEnum.CLUBS_BARS);
                     this._listingStores.next(s);
-                } else if(type === StoreTypeIdEnum.rakadika) {
-                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.rakadika));
-                } else if(type === StoreTypeIdEnum.liveStages) {
-                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.liveStages));
-                } else if(type === StoreTypeIdEnum.bars) {
-                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.bars || s.storeType === StoreTypeIdEnum.barClubs);
+                } else if(type === StoreTypeIdEnum.RAKADIKA) {
+                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.RAKADIKA));
+                } else if(type === StoreTypeIdEnum.LIVESTAGES) {
+                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.LIVESTAGES));
+                } else if(type === StoreTypeIdEnum.BARS) {
+                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.BARS || s.storeType === StoreTypeIdEnum.BAR_CLUBS);
                     this._listingStores.next(s);
                 }
             }),

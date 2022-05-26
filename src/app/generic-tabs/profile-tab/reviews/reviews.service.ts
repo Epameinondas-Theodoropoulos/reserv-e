@@ -217,6 +217,7 @@ export class ReviewsService {
                                         pointswon: reservation.pointswon, 
                                         reservationSeatsInfo: reservation.reservationSeatsInfo,
                                         reservationBarSeatsInfo: reservation.reservationBarSeatsInfo,
+                                        confirmed: reservation.confirmed
                                         // storeOpen: reservation.storeOpen
                                     };
                                 } else {

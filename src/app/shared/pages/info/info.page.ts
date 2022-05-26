@@ -156,16 +156,16 @@ export class InfoPage implements OnInit, OnDestroy {
 
     let store: string;
     switch(this.storeType){
-      case (StoreTypeIdEnum.clubs || StoreTypeIdEnum.clubsBars):
+      case (StoreTypeIdEnum.CLUBS || StoreTypeIdEnum.CLUBS_BARS):
          store = 'Club'
          break;
-      case StoreTypeIdEnum.liveStages: 
+      case StoreTypeIdEnum.LIVESTAGES: 
          store = 'Μπουζούκια'
          break;
-      case StoreTypeIdEnum.rakadika: 
+      case StoreTypeIdEnum.RAKADIKA: 
          store = 'Ρακάδικο'
          break;
-      case (StoreTypeIdEnum.bars || StoreTypeIdEnum.barClubs): 
+      case (StoreTypeIdEnum.BARS || StoreTypeIdEnum.BAR_CLUBS): 
         store = 'Bar-Beach Bars'
         break;
     }

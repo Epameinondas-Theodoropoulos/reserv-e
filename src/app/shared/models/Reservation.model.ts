@@ -16,8 +16,9 @@ export interface Reservation {
     comment: string;
     dealId: number;
     id: number;
-    liveStagesInfo: LiveStagesInfoForm,
-    barSelectedSeats: BarSeatsInfoDetails[] 
+    liveStagesInfo: LiveStagesInfoForm;
+    barSelectedSeats: BarSeatsInfoDetails[];
+    notReal: boolean;
 }
 
 export interface LiveStagesInfoForm {

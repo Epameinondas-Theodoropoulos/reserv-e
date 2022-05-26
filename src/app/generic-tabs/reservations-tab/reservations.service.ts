@@ -250,6 +250,7 @@ export class ReservationsService {
                         pointswon: reservationInfo.pointswon,
                         reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
                         reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo,
+                        confirmed: reservationInfo.confirmed
                         // storeOpen: reservationInfo.storeOpen
                     };
                 } else {

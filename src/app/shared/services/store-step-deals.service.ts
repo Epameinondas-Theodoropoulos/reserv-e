@@ -52,7 +52,7 @@ export class StoreStepDealsService {
                         storeType
                     }
                     
-                    if(storeType === StoreTypeIdEnum.rakadika) {
+                    if(storeType === StoreTypeIdEnum.RAKADIKA) {
                         console.log('Deal Availiability Rakadika: ', StepDealsAvailabilityRakadika);
                         if(!StepDealsAvailabilityRakadika.availability) {
                             StepDealsAvailabilityRakadika.dayTimes = [];
@@ -74,7 +74,7 @@ export class StoreStepDealsService {
                 //     console.log('Step-Deals Availability For Spesific Day: ', availability)
 
                 //     // sta rakadika exei sxesi me tin wra gia ta deals. Sta club - mpouzoukia theloume mono tin wra kratisis kai an yparxei xwritikotita
-                //     if(storeType === StoreTypeIdEnum.rakadika) {
+                //     if(storeType === StoreTypeIdEnum.RAKADIKA) {
                 //             const newMap = {
                 //                 availability,
                 //                 dayTimes: [
@@ -150,7 +150,7 @@ export class StoreStepDealsService {
             map(storeSchedule => {
                 // let storeSchedule = storeSchedule
                 let mapStoreSchedule;
-                if(store.storeType === StoreTypeIdEnum.bars || store.storeType === StoreTypeIdEnum.clubsBars || store.storeType === StoreTypeIdEnum.liveStagesBars) {
+                if(store.storeType === StoreTypeIdEnum.BARS || store.storeType === StoreTypeIdEnum.CLUBS_BARS || store.storeType === StoreTypeIdEnum.LIVESTAGES_BARS) {
                     mapStoreSchedule = {
                         ...storeSchedule,
                         maxPeople: store.maxPeople,

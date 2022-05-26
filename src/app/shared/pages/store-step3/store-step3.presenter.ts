@@ -291,9 +291,9 @@ export class StoreStep3PagePresenter {
           if
           (
             (
-              this.preReservationDetails.storeType === StoreTypeIdEnum.clubs ||
-              this.preReservationDetails.storeType === StoreTypeIdEnum.liveStages ||
-              this.preReservationDetails.storeType === StoreTypeIdEnum.barClubs
+              this.preReservationDetails.storeType === StoreTypeIdEnum.CLUBS ||
+              this.preReservationDetails.storeType === StoreTypeIdEnum.LIVESTAGES ||
+              this.preReservationDetails.storeType === StoreTypeIdEnum.BAR_CLUBS
             ) &&
             (
               !this.preReservationDetails.liveStagesInfo ||
@@ -325,7 +325,7 @@ export class StoreStep3PagePresenter {
             this.reservationForm.patchValue({price: 0});
             this.initCountDown();
           } else if(this.preReservationDetails.barSelectedSeats?.length > 0 &&
-            (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)
+            (this.preReservationDetails.storeType === StoreTypeIdEnum.BARS || this.preReservationDetails.storeType === StoreTypeIdEnum.CLUBS_BARS)
             ) {
             this.barSelectedSeats = this.preReservationDetails.barSelectedSeats;
             this.barSeats = this.preReservationDetails.barSelectedSeats.map(s => {
@@ -347,7 +347,7 @@ export class StoreStep3PagePresenter {
             this.enableCountdown = false;
           }
           
-          if(this.preReservationDetails.storeType === StoreTypeIdEnum.rakadika) {
+          if(this.preReservationDetails.storeType === StoreTypeIdEnum.RAKADIKA) {
             const discount: number = parseInt(this.preReservationDetails.time.discount) ;
             this.reservationForm.patchValue({discount : discount.toString()})
             const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
@@ -447,7 +447,7 @@ export class StoreStep3PagePresenter {
       };
       this.storeStep3Service.reserveTempSeats(tempSeats);
     } else if(this.barSelectedSeats?.length > 0 &&
-      (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)) {   
+      (this.preReservationDetails.storeType === StoreTypeIdEnum.BARS || this.preReservationDetails.storeType === StoreTypeIdEnum.CLUBS_BARS)) {   
       const tempSeats: TempSeats = {
         barSeats: this.barSeats,
         tempReserved: true,
@@ -472,6 +472,42 @@ export class StoreStep3PagePresenter {
 
   completeReservation(from: string, reservationId: number, route: ActivatedRoute): void {
 
+    if(!this.reservationForm.valid) {
+        return;
+    }
+
+
+    /***
+     * SOS SOS SOS SOS SOS SOS
+     * Να φυγει το not real
+     */
+
+    const formValue = this.reservationForm.value;
+    const reservation: Reservation = {
+      fullname: formValue.fullname,
+      phone: formValue.phone,
+      couponcode: formValue.couponcode,
+      pointsburned: parseInt(formValue.pointsburned),
+      discount: formValue.discount,
+      storeId: parseInt(formValue.storeId),
+      wishDate: formValue.wishdate,
+      bottles: parseInt(formValue.bottles),
+      price: parseInt(formValue.price),
+      people: parseInt(formValue.people),
+      comment: formValue.comment,
+      dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
+      id: reservationId,
+      liveStagesInfo: formValue.liveStagesInfo,
+      barSelectedSeats: formValue.barSelectedSeats,
+      notReal: true
+    }
+
+
+    /***
+     * SOS SOS SOS SOS SOS SOS
+     * Προσωρινό μέχρι να δοκιμαστεί η εφαρμογή
+     */
+
     if(environment.testingUsers) {
       this.modalCtrl.create({
         backdropDismiss: false,
@@ -481,31 +517,15 @@ export class StoreStep3PagePresenter {
         }
       }).then((modalEl: HTMLIonModalElement) => {
         modalEl.present();
-        
+        this.storeStep3Service.sendReservation(reservation).subscribe(resp => {
+
+          // an den ginei i kratisi gia kapoion logo
+          if(!resp) {
+
+          }
+        });
       })
     } else {
-      if(!this.reservationForm.valid) {
-        return;
-      }
-  
-      const formValue = this.reservationForm.value;
-      const reservation: Reservation = {
-        fullname: formValue.fullname,
-        phone: formValue.phone,
-        couponcode: formValue.couponcode,
-        pointsburned: parseInt(formValue.pointsburned),
-        discount: formValue.discount,
-        storeId: parseInt(formValue.storeId),
-        wishDate: formValue.wishdate,
-        bottles: parseInt(formValue.bottles),
-        price: parseInt(formValue.price),
-        people: parseInt(formValue.people),
-        comment: formValue.comment,
-        dealId: formValue.dealInfo ? formValue.dealInfo.id : 0,
-        id: reservationId,
-        liveStagesInfo: formValue.liveStagesInfo,
-        barSelectedSeats: formValue.barSelectedSeats
-      }
   
       this.storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
         const finalReservationInfo: FinalReservationInfo = {
@@ -556,7 +576,7 @@ export class StoreStep3PagePresenter {
       
       let tempSeats: TempSeats;
       if(this.barSelectedSeats?.length > 0 &&
-        (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)) {
+        (this.preReservationDetails.storeType === StoreTypeIdEnum.BARS || this.preReservationDetails.storeType === StoreTypeIdEnum.CLUBS_BARS)) {
         tempSeats = {
           barSeats: this.barSeats,
           tempReserved: false,
@@ -591,7 +611,7 @@ export class StoreStep3PagePresenter {
       }
       this.storeStep3Service.reserveTempSeats(tempSeats);
     } else if(this.barSelectedSeats?.length > 0 &&
-      (this.preReservationDetails.storeType === StoreTypeIdEnum.bars || this.preReservationDetails.storeType === StoreTypeIdEnum.clubsBars)) {
+      (this.preReservationDetails.storeType === StoreTypeIdEnum.BARS || this.preReservationDetails.storeType === StoreTypeIdEnum.CLUBS_BARS)) {
       const tempSeats: TempSeats = {
         barSeats: this.barSeats,
         tempReserved: true,

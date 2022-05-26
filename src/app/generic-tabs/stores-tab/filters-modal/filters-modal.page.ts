@@ -81,7 +81,7 @@ export class FiltersModalPage implements OnInit, OnDestroy {
       
           if(storeType) {
             this.storeType = storeType;
-            if(this.storeType === StoreTypeIdEnum.rakadika || this.storeType === StoreTypeIdEnum.liveStages) {
+            if(this.storeType === StoreTypeIdEnum.RAKADIKA || this.storeType === StoreTypeIdEnum.LIVESTAGES) {
               this.selectedSegment = 'choices';
             }
           }
@@ -97,7 +97,7 @@ export class FiltersModalPage implements OnInit, OnDestroy {
             this.musics.filter(music => !(this.musicFilters.some(m => m.id === music.id))).forEach(m => m.isChecked = false);
     
             this.deals.isChecked = this.optionsFilters.includes('Deals') ? true : false;
-            if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.clubsBars || this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.barClubs) {
+            if(this.storeType === StoreTypeIdEnum.CLUBS || this.storeType === StoreTypeIdEnum.CLUBS_BARS || this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.BAR_CLUBS) {
               this.party.isChecked = this.optionsFilters.includes('Parties')  ? true : false;
             } else {
               this.live.isChecked = this.optionsFilters.includes('Lives')  ? true : false;

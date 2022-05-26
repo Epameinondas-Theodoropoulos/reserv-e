@@ -1,12 +1,15 @@
 import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
-import { EMPTY, forkJoin, Observable, of, Subject } from "rxjs";
+import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
 import { catchError, delay, map, switchMap, take } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { Details } from "src/app/shared/models/Details.model";
 import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/base-data.service";
+import { environment } from "src/environments/environment";
+import { ErrorCodesEnum } from "../models/enums.model";
 import { PointsConfiguration } from "../models/PointsOffers.model";
+import { Reservation } from "../models/Reservation.model";
 import { TempSeats } from "../models/TempSeats.model";
 import { ErrorService } from "./error.service";
 import { DETAILS, POINTS_OFFERS } from "./mock-data.service";
@@ -115,5 +118,28 @@ export class StoreStep3Service {
 
     reserveTempSeats(tempSeats: TempSeats): void {
         this._tempSeats.next(tempSeats);
+    }
+
+    sendReservation(reservation: Reservation): Observable<boolean> {
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                console.log(reservation)
+                if(!userId) {
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
+                }   
+
+                // return of(true);
+                return this.appHttpClient.post<boolean>(environment.endpoints.store.reservation, reservation);
+            }),
+            catchError(error => {
+                // Prepei na epistrefei error se periptwsi pou egine kratisi alla i thesi i i diathesimotita den einai pleon  diathesimi. Me ayto to 
+                // error tha ton gyrname pisw sthn kratisi sto step2 me ena minima: 'I diathesimotita teleiwse gia thn thesi pou epilexate'
+                this.errorService.generalFailedAlert('Οουπς', 'Πρόβλημα στην αποστολή της κράτησης');
+                return of(false);
+
+            })
+        )
     }
 }

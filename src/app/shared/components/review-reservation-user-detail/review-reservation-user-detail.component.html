@@ -33,21 +33,21 @@
       Ημερομηνία
     </ion-label>
     <ion-label  *ngIf="
-      reservation.storeType === storeTypeIdEnum.rakadika ||
-      ((reservation.storeType === storeTypeIdEnum.liveStages ||
-        reservation.storeType === storeTypeIdEnum.clubs ||
-        reservation.storeType === storeTypeIdEnum.barClubs ||
-        reservation.storeType === storeTypeIdEnum.bars ||
-        reservation.storeType === storeTypeIdEnum.clubsBars) &&
+      reservation.storeType === storeTypeIdEnum.RAKADIKA ||
+      ((reservation.storeType === storeTypeIdEnum.LIVESTAGES ||
+        reservation.storeType === storeTypeIdEnum.CLUBS ||
+        reservation.storeType === storeTypeIdEnum.BAR_CLUBS ||
+        reservation.storeType === storeTypeIdEnum.BARS ||
+        reservation.storeType === storeTypeIdEnum.CLUBS_BARS) &&
       reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0 && 
       !reservation.reservationBarSeatsInfo)">
       Άτομα
     </ion-label>
-    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.dealId" >
+    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.RAKADIKA && reservation.dealId" >
       Τιμή
     </ion-label>
     <ion-label *ngIf="
-    ((reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs) &&
+    ((reservation.storeType === storeTypeIdEnum.LIVESTAGES || reservation.storeType === storeTypeIdEnum.CLUBS || reservation.storeType === storeTypeIdEnum.BAR_CLUBS) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
       Μπουκάλια
     </ion-label>
@@ -60,25 +60,25 @@
     <ion-label>
         {{ reservation.wishDate | date:'d/M/yy':'el' }}
     </ion-label>
-    <ion-label *ngIf="(reservation.storeType === storeTypeIdEnum.rakadika && (reservation.dealId || reservation.price === 0)) ||
-    ((reservation.storeType === storeTypeIdEnum.liveStages ||
-    reservation.storeType === storeTypeIdEnum.clubs ||
-    reservation.storeType === storeTypeIdEnum.barClubs ||
-    reservation.storeType === storeTypeIdEnum.bars ||
-    reservation.storeType === storeTypeIdEnum.clubsBars) &&
+    <ion-label *ngIf="(reservation.storeType === storeTypeIdEnum.RAKADIKA && (reservation.dealId || reservation.price === 0)) ||
+    ((reservation.storeType === storeTypeIdEnum.LIVESTAGES ||
+    reservation.storeType === storeTypeIdEnum.CLUBS ||
+    reservation.storeType === storeTypeIdEnum.BAR_CLUBS ||
+    reservation.storeType === storeTypeIdEnum.BARS ||
+    reservation.storeType === storeTypeIdEnum.CLUBS_BARS) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0 && 
     !reservation.reservationBarSeatsInfo)">
       {{ reservation.people }}
      </ion-label>
 
-    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.price > 0 && !reservation.dealId">
+    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.RAKADIKA && reservation.price > 0 && !reservation.dealId">
       {{ reservation.people }} x {{reservation.price}}€
     </ion-label>
-    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.price > 0 && reservation.dealId">
+    <ion-label *ngIf="reservation.storeType === storeTypeIdEnum.RAKADIKA && reservation.price > 0 && reservation.dealId">
       {{reservation.price}}€
     </ion-label>
 
-    <ion-label *ngIf="((reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs) &&
+    <ion-label *ngIf="((reservation.storeType === storeTypeIdEnum.LIVESTAGES || reservation.storeType === storeTypeIdEnum.CLUBS || reservation.storeType === storeTypeIdEnum.BAR_CLUBS) &&
     reservation.reservationSeatsInfo?.selectedSeatsInfo.length <= 0)">
         {{ reservation.bottles }} x {{reservation.price}}€
     </ion-label>
@@ -95,7 +95,7 @@
     <ion-label slot="end" class="ion-text-wrap deal-label"> {{reservation.dealDescription}} </ion-label>
   </ion-item>
 
-  <ion-item *ngIf="reservation.storeType === storeTypeIdEnum.rakadika && reservation.discount !== '0'" class="discount">
+  <ion-item *ngIf="reservation.storeType === storeTypeIdEnum.RAKADIKA && reservation.discount !== '0'" class="discount">
     <ion-chip slot="start" color="success" >
       <ion-label>Έκπτωση</ion-label>
     </ion-chip>
@@ -113,7 +113,7 @@
 </ion-item>
 
 <ion-grid class="grid-seats" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 &&
-  (reservation.storeType === storeTypeIdEnum.liveStages || reservation.storeType === storeTypeIdEnum.clubs || reservation.storeType === storeTypeIdEnum.barClubs)">
+  (reservation.storeType === storeTypeIdEnum.LIVESTAGES || reservation.storeType === storeTypeIdEnum.CLUBS || reservation.storeType === storeTypeIdEnum.BAR_CLUBS)">
   <ion-row *ngFor="let slcSeat of reservation.reservationSeatsInfo?.selectedSeatsInfo">
     <ion-col size="6">
       <ion-item lines="none" class="seat-item-1">
@@ -133,7 +133,7 @@
   </ion-row>
 </ion-grid>
 
-<ion-grid class="grid-seats" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 && (reservation.storeType === storeTypeIdEnum.bars || reservation.storeType === storeTypeIdEnum.clubsBars)">
+<ion-grid class="grid-seats" *ngIf="reservation.reservationSeatsInfo?.selectedSeatsInfo?.length > 0 && (reservation.storeType === storeTypeIdEnum.BARS || reservation.storeType === storeTypeIdEnum.CLUBS_BARS)">
   <ion-row class="row-margin" *ngFor="let slcSeat of reservation.reservationSeatsInfo?.selectedSeatsInfo">
     <ion-grid class="grid-inside">
       <ion-row class="grid-inside-row"> 
@@ -199,7 +199,7 @@
   </ion-row>
 </ion-grid>
 
-<ion-grid class="grid-seats" *ngIf="reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0 && (reservation.storeType === storeTypeIdEnum.bars || reservation.storeType === storeTypeIdEnum.clubsBars)">
+<ion-grid class="grid-seats" *ngIf="reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo.length > 0 && (reservation.storeType === storeTypeIdEnum.BARS || reservation.storeType === storeTypeIdEnum.CLUBS_BARS)">
   <ion-row *ngFor="let slcBarSeatInfo of reservation.reservationBarSeatsInfo?.selectedBarSeatsInfo">
     <ion-col size="12">
       <ion-item lines="full" class="seat-label">

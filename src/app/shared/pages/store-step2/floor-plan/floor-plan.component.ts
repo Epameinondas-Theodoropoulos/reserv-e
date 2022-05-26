@@ -226,7 +226,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
         );
       
       let barText: string;
-      if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
+      if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
         barText = s.seatName + ': ';
       }
 

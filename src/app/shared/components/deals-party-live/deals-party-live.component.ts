@@ -87,7 +87,7 @@ export class DealsPartyLiveComponent implements OnInit {
                 peopleEnabled: this.store.peopleEnabled
               };
 
-              if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
+              if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
                 deal.barDealInfo = {
                   barPlacesEnumArr: this.barPlacesEnumArr,
                   barSeatsInfo: this.store.barSeats.barSeatsInfo,

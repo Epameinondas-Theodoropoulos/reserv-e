@@ -42,7 +42,7 @@
       <ion-text class="text-rating"  ><b class="ratingColor">{{storeListingDetails.stars | number:'1.1-1'}}</b>  <b> ({{storeListingDetails.starsCount > 0? storeListingDetails.starsCount : 0}})</b></ion-text>
     </ion-item> 
 
-    <ion-item *ngIf="storeType === storeTypeIdEnum.rakadika" class="informations" button detail (click)="goMenuAndTour('menu')">
+    <ion-item *ngIf="storeType === storeTypeIdEnum.RAKADIKA" class="informations" button detail (click)="goMenuAndTour('menu')">
       <ion-icon slot="start" name="book-outline"></ion-icon>
       <ion-label >Μενού</ion-label>
     </ion-item> 
@@ -122,7 +122,7 @@
                 <span >
                   <ion-chip  color="tertiary" (click)="showPartyLive(weeklySchedule.event)">
                     <ion-icon name="wine"></ion-icon>
-                    <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika || storeListingDetails.storeType === storeTypeIdEnum.liveStages ? 'Live' : 'Party'}}</ion-label>
+                    <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.RAKADIKA || storeListingDetails.storeType === storeTypeIdEnum.LIVESTAGES ? 'Live' : 'Party'}}</ion-label>
                   </ion-chip>
                 </span>
               </div>
@@ -131,7 +131,7 @@
                   <span class="no-show">
                     <ion-chip color="tertiary" >
                       <ion-icon name="wine"></ion-icon>
-                      <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.rakadika || storeListingDetails.storeType === storeTypeIdEnum.liveStages ? 'Live' : 'Party'}}</ion-label>
+                      <ion-label>{{storeListingDetails.storeType === storeTypeIdEnum.RAKADIKA || storeListingDetails.storeType === storeTypeIdEnum.LIVESTAGES ? 'Live' : 'Party'}}</ion-label>
                     </ion-chip>
                   </span>
                 </div>
@@ -141,18 +141,18 @@
             <ion-col size-sm="3" size-md="3" offset-md="1"> 
               <div>
                 <ion-chip *ngIf="weeklySchedule.price > 0; else nominimum" class="reservation" color="success">
-                  <ion-label *ngIf="storeType === storeTypeIdEnum.rakadika">{{weeklySchedule.price}}€ / άτομο</ion-label>
+                  <ion-label *ngIf="storeType === storeTypeIdEnum.RAKADIKA">{{weeklySchedule.price}}€ / άτομο</ion-label>
                   <ion-label 
-                    *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.barClubs">
+                    *ngIf="storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.LIVESTAGES || storeType === storeTypeIdEnum.BAR_CLUBS">
                     {{weeklySchedule.price}}€/{{weeklySchedule.people}} άτομα
                   </ion-label>
                 </ion-chip>
 
                 <ng-template #nominimum>
-                  <ion-chip *ngIf="storeType !== storeTypeIdEnum.bars && storeType !== storeTypeIdEnum.clubsBars" class="reservation" color="medium">
+                  <ion-chip *ngIf="storeType !== storeTypeIdEnum.BARS && storeType !== storeTypeIdEnum.CLUBS_BARS" class="reservation" color="medium">
                     <ion-label class="ion-text-wrap">Καμία ελάχιστη κατανάλωση</ion-label>
                   </ion-chip>
-                  <ion-chip *ngIf="storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.clubsBars" class="reservation" color="success">
+                  <ion-chip *ngIf="storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS" class="reservation" color="success">
                     <ion-label class="ion-text-wrap">Τιμή ανά θέση</ion-label>
                   </ion-chip>
                 </ng-template>

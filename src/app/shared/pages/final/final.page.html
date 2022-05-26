@@ -9,19 +9,19 @@
   <ion-grid *ngIf="!loading">
     <ion-row class="title">
       <ion-col size="12" class="ion-text-center">
-        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.clubs || finalReservationInfo.storeType === storeTypeIdEnum.clubsBars || finalReservationInfo.storeType === storeTypeIdEnum.barClubs">Ας παρτάρτουμε</ion-text>
-        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.liveStages">Ας χορέψουμε</ion-text>
-        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.rakadika">Ας ξεσαλώσουμε</ion-text>
-        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.bars">Ας το ευχαριστηθούμε</ion-text>
+        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.CLUBS || finalReservationInfo.storeType === storeTypeIdEnum.CLUBS_BARS || finalReservationInfo.storeType === storeTypeIdEnum.BAR_CLUBS">Ας παρτάρτουμε</ion-text>
+        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.LIVESTAGES">Ας χορέψουμε</ion-text>
+        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.RAKADIKA">Ας ξεσαλώσουμε</ion-text>
+        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.BARS">Ας το ευχαριστηθούμε</ion-text>
       </ion-col>
     </ion-row>
 
     <ion-row>
-      <ion-col *ngIf="finalReservationInfo.storeType !== storeTypeIdEnum.rakadika" size="12" class="ion-text-center funny-img">
+      <ion-col *ngIf="finalReservationInfo.storeType !== storeTypeIdEnum.RAKADIKA" size="12" class="ion-text-center funny-img">
         <ion-img src="../../../../../assets/img/balloons.png" ></ion-img>
       </ion-col>
 
-      <ion-col *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.rakadika"size="12" class="ion-text-center funny-img">
+      <ion-col *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.RAKADIKA"size="12" class="ion-text-center funny-img">
         <ion-img src="../../../../../assets/img/rakadika/meat.png" ></ion-img>
       </ion-col>
     </ion-row>
@@ -31,12 +31,12 @@
         <ion-text >
           Το {{finalReservationInfo.storeName}} σας ευχαριστει για την κρατηση σας:
         </ion-text>
-        <br *ngIf="finalReservationInfo.storeType !== storeTypeIdEnum.rakadika">
-        <ion-text *ngIf="finalReservationInfo.storeType !== storeTypeIdEnum.rakadika" class="reservation-text">
+        <br *ngIf="finalReservationInfo.storeType !== storeTypeIdEnum.RAKADIKA">
+        <ion-text *ngIf="finalReservationInfo.storeType !== storeTypeIdEnum.RAKADIKA" class="reservation-text">
           {{ finalReservationInfo.wishDate | date:'EEEE d MMMM y':'el' }} και μέγιστη ώρα προσέλευσης 12:30
         </ion-text>
-        <br *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.rakadika">
-        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.rakadika" class="reservation-text">
+        <br *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.RAKADIKA">
+        <ion-text *ngIf="finalReservationInfo.storeType === storeTypeIdEnum.RAKADIKA" class="reservation-text">
           {{ finalReservationInfo.wishDate | date:'EEEE d MMMM y':'el' }} και ώρα προσέλευσης {{ finalReservationInfo.wishDate |  date:'shortTime'}}
         </ion-text>
         <br>

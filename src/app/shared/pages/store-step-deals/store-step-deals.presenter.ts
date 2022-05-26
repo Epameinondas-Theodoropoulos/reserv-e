@@ -244,7 +244,7 @@ export class StoreStepDealsPresenter {
       this.firstModal = false; // it takes the modals info only one time
       this.bottlesNum = this.dealInfo.quantity;
 
-      if(this.storeType === StoreTypeIdEnum.rakadika) {
+      if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
         this.dealQuantity = Math.ceil(
           this.peopleNum / this.dealInfo.maxPeople
         );
@@ -283,7 +283,7 @@ export class StoreStepDealsPresenter {
       }
       // End - Structure of reservation day
 
-      if((this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) && this.reservationDealId) {
+      if((this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) && this.reservationDealId) {
         this.barPlacesEnumArr = this.dealStoreSchedule.barPlacesEnumArr;
         this.barSeatsInfo = this.dealStoreSchedule.barSeatsInfo;
         this.reservationInfo.currentReservedBarSeatsInfo.selectedBarSeatsInfo.forEach(b => {
@@ -304,15 +304,15 @@ export class StoreStepDealsPresenter {
       
 
 
-      if(this.storeType === StoreTypeIdEnum.rakadika) {
+      if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
         this.availiableTimes = true;
       }
       
-      if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
+      if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
         this.fetchBarSeatsInfo();
       }
 
-      if(this.storeType !== StoreTypeIdEnum.bars && this.storeType !== StoreTypeIdEnum.clubsBars) {
+      if(this.storeType !== StoreTypeIdEnum.BARS && this.storeType !== StoreTypeIdEnum.CLUBS_BARS) {
         this.checkAvailability();
       }
       
@@ -400,7 +400,7 @@ export class StoreStepDealsPresenter {
           peopleEnabled: dealModal.peopleEnabled
         };
 
-        if((dealModal.storeType === StoreTypeIdEnum.bars || dealModal.storeType === StoreTypeIdEnum.clubsBars) && !this.reservationDealId) {
+        if((dealModal.storeType === StoreTypeIdEnum.BARS || dealModal.storeType === StoreTypeIdEnum.CLUBS_BARS) && !this.reservationDealId) {
             this.barPlacesEnumArr = dealModal.barDealInfo.barPlacesEnumArr;
             this.barSeatsInfo = dealModal.barDealInfo.barSeatsInfo;
         }
@@ -408,7 +408,7 @@ export class StoreStepDealsPresenter {
         this.storeType = dealModal.storeType;
         
         if(this.reservationDealId) { 
-          if(this.storeType !== StoreTypeIdEnum.rakadika) {
+          if(this.storeType !== StoreTypeIdEnum.RAKADIKA) {
             this.attendanceTime = {
               hours: this.currentReservedDay.getHours().toString() === '0' ? '12' : this.currentReservedDay.getHours().toString(),
               minutes: this.currentReservedDay.getMinutes().toString(),
@@ -445,7 +445,7 @@ export class StoreStepDealsPresenter {
     this.bottlesNum = this.dealInfo.quantity;
     this.peopleNum = 2;
     this.dealQuantity = 1;
-    if(this.storeType !== StoreTypeIdEnum.bars && this.storeType !== StoreTypeIdEnum.clubsBars) {
+    if(this.storeType !== StoreTypeIdEnum.BARS && this.storeType !== StoreTypeIdEnum.CLUBS_BARS) {
       this.checkAvailability();
     }
     this.selectedDeal = true;
@@ -464,7 +464,7 @@ export class StoreStepDealsPresenter {
           this.peopleNum = 2;
         } else {
           this.peopleNum--;
-          if(this.storeType === StoreTypeIdEnum.rakadika) {
+          if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
             if (
               this.dealInfo &&
               this.peopleNum % this.dealInfo.maxPeople === 0
@@ -485,9 +485,9 @@ export class StoreStepDealsPresenter {
   plusClick(plusName: string): void {
     if(plusName === CountersEnum.PlusPeople) {
       console.log(this.peopleNum, ' < ', this.dealStoreSchedule.people);
-      if((this.storeType === StoreTypeIdEnum.rakadika && this.peopleNum < this.dealStoreSchedule.maxPeople) || (this.storeType !== StoreTypeIdEnum.rakadika && this.peopleNum < this.dealInfo.maxPeople)) {
+      if((this.storeType === StoreTypeIdEnum.RAKADIKA && this.peopleNum < this.dealStoreSchedule.maxPeople) || (this.storeType !== StoreTypeIdEnum.RAKADIKA && this.peopleNum < this.dealInfo.maxPeople)) {
         this.peopleNum++;
-        if(this.storeType === StoreTypeIdEnum.rakadika) {
+        if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
           if (
             this.dealInfo &&
             this.peopleNum % this.dealInfo.maxPeople === 1
@@ -506,7 +506,7 @@ export class StoreStepDealsPresenter {
     let reservationDate: Date = (new Date(this.dealInfo.date));
     this.subs.push(this.storeStepDealsService.fetchPeopleAvailability(this.storeId, reservationDate, this.peopleNum, this.storeType).subscribe(availability => {
       
-      if(this.storeType === StoreTypeIdEnum.rakadika) {
+      if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
 
         // we should refresh the day times with the new ones for the selected day schedule
         // wfind the date that is the same with the selected day now (reservationDay)
@@ -580,7 +580,7 @@ export class StoreStepDealsPresenter {
 
         }
         
-      } else if(this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.liveStages || this.storeType === StoreTypeIdEnum.barClubs) {
+      } else if(this.storeType === StoreTypeIdEnum.CLUBS || this.storeType === StoreTypeIdEnum.LIVESTAGES || this.storeType === StoreTypeIdEnum.BAR_CLUBS) {
         console.log('---Deals Availiability---', availability.availability);
         this.availability = availability.availability;
         if(!this.availability) {
@@ -844,7 +844,7 @@ export class StoreStepDealsPresenter {
     let preReservationDetails: ReservationDetails;
 
     let mapAttendanceTime: DayTimes;
-    if(this.storeType === StoreTypeIdEnum.rakadika) {
+    if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
       mapAttendanceTime = {
         hours: this.rakadikaTime.hours === '24' ? '0' : this.rakadikaTime.hours,
         minutes: this.rakadikaTime.minutes,
@@ -857,7 +857,7 @@ export class StoreStepDealsPresenter {
       }
     }
 
-    if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.clubs || this.storeType === StoreTypeIdEnum.barClubs || this.storeType === StoreTypeIdEnum.liveStages)) {
+    if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.CLUBS || this.storeType === StoreTypeIdEnum.BAR_CLUBS || this.storeType === StoreTypeIdEnum.LIVESTAGES)) {
       preReservationDetails = {
         id: this.storeId,
         name: this.dealInfo.storeName,
@@ -882,7 +882,7 @@ export class StoreStepDealsPresenter {
       };
     } else if (this.dealModal.floorPlanEnabled) {
 
-      if(this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars) {
+      if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
         preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
       } else {
         preReservationDetails = {
@@ -911,7 +911,7 @@ export class StoreStepDealsPresenter {
           peopleEnabled: this.dealModal.peopleEnabled
         };
       }
-    } else if(this.storeType === StoreTypeIdEnum.rakadika) {
+    } else if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
       preReservationDetails = {
         id: this.storeId,
         name: this.dealInfo.storeName,
@@ -934,7 +934,7 @@ export class StoreStepDealsPresenter {
         floorPlanEnabled: this.dealModal.floorPlanEnabled,
         peopleEnabled: this.dealModal.peopleEnabled
       };
-    } else if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.bars || this.storeType === StoreTypeIdEnum.clubsBars)) {
+    } else if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS)) {
       preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
     }
 

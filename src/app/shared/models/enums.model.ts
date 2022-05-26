@@ -6,13 +6,13 @@ export enum ClassificationEnum {
 }
 
 export enum StoreTypeIdEnum {
-    clubs = 1,
-    rakadika = 2,
-    liveStages = 3,
-    bars = 4,
-    barClubs = 5,
-    clubsBars = 6,
-    liveStagesBars = 7
+    CLUBS = 1,
+    RAKADIKA = 2,
+    LIVESTAGES = 3,
+    BARS = 4,
+    BAR_CLUBS = 5,
+    CLUBS_BARS = 6,
+    LIVESTAGES_BARS = 7
 }
 
 export enum ErrorCodesEnum {

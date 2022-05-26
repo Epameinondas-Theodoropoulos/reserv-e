@@ -15,19 +15,19 @@
             <ion-text class="text">{{store.stars | number:'1.1-1'}}  ({{store.starsCount}})</ion-text>
             <br>
               <ion-text class="text" >
-                <span *ngIf="store.isOpen && (store.storeType === storeTypeIdEnum.clubs || store.storeType === storeTypeIdEnum.barClubs)" >
+                <span *ngIf="store.isOpen && (store.storeType === storeTypeIdEnum.CLUBS || store.storeType === storeTypeIdEnum.BAR_CLUBS)" >
                   Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα σήμερα
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.liveStages" >
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.LIVESTAGES" >
                   Ελάχιστη 1 μπουκάλι {{store.minimumReservationPrice}}€/{{store.minimumReservationPersons}} άτομα σήμερα
                 </span>
-                <span *ngIf="store.isOpen && ( store.storeType === storeTypeIdEnum.bars || store.storeType === storeTypeIdEnum.clubsBars)" >
+                <span *ngIf="store.isOpen && ( store.storeType === storeTypeIdEnum.BARS || store.storeType === storeTypeIdEnum.CLUBS_BARS)" >
                   Κατανάλωση ανάλογα την θέση
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.rakadika && store.minimumReservationPrice > 0" >
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.RAKADIKA && store.minimumReservationPrice > 0" >
                   Ελάχιστη το άτομο {{store.minimumReservationPrice}}€ σήμερα
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.rakadika && store.minimumReservationPrice <= 0" >
+                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.RAKADIKA && store.minimumReservationPrice <= 0" >
                   Χωρίς ελάχιστη κατανάλωση σήμερα
                 </span>
                 <span *ngIf="!store.isOpen" #noopen>
@@ -48,7 +48,7 @@
               <ion-icon name="caret-forward-outline"></ion-icon>
             </ion-chip>
     
-            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType !== storeTypeIdEnum.rakadika && store.isOpen; else noParty">
+            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType !== storeTypeIdEnum.RAKADIKA && store.isOpen; else noParty">
               <ion-icon name="accessibility-outline"></ion-icon>
               <ion-text>
                 Party
@@ -56,7 +56,7 @@
             </ion-chip>
     
             <ng-template #noParty >
-              <ion-chip color="tertiary" *ngIf="!store.hasParties && store.storeType !== storeTypeIdEnum.rakadika">
+              <ion-chip color="tertiary" *ngIf="!store.hasParties && store.storeType !== storeTypeIdEnum.RAKADIKA">
                 <ion-icon  name="man-outline"></ion-icon>
                 <ion-text>
                   Κανένα party
@@ -64,7 +64,7 @@
               </ion-chip>
             </ng-template>
 
-            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType === storeTypeIdEnum.rakadika && store.isOpen; else noLive">
+            <ion-chip color="tertiary" *ngIf="store.hasParties && store.storeType === storeTypeIdEnum.RAKADIKA && store.isOpen; else noLive">
               <ion-icon name="accessibility-outline"></ion-icon>
               <ion-text>
                 Live
@@ -72,7 +72,7 @@
             </ion-chip>
     
             <ng-template #noLive >
-              <ion-chip  id="noLive" color="tertiary" *ngIf="!store.hasParties && store.storeType === storeTypeIdEnum.rakadika">
+              <ion-chip  id="noLive" color="tertiary" *ngIf="!store.hasParties && store.storeType === storeTypeIdEnum.RAKADIKA">
                 <ion-icon  name="man-outline"></ion-icon>
                 <ion-text>
                   Κανένα live

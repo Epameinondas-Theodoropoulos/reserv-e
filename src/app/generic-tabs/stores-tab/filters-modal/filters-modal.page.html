@@ -11,7 +11,7 @@
   </ion-toolbar>
 
   <ion-segment  [(ngModel)]="selectedSegment"  mode="ios">
-    <ion-segment-button value="music" *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.clubsBars || storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.barClubs" >
+    <ion-segment-button value="music" *ngIf="storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.CLUBS_BARS || storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.BAR_CLUBS" >
       <ion-label>Μουσική</ion-label>
     </ion-segment-button>
     <ion-segment-button value="choices">
@@ -98,12 +98,12 @@
               </ion-item>
             </ion-col>
             <ion-col size="6">
-              <ion-item class="noBottomBorder" *ngIf="storeType === storeTypeIdEnum.clubs || storeType === storeTypeIdEnum.clubsBars || storeType === storeTypeIdEnum.liveStages || storeType === storeTypeIdEnum.bars || storeType === storeTypeIdEnum.barClubs">
+              <ion-item class="noBottomBorder" *ngIf="storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.CLUBS_BARS || storeType === storeTypeIdEnum.LIVESTAGES || storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.BAR_CLUBS">
                 <ion-label>{{party.label}}</ion-label>
                 <!-- <ion-checkbox slot="start" [disabled]="radioDaySelection === null" color="success" (ionChange)="changeOptionsFilters(party)" [(ngModel)]="party.isChecked"></ion-checkbox> -->
                 <ion-checkbox slot="start"  color="success" (ionChange)="changeOptionsFilters(party)" [(ngModel)]="party.isChecked"></ion-checkbox>
               </ion-item>
-              <ion-item class="noBottomBorder" *ngIf="storeType === storeTypeIdEnum.rakadika">
+              <ion-item class="noBottomBorder" *ngIf="storeType === storeTypeIdEnum.RAKADIKA">
                 <ion-label>{{live.label}}</ion-label>
                 <!-- <ion-checkbox slot="start" [disabled]="radioDaySelection === null" color="success" (ionChange)="changeOptionsFilters(live)" [(ngModel)]="live.isChecked"></ion-checkbox> -->
                 <ion-checkbox slot="start" color="success" (ionChange)="changeOptionsFilters(live)" [(ngModel)]="live.isChecked"></ion-checkbox>

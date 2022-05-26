@@ -71,7 +71,7 @@ export class FinalPresenter {
       addToCalendar() {
         let title: string;
         let notes: string;
-        if( this.finalReservationInfo.storeType === StoreTypeIdEnum.rakadika) {
+        if( this.finalReservationInfo.storeType === StoreTypeIdEnum.RAKADIKA) {
           title = 'Κράτηση στο ' +  this.finalReservationInfo.storeName;
           notes = 'Θα ξεσαλώσουμε';
         } else {

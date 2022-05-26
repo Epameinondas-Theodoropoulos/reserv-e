@@ -20,13 +20,13 @@
           </ion-card-header>
           
           <ion-card-content [ngClass]="open === true ? 'isOpened' : 'notOpened'">
-            <ion-chip *ngIf="storeType === storeTypeIdEnum.rakadika">
+            <ion-chip *ngIf="storeType === storeTypeIdEnum.RAKADIKA">
               Ανά {{deal.maxPeople}} άτομα
             </ion-chip>
-            <ion-chip *ngIf="storeType === storeTypeIdEnum.rakadika">
+            <ion-chip *ngIf="storeType === storeTypeIdEnum.RAKADIKA">
               Τιμή ανά άτομο: {{deal.price}}€
             </ion-chip>
-            <ion-chip *ngIf="storeType !== storeTypeIdEnum.rakadika">
+            <ion-chip *ngIf="storeType !== storeTypeIdEnum.RAKADIKA">
               Μέγιστα άτομα: {{deal.maxPeople}} Τιμή: {{deal.price}}€
             </ion-chip>
 

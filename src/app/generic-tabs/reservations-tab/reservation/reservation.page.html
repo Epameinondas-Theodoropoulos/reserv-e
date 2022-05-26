@@ -34,6 +34,13 @@
             </ion-chip>
           </ion-col>
         </ion-row>
+        <ion-row *ngIf="!reservation.confirmed" >
+          <ion-col class="ion-text-center">
+            <ion-text>
+              Η κράτηση ακυρώθηκε από το μαγαζί.
+            </ion-text>
+          </ion-col>
+        </ion-row>
       </ion-grid>
 
     </ion-item>

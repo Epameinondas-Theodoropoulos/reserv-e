@@ -40,7 +40,7 @@ export class ErrorReportPage implements OnInit, OnDestroy {
     this.logariasmosForm = this.fb.group({
       email: [null, [Validators.required, Validators.email]],
       fullname: [null, [Validators.required, Validators.minLength(5)]],
-      desciption: [' ', [Validators.required, Validators.minLength(40), Validators.maxLength(600)]],
+      desciption: [null, [Validators.required, Validators.minLength(40), Validators.maxLength(600)]],
     });
 
     this.loading = true;
