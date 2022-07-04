@@ -76,7 +76,6 @@ export class LocationService {
             return this.getPerioxi(res[0])
             .subscribe({
               next: (perioxi: CitiesData) => {
-                
                 this._address.next(perioxi);
               },
               error: (error) => {

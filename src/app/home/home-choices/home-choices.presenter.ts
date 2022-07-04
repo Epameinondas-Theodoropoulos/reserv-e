@@ -126,7 +126,6 @@ export class HomeChoicesPresenter {
             fromTab: TabsEnum.STORES
           },
         };
-        
         if(store.storeType === StoreTypeIdEnum.BAR_CLUBS) {
             this.storage.set('storeType', StoreTypeIdEnum.BARS);
         } else if(store.storeType === StoreTypeIdEnum.CLUBS_BARS) {

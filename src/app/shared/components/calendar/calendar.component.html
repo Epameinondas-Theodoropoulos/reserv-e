@@ -33,9 +33,11 @@
   let-highlightDay="highlightDay"
   let-unhighlightDay="unhighlightDay"
   let-eventClicked="eventClicked"
+  let-dayClicked="dayClicked"
   let-tooltipTemplate="tooltipTemplate"
   let-tooltipAppendToBody="tooltipAppendToBody">
-  <div class="cal-cell-top" >
+  <!-- <div style="position:relative"> -->
+    <div class="cal-cell-top" >
       <div class="custom-cell-item1">
         <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
       </div>
@@ -56,6 +58,9 @@
     <!-- <span>{{ day.date | calendarDate:'monthViewTitle':'el' | date:'MMM' }}</span> -->
     
   </div>
+  <!-- </div> -->
+
+
   <div class="cal-events" *ngIf="day.events.length > 0">
     <div
       class="cal-event"

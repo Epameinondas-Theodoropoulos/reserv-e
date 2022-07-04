@@ -19,7 +19,7 @@ export class ReviewService {
         private errorService: ErrorService
     ){}
 
-    sendUserReview(review: Review): Observable<boolean> {
+    sendUserReview(review: Review): Observable<number> {
         console.table(review);
         return this.authService.userId
         .pipe(
@@ -31,7 +31,7 @@ export class ReviewService {
                 }   
 
                 // return this.appHttpClient.post(environment.endpoints.store.userreview, review);
-                return of(true);
+                return of(3822);
             }),
             catchError(err => {
                 this.errorService.presentFailedAlert('Πρόβλημα με την αξιολόγηση', err);

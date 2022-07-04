@@ -3,5 +3,5 @@ export interface Deals {
     price: number;
     description: string;
     maxPeople: number;
-    quantity?: number;
+    beverageNum?: number;
 }

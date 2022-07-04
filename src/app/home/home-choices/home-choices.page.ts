@@ -24,7 +24,7 @@ export class HomeChoicesPage implements OnInit {
   @ViewChild('liveStages') liveStages;
   @ViewChild('rakadika') rakadika;
   @ViewChild('bar') bar;
-  logo = '../../assets/img/reserve.jpg';
+  logo = '../../assets/img/Main_logo.png';
   newStoreImages = NEW_STORE_IMAGES;
   storeTypeIdEnum = StoreTypeIdEnum;
 

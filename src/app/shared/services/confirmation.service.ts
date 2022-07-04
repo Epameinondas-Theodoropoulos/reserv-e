@@ -25,7 +25,7 @@ export class ConfirmationService {
         private navCtrl: NavController
     ){}
 
-    sendReservation(reservation: Reservation): Observable<boolean> {
+    sendReservation(reservation: Reservation): Observable<number> {
         return this.authService.userId
         .pipe(
             delay(2000),
@@ -36,7 +36,7 @@ export class ConfirmationService {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                return of(true);
+                return of(3805);
                 // return this.appHttpClient.post(environment.endpoints.store.reservation, reservation);
             }),
             catchError(error => {

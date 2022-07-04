@@ -159,6 +159,8 @@ export class StorePagePresenter {
         renderer2.setStyle(header.el, 'height', 7 + 'vh');
       } else if(deviceWidth === 360 && deviceHeight === 700) {
         renderer2.setStyle(header.el, 'height', 5 + 'vh');
+      } else if(deviceWidth === 360 && deviceHeight === 740) {
+        renderer2.setStyle(header.el, 'height', 6 + 'vh');
       } else if(deviceWidth === 375 ) {
         renderer2.setStyle(header.el, 'height', 6.5 + 'vh');
       } else if(deviceWidth === 384 && deviceHeight === 640) {

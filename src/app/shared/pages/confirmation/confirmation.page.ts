@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { AuthService } from 'src/app/auth/auth.service';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 import { Reservation } from '../../models/Reservation.model';
@@ -23,7 +24,8 @@ export class ConfirmationPage implements OnInit {
     private router: Router, 
     private confirmationService: ConfirmationService,
     private navCtrl: NavController,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private authService: AuthService
     ) {
     
    }
@@ -73,12 +75,13 @@ export class ConfirmationPage implements OnInit {
         const currentNavigation = this.router.getCurrentNavigation();
         this.reservation = currentNavigation.extras.state.reservation;
         console.log(this.reservation)
-        this.confirmationService.sendReservation(this.reservation).subscribe(success => {
+        this.confirmationService.sendReservation(this.reservation).subscribe(newPoints => {
             this.isLoading = false;
             const options: NavigationOptions = {
               animation: enter_leavingAnimation,
               queryParamsHandling: 'preserve'
             }
+            this.authService.updatePoints(newPoints);
             const url = this.router.url.replace('confirmation', 'final');
             this.navCtrl.navigateRoot(url, options);
         },

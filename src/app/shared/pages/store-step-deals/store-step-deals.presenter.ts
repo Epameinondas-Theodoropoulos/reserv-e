@@ -238,11 +238,11 @@ export class StoreStepDealsPresenter {
         storeName: this.dealModal.name,
         address: this.dealModal.address,
         date: this.firstModal ? this.dealModal.date : this.dealInfo.date,
-        quantity: deal.quantity //allagi , to thelw gia na kanw tis praxeis
+        beverageNum: deal.beverageNum //allagi , to thelw gia na kanw tis praxeis
       };
       
       this.firstModal = false; // it takes the modals info only one time
-      this.bottlesNum = this.dealInfo.quantity;
+      this.bottlesNum = this.dealInfo.beverageNum;
 
       if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
         this.dealQuantity = Math.ceil(
@@ -441,8 +441,8 @@ export class StoreStepDealsPresenter {
     this.dealInfo.description = deals.description;
     this.dealInfo.price = deals.price;
     this.dealInfo.maxPeople = deals.maxPeople;
-    this.dealInfo.quantity = deals.quantity;
-    this.bottlesNum = this.dealInfo.quantity;
+    this.dealInfo.beverageNum = deals.beverageNum;
+    this.bottlesNum = this.dealInfo.beverageNum;
     this.peopleNum = 2;
     this.dealQuantity = 1;
     if(this.storeType !== StoreTypeIdEnum.BARS && this.storeType !== StoreTypeIdEnum.CLUBS_BARS) {

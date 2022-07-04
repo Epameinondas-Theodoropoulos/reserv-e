@@ -330,16 +330,29 @@ ion-content {
         padding-inline-start: 9px;
         padding-inline-end: 9px;
 
+        
+        @media only screen and (min-width: 320px)  {
+            width: 19vw;
+        }
+
         @media only screen and (min-width: 360px) and(min-height: 640px)  {
-            width: 19.2vw;
+            width: 19.5vw;
         }
                                 
         @media only screen and (min-width: 600px)  {
-            width: 15.2vw;
+            width: 15.5vw;
         }
         
         @media only screen and (min-width: 768px)  {
-            width: 14.2vw;
+            width: 14.5vw;
+        }
+
+        @media only screen and (min-width: 800px)  {
+            width: 14vw;
+        }
+
+        ion-label {
+            width: 100%;
         }
     }
 

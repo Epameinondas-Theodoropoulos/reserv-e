@@ -676,7 +676,7 @@ export class StoreStep2Presenter {
       renderEvent.body.forEach((day: MonthViewDay<any>) => {
         // let scheduleDay = this.days.find((day) => day.id === schedule.day);
         let schedule = this.store.weeklySchedule.find(we => { 
-          return we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
+          return we.isOpen && we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
         });
         if((!schedule?.hasEvent && schedule?.deals?.length === 0) || !schedule) {
           this.renderNoEvent(renderEvent, day.date.getDate());
@@ -701,7 +701,7 @@ export class StoreStep2Presenter {
       renderEvent.body.forEach((day: MonthViewDay<any>) => {
         // let scheduleDay = this.days.find((day) => day.id === schedule.day);
         let schedule = this.store.weeklySchedule.find(we => { 
-          return we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
+          return we.isOpen && we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
         });
 
         if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
@@ -724,7 +724,7 @@ export class StoreStep2Presenter {
         const dayOfMonth = day.date.getDate();
         // const openDay = this.scheduleDays.find((day) => day.id === dayOfMonth);
         const openDay = this.store.weeklySchedule.find(we => { 
-          return we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
+          return we.isOpen && we.day.getDate() === day.date.getDate() && we.day.getMonth() === day.date.getMonth() && we.day.getFullYear() === day.date.getFullYear()
         });
         const dateFrom: Date = new Date(Date.now());
 

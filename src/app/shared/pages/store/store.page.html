@@ -101,12 +101,12 @@
       <ion-grid class="program">
         <ion-row class="ion-align-items-center row-list" *ngFor="let weeklySchedule of storeListingDetails.weeklySchedule | slice:0:7;" >
 
-            <ion-col size-sm="3" size-md="3" > 
+            <ion-col size-sm="3" size-md="3" size-xs="3"> 
                 <!-- <ion-label  > {{findDay.value}} </ion-label> -->
                 <ion-label  > {{weeklySchedule.day | date:'EEEE'}} </ion-label>
             </ion-col>
 
-            <ion-col size-sm="4" size-md="4">  
+            <ion-col size-sm="4" size-md="4" size-xs="4">  
               <div *ngIf="weeklySchedule.deals.length > 0; else nobtn">
                 <ion-button  (click)="showDeal(weeklySchedule.deals, weeklySchedule.day)" class="deal-button" size="small"  >Reserve Deals</ion-button>
               </div>
@@ -117,7 +117,7 @@
               </ng-template>
             </ion-col>
 
-            <ion-col size-sm="3" size-md="3"> 
+            <ion-col size-sm="3" size-md="3" size-xs="3"> 
               <div  *ngIf="weeklySchedule.hasEvent; else noparty">
                 <span >
                   <ion-chip  color="tertiary" (click)="showPartyLive(weeklySchedule.event)">
@@ -138,11 +138,12 @@
               </ng-template>
             </ion-col>
 
-            <ion-col size-sm="3" size-md="3" offset-md="1"> 
+            <ion-col size-sm="3" size-md="3" offset-md="1" size-xs="3"> 
               <div>
                 <ion-chip *ngIf="weeklySchedule.price > 0; else nominimum" class="reservation" color="success">
-                  <ion-label *ngIf="storeType === storeTypeIdEnum.RAKADIKA">{{weeklySchedule.price}}€ / άτομο</ion-label>
+                  <ion-label class="ion-text-center" *ngIf="storeType === storeTypeIdEnum.RAKADIKA">{{weeklySchedule.price}}€ / άτομο</ion-label>
                   <ion-label 
+                    class="ion-text-center"
                     *ngIf="storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.LIVESTAGES || storeType === storeTypeIdEnum.BAR_CLUBS">
                     {{weeklySchedule.price}}€/{{weeklySchedule.people}} άτομα
                   </ion-label>
@@ -153,7 +154,7 @@
                     <ion-label class="ion-text-wrap">Καμία ελάχιστη κατανάλωση</ion-label>
                   </ion-chip>
                   <ion-chip *ngIf="storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS" class="reservation" color="success">
-                    <ion-label class="ion-text-wrap">Τιμή ανά θέση</ion-label>
+                    <ion-label class="ion-text-wrap ion-text-center">Τιμή ανά θέση</ion-label>
                   </ion-chip>
                 </ng-template>
               </div>

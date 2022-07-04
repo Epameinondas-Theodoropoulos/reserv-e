@@ -13,5 +13,5 @@ export interface DealInfo {
     storeName: string,
     address: Address,
     date: Date,
-    quantity: number
+    beverageNum: number
   }

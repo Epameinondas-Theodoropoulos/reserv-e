@@ -17,7 +17,7 @@ import { RecentSearch } from "../models/recentSearch.model"
 import { Reservation } from "../models/Reservation.model"
 import { Reservations } from "../models/Reservations.model"
 import { ReviewReservationResp, ReviewResp } from "../models/Review.model"
-import { SVGTEST } from './Files.service'
+import { LOGO_IMAGE, SVGTEST } from './Files.service'
 
 
 export let ValidReservations: Reservation = {
@@ -607,14 +607,14 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 1),
+                day: new Date(2022, 6, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -661,7 +661,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 2),
+                day: new Date(2022, 6, 2),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -670,14 +670,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -724,7 +724,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 4),
+                day: new Date(2022, 6, 4),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -732,7 +732,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -779,7 +779,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 5),
+                day: new Date(2022, 6, 5),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -788,14 +788,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -842,7 +842,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 7),
+                day: new Date(2022, 6, 7),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -850,7 +850,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -897,7 +897,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 8),
+                day: new Date(2022, 6, 8),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -906,14 +906,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -960,7 +960,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 9),
+                day: new Date(2022, 6, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -969,7 +969,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -977,14 +977,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1031,7 +1031,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, 6, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1039,7 +1039,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1086,7 +1086,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 11),
+                day: new Date(2022, 6, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1095,14 +1095,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1149,7 +1149,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 12),
+                day: new Date(2022, 6, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1158,7 +1158,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -1166,14 +1166,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1220,7 +1220,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 13),
+                day: new Date(2022, 6, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1228,7 +1228,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1275,7 +1275,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 14),
+                day: new Date(2022, 6, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1284,14 +1284,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1338,7 +1338,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 15),
+                day: new Date(2022, 6, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1347,7 +1347,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -1355,14 +1355,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1409,7 +1409,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 16),
+                day: new Date(2022, 6, 16),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1417,7 +1417,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1464,7 +1464,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 17),
+                day: new Date(2022, 6, 17),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1473,14 +1473,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1527,7 +1527,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 18),
+                day: new Date(2022, 6, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1536,7 +1536,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -1544,14 +1544,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1598,7 +1598,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 20),
+                day: new Date(2022, 6, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1607,14 +1607,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1661,7 +1661,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 21),
+                day: new Date(2022, 6, 21),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1670,7 +1670,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -1678,14 +1678,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1732,7 +1732,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 22),
+                day: new Date(2022, 6, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1740,7 +1740,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1787,7 +1787,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 24),
+                day: new Date(2022, 6, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1796,7 +1796,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -1804,14 +1804,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1858,7 +1858,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, 6, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1866,7 +1866,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα σπαμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1913,7 +1913,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 26),
+                day: new Date(2022, 6, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1922,14 +1922,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -1976,7 +1976,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 27),
+                day: new Date(2022, 6, 27),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1985,7 +1985,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -1993,14 +1993,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2047,7 +2047,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 29),
+                day: new Date(2022, 6, 29),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2056,14 +2056,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2110,7 +2110,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 30),
+                day: new Date(2022, 6, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2119,7 +2119,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -2127,14 +2127,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2181,7 +2181,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 31),
+                day: new Date(2022, 6, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2190,7 +2190,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -2198,14 +2198,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2252,7 +2252,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 1),
+                day: new Date(2022, 6, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2261,7 +2261,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -2269,14 +2269,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2437,7 +2437,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, 6, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2446,14 +2446,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Κυριακη',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2500,7 +2500,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 11),
+                day: new Date(2022, 6, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2509,14 +2509,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Τριτη',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2571,7 +2571,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 12),
+                day: new Date(2022, 6, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2580,7 +2580,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -2588,14 +2588,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Παρασκευη',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2642,7 +2642,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 22),
+                day: new Date(2022, 6, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2651,7 +2651,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -2659,14 +2659,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Παρασκευη',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -2776,8 +2776,8 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
-                isOpen: true,
+                day: new Date(2022, 6, 10),
+                isOpen: false,
                 hasEvent: true,
                 deals: [
                     {
@@ -2791,18 +2791,9 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα τρωμε ολα',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
-                musics:[
-                    {
-                        id: 2,
-                        name: 'Λαικά'
-                    },
-                    {
-                        id: 3,
-                        name: 'Τσιφτετέλια'
-                    }
-                ], 
+                musics:[], 
                 people: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0. δηλαδη με ελαχιστη ή οχι καταναλωση
                 price: 0, // 0 ή μεγαλυτερο του μηδενοσ με την απο πανω επεξηγηση
                 dayTimes: [
@@ -2825,9 +2816,49 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 15),
-                isOpen: true,
+                day: new Date(2022, 6, 11),
+                isOpen: false,
                 hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 8,
+                        price: 10,
+                        description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
+
+                    },
+                ],
+                event: {
+                    eventName: 'Τα τρωμε ολα',
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventImg: LOGO_IMAGE
+                },
+                musics:[], 
+                people: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0. δηλαδη με ελαχιστη ή οχι καταναλωση
+                price: 0, // 0 ή μεγαλυτερο του μηδενοσ με την απο πανω επεξηγηση
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                        discount: '5'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        discount: '50'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, 6, 15),
+                isOpen: true,
+                hasEvent: false,
                 deals: [
                     {
                         id: 1,
@@ -2840,7 +2871,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Τα τρωμε ολα 2',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
                 people: 1,
@@ -2880,7 +2911,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, 6, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2902,7 +2933,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Εντεχνη βραδια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
                 people: 1,
@@ -2937,7 +2968,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 20),
+                day: new Date(2022, 6, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2959,7 +2990,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: {
                     eventName: 'Εντεχνη βραδια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
                 people: 1,
@@ -3108,14 +3139,14 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 9),
+                day: new Date(2022, 6, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
                 event: {
                     eventName: 'Jazz βραδια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
                 people: 4,
@@ -3165,7 +3196,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, 6, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3218,7 +3249,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 22),
+                day: new Date(2022, 6, 22),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3228,7 +3259,7 @@ instagram: 'instagram'
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        quantity: 3
+                        beverageNum: 3
                     },
                 ],
                 musics: [] ,
@@ -3279,7 +3310,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 19),
+                day: new Date(2022, 6, 19),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3289,14 +3320,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        quantity: 4
+                        beverageNum: 4
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        quantity: 2
+                        beverageNum: 2
                     }
                 ],
                 musics: [] ,
@@ -3527,7 +3558,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 15),
+                day: new Date(2022, 6, 15),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3537,7 +3568,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -3594,7 +3625,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 20),
+                day: new Date(2022, 6, 20),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3604,7 +3635,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -3661,7 +3692,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 31),
+                day: new Date(2022, 6, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3670,14 +3701,14 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        quantity: 10
+                        beverageNum: 10
 
                     }
                 ],
                 event: {
                     eventName: 'Jazz βραδια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -3830,7 +3861,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 9),
+                day: new Date(2022, 6, 9),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3880,7 +3911,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, 6, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3890,7 +3921,7 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στο 1 μπουκάλι δώρο 2 ορεκτικά της επιλογής σας',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
@@ -3939,7 +3970,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 18),
+                day: new Date(2022, 6, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3948,7 +3979,7 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -3956,14 +3987,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα Τσιφτετελια ειναι θρησκεια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -4003,7 +4034,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, 6, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4012,7 +4043,7 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 5
+                        beverageNum: 5
 
                     },
                     {
@@ -4020,14 +4051,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        quantity: 4
+                        beverageNum: 4
 
                     }
                 ],
                 event: {
                     eventName: 'Τα Τσιφτετελια ειναι θρησκεια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -4190,7 +4221,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 23),
+                day: new Date(2022, 6, 23),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4200,7 +4231,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -4257,7 +4288,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 24),
+                day: new Date(2022, 6, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4266,14 +4297,14 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        quantity: 10
+                        beverageNum: 10
 
                     }
                 ],
                 event: {
                     eventName: 'Jazz Βραδιά',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -4312,7 +4343,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, 6, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4321,14 +4352,14 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        quantity: 10
+                        beverageNum: 10
 
                     }
                 ],
                 event: {
                     eventName: 'Jazz Βραδιά',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -4615,7 +4646,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 24),
+                day: new Date(2022, 6, 24),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4625,7 +4656,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -4682,7 +4713,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, 6, 25),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4692,7 +4723,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -4749,7 +4780,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 26),
+                day: new Date(2022, 6, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4758,14 +4789,14 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        quantity: 10
+                        beverageNum: 10
 
                     }
                 ],
                 event: {
                     eventName: 'Ξανά Jazz βραδιά',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -4927,7 +4958,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, 6, 25),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4937,7 +4968,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -4994,7 +5025,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 27),
+                day: new Date(2022, 6, 27),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5004,7 +5035,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -5061,7 +5092,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 28),
+                day: new Date(2022, 6, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5070,14 +5101,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Blues - Jazz βραδιές',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -5171,7 +5202,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 12),
+                day: new Date(2022, 6, 12),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5181,7 +5212,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -5238,7 +5269,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 13),
+                day: new Date(2022, 6, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5247,14 +5278,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Μεγαλή Jazz βραδιά',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -5293,7 +5324,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, 6, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5302,14 +5333,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        quantity: 3
+                        beverageNum: 3
 
                     },
                 ],
                 event: {
                     eventName: 'Μεγαλή Jazz βραδιά',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -5403,14 +5434,14 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, 6, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
                 event: {
                     eventName: 'Ο Κιάμος στο Live της ζωής του',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
                 people: 4,
@@ -5460,7 +5491,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 14),
+                day: new Date(2022, 6, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5469,13 +5500,13 @@ instagram: 'instagram'
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        quantity: 3
+                        beverageNum: 3
                     },
                 ],
                 event: {
                     eventName: 'Ο Κιάμος στο Live της ζωής του',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
                 people: 4,
@@ -5525,7 +5556,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 15),
+                day: new Date(2022, 6, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5534,20 +5565,20 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        quantity: 4
+                        beverageNum: 4
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        quantity: 2
+                        beverageNum: 2
                     }
                 ],
                 event: {
                     eventName: 'Τερζής και χαμός',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
                 people: 6,
@@ -5717,7 +5748,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 24),
+                day: new Date(2022, 6, 24),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5727,7 +5758,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -5784,7 +5815,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 30),
+                day: new Date(2022, 6, 30),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5794,7 +5825,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -5851,7 +5882,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 31),
+                day: new Date(2022, 6, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5860,14 +5891,14 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        quantity: 10
+                        beverageNum: 10
 
                     }
                 ],
                 event: {
                     eventName: 'Jazz βραδια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -6094,7 +6125,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 1),
+                day: new Date(2022, 6, 1),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6104,7 +6135,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -6161,7 +6192,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, 6, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6171,7 +6202,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -6228,7 +6259,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 29),
+                day: new Date(2022, 6, 29),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6238,7 +6269,7 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        quantity: 1
+                        beverageNum: 1
 
                     },
                 ],
@@ -6295,7 +6326,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 30),
+                day: new Date(2022, 6, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -6304,14 +6335,14 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        quantity: 10
+                        beverageNum: 10
 
                     }
                 ],
                 event: {
                     eventName: 'Jazz βραδια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [
                     {
@@ -6464,14 +6495,14 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 9),
+                day: new Date(2022, 6, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
                 event: {
                     eventName: 'Jazz βραδια',
                     eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: 1
+                    eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
                 people: 4,
@@ -6521,7 +6552,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, 6, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6574,7 +6605,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 22),
+                day: new Date(2022, 6, 22),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6584,7 +6615,7 @@ instagram: 'instagram'
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        quantity: 3
+                        beverageNum: 3
                     },
                 ],
                 musics: [] ,
@@ -6635,7 +6666,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 19),
+                day: new Date(2022, 6, 19),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6645,14 +6676,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        quantity: 4
+                        beverageNum: 4
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        quantity: 2
+                        beverageNum: 2
                     }
                 ],
                 musics: [] ,
@@ -6748,7 +6779,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 5, 22, 1, 30),
+        wishDate: new Date(2022, 6, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -6783,7 +6814,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, 5, 25, 21, 30),
+        wishDate: new Date(2022, 6, 25, 21, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -6818,7 +6849,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 5, 22, 1, 30),
+        wishDate: new Date(2022, 6, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -6865,7 +6896,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Αλχημιστης',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 12, 30),
+        wishDate: new Date(2022, 6, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -6945,7 +6976,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Plan',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 22, 30),
+        wishDate: new Date(2022, 6, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -6993,7 +7024,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία 2 no deal',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, 5, 25, 21, 30),
+        wishDate: new Date(2022, 6, 25, 21, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7063,7 +7094,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club with Plan',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 5, 25, 0, 30),
+        wishDate: new Date(2022, 6, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7110,7 +7141,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Bolivar with both as club -> plan',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 5, 25, 0, 30),
+        wishDate: new Date(2022, 6, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7157,7 +7188,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bolivar that is only club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 5, 25, 0, 30),
+        wishDate: new Date(2022, 6, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7192,7 +7223,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Voodoo Live stage Regular as club',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 5, 15, 0, 30),
+        wishDate: new Date(2022, 6, 15, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7227,7 +7258,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 3,
         storeName: 'Bolivar with both as club -> club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 5, 25, 0, 30),
+        wishDate: new Date(2022, 6, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7262,7 +7293,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Plan',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 22, 30),
+        wishDate: new Date(2022, 6, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7310,7 +7341,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 22, 30),
+        wishDate: new Date(2022, 6, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7390,7 +7421,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 5, 22, 1, 30),
+        wishDate: new Date(2022, 6, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7425,7 +7456,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 22, 30),
+        wishDate: new Date(2022, 6, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7477,7 +7508,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 5,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 5, 22, 1, 30),
+        wishDate: new Date(2022, 6, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7512,7 +7543,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 12, 30),
+        wishDate: new Date(2022, 6, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7578,7 +7609,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 12, 30),
+        wishDate: new Date(2022, 6, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7693,7 +7724,7 @@ export let ReservationsCancelMock: Reservations[] = [
 //         phone: '6934534567',
 //         pointsburned: 0,
 //         price: 80,
-//         quantity: 0,
+//         beverageNum: 0,
 //         storeName: 'Ηλύσια Πεδία - Canceled',
 //         storeType: 2,
 //         wishDate: new Date('2021-06-20T19:30:00'),
@@ -7718,7 +7749,7 @@ export let ReservationsCancelMock: Reservations[] = [
 //         phone: '6934534567',
 //         pointsburned: 0,
 //         price: 240,
-//         quantity: 2,
+//         beverageNum: 2,
 //         storeName: 'Mpouzoukia-4 - Canceled',
 //         storeType: 3,
 //         wishDate: new Date('2021-06-20'),
@@ -8690,42 +8721,42 @@ export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
         storeType: StoreTypeIdEnum.CLUBS,
         eventName: 'Τα σπαμε ολα την Κυριακη 1',
         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-        eventImg: 1
+        eventImg: LOGO_IMAGE
     },
     {
         id: 2,
         storeType: StoreTypeIdEnum.CLUBS,
         eventName: 'Τα σπαμε ολα την Κυριακη 2',
         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-        eventImg: 1
+        eventImg: LOGO_IMAGE
     },
     {
         id: 3,
         storeType: StoreTypeIdEnum.RAKADIKA,
         eventName: 'Τα σπαμε ολα την Κυριακη 3',
         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-        eventImg: 1
+        eventImg: LOGO_IMAGE
     },
     {
         id: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
         eventName: 'Τα σπαμε ολα την Κυριακη 4',
         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-        eventImg: 1
+        eventImg: LOGO_IMAGE
     },
     {
         id: 5,
         storeType: StoreTypeIdEnum.BARS,
         eventName: 'Τα σπαμε ολα την Κυριακη 5',
         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-        eventImg: 1
+        eventImg: LOGO_IMAGE
     },
     {
         id: 6,
         storeType: StoreTypeIdEnum.BARS,
         eventName: 'Τα σπαμε ολα την Κυριακη 6',
         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-        eventImg: 1
+        eventImg: LOGO_IMAGE
     },
 ]
 

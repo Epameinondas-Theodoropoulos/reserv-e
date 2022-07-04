@@ -55,8 +55,6 @@ export class CalendarComponent implements OnInit {
   activeDayIsOpen: boolean = false;
   viewDate: Date = new Date();
 
-  @Input() emitOnlyOne: boolean = true;
-
   constructor(
   ) { }
 
@@ -64,12 +62,11 @@ export class CalendarComponent implements OnInit {
   }
 
   beforeMonthViewRender(renderEvent: CalendarMonthViewBeforeRenderEvent): void {
-    if(this.emitOnlyOne) {
-      this.renderEvent$.next(renderEvent);
-    }
+    this.renderEvent$.next(renderEvent);
   }
 
   selectedDay(selectedDay: any): void {
+    debugger;
     this.selectedDay$.next(selectedDay);
   }
 

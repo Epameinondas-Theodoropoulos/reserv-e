@@ -49,9 +49,12 @@ ion-card {
 }
 
 ion-toolbar {
-    ion-img {
-        width: 50px;
-    }
+    ion-avatar {
+        margin-right: 0;
+        height: 30px;
+        width: 130px;
+        --border-radius: 0;
+      }
 }
 
 swiper {
@@ -115,6 +118,15 @@ swiper {
     // border-radius: 10px 10px 10px 80px;
 }
 
+
+.bottom-left {
+    // border-radius: 10px 80px 10px 10px;
+}
+
+.bottom-right {
+    // border-radius: 80px 10px 10px 10px;
+}
+
 .logo {
     position: absolute;
     ion-avatar {
@@ -142,12 +154,4 @@ ion-avatar {
     width: 100px;
     // border: 5px solid black;
     z-index: 999999;
-}
-
-.bottom-left {
-    // border-radius: 10px 80px 10px 10px;
-}
-
-.bottom-right {
-    // border-radius: 80px 10px 10px 10px;
 }

@@ -3,6 +3,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { AuthService } from 'src/app/auth/auth.service';
 import { leavingAnimation } from 'src/app/shared/animation';
 import { DetailsType } from 'src/app/shared/models/DetailsType.model';
 import { DetailTypeEnum } from 'src/app/shared/models/enums.model';
@@ -33,7 +34,8 @@ export class ReviewPage implements OnInit {
     private navCtrl: NavController, 
     private menuCtrl: MenuController,
     private activatedRoute: ActivatedRoute,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
@@ -122,12 +124,13 @@ export class ReviewPage implements OnInit {
       message: 'Ευχαριστούμε πολύ για την αξιολόγηση ❤'
     }).then(loadingel => {
       loadingel.present();
-      this.reviewService.sendUserReview(review).subscribe(resp => {
-        if(resp) {
+      this.reviewService.sendUserReview(review).subscribe(newPoints => {
+        if(newPoints) {
+          this.authService.updatePoints(newPoints);
           this.storage.remove('reviewed-store-details').then(resp => {
             this.navCtrl.navigateBack("/home/tabs/reservations-tab/reservation/" + this.reservationId );
             this.sendLoading = false;
-          })
+          });
         }
         
         this.loadingCtrl.dismiss();
