@@ -66,7 +66,8 @@ export class ReviewsService {
                                     storeId: review.header.storeId,
                                     createdate: this.getUtcOffset(new Date(review.header.createdate)),
                                     reservationId: review.header.reservationId,
-                                    averageStars: review.header.averageStars
+                                    averageStars: review.header.averageStars,
+                                    firstName: review.header.firstName
                                 },
                                 detail: review.detail
                             }
@@ -173,7 +174,8 @@ export class ReviewsService {
                                     storeId: review.data[0].header.storeId,
                                     createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
                                     reservationId: review.data[0].header.reservationId,
-                                    averageStars: review.data[0].header.averageStars
+                                    averageStars: review.data[0].header.averageStars,
+                                    firstName: review.data[0].header.firstName
                                 },
                                 detail: review.data[0].detail
                             }
@@ -217,7 +219,9 @@ export class ReviewsService {
                                         pointswon: reservation.pointswon, 
                                         reservationSeatsInfo: reservation.reservationSeatsInfo,
                                         reservationBarSeatsInfo: reservation.reservationBarSeatsInfo,
-                                        confirmed: reservation.confirmed
+                                        confirmed: reservation.confirmed,
+                                        reservationNumber: reservation.reservationNumber,
+                                        noShow: reservation.noShow
                                         // storeOpen: reservation.storeOpen
                                     };
                                 } else {

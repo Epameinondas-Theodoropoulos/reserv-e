@@ -1,49 +1,42 @@
 {
   "project_info": {
-    "project_number": "111202837119",
-    "project_id": "reserve-demo-330318",
-    "storage_bucket": "reserve-demo-330318.appspot.com"
+    "project_number": "602675641788",
+    "project_id": "tranquil-hawk-355615",
+    "storage_bucket": "tranquil-hawk-355615.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:111202837119:android:1ad1c1c111b255ccd5554a",
+        "mobilesdk_app_id": "1:602675641788:android:3c7462c09c779b1c723fb9",
         "android_client_info": {
-          "package_name": "com.epameinondas.theodoropoulos.reserve.app"
+          "package_name": "com.dafeol.reserve.app"
         }
       },
       "oauth_client": [
         {
-          "client_id": "111202837119-jlb58pldd6mo3ujjdpt1h6og4ommk989.apps.googleusercontent.com",
+          "client_id": "602675641788-t124g9c1abt4qk6a8ei6hlmi8rkppb9r.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.epameinondas.theodoropoulos.reserve.app",
-            "certificate_hash": "aeabfd04f56a418bd3de6bd264c623ea4642b8aa"
+            "package_name": "com.dafeol.reserve.app",
+            "certificate_hash": "45a160b082307a368c470612ff04d8e597f1079a"
           }
         },
         {
-          "client_id": "111202837119-2rsbtgl88lrtu3emvvsnb97rpugdv7bi.apps.googleusercontent.com",
+          "client_id": "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAuP5DAuaIrJtOVel9rpg6vBK2hY1TcmQA"
+          "current_key": "AIzaSyD4Pt9YRmCelDnBHKWtlSqjNx7IWCLeuko"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "111202837119-2rsbtgl88lrtu3emvvsnb97rpugdv7bi.apps.googleusercontent.com",
+              "client_id": "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "111202837119-ech5imvvor1s6fkda0tsr9gi3bi6md7a.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.epameinondas.theodoropoulos.reserve.app"
-              }
             }
           ]
         }

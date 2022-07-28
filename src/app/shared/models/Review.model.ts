@@ -14,6 +14,7 @@ export interface ReviewGeneralInformation {
     comment: string;
     createdate: Date;
     averageStars: number;
+    firstName: string;
 }
 
 export interface ReviewDetail {

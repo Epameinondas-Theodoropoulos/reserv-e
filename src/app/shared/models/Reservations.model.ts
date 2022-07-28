@@ -5,6 +5,7 @@ import { ReservationSeatsInfo } from "./ReservationsSeatsInfo.model";
 
 export interface Reservations {
     id: number;
+    reservationNumber: string;
     storeType: StoreTypeIdEnum;
     storeName: string;
     address: Address;
@@ -28,5 +29,6 @@ export interface Reservations {
     reservationSeatsInfo: ReservationSeatsInfo;
     reservationBarSeatsInfo: ReservationBarSeatsInfo;
     confirmed: boolean;
+    noShow: boolean;
     // storeOpen: boolean;
 }

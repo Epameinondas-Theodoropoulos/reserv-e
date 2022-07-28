@@ -11,7 +11,7 @@ import * as moment from 'moment';
 import { ClassificationStars } from '../models/Classification.model';
 import { ErrorService } from './error.service';
 import { USER_REVIEWS_SPESIFIC_STORE } from './mock-data.service';
-
+import * as _ from 'lodash';
 @Injectable()
 export class InfoServiceService {
 
@@ -23,7 +23,7 @@ export class InfoServiceService {
   ) { }
 
 
-    fetchStoreReviews(storeId: number, from: string): Observable<ReviewResp[]> {
+    fetchStoreReviews(storeId: number, from: string, page_number: number, page_limit: number): Observable<ReviewResp[]> {
 
         const request = {
             "sortField": "",
@@ -41,8 +41,17 @@ export class InfoServiceService {
                 }
             ]
         };
+        let URSS = _.cloneDeep(USER_REVIEWS_SPESIFIC_STORE);
+        // this.datasource.slice((page_number * page_limit), (event.first + event.rows));
+        let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
+        let REVIEWS;
+        if (URSS.length >= page_number * page_limit) {
+            REVIEWS = URSS.slice(start , (page_number * page_limit));
+        } else {
+            REVIEWS = [];
+        }
 
-        return of(USER_REVIEWS_SPESIFIC_STORE).pipe(
+        return of(REVIEWS).pipe(
         // return this.appHttpClient.post(environment.endpoints.store.reviews, request).pipe(
             map((reviews: ReviewResp[]) => {
                 let mappedReviews: ReviewResp[] = [];
@@ -53,7 +62,8 @@ export class InfoServiceService {
                             storeId: storeId, //prosorona gia na exw gia kathe magazi //review.header.storeId,
                             createdate: this.getUtcOffset(new Date(review.header.createdate)),
                             reservationId: review.header.reservationId,
-                            averageStars: review.header.averageStars
+                            averageStars: review.header.averageStars,
+                            firstName: review.header.firstName
                         },
                         detail: review.detail
                     }
@@ -118,7 +128,8 @@ export class InfoServiceService {
                                 storeId: review.header.storeId,
                                 createdate: this.getUtcOffset(new Date(review.header.createdate)),
                                 reservationId: review.header.reservationId,
-                                averageStars: review.header.stars
+                                averageStars: review.header.stars,
+                                firstName: review.header.firstName
                             },
                             detail: review.detail
                         }

@@ -186,7 +186,8 @@ export class ReservationsService {
                             storeId: review.data[0].header.storeId, //review.data[0].header.storeId,
                             createdate: this.getUtcOffset(new Date(review.data[0].header.createdate)),
                             reservationId: review.data[0].header.reservationId,
-                            averageStars: review.data[0].header.averageStars //review.data[0].header.stars
+                            averageStars: review.data[0].header.averageStars, //review.data[0].header.stars
+                            firstName: review.data[0].header.firstName
                         },
                         detail: review.data[0].detail
                     }
@@ -250,7 +251,9 @@ export class ReservationsService {
                         pointswon: reservationInfo.pointswon,
                         reservationSeatsInfo: reservationInfo.reservationSeatsInfo,
                         reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo,
-                        confirmed: reservationInfo.confirmed
+                        confirmed: reservationInfo.confirmed,
+                        noShow: reservationInfo.noShow,
+                        reservationNumber: reservationInfo.reservationNumber
                         // storeOpen: reservationInfo.storeOpen
                     };
                 } else {

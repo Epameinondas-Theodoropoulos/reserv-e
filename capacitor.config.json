@@ -1,6 +1,6 @@
 {
-  "appId": "com.epameinondas.theodoropoulos.reserve.app",
-  "appName": "reserv_e",
+  "appId": "com.dafeol.reserve.app",
+  "appName": "Reserve",
   "bundledWebRuntime": false,
   "npmClient": "npm",
   "webDir": "www",
@@ -10,7 +10,7 @@
     },
     "GoogleAuth": {
       "scopes": ["profile", "email"],
-      "serverClientId": "111202837119-2rsbtgl88lrtu3emvvsnb97rpugdv7bi.apps.googleusercontent.com",
+      "serverClientId": "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
       "forceCodeForRefreshToken" : true
     }
   },

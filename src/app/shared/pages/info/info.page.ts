@@ -105,7 +105,7 @@ export class InfoPage implements OnInit, OnDestroy {
             console.log('Info page: ', this.store)
             this.isLoading = false;
             if(this.selectedSegment === 'reviews') {
-              this.getReviews();
+              this.getReviews(false, "");
             } else {
               this.loadMap();
             }
@@ -219,19 +219,46 @@ export class InfoPage implements OnInit, OnDestroy {
     this.loadMap();
   }
 
-  getReviews(): void {
-    this.isLoadingReviews = true;
+  getReviews(isFirstLoad, event): void {
+    if (!isFirstLoad) {
+      this.isLoadingReviews = true;
+    }
+    
     this.classificationValue = this.classificationValues[0];
     this.onlyWithComments = false;
+
+    const params = '?_page=' + this.page_number + '&_limit=' + this.page_limit;
+
     this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
       loadingEl.present();
-      this.subs.push(this.infoServiceService.fetchStoreReviews(this.store.id, this.fromTab+'/'+this.fromPage).subscribe(reviews => {
-        this.reviews = reviews;
+      this.subs.push(this.infoServiceService.fetchStoreReviews(this.store.id, this.fromTab+'/'+this.fromPage, this.page_number, this.page_limit).subscribe(reviews => {
+        // this.reviews = reviews;
+
+        for (let i = 0; i < reviews.length; i++) {
+          this.reviews.push(reviews[i]);
+        }
+
+        if (isFirstLoad) {
+          event.target.complete();
+        }
+          
+
+        this.page_number++;
+
         this.isLoadingReviews = false;
         this.loadingCtrl.dismiss();
       }));
     });
 
+  }
+
+  url: string;
+  itemListData = [];
+  page_number = 1;
+  page_limit = 5;
+
+  doInfinite(event) {
+    this.getReviews(true, event);
   }
 
   checkComment(): void {

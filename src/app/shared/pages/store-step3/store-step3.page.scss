@@ -118,6 +118,13 @@ ion-list {
                 height: 100%;
                 display: flex;
                 justify-content: space-between;
+
+                .left {
+                    margin-left: 10px;
+                }
+                .right {
+                    margin-right: 10px;
+                }
             }
 
             .point-title {
@@ -125,6 +132,7 @@ ion-list {
                 text-shadow: #FFF 0px 0px 5px, #FFF 0px 0px 10px, #FFF 0px 0px 15px, #694dcf 0px 0px 20px, #694dcf 0px 0px 30px, #694dcf 0px 0px 40px, #694dcf 0px 0px 50px, #694dcf 0px 0px 75px;
                 align-self: center;
                 font-size: 1em;
+
                 @media only screen and (min-width: 360px) {
                     font-size: 1.1em;
                 }

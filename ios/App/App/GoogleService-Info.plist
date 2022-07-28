@@ -3,23 +3,23 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>111202837119-2rsbtgl88lrtu3emvvsnb97rpugdv7bi.apps.googleusercontent.com</string>
+	<string>602675641788-bit97ebd9ddrliggrnqcjm30fcg3l1oh.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.111202837119-ech5imvvor1s6fkda0tsr9gi3bi6md7a</string>
+	<string>com.googleusercontent.apps.602675641788-bit97ebd9ddrliggrnqcjm30fcg3l1oh</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>111202837119-jlb58pldd6mo3ujjdpt1h6og4ommk989.apps.googleusercontent.com</string>
+	<string>602675641788-t124g9c1abt4qk6a8ei6hlmi8rkppb9r.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyB9T5kqBOb8pcCdoNb3s5PzggloFpjWAsU</string>
+	<string>AIzaSyAWWawVe65l-eM77K1H9UOeo9TmlIy89vw</string>
 	<key>GCM_SENDER_ID</key>
-	<string>111202837119</string>
+	<string>602675641788</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.epameinondas.theodoropoulos.reserve.app</string>
+	<string>com.dafeol.reserve.app</string>
 	<key>PROJECT_ID</key>
-	<string>reserve-demo-330318</string>
+	<string>tranquil-hawk-355615</string>
 	<key>STORAGE_BUCKET</key>
-	<string>reserve-demo-330318.appspot.com</string>
+	<string>tranquil-hawk-355615.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:111202837119:ios:18fe0deff5d73d9cd5554a</string>
+	<string>1:602675641788:ios:04f4a0b87e2cf096723fb9</string>
 </dict>
 </plist>

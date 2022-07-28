@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Renderer2, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, Input, OnInit, Renderer2, ViewChild } from "@angular/core";
 import { AuthService, AuthResponseData } from "./auth.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import {
@@ -22,13 +22,14 @@ import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
 import { FacebookLogin, FacebookLoginResponse } from '@capacitor-community/facebook-login';
 // import { User } from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
 import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
-
+import { Capacitor } from '@capacitor/core';
+declare var google: any;
 @Component({
   selector: "app-auth",
   templateUrl: "./auth.page.html",
   styleUrls: ["./auth.page.scss"],
 })
-export class AuthPage implements OnInit {
+export class AuthPage implements OnInit, AfterViewInit {
   isLoading: boolean = false;
   isLogin: boolean = true;
   action: any;
@@ -84,11 +85,50 @@ export class AuthPage implements OnInit {
   ionViewDidEnter(): void {
     this.renderer.setAttribute(this.content.el, 'style', '--background: url(' + this.contentimg + ') 0 0/100% 100% no-repeat');
     this.menuCtrl.enable(false, 'm1');
-    // if (!this.platform.is('android') && !this.platform.is('ios')) {
-    //   GoogleAuth.initialize();
-    // }
-    GoogleAuth.initialize();
+
+    if (!Capacitor.isNativePlatform()) {
+      debugger;
+      GoogleAuth.initialize();
+    }
+
   }
+
+  ngAfterViewInit(): void {
+    debugger;
+
+    // google.accounts.id.initialize({
+    //   client_id: "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
+    //   callback: this.handleCredentialResponse.bind(Response)
+    // });
+    // google.accounts.id.renderButton(
+    //   document.getElementById("buttonDiv"),
+    //   { size: "large", type: "standard", shape: "rectangular", theme:"outline", text:"sign_in_with" }  // customization attributes
+    // );
+  }
+
+  handleCredentialResponse(response) {
+    // decodeJwtResponse() is a custom function defined by you
+    // to decode the credential response.
+    let responsePayload1 = response.credential//decodeJwtResponse(response.credential);
+    console.log('responsePayload \n', responsePayload1);
+
+    // This next is for decoding the idToken to an object if you want to see the details.
+    let base64Url = response.credential.split('.')[1];
+    let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    let jsonPayload = decodeURIComponent(atob(base64).split('').map(function (c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+
+    const responsePayload = JSON.parse(jsonPayload)
+    console.log('JSON.parse(jsonPayload) \n', JSON.parse(jsonPayload));
+
+    console.log("ID: " + responsePayload.sub);
+    console.log('Full Name: ' + responsePayload.name);
+    console.log('Given Name: ' + responsePayload.given_name);
+    console.log('Family Name: ' + responsePayload.family_name);
+    console.log("Image URL: " + responsePayload.picture);
+    console.log("Email: " + responsePayload.email);
+ }
 
   onSubmit(): void {
     if (!this.credentials.valid) {
@@ -211,18 +251,8 @@ export class AuthPage implements OnInit {
     this.navCtrl.navigateForward(['forget-password'], options);
   }
 
-
-
-
   async setupFbLogin() {
     this.fbLogin = FacebookLogin;
-    // if (isPlatform('desktop')) {
-    //   this.fbLogin = FacebookLogin;
-    // } else {
-    //   // Use the native implementation inside a real app!
-    //   const { FacebookLogin } = Plugins;
-    //   this.fbLogin = FacebookLogin;
-    // } 
   }
 
   // hash key error
@@ -283,6 +313,7 @@ export class AuthPage implements OnInit {
 
   async googleSignIn() {
     const user = await GoogleAuth.signIn();
+    debugger;
     if (user?.id && user?.authentication?.idToken) {
       this.authService.loginGoogle(user).subscribe(user => {
         this.storage.get('redirection').then((redirection: { page: string, url: string }) => {

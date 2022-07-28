@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  mapsKey: 'AIzaSyCMKrsFXjc0gkxkmxAY3AQPDKj9FyFVb2s',
+  mapsKey: 'AIzaSyASFCvxQARnlzrlO_8a5McYWbxhrwSFLmg',
   domain: 'https://backend.res-e-rve.gr/rest/api',
   testingUsers: true,
   // domain: '/rest/api', //for mock-server

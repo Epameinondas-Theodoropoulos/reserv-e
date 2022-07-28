@@ -6752,9 +6752,10 @@ export let mockRecentReservations: RecentReservations[] = [
 ]
 
 export let ReservationsValidMock: Reservations[] = [
- 
+
     {
         id: 2,
+        reservationNumber: '49fks99dk4',
         dealId: 0,
         dealDescription: null,
         cancelled: false,
@@ -6773,24 +6774,26 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 10,
-        phone: '6934534567',
+        phone: '6930434567',
         pointsburned: 0,
         price: 82.1,
         bottles: 2,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 6, 22, 1, 30),
+        wishDate: new Date(2022, 5, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: false
     },
     {
         id: 3,
         dealId: 1,
+        reservationNumber: '3234dsfdd',
         dealDescription: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί',
         cancelled: false,
         address: {
@@ -6808,24 +6811,26 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '0',
         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
         people: 10,
-        phone: '6934534567',
+        phone: '69123534567',
         pointsburned: 0,
         price: 100,
         bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, 6, 25, 21, 30),
+        wishDate: new Date(2022, 5, 25, 21, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 4,
         dealId: 0,
+        reservationNumber: '23423gdf4',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -6843,13 +6848,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 0,
-        phone: '6934534567',
+        phone: '69345306367',
         pointsburned: 0,
         price: 240,
         bottles: 0,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 6, 22, 1, 30),
+        wishDate: new Date(2022, 5, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -6867,12 +6872,14 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 5,
         dealId: 0,
+        reservationNumber: '34534fecdd',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -6890,13 +6897,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 10,
-        phone: '6934534567',
+        phone: '6934473567',
         pointsburned: 0,
         price: 240,
         bottles: 2,
         storeName: 'Αλχημιστης',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 6, 24, 12, 30),
+        wishDate: new Date(2022, 5, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -6947,12 +6954,14 @@ export let ReservationsValidMock: Reservations[] = [
                 }
             ]
         },
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 6,
         dealId: 0,
+        reservationNumber: '04ofkds09f',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -6968,15 +6977,15 @@ export let ReservationsValidMock: Reservations[] = [
         storeId: 7,
         couponcode: '',
         discount: '0',
-        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        fullname: 'Επαμεινώνδας Αγονιακ',
         people: 8,
-        phone: '6934534567',
+        phone: '6903784567',
         pointsburned: 0,
         price: 0,
         bottles: 0,
         storeName: 'Αλχημιστής with Plan',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 6, 24, 22, 30),
+        wishDate: new Date(2022, 5, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -6995,12 +7004,14 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 7,
         dealId: 0,
+        reservationNumber: 'anmssd943',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7016,26 +7027,28 @@ export let ReservationsValidMock: Reservations[] = [
         storeId: 3,
         couponcode: '',
         discount: '10',
-        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        fullname: 'Επαμεινώνδας Ψηστης',
         people: 8,
-        phone: '6934534567',
+        phone: '69454534567',
         pointsburned: 0,
         price: 10,
         bottles: 0,
         storeName: 'Ηλύσια Πεδία 2 no deal',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, 6, 25, 21, 30),
+        wishDate: new Date(2022, 5, 25, 21, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 8,
         dealId: 0,
+        reservationNumber: '94llfjs94',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7051,9 +7064,9 @@ export let ReservationsValidMock: Reservations[] = [
         storeId: 3,
         couponcode: '',
         discount: '10',
-        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        fullname: 'Επαμεινώνδας εκατομμυριούχος',
         people: 8,
-        phone: '6934534567',
+        phone: '6934505567',
         pointsburned: 0,
         price: 0,
         bottles: 0,
@@ -7065,12 +7078,14 @@ export let ReservationsValidMock: Reservations[] = [
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 9,
         dealId: 0,
+        reservationNumber: '0494ifjasadf34',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7088,13 +7103,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 0,
-        phone: '6934534567',
+        phone: '6934531237',
         pointsburned: 0,
         price: 240,
         bottles: 0,
         storeName: 'Club with Plan',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 6, 25, 0, 30),
+        wishDate: new Date(2022, 5, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7112,12 +7127,14 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 10,
         dealId: 0,
+        reservationNumber: '04kfad94',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7135,13 +7152,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 0,
-        phone: '6934534567',
+        phone: '6934534093',
         pointsburned: 0,
         price: 0,
         bottles: 0,
         storeName: 'Bolivar with both as club -> plan',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 6, 25, 0, 30),
+        wishDate: new Date(2022, 5, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7159,12 +7176,14 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 11,
         dealId: 0,
+        reservationNumber: 'aals0948k',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7182,24 +7201,26 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 8,
-        phone: '6934534567',
+        phone: '6912349567',
         pointsburned: 0,
         price: 160,
         bottles: 2,
         storeName: 'Bolivar that is only club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 6, 25, 0, 30),
+        wishDate: new Date(2022, 5, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 12,
         dealId: 0,
+        reservationNumber: '040jfjs9d9',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7217,24 +7238,26 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 8,
-        phone: '6934534567',
+        phone: '6934846767',
         pointsburned: 0,
         price: 190,
         bottles: 2,
         storeName: 'Voodoo Live stage Regular as club',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 6, 15, 0, 30),
+        wishDate: new Date(2022, 5, 15, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 13,
         dealId: 0,
+        reservationNumber: '123jd9d89',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7252,24 +7275,26 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 12,
-        phone: '6934534567',
+        phone: '6933214567',
         pointsburned: 0,
         price: 400,
         bottles: 3,
         storeName: 'Bolivar with both as club -> club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 6, 25, 0, 30),
+        wishDate: new Date(2022, 5, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 14,
         dealId: 0,
+        reservationNumber: '349fif9',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7285,15 +7310,15 @@ export let ReservationsValidMock: Reservations[] = [
         storeId: 8,
         couponcode: '',
         discount: '0',
-        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        fullname: 'Επαμεινώνδας Τρελός',
         people: 8,
-        phone: '6934534567',
+        phone: '6932346567',
         pointsburned: 0,
         price: 0,
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Plan',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 6, 24, 22, 30),
+        wishDate: new Date(2022, 5, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7312,12 +7337,14 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 15,
         dealId: 0,
+        reservationNumber: '49fjvnxma',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7333,15 +7360,15 @@ export let ReservationsValidMock: Reservations[] = [
         storeId: 8,
         couponcode: '',
         discount: '0',
-        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        fullname: 'Επαμεινώνδας Άντε Γειά',
         people: 8,
-        phone: '6934534567',
+        phone: '6934102967',
         pointsburned: 0,
         price: 0,
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 6, 24, 22, 30),
+        wishDate: new Date(2022, 5, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7392,12 +7419,14 @@ export let ReservationsValidMock: Reservations[] = [
                 }
             ]
         },
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 16,
         dealId: 0,
+        reservationNumber: 'qaxmvr948',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7415,24 +7444,26 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 6,
-        phone: '6934534567',
+        phone: '6934578967',
         pointsburned: 0,
         price: 100,
         bottles: 2,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 6, 22, 1, 30),
+        wishDate: new Date(2022, 5, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 17,
         dealId: 1,
+        reservationNumber: '123jdnmv9d',
         dealDescription: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
         cancelled: false,
         address: {
@@ -7448,15 +7479,15 @@ export let ReservationsValidMock: Reservations[] = [
         storeId: 8,
         couponcode: '',
         discount: '0',
-        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        fullname: 'Επαμεινώνδας Και που είσαι',
         people: 8,
-        phone: '6934534567',
+        phone: '6936758567',
         pointsburned: 0,
         price: 0,
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 6, 24, 22, 30),
+        wishDate: new Date(2022, 5, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7479,12 +7510,14 @@ export let ReservationsValidMock: Reservations[] = [
                 }
             ]
         },
-        confirmed: true
+        confirmed: true,
+        noShow: false
         // storeOpen: true
     },
     {
         id: 18,
         dealId: 1,
+        reservationNumber: '12sdfvg9',
         dealDescription: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
         cancelled: false,
         address: {
@@ -7502,24 +7535,26 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 10,
-        phone: '6934534567',
+        phone: '6934509127',
         pointsburned: 0,
         price: 240,
         bottles: 5,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 6, 22, 1, 30),
+        wishDate: new Date(2022, 5, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: true
         // storeOpen: false
     },
     {
         id: 19,
         dealId: 0,
+        reservationNumber: '934848fjfj',
         dealDescription: null,
         cancelled: false,
         address: {
@@ -7537,13 +7572,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 10,
-        phone: '6934534567',
+        phone: '6934957462',
         pointsburned: 0,
         price: 240,
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 6, 24, 12, 30),
+        wishDate: new Date(2022, 5, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7580,12 +7615,14 @@ export let ReservationsValidMock: Reservations[] = [
                 }
             ]
         },
-        confirmed: true
+        confirmed: true,
+        noShow: true
         // storeOpen: true
     },
     {
         id: 20,
         dealId: 1,
+        reservationNumber: '12asd45fv56',
         dealDescription: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
         cancelled: false,
         address: {
@@ -7603,13 +7640,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 10,
-        phone: '6934534567',
+        phone: '69172839409',
         pointsburned: 0,
         price: 240,
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 6, 24, 12, 30),
+        wishDate: new Date(2022, 5, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7632,15 +7669,17 @@ export let ReservationsValidMock: Reservations[] = [
                 }
             ]
         },
-        confirmed: true
+        confirmed: true,
+        noShow: true
         // storeOpen: true
     },
-]
-
-export let ReservationsCancelMock: Reservations[] = [
+  ]
+  
+  export let ReservationsCancelMock: Reservations[] = [
     {
         id: 220,
         dealId: 1,
+        reservationNumber: '777544dfdgf',
         dealDescription: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
         cancelled: true,
         address: {
@@ -7658,7 +7697,7 @@ export let ReservationsCancelMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 8,
-        phone: '6934534567',
+        phone: '6949586767',
         pointsburned: 0,
         price: 140,
         bottles: 2,
@@ -7670,12 +7709,14 @@ export let ReservationsCancelMock: Reservations[] = [
         pointswon: 0,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: true
+        confirmed: true,
+        noShow: true
         // storeOpen: true
     },
     {
         id: 210,
         dealId: 1,
+        reservationNumber: '34534fgf534',
         dealDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί',
         cancelled: true,
         address: {
@@ -7693,7 +7734,7 @@ export let ReservationsCancelMock: Reservations[] = [
         discount: '',
         fullname: 'Epameinondas Theodoropoulos',
         people: 10,
-        phone: '6934534567',
+        phone: '6943534567',
         pointsburned: 0,
         price: 140,
         bottles: 2,
@@ -7705,59 +7746,72 @@ export let ReservationsCancelMock: Reservations[] = [
         pointswon: 0,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
-        confirmed: false
+        confirmed: false,
+        noShow: false
         // storeOpen: true
     },
-//     {
-//         id: 3,
-//         address: {
-//             address: 'Αδελφών Πιερράκου 50',
-//             city: 'Ζωγράφου',
-//             postalCode: '157 71'
-//         },
-//         comment: '',
-//         storeId: 5,
-//         couponcode: '',
-//         discount: '10',
-//         fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
-//         people: 8,
-//         phone: '6934534567',
-//         pointsburned: 0,
-//         price: 80,
-//         beverageNum: 0,
-//         storeName: 'Ηλύσια Πεδία - Canceled',
-//         storeType: 2,
-//         wishDate: new Date('2021-06-20T19:30:00'),
-//         storeAttachmentId: 9,
-//         storeBannerId: 10,
+      {
+          id: 3,
+          address: {
+              address: 'Αδελφών Πιερράκου 50',
+              city: 'Ζωγράφου',
+              postalCode: '157 71',
+              coordinates: {
+                  lat: 38.041344903423834,
+                  lon: 23.688295746809814
+              }
+          },
+          reservationNumber: '3453wdfgf534',
+          dealDescription: '',
+          cancelled: true,
+          comment: '',
+          storeId: 3,
+          couponcode: '',
+          discount: '10',
+          fullname: 'Επαμεινώνδας Μάστορας',
+          people: 8,
+          phone: '6934761567',
+          pointsburned: 0,
+          price: 20,
+          bottles: 0,
+          storeName: 'Ηλύσια Πεδία - Canceled',
+          storeType: 2,
+          wishDate: new Date('2021-06-20T19:30:00'),
+          storeAttachmentId: 9,
+          storeBannerId: 10,
+          pointswon: 0,
+          reservationSeatsInfo: null,
+          reservationBarSeatsInfo: null,
+          confirmed: false,
+          dealId: 0,
+          noShow: false
+  
+      },
+  //     {
+  //         id: 4,
+  //         address: {
+  //             address: 'Κώστα Βάρναλη 67',
+  //             city: 'Πετρούπολη',
+  //             postalCode: '13123'
+  //         },
+  //         comment: '',
+  //         storeId: 4,
+  //         couponcode: '',
+  //         discount: '',
+  //         fullname: 'Epameinondas Theodoropoulos',
+  //         people: 10,
+  //         phone: '6934534567',
+  //         pointsburned: 0,
+  //         price: 240,
+  //         ,
+  //         storeName: 'Mpouzoukia-4 - Canceled',
+  //         storeType: 3,
+  //         wishDate: new Date('2021-06-20'),
+  //         storeAttachmentId: 1,
+  //         storeBannerId: 1,
         // pointswon: 0
-        
-//     },
-//     {
-//         id: 4,
-//         address: {
-//             address: 'Κώστα Βάρναλη 67',
-//             city: 'Πετρούπολη',
-//             postalCode: '13123'
-//         },
-//         comment: '',
-//         storeId: 4,
-//         couponcode: '',
-//         discount: '',
-//         fullname: 'Epameinondas Theodoropoulos',
-//         people: 10,
-//         phone: '6934534567',
-//         pointsburned: 0,
-//         price: 240,
-//         beverageNum: 2,
-//         storeName: 'Mpouzoukia-4 - Canceled',
-//         storeType: 3,
-//         wishDate: new Date('2021-06-20'),
-//         storeAttachmentId: 1,
-//         storeBannerId: 1,
-        // pointswon: 0
-//     },
-]
+  //     },
+  ]
 
 export let ExistingReview: ReviewResp[] = [
     {
@@ -7766,7 +7820,8 @@ export let ExistingReview: ReviewResp[] = [
             reservationId: 4,
             comment: 'Πολυ ωραιο μερος και δεν το περιμενα',
             createdate:new Date('2021-11-20') ,
-            averageStars: 4.5
+            averageStars: 4.5,
+            firstName: 'Nondas'
         },
         detail: [
             {
@@ -7793,7 +7848,8 @@ export let ExistingReview: ReviewResp[] = [
             reservationId: 3,
             comment: 'Πολυ ωραιο μερος. Ο Θανος που ειναι ο ιδιοκτητης ηταν παρα πολυ ευγενικος και εξυπηρετικος. Χρειαστικαμε αλλο ενα τραπεζι τελικα γιατι ηρθαν μετα κατι φιλοι μας και μας βοηθησε αμεσως. Το φαγητο εξαιρετικο',
             createdate:new Date('2021-11-20') ,
-            averageStars: 4.5
+            averageStars: 4.5,
+            firstName: 'Nondas 1'
         },
         detail: [
             {
@@ -7814,7 +7870,7 @@ export let ExistingReview: ReviewResp[] = [
             }
         ]
     }
-]
+];
 
 export let USER_REVIEWS: ReviewResp[] = [
     {
@@ -7823,7 +7879,8 @@ export let USER_REVIEWS: ReviewResp[] = [
             reservationId: 4,
             comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
             createdate: new Date('2021-11-20') ,
-            averageStars: 4.5
+            averageStars: 4.5,
+            firstName: 'Nondas 2'
         },
         detail: [
             {
@@ -7850,7 +7907,8 @@ export let USER_REVIEWS: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος 2',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.6
+            averageStars: 3.6,
+            firstName: 'Nondas 3'
         },
         detail: [
             {
@@ -7877,7 +7935,8 @@ export let USER_REVIEWS: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος 3',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8
+            averageStars: 3.8,
+            firstName: 'Nondas 4'
         },
         detail: [
             {
@@ -7907,7 +7966,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 4,
             comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
             createdate: new Date('2021-11-20') ,
-            averageStars: 4.5
+            averageStars: 4.5,
+            firstName: 'Nondas 5'
         },
         detail: [
             {
@@ -7934,7 +7994,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος 2',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.6
+            averageStars: 3.6,
+            firstName: 'Nondas 6'
         },
         detail: [
             {
@@ -7961,7 +8022,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος 3',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8
+            averageStars: 3.8,
+            firstName: 'Nondas 7'
         },
         detail: [
             {
@@ -7982,7 +8044,343 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             }
         ]
     },
-]
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 60'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 61'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 62'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 63'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 64'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 65'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 66'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 67'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 68'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 69'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 7'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος 3',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 3.8,
+            firstName: 'Nondas 70'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+  ];
 
 export let UserReviewReservationArray: ReviewReservationResp[] = [
     {
@@ -7992,7 +8390,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 averageStars: 4.5,
                 comment: 'Πολυ ωραιο μερος 1. Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
                 createdate: new Date('2021-11-20'),
-                reservationId: 4
+                reservationId: 4,
+                firstName: 'Nondas 8'
             },
             detail: [
                 {
@@ -8074,7 +8473,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 reservationId: 2,
                 comment: 'Πολυ ωραιο μερος 2',
                 createdate: new Date('2021-11-20') ,
-                averageStars: 3.6
+                averageStars: 3.6,
+                firstName: 'Nondas 9'
             },
             detail: [
                 {
@@ -8136,7 +8536,8 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 reservationId: 2,
                 comment: 'Πολυ ωραιο μερος 3',
                 createdate: new Date('2021-11-20') ,
-                averageStars: 3.8
+                averageStars: 3.8,
+                firstName: 'Nondas 10'
             },
             detail: [
                 {
@@ -8191,7 +8592,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // reservationBarSeatsInfo: null
         }
     },
-]
+];
 
 // export let AvailabilityRakadikaStep2: Availability[] = [
 //     {
