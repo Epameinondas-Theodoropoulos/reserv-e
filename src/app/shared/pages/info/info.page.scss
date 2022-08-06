@@ -54,10 +54,12 @@ ion-content {
     }
   }
 
-  // Freakjolly
-
-
-
+  p {
+    display: inline-block;
+    &:not(:last-child):after {
+      content:",\00a0";
+    }
+  }
 }
 
 .reviews {

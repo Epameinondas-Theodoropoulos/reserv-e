@@ -17,7 +17,7 @@ import { RecentSearch } from "../models/recentSearch.model"
 import { Reservation } from "../models/Reservation.model"
 import { Reservations } from "../models/Reservations.model"
 import { ReviewReservationResp, ReviewResp } from "../models/Review.model"
-import { LOGO_IMAGE, SVGTEST } from './Files.service'
+import { BANNER, BANNER_RAKADIKA, IMAGE_1, IMAGE_2, IMAGE_3, IMAGE_4, LOGO_IMAGE, SVGTEST } from './Files.service'
 
 
 export let ValidReservations: Reservation = {
@@ -555,9 +555,9 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 1,
         storeType: StoreTypeIdEnum.CLUBS,
-        name: 'Mylos',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Mylos',
+        attachmentId: IMAGE_1,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -571,8 +571,8 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Το Mylos club υπάρχει εδω και 15 χρόνια. \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'https://www.facebook.com/MYLOS-173618299411072',
             instagram: 'https://www.instagram.com/mylos_petroupoli/'
         },
@@ -607,7 +607,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 1),
+                day: new Date(2022, 7, 7),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -661,7 +661,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 2),
+                day: new Date(2022, 5, 2),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -670,8 +670,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
                     },
                 ],
                 event: {
@@ -724,7 +723,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 4),
+                day: new Date(2022, 5, 4),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -779,7 +778,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 5),
+                day: new Date(2022, 5, 5),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -788,8 +787,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
                     },
                 ],
                 event: {
@@ -842,7 +840,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 7),
+                day: new Date(2022, 5, 7),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -897,7 +895,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 8),
+                day: new Date(2022, 5, 8),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -906,8 +904,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -960,7 +958,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 9),
+                day: new Date(2022, 5, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -969,16 +967,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -1031,7 +1029,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 10),
+                day: new Date(2022, 5, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1086,7 +1084,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 11),
+                day: new Date(2022, 5, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1095,8 +1093,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -1149,7 +1147,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 12),
+                day: new Date(2022, 5, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1158,16 +1156,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -1220,7 +1218,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 13),
+                day: new Date(2022, 5, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1275,7 +1273,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 14),
+                day: new Date(2022, 5, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1284,8 +1282,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -1338,7 +1336,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 15),
+                day: new Date(2022, 5, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1347,16 +1345,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -1409,7 +1407,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 16),
+                day: new Date(2022, 5, 16),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1464,7 +1462,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 17),
+                day: new Date(2022, 5, 17),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1473,8 +1471,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -1527,7 +1525,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 18),
+                day: new Date(2022, 5, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1536,16 +1534,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -1598,7 +1596,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 20),
+                day: new Date(2022, 5, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1607,8 +1605,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -1661,7 +1659,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 21),
+                day: new Date(2022, 5, 21),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1670,16 +1668,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -1732,7 +1730,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 22),
+                day: new Date(2022, 5, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1787,7 +1785,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 24),
+                day: new Date(2022, 5, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1796,16 +1794,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -1858,7 +1856,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 25),
+                day: new Date(2022, 5, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1913,7 +1911,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 26),
+                day: new Date(2022, 5, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1922,8 +1920,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -1976,7 +1974,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 27),
+                day: new Date(2022, 5, 27),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1985,16 +1983,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -2047,7 +2045,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 29),
+                day: new Date(2022, 5, 29),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2056,8 +2054,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -2110,7 +2108,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 30),
+                day: new Date(2022, 5, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2119,16 +2117,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -2181,7 +2179,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 31),
+                day: new Date(2022, 5, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2190,16 +2188,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -2252,7 +2250,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 1),
+                day: new Date(2022, 5, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2261,16 +2259,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -2326,9 +2324,9 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 2,
         storeType: StoreTypeIdEnum.CLUBS,
-        name: 'Jojo with both',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Jojo with both',
+        attachmentId: IMAGE_2,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -2401,8 +2399,8 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Το Jojo club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -2437,7 +2435,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 10),
+                day: new Date(2022, 5, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2446,8 +2444,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -2500,7 +2498,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 11),
+                day: new Date(2022, 5, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2509,8 +2507,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -2571,7 +2569,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 12),
+                day: new Date(2022, 5, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2580,16 +2578,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -2642,7 +2640,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 22),
+                day: new Date(2022, 5, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2651,16 +2649,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -2720,13 +2718,13 @@ export let StorePageStoreMock: ListingStore[] = [
                 ]
             }
         ]
-    }, 
+    },
     {
         id: 3,
         storeType: StoreTypeIdEnum.RAKADIKA,
-        name: 'Ηλύσια Πεδία',  
-        attachmentId: 9,
-        bannerId: 10, 
+        name: 'Ηλύσια Πεδία',
+        attachmentId: IMAGE_3,
+        bannerId: BANNER_RAKADIKA,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -2740,8 +2738,8 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\n\n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\n\n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -2776,96 +2774,65 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 10),
-                isOpen: false,
-                hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 8,
-                        price: 10,
-                        description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
-
-                    },
-                ],
-                event: {
-                    eventName: 'Τα τρωμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: LOGO_IMAGE
-                },
-                musics:[], 
-                people: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0. δηλαδη με ελαχιστη ή οχι καταναλωση
-                price: 0, // 0 ή μεγαλυτερο του μηδενοσ με την απο πανω επεξηγηση
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00',
-                        discount: '0'
-                    },
-                    {
-                        hours: '21',
-                        minutes: '30',
-                        discount: '5'
-                    },
-                    {
-                        hours: '21',
-                        minutes: '00',
-                        discount: '50'
-                    },
-                ]
-            },
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 11),
-                isOpen: false,
-                hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 8,
-                        price: 10,
-                        description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
-
-                    },
-                ],
-                event: {
-                    eventName: 'Τα τρωμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: LOGO_IMAGE
-                },
-                musics:[], 
-                people: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0. δηλαδη με ελαχιστη ή οχι καταναλωση
-                price: 0, // 0 ή μεγαλυτερο του μηδενοσ με την απο πανω επεξηγηση
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00',
-                        discount: '0'
-                    },
-                    {
-                        hours: '21',
-                        minutes: '30',
-                        discount: '5'
-                    },
-                    {
-                        hours: '21',
-                        minutes: '00',
-                        discount: '50'
-                    },
-                ]
-            },
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 15),
+                day: new Date(2022, 5, 10),
                 isOpen: true,
-                hasEvent: false,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 8,
+                        price: 10,
+                        description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
+  
+                    },
+                ],
+                event: {
+                    eventName: 'Τα τρωμε ολα',
+                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventImg: LOGO_IMAGE
+                },
+                musics:[
+                    {
+                        id: 2,
+                        name: 'Λαικά'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ],
+                people: 0, // προσοχη στα ρακαδικα αυτο ειναι 1 ή 0. δηλαδη με ελαχιστη ή οχι καταναλωση
+                price: 0, // 0 ή μεγαλυτερο του μηδενοσ με την απο πανω επεξηγηση
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                        discount: '5'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        discount: '50'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, 5, 15),
+                isOpen: true,
+                hasEvent: true,
                 deals: [
                     {
                         id: 1,
                         maxPeople: 4,
                         price: 8,
                         description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
-
+  
                     },
                 ],
                 event: {
@@ -2911,7 +2878,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 25),
+                day: new Date(2022, 5, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2920,14 +2887,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
-
+  
                     },
                     {
                         id: 2,
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
-
+  
                     }
                 ],
                 event: {
@@ -2968,7 +2935,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 20),
+                day: new Date(2022, 5, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2977,14 +2944,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
-
+  
                     },
                     {
                         id: 2,
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
-
+  
                     }
                 ],
                 event: {
@@ -3028,9 +2995,9 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        name: 'Voodoo Live stage',  
-        attachmentId: 9,
-        bannerId: 10, 
+        name: 'Voodoo Live stage',
+        attachmentId: IMAGE_2,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -3103,10 +3070,10 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
-facebook: 'facebook',
-instagram: 'instagram'
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
+            facebook: 'facebook',
+            instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -3139,7 +3106,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 9),
+                day: new Date(2022, 5, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -3196,7 +3163,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 10),
+                day: new Date(2022, 5, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3249,7 +3216,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 22),
+                day: new Date(2022, 5, 22),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3259,7 +3226,7 @@ instagram: 'instagram'
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        beverageNum: 3
+  
                     },
                 ],
                 musics: [] ,
@@ -3310,7 +3277,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 19),
+                day: new Date(2022, 5, 19),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3320,14 +3287,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+  
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+  
                     }
                 ],
                 musics: [] ,
@@ -3377,13 +3344,13 @@ instagram: 'instagram'
                 ]
             }
         ]
-    },     
+    },
     {
         id: 5,
         storeType: StoreTypeIdEnum.BARS,
-        name: 'Αλχημιστής',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Αλχημιστής',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -3397,8 +3364,8 @@ instagram: 'instagram'
         },
         info: {
             about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -3558,7 +3525,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 15),
+                day: new Date(2022, 5, 15),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3568,8 +3535,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -3625,7 +3592,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 20),
+                day: new Date(2022, 5, 20),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3635,8 +3602,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -3692,7 +3659,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 31),
+                day: new Date(2022, 5, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3701,8 +3668,8 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        beverageNum: 10
-
+  
+  
                     }
                 ],
                 event: {
@@ -3746,13 +3713,13 @@ instagram: 'instagram'
                 ]
             }
         ]
-    },      
+    },
     {
         id: 6,
         storeType: StoreTypeIdEnum.CLUBS,
-        name: 'Club with Plan',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Club with Plan',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -3822,13 +3789,13 @@ instagram: 'instagram'
                     }
                 ]
             }
-        },     
+        },
         info: {
             about: 'Το Club with Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
-facebook: 'facebook',
-instagram: 'instagram'
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
+  facebook: 'facebook',
+  instagram: 'instagram'
         },
         participationPoints: true,
         reviewsDetail: [
@@ -3861,7 +3828,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 9),
+                day: new Date(2022, 5, 9),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3911,7 +3878,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 10),
+                day: new Date(2022, 5, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3921,8 +3888,8 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στο 1 μπουκάλι δώρο 2 ορεκτικά της επιλογής σας',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 musics: [
@@ -3970,7 +3937,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 18),
+                day: new Date(2022, 5, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3979,16 +3946,16 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -4029,12 +3996,12 @@ instagram: 'instagram'
                         hours: '0',
                         minutes: '00'
                     },
-                
+  
                 ]
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 25),
+                day: new Date(2022, 5, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4043,16 +4010,16 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-
+  
+  
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
-
+  
+  
                     }
                 ],
                 event: {
@@ -4093,17 +4060,17 @@ instagram: 'instagram'
                         hours: '0',
                         minutes: '00'
                     },
-                
+  
                 ]
             }
         ]
-    },     
+    },
     {
         id: 7,
         storeType: StoreTypeIdEnum.BARS,
-        name: 'Αλχημιστής with Plan',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Αλχημιστής with Plan',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -4185,8 +4152,8 @@ instagram: 'instagram'
         },
         info: {
             about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -4221,7 +4188,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 23),
+                day: new Date(2022, 5, 23),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4231,8 +4198,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -4288,7 +4255,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 24),
+                day: new Date(2022, 5, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4297,8 +4264,8 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        beverageNum: 10
-
+  
+  
                     }
                 ],
                 event: {
@@ -4343,7 +4310,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 25),
+                day: new Date(2022, 5, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4352,8 +4319,8 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        beverageNum: 10
-
+  
+  
                     }
                 ],
                 event: {
@@ -4397,13 +4364,13 @@ instagram: 'instagram'
                 ]
             }
         ]
-    },   
+    },
     {
         id: 8,
         storeType: StoreTypeIdEnum.BARS,
-        name: 'Αλχημιστής with both',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Αλχημιστής with both',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -4485,10 +4452,10 @@ instagram: 'instagram'
         },
         info: {
             about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
-facebook: 'facebook',
-instagram: 'instagram'
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
+  facebook: 'facebook',
+  instagram: 'instagram'
         },
         barSeats: {
             maxSeats: 4,
@@ -4646,7 +4613,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 24),
+                day: new Date(2022, 5, 24),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4656,8 +4623,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -4713,7 +4680,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 25),
+                day: new Date(2022, 5, 25),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4723,8 +4690,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -4780,7 +4747,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 26),
+                day: new Date(2022, 5, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4789,8 +4756,8 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        beverageNum: 10
-
+  
+  
                     }
                 ],
                 event: {
@@ -4838,9 +4805,9 @@ instagram: 'instagram'
     {
         id: 9,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        name: 'Bolivar with both as club',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Bolivar with both as club',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -4922,8 +4889,8 @@ instagram: 'instagram'
         },
         info: {
             about: 'Το Bolivar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -4958,7 +4925,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 25),
+                day: new Date(2022, 5, 25),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4968,8 +4935,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -5025,7 +4992,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 27),
+                day: new Date(2022, 5, 27),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5035,8 +5002,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -5092,7 +5059,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 28),
+                day: new Date(2022, 5, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5101,8 +5068,8 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -5146,13 +5113,13 @@ instagram: 'instagram'
                 ]
             }
         ]
-    }, 
+    },
     {
         id: 10,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        name: 'Bolivar that is only club',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Bolivar that is only club',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -5166,10 +5133,10 @@ instagram: 'instagram'
         },
         info: {
             about: 'Το Bolivar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
-facebook: 'facebook',
-instagram: 'instagram'
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
+  facebook: 'facebook',
+  instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -5202,7 +5169,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 12),
+                day: new Date(2022, 5, 12),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5212,8 +5179,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -5269,7 +5236,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 13),
+                day: new Date(2022, 5, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5278,8 +5245,8 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -5324,7 +5291,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 25),
+                day: new Date(2022, 5, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5333,8 +5300,8 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        beverageNum: 3
-
+  
+  
                     },
                 ],
                 event: {
@@ -5382,9 +5349,9 @@ instagram: 'instagram'
     {
         id: 11,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        name: 'Voodoo Live stage Regular as club',  
-        attachmentId: 9,
-        bannerId: 10, 
+        name: 'Voodoo Live stage Regular as club',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -5398,8 +5365,8 @@ instagram: 'instagram'
         },
         info: {
             about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -5434,7 +5401,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 10),
+                day: new Date(2022, 5, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -5491,7 +5458,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 14),
+                day: new Date(2022, 5, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5500,7 +5467,7 @@ instagram: 'instagram'
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        beverageNum: 3
+  
                     },
                 ],
                 event: {
@@ -5556,7 +5523,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 15),
+                day: new Date(2022, 5, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5565,14 +5532,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+  
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+  
                     }
                 ],
                 event: {
@@ -5627,13 +5594,13 @@ instagram: 'instagram'
                 ]
             }
         ]
-    },     
+    },
     {
         id: 12,
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        name: 'Μύλος αλα Bar',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Μύλος αλα Bar',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -5647,8 +5614,8 @@ instagram: 'instagram'
         },
         info: {
             about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -5748,7 +5715,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 24),
+                day: new Date(2022, 5, 24),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5758,8 +5725,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -5815,7 +5782,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 30),
+                day: new Date(2022, 5, 30),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5825,8 +5792,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -5882,7 +5849,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 31),
+                day: new Date(2022, 5, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5891,8 +5858,8 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        beverageNum: 10
-
+  
+  
                     }
                 ],
                 event: {
@@ -5936,13 +5903,13 @@ instagram: 'instagram'
                 ]
             }
         ]
-    },      
+    },
     {
         id: 13,
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        name: 'Μύλος αλα Bar with Both',  
-        attachmentId: 7,
-        bannerId: 7, 
+        name: 'Μύλος αλα Bar with Both',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -6024,8 +5991,8 @@ instagram: 'instagram'
         },
         info: {
             about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -6125,7 +6092,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 1),
+                day: new Date(2022, 5, 1),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6135,8 +6102,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -6192,7 +6159,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 10),
+                day: new Date(2022, 5, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6202,8 +6169,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -6259,7 +6226,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 29),
+                day: new Date(2022, 5, 29),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6269,8 +6236,8 @@ instagram: 'instagram'
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
-
+  
+  
                     },
                 ],
                 musics: [
@@ -6326,7 +6293,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 30),
+                day: new Date(2022, 5, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -6335,8 +6302,8 @@ instagram: 'instagram'
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-                        beverageNum: 10
-
+  
+  
                     }
                 ],
                 event: {
@@ -6384,9 +6351,9 @@ instagram: 'instagram'
     {
         id: 14,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        name: 'Voodoo Live stage only Floor',  
-        attachmentId: 9,
-        bannerId: 10, 
+        name: 'Voodoo Live stage only Floor',
+        attachmentId: IMAGE_4,
+        bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -6459,8 +6426,8 @@ instagram: 'instagram'
         },
         info: {
             about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.', 
-            phone: '2104903456',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -6495,7 +6462,7 @@ instagram: 'instagram'
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 9),
+                day: new Date(2022, 5, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -6552,7 +6519,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 10),
+                day: new Date(2022, 5, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6605,7 +6572,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 22),
+                day: new Date(2022, 5, 22),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6615,7 +6582,7 @@ instagram: 'instagram'
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        beverageNum: 3
+  
                     },
                 ],
                 musics: [] ,
@@ -6666,7 +6633,7 @@ instagram: 'instagram'
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 6, 19),
+                day: new Date(2022, 5, 19),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6676,14 +6643,14 @@ instagram: 'instagram'
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+  
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+  
                     }
                 ],
                 musics: [] ,
@@ -6733,8 +6700,8 @@ instagram: 'instagram'
                 ]
             }
         ]
-    }, 
-]
+    },
+];
 
 export let mockRecentReservations: RecentReservations[] = [
     {

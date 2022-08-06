@@ -10,9 +10,9 @@ export interface ListingStore {
     name: string;
     stars: number;
     starsCount: number;
-    attachmentId: number;
+    attachmentId: string;
     storeType: StoreTypeIdEnum;
-    bannerId: number;
+    bannerId: string;
     weeklySchedule: ListingSchedule[];
     address: Address;
     participationPoints: boolean;
@@ -30,7 +30,7 @@ export interface ListingStore {
     info: {
         about: string;
         terms: string;
-        phone: string;
+        phone: string[];
         facebook: string;
         instagram: string;
     }
