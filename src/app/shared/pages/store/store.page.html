@@ -31,8 +31,7 @@
       </ion-label>
       <ion-avatar slot="end">
         <!-- <img *ngIf="storeListingDetails.attachmentId !== 9"  [src]="getIcon(storeListingDetails.attachmentId)"> -->
-        <img *ngIf="storeListingDetails.attachmentId === 7"  src="../../../../assets/img/clubs/1.jpg">
-        <img *ngIf="storeListingDetails.attachmentId === 9"  src="../../../../assets/img/rakadika/ilisia2.jpg">
+        <img [src]="storeListingDetails.attachmentId">
       </ion-avatar>
     </ion-item>
 
@@ -144,16 +143,16 @@
                   <ion-label class="ion-text-center" *ngIf="storeType === storeTypeIdEnum.RAKADIKA">{{weeklySchedule.price}}€ / άτομο</ion-label>
                   <ion-label 
                     class="ion-text-center"
-                    *ngIf="storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.LIVESTAGES || storeType === storeTypeIdEnum.BAR_CLUBS">
+                    *ngIf="storeListingDetails.peopleEnabled && (storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.LIVESTAGES || storeType === storeTypeIdEnum.BAR_CLUBS)">
                     {{weeklySchedule.price}}€/{{weeklySchedule.people}} άτομα
                   </ion-label>
                 </ion-chip>
 
                 <ng-template #nominimum>
-                  <ion-chip *ngIf="storeType !== storeTypeIdEnum.BARS && storeType !== storeTypeIdEnum.CLUBS_BARS" class="reservation" color="medium">
+                  <ion-chip *ngIf="storeType !== storeTypeIdEnum.BARS && storeType !== storeTypeIdEnum.CLUBS_BARS && storeType !== storeTypeIdEnum.LIVESTAGES" class="reservation" color="medium">
                     <ion-label class="ion-text-wrap">Καμία ελάχιστη κατανάλωση</ion-label>
                   </ion-chip>
-                  <ion-chip *ngIf="storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS" class="reservation" color="success">
+                  <ion-chip *ngIf="storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS || storeType === storeTypeIdEnum.LIVESTAGES" class="reservation" color="success">
                     <ion-label class="ion-text-wrap ion-text-center">Τιμή ανά θέση</ion-label>
                   </ion-chip>
                 </ng-template>

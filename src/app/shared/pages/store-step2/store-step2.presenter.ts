@@ -201,7 +201,7 @@ export class StoreStep2Presenter {
   reservedSeatsInfo: ReservedSeatsInfo[];
   isRakadikaTimeReservation: boolean = false;
   isRakadikaTimeReservationNumber: number = 2;
-  _fetchStorePlanInfoSubject = new Subject<boolean>();
+  _fetchStorePlanInfoSubject = new Subject<ListingSchedule>();
 
   constructor(
     private navCtrl: NavController,
@@ -436,7 +436,12 @@ export class StoreStep2Presenter {
                   this._floorPlan.next(null);
                   // Take the default Floor Plan because the user has not selected any day yet.
                   if(this.store.floorPlanEnabled) {
-                    this._floorPlan.next(this.store.floorPlan.plan);
+                    if (this.fromTab === TabsEnum.RESERVATIONS && this.storeSchedule && this.storeSchedule.specialFloorPlan) {
+                      this._floorPlan.next(this.storeSchedule.specialFloorPlan.plan);
+                    } else {
+                      this._floorPlan.next(this.store.floorPlan.plan);
+                    }
+                    
                   }
                   
                   this.isLoading = false;
@@ -801,11 +806,10 @@ export class StoreStep2Presenter {
         }
 
         day.cssClass = "selected-day-of-month";
-
         if(!this.store.floorPlanEnabled) {
           this.checkAvailability();
         } else {
-          this._fetchStorePlanInfoSubject.next(true);
+          this._fetchStorePlanInfoSubject.next(this.storeSchedule);
         }
     } else {
       if (this.store.floorPlanEnabled && !this.currentReservedDay) {
@@ -1303,7 +1307,9 @@ export class StoreStep2Presenter {
          * Also we need to fetch the new Floor Plan for that day, because it will have different reserverved seats
          */
           this.selectedSeats = [];
-          this._fetchStorePlanInfoSubject.next(true);
+          const plan = this.storeSchedule?.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
+          this._floorPlan.next(plan);
+          this._fetchStorePlanInfoSubject.next(this.storeSchedule);
         }
       } else if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
         this.barSelectedSeats = [];
@@ -1350,7 +1356,8 @@ export class StoreStep2Presenter {
     
     if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
       if(this.store.floorPlanEnabled) {
-        this._floorPlan.next(this.store.floorPlan.plan);
+        const plan = this.storeSchedule.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
+        this._floorPlan.next(plan);
       }
     } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
       this.selectedSeats = [];

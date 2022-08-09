@@ -136,20 +136,13 @@ export class StorePagePresenter {
                   this.showTitle = false;
                   // renderer2.removeStyle(toolbar.el, 'background-color');
                   renderer2.removeAttribute(toolbar.el, 'color');
-                  if(this.storeListingDetails.bannerId === 10) {
-                    renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-                  } else if(this.storeListingDetails.bannerId === 7) {
-                    renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
-                  } else {
-                    renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
-                  }
+                  renderer2.setStyle(toolbar.el, 'background-image', "url(" + this.storeListingDetails.bannerId + ")");
                   renderer2.addClass(toolbar.el, 'toolbar-background');
                   renderer2.removeStyle(header.el, 'height');
                 }
               }
             });
         });
-
     }
     
     private devicesStyles(deviceWidth: number, deviceHeight: number, header: any, nameItem: any,  renderer2: Renderer2): void {
@@ -177,13 +170,8 @@ export class StorePagePresenter {
     }
 
     scrolling(header: any, content: IonContent, toolbar: any, nameItem: any, renderer2: Renderer2): void {
-      if(this.storeListingDetails.bannerId === 10) {
-        renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-      } else if(this.storeListingDetails.bannerId === 7) {
-        renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
-      } else {
-        renderer2.setStyle(toolbar.el, 'background-image', "url("+ this.getIcon(this.storeListingDetails.bannerId)+")");
-      }
+
+      renderer2.setStyle(toolbar.el, 'background-image', "url(" + this.storeListingDetails.bannerId + ")");
       
       this.storage.get('back-to-store').then(back => {
           if(!back) {
@@ -194,13 +182,7 @@ export class StorePagePresenter {
             this.showTitle = false;
             // renderer2.removeStyle(toolbar.el, 'background-color');
             renderer2.removeAttribute(toolbar.el, 'color');
-            if(this.storeListingDetails.bannerId === 10) {
-              renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-            } else if(this.storeListingDetails.bannerId === 7) {
-              renderer2.setStyle(toolbar.el, 'background-image', "url("+ '../../../assets/img/clubs/club-image.jpg'+")");
-            } else {
-              renderer2.setStyle(toolbar.el, 'background-image', "url("+this.getIcon(this.storeListingDetails.bannerId)+")");
-            }
+            renderer2.setStyle(toolbar.el, 'background-image', "url(" + this.storeListingDetails.bannerId + ")");
             renderer2.addClass(toolbar.el, 'toolbar-background');
             renderer2.removeStyle(header.el, 'height');
             this.storage.remove('back-to-store');

@@ -19,6 +19,7 @@ import { Reservations } from "../models/Reservations.model"
 import { ReviewReservationResp, ReviewResp } from "../models/Review.model"
 import { BANNER, BANNER_RAKADIKA, IMAGE_1, IMAGE_2, IMAGE_3, IMAGE_4, LOGO_IMAGE, SVGTEST } from './Files.service'
 
+export let todayMonth = (new Date()).getMonth();
 
 export let ValidReservations: Reservation = {
     id: 1,
@@ -564,11 +565,7 @@ export let StorePageStoreMock: ListingStore[] = [
         maxPeople: 20,
         peopleEnabled: true,
         floorPlanEnabled: false,
-        floorPlan: {
-            maxSeats: 0,
-            plan: null,
-            seats: null
-        },
+        floorPlan: null,
         info: {
             about: 'Το Mylos club υπάρχει εδω και 15 χρόνια. \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
@@ -661,7 +658,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 2),
+                day: new Date(2022, todayMonth, 2),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -723,7 +720,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 4),
+                day: new Date(2022, todayMonth, 4),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -778,7 +775,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 5),
+                day: new Date(2022, todayMonth, 5),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -840,7 +837,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 7),
+                day: new Date(2022, todayMonth, 7),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -895,7 +892,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 8),
+                day: new Date(2022, todayMonth, 8),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -958,7 +955,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 9),
+                day: new Date(2022, todayMonth, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1029,7 +1026,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1084,7 +1081,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 11),
+                day: new Date(2022, todayMonth, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1147,7 +1144,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 12),
+                day: new Date(2022, todayMonth, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1218,7 +1215,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 13),
+                day: new Date(2022, todayMonth, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1273,7 +1270,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 14),
+                day: new Date(2022, todayMonth, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1336,7 +1333,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 15),
+                day: new Date(2022, todayMonth, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1407,7 +1404,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 16),
+                day: new Date(2022, todayMonth, 16),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1462,7 +1459,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 17),
+                day: new Date(2022, todayMonth, 17),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1525,7 +1522,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 18),
+                day: new Date(2022, todayMonth, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1596,7 +1593,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 20),
+                day: new Date(2022, todayMonth, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1659,7 +1656,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 21),
+                day: new Date(2022, todayMonth, 21),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1730,7 +1727,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 22),
+                day: new Date(2022, todayMonth, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1785,7 +1782,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 24),
+                day: new Date(2022, todayMonth, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1856,7 +1853,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1911,7 +1908,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 26),
+                day: new Date(2022, todayMonth, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1974,7 +1971,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 27),
+                day: new Date(2022, todayMonth, 27),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2045,7 +2042,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 29),
+                day: new Date(2022, todayMonth, 29),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2108,7 +2105,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 30),
+                day: new Date(2022, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2179,7 +2176,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 31),
+                day: new Date(2022, todayMonth, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2250,7 +2247,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 1),
+                day: new Date(2022, todayMonth, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2435,7 +2432,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2494,11 +2491,75 @@ export let StorePageStoreMock: ListingStore[] = [
                         hours: '0',
                         minutes: '00'
                     },
-                ]
+                ],
+                specialFloorPlan: {
+                    maxSeats: 1,
+                    plan: SVGTEST,
+                    seats: {
+                        seatsNumber: 55,
+                        seatsInfo: [
+                            {
+                                id: 'g1',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g2',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g3',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g4',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 11),
+                day: new Date(2022, todayMonth, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2569,7 +2630,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 12),
+                day: new Date(2022, todayMonth, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2640,7 +2701,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 22),
+                day: new Date(2022, todayMonth, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2774,7 +2835,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2823,7 +2884,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 15),
+                day: new Date(2022, todayMonth, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2878,7 +2939,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2935,7 +2996,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 20),
+                day: new Date(2022, todayMonth, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3106,7 +3167,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 9),
+                day: new Date(2022, todayMonth, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -3163,7 +3224,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3212,11 +3273,75 @@ export let StorePageStoreMock: ListingStore[] = [
                         hours: '2',
                         minutes: '30',
                     },
-                ]
+                ],
+                specialFloorPlan: {
+                    maxSeats: 1,
+                    plan: SVGTEST,
+                    seats: {
+                        seatsNumber: 55,
+                        seatsInfo: [
+                            {
+                                id: 'g1',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g2',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g3',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g4',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 22),
+                day: new Date(2022, todayMonth, 22),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3277,7 +3402,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 19),
+                day: new Date(2022, todayMonth, 19),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3357,11 +3482,7 @@ export let StorePageStoreMock: ListingStore[] = [
         maxPeople: 20,
         peopleEnabled: true,
         floorPlanEnabled: false,
-        floorPlan: {
-            maxSeats: 0,
-            plan: null,
-            seats: null
-        },
+        floorPlan: null,
         info: {
             about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
@@ -3525,7 +3646,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 15),
+                day: new Date(2022, todayMonth, 15),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3592,7 +3713,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 20),
+                day: new Date(2022, todayMonth, 20),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3659,7 +3780,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 31),
+                day: new Date(2022, todayMonth, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3828,7 +3949,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 9),
+                day: new Date(2022, todayMonth, 9),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3847,8 +3968,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                people: 5,
-                price: 90,
+                people: 0,
+                price: 0,
                 dayTimes: [
                     {
                         hours: '22',
@@ -3878,7 +3999,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -3937,7 +4058,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 18),
+                day: new Date(2022, todayMonth, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4001,7 +4122,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4188,7 +4309,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 23),
+                day: new Date(2022, todayMonth, 23),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4255,7 +4376,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 24),
+                day: new Date(2022, todayMonth, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4310,7 +4431,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4613,7 +4734,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 24),
+                day: new Date(2022, todayMonth, 24),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4680,7 +4801,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, todayMonth, 25),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4747,7 +4868,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 26),
+                day: new Date(2022, todayMonth, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4925,7 +5046,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, todayMonth, 25),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -4992,7 +5113,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 27),
+                day: new Date(2022, todayMonth, 27),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5059,7 +5180,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 28),
+                day: new Date(2022, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5169,7 +5290,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 12),
+                day: new Date(2022, todayMonth, 12),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5236,7 +5357,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 13),
+                day: new Date(2022, todayMonth, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5291,7 +5412,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 25),
+                day: new Date(2022, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5401,7 +5522,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -5458,7 +5579,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 14),
+                day: new Date(2022, todayMonth, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5523,7 +5644,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 15),
+                day: new Date(2022, todayMonth, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5715,7 +5836,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 24),
+                day: new Date(2022, todayMonth, 24),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5782,7 +5903,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 30),
+                day: new Date(2022, todayMonth, 30),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -5849,7 +5970,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 31),
+                day: new Date(2022, todayMonth, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -6092,7 +6213,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 1),
+                day: new Date(2022, todayMonth, 1),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6159,7 +6280,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6226,7 +6347,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 29),
+                day: new Date(2022, todayMonth, 29),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6293,7 +6414,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 30),
+                day: new Date(2022, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -6462,7 +6583,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 9),
+                day: new Date(2022, todayMonth, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -6519,7 +6640,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 10),
+                day: new Date(2022, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6572,7 +6693,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 22),
+                day: new Date(2022, todayMonth, 22),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6633,7 +6754,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 5, 19),
+                day: new Date(2022, todayMonth, 19),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6747,7 +6868,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 5, 22, 1, 30),
+        wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -6784,7 +6905,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, 5, 25, 21, 30),
+        wishDate: new Date(2022, todayMonth, 25, 21, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -6821,7 +6942,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 5, 22, 1, 30),
+        wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -6870,7 +6991,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Αλχημιστης',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 12, 30),
+        wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -6952,7 +7073,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Plan',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 22, 30),
+        wishDate: new Date(2022, todayMonth, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7002,7 +7123,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ηλύσια Πεδία 2 no deal',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, 5, 25, 21, 30),
+        wishDate: new Date(2022, todayMonth, 25, 21, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7076,7 +7197,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club with Plan',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 5, 25, 0, 30),
+        wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7125,7 +7246,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Bolivar with both as club -> plan',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 5, 25, 0, 30),
+        wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7174,7 +7295,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bolivar that is only club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 5, 25, 0, 30),
+        wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7211,7 +7332,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Voodoo Live stage Regular as club',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 5, 15, 0, 30),
+        wishDate: new Date(2022, todayMonth, 15, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7248,7 +7369,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 3,
         storeName: 'Bolivar with both as club -> club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, 5, 25, 0, 30),
+        wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7285,7 +7406,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Plan',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 22, 30),
+        wishDate: new Date(2022, todayMonth, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7335,7 +7456,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 22, 30),
+        wishDate: new Date(2022, todayMonth, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7417,7 +7538,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Voodoo Live Stage',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, 5, 22, 1, 30),
+        wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7454,7 +7575,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Αλχημιστής with Both -> Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 22, 30),
+        wishDate: new Date(2022, todayMonth, 24, 22, 30),
         storeAttachmentId: 9,
         storeBannerId: 10,
         pointswon: 250,
@@ -7508,7 +7629,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 5,
         storeName: 'Jojo with both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 5, 22, 1, 30),
+        wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7545,7 +7666,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 12, 30),
+        wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,
@@ -7613,7 +7734,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Μυλος αλα Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, 5, 24, 12, 30),
+        wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: 1,
         storeBannerId: 1,
         pointswon: 250,

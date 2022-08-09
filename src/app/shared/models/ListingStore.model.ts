@@ -21,7 +21,7 @@ export interface ListingStore {
     maxPeople: number;
     floorPlanEnabled: boolean;
     peopleEnabled: boolean;
-    floorPlan: {
+    floorPlan: { // To geniko floorPlan pou tha exei gia to evomadiaio programma
         maxSeats: number;
         plan: string;
         seats: Seats;

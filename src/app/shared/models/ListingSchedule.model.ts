@@ -1,5 +1,6 @@
 import { DayTimes } from "./DayTimes.model";
 import { Deals } from "./deals.model";
+import { Seats } from "./ListingStore.model";
 import { Music } from "./Music.model";
 
 export interface ListingSchedule {
@@ -13,6 +14,11 @@ export interface ListingSchedule {
     isOpen: boolean;
     dayTimes: DayTimes[];
     workingHours: string;
+    specialFloorPlan?: {
+        maxSeats: number;
+        plan: string;
+        seats: Seats;
+    }
 }
 
 export interface ScheduleEvent {

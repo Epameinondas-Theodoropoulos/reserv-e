@@ -7,7 +7,8 @@ import { MonthViewDay } from "calendar-utils";
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
 import { LOGO_ANAVAILABLE, LOGO_IMAGE } from 'src/app/shared/services/Files.service';
 import { FloorPlanInfo, ReservedSeatsInfo } from 'src/app/shared/models/FloorPlanInfo.model';
-import { ListingStore } from 'src/app/shared/models/ListingStore.model';
+import { ListingStore, Seats } from 'src/app/shared/models/ListingStore.model';
+import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
 
 @Component({
   selector: 'app-floor-plan',
@@ -26,19 +27,25 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() store: ListingStore;
   @Input() fromTab: string;
   @Input() userId: number;
-  @Input() _fetchStorePlanInfoSubject: Subject<boolean>;
+  @Input() _fetchStorePlanInfoSubject: Subject<ListingSchedule>;
   @Output() selectedSeatsEvent = new EventEmitter<SelectedSeatsInfo[]>();
   @Output() availabilityLoadingEvent = new EventEmitter<boolean>();
   @Output() planLoadingEvent = new EventEmitter<boolean>();
   @Output() plus_minus_clickedEvent = new EventEmitter<boolean>();
   @Output() triggerScrollToBottomEvent = new EventEmitter<boolean>();
   @ViewChild('floorPlanContainer') floorPlanContainer: ElementRef;
+  storeSchedule: ListingSchedule;
   reservationDay: MonthViewDay = null;
   subs: Subscription[] = [];
   reservedSeatsInfo: ReservedSeatsInfo[];
   storeTypeIdEnum = StoreTypeIdEnum;
   userImage: string;
   first: boolean;
+  floorPlan: { // To geniko floorPlan pou tha exei gia to evomadiaio programma
+    maxSeats: number;
+    plan: string;
+    seats: Seats;
+  } 
 
   constructor(
     private rendered: Renderer2,
@@ -64,7 +71,8 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
       
     })
 
-    this.subs.push(this._fetchStorePlanInfoSubject.subscribe(resp => {
+    this.subs.push(this._fetchStorePlanInfoSubject.subscribe(storeSchedule => {
+      this.storeSchedule = storeSchedule;
       console.log('------> Floor Plan Reservation Day:  ',this.reservationDay);
       this.fetchStorePlanInfo();
     }));
@@ -86,7 +94,9 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
     this.planLoadingEvent.next(this.planLoading);
     this.availabilityLoadingEvent.next(true);
     this.subs.push(this.storeStep2Service.fetchStorePlanInfo(this.reservationDay.date, this.store.id).subscribe((floorPlanInfo: FloorPlanInfo) => {
-      this.floorPlanContainer.nativeElement.innerHTML = this.store.floorPlan.plan;
+      const plan = this.storeSchedule.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
+      this.floorPlan = this.storeSchedule?.specialFloorPlan ? this.storeSchedule?.specialFloorPlan : this.store.floorPlan;
+      this.floorPlanContainer.nativeElement.innerHTML = plan;
       this.reservedSeatsInfo = floorPlanInfo.reservedSeatsInfo;
       // Fill the seats in svg with the reserved seats
       this.reservedSeatsInfo.forEach(rs => {
@@ -103,7 +113,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
         } else {
           // keep the selected seat with the current user image
           if(document.querySelector('#'+rs.id+' image')) {
-            const floorSeat: SeatsInfo = this.store.floorPlan.seats?.seatsInfo.find(se => se.id === rs.id);
+            const floorSeat: SeatsInfo = this.floorPlan.seats?.seatsInfo.find(se => se.id === rs.id);
             const haveAlreadyPickedSeatAndShowItMineAfterRefresh: SelectedSeatsInfo = this.selectedSeats.find(si => si.id === floorSeat.id);
             if(haveAlreadyPickedSeatAndShowItMineAfterRefresh) {
               this.rendered.setAttribute(document.querySelector('#'+floorSeat.id+' image'), 'href', this.userImage);
@@ -116,7 +126,6 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
       if(this.reservationDay) {
         this.plus_minus_clickedEvent.next(true);
       }
-      
       this.planLoading = false;
       this.planLoadingEvent.next(this.planLoading);
       this.refresh.next();
@@ -124,7 +133,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   
   listenSeats(): void {
-    for( let i = 1; i <= this.store.floorPlan.seats?.seatsNumber; i++) {
+    for( let i = 1; i <= this.floorPlan.seats?.seatsNumber; i++) {
       this.rendered.listen(document.getElementById('g'+i), 'click', (resp) => {
         if(!this.planLoading) {
           this.clickedSeat(i);
@@ -141,7 +150,9 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
 
       // xana kane klisi na deis an isxyei i thesi oti einai diathesimi
       this.subs.push(this.storeStep2Service.fetchStorePlanInfo(this.reservationDay.date, this.store.id).subscribe((floorPlanInfo: FloorPlanInfo) => {
-        this.floorPlanContainer.nativeElement.innerHTML = this.store.floorPlan.plan;
+        const plan = this.storeSchedule.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
+        this.floorPlan = this.storeSchedule?.specialFloorPlan ? this.storeSchedule?.specialFloorPlan : this.store.floorPlan;
+        this.floorPlanContainer.nativeElement.innerHTML = plan;
         this.reservedSeatsInfo = floorPlanInfo.reservedSeatsInfo;
 
         // Fill the seats in svg with the reserved seats
@@ -163,7 +174,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
           } else {
             // keep the selected seat with the current user image
             if(document.querySelector('#'+rs.id+' image')) {
-              const floorSeat: SeatsInfo = this.store.floorPlan.seats?.seatsInfo.find(se => se.id === rs.id);
+              const floorSeat: SeatsInfo = this.floorPlan.seats?.seatsInfo.find(se => se.id === rs.id);
               const haveAlreadyPickedSeatAndShowItMineAfterRefresh: SelectedSeatsInfo = this.selectedSeats.find(si => si.id === floorSeat.id);
               if(haveAlreadyPickedSeatAndShowItMineAfterRefresh) {
                 this.rendered.setAttribute(document.querySelector('#'+floorSeat.id+' image'), 'href', this.userImage);
@@ -174,13 +185,13 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
 
         this.listenSeats();
 
-        let tempSeat: SeatsInfo = this.store.floorPlan.seats?.seatsInfo.find(s => s.id === 'g'+i);
+        let tempSeat: SeatsInfo = this.floorPlan.seats?.seatsInfo.find(s => s.id === 'g'+i);
 
         const reservedSeatInfoNew: ReservedSeatsInfo = this.reservedSeatsInfo.find(s => s.id === 'g'+i);
   
         const haveAlreadyPickedSeat: SelectedSeatsInfo  = this.selectedSeats.find(s => s.id === tempSeat.id);
        
-        if(this.store.floorPlan.maxSeats > this.selectedSeats.length) {
+        if(this.floorPlan.maxSeats > this.selectedSeats.length) {
           if(reservedSeatInfoNew.isAvailable && !haveAlreadyPickedSeat && tempSeat) {
             this.presentActionSheet(tempSeat);
           } else if(!reservedSeatInfoNew.isAvailable && !haveAlreadyPickedSeat && this.fromTab === TabsEnum.RESERVATIONS && reservedSeatInfoNew.userId === this.userId) {
@@ -191,7 +202,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
           }
         } else {
           tempSeat = null;
-          this.storeStep2Service.maxSeatsToast(this.store.floorPlan.maxSeats);
+          this.storeStep2Service.maxSeatsToast(this.floorPlan.maxSeats);
         } 
 
         this.planLoading = false;
