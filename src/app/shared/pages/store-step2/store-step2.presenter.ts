@@ -24,7 +24,7 @@ import {
   CalendarView,
 } from "angular-calendar";
 import { endOfWeek, endOfDay, addWeeks, addHours } from "date-fns";
-import RRule from "rrule";
+import { RRule } from 'rrule';
 import { ViewPeriod } from "calendar-utils";
 import { PickerOptions } from "@ionic/core";
 import { PickerColumnOption, PickerColumn } from "@ionic/core";

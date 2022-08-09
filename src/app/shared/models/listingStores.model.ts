@@ -8,9 +8,11 @@ export interface ListingStores {
     starsCount: number;
     hasParties: boolean;
     hasDeals: boolean;
-    attachmentId: number;
+    attachmentId: string;
     minimumReservationPrice: number;
     minimumReservationPersons: number;
     storeType: StoreTypeIdEnum;
     isOpen: boolean;
+    createDate: Date;
+    online: boolean;
 }

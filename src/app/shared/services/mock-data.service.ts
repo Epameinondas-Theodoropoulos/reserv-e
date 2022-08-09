@@ -92,11 +92,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 1345,
         hasParties: true, //afora tin imera pou zitaw thn pliroforia. Opote an steilw simera. moy stelnei gia simera an exei party
         hasDeals: true,
-        attachmentId: 1,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 70,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true,
     },
     {
         id: 3,
@@ -106,11 +108,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 2345,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 9,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 0,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.RAKADIKA,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 2,
@@ -120,11 +124,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 7,
         hasParties: false,
         hasDeals: false,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 62,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS,
-        isOpen: false
+        isOpen: false,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 4,
@@ -134,11 +140,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 34,
         hasParties: false,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 100,
         minimumReservationPersons: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: false
     },
     {
         id: 5,
@@ -148,11 +156,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 453,
         hasParties: false,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 15,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.BARS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 6,
@@ -162,11 +172,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 436,
         hasParties: true,
         hasDeals: false,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 7,
@@ -176,11 +188,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 436,
         hasParties: true,
         hasDeals: false,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 0,
         minimumReservationPersons: 0,
         storeType: StoreTypeIdEnum.BARS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 8,
@@ -190,12 +204,14 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 436,
         hasParties: true,
         hasDeals: false,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 0,
         minimumReservationPersons: 0,
         storeType: StoreTypeIdEnum.BARS,
-        isOpen: true
-    },    
+        isOpen: true,
+        createDate: new Date(),
+        online: true
+    },
     {
         id: 9,
         name: 'Bolivar with both as club',
@@ -204,12 +220,14 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 1345,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 1,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 80,
         minimumReservationPersons: 6,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        isOpen: true
-    },   
+        isOpen: true,
+        createDate: new Date(),
+        online: true
+    },
     {
         id: 10,
         name: 'Bolivar that is only club',
@@ -218,11 +236,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 1345,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 1,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 80,
         minimumReservationPersons: 6,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 11,
@@ -232,11 +252,13 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 34,
         hasParties: false,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 100,
         minimumReservationPersons: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 12,
@@ -246,41 +268,207 @@ export let storesTabStores: ListingStores[] = [
         starsCount: 453,
         hasParties: false,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 15,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
-        id: 13,
-        name: 'Μυλος αλα Bar with both',
-        city: 'Πετρούπολη',
-        stars: 5,
-        starsCount: 453,
-        hasParties: false,
-        hasDeals: true,
-        attachmentId: 7,
-        minimumReservationPrice: 15,
-        minimumReservationPersons: 5,
-        storeType: StoreTypeIdEnum.CLUBS_BARS,
-        isOpen: true
-    },
-    {
-        id: 14,
-        name: 'Voodoo Live Stage only floor',
-        city: 'Αθήνα',
-        stars: 3.5,
-        starsCount: 34,
-        hasParties: false,
-        hasDeals: true,
-        attachmentId: 7,
-        minimumReservationPrice: 100,
-        minimumReservationPersons: 4,
-        storeType: StoreTypeIdEnum.LIVESTAGES,
-        isOpen: true
-    },
-]
+      id: 13,
+      name: 'Mylos',
+      city: 'Πετρούπολη',
+      stars: 4.9, // synolika stars magaziou
+      starsCount: 1345,
+      hasParties: true, //afora tin imera pou zitaw thn pliroforia. Opote an steilw simera. moy stelnei gia simera an exei party
+      hasDeals: true,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 70,
+      minimumReservationPersons: 5,
+      storeType: StoreTypeIdEnum.CLUBS,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 14,
+      name: 'Ηλύσια Πεδία',
+      city: 'Ζωγράφου',
+      stars: 4.5,
+      starsCount: 2345,
+      hasParties: true,
+      hasDeals: true,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 0,
+      minimumReservationPersons: 5,
+      storeType: StoreTypeIdEnum.RAKADIKA,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 15,
+      name: 'Jojo with both',
+      city: 'Αθήνα',
+      stars: 2,
+      starsCount: 7,
+      hasParties: false,
+      hasDeals: false,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 62,
+      minimumReservationPersons: 5,
+      storeType: StoreTypeIdEnum.CLUBS,
+      isOpen: false,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 16,
+      name: 'Voodoo Live Stage',
+      city: 'Αθήνα',
+      stars: 3.5,
+      starsCount: 34,
+      hasParties: false,
+      hasDeals: true,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 100,
+      minimumReservationPersons: 4,
+      storeType: StoreTypeIdEnum.LIVESTAGES,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 17,
+      name: 'Αλχημιστής',
+      city: 'Πετρούπολη',
+      stars: 5,
+      starsCount: 453,
+      hasParties: false,
+      hasDeals: true,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 15,
+      minimumReservationPersons: 5,
+      storeType: StoreTypeIdEnum.BARS,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 18,
+      name: 'Club with Plan',
+      city: 'Πετρούπολη 2',
+      stars: 5,
+      starsCount: 436,
+      hasParties: true,
+      hasDeals: false,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 64,
+      minimumReservationPersons: 5,
+      storeType: StoreTypeIdEnum.CLUBS,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 19,
+      name: 'Αλχημιστης with Plan',
+      city: 'Πετρούπολη 2',
+      stars: 5,
+      starsCount: 436,
+      hasParties: true,
+      hasDeals: false,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 0,
+      minimumReservationPersons: 0,
+      storeType: StoreTypeIdEnum.BARS,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 20,
+      name: 'Αλχημιστης with both',
+      city: 'Πετρούπολη 2',
+      stars: 5,
+      starsCount: 436,
+      hasParties: true,
+      hasDeals: false,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 0,
+      minimumReservationPersons: 0,
+      storeType: StoreTypeIdEnum.BARS,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 21,
+      name: 'Bolivar with both as club',
+      city: 'Φάληρο',
+      stars: 4.9,
+      starsCount: 1345,
+      hasParties: true,
+      hasDeals: true,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 80,
+      minimumReservationPersons: 6,
+      storeType: StoreTypeIdEnum.BAR_CLUBS,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 22,
+      name: 'Bolivar that is only club',
+      city: 'Φάληρο',
+      stars: 4.9,
+      starsCount: 1345,
+      hasParties: true,
+      hasDeals: true,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 80,
+      minimumReservationPersons: 6,
+      storeType: StoreTypeIdEnum.BAR_CLUBS,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 23,
+      name: 'Voodoo Live Stage Regular',
+      city: 'Αθήνα',
+      stars: 3.5,
+      starsCount: 34,
+      hasParties: false,
+      hasDeals: true,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 100,
+      minimumReservationPersons: 4,
+      storeType: StoreTypeIdEnum.LIVESTAGES,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+  {
+      id: 24,
+      name: 'Μυλος αλα Bar',
+      city: 'Πετρούπολη',
+      stars: 5,
+      starsCount: 453,
+      hasParties: false,
+      hasDeals: true,
+      attachmentId: LOGO_IMAGE,
+      minimumReservationPrice: 15,
+      minimumReservationPersons: 5,
+      storeType: StoreTypeIdEnum.CLUBS_BARS,
+      isOpen: true,
+      createDate: new Date(),
+      online: true
+  },
+];
 
 export let FilteredStores: ListingStores[] = [
     // {
@@ -291,7 +479,7 @@ export let FilteredStores: ListingStores[] = [
     //     starsCount: 1345,
     //     hasParties: true,
     //     hasDeals: true,
-    //     attachmentId: 1,
+    //     attachmentId: LOGO_IMAGE,
     //     minimumReservationPrice: 70,
     //     minimumReservationPersons: 5,
     //     storeType: 1,
@@ -305,7 +493,7 @@ export let FilteredStores: ListingStores[] = [
     //     starsCount: 2345,
     //     hasParties: true,
     //     hasDeals: true,
-    //     attachmentId: 9,
+    //     attachmentId: LOGO_IMAGE,
     //     minimumReservationPrice: 10,
     //     minimumReservationPersons: 5,
     //     storeType: 2,
@@ -319,7 +507,7 @@ export let FilteredStores: ListingStores[] = [
     //     starsCount: 7,
     //     hasParties: true,
     //     hasDeals: true,
-    //     attachmentId: 7,
+    //     attachmentId: LOGO_IMAGE,
     //     minimumReservationPrice: 62,
     //     minimumReservationPersons: 5,
     //     storeType: 1,
@@ -333,11 +521,13 @@ export let FilteredStores: ListingStores[] = [
         starsCount: 34,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 63,
         minimumReservationPersons: 5,
         storeType: 1,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true,
     },
     // {
     //     id: 4,
@@ -347,7 +537,7 @@ export let FilteredStores: ListingStores[] = [
     //     starsCount: 453,
     //     hasParties: false,
     //     hasDeals: false,
-    //     attachmentId: 7,
+    //     attachmentId: LOGO_IMAGE,
     //     minimumReservationPrice: 64,
     //     minimumReservationPersons: 5,
     //     storeType: 1,
@@ -361,7 +551,7 @@ export let FilteredStores: ListingStores[] = [
     //     starsCount: 6787,
     //     hasParties: false,
     //     hasDeals: true,
-    //     attachmentId: 7,
+    //     attachmentId: LOGO_IMAGE,
     //     minimumReservationPrice: 65,
     //     minimumReservationPersons: 5,
     //     storeType: 1,
@@ -375,13 +565,13 @@ export let FilteredStores: ListingStores[] = [
     //     starsCount: 123,
     //     hasParties: true,
     //     hasDeals: true,
-    //     attachmentId: 7,
+    //     attachmentId: LOGO_IMAGE,
     //     minimumReservationPrice: 66,
     //     minimumReservationPersons: 5,
     //     storeType: 1,
     //     isOpen: true
     // }
-]
+];
 
 export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
     reservedSeatsInfo: [
@@ -8698,11 +8888,13 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 5,
         hasParties: false,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 61,
         minimumReservationPersons: 5,
         storeType: 1,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 2,
@@ -8712,11 +8904,13 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 7,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 62,
         minimumReservationPersons: 5,
         storeType: 1,
-        isOpen: false
+        isOpen: false,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 3,
@@ -8726,11 +8920,13 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 34,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 63,
         minimumReservationPersons: 5,
         storeType: 1,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 4,
@@ -8740,11 +8936,13 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 453,
         hasParties: false,
         hasDeals: false,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
         storeType: 1,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 5,
@@ -8754,11 +8952,13 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 6787,
         hasParties: false,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 65,
         minimumReservationPersons: 5,
         storeType: 1,
-        isOpen: false
+        isOpen: false,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 6,
@@ -8768,11 +8968,13 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 123,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 66,
         minimumReservationPersons: 5,
         storeType: 1,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     }
 ]
 
@@ -9098,11 +9300,13 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         starsCount: 1345,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 1,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 70,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 3,
@@ -9112,11 +9316,13 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         starsCount: 2345,
         hasParties: true,
         hasDeals: true,
-        attachmentId: 9,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 10,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.RAKADIKA,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 2,
@@ -9126,11 +9332,13 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         starsCount: 7,
         hasParties: false,
         hasDeals: false,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 62,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS,
-        isOpen: false
+        isOpen: false,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 4,
@@ -9140,11 +9348,13 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         starsCount: 34,
         hasParties: false,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 100,
         minimumReservationPersons: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 5,
@@ -9154,11 +9364,13 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         starsCount: 453,
         hasParties: false,
         hasDeals: true,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.BARS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     {
         id: 6,
@@ -9168,11 +9380,13 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         starsCount: 43,
         hasParties: false,
         hasDeals: false,
-        attachmentId: 7,
+        attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.BARS,
-        isOpen: true
+        isOpen: true,
+        createDate: new Date(),
+        online: true
     },
     // {
     //     id: 5,
@@ -9182,7 +9396,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     //     starsCount: 6787,
     //     hasParties: false,
     //     hasDeals: true,
-    //     attachmentId: 7,
+    //     attachmentId: LOGO_IMAGE,
     //     minimumReservationPrice: 65,
     //     minimumReservationPersons: 5,
     //     storeType: 1,
@@ -9196,13 +9410,13 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     //     starsCount: 123,
     //     hasParties: true,
     //     hasDeals: true,
-    //     attachmentId: 7,
+    //     attachmentId: LOGO_IMAGE,
     //     minimumReservationPrice: 66,
     //     minimumReservationPersons: 5,
     //     storeType: 1,
     //     isOpen: true
     // }
-]
+];
 
 export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
     {
@@ -9247,7 +9461,8 @@ export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
         eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
         eventImg: LOGO_IMAGE
     },
-]
+];
+
 
 export let HOME_PAGE_IMAGES = [
    '../../assets/img/clubs/club-image.jpg',

@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { BehaviorSubject, Observable, of } from "rxjs";
 import { catchError, delay, map, tap } from "rxjs/operators";
 import { Store } from "../models/store.model";
-import RRule, { Weekday } from 'rrule';
+import { RRule } from 'rrule';
 import { ApplicationHttpClient } from "./base-data.service";
 import { environment } from "src/environments/environment";
 import { ListingStore } from "../models/ListingStore.model";
