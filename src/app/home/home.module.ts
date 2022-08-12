@@ -12,16 +12,14 @@ import { HTTP_INTERCEPTORS } from '@angular/common/http';
 
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    HomePageRoutingModule,
-    SharedModule,
-    
-  ],
-  declarations: [HomePage ],
-  entryComponents:[],
-  providers: [  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        HomePageRoutingModule,
+        SharedModule,
+    ],
+    declarations: [HomePage],
+    providers: []
 })
 export class HomePageModule {}

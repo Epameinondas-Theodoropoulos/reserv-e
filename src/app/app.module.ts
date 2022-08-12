@@ -34,49 +34,47 @@ import { TranslateLoaderService } from './shared/services/translate-loader.servi
 
 // registerLocaleData(localeEl, 'el')
 @NgModule({
-  declarations: [AppComponent, ],
-  entryComponents: [],
-  imports: [
-    HttpClientModule,
-    BrowserAnimationsModule,
-    BrowserModule,
-    IonicModule.forRoot(),
-    FontAwesomeModule,
-    AppRoutingModule,
-    TranslateModule.forRoot({
-      loader: {
-          provide: TranslateLoader,
-          useClass: TranslateLoaderService,
-          // useFactory: HttpLoaderFactory,
-          deps: [HttpClient]
-      },
-      defaultLanguage: 'en'
-  })
-  ],
-  providers: [
-    StatusBar,
-    SplashScreen,
-    Geolocation,
-    NativeGeocoder,
-    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    // { provide: LOCALE_ID, useValue: "el" },
-    [
-      {
-        provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true
-      },
-      {
-        provide: HTTP_INTERCEPTORS, useClass: RestInterceptor, multi: true
-      }
+    declarations: [AppComponent,],
+    imports: [
+        HttpClientModule,
+        BrowserAnimationsModule,
+        BrowserModule,
+        IonicModule.forRoot(),
+        FontAwesomeModule,
+        AppRoutingModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateLoaderService,
+                // useFactory: HttpLoaderFactory,
+                deps: [HttpClient]
+            },
+            defaultLanguage: 'en'
+        })
     ],
-    Network,
-    Keyboard,
-    OpenNativeSettings,
-    LaunchNavigator,
-    Market,
-    AppRate,
-    
-  ],
-  bootstrap: [AppComponent]
+    providers: [
+        StatusBar,
+        SplashScreen,
+        Geolocation,
+        NativeGeocoder,
+        { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+        // { provide: LOCALE_ID, useValue: "el" },
+        [
+            {
+                provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true
+            },
+            {
+                provide: HTTP_INTERCEPTORS, useClass: RestInterceptor, multi: true
+            }
+        ],
+        Network,
+        Keyboard,
+        OpenNativeSettings,
+        LaunchNavigator,
+        Market,
+        AppRate,
+    ],
+    bootstrap: [AppComponent]
 })
 export class AppModule {
   constructor(library: FaIconLibrary) {

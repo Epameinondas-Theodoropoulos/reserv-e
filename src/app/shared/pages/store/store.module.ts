@@ -9,15 +9,14 @@ import { InfoPageModule } from 'src/app/shared/pages/info/info.module';
 import { StorePagePresenter } from './store-page.presenter';
 import { EventModalPage } from '../event-modal/event-modal.page';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    SharedModule,
-    InfoPageModule
-  ],
-  declarations: [StorePage],
-  entryComponents: [DealModalPage, EventModalPage],
-  providers: [StorePagePresenter]
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        SharedModule,
+        InfoPageModule
+    ],
+    declarations: [StorePage],
+    providers: [StorePagePresenter]
 })
 export class StorePageModuleShared {}

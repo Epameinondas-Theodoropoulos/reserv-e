@@ -11,15 +11,14 @@ import { ChangePasswordComponent } from './change-password/change-password.compo
 import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    LogariasmosPageRoutingModule,
-    ReactiveFormsModule,
-    SharedModule
-  ],
-  declarations: [LogariasmosPage,ChangePasswordComponent],
-  entryComponents: [ChangePasswordComponent]
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        LogariasmosPageRoutingModule,
+        ReactiveFormsModule,
+        SharedModule
+    ],
+    declarations: [LogariasmosPage, ChangePasswordComponent]
 })
 export class LogariasmosPageModule {}

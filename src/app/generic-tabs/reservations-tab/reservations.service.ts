@@ -9,7 +9,7 @@ import { ApplicationHttpClient } from "src/app/shared/services/base-data.service
 import { ErrorService } from "src/app/shared/services/error.service";
 import * as moment from 'moment';
 import { LoadingController } from "@ionic/angular";
-import { ExistingReview, ReservationsCancelMock, ReservationsValidMock } from "src/app/shared/services/mock-data.service";
+import { ExistingReview, ReservationsCancelMock, ReservationsValidMock, TotalNumberOfCancelReservations, TotalNumberOfValidReservations } from "src/app/shared/services/mock-data.service";
 
 @Injectable()
 export class ReservationsService {
@@ -48,7 +48,7 @@ export class ReservationsService {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                return of(ReservationsValidMock);
+                return of({totalReservations: TotalNumberOfValidReservations, reservations: ReservationsValidMock.slice(0, 9)});
                 // return this.appHttpClient.get(environment.endpoints.store.reservation); 
             }),
             // map((reservations: any) => {
@@ -84,7 +84,7 @@ export class ReservationsService {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                return of(ReservationsCancelMock);
+                return of({totalReservations: TotalNumberOfCancelReservations, reservations: ReservationsCancelMock.slice(0, 9)});
                 // return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
             }),
             catchError(error => {

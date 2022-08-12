@@ -4,7 +4,6 @@ import { environment } from "../../environments/environment";
 import { BehaviorSubject, from, of } from "rxjs";
 import { User } from "../shared/models/user.model";
 import { map, switchMap, take, tap } from "rxjs/operators";
-import { parse } from 'querystring';
 import { ApplicationHttpClient } from "../shared/services/base-data.service";
 import { StorageService } from "../shared/services/storage.service";
 import { faUserGraduate } from "@fortawesome/free-solid-svg-icons";

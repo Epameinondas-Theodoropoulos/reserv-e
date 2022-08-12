@@ -22,6 +22,7 @@
         [isLoading]="isLoading"
         [reservations]="reservations"
         [from]="reservationSegmentEnum.VALID"
+        [totalNumberOfReservations]="totalNumberOfValidReservations"
       ></app-reservation-info>
     </div>
     <div *ngSwitchCase="reservationSegmentEnum.CANCEL">
@@ -29,6 +30,7 @@
         [isLoading]="isLoading"
         [reservations]="cancelReservations"
         [from]="reservationSegmentEnum.CANCEL"
+        [totalNumberOfReservations]="totalNumberOfCancelReservations"
       ></app-reservation-info>
     </div>
   </div>

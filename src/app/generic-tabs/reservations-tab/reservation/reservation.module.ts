@@ -11,14 +11,13 @@ import { DealModalPage } from 'src/app/shared/pages/deal-modal/deal-modal.page';
 import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    ReservationPageRoutingModule,
-    SharedModule
-  ],
-  declarations: [ReservationPage],
-  entryComponents: [DealModalPage],
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        ReservationPageRoutingModule,
+        SharedModule
+    ],
+    declarations: [ReservationPage]
 })
 export class ReservationPageModule {}

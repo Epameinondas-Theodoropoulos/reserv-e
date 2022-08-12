@@ -26,18 +26,15 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    SharedModule,
-    RouterModule.forChild(routes),
-    FiltersModalPageModule,
-    
-    
-  ],
-  declarations: [StoresTabPage],
-  entryComponents:[ModalCitiesPage, FiltersModalPage],
-  providers: [NativePageTransitions, DatePipe],
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        SharedModule,
+        RouterModule.forChild(routes),
+        FiltersModalPageModule,
+    ],
+    declarations: [StoresTabPage],
+    providers: [NativePageTransitions, DatePipe]
 })
 export class StoresTabPageModule {}

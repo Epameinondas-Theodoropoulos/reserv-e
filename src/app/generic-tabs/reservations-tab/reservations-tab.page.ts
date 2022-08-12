@@ -24,6 +24,8 @@ export class ReservationsTabPage implements OnInit {
   storeTypeIdEnum = StoreTypeIdEnum;
   reservationSegmentEnum = ReservationSegmentEnum;
   subs: Subscription[] = [];
+  totalNumberOfCancelReservations: number;
+  totalNumberOfValidReservations: number;
 
   constructor(
     private storage: StorageService,
@@ -40,6 +42,7 @@ export class ReservationsTabPage implements OnInit {
   }
 
   ionViewWillEnter() {
+    console.log('ionViewWillEnter reservation-info')
     this.getAllReservations();
     this.menuCtrl.enable(true, 'm1');    
   }
@@ -56,18 +59,22 @@ export class ReservationsTabPage implements OnInit {
         getValidReservations, 
         getCancelReservations
       }).subscribe(reservations => {
-        console.log(reservations)
-        if(reservations.getValidReservations) {
-          this.reservations = reservations.getValidReservations;
+        console.log('-----------------------------getAllReservations-------------------------------')
+        this.reservations = [];
+        this.cancelReservations = [];
+        if(reservations.getValidReservations?.reservations) {
+          this.reservations = reservations.getValidReservations.reservations;
+          this.totalNumberOfValidReservations = reservations.getValidReservations.totalReservations;
         }
         
-        if(reservations.getCancelReservations) {
-          this.cancelReservations = reservations.getCancelReservations;
+        if(reservations.getCancelReservations?.reservations) {
+          this.cancelReservations = reservations.getCancelReservations.reservations;
+          this.totalNumberOfCancelReservations = reservations.getCancelReservations.totalReservations;
         }
         
         this.isLoading = false;
 
-        this.loadingCtrl.dismiss();
+        loadingel.dismiss();
       },
       error => {
         // this.loadingCtrl.dismiss();

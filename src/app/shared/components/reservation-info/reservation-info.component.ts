@@ -1,9 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { enter_leavingAnimation } from '../../animation';
 import { Reservations } from '../../models/Reservations.model';
 import { StoresService } from '../../services/stores.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { NavController } from '@ionic/angular';
+import { IonInfiniteScroll, IonVirtualScroll, NavController } from '@ionic/angular';
 import { FloorPlanChoicesEnum, ReservationSegmentEnum, StoreTypeIdEnum } from '../../models/enums.model';
 import { SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 
@@ -17,9 +17,12 @@ export class ReservationInfoComponent implements OnInit {
   @Input() isLoading: boolean;
   @Input() reservations: Reservations[];
   @Input() from: string;
+  @Input() totalNumberOfReservations: number;
   reservationSegmentEnum = ReservationSegmentEnum;
   storeTypeIdEnum = StoreTypeIdEnum;
   floorPlanChoicesEnum = FloorPlanChoicesEnum;
+  @ViewChild(IonInfiniteScroll) infiniteScroll: IonInfiniteScroll;
+  @ViewChild(IonVirtualScroll) virtualScroll: IonVirtualScroll;
 
   constructor(
     private storesService: StoresService,
@@ -27,9 +30,7 @@ export class ReservationInfoComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.reservations?.forEach(s => {
-      console.log(s)
-    })
+
   }
 
   getIcon(attachmentId: number): string {
@@ -53,6 +54,29 @@ export class ReservationInfoComponent implements OnInit {
     });
 
     return sum;
+  }
+
+  loadData(event) {
+    console.log('==================loadData====================')
+    console.log(event)
+    // Using settimeout to simulate api call 
+    setTimeout(() => {
+
+      // load more data
+      // this.getEmployees()
+
+      //Hide Infinite List Loader on Complete
+      event.target.complete();
+
+      //Rerender Virtual Scroll List After Adding New Data
+      this.virtualScroll.checkEnd();
+
+      // App logic to determine if all data is loaded
+      // and disable the infinite scroll
+      if (this.reservations.length === this.totalNumberOfReservations) {
+        event.target.disabled = true;
+      }
+    }, 500);
   }
 
 }

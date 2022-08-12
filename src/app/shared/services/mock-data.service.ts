@@ -7951,9 +7951,11 @@ export let ReservationsValidMock: Reservations[] = [
         noShow: true
         // storeOpen: true
     },
-  ]
+];
+
+export let TotalNumberOfValidReservations: number = ReservationsValidMock.length;
   
-  export let ReservationsCancelMock: Reservations[] = [
+export let ReservationsCancelMock: Reservations[] = [
     {
         id: 220,
         dealId: 1,
@@ -8089,7 +8091,9 @@ export let ReservationsValidMock: Reservations[] = [
   //         storeBannerId: 1,
         // pointswon: 0
   //     },
-  ]
+];
+
+export let TotalNumberOfCancelReservations: number = ReservationsCancelMock.length;
 
 export let ExistingReview: ReviewResp[] = [
     {

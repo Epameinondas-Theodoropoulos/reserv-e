@@ -44,14 +44,13 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    RouterModule.forChild(routes),
-    SharedModule,
-  ],
-  declarations: [ProfileTabPage ],
-  entryComponents: [DealModalPage]
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        RouterModule.forChild(routes),
+        SharedModule,
+    ],
+    declarations: [ProfileTabPage]
 })
 export class ProfileTabPageModule {}
