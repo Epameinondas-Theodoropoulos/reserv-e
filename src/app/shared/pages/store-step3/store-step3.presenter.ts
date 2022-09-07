@@ -229,7 +229,7 @@ export class StoreStep3PagePresenter {
             const url = this.router.url.replace('store-step3', 'store-step2');
             this.navCtrl.navigateBack(url, animations);
             // this.isLoading = false;
-            this.loadingCtrl.dismiss();
+            loadingel.dismiss();
             return;
           }
     
@@ -263,12 +263,12 @@ export class StoreStep3PagePresenter {
             this.details = details;
             this.isLoading = false;
             this.openDetails = false;
-            this.loadingCtrl.dismiss();
+            loadingel.dismiss();
           },
           error => {
             this.isLoading = false;
             this.openDetails = false;
-            this.loadingCtrl.dismiss();
+            loadingel.dismiss();
             const animations: NavigationOptions = { 
               animation: leavingAnimation,
               queryParamsHandling: 'preserve'
@@ -508,67 +508,69 @@ export class StoreStep3PagePresenter {
      * Προσωρινό μέχρι να δοκιμαστεί η εφαρμογή
      */
 
-    if(environment.testingUsers) {
-      this.modalCtrl.create({
-        backdropDismiss: false,
-        component: ErrorReportPage,
-        componentProps: {
-          testUserReport: true
-        }
-      }).then((modalEl: HTMLIonModalElement) => {
-        modalEl.present();
-        this.storeStep3Service.sendReservation(reservation).subscribe(resp => {
+    // if(environment.testingUsers) {
+    //   this.modalCtrl.create({
+    //     backdropDismiss: false,
+    //     component: ErrorReportPage,
+    //     componentProps: {
+    //       testUserReport: true
+    //     }
+    //   }).then((modalEl: HTMLIonModalElement) => {
+    //     modalEl.present();
+    //     this.storeStep3Service.sendReservation(reservation).subscribe(resp => {
 
-          // an den ginei i kratisi gia kapoion logo
-          if(!resp) {
+    //       // an den ginei i kratisi gia kapoion logo
+    //       if(!resp) {
 
-          }
-        });
-      })
-    } else {
+    //       }
+    //     });
+    //   });
+    // } else {
   
-      this.storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
-        const finalReservationInfo: FinalReservationInfo = {
-          wishDate: reservation.wishDate,
-          storeName: preReservationDetails.name,
-          storeType: preReservationDetails.storeType,
-          address: preReservationDetails.address
-        }
-        this.storage.set('finalReservationInfo', finalReservationInfo);
-        this.storage.remove('preReservationDetails');
-      });
-  
-      
-      let animations: NavigationOptions;
-  
-      if(from === 'profile-tab') {
-          animations = {
-            relativeTo: route,
-              animation: enteringAnimation,
-              // deixnei ta params giati apo katw to vazw san string
-              // queryParamsHandling: 'merge',
-              // queryParams: {
-              //   fromPage: null,
-              //   fromTab: null
-              // },
-              state: {
-                reservation
-              }
-            } 
-      } else {
+
+    // }
+
+    this.storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
+      const finalReservationInfo: FinalReservationInfo = {
+        wishDate: reservation.wishDate,
+        storeName: preReservationDetails.name,
+        storeType: preReservationDetails.storeType,
+        address: preReservationDetails.address
+      }
+      this.storage.set('finalReservationInfo', finalReservationInfo);
+      this.storage.remove('preReservationDetails');
+    });
+
+    
+    let animations: NavigationOptions;
+
+    if(from === 'profile-tab') {
         animations = {
-            animation: enter_leavingAnimation,
+          relativeTo: route,
+            animation: enteringAnimation,
+            // deixnei ta params giati apo katw to vazw san string
+            // queryParamsHandling: 'merge',
+            // queryParams: {
+            //   fromPage: null,
+            //   fromTab: null
+            // },
             state: {
               reservation
             }
+          } 
+    } else {
+      animations = {
+          animation: enter_leavingAnimation,
+          state: {
+            reservation
           }
-      }
-      
-      const url = this.router.url.replace('store-step3', 'confirmation');
-      this.navCtrl.navigateForward(url, animations).then(() => {
-        this.reservationForm.reset();
-      });
+        }
     }
+    
+    const url = this.router.url.replace('store-step3', 'confirmation');
+    this.navCtrl.navigateForward(url, animations).then(() => {
+      this.reservationForm.reset();
+    });
   }
 
   countdownEvent(event: CountdownEvent): void {

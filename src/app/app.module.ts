@@ -30,9 +30,10 @@ import { AppRate } from '@ionic-native/app-rate/ngx';
 import { Market } from '@ionic-native/market/ngx';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { TranslateLoaderService } from './shared/services/translate-loader.service';
+// import { TranslateLoaderService } from './shared/services/translate-loader.service';
+import { environment } from 'src/environments/environment';
 
-// registerLocaleData(localeEl, 'el')
+registerLocaleData(localeEl, 'el');
 @NgModule({
     declarations: [AppComponent,],
     imports: [
@@ -45,11 +46,11 @@ import { TranslateLoaderService } from './shared/services/translate-loader.servi
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
-                useClass: TranslateLoaderService,
-                // useFactory: HttpLoaderFactory,
+                // useClass: TranslateLoaderService,
+                useFactory: HttpLoaderFactory,
                 deps: [HttpClient]
             },
-            defaultLanguage: 'en'
+            defaultLanguage: localStorage.getItem('locale') || environment.defaultLanguage
         })
     ],
     providers: [
@@ -83,6 +84,10 @@ export class AppModule {
 }
 
 // required for AOT compilation
+// export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
+//     return new TranslateHttpLoader(http, 'assets/i18n/', '.json');
+// }
+
 export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
-    return new TranslateHttpLoader(http, 'assets/i18n/', '.json');
+    return new TranslateHttpLoader(http);
 }

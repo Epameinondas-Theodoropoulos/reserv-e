@@ -17,7 +17,7 @@ import { RecentSearch } from "../models/recentSearch.model"
 import { Reservation } from "../models/Reservation.model"
 import { Reservations } from "../models/Reservations.model"
 import { ReviewReservationResp, ReviewResp } from "../models/Review.model"
-import { BANNER, BANNER_RAKADIKA, IMAGE_1, IMAGE_2, IMAGE_3, IMAGE_4, LOGO_IMAGE, SVGTEST } from './Files.service'
+import { BANNER, BANNER_BAR, BANNER_RAKADIKA, BARS_IMAGE, CLUBS_IMAGE, IMAGE_1, IMAGE_2, IMAGE_3, IMAGE_4, LIVESTAGES_IMAGE, LOGO_IMAGE, RAKADIKA_IMAGE, RECENT_IMAGE_1, RECENT_IMAGE_2, SVGTEST } from './Files.service'
 
 export let todayMonth = (new Date()).getMonth();
 
@@ -86,13 +86,13 @@ export let ValidReservations: Reservation = {
 export let storesTabStores: ListingStores[] = [
     {
         id: 1,
-        name: 'Mylos',
+        name: 'Club',
         city: 'Πετρούπολη',
         stars: 4.9, // synolika stars magaziou
         starsCount: 1345,
         hasParties: true, //afora tin imera pou zitaw thn pliroforia. Opote an steilw simera. moy stelnei gia simera an exei party
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: CLUBS_IMAGE,
         minimumReservationPrice: 70,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS,
@@ -101,30 +101,14 @@ export let storesTabStores: ListingStores[] = [
         online: true,
     },
     {
-        id: 3,
-        name: 'Ηλύσια Πεδία',
-        city: 'Ζωγράφου',
-        stars: 4.5,
-        starsCount: 2345,
-        hasParties: true,
-        hasDeals: true,
-        attachmentId: LOGO_IMAGE,
-        minimumReservationPrice: 0,
-        minimumReservationPersons: 5,
-        storeType: StoreTypeIdEnum.RAKADIKA,
-        isOpen: true,
-        createDate: new Date(),
-        online: true
-    },
-    {
         id: 2,
-        name: 'Jojo with both',
+        name: 'Club Both',
         city: 'Αθήνα',
         stars: 2,
         starsCount: 7,
         hasParties: false,
         hasDeals: false,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: CLUBS_IMAGE,
         minimumReservationPrice: 62,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS,
@@ -133,30 +117,46 @@ export let storesTabStores: ListingStores[] = [
         online: true
     },
     {
+        id: 3,
+        name: 'Ρακάδικο',
+        city: 'Ζωγράφου',
+        stars: 4.5,
+        starsCount: 2345,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: RAKADIKA_IMAGE,
+        minimumReservationPrice: 0,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.RAKADIKA,
+        isOpen: true,
+        createDate: new Date(),
+        online: true
+    },
+    {
         id: 4,
-        name: 'Voodoo Live Stage',
+        name: 'Live Stage',
         city: 'Αθήνα',
         stars: 3.5,
         starsCount: 34,
         hasParties: false,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: LIVESTAGES_IMAGE,
         minimumReservationPrice: 100,
         minimumReservationPersons: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
         isOpen: true,
         createDate: new Date(),
-        online: false
+        online: true
     },
     {
         id: 5,
-        name: 'Αλχημιστής',
+        name: 'Bar',
         city: 'Πετρούπολη',
         stars: 5,
         starsCount: 453,
         hasParties: false,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: BARS_IMAGE,
         minimumReservationPrice: 15,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.BARS,
@@ -166,13 +166,13 @@ export let storesTabStores: ListingStores[] = [
     },
     {
         id: 6,
-        name: 'Club with Plan',
+        name: 'Club Plan',
         city: 'Πετρούπολη 2',
         stars: 5,
         starsCount: 436,
         hasParties: true,
         hasDeals: false,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: CLUBS_IMAGE,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS,
@@ -182,13 +182,13 @@ export let storesTabStores: ListingStores[] = [
     },
     {
         id: 7,
-        name: 'Αλχημιστης with Plan',
+        name: 'Bar Plan',
         city: 'Πετρούπολη 2',
         stars: 5,
         starsCount: 436,
         hasParties: true,
         hasDeals: false,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: BARS_IMAGE,
         minimumReservationPrice: 0,
         minimumReservationPersons: 0,
         storeType: StoreTypeIdEnum.BARS,
@@ -198,13 +198,13 @@ export let storesTabStores: ListingStores[] = [
     },
     {
         id: 8,
-        name: 'Αλχημιστης with both',
+        name: 'Bar Both',
         city: 'Πετρούπολη 2',
         stars: 5,
         starsCount: 436,
         hasParties: true,
         hasDeals: false,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: BARS_IMAGE,
         minimumReservationPrice: 0,
         minimumReservationPersons: 0,
         storeType: StoreTypeIdEnum.BARS,
@@ -214,13 +214,13 @@ export let storesTabStores: ListingStores[] = [
     },
     {
         id: 9,
-        name: 'Bolivar with both as club',
+        name: 'Bar Both as Club',
         city: 'Φάληρο',
         stars: 4.9,
         starsCount: 1345,
         hasParties: true,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: BARS_IMAGE,
         minimumReservationPrice: 80,
         minimumReservationPersons: 6,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
@@ -230,13 +230,13 @@ export let storesTabStores: ListingStores[] = [
     },
     {
         id: 10,
-        name: 'Bolivar that is only club',
+        name: 'Bar as Club',
         city: 'Φάληρο',
         stars: 4.9,
         starsCount: 1345,
         hasParties: true,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: BARS_IMAGE,
         minimumReservationPrice: 80,
         minimumReservationPersons: 6,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
@@ -246,13 +246,13 @@ export let storesTabStores: ListingStores[] = [
     },
     {
         id: 11,
-        name: 'Voodoo Live Stage Regular',
+        name: 'Live stage as Club',
         city: 'Αθήνα',
         stars: 3.5,
         starsCount: 34,
         hasParties: false,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: LIVESTAGES_IMAGE,
         minimumReservationPrice: 100,
         minimumReservationPersons: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
@@ -262,13 +262,13 @@ export let storesTabStores: ListingStores[] = [
     },
     {
         id: 12,
-        name: 'Μυλος αλα Bar',
+        name: 'Club as Bar',
         city: 'Πετρούπολη',
         stars: 5,
         starsCount: 453,
         hasParties: false,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: CLUBS_IMAGE,
         minimumReservationPrice: 15,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.CLUBS_BARS,
@@ -278,13 +278,13 @@ export let storesTabStores: ListingStores[] = [
     },
     {
       id: 13,
-      name: 'Mylos',
+      name: 'Club Both as Bar',
       city: 'Πετρούπολη',
       stars: 4.9, // synolika stars magaziou
       starsCount: 1345,
       hasParties: true, //afora tin imera pou zitaw thn pliroforia. Opote an steilw simera. moy stelnei gia simera an exei party
       hasDeals: true,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: CLUBS_IMAGE,
       minimumReservationPrice: 70,
       minimumReservationPersons: 5,
       storeType: StoreTypeIdEnum.CLUBS,
@@ -294,29 +294,29 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 14,
-      name: 'Ηλύσια Πεδία',
-      city: 'Ζωγράφου',
+      name: 'Live stage Plan',
+      city: 'Γλυφάδα',
       stars: 4.5,
       starsCount: 2345,
       hasParties: true,
       hasDeals: true,
-      attachmentId: LOGO_IMAGE,
-      minimumReservationPrice: 0,
+      attachmentId: LIVESTAGES_IMAGE,
+      minimumReservationPrice: 120,
       minimumReservationPersons: 5,
-      storeType: StoreTypeIdEnum.RAKADIKA,
+      storeType: StoreTypeIdEnum.LIVESTAGES,
       isOpen: true,
       createDate: new Date(),
       online: true
   },
   {
       id: 15,
-      name: 'Jojo with both',
+      name: 'Club Both',
       city: 'Αθήνα',
       stars: 2,
       starsCount: 7,
       hasParties: false,
       hasDeals: false,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: CLUBS_IMAGE,
       minimumReservationPrice: 62,
       minimumReservationPersons: 5,
       storeType: StoreTypeIdEnum.CLUBS,
@@ -326,13 +326,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 16,
-      name: 'Voodoo Live Stage',
+      name: 'Live Stage',
       city: 'Αθήνα',
       stars: 3.5,
       starsCount: 34,
       hasParties: false,
       hasDeals: true,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: LIVESTAGES_IMAGE,
       minimumReservationPrice: 100,
       minimumReservationPersons: 4,
       storeType: StoreTypeIdEnum.LIVESTAGES,
@@ -342,13 +342,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 17,
-      name: 'Αλχημιστής',
+      name: 'Bar',
       city: 'Πετρούπολη',
       stars: 5,
       starsCount: 453,
       hasParties: false,
       hasDeals: true,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: BARS_IMAGE,
       minimumReservationPrice: 15,
       minimumReservationPersons: 5,
       storeType: StoreTypeIdEnum.BARS,
@@ -358,13 +358,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 18,
-      name: 'Club with Plan',
+      name: 'Club Plan',
       city: 'Πετρούπολη 2',
       stars: 5,
       starsCount: 436,
       hasParties: true,
       hasDeals: false,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: CLUBS_IMAGE,
       minimumReservationPrice: 64,
       minimumReservationPersons: 5,
       storeType: StoreTypeIdEnum.CLUBS,
@@ -374,13 +374,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 19,
-      name: 'Αλχημιστης with Plan',
+      name: 'Bar Plan',
       city: 'Πετρούπολη 2',
       stars: 5,
       starsCount: 436,
       hasParties: true,
       hasDeals: false,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: BARS_IMAGE,
       minimumReservationPrice: 0,
       minimumReservationPersons: 0,
       storeType: StoreTypeIdEnum.BARS,
@@ -390,13 +390,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 20,
-      name: 'Αλχημιστης with both',
+      name: 'Bar Both',
       city: 'Πετρούπολη 2',
       stars: 5,
       starsCount: 436,
       hasParties: true,
       hasDeals: false,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: BARS_IMAGE,
       minimumReservationPrice: 0,
       minimumReservationPersons: 0,
       storeType: StoreTypeIdEnum.BARS,
@@ -406,13 +406,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 21,
-      name: 'Bolivar with both as club',
+      name: 'Bar Both as club',
       city: 'Φάληρο',
       stars: 4.9,
       starsCount: 1345,
       hasParties: true,
       hasDeals: true,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: BARS_IMAGE,
       minimumReservationPrice: 80,
       minimumReservationPersons: 6,
       storeType: StoreTypeIdEnum.BAR_CLUBS,
@@ -422,13 +422,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 22,
-      name: 'Bolivar that is only club',
+      name: 'Bar as Club',
       city: 'Φάληρο',
       stars: 4.9,
       starsCount: 1345,
       hasParties: true,
       hasDeals: true,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: BARS_IMAGE,
       minimumReservationPrice: 80,
       minimumReservationPersons: 6,
       storeType: StoreTypeIdEnum.BAR_CLUBS,
@@ -438,13 +438,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 23,
-      name: 'Voodoo Live Stage Regular',
+      name: 'Live Stage Plan',
       city: 'Αθήνα',
       stars: 3.5,
       starsCount: 34,
       hasParties: false,
       hasDeals: true,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: LIVESTAGES_IMAGE,
       minimumReservationPrice: 100,
       minimumReservationPersons: 4,
       storeType: StoreTypeIdEnum.LIVESTAGES,
@@ -454,13 +454,13 @@ export let storesTabStores: ListingStores[] = [
   },
   {
       id: 24,
-      name: 'Μυλος αλα Bar',
+      name: 'Club as Bar',
       city: 'Πετρούπολη',
       stars: 5,
       starsCount: 453,
       hasParties: false,
       hasDeals: true,
-      attachmentId: LOGO_IMAGE,
+      attachmentId: CLUBS_IMAGE,
       minimumReservationPrice: 15,
       minimumReservationPersons: 5,
       storeType: StoreTypeIdEnum.CLUBS_BARS,
@@ -473,7 +473,7 @@ export let storesTabStores: ListingStores[] = [
 export let FilteredStores: ListingStores[] = [
     // {
     //     id: 1,
-    //     name: 'Mylos',
+    //     name: 'Club',
     //     city: 'Πετρούπολη',
     //     stars: 4.9,
     //     starsCount: 1345,
@@ -487,7 +487,7 @@ export let FilteredStores: ListingStores[] = [
     // },
     // {
     //     id: 5,
-    //     name: 'Ηλύσια Πεδία',
+    //     name: 'Ρακάδικο',
     //     city: 'Ζωγράφου',
     //     stars: 4.5,
     //     starsCount: 2345,
@@ -501,7 +501,7 @@ export let FilteredStores: ListingStores[] = [
     // },
     // {
     //     id: 2,
-    //     name: 'Jojo',
+    //     name: 'Club Both',
     //     city: 'Αθήνα',
     //     stars: 2,
     //     starsCount: 7,
@@ -514,20 +514,20 @@ export let FilteredStores: ListingStores[] = [
     //     isOpen: false
     // },
     {
-        id: 3,
-        name: 'Voodoo',
+        id: 2,
+        name: 'Club Both',
         city: 'Αθήνα',
-        stars: 3.5,
-        starsCount: 34,
-        hasParties: true,
-        hasDeals: true,
-        attachmentId: LOGO_IMAGE,
-        minimumReservationPrice: 63,
+        stars: 2,
+        starsCount: 7,
+        hasParties: false,
+        hasDeals: false,
+        attachmentId: CLUBS_IMAGE,
+        minimumReservationPrice: 62,
         minimumReservationPersons: 5,
-        storeType: 1,
-        isOpen: true,
+        storeType: StoreTypeIdEnum.CLUBS,
+        isOpen: false,
         createDate: new Date(),
-        online: true,
+        online: true
     },
     // {
     //     id: 4,
@@ -746,8 +746,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 1,
         storeType: StoreTypeIdEnum.CLUBS,
-        name: 'Mylos',
-        attachmentId: IMAGE_1,
+        name: 'Club',
+        attachmentId: CLUBS_IMAGE,
         bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
@@ -757,11 +757,11 @@ export let StorePageStoreMock: ListingStore[] = [
         floorPlanEnabled: false,
         floorPlan: null,
         info: {
-            about: 'Το Mylos club υπάρχει εδω και 15 χρόνια. \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club υπάρχει εδω και 15 χρόνια. \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
-            facebook: 'https://www.facebook.com/MYLOS-173618299411072',
-            instagram: 'https://www.instagram.com/mylos_petroupoli/'
+            facebook: 'https://www.facebook.com/',
+            instagram: 'https://www.instagram.com/'
         },
         participationPoints: true,
         reviewsDetail: [
@@ -2511,8 +2511,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 2,
         storeType: StoreTypeIdEnum.CLUBS,
-        name: 'Jojo with both',
-        attachmentId: IMAGE_2,
+        name: 'Club Both',
+        attachmentId: CLUBS_IMAGE,
         bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
@@ -2585,7 +2585,7 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Το Jojo club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
@@ -2686,14 +2686,14 @@ export let StorePageStoreMock: ListingStore[] = [
                     maxSeats: 1,
                     plan: SVGTEST,
                     seats: {
-                        seatsNumber: 55,
+                        seatsNumber: 44,
                         seatsInfo: [
                             {
                                 id: 'g1',
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g1_info_1',
-                                        people: '4-6 ατόμα',
+                                        people: '4-10 ατόμα',
                                         minPeople: 4,
                                         maxPeople: 6,
                                         minPrice: 300
@@ -2705,7 +2705,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g2_info_1',
-                                        people: '5-6 ατόμα',
+                                        people: '4-8 ατόμα',
                                         minPeople: 5,
                                         maxPeople: 6,
                                         minPrice: 350
@@ -2717,7 +2717,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g3_info_1',
-                                        people: '3-6 ατόμα',
+                                        people: '5 ατόμα',
                                         minPeople: 3,
                                         maxPeople: 6,
                                         minPrice: 520,
@@ -2973,8 +2973,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 3,
         storeType: StoreTypeIdEnum.RAKADIKA,
-        name: 'Ηλύσια Πεδία',
-        attachmentId: IMAGE_3,
+        name: 'Ρακάδικο',
+        attachmentId: RAKADIKA_IMAGE,
         bannerId: BANNER_RAKADIKA,
         stars: 4.5,
         starsCount: 2345,
@@ -3246,8 +3246,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        name: 'Voodoo Live stage',
-        attachmentId: IMAGE_2,
+        name: 'Live stage',
+        attachmentId: LIVESTAGES_IMAGE,
         bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
@@ -3320,7 +3320,7 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
@@ -3468,14 +3468,14 @@ export let StorePageStoreMock: ListingStore[] = [
                     maxSeats: 1,
                     plan: SVGTEST,
                     seats: {
-                        seatsNumber: 55,
+                        seatsNumber: 44,
                         seatsInfo: [
                             {
                                 id: 'g1',
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g1_info_1',
-                                        people: '4-6 ατόμα',
+                                        people: '4-10 ατόμα',
                                         minPeople: 4,
                                         maxPeople: 6,
                                         minPrice: 300
@@ -3487,7 +3487,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g2_info_1',
-                                        people: '5-6 ατόμα',
+                                        people: '4-9 ατόμα',
                                         minPeople: 5,
                                         maxPeople: 6,
                                         minPrice: 350
@@ -3499,14 +3499,14 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g3_info_1',
-                                        people: '3-6 ατόμα',
+                                        people: '3-8 ατόμα',
                                         minPeople: 3,
                                         maxPeople: 6,
                                         minPrice: 520,
                                     },
                                     {
                                         infoId: 'g3_info_2',
-                                        people: '5-8 ατόμα',
+                                        people: '5-10 ατόμα',
                                         minPeople: 5,
                                         maxPeople: 8,
                                         minPrice: 550,
@@ -3663,9 +3663,9 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 5,
         storeType: StoreTypeIdEnum.BARS,
-        name: 'Αλχημιστής',
-        attachmentId: IMAGE_4,
-        bannerId: BANNER,
+        name: 'Bar',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -3674,7 +3674,7 @@ export let StorePageStoreMock: ListingStore[] = [
         floorPlanEnabled: false,
         floorPlan: null,
         info: {
-            about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Ο Bar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
@@ -3775,7 +3775,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 },
                 {
                     id: 4,
-                    name: 'Αλχημιστής Αυλή',
+                    name: 'Αυλή',
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b10',
@@ -4028,8 +4028,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 6,
         storeType: StoreTypeIdEnum.CLUBS,
-        name: 'Club with Plan',
-        attachmentId: IMAGE_4,
+        name: 'Club Plan',
+        attachmentId: CLUBS_IMAGE,
         bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
@@ -4379,9 +4379,9 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 7,
         storeType: StoreTypeIdEnum.BARS,
-        name: 'Αλχημιστής with Plan',
-        attachmentId: IMAGE_4,
-        bannerId: BANNER,
+        name: 'Bar Plan',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -4446,7 +4446,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         id: 'g4',
-                        name: 'Αλχημιστής Αυλή',
+                        name: 'Αυλή',
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
@@ -4462,7 +4462,7 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Ο Bar Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
@@ -4679,9 +4679,9 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 8,
         storeType: StoreTypeIdEnum.BARS,
-        name: 'Αλχημιστής with both',
-        attachmentId: IMAGE_4,
-        bannerId: BANNER,
+        name: 'Bar Both',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -4746,7 +4746,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         id: 'g4',
-                        name: 'Αλχημιστής Αυλή',
+                        name: 'Αυλή',
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
@@ -4762,11 +4762,11 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Ο Αλχημιστης υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Ο Bar Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
-  facebook: 'facebook',
-  instagram: 'instagram'
+            facebook: 'facebook',
+            instagram: 'instagram'
         },
         barSeats: {
             maxSeats: 4,
@@ -4863,7 +4863,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 },
                 {
                     id: 4,
-                    name: 'Αλχημιστής Αυλή',
+                    name: 'Αυλή',
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b10',
@@ -5116,9 +5116,9 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 9,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        name: 'Bolivar with both as club',
-        attachmentId: IMAGE_4,
-        bannerId: BANNER,
+        name: 'Bar Both as Club',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -5183,7 +5183,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         id: 'g4',
-                        name: 'Αλχημιστής Αυλή',
+                        name: 'Αυλή',
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
@@ -5199,7 +5199,7 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Το Bolivar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Bar Both as Club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
@@ -5428,9 +5428,9 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 10,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        name: 'Bolivar that is only club',
-        attachmentId: IMAGE_4,
-        bannerId: BANNER,
+        name: 'Bar as Club',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
         stars: 4.5,
         starsCount: 2345,
         storeOpen: true,
@@ -5443,7 +5443,7 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: 'Το Bolivar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Bar as Club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
   facebook: 'facebook',
@@ -5660,8 +5660,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 11,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        name: 'Voodoo Live stage Regular as club',
-        attachmentId: IMAGE_4,
+        name: 'Live stage as Club',
+        attachmentId: LIVESTAGES_IMAGE,
         bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
@@ -5675,7 +5675,7 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
@@ -5909,8 +5909,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 12,
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        name: 'Μύλος αλα Bar',
-        attachmentId: IMAGE_4,
+        name: 'Club as Bar',
+        attachmentId: CLUBS_IMAGE,
         bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
@@ -6218,8 +6218,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 13,
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        name: 'Μύλος αλα Bar with Both',
-        attachmentId: IMAGE_4,
+        name: 'Club Both as Bar',
+        attachmentId: CLUBS_IMAGE,
         bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
@@ -6285,7 +6285,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         id: 'g4',
-                        name: 'Αλχημιστής Αυλή',
+                        name: 'Αυλή',
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
@@ -6662,8 +6662,8 @@ export let StorePageStoreMock: ListingStore[] = [
     {
         id: 14,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        name: 'Voodoo Live stage only Floor',
-        attachmentId: IMAGE_4,
+        name: 'Live stage Plan',
+        attachmentId: LIVESTAGES_IMAGE,
         bannerId: BANNER,
         stars: 4.5,
         starsCount: 2345,
@@ -6736,7 +6736,7 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Το Voodoo υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
             facebook: 'facebook',
@@ -7017,14 +7017,14 @@ export let StorePageStoreMock: ListingStore[] = [
 export let mockRecentReservations: RecentReservations[] = [
     {
         id: 1,
-        name: 'Mylos',
-        storeAttachmentId: 1,
+        name: 'Club',
+        storeAttachmentId: RECENT_IMAGE_1,
         storeId: 1
     },
     {
         id: 2,
-        name: 'Voodoo',
-        storeAttachmentId: 2,
+        name: 'Club Both',
+        storeAttachmentId: RECENT_IMAGE_2,
         storeId: 2
     }
 ]
@@ -7056,7 +7056,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 82.1,
         bottles: 2,
-        storeName: 'Jojo with both',
+        storeName: 'Club Both',
         storeType: StoreTypeIdEnum.CLUBS,
         wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: 1,
@@ -7093,7 +7093,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 100,
         bottles: 0,
-        storeName: 'Ηλύσια Πεδία',
+        storeName: 'Ρακάδικο',
         storeType: StoreTypeIdEnum.RAKADIKA,
         wishDate: new Date(2022, todayMonth, 25, 21, 30),
         storeAttachmentId: 9,
@@ -7130,7 +7130,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 240,
         bottles: 0,
-        storeName: 'Voodoo Live Stage',
+        storeName: 'Club Both',
         storeType: StoreTypeIdEnum.LIVESTAGES,
         wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: 1,
@@ -7179,7 +7179,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 240,
         bottles: 2,
-        storeName: 'Αλχημιστης',
+        storeName: 'Bar',
         storeType: StoreTypeIdEnum.BARS,
         wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: 1,
@@ -7218,7 +7218,7 @@ export let ReservationsValidMock: Reservations[] = [
                 },
                 {
                     id: 4,
-                    name: 'Αλχημιστής Αυλή',
+                    name: 'Αυλή',
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b10',
@@ -7261,7 +7261,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Αλχημιστής with Plan',
+        storeName: 'Bar Plan',
         storeType: StoreTypeIdEnum.BARS,
         wishDate: new Date(2022, todayMonth, 24, 22, 30),
         storeAttachmentId: 9,
@@ -7311,7 +7311,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 10,
         bottles: 0,
-        storeName: 'Ηλύσια Πεδία 2 no deal',
+        storeName: 'Ρακάδικο',
         storeType: StoreTypeIdEnum.RAKADIKA,
         wishDate: new Date(2022, todayMonth, 25, 21, 30),
         storeAttachmentId: 9,
@@ -7348,7 +7348,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Ηλύσια Πεδία 3 no deal test review',
+        storeName: 'Ρακάδικο',
         storeType: StoreTypeIdEnum.RAKADIKA,
         wishDate: new Date(2022, 0, 25, 21, 30),
         storeAttachmentId: 9,
@@ -7434,7 +7434,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Bolivar with both as club -> plan',
+        storeName: 'Bar Both as Club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
         wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: 1,
@@ -7483,7 +7483,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 160,
         bottles: 2,
-        storeName: 'Bolivar that is only club',
+        storeName: 'Bar as Club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
         wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: 1,
@@ -7520,7 +7520,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 190,
         bottles: 2,
-        storeName: 'Voodoo Live stage Regular as club',
+        storeName: 'Live stage as Club',
         storeType: StoreTypeIdEnum.LIVESTAGES,
         wishDate: new Date(2022, todayMonth, 15, 0, 30),
         storeAttachmentId: 1,
@@ -7557,7 +7557,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 400,
         bottles: 3,
-        storeName: 'Bolivar with both as club -> club',
+        storeName: 'Bar Both as Club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
         wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: 1,
@@ -7594,7 +7594,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Αλχημιστής with Both -> Plan',
+        storeName: 'Bar Both',
         storeType: StoreTypeIdEnum.BARS,
         wishDate: new Date(2022, todayMonth, 24, 22, 30),
         storeAttachmentId: 9,
@@ -7644,7 +7644,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Αλχημιστής with Both -> Bar',
+        storeName: 'Bar Both',
         storeType: StoreTypeIdEnum.BARS,
         wishDate: new Date(2022, todayMonth, 24, 22, 30),
         storeAttachmentId: 9,
@@ -7683,7 +7683,7 @@ export let ReservationsValidMock: Reservations[] = [
                 },
                 {
                     id: 4,
-                    name: 'Αλχημιστής Αυλή',
+                    name: 'Αυλή',
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b10',
@@ -7726,7 +7726,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 100,
         bottles: 2,
-        storeName: 'Voodoo Live Stage',
+        storeName: 'Club Both',
         storeType: StoreTypeIdEnum.LIVESTAGES,
         wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: 1,
@@ -7763,7 +7763,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 0,
         bottles: 0,
-        storeName: 'Αλχημιστής with Both -> Bar',
+        storeName: 'Bar Both',
         storeType: StoreTypeIdEnum.BARS,
         wishDate: new Date(2022, todayMonth, 24, 22, 30),
         storeAttachmentId: 9,
@@ -7817,7 +7817,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 240,
         bottles: 5,
-        storeName: 'Jojo with both',
+        storeName: 'Club Both',
         storeType: StoreTypeIdEnum.CLUBS,
         wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: 1,
@@ -7854,7 +7854,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 240,
         bottles: 2,
-        storeName: 'Μυλος αλα Bar',
+        storeName: 'Club as Bar',
         storeType: StoreTypeIdEnum.BARS,
         wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: 1,
@@ -7922,7 +7922,7 @@ export let ReservationsValidMock: Reservations[] = [
         pointsburned: 0,
         price: 240,
         bottles: 2,
-        storeName: 'Μυλος αλα Bar',
+        storeName: 'Club as Bar',
         storeType: StoreTypeIdEnum.BARS,
         wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: 1,
@@ -7981,7 +7981,7 @@ export let ReservationsCancelMock: Reservations[] = [
         pointsburned: 0,
         price: 140,
         bottles: 2,
-        storeName: 'Mylos-1 - Canceled',
+        storeName: 'Club',
         storeType: 1,
         wishDate: new Date('2021-06-28T23:30:00'),
         storeAttachmentId: 1,
@@ -8018,7 +8018,7 @@ export let ReservationsCancelMock: Reservations[] = [
         pointsburned: 0,
         price: 140,
         bottles: 2,
-        storeName: 'Mylos-2 - Canceled',
+        storeName: 'Club',
         storeType: 1,
         wishDate: new Date('2021-06-21'),
         storeAttachmentId: 1,
@@ -8054,7 +8054,7 @@ export let ReservationsCancelMock: Reservations[] = [
           pointsburned: 0,
           price: 20,
           bottles: 0,
-          storeName: 'Ηλύσια Πεδία - Canceled',
+          storeName: 'Ρακάδικο',
           storeType: 2,
           wishDate: new Date('2021-06-20T19:30:00'),
           storeAttachmentId: 9,
@@ -8715,7 +8715,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // pointsburned: 0,
             // price: 240,
             // bottles: 2,
-            storeName: 'Mpouzoukia-4 kai kapou allou',
+            storeName: 'Live stage',
             storeType: 3,
             // wishDate: new Date('2021-11-23'),
             storeAttachmentId: 1,
@@ -8801,7 +8801,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // pointsburned: 0,
             // price: 140,
             // bottles: 2,
-            storeName: 'Mylos-2',
+            storeName: 'Club Both',
             storeType: 1,
             // wishDate: new Date('2021-11-21'),
             storeAttachmentId: 1,
@@ -8864,7 +8864,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // pointsburned: 0,
             // price: 140,
             // bottles: 2,
-            storeName: 'Mylos-2',
+            storeName: 'Club Both',
             storeType: 1,
             // wishDate: new Date('2021-11-21'),
             storeAttachmentId: 1,
@@ -8886,7 +8886,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
 export let SearchListingStores: ListingStores[] = [
     {
         id: 1,
-        name: 'Mylos',
+        name: 'Club',
         city: 'Αθήνα',
         stars: 5,
         starsCount: 5,
@@ -8902,7 +8902,7 @@ export let SearchListingStores: ListingStores[] = [
     },
     {
         id: 2,
-        name: 'Jojo',
+        name: 'Club Both',
         city: 'Αθήνα',
         stars: 2,
         starsCount: 7,
@@ -8918,7 +8918,7 @@ export let SearchListingStores: ListingStores[] = [
     },
     {
         id: 3,
-        name: 'Voodoo',
+        name: 'Live Stage',
         city: 'Αθήνα',
         stars: 3.5,
         starsCount: 34,
@@ -8934,7 +8934,7 @@ export let SearchListingStores: ListingStores[] = [
     },
     {
         id: 4,
-        name: 'Dirty Blonde',
+        name: 'Bar',
         city: 'Αθήνα',
         stars: 5,
         starsCount: 453,
@@ -8950,7 +8950,7 @@ export let SearchListingStores: ListingStores[] = [
     },
     {
         id: 5,
-        name: 'Why Sleep',
+        name: 'Bar',
         city: 'Αθήνα',
         stars: 5,
         starsCount: 6787,
@@ -8966,7 +8966,7 @@ export let SearchListingStores: ListingStores[] = [
     },
     {
         id: 6,
-        name: 'Kolasi',
+        name: 'Club Plan',
         city: 'Αθήνα',
         stars: 5,
         starsCount: 123,
@@ -9298,7 +9298,7 @@ export let CITIES: CitiesListing = {
 export let NEW_ENTRY_STORES: ListingStores[] = [
     {
         id: 1,
-        name: 'Mylos',
+        name: 'Club',
         city: 'Πετρούπολη',
         stars: 4.9,
         starsCount: 1345,
@@ -9314,7 +9314,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     },
     {
         id: 3,
-        name: 'Ηλύσια Πεδία',
+        name: 'Ρακάδικο',
         city: 'Ζωγράφου',
         stars: 4.5,
         starsCount: 2345,
@@ -9330,7 +9330,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     },
     {
         id: 2,
-        name: 'Jojo',
+        name: 'Club Both',
         city: 'Αθήνα',
         stars: 2,
         starsCount: 7,
@@ -9346,7 +9346,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     },
     {
         id: 4,
-        name: 'Voodoo Live Stage',
+        name: 'Live Stage',
         city: 'Αθήνα',
         stars: 3.5,
         starsCount: 34,
@@ -9362,7 +9362,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     },
     {
         id: 5,
-        name: 'Αλχημιστής',
+        name: 'Bar',
         city: 'Πετρούπολη',
         stars: 5,
         starsCount: 453,
@@ -9378,8 +9378,8 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     },
     {
         id: 6,
-        name: 'Αλχημιστής 2',
-        city: 'Πετρούπολη 2',
+        name: 'Club Plan',
+        city: 'Πετρούπολη',
         stars: 5,
         starsCount: 43,
         hasParties: false,
@@ -9391,35 +9391,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         isOpen: true,
         createDate: new Date(),
         online: true
-    },
-    // {
-    //     id: 5,
-    //     name: 'Why Sleep',
-    //     city: 'Αθήνα',
-    //     stars: 5,
-    //     starsCount: 6787,
-    //     hasParties: false,
-    //     hasDeals: true,
-    //     attachmentId: LOGO_IMAGE,
-    //     minimumReservationPrice: 65,
-    //     minimumReservationPersons: 5,
-    //     storeType: 1,
-    //     isOpen: false
-    // },
-    // {
-    //     id: 6,
-    //     name: 'Kolasi',
-    //     city: 'Αθήνα',
-    //     stars: 5,
-    //     starsCount: 123,
-    //     hasParties: true,
-    //     hasDeals: true,
-    //     attachmentId: LOGO_IMAGE,
-    //     minimumReservationPrice: 66,
-    //     minimumReservationPersons: 5,
-    //     storeType: 1,
-    //     isOpen: true
-    // }
+    }
 ];
 
 export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
@@ -9466,7 +9438,6 @@ export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
         eventImg: LOGO_IMAGE
     },
 ];
-
 
 export let HOME_PAGE_IMAGES = [
    '../../assets/img/clubs/club-image.jpg',
@@ -9541,7 +9512,7 @@ export let NOTIFICATIONS: Notifications[] = [
     },
     {
         id: 2,
-        title: 'Ενημέρωση από Mylos Club',
+        title: 'Ενημέρωση από Club',
         content: 'Σας ενημερώνουμε ότι προστέθηκε Deal για την ημέρα Πέμπτη. Σειρετε αριστερα για να δείτε το προγραμμα του μαγαζιού',
         type: NotificationTypeEnum.STORE,
         storeId: 1
@@ -9549,7 +9520,7 @@ export let NOTIFICATIONS: Notifications[] = [
     {
         id: 3,
         img: '../../../assets/img/drink.jpg',
-        title: 'Ενημέρωση από Mylos Club',
+        title: 'Ενημέρωση από Club',
         content: 'Σας ενημερώνουμε ότι προστέθηκε Deal για την ημέρα Πέμπτη. Σειρετε αριστερα για να δείτε το προγραμμα του μαγαζιού',
         type: NotificationTypeEnum.STORE,
         storeId: 1
@@ -9557,7 +9528,7 @@ export let NOTIFICATIONS: Notifications[] = [
     {
         id: 4,
         img: '../../../assets/img/bar.jpg',
-        title: 'Ενημέρωση από Ηλισια Πεδια',
+        title: 'Ενημέρωση από Ρακάδικο',
         content: 'Σας ενημερώνουμε ότι προστέθηκε Deal για την ημέρα Πέμπτη. Σειρετε αριστερα για να δείτε το προγραμμα του μαγαζιού',
         type: NotificationTypeEnum.STORE,
         storeId: 3
@@ -9580,17 +9551,17 @@ export let USER_FAVOURITE_ALREADY: {isFavourite: boolean} = {
     isFavourite: Math.floor(Math.random() * 10) > 8 ? true : false
 }
 
-export let EL_LANG = {
-    "HOME": {
-        "title": "Αλλαγή σε Αγγλικά"
-    }
-}
+// export let EL_LANG = {
+//     "HOME": {
+//         "title": "Αλλαγή σε Αγγλικά!!"
+//     }
+// }
 
-export let EN_LANG = {
-    "HOME": {
-        "title": "Change to Greek"
-    }
-}
+// export let EN_LANG = {
+//     "HOME": {
+//         "title": "Change to Greek"
+//     }
+// }
 
 export let FAQ: Faq[] = [
     {

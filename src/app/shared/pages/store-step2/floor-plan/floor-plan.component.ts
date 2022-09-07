@@ -122,7 +122,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
         }
       });
       this.listenSeats();
-      
+
       if(this.reservationDay) {
         this.plus_minus_clickedEvent.next(true);
       }

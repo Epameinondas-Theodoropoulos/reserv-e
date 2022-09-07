@@ -1,10 +1,11 @@
 import { Injectable } from "@angular/core";
 import { Calendar } from "@ionic-native/calendar/ngx";
-import { LoadingController, Platform, NavController } from "@ionic/angular";
+import { LoadingController, Platform, NavController, ModalController } from "@ionic/angular";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { Subscription } from "rxjs";
 import { StoreTypeIdEnum } from "src/app/shared/models/enums.model";
 import { StorageService } from "src/app/shared/services/storage.service";
+import { ErrorReportPage } from "src/app/side-menu/error-report/error-report.page";
 import { FinalReservationInfo } from "../../models/FinalReservationInfo.model";
 
 @Injectable()
@@ -20,9 +21,9 @@ export class FinalPresenter {
         private navCtrl: NavController,
         private calendar: Calendar,
         private platform: Platform,
-        private loadingCtrl: LoadingController
-      )  {
-      }
+        private loadingCtrl: LoadingController,
+        private modalCtrl: ModalController
+      )  {}
 
       init() {
         this.loading = true;
@@ -122,5 +123,19 @@ export class FinalPresenter {
 
       destroy() {
         this.platformSub$.unsubscribe();
+      }
+
+      demoReservationCompleted() {
+
+        this.modalCtrl.create({
+          backdropDismiss: false,
+          component: ErrorReportPage,
+          componentProps: {
+            testUserReport: true
+          }
+        }).then((modalEl: HTMLIonModalElement) => {
+          modalEl.present();
+          });
+
       }
 }

@@ -21,19 +21,7 @@ export class FiltersModalPage implements OnInit, OnDestroy {
   checked: boolean = false;
   musicFilters: MusicFilters[] = [];
   loadMusic: boolean;
-
   musics: MusicFilters[];
-  //  = [
-  //   {music: "Mainstream", isChecked: false, id: 1},
-  //   {music: "RnB", isChecked: false, id: 2},
-  //   {music: "Τσιφτετέλια", isChecked: false, id: 3},
-  //   {music: "House", isChecked: false, id: 4},
-  //   {music: "Λαικα", isChecked: false, id: 5},
-  //   {music: "Rock/Metal", isChecked: false, id: 6},
-  //   {music: "Trap", isChecked: false, id: 7},
-  //   {music: "Hip Hop", isChecked: false, id: 8},
-  // ];
-
   deals = {label: 'Deals', isChecked: false};
   party = {label: 'Parties', isChecked: false};
   live = {label: 'Lives', isChecked: false};

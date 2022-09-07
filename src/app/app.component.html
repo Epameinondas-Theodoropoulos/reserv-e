@@ -56,8 +56,8 @@
           </ion-item>
           <ion-item lines="none">
             <ion-icon name="flag-outline" slot="start" class="change-margin"></ion-icon>
-            <ion-label [translate]="'HOME.title'"></ion-label>
-            <ion-toggle id="themeToggle"  (ionChange)="changeLanguage($event)" ></ion-toggle>
+            <ion-label > {{'HOME.title' | translate}} </ion-label>
+            <ion-toggle id="languageToggle" [checked]="selectedLanguage === 'el'"  (ionChange)="changeLanguage($event)" ></ion-toggle>
           </ion-item>
 
         </ion-list>

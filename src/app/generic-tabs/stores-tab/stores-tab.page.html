@@ -57,9 +57,8 @@
     <ion-slides  [options]="slideOpts" *ngIf="recentReservations.length > 0">
       <ion-slide *ngFor="let reservation of recentReservations; let i = index">
         <ion-button >
-          <!-- <img (click)="goToStore(reservation)" [src]="getIcon(reservation.storeAttachmentId)"> -->
-          <img (click)="goToStore(reservation)" *ngIf="reservation.storeAttachmentId === 1" src="../../../assets/img/clubs/1.jpg">
-          <img (click)="goToStore(reservation)" *ngIf="reservation.storeAttachmentId === 2" src="../../../assets/img/clubs/2.jpg">
+          <!-- <img (click)="goToStore(reservation)" [src]="reservation.storeAttachmentId"> -->
+          <ion-img (click)="goToStore(reservation)" [src]="reservation.storeAttachmentId"></ion-img>
         </ion-button>
 
         <!-- <ion-item button (click)="goToStore(reservation)">

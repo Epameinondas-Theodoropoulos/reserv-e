@@ -20,6 +20,7 @@ import { EventModalPageModule } from './pages/event-modal/event-modal.module';
 import { UserReviewComponent } from './components/user-review/user-review.component';
 import { DealsPartyLiveComponent } from './components/deals-party-live/deals-party-live.component';
 import { ReviewReservationUserDetailComponent } from './components/review-reservation-user-detail/review-reservation-user-detail.component';
+import { LocalizedMonthDatePipe } from './pipes/LocalizedMonthDatePipe';
 
 @NgModule({
   declarations: [
@@ -32,7 +33,8 @@ import { ReviewReservationUserDetailComponent } from './components/review-reserv
     ReservationDetailComponent,
     UserReviewComponent,
     DealsPartyLiveComponent,
-    ReviewReservationUserDetailComponent
+    ReviewReservationUserDetailComponent,
+    LocalizedMonthDatePipe
   ],
   imports: [
     CommonModule,
@@ -56,7 +58,8 @@ import { ReviewReservationUserDetailComponent } from './components/review-reserv
     ReservationDetailComponent,
     UserReviewComponent,
     DealsPartyLiveComponent,
-    ReviewReservationUserDetailComponent
+    ReviewReservationUserDetailComponent,
+    LocalizedMonthDatePipe
   ],
   providers: []
 })

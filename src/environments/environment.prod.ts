@@ -2,7 +2,8 @@ export const environment = {
   production: true,
   mapsKey: 'AIzaSyASFCvxQARnlzrlO_8a5McYWbxhrwSFLmg',
   testingUsers: true,
-  domain: 'https://backend.res-e-rve.gr/rest/api/',
+  defaultLanguage: 'el',
+  domain: 'https://reserve-backend-app.herokuapp.com/api',
   endpoints: {
     auth: {
       	login: '/user/login',

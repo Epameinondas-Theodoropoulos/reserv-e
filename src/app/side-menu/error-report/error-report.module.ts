@@ -16,6 +16,7 @@ import { ErrorReportPage } from './error-report.page';
     ReactiveFormsModule,
     ErrorReportPageRoutingModule
   ],
-  declarations: [ErrorReportPage]
+  declarations: [ErrorReportPage],
+  exports: [ErrorReportPage]
 })
 export class ErrorReportPageModule {}

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Renderer2, ViewChild } from '@angular/core';
 
-import { AlertController, IonTabButton, LoadingController, ModalController, NavController, Platform } from '@ionic/angular';
+import { AlertController, IonTabButton, IonToggle, LoadingController, ModalController, NavController, Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { Plugins, Capacitor } from '@capacitor/core';
@@ -60,7 +60,6 @@ export class AppComponent implements OnInit, OnDestroy {
   userId: number;
   hide: boolean = false;
   darkmode: boolean = true;
-  language: string = 'Αλλαγή σε Αγγλικά';
   selectedLanguage: string;
   connectivity: boolean;
 
@@ -174,7 +173,7 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
 
-  changeTheme(event) {
+  changeTheme(event): void {
     if(event.detail.checked){
       this.renderer.setAttribute(document.body, 'data-theme', 'dark')
     }
@@ -185,7 +184,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.darkmode = !this.darkmode;
   }
 
-  changeLanguage(event) {
+  changeLanguage(event): void {
     if(event.detail.checked) {
       // let title = 
       this.translateConfigService.setLanguage('el');
@@ -193,10 +192,6 @@ export class AppComponent implements OnInit, OnDestroy {
       
       this.translateConfigService.setLanguage('en');
     }
-  }
-
-  languageChanged(){
-    this.translateConfigService.setLanguage(this.selectedLanguage);
   }
 
   menuWillOpen(): void {

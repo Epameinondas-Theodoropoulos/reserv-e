@@ -16,7 +16,7 @@ export class ErrorService {
         private menuCtrl: MenuController
     ){}
 
-    async presentFailedAlert(header: string, msg: string, from?: string, data?: any) {
+    async presentFailedAlert(header: string, msg: string, from?: string, data?: any): Promise<void> {
         const alert = await this.alertCtrl.create({
           backdropDismiss: false,
           header: header,
@@ -51,7 +51,9 @@ export class ErrorService {
                 } else if(from?.includes('step2-profile-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/profile-tab/favourites/store/' + data, options);
                 } else if(from === 'final') {
+                  debugger;
                   if(this.router.url.includes(TabsEnum.STORES)) {
+                    debugger;
                     this.navCtrl.navigateBack('/home/tabs/stores-tab/store/' + data.storeId + '?fromTab=stores-tab', options);
                   } else if(this.router.url.includes(TabsEnum.PROFILE)) {
                     if(this.router.url.includes('profile-tab/favourites')) {
@@ -93,7 +95,7 @@ export class ErrorService {
       this.loadingCtrl.dismiss();
     }
 
-    async presentFailedAlertInfo(header: string, msg: string, from: string,storeId: number) {
+    async presentFailedAlertInfo(header: string, msg: string, from: string,storeId: number): Promise<void> {
       const alert = await this.alertCtrl.create({
         backdropDismiss: false,
         header: header,
@@ -121,7 +123,7 @@ export class ErrorService {
       await alert.present();
     }
 
-    async generalFailedAlert(header,msg) {
+    async generalFailedAlert(header,msg): Promise<void> {
       const alert = await this.alertCtrl.create({
         header: header,
         message: msg,

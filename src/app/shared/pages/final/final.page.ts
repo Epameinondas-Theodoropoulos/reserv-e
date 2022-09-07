@@ -1,5 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { MenuController } from '@ionic/angular';
+import { Component, OnInit, OnDestroy, Input } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MenuController, NavController } from '@ionic/angular';
+import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
+import { leavingAnimation } from '../../animation';
+import { LOGO_IMAGE } from '../../services/Files.service';
+import { SideMenuService } from '../../services/side-menu.service';
 import { FinalPresenter } from './final.page.presenter';
 
 @Component({
@@ -23,11 +28,29 @@ export class FinalPage implements OnInit, OnDestroy {
 
   constructor(
     private menuCtrl: MenuController,
-    private presenter: FinalPresenter
+    private presenter: FinalPresenter,
+    private sideMenuService: SideMenuService,
+    private navCtrl: NavController,
+    private fb: FormBuilder,
   )  {}
 
   ngOnInit() {
     this.presenter.init();
+
+    this.logariasmosForm = this.fb.group({
+      email: [null, [Validators.required, Validators.email]],
+      fullname: [null, [Validators.required, Validators.minLength(5)]],
+      desciption: [null, [Validators.required, Validators.minLength(40), Validators.maxLength(600)]],
+    });
+
+    this.loadingErrorReport = true;
+    this.sideMenuService.fetchUserProperties().subscribe(userProperties => {
+      if(userProperties) {
+        this.logariasmosForm.patchValue({fullname: userProperties.fullname.firstname + ' ' + userProperties.fullname.lastname});
+        this.logariasmosForm.patchValue({email: userProperties.email});
+      }
+      this.loadingErrorReport = false;
+    });
   }
 
   ionViewWillEnter() {
@@ -48,6 +71,48 @@ export class FinalPage implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.presenter.destroy();
+  }
+
+  logariasmosForm: FormGroup;
+  loadingErrorReport: boolean;
+  logo_image: string = LOGO_IMAGE;
+  @Input() testUserReport: boolean = false;
+
+  get email() {
+    return this.logariasmosForm.get('email');
+  }
+
+  get fullname() {
+    return this.logariasmosForm.get('fullname');
+  }
+
+  get desciption() {
+    return this.logariasmosForm.get('desciption');
+  }
+
+
+  onSubmit(): void {
+      if(!this.logariasmosForm.valid) {
+        return;
+      }
+
+      this.sideMenuService.sendErrorReport(this.logariasmosForm).subscribe(resp => {
+        this.back();
+      })
+  }
+
+  back(): void {
+    let animations: NavigationOptions = {
+      animation: leavingAnimation,
+      replaceUrl: true
+    }
+
+    // this.navCtrl.navigateBack(['/home/tabs/home-choices'], animations).finally(() => {
+    //   this.menuCtrl.open('m1');
+    // });
+
+    this.navCtrl.navigateRoot('/home/tabs/home-choices', animations).then(resp => {
+    }) 
   }
 
 }

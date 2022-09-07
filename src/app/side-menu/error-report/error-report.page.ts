@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NavController, MenuController, ModalController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { leavingAnimation } from 'src/app/shared/animation';
+import { LOGO_IMAGE } from 'src/app/shared/services/Files.service';
 import { SideMenuService } from 'src/app/shared/services/side-menu.service';
 
 @Component({
@@ -14,6 +15,7 @@ export class ErrorReportPage implements OnInit, OnDestroy {
 
   logariasmosForm: FormGroup;
   loading: boolean;
+  logo_image: string = LOGO_IMAGE;
   @Input() testUserReport: boolean = false;
 
   get email() {
@@ -50,7 +52,7 @@ export class ErrorReportPage implements OnInit, OnDestroy {
         this.logariasmosForm.patchValue({email: userProperties.email});
       }
       this.loading = false;
-    })
+    });
   }
 
 
@@ -70,11 +72,15 @@ export class ErrorReportPage implements OnInit, OnDestroy {
     } else {
       let animations: NavigationOptions = {
         animation: leavingAnimation,
+        replaceUrl: true
       }
   
-      this.navCtrl.navigateBack(['/home/tabs/home-choices'], animations).finally(() => {
-        this.menuCtrl.open('m1');
-      });
+      // this.navCtrl.navigateBack(['/home/tabs/home-choices'], animations).finally(() => {
+      //   this.menuCtrl.open('m1');
+      // });
+
+      this.navCtrl.navigateRoot('/home/tabs/home-choices', animations).then(resp => {
+      }) 
     }
 
   }

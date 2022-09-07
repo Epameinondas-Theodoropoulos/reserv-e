@@ -58,7 +58,8 @@ export class StoreTabService {
         // return this.appHttpClient.post2('https://reserve-backend-app.herokuapp.com/api/listing/storeListing', requestTest)
         .pipe (
             // delay(500),
-            tap((stores: ListingStores[]) =>{
+            tap((stores: ListingStores[]) => {
+                debugger;
                 if(type === StoreTypeIdEnum.CLUBS || type === StoreTypeIdEnum.CLUBS_BARS) {
                     let s = stores.filter(s => s.storeType === StoreTypeIdEnum.CLUBS || s.storeType === StoreTypeIdEnum.CLUBS_BARS);
                     this._listingStores.next(s);
@@ -142,8 +143,13 @@ export class StoreTabService {
 
             //     return mapReservations;
             // }),
-            tap((recentReservations: any) =>{
-                this._recentReservations.next(recentReservations);
+            tap((recentReservations: RecentReservations[]) => {
+                if (storeType === StoreTypeIdEnum.CLUBS) {
+                    this._recentReservations.next(recentReservations);
+                } else {
+                    this._recentReservations.next([]);
+                }
+                
             }),
             catchError(error => {
                 if(!(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION)) {

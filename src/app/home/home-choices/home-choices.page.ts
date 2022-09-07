@@ -5,7 +5,7 @@ import { IonicSlides } from '@ionic/angular';
 import { HomeChoicesPresenter } from './home-choices.presenter';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { NEW_STORE_IMAGES } from 'src/app/shared/services/mock-data.service';
-import { LOGO_IMAGE } from 'src/app/shared/services/Files.service';
+import { LOGO_ANAVAILABLE, LOGO_IMAGE, IMAGE_1 } from 'src/app/shared/services/Files.service';
 import { SwiperComponent } from 'swiper/angular';
 import { StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
 import { FeaturedEvents } from 'src/app/shared/models/FeaturedEvents.model';
@@ -27,6 +27,8 @@ export class HomeChoicesPage implements OnInit {
   logo = '../../assets/img/Main_logo.png';
   newStoreImages = NEW_STORE_IMAGES;
   storeTypeIdEnum = StoreTypeIdEnum;
+
+  logo_anavailable = LOGO_ANAVAILABLE;
 
   get slideOpts(): SwiperOptions {
     return this.presenter.slideOpts;

@@ -5,8 +5,10 @@
 export const environment = {
   production: false,
   mapsKey: 'AIzaSyASFCvxQARnlzrlO_8a5McYWbxhrwSFLmg',
+  // domain: 'https://reserve-backend-app.herokuapp.com/api',
   domain: 'https://backend.res-e-rve.gr/rest/api',
   testingUsers: true,
+  defaultLanguage: 'el',
   // domain: '/rest/api', //for mock-server
   localBackend: 'https://localhost:44368/rest/api',
   endpoints: {

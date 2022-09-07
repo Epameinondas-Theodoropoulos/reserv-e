@@ -33,13 +33,12 @@
   let-highlightDay="highlightDay"
   let-unhighlightDay="unhighlightDay"
   let-eventClicked="eventClicked"
-  let-dayClicked="dayClicked"
   let-tooltipTemplate="tooltipTemplate"
   let-tooltipAppendToBody="tooltipAppendToBody">
-  <!-- <div style="position:relative"> -->
-    <div class="cal-cell-top" >
+
+    <div class="cal-cell-top" (mwlClick)="selectedDay({day: day, sourceEvent: $event})">
       <div class="custom-cell-item1">
-        <ion-text>{{ day.date | date:'MMM':'el'}}</ion-text>
+        <ion-text>{{ day.date | localizedMonthDate}}</ion-text>
       </div>
       <div class="custom-cell-item2">
         <!-- cal-day-number: class of the  mwl-calendar-month-view-->
@@ -57,8 +56,8 @@
     <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber' }}</span> -->
     <!-- <span>{{ day.date | calendarDate:'monthViewTitle':'el' | date:'MMM' }}</span> -->
     
+  
   </div>
-  <!-- </div> -->
 
 
   <div class="cal-events" *ngIf="day.events.length > 0">
@@ -83,7 +82,6 @@
 <ion-item class="angular-calendar item-padding" >
   <mwl-calendar-month-view
   (beforeViewRender)="beforeMonthViewRender($event)"
-  (dayClicked)="selectedDay($event)"
   class="month-calendar"
   [viewDate]="viewDate"
   [activeDayIsOpen]="activeDayIsOpen"

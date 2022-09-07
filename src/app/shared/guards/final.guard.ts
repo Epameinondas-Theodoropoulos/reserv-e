@@ -23,8 +23,11 @@ export class FinalGuard implements CanActivate {
     console.log('Final Guard') // prepei na mpei to preReservationDetails gia na vgalei lathos
     let storagePromise = this.storage.get('finalReservationInfo').then(finalReservationInfo => {
         if(!finalReservationInfo) {
-          this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα εμφάνισης τελικής σελίδας', 'final', next.params);
-          return false;
+
+          // SOS αλλαγη χωρις το THEN
+          this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα εμφάνισης τελικής σελίδας', 'final', next.params).then(() => {
+            return false;
+          });
         }
         return true;
     });

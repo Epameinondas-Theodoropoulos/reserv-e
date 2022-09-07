@@ -1712,7 +1712,7 @@ export class StoreStep2Presenter {
     }
 
     this.storage
-      .set("preReservationDetails", preReservationDetails)
+      .set('preReservationDetails', preReservationDetails)
       .then(() => {
         let animations: NavigationOptions = {
           animation: enter_leavingAnimation,

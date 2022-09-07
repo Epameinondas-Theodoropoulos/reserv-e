@@ -1,6 +1,6 @@
 export interface RecentReservations {
     id: number,
     name: string,
-    storeAttachmentId: number,
+    storeAttachmentId: string,
     storeId: number
 }

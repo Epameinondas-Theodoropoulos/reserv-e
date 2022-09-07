@@ -1,20 +1,20 @@
 <ion-header mode="md">
   <ion-toolbar color="primary">
-    <ion-buttons slot="start" mode="md" *ngIf="!testUserReport">
+    <ion-buttons slot="start" mode="md" >
       <ion-buttons slot="start" mode="md">
         <ion-back-button defaultHref="/home/tabs/home-choices" (click)="back()"  ></ion-back-button>
       </ion-buttons>
     </ion-buttons>
-    <ion-buttons color="primary" slot="end" mode="md" *ngIf="testUserReport">
+    <!-- <ion-buttons color="primary" slot="end" mode="md" *ngIf="testUserReport">
       <ion-button  (click)="back()">
         <ion-icon name="close-outline" ></ion-icon>
       </ion-button>
-    </ion-buttons>
+    </ion-buttons> -->
     <ion-title *ngIf="!testUserReport">
       <h6>Αναφορά Προβλήματος</h6>
     </ion-title>
     <ion-title *ngIf="testUserReport">
-      <h6>Πείτε μας την γνώμη σας</h6>
+      <h6> Πείτε μας την γνώμη σας </h6>
 
     </ion-title>
   </ion-toolbar>
@@ -24,11 +24,11 @@
   <ion-list *ngIf="!loading">
 
     <p>
-      Ευχαριστούμε για το ενδιαφέρον σας για την εφαρμογή μας. Δυστηχώς ακόμη είναι σε πειραματικό στάδιο αλλα με την συμμετοχή σας μας 
+      Ευχαριστούμε για το ενδιαφέρον σας για την εφαρμογή μας. Είμαστε ακόμη σε πειραματικό στάδιο αλλα με την συμμετοχή σας μας 
       δίνετε δύναμη να συνεχίσουμε. 
     </p>
     <p>
-      Πείτε μας τι δεν σας άρεσε στην διαδικασία που κάνατε και τι θα θέλατε να σας προσφέρει παραπάνω η εφαρμογή. 
+      Πείτε μας τι δεν σας άρεσε στην διαδικασία που κάνατε και τι θα θέλατε να σας προσφέρει παραπάνω η εφαρμογή για να σας ικανοποιήσει. 
     </p>
 
     <form [formGroup]="logariasmosForm">
@@ -79,7 +79,7 @@
     <ion-row class="ion-justify-content-center">
       <ion-col class="ion-text-center">
         <ion-avatar>
-          <ion-img src="../../../assets/img/c.jpg"> </ion-img>
+          <ion-img [src]="logo_image"> </ion-img>
         </ion-avatar>
       </ion-col>
     </ion-row>

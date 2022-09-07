@@ -1,17 +1,66 @@
-.title {
-    font-size: 2.5em;
+// .title {
+//     font-size: 2.5em;
+// }
+
+
+// ion-img {
+//     width: 100%;
+//     height: 100%;
+// }
+
+// .funny-img {
+//     height: 35vh;
+// }
+
+// .reservation-text {
+//     color: var(--ion-color-success);
+// }
+
+// <!-- ------------------------------------------ -->
+// <!-- SOS DELETE THIS. ONLY FOR THE TEST PERIOD -->
+// <!-- ------------------------------------------ -->
+
+ion-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+ion-item {
+    --inner-padding-start: 0;
+    --padding-start: 0;  //gia android
+    --inner-padding-end: 0; //gia ios
+    // margin-top: 1.5vh;
+}
+
+.input-group {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.errors {
+    font-size: small;
+    color: #fff;
+    background: var(--ion-color-danger);
+    padding-left: 15px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+p {
+    margin-top: 10px;
 }
 
 
-ion-img {
-    width: 100%;
-    height: 100%;
-}
-
-.funny-img {
-    height: 35vh;
-}
-
-.reservation-text {
-    color: var(--ion-color-success);
+ion-avatar {
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    text-align: center;
+    margin-bottom: auto;
+    bottom: 0;
+    height: 100px;
+    width: 100px;
 }

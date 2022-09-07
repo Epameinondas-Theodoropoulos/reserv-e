@@ -151,26 +151,28 @@ export class StoresTabPage implements OnInit {
        
         console.log('fetchListingStores called');
       }));
-    })
 
-    this.recentReservationsLoading = true;
-    this.recentReservationsLoadingSkeleton = true;
-    this.subs.push(this.storeTabService.fetchRecentReservations(this.storeType).subscribe(resp => {
-      if(resp === undefined) {
-        this.recentReservationsLoading = false;
-        this.recentReservationsLoadingSkeleton = false;
-      }
-    },
-    // error => {
-    //   if(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION) {
-    //     this.recentReservationsLoading = true;
-    //     this.recentReservationsLoadingSkeleton = false;
-    //   } else if(error?.statusText === ErrorCodesEnum.UNAUTHORIZED) {
-    //     this.recentReservationsLoading = true;
-    //     this.recentReservationsLoadingSkeleton = false;
-    //   }
-    // }
-    ));
+      this.recentReservationsLoading = true;
+      this.recentReservationsLoadingSkeleton = true;
+      this.subs.push(this.storeTabService.fetchRecentReservations(this.storeType).subscribe(resp => {
+        if(resp === undefined) {
+          this.recentReservationsLoading = false;
+          this.recentReservationsLoadingSkeleton = false;
+        }
+      },
+      // error => {
+      //   if(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION) {
+      //     this.recentReservationsLoading = true;
+      //     this.recentReservationsLoadingSkeleton = false;
+      //   } else if(error?.statusText === ErrorCodesEnum.UNAUTHORIZED) {
+      //     this.recentReservationsLoading = true;
+      //     this.recentReservationsLoadingSkeleton = false;
+      //   }
+      // }
+      ));
+    });
+
+
 
   }
 
@@ -310,6 +312,7 @@ export class StoresTabPage implements OnInit {
          return this.filterProcessing(detail);
       })
       .then(listingStoresFiltered => {
+        debugger;
         console.log(listingStoresFiltered)
         if(this.numOfFilters > 0) {
           this.listingStoresFiltered = listingStoresFiltered;
