@@ -30,9 +30,8 @@ export class RestInterceptor implements HttpInterceptor {
     ) {}
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if(true) {
-
+      console.log("REST INTERECEPTOR: ", request.url);
     // if(request.url.includes(environment.endpoints.store.reservation)) {
-
 
       // this.loadingCtrl.getTop().then(hasLoading => {
       //   if(!hasLoading) {

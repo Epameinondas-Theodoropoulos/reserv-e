@@ -93,10 +93,6 @@ export class StoreNavigationPage implements OnInit, OnDestroy {
     
   }
 
-  getIcon(imgId: number): string {
-    return this.storesService.getIcon(imgId);
-  }
-
   ngOnDestroy(): void {
       this.subs.forEach(s => s.unsubscribe());
   }

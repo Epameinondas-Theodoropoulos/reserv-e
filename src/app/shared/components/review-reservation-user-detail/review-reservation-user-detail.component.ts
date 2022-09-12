@@ -23,12 +23,6 @@ export class ReviewReservationUserDetailComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  getIcon(attachmentId: number): string {
-    if(attachmentId) {
-      return this.storesService.getIcon(attachmentId);
-    }
-  }
-
   navigateToStore(): void {
     this.geolocation.getCurrentPosition().then((resp) => {
   

@@ -246,7 +246,7 @@ export class InfoPage implements OnInit, OnDestroy {
         this.page_number++;
 
         this.isLoadingReviews = false;
-        this.loadingCtrl.dismiss();
+        loadingEl.dismiss();
       }));
     });
 
@@ -275,7 +275,7 @@ export class InfoPage implements OnInit, OnDestroy {
       loadingEl.present();
       this.subs.push(this.infoServiceService.fetchStoreReviewsFiltered(this.store.id, this.onlyWithComments, this.classificationValue, this.fromTab+'/'+this.fromPage).subscribe(reviews => {
         this.reviews = reviews;
-        this.loadingCtrl.dismiss();
+        loadingEl.dismiss();
       }));
     });
   }

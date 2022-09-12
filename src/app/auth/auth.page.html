@@ -19,7 +19,7 @@
 <ion-content #content class="imageList">
 
   <form (ngSubmit)="onSubmit()" [formGroup]="credentials">
-    <div class="input-group">
+    <!-- <div class="input-group">
       <ion-item>
         <ion-input type="text" placeholder="Username" formControlName="username"></ion-input>
       </ion-item>
@@ -41,7 +41,7 @@
     <ion-button type="submit" expand="block" [disabled]="!credentials.valid">Σύνδεση</ion-button>
 
 
-    <h3><span>ή</span></h3>
+    <h3><span>ή</span></h3> -->
 
 
     <ion-button type="button" expand="block" color="tertiary" (click)=" googleSignIn()">

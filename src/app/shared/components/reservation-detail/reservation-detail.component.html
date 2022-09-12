@@ -8,7 +8,7 @@
   <!-- Date -->
   <ion-item lines="none">
     <ion-icon slot="start" name="calendar-clear-outline"></ion-icon>
-    <ion-label> {{reservation.wishDate | date:'d/M/yy':'el'}}- {{reservation.wishDate | date:'shortTime':'el'}} </ion-label> 
+    <ion-label> {{reservation.wishDate | date:'d/M/yy'}}- {{reservation.wishDate | localizedShortTime}} </ion-label> 
   </ion-item>
 
   <!-- People -->

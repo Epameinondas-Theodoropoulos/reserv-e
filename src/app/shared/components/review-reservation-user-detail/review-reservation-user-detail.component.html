@@ -3,8 +3,7 @@
     {{reservation.storeName}} - {{ reservation.address.city }}
   </ion-label>
   <ion-thumbnail slot="end">
-    <!-- <img  [src]="getIcon(reservation.storeAttachmentId)"> -->
-    <img src="../../../assets/img/clubs/1.jpg">
+    <ion-img [src]="reservation.storeAttachmentId"> </ion-img>
   </ion-thumbnail>
 </ion-item>
 
@@ -84,7 +83,7 @@
     </ion-label>
 
     <ion-label >
-      {{reservation.wishDate | date:'shortTime':'el'}}
+      {{reservation.wishDate | localizedShortTime}}
    </ion-label>
   </ion-item>
 

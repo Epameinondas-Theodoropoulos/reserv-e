@@ -237,8 +237,8 @@ export class StoreStep2Presenter {
 
     route.paramMap.subscribe({
       next: (paramMap) => {
-        this.loadingCtrl.create({ keyboardClose: true }).then((loadingel) => {
-          loadingel.present();
+        this.loadingCtrl.create({ keyboardClose: true }).then((loadingEl) => {
+          loadingEl.present();
 
           if (this.fromTab === TabsEnum.RESERVATIONS) {
             if (!paramMap.has("id")) {
@@ -324,7 +324,7 @@ export class StoreStep2Presenter {
                       );
                     }
 
-                    this.loadingCtrl.dismiss();
+                    loadingEl.dismiss();
                     return;
                   }
 
@@ -436,8 +436,8 @@ export class StoreStep2Presenter {
                   this._floorPlan.next(null);
                   // Take the default Floor Plan because the user has not selected any day yet.
                   if(this.store.floorPlanEnabled) {
-                    if (this.fromTab === TabsEnum.RESERVATIONS && this.storeSchedule && this.storeSchedule.specialFloorPlan) {
-                      this._floorPlan.next(this.storeSchedule.specialFloorPlan.plan);
+                    if (this.fromTab === TabsEnum.RESERVATIONS && this.storeSchedule && this.storeSchedule?.specialFloorPlan) {
+                      this._floorPlan.next(this.storeSchedule?.specialFloorPlan.plan);
                     } else {
                       this._floorPlan.next(this.store.floorPlan.plan);
                     }
@@ -445,7 +445,7 @@ export class StoreStep2Presenter {
                   }
                   
                   this.isLoading = false;
-                  this.loadingCtrl.dismiss();
+                  loadingEl.dismiss();
                 });
             });
         });
@@ -1356,7 +1356,7 @@ export class StoreStep2Presenter {
     
     if(this.selectedSegment === FloorPlanChoicesEnum.SEAT) {
       if(this.store.floorPlanEnabled) {
-        const plan = this.storeSchedule.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
+        const plan = this.storeSchedule?.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
         this._floorPlan.next(plan);
       }
     } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {

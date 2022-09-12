@@ -1,6 +1,6 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title > Προσφορές: {{findDay | date: 'EEEE, MMMM d'}}</ion-title>
+    <ion-title > Προσφορές: {{findDay | localizedDealDatePipe}}</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="close()">
         <ion-icon name="close-circle-outline" ></ion-icon>      

@@ -21,6 +21,10 @@ import { UserReviewComponent } from './components/user-review/user-review.compon
 import { DealsPartyLiveComponent } from './components/deals-party-live/deals-party-live.component';
 import { ReviewReservationUserDetailComponent } from './components/review-reservation-user-detail/review-reservation-user-detail.component';
 import { LocalizedMonthDatePipe } from './pipes/LocalizedMonthDatePipe';
+import { OnlyTestUsersComponent } from './components/only-test-users/only-test-users.component';
+import { LocalizedDealDayDetailDatePipe } from './pipes/LocalizedDealDayDetailDate.pipe';
+import { LocalizedOnlyDayPipe } from './pipes/localized-only-day.pipe';
+import { LocalizedShortTimePipe } from './pipes/localized-short-time.pipe';
 
 @NgModule({
   declarations: [
@@ -34,7 +38,11 @@ import { LocalizedMonthDatePipe } from './pipes/LocalizedMonthDatePipe';
     UserReviewComponent,
     DealsPartyLiveComponent,
     ReviewReservationUserDetailComponent,
-    LocalizedMonthDatePipe
+    LocalizedMonthDatePipe,
+    OnlyTestUsersComponent,
+    LocalizedDealDayDetailDatePipe,
+    LocalizedOnlyDayPipe,
+    LocalizedShortTimePipe,
   ],
   imports: [
     CommonModule,
@@ -59,7 +67,10 @@ import { LocalizedMonthDatePipe } from './pipes/LocalizedMonthDatePipe';
     UserReviewComponent,
     DealsPartyLiveComponent,
     ReviewReservationUserDetailComponent,
-    LocalizedMonthDatePipe
+    LocalizedMonthDatePipe,
+    LocalizedDealDayDetailDatePipe,
+    LocalizedOnlyDayPipe,
+    LocalizedShortTimePipe
   ],
   providers: []
 })

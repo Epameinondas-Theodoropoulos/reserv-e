@@ -37,10 +37,6 @@ export class StoresService {
         return this._stores.asObservable();
     }
 
-    getIcon(attachmentId: number) {
-        return this.appHttpClient.getAttachments(environment.endpoints.listing.attachment + '/' + attachmentId);
-    }
-
     fetchStore(storeId: number): Observable<ListingStore> {
 
         //epistrefei apo simera kai gia tiw epomenew 6 imeres. Opote gia 7 imeres sinolika

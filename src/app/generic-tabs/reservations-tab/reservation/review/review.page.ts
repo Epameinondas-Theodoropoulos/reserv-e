@@ -122,8 +122,8 @@ export class ReviewPage implements OnInit {
     .create({ 
       keyboardClose: true,
       message: 'Ευχαριστούμε πολύ για την αξιολόγηση ❤'
-    }).then(loadingel => {
-      loadingel.present();
+    }).then(loadingEl => {
+      loadingEl.present();
       this.reviewService.sendUserReview(review).subscribe(newPoints => {
         if(newPoints) {
           this.authService.updatePoints(newPoints);
@@ -133,7 +133,7 @@ export class ReviewPage implements OnInit {
           });
         }
         
-        this.loadingCtrl.dismiss();
+        loadingEl.dismiss();
       })
     })
 

@@ -37,7 +37,7 @@
   
         <ion-item button (click)="goToStore(store)" *ngFor="let store of protaseis; let i = index">
           <ion-thumbnail>
-            <img  [src]="getIcon(store.attachmentId)">
+            <ion-img  [src]="store.attachmentId"> </ion-img>
           </ion-thumbnail>
           <ion-label>{{store.name}}</ion-label>
         </ion-item>

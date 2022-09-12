@@ -81,8 +81,4 @@ export class StoresComponent implements OnInit {
     // });
   }
 
-  getIcon(attachmentId: number): string {
-    return this.storesService.getIcon(attachmentId);
-  }
-
 }

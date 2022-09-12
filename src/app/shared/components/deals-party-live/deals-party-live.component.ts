@@ -106,7 +106,6 @@ export class DealsPartyLiveComponent implements OnInit {
                 );
 
                 this.selectedSegment = FloorPlanChoicesEnum.SEAT;
-
                 if(this.fromTab === TabsEnum.STORES) {
                     this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', this.storeId, 'store-step-deals'], animations);
                 } else if(this.fromTab === TabsEnum.PROFILE) {

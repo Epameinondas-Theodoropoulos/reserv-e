@@ -55,7 +55,7 @@
 
       <ion-item>
         <ion-label>
-            {{ preReservationDetails.reservationDay.date | date:'d/M/yy':'el' }}
+            {{ preReservationDetails.reservationDay.date | date:'d/M/yy' }}
         </ion-label>
         <ion-label *ngIf="
           ((preReservationDetails.storeType === storeTypeIdEnum.CLUBS || 
@@ -87,7 +87,7 @@
             {{ preReservationDetails.bottles }} x {{preReservationDetails.price}}€
         </ion-label>
         <ion-label >
-          {{wishDate |  date:'shortTime'}}
+          {{wishDate |  localizedShortTime}}
           <!-- {{ preReservationDetails.time.hours }}:{{ preReservationDetails.time.minutes }} -->
        </ion-label>
       </ion-item>

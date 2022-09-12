@@ -30,8 +30,7 @@
         {{storeListingDetails.name}} - {{ storeListingDetails.address.city }}
       </ion-label>
       <ion-avatar slot="end">
-        <!-- <img *ngIf="storeListingDetails.attachmentId !== 9"  [src]="getIcon(storeListingDetails.attachmentId)"> -->
-        <img [src]="storeListingDetails.attachmentId">
+        <ion-img [src]="storeListingDetails.attachmentId"> </ion-img>
       </ion-avatar>
     </ion-item>
 

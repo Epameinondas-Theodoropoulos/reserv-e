@@ -1,6 +1,8 @@
 apply plugin: 'com.android.application'
 
 android {
+
+    buildToolsVersion '31.0.0'
     compileSdkVersion rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.dafeol.reserve.app"

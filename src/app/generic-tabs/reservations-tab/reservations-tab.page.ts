@@ -73,11 +73,10 @@ export class ReservationsTabPage implements OnInit {
         }
         
         this.isLoading = false;
-
         loadingel.dismiss();
       },
       error => {
-        // this.loadingCtrl.dismiss();
+        loadingel.dismiss();
         // an steiloume to deutero throwError
       }));
     });

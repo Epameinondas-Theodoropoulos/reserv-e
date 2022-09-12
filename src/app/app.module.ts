@@ -32,6 +32,7 @@ import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 // import { TranslateLoaderService } from './shared/services/translate-loader.service';
 import { environment } from 'src/environments/environment';
+import { TranslateLoaderService } from './shared/services/translate-loader.service';
 
 registerLocaleData(localeEl, 'el');
 @NgModule({
@@ -46,11 +47,11 @@ registerLocaleData(localeEl, 'el');
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
-                // useClass: TranslateLoaderService,
-                useFactory: HttpLoaderFactory,
+                useClass: TranslateLoaderService,
+                // useFactory: HttpLoaderFactory,
                 deps: [HttpClient]
             },
-            defaultLanguage: localStorage.getItem('locale') || environment.defaultLanguage
+            defaultLanguage: localStorage.getItem('locale') ?  localStorage.getItem('locale') : environment.defaultLanguage
         })
     ],
     providers: [

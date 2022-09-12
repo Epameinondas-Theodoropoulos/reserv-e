@@ -145,10 +145,6 @@ export class StorePage implements OnInit {
     this.presenter.back();
   }
 
-  getIcon(attachmentId: number): string {
-    return this.presenter.getIcon(attachmentId);
-  }
-
   goMenuAndTour(goto: string): void {
     this.presenter.goMenuAndTour(goto, this.route);
   }

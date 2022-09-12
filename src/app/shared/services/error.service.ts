@@ -51,9 +51,9 @@ export class ErrorService {
                 } else if(from?.includes('step2-profile-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/profile-tab/favourites/store/' + data, options);
                 } else if(from === 'final') {
-                  debugger;
+                  
                   if(this.router.url.includes(TabsEnum.STORES)) {
-                    debugger;
+                    
                     this.navCtrl.navigateBack('/home/tabs/stores-tab/store/' + data.storeId + '?fromTab=stores-tab', options);
                   } else if(this.router.url.includes(TabsEnum.PROFILE)) {
                     if(this.router.url.includes('profile-tab/favourites')) {

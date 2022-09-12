@@ -33,7 +33,7 @@ export class PrivacyPage implements OnInit {
       loadingEl.present();
       this.sideMenuService.fetchNewsLetters().subscribe(newsLetters => {
         this.newsLetters = newsLetters;
-        this.loadingCtrl.dismiss();
+        loadingEl.dismiss();
       });
     });
   }
@@ -50,7 +50,7 @@ export class PrivacyPage implements OnInit {
           this.loadingCtrl.create({showBackdrop: true, backdropDismiss: false}).then(loadingEl => {
             loadingEl.present();
             this.sideMenuService.deleteAccount().subscribe(resp => {
-              this.loadingCtrl.dismiss();
+              loadingEl.dismiss();
             });
           });
           

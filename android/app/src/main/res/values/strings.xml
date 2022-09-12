@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Reserve</string>
-    <string name="title_activity_main">res-e-rve</string>
+    <string name="title_activity_main">Reserve</string>
     <string name="package_name">com.dafeol.reserve.app</string>
     <string name="custom_url_scheme">com.dafeol.reserve.app</string>
     <string name="facebook_app_id">283937663456694</string>

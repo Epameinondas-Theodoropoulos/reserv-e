@@ -80,16 +80,10 @@ export class ReservationPage implements OnInit, OnDestroy {
           let diff: any = dat.getTime() - this.wishDate.getTime() ;
           this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
 
-          if(this.reservation?.storeBannerId === 10) {
-            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+ '../../../assets/img/rakadika/ilisia1.jpg'+")");
-          } else {
-            // this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.storeBannerId)+")");
-            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url('https://swiperjs.com/demos/images/nature-1.jpg')");
-            
-          }
+          this.renderer2.setStyle(this.toolbar.el, 'background-image', "url('" + this.reservation?.storeBannerId + "')");
+
           this.isLoading = false;
         }
-        this.loadingCtrl.dismiss();
       })
     );
   }
@@ -110,18 +104,10 @@ export class ReservationPage implements OnInit, OnDestroy {
         checkForExistingReview$
       }).subscribe(
         resp => {
-        if(!resp.fetchReservationById$) {
-          this.loadingCtrl.dismiss();
-        }
+          loadingel.dismiss();
       }));
     });
     this.menuCtrl.enable(false, 'm1');
-  }
-
-  getIcon(attachmentId: number): string {
-    if(attachmentId) {
-      return this.storesService.getIcon(attachmentId);
-    }
   }
 
   editReservation(): void {

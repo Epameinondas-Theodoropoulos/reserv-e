@@ -184,7 +184,6 @@ export class StoreStepDealsPresenter {
       // yparxei periptvsei na gyrisei undefined epeidh i imera kratisi einai diaforetiki apo thn imera pou einia anoixto to magazi. Pragma poy exei thema sto mock
       // h' ta data. 
       this.dealStoreSchedule = storeDealsSchedule;
-      
       if(!this.dealStoreSchedule) {
         if(this.url.includes('stores-tab')) {
           const animations: NavigationOptions = {
@@ -210,7 +209,6 @@ export class StoreStepDealsPresenter {
            };
            this.navCtrl.navigateBack('/home/tabs/notifications-tab/store/'+ this.storeId, animations);
          } 
-        this.loadingCtrl.dismiss();
         return;
       }
 
@@ -316,9 +314,7 @@ export class StoreStepDealsPresenter {
         this.checkAvailability();
       }
       
-      this.isLoading = false;
-      this.loadingCtrl.dismiss();
-       
+      this.isLoading = false;       
     }));
   }
 
@@ -357,6 +353,7 @@ export class StoreStepDealsPresenter {
       }
       
       this.storage.get('dealModal').then(dealModal => {
+        
         if(!dealModal) {
           if(this.url.includes('stores-tab')) {
             const animations: NavigationOptions = {
@@ -384,7 +381,7 @@ export class StoreStepDealsPresenter {
              };
              this.navCtrl.navigateBack(['/home', 'tabs', 'notifications-tab', 'store', this.storeId, 'store-step2'], animations);
            }
-          this.loadingCtrl.dismiss();
+           loadingel.dismiss();
           return;
         }
 
@@ -428,9 +425,8 @@ export class StoreStepDealsPresenter {
 
         this.subs.push(this.storeStepDealsService.fetchStoreDealsSchedule(this.storeId, this.dealModal.date).subscribe(resp => {
           //fetch weekly schedule for this store for this day
-          if (resp === null) {
-            this.loadingCtrl.dismiss();
-          }
+          loadingel.dismiss();
+          
         }));
       });
     });

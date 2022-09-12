@@ -4,7 +4,7 @@
 			<ion-back-button [defaultHref]="'/home/tabs/' + fromTab" mode="md" (click)="back()"></ion-back-button>
 		</ion-buttons>
     <ion-title  *ngIf="!isLoading">
-      Deal {{dealInfo.date | date: 'EEEE'}}
+      Deal {{dealInfo.date | localizedOnlyDay}}
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -31,7 +31,7 @@
       </ion-button> -->
 
       <div class="date ion-text-center">
-        <h3>{{ dealInfo.date | date:'EEEE, d/MM/yyy':'el' }}</h3>
+        <h3>{{ dealInfo.date | localizedDealDayDetailDate }}</h3>
       </div>
       <!-- Not for now. For future development -->
       <!-- <ion-button 

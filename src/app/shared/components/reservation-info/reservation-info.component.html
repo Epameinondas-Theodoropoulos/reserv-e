@@ -19,9 +19,7 @@
         </ion-chip>
         
         <ion-thumbnail slot="start">
-          <!-- <ion-img [src]="getIcon(reservation.storeAttachmentId)"> </ion-img> -->
-          <ion-img  *ngIf="reservation.storeAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg"> </ion-img>
-          <ion-img  *ngIf="reservation.storeAttachmentId === 1" src="../../../assets/img/clubs/1.jpg"> </ion-img>
+          <ion-img [src]="reservation.storeAttachmentId"> </ion-img>
         </ion-thumbnail>
 
         <app-reservation-detail
@@ -35,6 +33,6 @@
 </ion-list>
 
   <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)">
-    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Loading more data...">
+    <ion-infinite-scroll-content loadingSpinner="bubbles">
     </ion-infinite-scroll-content>
   </ion-infinite-scroll>

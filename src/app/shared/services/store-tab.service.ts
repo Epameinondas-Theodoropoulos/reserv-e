@@ -59,7 +59,7 @@ export class StoreTabService {
         .pipe (
             // delay(500),
             tap((stores: ListingStores[]) => {
-                debugger;
+                
                 if(type === StoreTypeIdEnum.CLUBS || type === StoreTypeIdEnum.CLUBS_BARS) {
                     let s = stores.filter(s => s.storeType === StoreTypeIdEnum.CLUBS || s.storeType === StoreTypeIdEnum.CLUBS_BARS);
                     this._listingStores.next(s);

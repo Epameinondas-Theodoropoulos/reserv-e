@@ -73,11 +73,7 @@ export class SearchPage implements OnInit, OnDestroy {
 
   ionViewWillEnter(): void {
     this.loading = true;
-    this.searchService.recentSearch().subscribe(resp => {
-      if(resp === []) {
-        this.loading = false;
-      }
-    })
+    this.searchService.recentSearch().subscribe();
 
     this.menuCtrl.enable(false, 'm1');
   }
@@ -143,10 +139,6 @@ export class SearchPage implements OnInit, OnDestroy {
     }
 
     this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', store.id], animations);
-  }
-
-  getIcon(attachmentId: number): string {
-    return this.storesService.getIcon(attachmentId);
   }
 
   ngOnDestroy(): void {

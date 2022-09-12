@@ -43,7 +43,6 @@ export class ReviewsPage implements OnInit {
       this.reviewReservations = reviewReservations;
 
       this.loading = false;
-      this.loadingCtrl.dismiss();
     });
   }
 
@@ -55,9 +54,7 @@ export class ReviewsPage implements OnInit {
       loadingEl.present();
 
       this.subs.push(this.reviewsService.fetchUserReviews().subscribe(resp => {
-        if(resp === undefined) {
-          this.loadingCtrl.dismiss();
-        }
+        loadingEl.dismiss();
       }));
     });
     this.menuCtrl.enable(false, 'm1');

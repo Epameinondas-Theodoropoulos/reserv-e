@@ -87,14 +87,13 @@ export class AuthPage implements OnInit, AfterViewInit {
     this.menuCtrl.enable(false, 'm1');
 
     if (!Capacitor.isNativePlatform()) {
-      debugger;
       GoogleAuth.initialize();
     }
 
   }
 
   ngAfterViewInit(): void {
-    debugger;
+    
 
     // google.accounts.id.initialize({
     //   client_id: "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
@@ -313,7 +312,7 @@ export class AuthPage implements OnInit, AfterViewInit {
 
   async googleSignIn() {
     const user = await GoogleAuth.signIn();
-    debugger;
+    
     if (user?.id && user?.authentication?.idToken) {
       this.authService.loginGoogle(user).subscribe(user => {
         this.storage.get('redirection').then((redirection: { page: string, url: string }) => {

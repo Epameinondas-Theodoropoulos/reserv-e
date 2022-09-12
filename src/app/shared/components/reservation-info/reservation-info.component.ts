@@ -33,10 +33,6 @@ export class ReservationInfoComponent implements OnInit {
 
   }
 
-  getIcon(attachmentId: number): string {
-    return this.storesService.getIcon(attachmentId);
-  }
-
   goToReservation(reservation: Reservations): void {
     if(reservation) {
       let animations: NavigationOptions = {

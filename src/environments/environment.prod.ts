@@ -13,7 +13,7 @@ export const environment = {
         passwordreset: '/passwordreset/changepassword',
         facebookLogin: {
           part1: 'https://graph.facebook.com/',
-          part2: '?fields=id,name,birthday,email&access_token='
+          part2: '?fields=id,name,birthday,email,picture.width(720).height(720)&access_token='
         },
         facebookRegister: '/user/registerFb'
     },

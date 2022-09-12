@@ -52,7 +52,7 @@ export class FinalPresenter {
             replaceUrl: true
           }
           this.navCtrl.navigateRoot('/home/tabs/home-choices', options).then(resp => {
-            this.loadingCtrl.dismiss();
+            loading.dismiss();
           }) 
       }
 

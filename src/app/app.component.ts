@@ -21,6 +21,7 @@ import { AppRate, AppRatePreferences, AppRateReviewTypeAndroid, AppRateReviewTyp
 import { Market } from '@ionic-native/market/ngx';
 import { TranslateConfigService } from './shared/services/translate-config.service';
 import { CITIES } from './shared/services/mock-data.service';
+import { OnlyTestUsersComponent } from './shared/components/only-test-users/only-test-users.component';
 
 
 @Component({
@@ -93,6 +94,16 @@ export class AppComponent implements OnInit, OnDestroy {
       }
       this.previousAuthState = isAuth;
     });
+
+          // <!-- ------------------------------------------ -->
+      // <!-- SOS DELETE THIS. ONLY FOR THE TEST USERS -->
+      // <!-- ------------------------------------------ -->
+
+      this.modalCtrl.create({
+        component: OnlyTestUsersComponent
+      }).then(modalEl => {
+        modalEl.present();
+      })
   }
 
   ngOnDestroy()

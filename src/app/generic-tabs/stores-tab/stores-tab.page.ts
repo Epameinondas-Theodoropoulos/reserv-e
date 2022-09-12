@@ -312,7 +312,7 @@ export class StoresTabPage implements OnInit {
          return this.filterProcessing(detail);
       })
       .then(listingStoresFiltered => {
-        debugger;
+        
         console.log(listingStoresFiltered)
         if(this.numOfFilters > 0) {
           this.listingStoresFiltered = listingStoresFiltered;
@@ -560,11 +560,6 @@ export class StoresTabPage implements OnInit {
     };
     this.navCtrl.navigateForward(['../store', reservation.storeId], animations); 
   }
-
-  getIcon(attachmentId: number): string {
-    return this.storesService.getIcon(attachmentId);
-  }
-
 
   doRefresh(event): void {
     console.log("Begin async operation");

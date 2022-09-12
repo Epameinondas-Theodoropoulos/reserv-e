@@ -1,7 +1,7 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { CitiesData } from 'src/app/shared/models/location.model';
 import SwiperCore, { Autoplay, Keyboard, Pagination, Scrollbar, SwiperOptions, Zoom } from 'swiper';
-import { IonicSlides } from '@ionic/angular';
+import { IonicSlides, ModalController } from '@ionic/angular';
 import { HomeChoicesPresenter } from './home-choices.presenter';
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { NEW_STORE_IMAGES } from 'src/app/shared/services/mock-data.service';
@@ -57,7 +57,6 @@ export class HomeChoicesPage implements OnInit {
   constructor(
     private renderer: Renderer2,
     private presenter: HomeChoicesPresenter
-    
   ) {
 
   }

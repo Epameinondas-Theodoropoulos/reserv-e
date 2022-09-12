@@ -158,7 +158,7 @@ export class StorePagePresenter {
         renderer2.setStyle(header.el, 'height', 6.5 + 'vh');
       } else if(deviceWidth === 384 && deviceHeight === 640) {
         renderer2.setStyle(header.el, 'height', 7 + 'vh');
-      } else if(deviceWidth === 393) {
+      } else if(deviceWidth === 393 || deviceWidth === 390) {
         renderer2.setStyle(header.el, 'height', 7.1 + 'vh');
       } else if (deviceWidth === 411) {
         renderer2.setStyle(header.el, 'height', 6 + 'vh');
@@ -278,7 +278,6 @@ export class StorePagePresenter {
     }
 
     reservationNow(route: ActivatedRoute): void {
-
       let animations: NavigationOptions = {
         animation: enter_leavingAnimation,
         relativeTo: route,
@@ -314,10 +313,6 @@ export class StorePagePresenter {
       } else if(this.fromTab === TabsEnum.NOTIFICATIONS) {
         this.navCtrl.navigateBack(['/home/tabs/' + this.fromTab], animations);
       }
-    }
-
-    getIcon(attachmentId: number): string {
-      return this.storesService.getIcon(attachmentId);
     }
 
     navigateToStore(): void {

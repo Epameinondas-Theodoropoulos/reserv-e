@@ -18,8 +18,12 @@ export class TranslateLoaderService implements TranslateLoader {
     // } else {
     //   returnLang = EN_LANG;
     // }
-    return of(returnLang)
-    // return  this.appHttpClient.get('https://backend.res-e-rve.gr/rest/api' + environment.endpoints.shared.receiveLanguage + '/' + lang)
+   
+    // return of(returnLang)
+    console.log('INSERTED LANG: ', lang);
+    returnLang = localStorage.getItem('locale') ?  localStorage.getItem('locale') : environment.defaultLanguage;
+    console.log('GET TRANSLATION FROM: ', returnLang);
+    return  this.appHttpClient.get('assets/i18n/' + returnLang + '.json')
     .pipe(
       map((response: JSON) => {
         return response;

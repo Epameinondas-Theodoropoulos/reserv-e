@@ -55,17 +55,13 @@ export class PointsPage implements OnInit, OnDestroy {
           this.pointsOffers = resp.pointsOffers;
           this.loading = false;
         }
-        this.loadingCtrl.dismiss();
+        loadingel.dismiss();
       }));
     });
   }
 
   ionViewWillEnter(): void {
     this.menuCtrl.enable(false, 'm1');
-  }
-
-  getIcon(attachmentId: number): string {
-    return this.storesService.getIcon(attachmentId);
   }
 
   goToStore(reservation: Reservations): void {

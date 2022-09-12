@@ -40,8 +40,7 @@
           </ion-chip>
 
           <ion-thumbnail slot="start">
-            <ion-img *ngIf="reservation.storeAttachmentId !== 9" [src]="getIcon(reservation.storeAttachmentId)"> </ion-img>
-            <ion-img *ngIf="reservation.storeAttachmentId === 9" src="../../../assets/img/rakadika/ilisia2.jpg"> </ion-img>
+            <ion-img [src]="reservation.storeAttachmentId"> </ion-img>
           </ion-thumbnail>
 
           <app-reservation-detail

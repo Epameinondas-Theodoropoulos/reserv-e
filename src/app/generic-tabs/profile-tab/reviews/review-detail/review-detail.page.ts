@@ -58,9 +58,9 @@ export class ReviewDetailPage implements OnInit {
       this.reservationId = Number(paramMap.get('id'));
 
       this.loadingCtrl.create({keyboardClose: true})
-      .then(loadingel => {
+      .then(loadingEl => {
   
-        loadingel.present();
+        loadingEl.present();
         this.loading = true;
 
         this.reviewsService.fetchUserReviewResrvationById(this.reservationId).subscribe(reviewReservarion => {
@@ -68,10 +68,11 @@ export class ReviewDetailPage implements OnInit {
             this.reservation = reviewReservarion.reservation ? reviewReservarion.reservation : null;
             this.review = reviewReservarion.review ? reviewReservarion.review : null;
             this.loading = false;
-            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.storeBannerId)+")");
+            // this.renderer2.setStyle(this.toolbar.el, 'background-image', "url("+this.getIcon(this.reservation?.storeBannerId)+")");
+            this.renderer2.setStyle(this.toolbar.el, 'background-image', "url('" + this.reservation?.storeBannerId.replace(/(\r\n|\n|\r)/gm, "") + "')");
           }
 
-          this.loadingCtrl.dismiss();
+          loadingEl.dismiss();
       });
       });
     });
@@ -79,12 +80,6 @@ export class ReviewDetailPage implements OnInit {
 
   ionViewWillEnter(): void {
     this.menuCtrl.enable(false, 'm1');
-  }
-
-  getIcon(attachmentId: number): string {
-    if(attachmentId) {
-      return this.storesService.getIcon(attachmentId);
-    }
   }
 
   reservationAgain(): void {

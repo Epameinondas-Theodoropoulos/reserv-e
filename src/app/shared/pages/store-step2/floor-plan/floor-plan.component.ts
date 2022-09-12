@@ -94,7 +94,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
     this.planLoadingEvent.next(this.planLoading);
     this.availabilityLoadingEvent.next(true);
     this.subs.push(this.storeStep2Service.fetchStorePlanInfo(this.reservationDay.date, this.store.id).subscribe((floorPlanInfo: FloorPlanInfo) => {
-      const plan = this.storeSchedule.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
+      const plan = this.storeSchedule?.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
       this.floorPlan = this.storeSchedule?.specialFloorPlan ? this.storeSchedule?.specialFloorPlan : this.store.floorPlan;
       this.floorPlanContainer.nativeElement.innerHTML = plan;
       this.reservedSeatsInfo = floorPlanInfo.reservedSeatsInfo;
@@ -150,7 +150,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
 
       // xana kane klisi na deis an isxyei i thesi oti einai diathesimi
       this.subs.push(this.storeStep2Service.fetchStorePlanInfo(this.reservationDay.date, this.store.id).subscribe((floorPlanInfo: FloorPlanInfo) => {
-        const plan = this.storeSchedule.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
+        const plan = this.storeSchedule?.specialFloorPlan ? this.storeSchedule?.specialFloorPlan.plan : this.store.floorPlan.plan;
         this.floorPlan = this.storeSchedule?.specialFloorPlan ? this.storeSchedule?.specialFloorPlan : this.store.floorPlan;
         this.floorPlanContainer.nativeElement.innerHTML = plan;
         this.reservedSeatsInfo = floorPlanInfo.reservedSeatsInfo;

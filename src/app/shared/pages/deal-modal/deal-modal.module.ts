@@ -6,13 +6,14 @@ import { IonicModule } from '@ionic/angular';
 
 
 import { DealModalPage } from './deal-modal.page';
+import { LocalizedDealDatePipe } from '../../pipes/LocalizedDealDatePipe';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule
+    IonicModule,
   ],
-  declarations: [DealModalPage]
+  declarations: [DealModalPage, LocalizedDealDatePipe],
 })
 export class DealModalPageModule {}

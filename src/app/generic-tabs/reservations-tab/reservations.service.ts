@@ -64,8 +64,7 @@ export class ReservationsService {
             // }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις έγκυρες κρατήσεις');
-                loadingCtrl.dismiss();
-                return EMPTY;
+                return throwError('');
             })
         )
     }
@@ -83,17 +82,15 @@ export class ReservationsService {
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
-
                 return of({totalReservations: TotalNumberOfCancelReservations, reservations: ReservationsCancelMock.slice(0, 9)});
                 // return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις ακυρωμένες κρατήσεις');
-                loadingCtrl.dismiss();
-                return EMPTY;
+                // return EMPTY;
                
                 // return of(null);
-                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
+                return throwError('');
             })
         )
     }

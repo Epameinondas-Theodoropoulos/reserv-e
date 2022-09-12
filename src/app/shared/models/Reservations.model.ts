@@ -10,8 +10,8 @@ export interface Reservations {
     storeName: string;
     address: Address;
     storeId: number;
-    storeAttachmentId: number;
-    storeBannerId: number;
+    storeAttachmentId: string;
+    storeBannerId: string;
     fullname: string;
     phone: string;
     couponcode: string;
