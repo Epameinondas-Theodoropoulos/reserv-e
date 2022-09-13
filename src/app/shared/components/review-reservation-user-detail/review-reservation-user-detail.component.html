@@ -57,7 +57,7 @@
 
   <ion-item class="group-item2">
     <ion-label>
-        {{ reservation.wishDate | date:'d/M/yy':'el' }}
+        {{ reservation.wishDate | date:'d/M/yy' }}
     </ion-label>
     <ion-label *ngIf="(reservation.storeType === storeTypeIdEnum.RAKADIKA && (reservation.dealId || reservation.price === 0)) ||
     ((reservation.storeType === storeTypeIdEnum.LIVESTAGES ||

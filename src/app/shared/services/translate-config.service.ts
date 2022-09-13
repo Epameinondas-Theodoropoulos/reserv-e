@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { environment } from 'src/environments/environment';
 import { StorageService } from './storage.service';
 
 @Injectable({
@@ -17,8 +18,8 @@ export class TranslateConfigService {
 
       // the lang to use, if the lang isn't available, it will use the current loader to get them
       // translate.use('el');
-      translate.use(localStorage.getItem('locale'));
-
+      const returnLang = localStorage.getItem('locale') ?  localStorage.getItem('locale') : environment.defaultLanguage;
+      translate.use(returnLang);
    }
 
   getDefaultLanguage(): string {

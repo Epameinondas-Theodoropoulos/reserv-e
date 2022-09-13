@@ -181,6 +181,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.sharedDataService.fetchSharedData();
       this.sharedDataService.getNotifications();
       this.selectedLanguage = this.translateConfigService.getDefaultLanguage();
+      this.translateConfigService.setLanguage(this.selectedLanguage);
     });
   }
 

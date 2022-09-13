@@ -857,7 +857,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 3
                     },
                 ],
                 event: {
@@ -974,7 +974,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 3
                     },
                 ],
                 event: {
@@ -1091,7 +1091,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 3
   
                     },
                 ],
@@ -1154,7 +1154,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -1280,7 +1280,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 3
   
                     },
                 ],
@@ -1343,7 +1343,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -1351,7 +1351,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 4
   
                     }
                 ],
@@ -1469,7 +1469,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 3
   
                     },
                 ],
@@ -1532,7 +1532,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -1659,7 +1659,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
   
-  
+                        beverageNum: 3
                     },
                 ],
                 event: {
@@ -1721,7 +1721,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -1792,7 +1792,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 3
   
                     },
                 ],
@@ -1855,7 +1855,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -1981,7 +1981,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -2107,7 +2107,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 3
   
                     },
                 ],
@@ -2171,7 +2171,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
   
-  
+                        beverageNum: 5
                     },
                     {
                         id: 2,
@@ -2242,7 +2242,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
   
-  
+                        beverageNum: 3
                     },
                 ],
                 event: {
@@ -2304,7 +2304,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -2375,7 +2375,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -2446,7 +2446,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -2631,7 +2631,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 3
   
                     },
                 ],
@@ -2758,7 +2758,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                 ],
@@ -2829,7 +2829,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -2900,7 +2900,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+                        beverageNum: 5
   
                     },
                     {
@@ -5246,7 +5246,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
+                        beverageNum: 1
   
                     },
                 ],
@@ -5314,7 +5314,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
-  
+                        beverageNum: 1
                     },
                 ],
                 musics: [
@@ -5379,7 +5379,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-  
+                        beverageNum: 3
   
                     },
                 ],
@@ -5490,7 +5490,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
+                        beverageNum: 1
   
                     },
                 ],
@@ -5557,7 +5557,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
   
-  
+                        beverageNum: 3
                     },
                 ],
                 event: {
@@ -5611,7 +5611,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-  
+                        beverageNum: 3
   
                     },
                 ],
@@ -5778,7 +5778,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-  
+                        beverageNum: 3
                     },
                 ],
                 event: {
@@ -5843,14 +5843,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-  
+                        beverageNum: 4
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-  
+                        beverageNum: 2
                     }
                 ],
                 event: {
@@ -6893,7 +6893,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-  
+                        beverageNum: 3
                     },
                 ],
                 musics: [] ,
@@ -6954,7 +6954,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-  
+                        beverageNum: 4
                     },
                     {
                         id: 2,
@@ -7083,7 +7083,7 @@ export let ReservationsValidMock: Reservations[] = [
                 lon: 23.688295746809814
             }
         },
-        comment: 'Please this is our first time in your store so we want to have a good position',
+        comment: 'Έχουμε άτομα με αναπηρικό καροτσάκι. Οπότε αν μπορείτε μην μας βάλετε σε σταντ',
         storeId: 3,
         couponcode: '',
         discount: '0',
@@ -8187,7 +8187,7 @@ export let USER_REVIEWS: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 2',
+            comment: 'Πολυ ωραιο service',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.6,
             firstName: 'Nondas 3'
@@ -8215,7 +8215,7 @@ export let USER_REVIEWS: ReviewResp[] = [
         header: {
             storeId:  2,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ καλο ποτό',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 4'
@@ -8274,7 +8274,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 2',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.6,
             firstName: 'Nondas 6'
@@ -8302,7 +8302,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 7'
@@ -8330,7 +8330,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 60'
@@ -8358,7 +8358,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 61'
@@ -8386,7 +8386,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 62'
@@ -8414,7 +8414,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 63'
@@ -8442,7 +8442,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 64'
@@ -8470,7 +8470,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 65'
@@ -8498,7 +8498,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 66'
@@ -8526,7 +8526,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 67'
@@ -8554,7 +8554,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 68'
@@ -8582,7 +8582,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 69'
@@ -8610,7 +8610,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 7'
@@ -8638,7 +8638,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος 3',
+            comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
             firstName: 'Nondas 70'
