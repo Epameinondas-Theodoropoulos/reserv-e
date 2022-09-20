@@ -15,7 +15,6 @@ export class ReservationDetailComponent implements OnInit {
   storeTypeIdEnum = StoreTypeIdEnum;
 
   constructor(
-    private storesService: StoresService
   ) { }
 
   ngOnInit() {}

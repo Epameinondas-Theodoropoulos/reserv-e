@@ -250,15 +250,18 @@
   (click)="continueStep3()" 
   [disabled]="!availability || !attendanceTime || !selectedDeal" 
    > 
-    Συνέχεια CLBC
+   <!-- CLBC -->
+    Συνέχεια 
   </ion-button>
 
   <ion-button *ngIf="storeType === storeTypeIdEnum.RAKADIKA && !isLoading" expand="full" (click)="continueStep3()" [disabled]="!rakadikaTime || !selectedDeal" 
   > 
-   Συνέχεια R
+  <!-- R -->
+   Συνέχεια
  </ion-button>
  <ion-button *ngIf="(storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS) && !isLoading" expand="full" (click)="continueStep3()"  [disabled]="!attendanceTime || !selectedDeal || barSelectedSeats.length <= 0" 
  > 
-  Συνέχεια B
+ <!-- B -->
+  Συνέχεια
 </ion-button>
 </ion-footer>

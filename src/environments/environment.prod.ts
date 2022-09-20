@@ -1,6 +1,7 @@
 export const environment = {
   production: true,
-  // domain: 'https://reserve-backend-app.herokuapp.com/api',
+  // domain: 'https://reserve-admin-backend.herokuapp.com/rest/api',
+  officialDomain: 'https://reserve-admin-backend.herokuapp.com/rest/api',
   domain: 'https://backend.res-e-rve.gr/rest/api',
   testingUsers: true,
   defaultLanguage: 'el',
@@ -49,6 +50,11 @@ export const environment = {
       availability: '/store/availability',
       availabilityAll: '/store/availability/all',
       terms: '/terms'
+    },
+    sideMenu: {
+      errorReport: {
+        report: '/sideMenu/errorReport/report'
+      }
     }
   }
 };

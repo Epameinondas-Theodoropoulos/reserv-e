@@ -28,7 +28,7 @@ export class HomeChoicesPage implements OnInit {
   newStoreImages = NEW_STORE_IMAGES;
   storeTypeIdEnum = StoreTypeIdEnum;
 
-  logo_anavailable = LOGO_ANAVAILABLE;
+  LOGO_ANAVAILABLE = LOGO_ANAVAILABLE;
 
   get slideOpts(): SwiperOptions {
     return this.presenter.slideOpts;

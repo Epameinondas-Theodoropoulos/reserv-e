@@ -178,7 +178,8 @@ export class AuthService implements OnDestroy {
           id: storedData.userId,
           token: storedData.token
         }
-        return this.appHttpClient.post(environment.endpoints.auth.autologin, request)
+        return of(true)
+        // return this.appHttpClient.post(environment.endpoints.auth.autologin, request)
         .pipe(map((userData: any) => {
           
           // const storedData: AuthResponseData = {
@@ -226,7 +227,7 @@ export class AuthService implements OnDestroy {
             lastname: 'Theodoropoulos'
           },
           phoneBackEnd,
-          "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c",
+          storedData.image,
           'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38'
         );
         return user;
@@ -390,8 +391,52 @@ export class AuthService implements OnDestroy {
   signupGoogle(credentials: {authentication: {accessToken: string, idToken: string}, email: string, firstname: string, lastname: string, serverAuthCode: string, image: string}) {
     credentials['role'] = 'simpleUser';
     const request = credentials;
-    console.log('Google Credentials: ', credentials)
-    // return this.appHttpClient.post(environment.endpoints.auth.googleRegister, request )
+    console.log('Google Credentials: ', credentials);
+
+    return from (this.getBase64ImageFromUrl(credentials.image)
+    .catch(err => console.error(err))
+    ).pipe(
+      switchMap((base64Image) => {
+        const image: string = base64Image ? base64Image : 'https://swiperjs.com/demos/images/nature-1.jpg';
+        // return this.appHttpClient.post(environment.endpoints.auth.googleRegister, request )
+        return of(true)
+        .pipe(
+          map((userData: any) => {
+            let phoneBackEnd: IonIntlTelInputModel = {
+              dialCode: '+30',
+              internationalNumber: '+306970564560',
+              isoCode: 'gr',
+              nationalNumber: '6970564560'
+            };
+
+            let userMappedData: AuthResponseData = {
+              id: 389, //userData.id, mexri na ftiaxtei
+              email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
+              token: credentials.authentication.accessToken, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
+              points: 2000, //userData.points, mexri na ftiaxtei
+              fullname: {
+                firstname: credentials.firstname, //kanonika to pairnoume apo to backend
+                lastname: credentials.lastname //kanonika to pairnoume apo to backend
+              },
+              phone: phoneBackEnd,//userData.phone mexri na ftiaxtei,
+              image: image//"https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
+            }
+            return userMappedData;
+          }),
+          tap(this.setUserData.bind(this)) //tap into that observable chain and execute some code
+        );
+      })
+    )
+
+
+  }
+
+  signupFacebook(credentials: {email: string, firstname: string, lastname: string, token: string, image: string}) {
+    credentials['role'] = 'simpleUser';
+    const request = credentials;
+    console.log("Facebook Credentials: ", credentials)
+
+    // return this.appHttpClient.post(environment.endpoints.auth.facebookRegister, request )
     return of(true)
     .pipe(
       map((userData: any) => {
@@ -403,16 +448,16 @@ export class AuthService implements OnDestroy {
         };
 
         let userMappedData: AuthResponseData = {
-          id: 389, //userData.id, mexri na ftiaxtei
+          id: 345, //userData.id, mexri na ftiaxtei
           email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
-          token: credentials.authentication.accessToken, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
+          token: credentials.token, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
           points: 2000, //userData.points, mexri na ftiaxtei
           fullname: {
             firstname: credentials.firstname, //kanonika to pairnoume apo to backend
             lastname: credentials.lastname //kanonika to pairnoume apo to backend
           },
-          phone: phoneBackEnd,//userData.phone mexri na ftiaxtei,
-          image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
+          phone: phoneBackEnd, //userData.phone mexri na ftiaxtei
+          image: credentials.image//"https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
         }
         return userMappedData;
       }),
@@ -420,37 +465,21 @@ export class AuthService implements OnDestroy {
     );
   }
 
-  signupFacebook(credentials: {email: string, firstname: string, lastname: string, token: string, image: string}) {
-    credentials['role'] = 'simpleUser';
-    const request = credentials;
-    console.log("Facebook Credentials: ", credentials)
-    // return this.appHttpClient.post(environment.endpoints.auth.facebookRegister, request )
-      return of(true)
-      .pipe(
-        map((userData: any) => {
-          let phoneBackEnd: IonIntlTelInputModel = {
-            dialCode: '+30',
-            internationalNumber: '+306970564560',
-            isoCode: 'gr',
-            nationalNumber: '6970564560'
-          };
-
-          let userMappedData: AuthResponseData = {
-            id: 345, //userData.id, mexri na ftiaxtei
-            email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
-            token: credentials.token, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
-            points: 2000, //userData.points, mexri na ftiaxtei
-            fullname: {
-              firstname: credentials.firstname, //kanonika to pairnoume apo to backend
-              lastname: credentials.lastname //kanonika to pairnoume apo to backend
-            },
-            phone: phoneBackEnd, //userData.phone mexri na ftiaxtei
-            image: credentials.image//"https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
-          }
-          return userMappedData;
-        }),
-        tap(this.setUserData.bind(this)) //tap into that observable chain and execute some code
-      );
+  async getBase64ImageFromUrl(imageUrl) {
+    let res = await fetch(imageUrl);
+    let blob = await res.blob();
+  
+    return new Promise<string>((resolve, reject) => {
+      let reader  = new FileReader();
+      reader.addEventListener("load", () => {
+          resolve(reader.result as string);
+      }, false);
+  
+      reader.onerror = () => {
+        return reject(this);
+      };
+      reader.readAsDataURL(blob);
+    })
   }
 
   private parseName(input) {
@@ -536,7 +565,7 @@ export class AuthService implements OnDestroy {
         lastname: 'Theodoropoulos'
       },
       phone: phoneBackEnd,
-      image: "https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c"
+      image: "https://swiperjs.com/demos/images/nature-6.jpg"
     };
     this.storage.set('authData', data); 
   }

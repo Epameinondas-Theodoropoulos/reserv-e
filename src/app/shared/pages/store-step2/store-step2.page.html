@@ -437,19 +437,23 @@
 <ion-footer>
   <ion-button *ngIf="storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.BAR_CLUBS" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
-    Συνέχεια C BC
+  <!-- C BC -->
+    Συνέχεια 
   </ion-button>
   <ion-button *ngIf="storeType === storeTypeIdEnum.RAKADIKA" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
-    Συνέχεια R
+  <!-- R -->
+    Συνέχεια 
   </ion-button>
   <ion-button *ngIf="storeType === storeTypeIdEnum.LIVESTAGES" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
-    Συνέχεια L
+  <!-- L -->
+    Συνέχεια 
   </ion-button>
   <ion-button *ngIf="storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS" expand="full" (click)="continueStep3()"
   [disabled]="continueDisabled()" > 
-    Συνέχεια B CB
+  <!-- B CB -->
+    Συνέχεια 
   </ion-button>
 </ion-footer>
 

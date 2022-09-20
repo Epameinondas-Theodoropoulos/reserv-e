@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MenuController, NavController } from '@ionic/angular';
+import { LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { leavingAnimation } from '../../animation';
 import { LOGO_IMAGE } from '../../services/Files.service';
@@ -32,6 +32,7 @@ export class FinalPage implements OnInit, OnDestroy {
     private sideMenuService: SideMenuService,
     private navCtrl: NavController,
     private fb: FormBuilder,
+    private loadingCtrl: LoadingController
   )  {}
 
   ngOnInit() {
@@ -40,7 +41,7 @@ export class FinalPage implements OnInit, OnDestroy {
     this.logariasmosForm = this.fb.group({
       email: [null, [Validators.required, Validators.email]],
       fullname: [null, [Validators.required, Validators.minLength(5)]],
-      desciption: [null, [Validators.required, Validators.minLength(40), Validators.maxLength(600)]],
+      description: [null, [Validators.required, Validators.minLength(40), Validators.maxLength(600)]],
     });
 
     this.loadingErrorReport = true;
@@ -86,8 +87,8 @@ export class FinalPage implements OnInit, OnDestroy {
     return this.logariasmosForm.get('fullname');
   }
 
-  get desciption() {
-    return this.logariasmosForm.get('desciption');
+  get description() {
+    return this.logariasmosForm.get('description');
   }
 
 
@@ -96,9 +97,20 @@ export class FinalPage implements OnInit, OnDestroy {
         return;
       }
 
-      this.sideMenuService.sendErrorReport(this.logariasmosForm).subscribe(resp => {
-        this.back();
-      })
+      this.loadingCtrl.create({
+        backdropDismiss: false,
+        keyboardClose: true,
+        showBackdrop: true
+      }).then(loadingEl => {
+        loadingEl.present();
+        this.sideMenuService.sendErrorReport(this.logariasmosForm.value).subscribe(resp => {
+          if (resp.success) {
+            this.back();
+          }
+          loadingEl.dismiss();
+        });
+      });
+
   }
 
   back(): void {

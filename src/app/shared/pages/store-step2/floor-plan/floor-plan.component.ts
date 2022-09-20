@@ -5,7 +5,7 @@ import { FloorPlanChoicesEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/
 import { SeatInfoDetails, SeatsInfo, SelectedSeatsInfo } from 'src/app/shared/models/SeatsInfo.model';
 import { MonthViewDay } from "calendar-utils";
 import { StoreStep2Service } from 'src/app/shared/services/store-step2.service';
-import { LOGO_ANAVAILABLE, LOGO_IMAGE } from 'src/app/shared/services/Files.service';
+import { GREY_COLOR, LOGO_ANAVAILABLE, LOGO_IMAGE } from 'src/app/shared/services/Files.service';
 import { FloorPlanInfo, ReservedSeatsInfo } from 'src/app/shared/models/FloorPlanInfo.model';
 import { ListingStore, Seats } from 'src/app/shared/models/ListingStore.model';
 import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
@@ -103,7 +103,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
         if(!rs.isAvailable) {
           if(rs.image === null) {
             if(document.querySelector('#'+rs.id+' image')) {
-              this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', LOGO_ANAVAILABLE);
+              this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', GREY_COLOR);
             }
           } else if(rs.image){
             if(document.querySelector('#'+rs.id+' image')) {
@@ -160,7 +160,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
           if(!rs.isAvailable) {
             if(rs.image === null) {
               if(document.querySelector('#'+rs.id+' image')) {
-                this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', LOGO_ANAVAILABLE);
+                this.rendered.setAttribute(document.querySelector('#'+rs.id+' image'), 'href', GREY_COLOR);
               }
             } else if(rs.image) {
               if(document.querySelector('#'+rs.id+' image')) {
@@ -283,7 +283,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
     if(index > -1) {
       this.selectedSeats.splice(index, 1);
       if(!alreadyTaken) {
-        this.rendered.setAttribute(document.querySelector('#'+selectedSeat.id+' image'), 'href', LOGO_IMAGE);
+        this.rendered.setAttribute(document.querySelector('#'+selectedSeat.id+' image'), 'href', LOGO_ANAVAILABLE);
       }
       this.selectedSeatsEvent.next(this.selectedSeats);
     }

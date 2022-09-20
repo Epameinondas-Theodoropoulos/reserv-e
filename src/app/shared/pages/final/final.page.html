@@ -110,13 +110,19 @@
 <ion-content>
   <ion-list *ngIf="!loadingErrorReport">
 
-    <p>
-      Ευχαριστούμε για το ενδιαφέρον σας για την εφαρμογή μας. Είμαστε ακόμη σε πειραματικό στάδιο αλλα με την συμμετοχή σας μας 
-      δίνετε δύναμη να συνεχίσουμε. 
-    </p>
-    <p>
-      Πείτε μας τι δεν σας άρεσε στην διαδικασία που κάνατε και τι θα θέλατε να σας προσφέρει παραπάνω η εφαρμογή για να σας ικανοποιήσει. 
-    </p>
+    <ion-item>
+      <ion-label class="ion-text-wrap">
+        Ευχαριστούμε για το ενδιαφέρον σας για την εφαρμογή μας. Είμαστε ακόμη σε πειραματικό στάδιο αλλα με την συμμετοχή σας μας 
+        δίνετε δύναμη να συνεχίσουμε. 
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label class="ion-text-wrap">
+        Οποιοδήποτε σχόλιο σας θα μας βοηθήσει. Οπότε μπορείτε να μας γράψετε τι σας άρεσε αλλά και τι δεν σας άρεσε στην εφαρμογή και τι θα θέλατε παραπάνω να 
+        προσφέρει για να γίνει καλύτερη.
+      </ion-label>
+    </ion-item>
 
     <form [formGroup]="logariasmosForm">
       <div class="input-group">
@@ -143,12 +149,12 @@
 
         <ion-item>
           <ion-label position="stacked">Περιγραφή</ion-label>
-          <ion-textarea rows="7" maxlength="600" autoGrow placeholder="Τουλάχιστον 40 χαρακτήρες" inputmode="text" formControlName="desciption" clearInput></ion-textarea>
+          <ion-textarea rows="7" maxlength="600" autoGrow placeholder="Τουλάχιστον 40 χαρακτήρες" inputmode="text" formControlName="description" clearInput></ion-textarea>
         </ion-item>
 
-        <div *ngIf="(desciption.dirty || desciption.touched) && desciption.errors" class="errors">
-          <span *ngIf="desciption.errors?.required">Η περιγραφή είναι απαραίτητη</span>
-          <span *ngIf="desciption.errors?.minlength">Τουλάχιστον 40 χαρακτήρες</span>
+        <div *ngIf="(description.dirty || description.touched) && description.errors" class="errors">
+          <span *ngIf="description.errors?.required">Η περιγραφή είναι απαραίτητη</span>
+          <span *ngIf="description.errors?.minlength">Τουλάχιστον 40 χαρακτήρες</span>
         </div>
 
     </div>

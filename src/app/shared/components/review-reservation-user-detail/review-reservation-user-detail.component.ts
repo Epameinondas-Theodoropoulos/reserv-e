@@ -16,7 +16,6 @@ export class ReviewReservationUserDetailComponent implements OnInit {
   storeTypeIdEnum = StoreTypeIdEnum;
 
   constructor(
-    private storesService: StoresService,
     private geolocation: Geolocation,
     private launchNavigator: LaunchNavigator
   ) { }

@@ -1,5 +1,16 @@
 {
     "HOME": {
         "title": "Αλλαγή σε Αγγλικά.."
+    },
+    "GENERAL":{
+        "WEEKDAYS":{
+            "MONDAY":"Δευτέρα",
+            "TUESDAY":"Τρίτη",
+            "WEDNESDAY":"Τέταρτη",
+            "THURSDAY":"Πέμπτη",
+            "FRIDAY":"Παρασκευή",
+            "SATURDAY":"Σάββατο",
+            "SUNDAY":"Κυριακή"
+        }
     }
 }

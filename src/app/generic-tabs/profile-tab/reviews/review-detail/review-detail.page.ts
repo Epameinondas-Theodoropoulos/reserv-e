@@ -37,7 +37,6 @@ export class ReviewDetailPage implements OnInit {
 
   constructor(
     private renderer2: Renderer2,
-    private storesService: StoresService,
     private navCtrl: NavController,
     private loadingCtrl: LoadingController, 
     private route: ActivatedRoute,

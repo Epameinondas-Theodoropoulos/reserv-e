@@ -10,25 +10,26 @@ import { ALREADY_RESERVATION, StorePageStoreMock, USER_FAVOURITE_ALREADY } from 
 import { ErrorService } from "./error.service";
 import { Days } from "../models/Days.model";
 import { NumberSymbol } from "@angular/common";
+import { TranslateService } from "@ngx-translate/core";
 
 @Injectable({ providedIn: "root" })
 export class StoresService {
 
     constructor(
         private appHttpClient: ApplicationHttpClient,
-        private errorService: ErrorService
+        private errorService: ErrorService,
+        private translate: TranslateService
     ) {}
 
     days: Days[] = [
-        {id: 0, value: 'Κυριακή',rruleDay: RRule.SU},
-        {id: 1, value:'Δευτέρα', rruleDay: RRule.MO},
-        {id: 2, value:'Τρίτη', rruleDay: RRule.TU},
-        {id: 3, value:'Τετάρτη', rruleDay: RRule.WE},
-        {id: 4, value:'Πέμπτη', rruleDay: RRule.TH},
-        {id: 5, value:'Παρασκευή', rruleDay: RRule.FR},
-        {id: 6, value:'Σάββατο', rruleDay: RRule.SA},
-        
-      ]; 
+        {id: 0, value: this.translate.instant('GENERAL.WEEKDAYS.SUNDAY'), rruleDay: RRule.SU},
+        {id: 1, value: this.translate.instant('GENERAL.WEEKDAYS.MONDAY'), rruleDay: RRule.MO},
+        {id: 2, value: this.translate.instant('GENERAL.WEEKDAYS.TUESDAY'), rruleDay: RRule.TU},
+        {id: 3, value: this.translate.instant('GENERAL.WEEKDAYS.WEDNESDAY'), rruleDay: RRule.WE},
+        {id: 4, value: this.translate.instant('GENERAL.WEEKDAYS.THURSDAY'), rruleDay: RRule.TH},
+        {id: 5, value: this.translate.instant('GENERAL.WEEKDAYS.SATURDAY'), rruleDay: RRule.FR},
+        {id: 6, value: this.translate.instant('GENERAL.WEEKDAYS.SUNDAY'), rruleDay: RRule.SA}
+    ]; 
 
     private _stores = new BehaviorSubject<Store[]>([]);
 

@@ -28,12 +28,8 @@ export class ReservationsTabPage implements OnInit {
   totalNumberOfValidReservations: number;
 
   constructor(
-    private storage: StorageService,
-    private navCtrl: NavController,
     private reservationsService: ReservationsService,
     private loadingCtrl: LoadingController,
-    private storesService: StoresService,
-    private router: Router,
     private menuCtrl: MenuController,
   ) { }
 

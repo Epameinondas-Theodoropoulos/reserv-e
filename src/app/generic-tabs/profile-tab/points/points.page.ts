@@ -34,7 +34,6 @@ export class PointsPage implements OnInit, OnDestroy {
 
   constructor(
     private pointsService: PointsService,
-    private storesService: StoresService,
     private modalCtrl: ModalController,
     private loadingCtrl: LoadingController,
     private navCtrl: NavController,

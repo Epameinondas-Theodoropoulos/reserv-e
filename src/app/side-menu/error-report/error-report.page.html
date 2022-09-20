@@ -56,12 +56,12 @@
 
         <ion-item>
           <ion-label position="stacked">Περιγραφή</ion-label>
-          <ion-textarea rows="7" maxlength="600" autoGrow placeholder="Τουλάχιστον 40 χαρακτήρες" inputmode="text" formControlName="desciption" clearInput></ion-textarea>
+          <ion-textarea rows="7" maxlength="600" autoGrow placeholder="Τουλάχιστον 40 χαρακτήρες" inputmode="text" formControlName="description" clearInput></ion-textarea>
         </ion-item>
 
-        <div *ngIf="(desciption.dirty || desciption.touched) && desciption.errors" class="errors">
-          <span *ngIf="desciption.errors?.required">Η περιγραφή είναι απαραίτητη</span>
-          <span *ngIf="desciption.errors?.minlength">Τουλάχιστον 40 χαρακτήρες</span>
+        <div *ngIf="(description.dirty || description.touched) && description.errors" class="errors">
+          <span *ngIf="description.errors?.required">Η περιγραφή είναι απαραίτητη</span>
+          <span *ngIf="description.errors?.minlength">Τουλάχιστον 40 χαρακτήρες</span>
         </div>
 
     </div>

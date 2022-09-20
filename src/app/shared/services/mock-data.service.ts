@@ -180,54 +180,54 @@ export let storesTabStores: ListingStores[] = [
         createDate: new Date(),
         online: true
     },
-    {
-        id: 7,
-        name: 'Bar Plan',
-        city: 'Πετρούπολη 2',
-        stars: 5,
-        starsCount: 436,
-        hasParties: true,
-        hasDeals: false,
-        attachmentId: BARS_IMAGE,
-        minimumReservationPrice: 0,
-        minimumReservationPersons: 0,
-        storeType: StoreTypeIdEnum.BARS,
-        isOpen: true,
-        createDate: new Date(),
-        online: true
-    },
-    {
-        id: 8,
-        name: 'Bar Both',
-        city: 'Πετρούπολη 2',
-        stars: 5,
-        starsCount: 436,
-        hasParties: true,
-        hasDeals: false,
-        attachmentId: BARS_IMAGE,
-        minimumReservationPrice: 0,
-        minimumReservationPersons: 0,
-        storeType: StoreTypeIdEnum.BARS,
-        isOpen: true,
-        createDate: new Date(),
-        online: true
-    },
-    {
-        id: 9,
-        name: 'Bar Both as Club',
-        city: 'Φάληρο',
-        stars: 4.9,
-        starsCount: 1345,
-        hasParties: true,
-        hasDeals: true,
-        attachmentId: BARS_IMAGE,
-        minimumReservationPrice: 80,
-        minimumReservationPersons: 6,
-        storeType: StoreTypeIdEnum.BAR_CLUBS,
-        isOpen: true,
-        createDate: new Date(),
-        online: true
-    },
+    // {
+    //     id: 7,
+    //     name: 'Bar Plan',
+    //     city: 'Πετρούπολη 2',
+    //     stars: 5,
+    //     starsCount: 436,
+    //     hasParties: true,
+    //     hasDeals: false,
+    //     attachmentId: BARS_IMAGE,
+    //     minimumReservationPrice: 0,
+    //     minimumReservationPersons: 0,
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 8,
+    //     name: 'Bar Both',
+    //     city: 'Πετρούπολη 2',
+    //     stars: 5,
+    //     starsCount: 436,
+    //     hasParties: true,
+    //     hasDeals: false,
+    //     attachmentId: BARS_IMAGE,
+    //     minimumReservationPrice: 0,
+    //     minimumReservationPersons: 0,
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 9,
+    //     name: 'Bar Both as Club',
+    //     city: 'Φάληρο',
+    //     stars: 4.9,
+    //     starsCount: 1345,
+    //     hasParties: true,
+    //     hasDeals: true,
+    //     attachmentId: BARS_IMAGE,
+    //     minimumReservationPrice: 80,
+    //     minimumReservationPersons: 6,
+    //     storeType: StoreTypeIdEnum.BAR_CLUBS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
     {
         id: 10,
         name: 'Bar as Club',
@@ -291,183 +291,183 @@ export let storesTabStores: ListingStores[] = [
       isOpen: true,
       createDate: new Date(),
       online: true
-  },
-  {
-      id: 14,
-      name: 'Live stage Plan',
-      city: 'Γλυφάδα',
-      stars: 4.5,
-      starsCount: 2345,
-      hasParties: true,
-      hasDeals: true,
-      attachmentId: LIVESTAGES_IMAGE,
-      minimumReservationPrice: 120,
-      minimumReservationPersons: 5,
-      storeType: StoreTypeIdEnum.LIVESTAGES,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 15,
-      name: 'Club Both',
-      city: 'Αθήνα',
-      stars: 2,
-      starsCount: 7,
-      hasParties: false,
-      hasDeals: false,
-      attachmentId: CLUBS_IMAGE,
-      minimumReservationPrice: 62,
-      minimumReservationPersons: 5,
-      storeType: StoreTypeIdEnum.CLUBS,
-      isOpen: false,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 16,
-      name: 'Live Stage',
-      city: 'Αθήνα',
-      stars: 3.5,
-      starsCount: 34,
-      hasParties: false,
-      hasDeals: true,
-      attachmentId: LIVESTAGES_IMAGE,
-      minimumReservationPrice: 100,
-      minimumReservationPersons: 4,
-      storeType: StoreTypeIdEnum.LIVESTAGES,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 17,
-      name: 'Bar',
-      city: 'Πετρούπολη',
-      stars: 5,
-      starsCount: 453,
-      hasParties: false,
-      hasDeals: true,
-      attachmentId: BARS_IMAGE,
-      minimumReservationPrice: 15,
-      minimumReservationPersons: 5,
-      storeType: StoreTypeIdEnum.BARS,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 18,
-      name: 'Club Plan',
-      city: 'Πετρούπολη 2',
-      stars: 5,
-      starsCount: 436,
-      hasParties: true,
-      hasDeals: false,
-      attachmentId: CLUBS_IMAGE,
-      minimumReservationPrice: 64,
-      minimumReservationPersons: 5,
-      storeType: StoreTypeIdEnum.CLUBS,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 19,
-      name: 'Bar Plan',
-      city: 'Πετρούπολη 2',
-      stars: 5,
-      starsCount: 436,
-      hasParties: true,
-      hasDeals: false,
-      attachmentId: BARS_IMAGE,
-      minimumReservationPrice: 0,
-      minimumReservationPersons: 0,
-      storeType: StoreTypeIdEnum.BARS,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 20,
-      name: 'Bar Both',
-      city: 'Πετρούπολη 2',
-      stars: 5,
-      starsCount: 436,
-      hasParties: true,
-      hasDeals: false,
-      attachmentId: BARS_IMAGE,
-      minimumReservationPrice: 0,
-      minimumReservationPersons: 0,
-      storeType: StoreTypeIdEnum.BARS,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 21,
-      name: 'Bar Both as club',
-      city: 'Φάληρο',
-      stars: 4.9,
-      starsCount: 1345,
-      hasParties: true,
-      hasDeals: true,
-      attachmentId: BARS_IMAGE,
-      minimumReservationPrice: 80,
-      minimumReservationPersons: 6,
-      storeType: StoreTypeIdEnum.BAR_CLUBS,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 22,
-      name: 'Bar as Club',
-      city: 'Φάληρο',
-      stars: 4.9,
-      starsCount: 1345,
-      hasParties: true,
-      hasDeals: true,
-      attachmentId: BARS_IMAGE,
-      minimumReservationPrice: 80,
-      minimumReservationPersons: 6,
-      storeType: StoreTypeIdEnum.BAR_CLUBS,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 23,
-      name: 'Live Stage Plan',
-      city: 'Αθήνα',
-      stars: 3.5,
-      starsCount: 34,
-      hasParties: false,
-      hasDeals: true,
-      attachmentId: LIVESTAGES_IMAGE,
-      minimumReservationPrice: 100,
-      minimumReservationPersons: 4,
-      storeType: StoreTypeIdEnum.LIVESTAGES,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
-  {
-      id: 24,
-      name: 'Club as Bar',
-      city: 'Πετρούπολη',
-      stars: 5,
-      starsCount: 453,
-      hasParties: false,
-      hasDeals: true,
-      attachmentId: CLUBS_IMAGE,
-      minimumReservationPrice: 15,
-      minimumReservationPersons: 5,
-      storeType: StoreTypeIdEnum.CLUBS_BARS,
-      isOpen: true,
-      createDate: new Date(),
-      online: true
-  },
+    },
+    {
+        id: 14,
+        name: 'Live stage Plan',
+        city: 'Γλυφάδα',
+        stars: 4.5,
+        starsCount: 2345,
+        hasParties: true,
+        hasDeals: true,
+        attachmentId: LIVESTAGES_IMAGE,
+        minimumReservationPrice: 120,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.LIVESTAGES,
+        isOpen: true,
+        createDate: new Date(),
+        online: true
+    },
+    // {
+    //     id: 15,
+    //     name: 'Club Both',
+    //     city: 'Αθήνα',
+    //     stars: 2,
+    //     starsCount: 7,
+    //     hasParties: false,
+    //     hasDeals: false,
+    //     attachmentId: CLUBS_IMAGE,
+    //     minimumReservationPrice: 62,
+    //     minimumReservationPersons: 5,
+    //     storeType: StoreTypeIdEnum.CLUBS,
+    //     isOpen: false,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 16,
+    //     name: 'Live Stage',
+    //     city: 'Αθήνα',
+    //     stars: 3.5,
+    //     starsCount: 34,
+    //     hasParties: false,
+    //     hasDeals: true,
+    //     attachmentId: LIVESTAGES_IMAGE,
+    //     minimumReservationPrice: 100,
+    //     minimumReservationPersons: 4,
+    //     storeType: StoreTypeIdEnum.LIVESTAGES,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 17,
+    //     name: 'Bar',
+    //     city: 'Πετρούπολη',
+    //     stars: 5,
+    //     starsCount: 453,
+    //     hasParties: false,
+    //     hasDeals: true,
+    //     attachmentId: BARS_IMAGE,
+    //     minimumReservationPrice: 15,
+    //     minimumReservationPersons: 5,
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 18,
+    //     name: 'Club Plan',
+    //     city: 'Πετρούπολη 2',
+    //     stars: 5,
+    //     starsCount: 436,
+    //     hasParties: true,
+    //     hasDeals: false,
+    //     attachmentId: CLUBS_IMAGE,
+    //     minimumReservationPrice: 64,
+    //     minimumReservationPersons: 5,
+    //     storeType: StoreTypeIdEnum.CLUBS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 19,
+    //     name: 'Bar Plan',
+    //     city: 'Πετρούπολη 2',
+    //     stars: 5,
+    //     starsCount: 436,
+    //     hasParties: true,
+    //     hasDeals: false,
+    //     attachmentId: BARS_IMAGE,
+    //     minimumReservationPrice: 0,
+    //     minimumReservationPersons: 0,
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 20,
+    //     name: 'Bar Both',
+    //     city: 'Πετρούπολη 2',
+    //     stars: 5,
+    //     starsCount: 436,
+    //     hasParties: true,
+    //     hasDeals: false,
+    //     attachmentId: BARS_IMAGE,
+    //     minimumReservationPrice: 0,
+    //     minimumReservationPersons: 0,
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 21,
+    //     name: 'Bar Both as club',
+    //     city: 'Φάληρο',
+    //     stars: 4.9,
+    //     starsCount: 1345,
+    //     hasParties: true,
+    //     hasDeals: true,
+    //     attachmentId: BARS_IMAGE,
+    //     minimumReservationPrice: 80,
+    //     minimumReservationPersons: 6,
+    //     storeType: StoreTypeIdEnum.BAR_CLUBS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 22,
+    //     name: 'Bar as Club',
+    //     city: 'Φάληρο',
+    //     stars: 4.9,
+    //     starsCount: 1345,
+    //     hasParties: true,
+    //     hasDeals: true,
+    //     attachmentId: BARS_IMAGE,
+    //     minimumReservationPrice: 80,
+    //     minimumReservationPersons: 6,
+    //     storeType: StoreTypeIdEnum.BAR_CLUBS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 23,
+    //     name: 'Live Stage Plan',
+    //     city: 'Αθήνα',
+    //     stars: 3.5,
+    //     starsCount: 34,
+    //     hasParties: false,
+    //     hasDeals: true,
+    //     attachmentId: LIVESTAGES_IMAGE,
+    //     minimumReservationPrice: 100,
+    //     minimumReservationPersons: 4,
+    //     storeType: StoreTypeIdEnum.LIVESTAGES,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
+    // {
+    //     id: 24,
+    //     name: 'Club as Bar',
+    //     city: 'Πετρούπολη',
+    //     stars: 5,
+    //     starsCount: 453,
+    //     hasParties: false,
+    //     hasDeals: true,
+    //     attachmentId: CLUBS_IMAGE,
+    //     minimumReservationPrice: 15,
+    //     minimumReservationPersons: 5,
+    //     storeType: StoreTypeIdEnum.CLUBS_BARS,
+    //     isOpen: true,
+    //     createDate: new Date(),
+    //     online: true
+    // },
 ];
 
 export let FilteredStores: ListingStores[] = [
@@ -586,21 +586,259 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },
-        
+        },  
         {
             id: 'g3',
             isAvailable: true,
             image: null,
             userId: 0
         },
-        
         {
             id: 'g4',
             isAvailable: true,
             image: null,
             userId: 0
-        }
+        },
+        {
+            id: 'g5',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g6',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g7',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g8',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g9',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g10',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g11',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g12',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g13',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g14',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g15',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g16',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g17',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g18',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g19',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g20',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g21',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g22',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g23',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g24',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g25',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g26',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g27',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g28',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g29',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g30',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g31',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g32',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g33',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g34',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g35',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g36',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g37',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g38',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g39',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g40',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g41',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g42',
+            isAvailable: false,
+            image: null,
+            userId: 0
+        },  
+        {
+            id: 'g43',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g44',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
     ]
 }
 
@@ -619,20 +857,258 @@ export let FLOOR_PLAN_INFO_2: FloorPlanInfo = {
             image: null,
             userId: 0
         },
-        
         {
             id: 'g3',
             isAvailable: false,
-            image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQMAAADCCAMAAAB6zFdcAAABcVBMVEX////tGjsDTqJFltH4mB34kgD3jwAATKFHmdMASaAAS6EAQJ34lAAAOJpAlNAAP5zsACbsACrsAC7tEzcAUagzj84ARJ4AO5vsACLtDDQASafzFzX4lhP/mAAARp8AN5r5x8z7yZn+9u2Ftt7K1Ob3rLT1+PvxaHf5Ey7sAB382rr+8OP5ojz6v4Rtqdnk7venuNZjhLseWaeRps3xX3DvQVfwVWj83+Lyc4H+9vj5rFmPOnr4vML95tHkHkP6s2m2xN3B2e11kcH93cCWv+K00erS4/IveLwiaLItYatVeraardEALZZHcLH72dz1m6X3iJM1QZS9LWCCPYDWJE6qM2xxQYdHPI7vO1P3qrLrAAr6uXmeNnP5pEP80qtZRZD0q17FqZO4L2Skj4TkmETZEUPZmVlxmLuVmaHAmXn3lUzcw63xVDX0ci32iCeMhJlYX463gFwzT5D1gCqoemd9a37SikZoZIf1kZDijCc3g8MQliN6AAAJjklEQVR4nO2d+Vvb6BHHbRlLlg/5voIwNpbNZXxhsE1IcAgQDGUhSQ92CXTbbtttu7vtHj2Wv76vTkuyXiMZY0nsfH7Ik2DLeef7zMw7M3otPB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBnSZVrbrdO2wRBDM8OzwcNu9czdxrnF5FopkAHKUSQLmRC2UKrWbV7WXOEu/jVcjYaDYUKQUKBojPLFwO7lzYnOCLU2m5yiOb2RTZEj2QggqHMtt3LmwdcUxP63FlErQKVCZ3btTIbaZxlKbUKofaJ3UuygYEmIIjg8i8iIHRU2xoRiOiF3St6Qvqf7V9edXa8+XgsFkt4r3d7V5ViF71wGtSIUGg/z32yW+m9zsXiiXw+mfSKJJP5RDyWi+1cVd6nUmoRaOL5ibDfy+fiedl2PUiKNe+Hj4RKB7pt95JnS3EV2Y8xf0R+ce3XLylFhcIzygn9y0TsYQEkf0AyfJSdIXRo99JnRHd1PWFSAFmGxd8QogrLnN2rnwXdzrpZF1CxuPbhPa8CFbR7/TOgN40CPHlRBfc3D8WEtSjQqcBHxLLLN8je+vQK8Cwmf5squDot9q8f4QQSax+IiIsdoRvHlUOWXMH7O/dmhOL6LCRArL2025RpKT4yFaiIXdltzHTMUAIkwqrd5kxDd5YSeL3xXbsNsk4/MaNcIJPo2G2SZa61tWEymcwLJKeWJt6z2yaL9JS6gB+PrMe9O7ud1dXVTmf32hvLCTMUy2LkLu22yhL7YjLIx3OJzuV+t699td8tVi5717EcUsKKCOtFW4yZjn4crTgZz3Uq3Ulv6+5fdhJm5ioysf6kj3MWnbw3n9upmFpxt9LzmtUh757NAdWHud3PLFzQrXRypqZMscqTLXrGeBPeouWLij0zwza3RMPnX0xZ1BV7sYearLxLNsgvHrGH7e88MHRan5hlncLlmASvNko3ezXWTwr42dreTenu1Yrx5d2rtcVJjuCKxkHjrSsbNzXS7w+zLLuggP4R9vtJ/97WxqbBB2Q/5Seo4AZHKI7+ullC9quN14GUINmDO51DNLJE6qUXq0LeBW20krg3bskw3n5RBN4bantbGm8YhAgilXqZxKkQn79NU3LH+icLgNLDwoFRVtjOiDeYPq0ZZ8f4vg3mTMGrBf9D9m9tYJLimXQIIUV8WDPaKfPuaKK3yAk+gATYuzPKhRIZ5UhO6vevjQIiNz9DpudLvBMgAQ42Jl6MUuKI1CcDV4gV52PGY/gDVoIwuTdZAI+YElUivB93hYTzd4YjjAQoSZYwKUDNYUFzHIdI/XFNp0Fy5+mNeBwnf1oyVIDce2vq+jZF6ET4qBfB8QmB+cogH7LkwYQsqKYaIfSk3nu1SSHn8FLxTXrcDVjyxkQQiGjTgcxrTang9Aqh7tNrwJJfmvQBHn06kPizWoSEs4erjbReA3/tlZUP0GcDIxEc3jIcp9M6JyhZul5THagIcaobFg7vn8tM+i+qnOi/NZ0IRM4zxhpkq/3RDYmks0erPoZR7Y3kltXrdYd1ZShCfQPT2QVCNe3zBRQNSHMVgfr68Z1RgG6hFysxWYPrJ1j6zEAp0acEg9/CdiDRNNwZUTpo8q/u5t3gBydIA+avS9NK4LkwDgUiK3zppZ9zQz7gNZAcgbS0JYrgQoGixNcvEy7YFwQNhIxAPtggGtDE7Ary4bx+zAX1gagB8/USezDN5Re0sQahgfSGq7zz60RRA1/6b6TFukCggQkFIiu/4+9J5/cLDVEDX/of0g8sSbFt3CsQ9Jn0hhor9o1W7ufOH0kDhpFOlq6YGZvIEJhmQQqFlQV24RsXzA8YxichH6+tbZlVgYtiQkE8qrvBD+u/dXx5gFpnWQMmIP/ogLwxVymcYTKiUCSij+GLju9cME88UvxgJEKJNDVHwxUHRJTzeO7kOzYumCu/SftGIsjh8JZk/eGth5wBlxEJ2rMxumXDa/DURjyS6kgDlQibC+GFMFkrTZQhg8mIhX8uqG7bOb1K5AkwKhEY5bvtfDSzE2XAtUvEi5/VQ1rnh4I6IfAipJXvrt8Jt9+QDOyWcW4Ym6lLBP+lGc55k9652TItJ6pg4IulY/mFlZoU06yfvC2NNVTYjfHFf9Ru8J037uhCWYRhtCKUlVdKyp1Y/vBFTXsIZYjpmqkfNG7woyuOHxxpHQFlRiUpbN6qbsPxx3H8tZvSxqtNVERxmFkq8eJ7zS2bb+Kf22mcSRo6DdTx4LkLh7VjZ0EJklz6AZMNKEI7qve+ttE085SZMRHqo++lGR5NYL9/Yc4Nflx3drskM+4IaH8YucLKwbgKS7hNgWpr3SDn8DJZYdwReFcYPQZnU6/C0k8m3eBbRw8S1VTHHYF3haPROzZvSE1ewDRL+k2BdPRMXcuxkQiagPCslMJKAbz0b5wG2trA7xov4KkbRAMfED6VCp63e6QgA/sVLhLo/6rcgCX/Z5s901BNG4vAaFVYubtFMmD3RdQpjBTw37pjRxhxYhgNggrMsfoL3Ct3e/iE+JPkBqjLMHmQx1EYpwRBBSZdVj8FDHe3XUqIQlk9uel2LPqSWesMgZEzDHEJMfszMt9/iz3P6gLKE0RAKqTrogyHuLFB6GvUSrjXfJGJIkgyNAbLmIRIP4/nIk0KB1mG9P27Nk0Hx4XIaB994doHYeATo4pAIHD/7hQJwT9VVbnLon4oUuNNuW6fEY/lBFMnGOgQQB5xOmwTtEBUOHPhqZ4cH9WRrxw98P84mmrAjCuopQjwEXJ/X67XA3yopBm0l76x24xHcmTSFVRK8H8g06XrGJ+bn7ks5rGGJVcYQzWPdCOcVA4eW3YFBffHwYW0o1XL06mAqmrX7oky3LIcyo26dRVQRf0cni7cWh7If20gX7AiA99g2rjy2VENZc+UrF49Ykw7g27Q4Gq4ZTpyNir5TsqBgAkBmHTd7alQTTNC0NFM65w7aTQa3GB7eHofmKgDKowCR26uCAw4jwi/TyCURURDBYqi6eG7tFAQ6qVg+MIQ9ZJ2L3n2NMe6YypI0+3Td/dMQAXfSpefo/0CHG10yIYXgibaw1OBdntg9zKfmFYEMy9DvTIVpOho1L3PiDQNN8zipoYEnSWadq9vPnAXkcz4KQuqEMq2nsUjpM3ROD+NhDLK2CxII/upw4Hdy5o3Ve68NaT5XTIbHLa2f4G/jEmhWnV9NwgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCS/wMHxhBzvxso0gAAAABJRU5ErkJggg==",
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
             userId: 1
         },
-        
         {
             id: 'g4',
             isAvailable: false,
-            image: "https://i.pinimg.com/736x/de/a0/f3/dea0f3b7f480b1151c08db4a402a43b9.jpg",
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
             userId: 5
-        }
+        },
+        {
+            id: 'g5',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g6',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g7',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g8',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g9',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g10',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g11',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g12',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g13',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g14',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g15',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g16',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g17',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g18',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g19',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g20',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g21',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g22',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g23',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g24',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g25',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g26',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g27',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g28',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g29',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g30',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g31',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g32',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g33',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g34',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g35',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g36',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g37',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g38',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g39',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g40',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
+        {
+            id: 'g41',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g42',
+            isAvailable: true,
+            image: null,
+            userId: 0
+        },
+        {
+            id: 'g43',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-3.jpg",
+            userId: 1
+        },
+        {
+            id: 'g44',
+            isAvailable: false,
+            image: "https://swiperjs.com/demos/images/nature-4.jpg",
+            userId: 5
+        },
     ]
 }
 
@@ -2580,7 +3056,557 @@ export let StorePageStoreMock: ListingStore[] = [
                                 minPrice: 551
                             }
                         ]
-                    }
+                    },
+                    {
+                        id: 'g5',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g6',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g7',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g8',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g9',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g10',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g11',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g12',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g13',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g14',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g15',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g16',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g17',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g18',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g19',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g20',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g21',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g22',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g23',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g24',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g25',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g26',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g27',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g28',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g29',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g30',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g31',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g32',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g33',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g34',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g35',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g36',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g37',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g38',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g39',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g40',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g41',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g42',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g43',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g44',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
                 ]
             }
         },
@@ -2693,7 +3719,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g1_info_1',
-                                        people: '4-10 ατόμα',
+                                        people: '4-6 ατόμα',
                                         minPeople: 4,
                                         maxPeople: 6,
                                         minPrice: 300
@@ -2705,7 +3731,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g2_info_1',
-                                        people: '4-8 ατόμα',
+                                        people: '5-6 ατόμα',
                                         minPeople: 5,
                                         maxPeople: 6,
                                         minPrice: 350
@@ -2717,7 +3743,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g3_info_1',
-                                        people: '5 ατόμα',
+                                        people: '3-6 ατόμα',
                                         minPeople: 3,
                                         maxPeople: 6,
                                         minPrice: 520,
@@ -2742,7 +3768,557 @@ export let StorePageStoreMock: ListingStore[] = [
                                         minPrice: 551
                                     }
                                 ]
-                            }
+                            },
+                            {
+                                id: 'g5',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g6',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g7',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g8',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g9',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g10',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g11',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g12',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g13',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g14',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g15',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g16',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g17',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g18',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g19',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g20',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g21',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g22',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g23',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g24',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g25',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g26',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g27',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g28',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g29',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g30',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g31',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g32',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g33',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g34',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g35',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g36',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g37',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g38',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g39',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g40',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g41',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g42',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g43',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g44',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
                         ]
                     }
                 }
@@ -3315,7 +4891,557 @@ export let StorePageStoreMock: ListingStore[] = [
                                 minPrice: 551
                             }
                         ]
-                    }
+                    },
+                    {
+                        id: 'g5',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g6',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g7',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g8',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g9',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g10',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g11',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g12',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g13',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g14',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g15',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g16',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g17',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g18',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g19',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g20',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g21',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g22',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g23',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g24',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g25',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g26',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g27',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g28',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g29',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g30',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g31',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g32',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g33',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g34',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g35',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g36',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g37',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g38',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g39',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g40',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g41',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g42',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g43',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g44',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
                 ]
             }
         },
@@ -3475,7 +5601,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g1_info_1',
-                                        people: '4-10 ατόμα',
+                                        people: '4-6 ατόμα',
                                         minPeople: 4,
                                         maxPeople: 6,
                                         minPrice: 300
@@ -3487,7 +5613,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g2_info_1',
-                                        people: '4-9 ατόμα',
+                                        people: '5-6 ατόμα',
                                         minPeople: 5,
                                         maxPeople: 6,
                                         minPrice: 350
@@ -3499,14 +5625,14 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatInfoDetails: [
                                     {
                                         infoId: 'g3_info_1',
-                                        people: '3-8 ατόμα',
+                                        people: '3-6 ατόμα',
                                         minPeople: 3,
                                         maxPeople: 6,
                                         minPrice: 520,
                                     },
                                     {
                                         infoId: 'g3_info_2',
-                                        people: '5-10 ατόμα',
+                                        people: '5-8 ατόμα',
                                         minPeople: 5,
                                         maxPeople: 8,
                                         minPrice: 550,
@@ -3524,7 +5650,557 @@ export let StorePageStoreMock: ListingStore[] = [
                                         minPrice: 551
                                     }
                                 ]
-                            }
+                            },
+                            {
+                                id: 'g5',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g6',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g7',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g8',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g9',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g10',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g11',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g12',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g13',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g14',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g15',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g16',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g17',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g18',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g19',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g20',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g21',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g22',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g23',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g24',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g25',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g26',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g27',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g28',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g29',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g30',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g31',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g32',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g33',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g34',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g35',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g36',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g37',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g38',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g39',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g40',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g41',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g1_info_1',
+                                        people: '4-6 ατόμα',
+                                        minPeople: 4,
+                                        maxPeople: 6,
+                                        minPrice: 300
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g42',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g2_info_1',
+                                        people: '5-6 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 6,
+                                        minPrice: 350
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g43',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g3_info_1',
+                                        people: '3-6 ατόμα',
+                                        minPeople: 3,
+                                        maxPeople: 6,
+                                        minPrice: 520,
+                                    },
+                                    {
+                                        infoId: 'g3_info_2',
+                                        people: '5-8 ατόμα',
+                                        minPeople: 5,
+                                        maxPeople: 8,
+                                        minPrice: 550,
+                                    }
+                                ]
+                            },
+                            {
+                                id: 'g44',
+                                seatInfoDetails: [
+                                    {
+                                        infoId: 'g4_info_1',
+                                        people: '6-8 ατόμα',
+                                        minPeople: 6,
+                                        maxPeople: 8,
+                                        minPrice: 551
+                                    }
+                                ]
+                            },
                         ]
                     }
                 }
@@ -4097,7 +6773,557 @@ export let StorePageStoreMock: ListingStore[] = [
                                 minPrice: 551
                             }
                         ]
-                    }
+                    },
+                    {
+                        id: 'g5',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g6',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g7',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g8',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g9',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g10',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g11',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g12',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g13',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g14',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g15',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g16',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g17',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g18',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g19',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g20',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g21',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g22',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g23',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g24',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g25',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g26',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g27',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g28',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g29',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g30',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g31',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g32',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g33',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g34',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g35',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g36',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g37',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g38',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g39',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g40',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g41',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g42',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g43',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g44',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
                 ]
             }
         },
@@ -4105,8 +7331,8 @@ export let StorePageStoreMock: ListingStore[] = [
             about: 'Το Club with Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
-  facebook: 'facebook',
-  instagram: 'instagram'
+            facebook: 'facebook',
+            instagram: 'instagram'
         },
         participationPoints: true,
         reviewsDetail: [
@@ -4376,1055 +7602,1055 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ]
     },
-    {
-        id: 7,
-        storeType: StoreTypeIdEnum.BARS,
-        name: 'Bar Plan',
-        attachmentId: BARS_IMAGE,
-        bannerId: BANNER_BAR,
-        stars: 4.5,
-        starsCount: 2345,
-        storeOpen: true,
-        maxPeople: 20,
-        peopleEnabled: false,
-        floorPlanEnabled: true,
-        floorPlan: {
-            maxSeats: 4,
-            plan: SVGTEST,
-            seats: {
-                seatsNumber: 44,
-                seatsInfo: [
-                    {
-                        id: 'g1',
-                        name: 'Εσωτερικός χώρος',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
-                                maxPeople: 8,
-                                minPrice: 0,
-                                seatName: BarSeatsNameEnum.BED
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g2',
-                        name: 'Έξωτερικός χώρος',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
-                                maxPeople: 9,
-                                minPrice: 0,
-                                seatName: BarSeatsNameEnum.SUNBEDS
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g3',
-                        name: 'Ταράτσα',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g3_info_1',
-                                people: '9 άτομα',
-                                minPeople: 9,
-                                maxPeople: 9,
-                                minPrice: 60,
-                                seatName: BarSeatsNameEnum.TABLE
-                            },
-                            {
-                                infoId: 'g3_info_2',
-                                people: '6 άτομα',
-                                minPeople: 6,
-                                maxPeople: 6,
-                                minPrice: 60,
-                                seatName: BarSeatsNameEnum.SUNBEDS
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g4',
-                        name: 'Αυλή',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
-                                minPrice: 30,
-                                seatName: BarSeatsNameEnum.POUF
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        info: {
-            about: 'Ο Bar Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
-            facebook: 'facebook',
-            instagram: 'instagram'
-        },
-        participationPoints: false,
-        reviewsDetail: [
-            {
-                stars: 5,
-                type: DetailTypeEnum.entairainment
-            },
-            {
-                stars: 3.8,
-                type: DetailTypeEnum.service
-            },
-            {
-                stars: 4.7,
-                type: DetailTypeEnum.place
-            },
-            {
-                stars: 3.2,
-                type: DetailTypeEnum.quality
-            }
-        ],
-        address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        weeklySchedule: [
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 23),
-                isOpen: true,
-                hasEvent: false,
-                event: null,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 9,
-                        price: 100,
-                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+    // {
+    //     id: 7,
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     name: 'Bar Plan',
+    //     attachmentId: BARS_IMAGE,
+    //     bannerId: BANNER_BAR,
+    //     stars: 4.5,
+    //     starsCount: 2345,
+    //     storeOpen: true,
+    //     maxPeople: 20,
+    //     peopleEnabled: false,
+    //     floorPlanEnabled: true,
+    //     floorPlan: {
+    //         maxSeats: 4,
+    //         plan: SVGTEST,
+    //         seats: {
+    //             seatsNumber: 44,
+    //             seatsInfo: [
+    //                 {
+    //                     id: 'g1',
+    //                     name: 'Εσωτερικός χώρος',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g1_info_1',
+    //                             people: '6-8 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 8,
+    //                             minPrice: 0,
+    //                             seatName: BarSeatsNameEnum.BED
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g2',
+    //                     name: 'Έξωτερικός χώρος',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g2_info_1',
+    //                             people: '6-9 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 9,
+    //                             minPrice: 0,
+    //                             seatName: BarSeatsNameEnum.SUNBEDS
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g3',
+    //                     name: 'Ταράτσα',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g3_info_1',
+    //                             people: '9 άτομα',
+    //                             minPeople: 9,
+    //                             maxPeople: 9,
+    //                             minPrice: 60,
+    //                             seatName: BarSeatsNameEnum.TABLE
+    //                         },
+    //                         {
+    //                             infoId: 'g3_info_2',
+    //                             people: '6 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 6,
+    //                             minPrice: 60,
+    //                             seatName: BarSeatsNameEnum.SUNBEDS
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g4',
+    //                     name: 'Αυλή',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g4_info_1',
+    //                             people: '2-3 άτομα',
+    //                             minPeople: 5,
+    //                             maxPeople: 5,
+    //                             minPrice: 30,
+    //                             seatName: BarSeatsNameEnum.POUF
+    //                         }
+    //                     ]
+    //                 }
+    //             ]
+    //         }
+    //     },
+    //     info: {
+    //         about: 'Ο Bar Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+    //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+    //         phone: ['2104903456', '2109485302', '2119458305'],
+    //         facebook: 'facebook',
+    //         instagram: 'instagram'
+    //     },
+    //     participationPoints: false,
+    //     reviewsDetail: [
+    //         {
+    //             stars: 5,
+    //             type: DetailTypeEnum.entairainment
+    //         },
+    //         {
+    //             stars: 3.8,
+    //             type: DetailTypeEnum.service
+    //         },
+    //         {
+    //             stars: 4.7,
+    //             type: DetailTypeEnum.place
+    //         },
+    //         {
+    //             stars: 3.2,
+    //             type: DetailTypeEnum.quality
+    //         }
+    //     ],
+    //     address: {
+    //         address: 'Κώστα Βάρναλη 67',
+    //         city: 'Πετρούπολη',
+    //         postalCode: '13123',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     weeklySchedule: [
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 23),
+    //             isOpen: true,
+    //             hasEvent: false,
+    //             event: null,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 9,
+    //                     price: 100,
+    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
   
-                    },
-                ],
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Mainstream Ελληνικα'
-                    },
-                    {
-                        id: 2,
-                        name: 'Λαικα'
-                    },
-                    {
-                        id: 3,
-                        name: 'Τσιφτετέλια'
-                    }
-                ] ,
-                people: 0,
-                price: 0,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '30'
-                    },
-                ]
-            },
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 24),
-                isOpen: true,
-                hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 10,
-                        price: 90,
-                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+    //                 },
+    //             ],
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Mainstream Ελληνικα'
+    //                 },
+    //                 {
+    //                     id: 2,
+    //                     name: 'Λαικα'
+    //                 },
+    //                 {
+    //                     id: 3,
+    //                     name: 'Τσιφτετέλια'
+    //                 }
+    //             ] ,
+    //             people: 0,
+    //             price: 0,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '30'
+    //                 },
+    //             ]
+    //         },
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 24),
+    //             isOpen: true,
+    //             hasEvent: true,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 10,
+    //                     price: 90,
+    //                     description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
   
   
-                    }
-                ],
-                event: {
-                    eventName: 'Jazz Βραδιά',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: LOGO_IMAGE
-                },
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Jazz'
-                    }
-                ] ,
-                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
-                price: 0,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    }
-                ]
-            },
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
-                isOpen: true,
-                hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 10,
-                        price: 90,
-                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+    //                 }
+    //             ],
+    //             event: {
+    //                 eventName: 'Jazz Βραδιά',
+    //                 eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+    //                 eventImg: LOGO_IMAGE
+    //             },
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Jazz'
+    //                 }
+    //             ] ,
+    //             people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+    //             price: 0,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 }
+    //             ]
+    //         },
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 25),
+    //             isOpen: true,
+    //             hasEvent: true,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 10,
+    //                     price: 90,
+    //                     description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
   
   
-                    }
-                ],
-                event: {
-                    eventName: 'Jazz Βραδιά',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: LOGO_IMAGE
-                },
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Jazz'
-                    }
-                ] ,
-                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
-                price: 0,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        id: 8,
-        storeType: StoreTypeIdEnum.BARS,
-        name: 'Bar Both',
-        attachmentId: BARS_IMAGE,
-        bannerId: BANNER_BAR,
-        stars: 4.5,
-        starsCount: 2345,
-        storeOpen: true,
-        maxPeople: 20,
-        peopleEnabled: true,
-        floorPlanEnabled: true,
-        floorPlan: {
-            maxSeats: 4,
-            plan: SVGTEST,
-            seats: {
-                seatsNumber: 44,
-                seatsInfo: [
-                    {
-                        id: 'g1',
-                        name: 'Εσωτερικός χώρος',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
-                                maxPeople: 8,
-                                minPrice: 0,
-                                seatName: BarSeatsNameEnum.BED
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g2',
-                        name: 'Έξωτερικός χώρος',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
-                                maxPeople: 9,
-                                minPrice: 0,
-                                seatName: BarSeatsNameEnum.SUNBEDS
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g3',
-                        name: 'Ταράτσα',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g3_info_1',
-                                people: '9 άτομα',
-                                minPeople: 9,
-                                maxPeople: 9,
-                                minPrice: 60,
-                                seatName: BarSeatsNameEnum.TABLE
-                            },
-                            {
-                                infoId: 'g3_info_2',
-                                people: '6 άτομα',
-                                minPeople: 6,
-                                maxPeople: 6,
-                                minPrice: 60,
-                                seatName: BarSeatsNameEnum.SUNBEDS
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g4',
-                        name: 'Αυλή',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
-                                minPrice: 30,
-                                seatName: BarSeatsNameEnum.POUF
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        info: {
-            about: 'Ο Bar Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
-            facebook: 'facebook',
-            instagram: 'instagram'
-        },
-        barSeats: {
-            maxSeats: 4,
-            barSeatsInfo: [
-                {
-                    id: 1,
-                    name: 'Εσωτερικός χώρος',
-                    barSeatsInfoDetails: [
-                        {
-                            infoId: 'b4',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
-                            maxPeople: 8,
-                            minPrice: 0,
-                            seatName: BarSeatsNameEnum.SOFA
-                        },
-                        {
-                            infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
-                            maxPeople: 9,
-                            minPrice: 0,
-                            seatName: BarSeatsNameEnum.BARSEAT
-                        },
-                        {
-                            infoId: 'b6',
-                            people: '9 άτομα',
-                            minPeople: 9,
-                            maxPeople: 9,
-                            minPrice: 60,
-                            seatName: BarSeatsNameEnum.TABLE
-                        }
-                    ]
-                },
-                {
-                    id: 2,
-                    name: 'Έξωτερικός χώρος',
-                    barSeatsInfoDetails: [
-                        {
-                            infoId: 'b1',
-                            people: '6 άτομα',
-                            minPeople: 6,
-                            maxPeople: 6,
-                            minPrice: 60,
-                            seatName: BarSeatsNameEnum.SOFA
-                        },
-                        {
-                            infoId: 'b2',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
-                            maxPeople: 8,
-                            minPrice: 80,
-                            seatName: BarSeatsNameEnum.TABLE
-                        },
-                        {
-                            infoId: 'b3',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
-                            maxPeople: 8,
-                            minPrice: 0,
-                            seatName: BarSeatsNameEnum.TABLE
-                        }
-                    ]
-                },
-                {
-                    id: 3,
-                    name: 'Ταράτσα',
-                    barSeatsInfoDetails: [
-                        {
-                            infoId: 'b7',
-                            people: '3 άτομα',
-                            minPeople: 3,
-                            maxPeople: 3,
-                            minPrice: 0,
-                            seatName: BarSeatsNameEnum.STAND
-                        },
-                        {
-                            infoId: 'b8',
-                            people: '2-3 άτομα',
-                            minPeople: 2,
-                            maxPeople: 3,
-                            minPrice: 30,
-                            seatName: BarSeatsNameEnum.BARSEAT
-                        },
-                        {
-                            infoId: 'b9',
-                            people: '10 άτομα',
-                            minPeople: 10,
-                            maxPeople: 10,
-                            minPrice: 100,
-                            seatName: BarSeatsNameEnum.SOFA
-                        }
-                    ]
-                },
-                {
-                    id: 4,
-                    name: 'Αυλή',
-                    barSeatsInfoDetails: [
-                        {
-                            infoId: 'b10',
-                            people: '8 άτομα-',
-                            minPeople: 8,
-                            maxPeople: 8,
-                            minPrice: 80,
-                            seatName: BarSeatsNameEnum.TABLE
-                        },
-                        {
-                            infoId: 'b11',
-                            people: '5 άτομα-',
-                            minPeople: 5,
-                            maxPeople: 5,
-                            minPrice: 50,
-                            seatName: BarSeatsNameEnum.STAND
-                        },
-                        {
-                            infoId: 'b12',
-                            people: '4 άτομα-',
-                            minPeople: 4,
-                            maxPeople: 4,
-                            minPrice: 40,
-                            seatName: BarSeatsNameEnum.STAND
-                        }
-                    ]
-                },
-            ]
-        },
-        participationPoints: false,
-        reviewsDetail: [
-            {
-                stars: 5,
-                type: DetailTypeEnum.entairainment
-            },
-            {
-                stars: 3.8,
-                type: DetailTypeEnum.service
-            },
-            {
-                stars: 4.7,
-                type: DetailTypeEnum.place
-            },
-            {
-                stars: 3.2,
-                type: DetailTypeEnum.quality
-            }
-        ],
-        address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        weeklySchedule: [
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 24),
-                isOpen: true,
-                hasEvent: false,
-                event: null,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 9,
-                        price: 100,
-                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+    //                 }
+    //             ],
+    //             event: {
+    //                 eventName: 'Jazz Βραδιά',
+    //                 eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+    //                 eventImg: LOGO_IMAGE
+    //             },
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Jazz'
+    //                 }
+    //             ] ,
+    //             people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+    //             price: 0,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 }
+    //             ]
+    //         }
+    //     ]
+    // },
+    // {
+    //     id: 8,
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     name: 'Bar Both',
+    //     attachmentId: BARS_IMAGE,
+    //     bannerId: BANNER_BAR,
+    //     stars: 4.5,
+    //     starsCount: 2345,
+    //     storeOpen: true,
+    //     maxPeople: 20,
+    //     peopleEnabled: true,
+    //     floorPlanEnabled: true,
+    //     floorPlan: {
+    //         maxSeats: 4,
+    //         plan: SVGTEST,
+    //         seats: {
+    //             seatsNumber: 44,
+    //             seatsInfo: [
+    //                 {
+    //                     id: 'g1',
+    //                     name: 'Εσωτερικός χώρος',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g1_info_1',
+    //                             people: '6-8 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 8,
+    //                             minPrice: 0,
+    //                             seatName: BarSeatsNameEnum.BED
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g2',
+    //                     name: 'Έξωτερικός χώρος',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g2_info_1',
+    //                             people: '6-9 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 9,
+    //                             minPrice: 0,
+    //                             seatName: BarSeatsNameEnum.SUNBEDS
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g3',
+    //                     name: 'Ταράτσα',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g3_info_1',
+    //                             people: '9 άτομα',
+    //                             minPeople: 9,
+    //                             maxPeople: 9,
+    //                             minPrice: 60,
+    //                             seatName: BarSeatsNameEnum.TABLE
+    //                         },
+    //                         {
+    //                             infoId: 'g3_info_2',
+    //                             people: '6 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 6,
+    //                             minPrice: 60,
+    //                             seatName: BarSeatsNameEnum.SUNBEDS
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g4',
+    //                     name: 'Αυλή',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g4_info_1',
+    //                             people: '2-3 άτομα',
+    //                             minPeople: 5,
+    //                             maxPeople: 5,
+    //                             minPrice: 30,
+    //                             seatName: BarSeatsNameEnum.POUF
+    //                         }
+    //                     ]
+    //                 }
+    //             ]
+    //         }
+    //     },
+    //     info: {
+    //         about: 'Ο Bar Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+    //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+    //         phone: ['2104903456', '2109485302', '2119458305'],
+    //         facebook: 'facebook',
+    //         instagram: 'instagram'
+    //     },
+    //     barSeats: {
+    //         maxSeats: 4,
+    //         barSeatsInfo: [
+    //             {
+    //                 id: 1,
+    //                 name: 'Εσωτερικός χώρος',
+    //                 barSeatsInfoDetails: [
+    //                     {
+    //                         infoId: 'b4',
+    //                         people: '6-8 άτομα',
+    //                         minPeople: 6,
+    //                         maxPeople: 8,
+    //                         minPrice: 0,
+    //                         seatName: BarSeatsNameEnum.SOFA
+    //                     },
+    //                     {
+    //                         infoId: 'b5',
+    //                         people: '6-9 άτομα',
+    //                         minPeople: 6,
+    //                         maxPeople: 9,
+    //                         minPrice: 0,
+    //                         seatName: BarSeatsNameEnum.BARSEAT
+    //                     },
+    //                     {
+    //                         infoId: 'b6',
+    //                         people: '9 άτομα',
+    //                         minPeople: 9,
+    //                         maxPeople: 9,
+    //                         minPrice: 60,
+    //                         seatName: BarSeatsNameEnum.TABLE
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 id: 2,
+    //                 name: 'Έξωτερικός χώρος',
+    //                 barSeatsInfoDetails: [
+    //                     {
+    //                         infoId: 'b1',
+    //                         people: '6 άτομα',
+    //                         minPeople: 6,
+    //                         maxPeople: 6,
+    //                         minPrice: 60,
+    //                         seatName: BarSeatsNameEnum.SOFA
+    //                     },
+    //                     {
+    //                         infoId: 'b2',
+    //                         people: '6-8 άτομα',
+    //                         minPeople: 6,
+    //                         maxPeople: 8,
+    //                         minPrice: 80,
+    //                         seatName: BarSeatsNameEnum.TABLE
+    //                     },
+    //                     {
+    //                         infoId: 'b3',
+    //                         people: '6-8 άτομα',
+    //                         minPeople: 6,
+    //                         maxPeople: 8,
+    //                         minPrice: 0,
+    //                         seatName: BarSeatsNameEnum.TABLE
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 id: 3,
+    //                 name: 'Ταράτσα',
+    //                 barSeatsInfoDetails: [
+    //                     {
+    //                         infoId: 'b7',
+    //                         people: '3 άτομα',
+    //                         minPeople: 3,
+    //                         maxPeople: 3,
+    //                         minPrice: 0,
+    //                         seatName: BarSeatsNameEnum.STAND
+    //                     },
+    //                     {
+    //                         infoId: 'b8',
+    //                         people: '2-3 άτομα',
+    //                         minPeople: 2,
+    //                         maxPeople: 3,
+    //                         minPrice: 30,
+    //                         seatName: BarSeatsNameEnum.BARSEAT
+    //                     },
+    //                     {
+    //                         infoId: 'b9',
+    //                         people: '10 άτομα',
+    //                         minPeople: 10,
+    //                         maxPeople: 10,
+    //                         minPrice: 100,
+    //                         seatName: BarSeatsNameEnum.SOFA
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 id: 4,
+    //                 name: 'Αυλή',
+    //                 barSeatsInfoDetails: [
+    //                     {
+    //                         infoId: 'b10',
+    //                         people: '8 άτομα-',
+    //                         minPeople: 8,
+    //                         maxPeople: 8,
+    //                         minPrice: 80,
+    //                         seatName: BarSeatsNameEnum.TABLE
+    //                     },
+    //                     {
+    //                         infoId: 'b11',
+    //                         people: '5 άτομα-',
+    //                         minPeople: 5,
+    //                         maxPeople: 5,
+    //                         minPrice: 50,
+    //                         seatName: BarSeatsNameEnum.STAND
+    //                     },
+    //                     {
+    //                         infoId: 'b12',
+    //                         people: '4 άτομα-',
+    //                         minPeople: 4,
+    //                         maxPeople: 4,
+    //                         minPrice: 40,
+    //                         seatName: BarSeatsNameEnum.STAND
+    //                     }
+    //                 ]
+    //             },
+    //         ]
+    //     },
+    //     participationPoints: false,
+    //     reviewsDetail: [
+    //         {
+    //             stars: 5,
+    //             type: DetailTypeEnum.entairainment
+    //         },
+    //         {
+    //             stars: 3.8,
+    //             type: DetailTypeEnum.service
+    //         },
+    //         {
+    //             stars: 4.7,
+    //             type: DetailTypeEnum.place
+    //         },
+    //         {
+    //             stars: 3.2,
+    //             type: DetailTypeEnum.quality
+    //         }
+    //     ],
+    //     address: {
+    //         address: 'Κώστα Βάρναλη 67',
+    //         city: 'Πετρούπολη',
+    //         postalCode: '13123',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     weeklySchedule: [
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 24),
+    //             isOpen: true,
+    //             hasEvent: false,
+    //             event: null,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 9,
+    //                     price: 100,
+    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
   
-                    },
-                ],
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Mainstream Ελληνικα'
-                    },
-                    {
-                        id: 2,
-                        name: 'Λαικα'
-                    },
-                    {
-                        id: 3,
-                        name: 'Τσιφτετέλια'
-                    }
-                ] ,
-                people: 0,
-                price: 0,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '30'
-                    },
-                ]
-            },
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
-                isOpen: true,
-                hasEvent: false,
-                event: null,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 9,
-                        price: 100,
-                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+    //                 },
+    //             ],
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Mainstream Ελληνικα'
+    //                 },
+    //                 {
+    //                     id: 2,
+    //                     name: 'Λαικα'
+    //                 },
+    //                 {
+    //                     id: 3,
+    //                     name: 'Τσιφτετέλια'
+    //                 }
+    //             ] ,
+    //             people: 0,
+    //             price: 0,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '30'
+    //                 },
+    //             ]
+    //         },
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 25),
+    //             isOpen: true,
+    //             hasEvent: false,
+    //             event: null,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 9,
+    //                     price: 100,
+    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
   
-                    },
-                ],
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Mainstream Ελληνικα'
-                    },
-                    {
-                        id: 2,
-                        name: 'Λαικα'
-                    },
-                    {
-                        id: 3,
-                        name: 'Τσιφτετέλια'
-                    }
-                ] ,
-                people: 0,
-                price: 0,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '30'
-                    },
-                ]
-            },
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 26),
-                isOpen: true,
-                hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 10,
-                        price: 90,
-                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+    //                 },
+    //             ],
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Mainstream Ελληνικα'
+    //                 },
+    //                 {
+    //                     id: 2,
+    //                     name: 'Λαικα'
+    //                 },
+    //                 {
+    //                     id: 3,
+    //                     name: 'Τσιφτετέλια'
+    //                 }
+    //             ] ,
+    //             people: 0,
+    //             price: 0,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '30'
+    //                 },
+    //             ]
+    //         },
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 26),
+    //             isOpen: true,
+    //             hasEvent: true,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 10,
+    //                     price: 90,
+    //                     description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
   
   
-                    }
-                ],
-                event: {
-                    eventName: 'Ξανά Jazz βραδιά',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: LOGO_IMAGE
-                },
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Jazz'
-                    }
-                ] ,
-                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
-                price: 0,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        id: 9,
-        storeType: StoreTypeIdEnum.BAR_CLUBS,
-        name: 'Bar Both as Club',
-        attachmentId: BARS_IMAGE,
-        bannerId: BANNER_BAR,
-        stars: 4.5,
-        starsCount: 2345,
-        storeOpen: true,
-        maxPeople: 20,
-        peopleEnabled: true,
-        floorPlanEnabled: true,
-        floorPlan: {
-            maxSeats: 4,
-            plan: SVGTEST,
-            seats: {
-                seatsNumber: 44,
-                seatsInfo: [
-                    {
-                        id: 'g1',
-                        name: 'Εσωτερικός χώρος',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
-                                maxPeople: 8,
-                                minPrice: 0,
-                                seatName: BarSeatsNameEnum.BED
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g2',
-                        name: 'Έξωτερικός χώρος',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
-                                maxPeople: 9,
-                                minPrice: 0,
-                                seatName: BarSeatsNameEnum.SUNBEDS
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g3',
-                        name: 'Ταράτσα',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g3_info_1',
-                                people: '9 άτομα',
-                                minPeople: 9,
-                                maxPeople: 9,
-                                minPrice: 60,
-                                seatName: BarSeatsNameEnum.TABLE
-                            },
-                            {
-                                infoId: 'g3_info_2',
-                                people: '6 άτομα',
-                                minPeople: 6,
-                                maxPeople: 6,
-                                minPrice: 60,
-                                seatName: BarSeatsNameEnum.SUNBEDS
-                            }
-                        ]
-                    },
-                    {
-                        id: 'g4',
-                        name: 'Αυλή',
-                        seatInfoDetails: [
-                            {
-                                infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
-                                minPrice: 30,
-                                seatName: BarSeatsNameEnum.POUF
-                            }
-                        ]
-                    }
-                ]
-            }
-        },
-        info: {
-            about: 'Το Bar Both as Club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
-            facebook: 'facebook',
-            instagram: 'instagram'
-        },
-        participationPoints: false,
-        reviewsDetail: [
-            {
-                stars: 5,
-                type: DetailTypeEnum.entairainment
-            },
-            {
-                stars: 3.8,
-                type: DetailTypeEnum.service
-            },
-            {
-                stars: 4.7,
-                type: DetailTypeEnum.place
-            },
-            {
-                stars: 3.2,
-                type: DetailTypeEnum.quality
-            }
-        ],
-        address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        weeklySchedule: [
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
-                isOpen: true,
-                hasEvent: false,
-                event: null,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 9,
-                        price: 100,
-                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
+    //                 }
+    //             ],
+    //             event: {
+    //                 eventName: 'Ξανά Jazz βραδιά',
+    //                 eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+    //                 eventImg: LOGO_IMAGE
+    //             },
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Jazz'
+    //                 }
+    //             ] ,
+    //             people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+    //             price: 0,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 }
+    //             ]
+    //         }
+    //     ]
+    // },
+    // {
+    //     id: 9,
+    //     storeType: StoreTypeIdEnum.BAR_CLUBS,
+    //     name: 'Bar Both as Club',
+    //     attachmentId: BARS_IMAGE,
+    //     bannerId: BANNER_BAR,
+    //     stars: 4.5,
+    //     starsCount: 2345,
+    //     storeOpen: true,
+    //     maxPeople: 20,
+    //     peopleEnabled: true,
+    //     floorPlanEnabled: true,
+    //     floorPlan: {
+    //         maxSeats: 4,
+    //         plan: SVGTEST,
+    //         seats: {
+    //             seatsNumber: 44,
+    //             seatsInfo: [
+    //                 {
+    //                     id: 'g1',
+    //                     name: 'Εσωτερικός χώρος',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g1_info_1',
+    //                             people: '6-8 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 8,
+    //                             minPrice: 0,
+    //                             seatName: BarSeatsNameEnum.BED
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g2',
+    //                     name: 'Έξωτερικός χώρος',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g2_info_1',
+    //                             people: '6-9 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 9,
+    //                             minPrice: 0,
+    //                             seatName: BarSeatsNameEnum.SUNBEDS
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g3',
+    //                     name: 'Ταράτσα',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g3_info_1',
+    //                             people: '9 άτομα',
+    //                             minPeople: 9,
+    //                             maxPeople: 9,
+    //                             minPrice: 60,
+    //                             seatName: BarSeatsNameEnum.TABLE
+    //                         },
+    //                         {
+    //                             infoId: 'g3_info_2',
+    //                             people: '6 άτομα',
+    //                             minPeople: 6,
+    //                             maxPeople: 6,
+    //                             minPrice: 60,
+    //                             seatName: BarSeatsNameEnum.SUNBEDS
+    //                         }
+    //                     ]
+    //                 },
+    //                 {
+    //                     id: 'g4',
+    //                     name: 'Αυλή',
+    //                     seatInfoDetails: [
+    //                         {
+    //                             infoId: 'g4_info_1',
+    //                             people: '2-3 άτομα',
+    //                             minPeople: 5,
+    //                             maxPeople: 5,
+    //                             minPrice: 30,
+    //                             seatName: BarSeatsNameEnum.POUF
+    //                         }
+    //                     ]
+    //                 }
+    //             ]
+    //         }
+    //     },
+    //     info: {
+    //         about: 'Το Bar Both as Club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+    //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+    //         phone: ['2104903456', '2109485302', '2119458305'],
+    //         facebook: 'facebook',
+    //         instagram: 'instagram'
+    //     },
+    //     participationPoints: false,
+    //     reviewsDetail: [
+    //         {
+    //             stars: 5,
+    //             type: DetailTypeEnum.entairainment
+    //         },
+    //         {
+    //             stars: 3.8,
+    //             type: DetailTypeEnum.service
+    //         },
+    //         {
+    //             stars: 4.7,
+    //             type: DetailTypeEnum.place
+    //         },
+    //         {
+    //             stars: 3.2,
+    //             type: DetailTypeEnum.quality
+    //         }
+    //     ],
+    //     address: {
+    //         address: 'Κώστα Βάρναλη 67',
+    //         city: 'Πετρούπολη',
+    //         postalCode: '13123',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     weeklySchedule: [
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 25),
+    //             isOpen: true,
+    //             hasEvent: false,
+    //             event: null,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 9,
+    //                     price: 100,
+    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+    //                     beverageNum: 1
   
-                    },
-                ],
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Mainstream Ελληνικα'
-                    },
-                    {
-                        id: 2,
-                        name: 'Λαικα'
-                    },
-                    {
-                        id: 3,
-                        name: 'Τσιφτετέλια'
-                    }
-                ] ,
-                people: 4,
-                price: 400,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '30'
-                    },
-                ]
-            },
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 27),
-                isOpen: true,
-                hasEvent: false,
-                event: null,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 9,
-                        price: 100,
-                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+    //                 },
+    //             ],
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Mainstream Ελληνικα'
+    //                 },
+    //                 {
+    //                     id: 2,
+    //                     name: 'Λαικα'
+    //                 },
+    //                 {
+    //                     id: 3,
+    //                     name: 'Τσιφτετέλια'
+    //                 }
+    //             ] ,
+    //             people: 4,
+    //             price: 400,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '30'
+    //                 },
+    //             ]
+    //         },
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 27),
+    //             isOpen: true,
+    //             hasEvent: false,
+    //             event: null,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 9,
+    //                     price: 100,
+    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
-                        beverageNum: 1
-                    },
-                ],
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Mainstream Ελληνικα'
-                    },
-                    {
-                        id: 2,
-                        name: 'Λαικα'
-                    },
-                    {
-                        id: 3,
-                        name: 'Τσιφτετέλια'
-                    }
-                ] ,
-                people: 6,
-                price: 80,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '30'
-                    },
-                ]
-            },
-            {
-                workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
-                isOpen: true,
-                hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 12,
-                        price: 240,
-                        description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        beverageNum: 3
+    //                     beverageNum: 1
+    //                 },
+    //             ],
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Mainstream Ελληνικα'
+    //                 },
+    //                 {
+    //                     id: 2,
+    //                     name: 'Λαικα'
+    //                 },
+    //                 {
+    //                     id: 3,
+    //                     name: 'Τσιφτετέλια'
+    //                 }
+    //             ] ,
+    //             people: 6,
+    //             price: 80,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '12',
+    //                     minutes: '30'
+    //                 },
+    //             ]
+    //         },
+    //         {
+    //             workingHours: '21:00 - 03:00',
+    //             day: new Date(2022, todayMonth, 28),
+    //             isOpen: true,
+    //             hasEvent: true,
+    //             deals: [
+    //                 {
+    //                     id: 1,
+    //                     maxPeople: 12,
+    //                     price: 240,
+    //                     description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
+    //                     beverageNum: 3
   
-                    },
-                ],
-                event: {
-                    eventName: 'Blues - Jazz βραδιές',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
-                    eventImg: LOGO_IMAGE
-                },
-                musics: [
-                    {
-                        id: 1,
-                        name: 'Jazz'
-                    }
-                ] ,
-                people: 8,
-                price: 100,
-                dayTimes: [
-                    {
-                        hours: '22',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '22',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '30'
-                    },
-                    {
-                        hours: '0',
-                        minutes: '00'
-                    }
-                ]
-            }
-        ]
-    },
+    //                 },
+    //             ],
+    //             event: {
+    //                 eventName: 'Blues - Jazz βραδιές',
+    //                 eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+    //                 eventImg: LOGO_IMAGE
+    //             },
+    //             musics: [
+    //                 {
+    //                     id: 1,
+    //                     name: 'Jazz'
+    //                 }
+    //             ] ,
+    //             people: 8,
+    //             price: 100,
+    //             dayTimes: [
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '22',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '00'
+    //                 },
+    //                 {
+    //                     hours: '23',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '30'
+    //                 },
+    //                 {
+    //                     hours: '0',
+    //                     minutes: '00'
+    //                 }
+    //             ]
+    //         }
+    //     ]
+    // },
     {
         id: 10,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
@@ -5446,8 +8672,8 @@ export let StorePageStoreMock: ListingStore[] = [
             about: 'Το Bar as Club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
             phone: ['2104903456', '2109485302', '2119458305'],
-  facebook: 'facebook',
-  instagram: 'instagram'
+            facebook: 'facebook',
+            instagram: 'instagram'
         },
         participationPoints: false,
         reviewsDetail: [
@@ -5965,7 +9191,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 },
                 {
                     id: 2,
-                    name: 'Κεντρική Αίθουσα',
+                    name: 'Κεντρικό Σαλέ',
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b1',
@@ -6235,7 +9461,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 seatsInfo: [
                     {
                         id: 'g1',
-                        name: 'Εσωτερικός χώρος',
+                        name: 'VIP',
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
@@ -6249,7 +9475,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         id: 'g2',
-                        name: 'Έξωτερικός χώρος',
+                        name: 'VIP',
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
@@ -6263,7 +9489,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         id: 'g3',
-                        name: 'Ταράτσα',
+                        name: 'VIP',
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
@@ -6285,7 +9511,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                     {
                         id: 'g4',
-                        name: 'Αυλή',
+                        name: 'VIP',
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
@@ -6296,7 +9522,647 @@ export let StorePageStoreMock: ListingStore[] = [
                                 seatName: BarSeatsNameEnum.POUF
                             }
                         ]
-                    }
+                    },
+                    {
+                        id: 'g5',
+                        name: 'VIP',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g6',
+                        name: 'VIP',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g7',
+                        name: 'VIP',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g8',
+                        name: 'VIP',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g9',
+                        name: 'VIP',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g10',
+                        name: 'VIP',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g11',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g12',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g13',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g14',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g15',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g16',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g17',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g18',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g19',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g20',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g21',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g22',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g23',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g24',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g25',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g26',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g27',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g28',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g29',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g30',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g31',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g32',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g33',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g34',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g35',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g36',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g37',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g38',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g39',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g40',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g41',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g42',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g43',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g44',
+                        name: 'Κεντρικό Σαλέ',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 5,
+                                maxPeople: 5,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    },
                 ]
             }
         },
@@ -6342,7 +10208,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 },
                 {
                     id: 2,
-                    name: 'Κεντρική Αίθουσα',
+                    name: 'Κεντρικό Σαλέ',
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b1',
@@ -6731,7 +10597,557 @@ export let StorePageStoreMock: ListingStore[] = [
                                 minPrice: 551
                             }
                         ]
-                    }
+                    },
+                    {
+                        id: 'g5',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g6',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g7',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g8',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g9',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g10',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g11',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g12',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g13',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g14',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g15',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g16',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g17',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g18',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g19',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g20',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g21',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g22',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g23',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g24',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g25',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g26',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g27',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g28',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g29',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g30',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g31',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g32',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g33',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g34',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g35',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g36',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g37',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g38',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g39',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g40',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g41',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '4-6 ατόμα',
+                                minPeople: 4,
+                                maxPeople: 6,
+                                minPrice: 300
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g42',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '5-6 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 6,
+                                minPrice: 350
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g43',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '3-6 ατόμα',
+                                minPeople: 3,
+                                maxPeople: 6,
+                                minPrice: 520,
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '5-8 ατόμα',
+                                minPeople: 5,
+                                maxPeople: 8,
+                                minPrice: 550,
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g44',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '6-8 ατόμα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 551
+                            }
+                        ]
+                    },
                 ]
             }
         },
@@ -7236,56 +11652,56 @@ export let ReservationsValidMock: Reservations[] = [
         noShow: false
         // storeOpen: true
     },
-    {
-        id: 6,
-        dealId: 0,
-        reservationNumber: '04ofkds09f',
-        dealDescription: null,
-        cancelled: false,
-        address: {
-            address: 'Αδελφών Πιερράκου 50',
-            city: 'Ζωγράφου',
-            postalCode: '157 71',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        comment: '',
-        storeId: 7,
-        couponcode: '',
-        discount: '0',
-        fullname: 'Επαμεινώνδας Αγονιακ',
-        people: 8,
-        phone: '6903784567',
-        pointsburned: 0,
-        price: 0,
-        bottles: 0,
-        storeName: 'Bar Plan',
-        storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, todayMonth, 24, 22, 30),
-        storeAttachmentId: BARS_IMAGE,
-        storeBannerId: BANNER_BAR,
-        pointswon: 250,
-        reservationSeatsInfo: {
-            studentPass: false,
-            selectedSeatsInfo: [
-                {
-                    id: 'g2',
-                    infoId: 'g2_info_1',
-                    people: '5-6 ατόμα',
-                    minPeople: 5,
-                    maxPeople: 6,
-                    minPrice: 350,
-                    seatName: BarSeatsNameEnum.SUNBEDS
-                }
-            ]
-        },
-        reservationBarSeatsInfo: null,
-        confirmed: true,
-        noShow: false
-        // storeOpen: true
-    },
+    // {
+    //     id: 6,
+    //     dealId: 0,
+    //     reservationNumber: '04ofkds09f',
+    //     dealDescription: null,
+    //     cancelled: false,
+    //     address: {
+    //         address: 'Αδελφών Πιερράκου 50',
+    //         city: 'Ζωγράφου',
+    //         postalCode: '157 71',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     comment: '',
+    //     storeId: 7,
+    //     couponcode: '',
+    //     discount: '0',
+    //     fullname: 'Επαμεινώνδας Αγονιακ',
+    //     people: 8,
+    //     phone: '6903784567',
+    //     pointsburned: 0,
+    //     price: 0,
+    //     bottles: 0,
+    //     storeName: 'Bar Plan',
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     wishDate: new Date(2022, todayMonth, 24, 22, 30),
+    //     storeAttachmentId: BARS_IMAGE,
+    //     storeBannerId: BANNER_BAR,
+    //     pointswon: 250,
+    //     reservationSeatsInfo: {
+    //         studentPass: false,
+    //         selectedSeatsInfo: [
+    //             {
+    //                 id: 'g2',
+    //                 infoId: 'g2_info_1',
+    //                 people: '5-6 ατόμα',
+    //                 minPeople: 5,
+    //                 maxPeople: 6,
+    //                 minPrice: 350,
+    //                 seatName: BarSeatsNameEnum.SUNBEDS
+    //             }
+    //         ]
+    //     },
+    //     reservationBarSeatsInfo: null,
+    //     confirmed: true,
+    //     noShow: false
+    //     // storeOpen: true
+    // },
     {
         id: 7,
         dealId: 0,
@@ -7409,55 +11825,55 @@ export let ReservationsValidMock: Reservations[] = [
         noShow: false
         // storeOpen: true
     },
-    {
-        id: 10,
-        dealId: 0,
-        reservationNumber: '04kfad94',
-        dealDescription: null,
-        cancelled: false,
-        address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Φάληρο',
-            postalCode: '13123',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
-        storeId: 9,
-        couponcode: '',
-        discount: '',
-        fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 0,
-        phone: '6934534093',
-        pointsburned: 0,
-        price: 0,
-        bottles: 0,
-        storeName: 'Bar Both as Club',
-        storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, todayMonth, 25, 0, 30),
-        storeAttachmentId: BARS_IMAGE,
-        storeBannerId: BANNER_BAR,
-        pointswon: 250,
-        reservationSeatsInfo: {
-            studentPass: false,
-            selectedSeatsInfo: [
-                {
-                    id: 'g1',
-                    infoId: 'g1_info_1',
-                    people: '4-6 ατόμα',
-                    minPeople: 4,
-                    maxPeople: 6,
-                    minPrice: 300
-                }
-            ]
-        },
-        reservationBarSeatsInfo: null,
-        confirmed: true,
-        noShow: false
-        // storeOpen: true
-    },
+    // {
+    //     id: 10,
+    //     dealId: 0,
+    //     reservationNumber: '04kfad94',
+    //     dealDescription: null,
+    //     cancelled: false,
+    //     address: {
+    //         address: 'Κώστα Βάρναλη 67',
+    //         city: 'Φάληρο',
+    //         postalCode: '13123',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
+    //     storeId: 9,
+    //     couponcode: '',
+    //     discount: '',
+    //     fullname: 'Αλέξανδρος Ρεζερβάκης',
+    //     people: 0,
+    //     phone: '6934534093',
+    //     pointsburned: 0,
+    //     price: 0,
+    //     bottles: 0,
+    //     storeName: 'Bar Both as Club',
+    //     storeType: StoreTypeIdEnum.BAR_CLUBS,
+    //     wishDate: new Date(2022, todayMonth, 25, 0, 30),
+    //     storeAttachmentId: BARS_IMAGE,
+    //     storeBannerId: BANNER_BAR,
+    //     pointswon: 250,
+    //     reservationSeatsInfo: {
+    //         studentPass: false,
+    //         selectedSeatsInfo: [
+    //             {
+    //                 id: 'g1',
+    //                 infoId: 'g1_info_1',
+    //                 people: '4-6 ατόμα',
+    //                 minPeople: 4,
+    //                 maxPeople: 6,
+    //                 minPrice: 300
+    //             }
+    //         ]
+    //     },
+    //     reservationBarSeatsInfo: null,
+    //     confirmed: true,
+    //     noShow: false
+    //     // storeOpen: true
+    // },
     {
         id: 11,
         dealId: 0,
@@ -7532,175 +11948,175 @@ export let ReservationsValidMock: Reservations[] = [
         noShow: false
         // storeOpen: true
     },
-    {
-        id: 13,
-        dealId: 0,
-        reservationNumber: '123jd9d89',
-        dealDescription: null,
-        cancelled: false,
-        address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Φάληρο',
-            postalCode: '13123',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
-        storeId: 9,
-        couponcode: '',
-        discount: '',
-        fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 12,
-        phone: '6933214567',
-        pointsburned: 0,
-        price: 400,
-        bottles: 3,
-        storeName: 'Bar Both as Club',
-        storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, todayMonth, 25, 0, 30),
-        storeAttachmentId: BARS_IMAGE,
-        storeBannerId: BANNER_BAR,
-        pointswon: 250,
-        reservationSeatsInfo: null,
-        reservationBarSeatsInfo: null,
-        confirmed: true,
-        noShow: false
-        // storeOpen: true
-    },
-    {
-        id: 14,
-        dealId: 0,
-        reservationNumber: '349fif9',
-        dealDescription: null,
-        cancelled: false,
-        address: {
-            address: 'Αδελφών Πιερράκου 50',
-            city: 'Ζωγράφου',
-            postalCode: '157 71',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        comment: '',
-        storeId: 8,
-        couponcode: '',
-        discount: '0',
-        fullname: 'Επαμεινώνδας Τρελός',
-        people: 8,
-        phone: '6932346567',
-        pointsburned: 0,
-        price: 0,
-        bottles: 0,
-        storeName: 'Bar Both',
-        storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, todayMonth, 24, 22, 30),
-        storeAttachmentId: BARS_IMAGE,
-        storeBannerId: BANNER_BAR,
-        pointswon: 250,
-        reservationSeatsInfo: {
-            studentPass: false,
-            selectedSeatsInfo: [
-                {
-                    id: 'g2',
-                    infoId: 'g2_info_1',
-                    people: '5-6 ατόμα',
-                    minPeople: 5,
-                    maxPeople: 6,
-                    minPrice: 350,
-                    seatName: BarSeatsNameEnum.SUNBEDS
-                }
-            ]
-        },
-        reservationBarSeatsInfo: null,
-        confirmed: true,
-        noShow: false
-        // storeOpen: true
-    },
-    {
-        id: 15,
-        dealId: 0,
-        reservationNumber: '49fjvnxma',
-        dealDescription: null,
-        cancelled: false,
-        address: {
-            address: 'Αδελφών Πιερράκου 50',
-            city: 'Ζωγράφου',
-            postalCode: '157 71',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        comment: '',
-        storeId: 8,
-        couponcode: '',
-        discount: '0',
-        fullname: 'Επαμεινώνδας Άντε Γειά',
-        people: 8,
-        phone: '6934102967',
-        pointsburned: 0,
-        price: 0,
-        bottles: 0,
-        storeName: 'Bar Both',
-        storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, todayMonth, 24, 22, 30),
-        storeAttachmentId: BARS_IMAGE,
-        storeBannerId: BANNER_BAR,
-        pointswon: 250,
-        reservationSeatsInfo: null,
-        reservationBarSeatsInfo: {
-            selectedBarSeatsInfo: [
-                {
-                    id: 1,
-                    name: 'Εσωτερικός χώρος',
-                    barSeatsInfoDetails: [
-                        {
-                            infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
-                            maxPeople: 9,
-                            minPrice: 0,
-                            seatName: BarSeatsNameEnum.BARSEAT
-                        }
-                    ]
-                },
-                {
-                    id: 3,
-                    name: 'Ταράτσα',
-                    barSeatsInfoDetails: [
-                        {
-                            infoId: 'b7',
-                            people: '3 άτομα',
-                            minPeople: 3,
-                            maxPeople: 3,
-                            minPrice: 0,
-                            seatName: BarSeatsNameEnum.STAND
-                        },
-                    ]
-                },
-                {
-                    id: 4,
-                    name: 'Αυλή',
-                    barSeatsInfoDetails: [
-                        {
-                            infoId: 'b10',
-                            people: '8 άτομα',
-                            minPeople: 8,
-                            maxPeople: 8,
-                            minPrice: 80,
-                            seatName: BarSeatsNameEnum.TABLE
-                        }
-                    ]
-                }
-            ]
-        },
-        confirmed: true,
-        noShow: false
-        // storeOpen: true
-    },
+    // {
+    //     id: 13,
+    //     dealId: 0,
+    //     reservationNumber: '123jd9d89',
+    //     dealDescription: null,
+    //     cancelled: false,
+    //     address: {
+    //         address: 'Κώστα Βάρναλη 67',
+    //         city: 'Φάληρο',
+    //         postalCode: '13123',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
+    //     storeId: 9,
+    //     couponcode: '',
+    //     discount: '',
+    //     fullname: 'Αλέξανδρος Ρεζερβάκης',
+    //     people: 12,
+    //     phone: '6933214567',
+    //     pointsburned: 0,
+    //     price: 400,
+    //     bottles: 3,
+    //     storeName: 'Bar Both as Club',
+    //     storeType: StoreTypeIdEnum.BAR_CLUBS,
+    //     wishDate: new Date(2022, todayMonth, 25, 0, 30),
+    //     storeAttachmentId: BARS_IMAGE,
+    //     storeBannerId: BANNER_BAR,
+    //     pointswon: 250,
+    //     reservationSeatsInfo: null,
+    //     reservationBarSeatsInfo: null,
+    //     confirmed: true,
+    //     noShow: false
+    //     // storeOpen: true
+    // },
+    // {
+    //     id: 14,
+    //     dealId: 0,
+    //     reservationNumber: '349fif9',
+    //     dealDescription: null,
+    //     cancelled: false,
+    //     address: {
+    //         address: 'Αδελφών Πιερράκου 50',
+    //         city: 'Ζωγράφου',
+    //         postalCode: '157 71',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     comment: '',
+    //     storeId: 8,
+    //     couponcode: '',
+    //     discount: '0',
+    //     fullname: 'Επαμεινώνδας Τρελός',
+    //     people: 8,
+    //     phone: '6932346567',
+    //     pointsburned: 0,
+    //     price: 0,
+    //     bottles: 0,
+    //     storeName: 'Bar Both',
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     wishDate: new Date(2022, todayMonth, 24, 22, 30),
+    //     storeAttachmentId: BARS_IMAGE,
+    //     storeBannerId: BANNER_BAR,
+    //     pointswon: 250,
+    //     reservationSeatsInfo: {
+    //         studentPass: false,
+    //         selectedSeatsInfo: [
+    //             {
+    //                 id: 'g2',
+    //                 infoId: 'g2_info_1',
+    //                 people: '5-6 ατόμα',
+    //                 minPeople: 5,
+    //                 maxPeople: 6,
+    //                 minPrice: 350,
+    //                 seatName: BarSeatsNameEnum.SUNBEDS
+    //             }
+    //         ]
+    //     },
+    //     reservationBarSeatsInfo: null,
+    //     confirmed: true,
+    //     noShow: false
+    //     // storeOpen: true
+    // },
+    // {
+    //     id: 15,
+    //     dealId: 0,
+    //     reservationNumber: '49fjvnxma',
+    //     dealDescription: null,
+    //     cancelled: false,
+    //     address: {
+    //         address: 'Αδελφών Πιερράκου 50',
+    //         city: 'Ζωγράφου',
+    //         postalCode: '157 71',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     comment: '',
+    //     storeId: 8,
+    //     couponcode: '',
+    //     discount: '0',
+    //     fullname: 'Επαμεινώνδας Άντε Γειά',
+    //     people: 8,
+    //     phone: '6934102967',
+    //     pointsburned: 0,
+    //     price: 0,
+    //     bottles: 0,
+    //     storeName: 'Bar Both',
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     wishDate: new Date(2022, todayMonth, 24, 22, 30),
+    //     storeAttachmentId: BARS_IMAGE,
+    //     storeBannerId: BANNER_BAR,
+    //     pointswon: 250,
+    //     reservationSeatsInfo: null,
+    //     reservationBarSeatsInfo: {
+    //         selectedBarSeatsInfo: [
+    //             {
+    //                 id: 1,
+    //                 name: 'Εσωτερικός χώρος',
+    //                 barSeatsInfoDetails: [
+    //                     {
+    //                         infoId: 'b5',
+    //                         people: '6-9 άτομα',
+    //                         minPeople: 6,
+    //                         maxPeople: 9,
+    //                         minPrice: 0,
+    //                         seatName: BarSeatsNameEnum.BARSEAT
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 id: 3,
+    //                 name: 'Ταράτσα',
+    //                 barSeatsInfoDetails: [
+    //                     {
+    //                         infoId: 'b7',
+    //                         people: '3 άτομα',
+    //                         minPeople: 3,
+    //                         maxPeople: 3,
+    //                         minPrice: 0,
+    //                         seatName: BarSeatsNameEnum.STAND
+    //                     },
+    //                 ]
+    //             },
+    //             {
+    //                 id: 4,
+    //                 name: 'Αυλή',
+    //                 barSeatsInfoDetails: [
+    //                     {
+    //                         infoId: 'b10',
+    //                         people: '8 άτομα',
+    //                         minPeople: 8,
+    //                         maxPeople: 8,
+    //                         minPrice: 80,
+    //                         seatName: BarSeatsNameEnum.TABLE
+    //                     }
+    //                 ]
+    //             }
+    //         ]
+    //     },
+    //     confirmed: true,
+    //     noShow: false
+    //     // storeOpen: true
+    // },
     {
         id: 16,
         dealId: 0,
@@ -7738,60 +12154,60 @@ export let ReservationsValidMock: Reservations[] = [
         noShow: false
         // storeOpen: true
     },
-    {
-        id: 17,
-        dealId: 1,
-        reservationNumber: '123jdnmv9d',
-        dealDescription: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-        cancelled: false,
-        address: {
-            address: 'Αδελφών Πιερράκου 50',
-            city: 'Ζωγράφου',
-            postalCode: '157 71',
-            coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
-            }
-        },
-        comment: '',
-        storeId: 8,
-        couponcode: '',
-        discount: '0',
-        fullname: 'Επαμεινώνδας Και που είσαι',
-        people: 8,
-        phone: '6936758567',
-        pointsburned: 0,
-        price: 0,
-        bottles: 0,
-        storeName: 'Bar Both',
-        storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, todayMonth, 24, 22, 30),
-        storeAttachmentId: BARS_IMAGE,
-        storeBannerId: BANNER_BAR,
-        pointswon: 250,
-        reservationSeatsInfo: null,
-        reservationBarSeatsInfo: {
-            selectedBarSeatsInfo: [
-                {
-                    id: 1,
-                    name: 'Εσωτερικός χώρος',
-                    barSeatsInfoDetails: [
-                        {
-                            infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
-                            maxPeople: 9,
-                            minPrice: 0,
-                            seatName: BarSeatsNameEnum.BARSEAT
-                        }
-                    ]
-                }
-            ]
-        },
-        confirmed: true,
-        noShow: false
-        // storeOpen: true
-    },
+    // {
+    //     id: 17,
+    //     dealId: 1,
+    //     reservationNumber: '123jdnmv9d',
+    //     dealDescription: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+    //     cancelled: false,
+    //     address: {
+    //         address: 'Αδελφών Πιερράκου 50',
+    //         city: 'Ζωγράφου',
+    //         postalCode: '157 71',
+    //         coordinates: {
+    //             lat: 38.041344903423834,
+    //             lon: 23.688295746809814
+    //         }
+    //     },
+    //     comment: '',
+    //     storeId: 8,
+    //     couponcode: '',
+    //     discount: '0',
+    //     fullname: 'Επαμεινώνδας Και που είσαι',
+    //     people: 8,
+    //     phone: '6936758567',
+    //     pointsburned: 0,
+    //     price: 0,
+    //     bottles: 0,
+    //     storeName: 'Bar Both',
+    //     storeType: StoreTypeIdEnum.BARS,
+    //     wishDate: new Date(2022, todayMonth, 24, 22, 30),
+    //     storeAttachmentId: BARS_IMAGE,
+    //     storeBannerId: BANNER_BAR,
+    //     pointswon: 250,
+    //     reservationSeatsInfo: null,
+    //     reservationBarSeatsInfo: {
+    //         selectedBarSeatsInfo: [
+    //             {
+    //                 id: 1,
+    //                 name: 'Εσωτερικός χώρος',
+    //                 barSeatsInfoDetails: [
+    //                     {
+    //                         infoId: 'b5',
+    //                         people: '6-9 άτομα',
+    //                         minPeople: 6,
+    //                         maxPeople: 9,
+    //                         minPrice: 0,
+    //                         seatName: BarSeatsNameEnum.BARSEAT
+    //                     }
+    //                 ]
+    //             }
+    //         ]
+    //     },
+    //     confirmed: true,
+    //     noShow: false
+    //     // storeOpen: true
+    // },
     {
         id: 18,
         dealId: 1,
@@ -9495,8 +13911,72 @@ export let MUSIC: Music[] = [
     {
         id: 10,
         name: 'Mainstream Ελληνικά'
+    },
+    {
+        id: 11,
+        name: 'Alternative'
+    },
+    {
+        id: 12,
+        name: 'Rap'
+    },
+    {
+        id: 13,
+        name: 'Afro'
+    },
+    {
+        id: 14,
+        name: 'Hip Hop'
+    },
+    {
+        id: 15,
+        name: 'Trap'
+    },
+    {
+        id: 16,
+        name: 'Techno'
+    },
+    {
+        id: 17,
+        name: 'Reggae'
+    },
+    {
+        id: 18,
+        name: 'Disco'
+    },
+    {
+        id: 19,
+        name: 'Funk'
+    },
+    {
+        id: 20,
+        name: 'Latin'
+    },
+    {
+        id: 21,
+        name: 'Soul'
+    },
+    {
+        id: 22,
+        name: 'Jazz'
+    },
+    {
+        id: 23,
+        name: 'Electronic'
+    },
+    {
+        id: 24,
+        name: 'Blues'
+    },
+    {
+        id: 25,
+        name: 'Dance'
+    },
+    {
+        id: 26,
+        name: 'Chill'
     }
-]
+  ];
 
 // επιστρεφει τις τελευταιες 25 ενημερωσεις. ΘΑ μου ερχονται ηδη μαζι και με general και με user notitifcations. Αν ο χρηστης τις εχει διαβασει ολες ( αυτο θα γινεται στο backeend),
 // θα επιστρεφει αδειο πινακα. Αλλιως αν καποια δεν την εχει διαβασει δεν θα τις εμφανιζει. Θα ερχονται παντα οι 20 πιο προσφατες. Οποτε αν εχει διαβασει απο τις 20 πιο προσφατες τις 10, 
