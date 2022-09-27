@@ -4,6 +4,8 @@
 
 export const environment = {
   production: false,
+  primeColor: '#694dcf',
+  page_limit: 10,
   mapsKey: 'AIzaSyASFCvxQARnlzrlO_8a5McYWbxhrwSFLmg',
   // domain: 'https://reserve-admin-backend.herokuapp.com/rest/api',
   officialDomain: 'https://reserve-admin-backend.herokuapp.com/rest/api',
@@ -17,13 +19,17 @@ export const environment = {
       	login: '/user/login',
         logout: '/user/logout',
         register: '/user/register',
-        autologin: '/user/autologin',
+        autoLogin: '/auth/autoLogin',
         passwordreset: '/passwordreset/changepassword',
         facebookLogin: {
           part1: 'https://graph.facebook.com/',
           part2: '?fields=id,name,birthday,email,picture.width(720).height(720)&access_token='
         },
-        facebookRegister: '/user/registerFb'
+        facebookRegister: '/auth/facebookRegister',
+        googleRegister: '/auth/googleRegister'
+    },
+    profile: {
+      pointsEarned: '/profile/pointsEarned'
     },
     shared: {
       position: '/position',
@@ -48,7 +54,6 @@ export const environment = {
       reservation: '/reservation',
       Reservation: '/Reservation',
       cancelReservation: '/Reservation/cancelled',
-      pointsConfiguration: '/pointsConfiguration',
       reviews: '/Userreview/advanced/dto',
       userreview: '/Userreview',
       appreviewtype: '/appreviewtype',

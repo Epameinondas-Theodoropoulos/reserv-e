@@ -48,6 +48,6 @@ export interface ReviewReservation {
     storeName: string;
     address: Address;
     storeId: number;
-    storeAttachmentId: number;
-    storeBannerId: number;
+    storeAttachmentId: string;
+    storeBannerId: string;
 }

@@ -46,7 +46,7 @@ export class StoreStep3Service {
         }
 
         if(participationPoints) {
-            let points = POINTS_OFFERS.filter(p => p.storeId === storeId);
+            let points = POINTS_OFFERS.filter(p => p.storeType === storeId);
             return of(points)
             // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options)
             .pipe(
@@ -85,14 +85,8 @@ export class StoreStep3Service {
         return forkJoin({
             fullname: fullname.pipe(take(1)),
             phone: phone.pipe(            
-                map(userProperties => {
-                let phoneBackEnd: IonIntlTelInputModel = {
-                    dialCode: '+30',
-                    internationalNumber: '+306970665990',
-                    isoCode: 'gr',
-                    nationalNumber: '6970665990'
-                  }
-                  return phoneBackEnd; //null
+                map(phoneBackEnd => {
+                  return phoneBackEnd;
             }), take(1)),
         }).pipe(
             catchError(error => {

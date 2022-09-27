@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>602675641788-bit97ebd9ddrliggrnqcjm30fcg3l1oh.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.602675641788-bit97ebd9ddrliggrnqcjm30fcg3l1oh</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>602675641788-t124g9c1abt4qk6a8ei6hlmi8rkppb9r.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAWWawVe65l-eM77K1H9UOeo9TmlIy89vw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>602675641788</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.dafeol.reserve.app</string>
+	<key>PROJECT_ID</key>
+	<string>tranquil-hawk-355615</string>
+	<key>STORAGE_BUCKET</key>
+	<string>tranquil-hawk-355615.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:602675641788:ios:04f4a0b87e2cf096723fb9</string>
+</dict>
+</plist>

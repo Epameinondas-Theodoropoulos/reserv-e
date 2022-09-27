@@ -101,3 +101,9 @@ export enum ChargeEnum {
     SIMPLE = 'simple',
     PRENIUM = 'prenium'
 }
+
+export enum UserEnum {
+    STORE_USER = 'store-user',
+    ADMIN_USER = 'admin-user',
+    SIMPLE_USER = 'simpleUser'
+  }

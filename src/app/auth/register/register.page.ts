@@ -172,10 +172,8 @@ export class RegisterPage implements OnInit {
         
 
         authObs.subscribe(resData => {
-          console.log(resData);
           this.isLoading = false;
           loadingel.dismiss();
-          console.log(this.router.routerState)
           
           this.credentials.reset();
           this.navCtrl.navigateRoot("/home");

@@ -23,25 +23,19 @@ export class InfoServiceService {
   ) { }
 
 
-    fetchStoreReviews(storeId: number, from: string, page_number: number, page_limit: number): Observable<ReviewResp[]> {
-
-        const request = {
-            "sortField": "",
-            "sortOrder": "",
-            "totalRows": "0",
-            "totalPages": "0",
-            "requestedPage": "0",
-            "pageIndex": "0",
-            "pageSize": "0",
-            "filter": [
-                {
-                    "key": "storeid",
-                    "mark": "=",
-                    "value": storeId.toString()
-                }
-            ]
-        };
+    fetchStoreReviews(storeId: number, from: string, page_number: number, page_limit: number, classificationValue: ClassificationStars, onlyWithcomments: boolean): Observable<ReviewResp[]> {
         let URSS = _.cloneDeep(USER_REVIEWS_SPESIFIC_STORE);
+
+        if (classificationValue.value !== StarsClassificationEnum.default) {
+            if (classificationValue.value === StarsClassificationEnum.MoreStars) {
+                URSS = URSS.sort((a, b) => b.header.averageStars - a.header.averageStars);
+            } else {
+                URSS = URSS.sort((a, b) => a.header.averageStars - b.header.averageStars);
+            }
+        }
+
+        debugger;
+
         // this.datasource.slice((page_number * page_limit), (event.first + event.rows));
         let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
         let REVIEWS;
@@ -50,6 +44,8 @@ export class InfoServiceService {
         } else {
             REVIEWS = [];
         }
+
+
 
         return of(REVIEWS).pipe(
         // return this.appHttpClient.post(environment.endpoints.store.reviews, request).pipe(
@@ -67,8 +63,12 @@ export class InfoServiceService {
                         },
                         detail: review.detail
                     }
+
                     mappedReviews.push(mappedReview);
                 });
+                if (onlyWithcomments) {
+                    mappedReviews = mappedReviews.filter(ur => ur.header.comment);
+                }
                 return mappedReviews;
             }),
             catchError(error => {

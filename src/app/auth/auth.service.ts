@@ -1,16 +1,21 @@
 import { Injectable, OnDestroy } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "../../environments/environment";
-import { BehaviorSubject, from, of } from "rxjs";
+import { BehaviorSubject, EMPTY, forkJoin, from, Observable, of } from "rxjs";
 import { User } from "../shared/models/user.model";
-import { map, switchMap, take, tap } from "rxjs/operators";
+import { catchError, map, switchMap, take, tap } from "rxjs/operators";
 import { ApplicationHttpClient } from "../shared/services/base-data.service";
 import { StorageService } from "../shared/services/storage.service";
 import { faUserGraduate } from "@fortawesome/free-solid-svg-icons";
 import { IonIntlTelInputModel } from "ion-intl-tel-input";
 import { User as GoogleUser} from "@codetrix-studio/capacitor-google-auth/dist/esm/definitions";
-import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
+import { FacebookCurrentAccessTokenResponse, FacebookLogin, FacebookLoginPlugin, FacebookLoginResponse } from '@capacitor-community/facebook-login';
 import { GoogleAuth } from "@codetrix-studio/capacitor-google-auth";
+import { GoogleData } from "../shared/models/GoogleData.model";
+import { UserEnum } from "../shared/models/enums.model";
+import { FacebookData, FacebookOriginData } from "../shared/models/FacebookData.model";
+import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
+import { ModalController, NavController, ToastController } from '@ionic/angular';
 
 
 export interface AuthResponseData {
@@ -26,6 +31,8 @@ export interface AuthResponseData {
   },
   phone: IonIntlTelInputModel;
   image: string;
+  isFromFacebook?: boolean;
+  isFromGoogle?: boolean;
   // expiresIn: string;
   // registered?: boolean;
 }
@@ -36,14 +43,21 @@ export interface AuthResponseData {
 export class AuthService implements OnDestroy {
   // ta vgazoume giati tha kanoyme diaforetika twra to authentication.
   // ftiaxame to user.model.ts poy den to eixam prin
-    private _userIsAuthneticated: boolean = false ; // kanonika false. to kanoume tru gia na mhn patame synexeia login
-    private _userId: string = null;
-    private _user = new BehaviorSubject<User>(null);
-    private _isLogedWithGoogle = false;
-    private _isLogedWithFacebook = false;
-    private _FACEBOOK_PERMISSIONS = ['email', 'user_birthday']//, 'user_photos', 'user_gender'];
-    private fbLogin: FacebookLoginPlugin;
+  private _userIsAuthneticated: boolean = false ; // kanonika false. to kanoume tru gia na mhn patame synexeia login
+  private _userId: string = null;
+  private _user = new BehaviorSubject<User>(null);
+  private _isLogedWithGoogle = false;
+  private _isLogedWithFacebook = false;
+  private _FACEBOOK_PERMISSIONS = ['email', 'user_birthday']//, 'user_photos', 'user_gender'];
+  private fbLogin: FacebookLoginPlugin;
   // private activeLogoutTimer: any;
+
+  private phoneBackEnd: IonIntlTelInputModel = {
+    dialCode: '+30',
+    internationalNumber: '+306918888888',
+    isoCode: 'gr',
+    nationalNumber: '6918888888'
+  };
 
   get FACEBOOK_PERMISSIONS() {
     return this._FACEBOOK_PERMISSIONS;
@@ -57,7 +71,11 @@ export class AuthService implements OnDestroy {
     return this._isLogedWithFacebook;
   }
 
-  get userIsAuthneticated() {
+  get FACEBOOK_LOGIN() {
+    return this.fbLogin;
+  }
+
+  get userIsAuthneticated(): Observable<boolean> {
     return this._user.asObservable().pipe(
       map(user => {
         if (user) {
@@ -69,7 +87,7 @@ export class AuthService implements OnDestroy {
     );
   }
 
-  get userId() {
+  get userId(): Observable<number> {
     //  return this._userId;
     return this._user.asObservable().pipe(
       map(user => {
@@ -82,7 +100,7 @@ export class AuthService implements OnDestroy {
     );
   }
 
-  get token()
+  get token(): Observable<string>
   {
     return this._user.asObservable().pipe(
       map(user => {
@@ -95,7 +113,7 @@ export class AuthService implements OnDestroy {
     );
   }
 
-  get points() {
+  get points(): Observable<number> {
     return this._user.asObservable().pipe(
       map(user => {
         if(user) {
@@ -107,7 +125,10 @@ export class AuthService implements OnDestroy {
     )
   }
 
-  get fullname() {
+  get fullname(): Observable<{
+    firstname: string;
+    lastname: string;
+  }> {
     return this._user.asObservable().pipe(
       map(user => {
         if(user) {
@@ -119,7 +140,7 @@ export class AuthService implements OnDestroy {
     )
   }
 
-  get email() {
+  get email(): Observable<string> {
     return this._user.asObservable().pipe(
       map(user => {
         if(user) {
@@ -131,16 +152,10 @@ export class AuthService implements OnDestroy {
     )
   }
 
-  get phone() {
+  get phone(): Observable<IonIntlTelInputModel> {
     return this._user.asObservable().pipe(
       map(user => {
         if(user) {
-          // let phoneBackEnd: IonIntlTelInputModel = {
-          //   dialCode: '+30',
-          //   internationalNumber: '+306970564560',
-          //   isoCode: 'gr',
-          //   nationalNumber: '6970564560'
-          // }
           return user.phone;
         } else {
           return null;
@@ -149,7 +164,7 @@ export class AuthService implements OnDestroy {
     )
   }
 
-  get image() {
+  get image(): Observable<string> {
     return this._user.asObservable().pipe(
       map(user => {
         if(user) {
@@ -163,73 +178,146 @@ export class AuthService implements OnDestroy {
 
   constructor(
     private appHttpClient: ApplicationHttpClient,
-    private storage: StorageService
-    ) {}
+    private storage: StorageService,
+    private http: HttpClient,
+    private navCtrl: NavController,
+    private toastCtrl: ToastController
+    ) {
+      this.setupFbLogin();
+    }
 
-  autoLogin(guard?: string) {
+  autoLogin(guard?: string): Observable<boolean> {
     //to from pairnei ena promise kai thn akouei kai thn metatrepei se ena observable
+    // const FACEBOOK_CREDENTIALS = from(this.storage.get('FACEBOOK_CREDENTIALS'));
+    // const GOOGLE_CREDENTIALS = from(this.storage.get('GOOGLE_CREDENTIALS'));
+    // const authData = from(this.storage.get('authData'));
+    // return forkJoin([authData ,FACEBOOK_CREDENTIALS, ])
+    // .pipe(
+    //   switchMap(response => {
+    //     if(!response || !response[0] || !response[0].token || !response[0].userId) {
+    //       return of(null);
+    //     }
+
+    //     const reguralLogin = {
+    //       id: response[0].userId,
+    //       token: response[0].token
+    //     }
+
+    //     const facebookLogin = {
+    //       facebookUserId: response[1]?.userId, 
+    //       facebookToken: response[1]?.facebookToken,
+    //       isLogedWithFacebook: response[1]?.isLogedWithFacebook
+    //     }
+
+    //     if (false) {
+    //       // return this.loginFacebook(facebookLogin.facebookUserId, facebookLogin.facebookToken)
+    //       return from(this.reauthorizeLoginFacebook())
+    //       .pipe(
+    //         switchMap(loginFacebook => loginFacebook),
+    //         switchMap(() => this._user),
+    //         map(user => {
+    //           debugger;
+    //           if(guard === 'AuthGuard') {
+    //               return true;
+    //           }
+    //           debugger;
+    //           return !!user;
+    //         })
+    //       );
+    //     } else {
+    //       return of(true)
+    //       // return this.appHttpClient.post(environment.endpoints.auth.autologin, reguralLogin)
+    //       .pipe(
+    //         map(storedData => {
+    //           if(!storedData) {
+    //             return null;
+    //           }
+      
+    //           // const user = new User(
+    //           //   storedData.id,
+    //           //   storedData.email,
+    //           //   storedData.points,
+    //           //   storedData.fullname,
+    //           //   storedData.phone,
+    //           //   storedData.token,
+    //           // );
+    //           //prosorina giati apo tiw 22/10/21 den douleue to endpoint
+
+    //           const user = new User(
+    //             1,
+    //             'nondas90@gmail.com',
+    //             2000,
+    //             {
+    //               firstname: 'Epameinondas',
+    //               lastname: 'Theodoropoulos'
+    //             },
+    //             phoneBackEnd,
+    //             response[0].image,
+    //             'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38'
+    //           );
+    //           return user;
+    //         }),
+    //         tap((user: User) => {
+    //           if(user) {
+    //             this._user.next(user);
+    //             this.storeAuthData(user);
+    //             // this.autoLogout(user.tokenDuration);
+    //           }
+    //         }),
+    //         map(user => {
+    //           if(guard === 'AuthGuard') {
+    //               return true;
+    //           }
+    //           return !!user;
+    //         })
+    //       )
+    //     }
+        
+        
+    //   }),
+    // )
+
     return from(this.storage.get('authData'))
     .pipe(
-      switchMap(storedData => {
-        if(!storedData) {
+      switchMap(authData => {
+        if(!authData) {
           return of(null);
         }
         const request = {
-          id: storedData.userId,
-          token: storedData.token
+          id: authData.userId,
+          token: authData.token
         }
-        return of(true)
-        // return this.appHttpClient.post(environment.endpoints.auth.autologin, request)
-        .pipe(map((userData: any) => {
-          
-          // const storedData: AuthResponseData = {
-          //   id: userData.id,
-          //   email: userData.email,
-          //   token: userData.token,
-          //   points: userData.points,
-          //   fullname: {
-          //     firstname: userData.firstname,
-          //     lastname: userData.lastname
-          //   },
-          //   phone: userData.phone
-          // }
-          // return storedData;
-          return true; //prosorina giati apo tiw 22/10/21 den douleue to endpoint
-        }))
+        return of(authData)
+        // return this.appHttpClient.post(environment.endpoints.auth.autoLogin, request)
       }),
-      //I will need the map operator to convert that data I'm extracting from the storage to something I can use for actually creating a user object
-      map(storedData => {
+      map((storedData: any) => {
         if(!storedData) {
           return null;
         }
 
-        // const user = new User(
-        //   storedData.id,
-        //   storedData.email,
-        //   storedData.points,
-        //   storedData.fullname,
-        //   storedData.phone,
-        //   storedData.token,
-        // );
-        //prosorina giati apo tiw 22/10/21 den douleue to endpoint
-        let phoneBackEnd: IonIntlTelInputModel = {
-          dialCode: '+30',
-          internationalNumber: '+306970564560',
-          isoCode: 'gr',
-          nationalNumber: '6970564560'
-        };
         const user = new User(
-          1,
-          'nondas90@gmail.com',
-          2000,
-          {
-            firstname: 'Epameinondas',
-            lastname: 'Theodoropoulos'
-          },
-          phoneBackEnd,
+          storedData.userId,
+          storedData.email,
+          storedData.points,
+          storedData.fullname,
+          this.phoneBackEnd,
           storedData.image,
-          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38'
+          storedData.token,
         );
+
+        //prosorina giati apo tiw 22/10/21 den douleue to endpoint
+        // const user = new User(
+        //   1,
+        //   'nondas90@gmail.com',
+        //   2000,
+        //   {
+        //     firstname: 'Epameinondas',
+        //     lastname: 'Theodoropoulos'
+        //   },
+        //   this.phoneBackEnd,
+        //   storedData.image,
+        //   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38'
+        // );
         return user;
       }),
       tap((user: User) => {
@@ -244,54 +332,43 @@ export class AuthService implements OnDestroy {
             return true;
         }
         return !!user;
+      }),
+      catchError(error => {
+        this.showErrorToast();
+        return of(false)
       })
     );
   }
 
-  
-/*private autoLogout(duration: number)
-  {
-    if(this.activeLogoutTimer)
-    {
-      clearTimeout(this.activeLogoutTimer);
-    }
-    this.activeLogoutTimer = setTimeout(() => {
-      this.logout();
-    }, duration);
-  }
-*/
-  
-
-
-  login(credentials: {username, password}) {
-    // twra epeidh tha kanoyme kanoniko login tha to valoyme se allo shmeio
-    this._userIsAuthneticated = true;
-    const request = credentials
-    // {
-    //   "username":"simple",
-    //   "password":"gala!@222"
-    // }
-    this.autosetAuthData(); //prosorina giati apo tiw 22/10/21 den douleue to endpoint
-    return this.appHttpClient.post(environment.endpoints.auth.login, request)
-    .pipe(
-      map((userData: any) => {
-        let userMappedData: AuthResponseData = {
-          id: userData.id,
-          email: userData.email,
-          token: userData.token,
-          points: userData.points,
-          fullname: {
-            firstname: userData.firstname,
-            lastname: userData.lastname
-          },
-          phone: userData.phone,
-          image: userData.image
-        }
-        return userMappedData;
-      }),
-      tap(this.setUserData.bind(this))
-    )
-  }
+  // login(credentials: {username, password}): Observable<AuthResponseData> {
+  //   // twra epeidh tha kanoyme kanoniko login tha to valoyme se allo shmeio
+  //   this._userIsAuthneticated = true;
+  //   const request = credentials
+  //   // {
+  //   //   "username":"simple",
+  //   //   "password":"gala!@222"
+  //   // }
+  //   this.autosetAuthData(); //prosorina giati apo tiw 22/10/21 den douleue to endpoint
+  //   return this.appHttpClient.post(environment.endpoints.auth.login, request)
+  //   .pipe(
+  //     map((userData: any) => {
+  //       let userMappedData: AuthResponseData = {
+  //         id: userData.id,
+  //         email: userData.email,
+  //         token: userData.token,
+  //         points: userData.points,
+  //         fullname: {
+  //           firstname: userData.firstname,
+  //           lastname: userData.lastname
+  //         },
+  //         phone: userData.phone,
+  //         image: userData.image
+  //       }
+  //       return userMappedData;
+  //     }),
+  //     tap(this.setUserData.bind(this))
+  //   )
+  // }
 
   logout() {
     if(this._isLogedWithFacebook) {
@@ -309,16 +386,43 @@ export class AuthService implements OnDestroy {
       )
   }
 
-  async logoutFacebook() {
+  async logoutFacebook(): Promise<void> {
     await this.fbLogin.logout();
   }
 
-  async logoutGoogle() {
-    await GoogleAuth.signOut();
+  async reauthorizeFacebook(): Promise<void> {
+    let test = await this.fbLogin.reauthorize();
+    console.log(test)
   }
 
+  async getCurrentTokenReauthorizeFacebook() {
+    const result: FacebookCurrentAccessTokenResponse = await this.fbLogin.getCurrentAccessToken();
+    console.log('AUTLOGIN-CURRENTACCESS-FACEBOOK: ', result)
+    debugger;
+    return this.loginFacebook(result.accessToken?.userId, result.accessToken?.token)
+  }
+
+  async reauthorizeLoginFacebook() {
+    const FACEBOOK_PERMISSIONS = this.FACEBOOK_PERMISSIONS;
+    const result: FacebookLoginResponse = await this.fbLogin.login({ permissions: FACEBOOK_PERMISSIONS });
+    console.log('AUTLOGIN-LOGIN-FACEBOOK: ', result);
+    debugger;
+    return this.getCurrentTokenReauthorizeFacebook();
+  }
+
+  async refreshGoogle(): Promise<void> {
+    const authentication = await GoogleAuth.refresh();
+  }
+
+  async setupFbLogin(): Promise<void> {
+    this.fbLogin = FacebookLogin;
+  }
+
+  async logoutGoogle(): Promise<void> {
+    await GoogleAuth.signOut();
+  }
   
-  signup(credentials: {email, password, firstname, lastname}) {
+  signup(credentials: {email, password, firstname, lastname}): Observable<AuthResponseData> {
     credentials['role'] = 'simple-user';
     const request = credentials;
     return this.appHttpClient
@@ -343,39 +447,45 @@ export class AuthService implements OnDestroy {
       );
   }
 
-  deleteAccount() {
-    
-  }
-
-  loginFacebook(userId: string, token: string) {
+  loginFacebook(userId: string, token: string): Observable<boolean> {
+    this.storage.set('FACEBOOK_CREDENTIALS', {facebookUserId: userId, facebookToken: token, isLogedWithFacebook: true});
     return this.appHttpClient.getFacebook(userId, token)
     .pipe(
-      map((resp: any) => {
-        console.table(resp)
+      map((resp: FacebookOriginData) => {
+        console.log('FacebookOriginData: ', resp)
         const parseName: any = this.parseName(resp.name);
         const credentials = {
           email: resp.email,
           firstname: parseName.firstName,
           lastname: parseName.lastName,
           token: token,
+          facebookUserId: userId,
           image: resp.picture.data.url
         }
-        this._isLogedWithFacebook = true;
         return credentials;
       }),
       switchMap(credentials => {
         return this.signupFacebook(credentials);
+      }),
+      map(r => {
+        console.log(!!r)
+        return !!r;
+      }),
+      catchError(error => {
+        return of(false)
       })
     )
   }
 
-  loginGoogle(user: GoogleUser) {
-    
-    const parseName: any = this.parseName(user.name);
+  loginGoogle(user): Observable<AuthResponseData> {
+    const googleName: string = user.name ? user.name : user.displayName;
+    const parseName: any = this.parseName(googleName);
     const credentials = {
       authentication: {
-        accessToken: user.authentication.accessToken,
-        idToken: user.authentication.idToken
+        accessToken: user.authentication?.accessToken,
+        idToken: user.authentication?.idToken,
+        expires: user.authentication?.expires,
+        expires_in: user.authentication?.expires_in
       },
       email: user.email,
       firstname: parseName.firstName,
@@ -384,101 +494,179 @@ export class AuthService implements OnDestroy {
       image: user.imageUrl
     }
     console.log(credentials)
-    this._isLogedWithGoogle = true;
     return this.signupGoogle(credentials);
   }
 
-  signupGoogle(credentials: {authentication: {accessToken: string, idToken: string}, email: string, firstname: string, lastname: string, serverAuthCode: string, image: string}) {
-    credentials['role'] = 'simpleUser';
-    const request = credentials;
+  signupGoogle(credentials: {authentication: {accessToken: string, idToken: string, expires: number, expires_in: number}, email: string, firstname: string, lastname: string, serverAuthCode: string, image: string}) {
     console.log('Google Credentials: ', credentials);
-
-    return from (this.getBase64ImageFromUrl(credentials.image)
-    .catch(err => console.error(err))
-    ).pipe(
+    this.storage.set('GOOGLE_CREDENTIALS', credentials);
+    return this.getBase64ImageFromUrl(credentials.image)
+    .pipe(
       switchMap((base64Image) => {
         const image: string = base64Image ? base64Image : 'https://swiperjs.com/demos/images/nature-1.jpg';
-        // return this.appHttpClient.post(environment.endpoints.auth.googleRegister, request )
+        const googleData: GoogleData = {
+          authentication: {
+            accessToken: credentials.authentication.accessToken,
+            idToken: credentials.authentication.idToken
+          },
+          email: credentials.email,
+          firstName: credentials.firstname,
+          lastName: credentials.lastname,
+          serverAuthCode: credentials.serverAuthCode,
+          image: image,
+          role: UserEnum.SIMPLE_USER
+        };
+        // return this.http.post(environment.officialDomain + environment.endpoints.auth.googleRegister, googleData)
         return of(true)
         .pipe(
-          map((userData: any) => {
-            let phoneBackEnd: IonIntlTelInputModel = {
-              dialCode: '+30',
-              internationalNumber: '+306970564560',
-              isoCode: 'gr',
-              nationalNumber: '6970564560'
-            };
+          map((userData: AuthResponseData | boolean) => {
+            console.log('userData: ', userData);
 
-            let userMappedData: AuthResponseData = {
+            const userMappedDataDemo: AuthResponseData = {
               id: 389, //userData.id, mexri na ftiaxtei
               email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
-              token: credentials.authentication.accessToken, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
+              token: credentials.authentication.idToken, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
               points: 2000, //userData.points, mexri na ftiaxtei
               fullname: {
                 firstname: credentials.firstname, //kanonika to pairnoume apo to backend
                 lastname: credentials.lastname //kanonika to pairnoume apo to backend
               },
-              phone: phoneBackEnd,//userData.phone mexri na ftiaxtei,
-              image: image//"https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
-            }
-            return userMappedData;
+              phone: this.phoneBackEnd,//userData.phone mexri na ftiaxtei,
+              image: image, //"https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
+              isFromGoogle: true,
+              isFromFacebook: false,
+            };
+            // const userMappedData: AuthResponseData = {
+            //   ...userData,
+            //   phone: this.phoneBackEnd,
+            //   isFromFacebook: false,
+            //   isFromGoogle: true
+            // };
+            this._isLogedWithGoogle = true;
+            return userMappedDataDemo;
           }),
           tap(this.setUserData.bind(this)) //tap into that observable chain and execute some code
         );
+      }),
+      catchError(error => {
+        return of(null)
       })
     )
 
 
   }
 
-  signupFacebook(credentials: {email: string, firstname: string, lastname: string, token: string, image: string}) {
-    credentials['role'] = 'simpleUser';
-    const request = credentials;
+  signupFacebook(credentials: {email: string, firstname: string, lastname: string, token: string, facebookUserId: string, image: string}): Observable<AuthResponseData> {
     console.log("Facebook Credentials: ", credentials)
-
-    // return this.appHttpClient.post(environment.endpoints.auth.facebookRegister, request )
-    return of(true)
+    // return from (this.getBase64ImageFromUrl(credentials.image)
+    // .catch(err => console.error(err))
+    // )
+    return this.getBase64ImageFromUrl(credentials.image)
     .pipe(
-      map((userData: any) => {
-        let phoneBackEnd: IonIntlTelInputModel = {
-          dialCode: '+30',
-          internationalNumber: '+306970564560',
-          isoCode: 'gr',
-          nationalNumber: '6970564560'
+      switchMap((base64Image) => {
+        const image: string = base64Image ? base64Image : 'https://swiperjs.com/demos/images/nature-1.jpg';
+        const facebookData: FacebookData = {
+          email: credentials.email,
+          firstName: credentials.firstname,
+          lastName: credentials.lastname,
+          token: credentials.token,
+          role: UserEnum.SIMPLE_USER,
+          image: image
         };
 
-        let userMappedData: AuthResponseData = {
-          id: 345, //userData.id, mexri na ftiaxtei
-          email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
-          token: credentials.token, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
-          points: 2000, //userData.points, mexri na ftiaxtei
-          fullname: {
-            firstname: credentials.firstname, //kanonika to pairnoume apo to backend
-            lastname: credentials.lastname //kanonika to pairnoume apo to backend
-          },
-          phone: phoneBackEnd, //userData.phone mexri na ftiaxtei
-          image: credentials.image//"https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
-        }
-        return userMappedData;
-      }),
-      tap(this.setUserData.bind(this)) //tap into that observable chain and execute some code
-    );
+        // return this.http.post(environment.officialDomain + environment.endpoints.auth.facebookRegister, facebookData)
+        return of(true)
+        .pipe(
+          map((userData: AuthResponseData | boolean) => {
+            if (!userData) {
+              return null;
+            }
+            console.log('userData: ', userData);
+    
+            const userMappedDataDemo: AuthResponseData = {
+              id: 345, //userData.id, mexri na ftiaxtei
+              email: credentials.email, //pros to paron . kanonika to pairnoume apo to backend
+              token: credentials.token, //pros to paron . kanonika to stelnoume gia epivevaisi sto backend
+              points: 2000, //userData.points, mexri na ftiaxtei
+              fullname: {
+                firstname: credentials.firstname, //kanonika to pairnoume apo to backend
+                lastname: credentials.lastname //kanonika to pairnoume apo to backend
+              },
+              phone: this.phoneBackEnd, //userData.phone mexri na ftiaxtei
+              image: credentials.image,//"https://lh3.googleusercontent.com/a-/AOh14GjoFaD6gV8pXrjjBOebTu71XOXManpnysgN2Mck=s96-c" ////userData.image mexri na ftiaxtei,
+              isFromFacebook: true,
+              isFromGoogle: false
+            };
+
+            // const userMappedData: AuthResponseData = {
+            //   ...userData,
+            //   phone: this.phoneBackEnd,
+            //   isFromFacebook: true,
+            //   isFromGoogle: false
+            // };
+            this._isLogedWithFacebook = true;
+            return userMappedDataDemo;
+          }),
+          tap(this.setUserData.bind(this)), //tap into that observable chain and execute some code
+          catchError(error => {
+            return of(null)
+          })
+        );
+      })
+    )
+ 
   }
 
-  async getBase64ImageFromUrl(imageUrl) {
-    let res = await fetch(imageUrl);
-    let blob = await res.blob();
+  // return from (this.getBase64ImageFromUrl(credentials.image)
+  // .catch(err => console.error(err))
+  // ).pipe(
+  //   switchMap((base64Image) => {
+// gia na paizei me to apo katw
+
+
+  // async getBase64ImageFromUrl2(imageUrl): Promise<string> {
+
+  //   let res = await fetch(imageUrl);
+  //   let blob = await res.blob();
   
-    return new Promise<string>((resolve, reject) => {
-      let reader  = new FileReader();
-      reader.addEventListener("load", () => {
-          resolve(reader.result as string);
-      }, false);
+  //   return new Promise<string>((resolve, reject) => {
+  //     let reader = new FileReader();
+  //     reader.onload = () => {
+  //         resolve(reader.result as string);
+  //     };
   
-      reader.onerror = () => {
-        return reject(this);
-      };
-      reader.readAsDataURL(blob);
+  //     reader.onerror = () => {
+  //       return reject(this);
+  //     };
+  //     reader.readAsDataURL(blob);
+  //   })
+  // }
+
+  getBase64ImageFromUrl(imageUrl): Observable<any> {
+    return this.http.get(imageUrl, { 
+      responseType: 'blob' })
+    .pipe(
+      switchMap(blob => {
+        return this.getImage(blob);
+      }),
+      catchError(error => {
+        return of(null);
+      })
+    )
+  }
+
+  getImage(blob): Observable<string> {
+    const reader = new FileReader();
+    reader.readAsDataURL(blob);
+
+    return new Observable((obs) => {
+      reader.onload = () => {
+        if( !reader ||!reader?.result) {
+          obs.error('https://swiperjs.com/demos/images/nature-1.jpg');
+        }
+        obs.next(reader.result as string);
+        obs.complete();
+      }
     })
   }
 
@@ -503,38 +691,30 @@ export class AuthService implements OnDestroy {
         }
     }
     return result;
-}
+  }
 
-  private setUserData(userData: AuthResponseData) {
-    const user = new User(
-      userData.id,
-      userData.email,
-      userData.points,
-      userData.fullname,
-      userData.phone,
-      userData.image,
-      userData.token
-    ); 
-    
-    // const user = new User(
-    //   1,
-    //   'nondas90@gmail.com',
-    //   2000,
-    //   {
-    //     firstname: 'Epameinondas',
-    //     lastname: 'Theodoropoulos'
-    //   },
-    //   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
-    //   '6970564560'
-    // ); //prosoroina giati apo 22/10/21 den douleuei to endpoint
-
+  private setUserData(userData: AuthResponseData): void {
+    let user: User;
+    if (userData) {
+      user = new User(
+        userData.id,
+        userData.email,
+        userData.points,
+        userData.fullname,
+        userData.phone,
+        userData.image,
+        userData.token
+      );
+    }
+ 
     this._user.next(user);
     // this.autoLogout(user.tokenDuration);
-    this.storeAuthData(user);
+    if (user) {
+      this.storeAuthData(user);
+    }
   }
   
-  private storeAuthData(user: User)
-  {
+  private storeAuthData(user: User): void {
     const data = {
       userId: user.id,
       token: user.token,
@@ -542,33 +722,27 @@ export class AuthService implements OnDestroy {
       points: user.points,
       fullname: user.fullname,
       phone: user.phone,
-      image: user.image
+      image: user.image,
     };
     this.storage.set('authData', data); // to theloume gia to autologin
   }
 
   //prosorina giati apo tiw 22/10/21 den douleue to endpoint
-  autosetAuthData() {
-    let phoneBackEnd: IonIntlTelInputModel = {
-      dialCode: '+30',
-      internationalNumber: '+306970564560',
-      isoCode: 'gr',
-      nationalNumber: '6970564560'
-    };
-    const data = {
-      userId: 1,
-      token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
-      email: 'nondas90@gmail.com',
-      points: 2000,
-      fullname: {
-        firstname: 'Epameinondas',
-        lastname: 'Theodoropoulos'
-      },
-      phone: phoneBackEnd,
-      image: "https://swiperjs.com/demos/images/nature-6.jpg"
-    };
-    this.storage.set('authData', data); 
-  }
+  // autosetAuthData() {
+  //   const data = {
+  //     userId: 1,
+  //     token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6InNpbXBsZSIsImVtYWlsIjoic2ltcGxlQGdtYWlsLmNvbSIsInJvbGUiOiJzaW1wbGVVc2VyIiwiZ3JvdXBzaWQiOiIwIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvc2lkIjoiOCIsIm5iZiI6MTYzMjE1NjgxMSwiZXhwIjoxNjMyMjAwMDExLCJpYXQiOjE2MzIxNTY4MTF9.8POGutTvbJ7aeOTQM3qFdRHOBakeuXksPoDwXqAlr38',
+  //     email: 'nondas90@gmail.com',
+  //     points: 2000,
+  //     fullname: {
+  //       firstname: 'Epameinondas',
+  //       lastname: 'Theodoropoulos'
+  //     },
+  //     phone: this.phoneBackEnd,
+  //     image: "https://swiperjs.com/demos/images/nature-6.jpg"
+  //   };
+  //   this.storage.set('authData', data); 
+  // }
 
   updateUserInfo(newUserInfo): void {
     from(this.storage.get('authData'))
@@ -634,8 +808,16 @@ export class AuthService implements OnDestroy {
     });
   }
 
-  ngOnDestroy()
-  {
+  async showErrorToast(): Promise<void> {
+    const toast = await this.toastCtrl.create({
+      message: `Δεν κατάφερε να γίνει σύνδεση στον λογαριασμό σας`,
+      duration: 1000,
+      color: 'danger'
+    })
+    await toast.present();
+  }
+
+  ngOnDestroy() {
     // if(this.activeLogoutTimer)
     // {
     //   clearTimeout(this.activeLogoutTimer);

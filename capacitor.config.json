@@ -1,5 +1,5 @@
 {
-  "appId": "com.dafeol.reserve.app",
+  "appId": "com.dafeol.reserve.app.official",
   "appName": "Reserve",
   "bundledWebRuntime": false,
   "npmClient": "npm",
@@ -15,7 +15,8 @@
     },
     "GoogleAuth": {
       "scopes": ["profile", "email"],
-      "serverClientId": "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
+      "androidClientId": "602675641788-5hndbv8cpinh95mo84mjsmmsajb4e0sr.apps.googleusercontent.com",
+      "serverClientId": "602675641788-5hndbv8cpinh95mo84mjsmmsajb4e0sr.apps.googleusercontent.com",
       "forceCodeForRefreshToken" : true
     }
   },

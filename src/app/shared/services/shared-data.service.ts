@@ -91,7 +91,8 @@ export class SharedDataService {
     getNotifications(): void {
       let interval$ = timer(0, 30000);
       interval$.pipe(
-        switchMap(() => this.fetchNotifications())
+        switchMap(() => this.authService.userIsAuthneticated),
+        switchMap((userIsAuthneticated) => this.fetchNotifications(userIsAuthneticated))
       ).subscribe(userNotifications => {
         console.log('FETCH_NOTIFICATIONS');
         this._notifications.next(userNotifications);
@@ -152,7 +153,7 @@ export class SharedDataService {
       );
   }
 
-    private fetchNotifications(): Observable<Notifications[]> {
+    private fetchNotifications(userIsAuthneticated: boolean): Observable<Notifications[]> {
       const not = _.cloneDeep(NOTIFICATIONS);
       return of(not)
       // return this.appHttpClient.get<Notifications[]>()

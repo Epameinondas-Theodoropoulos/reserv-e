@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "602675641788",
+    "project_id": "tranquil-hawk-355615",
+    "storage_bucket": "tranquil-hawk-355615.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:602675641788:android:3c7462c09c779b1c723fb9",
+        "android_client_info": {
+          "package_name": "com.dafeol.reserve.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "602675641788-t124g9c1abt4qk6a8ei6hlmi8rkppb9r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dafeol.reserve.app",
+            "certificate_hash": "45a160b082307a368c470612ff04d8e597f1079a"
+          }
+        },
+        {
+          "client_id": "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Pt9YRmCelDnBHKWtlSqjNx7IWCLeuko"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

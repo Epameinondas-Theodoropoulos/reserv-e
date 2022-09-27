@@ -22,14 +22,14 @@
       
       *ngIf="store.floorPlanEnabled && store.peopleEnabled"
      >
-      <ion-label>Reserve with Seat</ion-label>
+      <ion-label>Κράτηση με θέση</ion-label>
     </ion-segment-button>
     <ion-segment-button 
       [value]="floorPlanChoicesEnum.PEOPLE" 
        
       *ngIf="store.floorPlanEnabled && store.peopleEnabled"
     >
-      <ion-label>Reserve with People</ion-label>
+      <ion-label>Κανονική κράτηση</ion-label>
     </ion-segment-button>
   </ion-segment>
   
@@ -208,7 +208,7 @@
         (storeType === storeTypeIdEnum.CLUBS_BARS && !store.floorPlanEnabled && store.peopleEnabled)">
         <ion-item lines="full" class="item-margin">  
           <div class="chooce">
-            <ion-label slot="start" >Επιλέξτε ημέραs</ion-label>
+            <ion-label slot="start" >Επιλέξτε ημέρα</ion-label>
             
             <ion-label class="consum-text ion-text-right" slot="end" 
               *ngIf="storeSchedule && (

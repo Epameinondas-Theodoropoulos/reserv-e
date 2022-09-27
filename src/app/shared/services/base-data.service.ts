@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { FacebookOriginData } from '../models/FacebookData.model';
 
 
 export interface IRequestOptions {
@@ -87,9 +88,9 @@ export class ApplicationHttpClient {
         return this.api + endPoint;
     }
 
-    public getFacebook(userId: string, token: string) {
+    public getFacebook(userId: string, token: string): Observable<FacebookOriginData> {
         const url = environment.endpoints.auth.facebookLogin.part1 + userId + environment.endpoints.auth.facebookLogin.part2 + token;
-        return this.http.get(url);
+        return this.http.get<FacebookOriginData>(url);
     }
 
 }

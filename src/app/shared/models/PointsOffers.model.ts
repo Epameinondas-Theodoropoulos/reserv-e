@@ -4,7 +4,7 @@ export interface PointsOffers {
 }
 
 export interface PointsConfiguration {
-    storeId: number;
+    storeType?: number;
     text: string;
     value: number;
 }

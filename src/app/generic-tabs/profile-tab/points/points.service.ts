@@ -7,7 +7,7 @@ import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/
 import { ErrorService } from "src/app/shared/services/error.service";
 import { environment } from "src/environments/environment";
 import * as moment from 'moment';
-import { HttpParams } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { POINTS_CONFIGURATION, ReservationsValidMock } from "src/app/shared/services/mock-data.service";
 import { Reservations } from "src/app/shared/models/Reservations.model";
 import { PointsConfiguration, PointsOffers } from "src/app/shared/models/PointsOffers.model";
@@ -22,7 +22,8 @@ export class PointsService {
     constructor(
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
-        private errorService: ErrorService
+        private errorService: ErrorService,
+        private http: HttpClient
     ) {}
 
     get reservationsAllPoints(): Observable<{
@@ -37,10 +38,6 @@ export class PointsService {
 
     // get reservations() {
     //     return this._reservations$.asObservable().pipe(take(1));
-    // }
-
-    // get allPoints() {
-    //     return this._allPoints$.asObservable().pipe(take(1));
     // }
 
     fetchPoints(): Observable<number> {
@@ -85,24 +82,22 @@ export class PointsService {
     }
 
     fetchAllPointsOffersOneEndPoint(): Observable<PointsOffers> {
-        return of(POINTS_CONFIGURATION)
-        // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration)
+        // return of(POINTS_CONFIGURATION)
+        return this.http.get<PointsConfiguration[]>(environment.officialDomain + environment.endpoints.profile.pointsEarned)
         .pipe(
             map((allPointsArr: PointsConfiguration[]) => {
+                console.log('POINTS_CONFIGURATION: ', allPointsArr)
                 if( !allPointsArr || allPointsArr.length < 1) {
                     throw new Error(ErrorCodesEnum.NOT_FOUND);
                 }
-                const pointsInfo = allPointsArr.filter(points => points.storeId === 0)
-                const allPoints = allPointsArr.filter(points => points.storeId !== 0);
+                const pointsInfo = allPointsArr.filter(points => points.storeType === 0)
+                const allPoints = allPointsArr.filter(points => points.storeType !== 0);
                 const pointsOffers: PointsOffers = {
                     points: allPoints,
                     pointsInfo: pointsInfo
                 }
                 return pointsOffers;
             }),
-            // tap(pointsOffers => {
-            //     this._allPoints$.next(pointsOffers);
-            // }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Προβλημα με την εύρεση των προσφορών των πόντων','profile-tab/points');
                 return of(undefined);

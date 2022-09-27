@@ -54,6 +54,7 @@
 
   <div *ngIf="allStores.length > 0">
     <app-stores 
+    [fromPage]="'search-page'"
     [storeLoading]="loading" 
     [ListingStores]="allStores"  
     [filteredFlag]="filteredFlag" 

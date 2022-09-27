@@ -1,6 +1,6 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { LoadingController, MenuController, NavController, Platform } from '@ionic/angular';
+import { IonInfiniteScroll, LoadingController, MenuController, NavController, Platform } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { leavingAnimation } from '../../animation';
 import { InfoServiceService } from '../../services/info-service.service';
@@ -48,13 +48,23 @@ export class InfoPage implements OnInit, OnDestroy {
 
 
   @ViewChild('map') mapElement: ElementRef;
+  @ViewChild(IonInfiniteScroll) infiniteScroll: IonInfiniteScroll;
   map: any;
   address: string;
   latitude: number;
   longitude: number;
   detailTypeEnum = DetailTypeEnum;
-  onlyWithComments: boolean;
+  onlyWithComments: {
+    isChecked: boolean;
+    value: string;
+  } = {
+    isChecked: false,
+    value: 'isChecked'
+  };
   terms: string;
+  page_number: number = 1;
+  page_limit: number = 5;
+
 
   constructor (
     private infoServiceService: InfoServiceService,
@@ -74,7 +84,10 @@ export class InfoPage implements OnInit, OnDestroy {
     this.isLoading = true;
     this.isLoadingReviews = true;
     this.classificationValue = this.classificationValues[0];
-    this.onlyWithComments = false;
+    this.onlyWithComments = {
+      isChecked: false,
+      value: 'isChecked'
+    };
 
     this.route.queryParams.subscribe(queryParams => {
       this.fromPage = queryParams.fromPage;
@@ -109,14 +122,11 @@ export class InfoPage implements OnInit, OnDestroy {
             } else {
               this.loadMap();
             }
-            
           }
         },
         error => {
-          
           console.log(error)
         }))
-        
       }
     });
   }
@@ -126,7 +136,7 @@ export class InfoPage implements OnInit, OnDestroy {
   }
 
   loadMap(): void {
-    let position = new google.maps.LatLng(38.041344903423834, 23.688295746809814);
+    let position = new google.maps.LatLng(this.store.address.coordinates.lat, this.store.address.coordinates.lon);
     let mapOptions = {
       center: position,
       zoom: 15,
@@ -143,8 +153,8 @@ export class InfoPage implements OnInit, OnDestroy {
       position: position,
       title: this.store.name ,//tooltip,
       animation: google.maps.Animation.DROP,
-      longitude: 38.041344903423834,
-      latitude: 23.688295746809814
+      // longitude: 37.971625,
+      // latitude: 23.726379
     } 
     );
 
@@ -154,25 +164,25 @@ export class InfoPage implements OnInit, OnDestroy {
 
   addInfoWindowToMarker(marker): void {
 
-    let store: string;
-    switch(this.storeType){
-      case (StoreTypeIdEnum.CLUBS || StoreTypeIdEnum.CLUBS_BARS):
-         store = 'Club'
-         break;
-      case StoreTypeIdEnum.LIVESTAGES: 
-         store = 'Μπουζούκια'
-         break;
-      case StoreTypeIdEnum.RAKADIKA: 
-         store = 'Ρακάδικο'
-         break;
-      case (StoreTypeIdEnum.BARS || StoreTypeIdEnum.BAR_CLUBS): 
-        store = 'Bar-Beach Bars'
-        break;
-    }
+    // let store: string;
+    // switch(this.storeType){
+    //   case (StoreTypeIdEnum.CLUBS || StoreTypeIdEnum.CLUBS_BARS):
+    //      store = 'Club'
+    //      break;
+    //   case StoreTypeIdEnum.LIVESTAGES: 
+    //      store = 'Μπουζούκια'
+    //      break;
+    //   case StoreTypeIdEnum.RAKADIKA: 
+    //      store = 'Ρακάδικο'
+    //      break;
+    //   case (StoreTypeIdEnum.BARS || StoreTypeIdEnum.BAR_CLUBS): 
+    //     store = 'Bar-Beach Bars'
+    //     break;
+    // }
 
-    const infoWindowContent = '<ion-chip id="content" color="tertiary" outline (click)="navigateToStore()">' + 
+    const infoWindowContent = '<ion-chip id="content" style="--color: #694dcf; --background: black; font-weight: bold;">' + 
                                 '<ion-label>' + 
-                                marker.title + ' ' + store +
+                                marker.title +
                                 '</ion-label>' +
                               '</ion-chip>';
    
@@ -224,14 +234,12 @@ export class InfoPage implements OnInit, OnDestroy {
       this.isLoadingReviews = true;
     }
     
-    this.classificationValue = this.classificationValues[0];
-    this.onlyWithComments = false;
 
     const params = '?_page=' + this.page_number + '&_limit=' + this.page_limit;
 
     this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
       loadingEl.present();
-      this.subs.push(this.infoServiceService.fetchStoreReviews(this.store.id, this.fromTab+'/'+this.fromPage, this.page_number, this.page_limit).subscribe(reviews => {
+      this.subs.push(this.infoServiceService.fetchStoreReviews(this.store.id, this.fromTab+'/'+this.fromPage, this.page_number, this.page_limit, this.classificationValue, this.onlyWithComments.isChecked).subscribe(reviews => {
         // this.reviews = reviews;
 
         for (let i = 0; i < reviews.length; i++) {
@@ -240,6 +248,10 @@ export class InfoPage implements OnInit, OnDestroy {
 
         if (isFirstLoad) {
           event.target.complete();
+        }
+
+        if (reviews.length === 0) {
+          event.target.disabled = true;
         }
           
 
@@ -252,32 +264,43 @@ export class InfoPage implements OnInit, OnDestroy {
 
   }
 
-  url: string;
-  itemListData = [];
-  page_number = 1;
-  page_limit = 5;
+
 
   doInfinite(event) {
+    debugger;
     this.getReviews(true, event);
   }
 
   checkComment(): void {
-    this.filteredReviews();
+    debugger;
+    // this.filteredReviews();
+    this.page_number = 1;
+    this.reviews = [];
+    this.infiniteScroll.disabled = false;
+    this.getReviews(false, '');
   }
 
-  radioValueGroup(id: any, label: string): void {
-    this.classificationValue = this.classificationValues[id];
-    this.filteredReviews();
+  radioValueGroup(event: CustomEvent): void {
+    debugger;
+    if (!event.detail?.hasOwnProperty('checked')) {
+      this.classificationValue = this.classificationValues.find(cv => cv.value === event.detail?.value);
+      this.reviews = [];
+      this.page_number = 1;
+      this.infiniteScroll.disabled = false;
+      this.getReviews(false, '');
+    }
+
+    // this.filteredReviews();
   }
 
   filteredReviews(): void {
-    this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
-      loadingEl.present();
-      this.subs.push(this.infoServiceService.fetchStoreReviewsFiltered(this.store.id, this.onlyWithComments, this.classificationValue, this.fromTab+'/'+this.fromPage).subscribe(reviews => {
-        this.reviews = reviews;
-        loadingEl.dismiss();
-      }));
-    });
+    // this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
+    //   loadingEl.present();
+    //   this.subs.push(this.infoServiceService.fetchStoreReviewsFiltered(this.store.id, this.onlyWithComments, this.classificationValue, this.fromTab+'/'+this.fromPage).subscribe(reviews => {
+    //     this.reviews = reviews;
+    //     loadingEl.dismiss();
+    //   }));
+    // });
   }
 
   back(): void {

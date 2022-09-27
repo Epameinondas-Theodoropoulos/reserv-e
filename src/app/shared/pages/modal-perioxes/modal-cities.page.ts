@@ -39,12 +39,10 @@ export class ModalCitiesPage implements OnInit {
     private animationCtrl: AnimationController
     ) { }
 
-  ngOnInit() {
-
-
+  ngOnInit(): void {
   }
 
-  transformSubPerioxes(_areas: Areas[]) {
+  transformSubPerioxes(_areas: Areas[]): Areas[] {
     let Areas: Areas[] = _areas.map(_area => {
       let meroiFlag = false;
       if(_area.subAreas) {
@@ -67,7 +65,7 @@ export class ModalCitiesPage implements OnInit {
     return Areas;
   }
 
-  transformSubMeroi(_subArea: SubAreas[]) {
+  transformSubMeroi(_subArea: SubAreas[]): SubAreas[] {
     let subAreas: SubAreas[] = _subArea.map(_subArea => {
       let subArea:SubAreas = {
         id: _subArea.id,
@@ -154,8 +152,7 @@ export class ModalCitiesPage implements OnInit {
 
   }
 
-  subPerioxesClass1(perioxi,Areas) {
-
+  subPerioxesClass1(perioxi,Areas): boolean {
     if(perioxi.Areas && perioxi.open) {
       // Areas.classList.add('')
       // let anA = this.animationCtrl.create()
@@ -175,7 +172,7 @@ export class ModalCitiesPage implements OnInit {
     return false;
   }
 
-  subPerioxesClass2(perioxi,Areas) {
+  subPerioxesClass2(perioxi,Areas): boolean {
     console.log(Areas.classList)
     if(perioxi.Areas && !perioxi.open ) {
       
@@ -200,7 +197,7 @@ export class ModalCitiesPage implements OnInit {
     return false;
   }
 
-  toggleSection(index,Areas) {
+  toggleSection(index,Areas): void {
 
     // 
     // if(this.Cities[index].open) {
@@ -264,12 +261,12 @@ export class ModalCitiesPage implements OnInit {
     this.radioValue = this.currentCity.name;
   }
 
-  toggleSubPerioxes(index, subPerioxesIndex) {
+  toggleSubPerioxes(index, subPerioxesIndex): void {
     this.Cities[index].areas[subPerioxesIndex].open = !this.Cities[index].areas[subPerioxesIndex].open;
 
   }
 
-  changeSubPerioxes(subPerioxi: Areas) {
+  changeSubPerioxes(subPerioxi: Areas): void {
     if(subPerioxi.isChecked) {
       if(subPerioxi.subAreas) {
         subPerioxi.subAreas.map(subMeros => subMeros.isChecked = true)
@@ -305,7 +302,7 @@ export class ModalCitiesPage implements OnInit {
     }
   }
 
-  changeSubMeroi(subArea: SubAreas, area: Areas) {
+  changeSubMeroi(subArea: SubAreas, area: Areas): void {
 
     if(subArea.isChecked) {
       const index = this.subMeroiArr.indexOf(subArea);
@@ -343,7 +340,7 @@ export class ModalCitiesPage implements OnInit {
     }
   }
 
-  checkAll() {
+  checkAll(): void {
     if(this.checking) {
       this.resetFlag = true;
       this.currentCity.areas.map(subPerioxi => {
@@ -362,7 +359,7 @@ export class ModalCitiesPage implements OnInit {
     }
   }
 
-  closeModalPerioxes() {
+  closeModalPerioxes(): void {
     this.storage.get('perioxiData').then(perioxiData => {
       let data = {}
       if(perioxiData) {
@@ -375,7 +372,7 @@ export class ModalCitiesPage implements OnInit {
     
   }
 
-  efarmogi() {
+  efarmogi(): void {
     // an oles oi Areas einai checked tote stelnoume mono thn perioxi
     // An mia subPerioxi einai checked thn stelnoume xwris ta SubAreas. An den einai checked kai einai to indeterminate energopoimeno stelnoume kai ta SubAreas ths
     let perioxesData: CitiesData;

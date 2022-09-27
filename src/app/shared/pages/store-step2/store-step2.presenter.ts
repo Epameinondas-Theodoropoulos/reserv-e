@@ -1370,7 +1370,7 @@ export class StoreStep2Presenter {
     this.modalCtrl.create({
       component: DetailsModalPage,
       componentProps: {
-        title: 'Διευκρίνηση για το Φοιτητικό Πάσο',
+        title: 'Φοιτητικό Πάσο',
         text: 'Το άτομο που κάνει κράτηση πρέπει να έχει το φοιτητικό πάσο και την ταυτότητα του μαζί. Σε περίπτωση που δεν τα έχει το μαγαζί θα χρεώσει τις κανονικές τιμές για την ημέρα. Προχωρόντας στο επόμενο βήμα αποδέχεστε αυτόν τον όρο',
         from: 'student-pass-info'
       }

@@ -43,7 +43,7 @@ export class StoresComponent implements OnInit {
 
   onClickStore(store: ListingStores): void {
     let animations: NavigationOptions;
-
+    debugger;
     if(this.fromTab) {
       
       animations = { 
@@ -61,7 +61,12 @@ export class StoresComponent implements OnInit {
         relativeTo: this.route,
       }
     }
-    this.navCtrl.navigateForward(['../store', store.id], animations); 
+    if (this.fromPage === 'search-page') {
+      this.navCtrl.navigateForward(['/', 'home', 'tabs', 'stores-tab', 'store', store.id], animations);
+    } else {
+      this.navCtrl.navigateForward(['../store', store.id], animations); 
+    }
+    
   }
 
   //   // fortwnei siga siga to infinitive scroll

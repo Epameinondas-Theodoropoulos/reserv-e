@@ -87,7 +87,7 @@ export let storesTabStores: ListingStores[] = [
     {
         id: 1,
         name: 'Club',
-        city: 'Πετρούπολη',
+        city: 'Αθήνα',
         stars: 4.9, // synolika stars magaziou
         starsCount: 1345,
         hasParties: true, //afora tin imera pou zitaw thn pliroforia. Opote an steilw simera. moy stelnei gia simera an exei party
@@ -151,7 +151,7 @@ export let storesTabStores: ListingStores[] = [
     {
         id: 5,
         name: 'Bar',
-        city: 'Πετρούπολη',
+        city: 'Αθήνα',
         stars: 5,
         starsCount: 453,
         hasParties: false,
@@ -167,7 +167,7 @@ export let storesTabStores: ListingStores[] = [
     {
         id: 6,
         name: 'Club Plan',
-        city: 'Πετρούπολη 2',
+        city: 'Αθήνα 2',
         stars: 5,
         starsCount: 436,
         hasParties: true,
@@ -183,7 +183,7 @@ export let storesTabStores: ListingStores[] = [
     // {
     //     id: 7,
     //     name: 'Bar Plan',
-    //     city: 'Πετρούπολη 2',
+    //     city: 'Αθήνα 2',
     //     stars: 5,
     //     starsCount: 436,
     //     hasParties: true,
@@ -199,7 +199,7 @@ export let storesTabStores: ListingStores[] = [
     // {
     //     id: 8,
     //     name: 'Bar Both',
-    //     city: 'Πετρούπολη 2',
+    //     city: 'Αθήνα 2',
     //     stars: 5,
     //     starsCount: 436,
     //     hasParties: true,
@@ -263,7 +263,7 @@ export let storesTabStores: ListingStores[] = [
     {
         id: 12,
         name: 'Club as Bar',
-        city: 'Πετρούπολη',
+        city: 'Αθήνα',
         stars: 5,
         starsCount: 453,
         hasParties: false,
@@ -279,7 +279,7 @@ export let storesTabStores: ListingStores[] = [
     {
       id: 13,
       name: 'Club Both as Bar',
-      city: 'Πετρούπολη',
+      city: 'Αθήνα',
       stars: 4.9, // synolika stars magaziou
       starsCount: 1345,
       hasParties: true, //afora tin imera pou zitaw thn pliroforia. Opote an steilw simera. moy stelnei gia simera an exei party
@@ -343,7 +343,7 @@ export let storesTabStores: ListingStores[] = [
     // {
     //     id: 17,
     //     name: 'Bar',
-    //     city: 'Πετρούπολη',
+    //     city: 'Αθήνα',
     //     stars: 5,
     //     starsCount: 453,
     //     hasParties: false,
@@ -359,7 +359,7 @@ export let storesTabStores: ListingStores[] = [
     // {
     //     id: 18,
     //     name: 'Club Plan',
-    //     city: 'Πετρούπολη 2',
+    //     city: 'Αθήνα 2',
     //     stars: 5,
     //     starsCount: 436,
     //     hasParties: true,
@@ -375,7 +375,7 @@ export let storesTabStores: ListingStores[] = [
     // {
     //     id: 19,
     //     name: 'Bar Plan',
-    //     city: 'Πετρούπολη 2',
+    //     city: 'Αθήνα 2',
     //     stars: 5,
     //     starsCount: 436,
     //     hasParties: true,
@@ -391,7 +391,7 @@ export let storesTabStores: ListingStores[] = [
     // {
     //     id: 20,
     //     name: 'Bar Both',
-    //     city: 'Πετρούπολη 2',
+    //     city: 'Αθήνα 2',
     //     stars: 5,
     //     starsCount: 436,
     //     hasParties: true,
@@ -455,7 +455,7 @@ export let storesTabStores: ListingStores[] = [
     // {
     //     id: 24,
     //     name: 'Club as Bar',
-    //     city: 'Πετρούπολη',
+    //     city: 'Αθήνα',
     //     stars: 5,
     //     starsCount: 453,
     //     hasParties: false,
@@ -474,7 +474,7 @@ export let FilteredStores: ListingStores[] = [
     // {
     //     id: 1,
     //     name: 'Club',
-    //     city: 'Πετρούπολη',
+    //     city: 'Αθήνα',
     //     stars: 4.9,
     //     starsCount: 1345,
     //     hasParties: true,
@@ -1233,9 +1233,9 @@ export let StorePageStoreMock: ListingStore[] = [
         floorPlanEnabled: false,
         floorPlan: null,
         info: {
-            about: 'Το Club υπάρχει εδω και 15 χρόνια. \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club υπάρχει εδω και 15 χρόνια. \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'https://www.facebook.com/',
             instagram: 'https://www.instagram.com/'
         },
@@ -1259,12 +1259,12 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ],
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -1276,7 +1276,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 deals: [],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1294,7 +1294,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 80,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1338,7 +1338,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1356,7 +1356,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 80,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1393,7 +1393,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1411,7 +1411,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 80,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1455,7 +1455,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1473,7 +1473,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1510,7 +1510,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1528,7 +1528,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 80,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1573,7 +1573,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1591,7 +1591,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 70,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1644,7 +1644,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1662,7 +1662,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '23',
@@ -1699,7 +1699,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1717,7 +1717,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1762,7 +1762,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1780,7 +1780,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1833,7 +1833,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1851,7 +1851,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '23',
@@ -1888,7 +1888,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1906,7 +1906,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '22',
@@ -1951,7 +1951,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -1969,7 +1969,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -2022,7 +2022,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2040,7 +2040,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '23',
@@ -2077,7 +2077,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2095,7 +2095,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '22',
@@ -2140,7 +2140,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2158,7 +2158,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -2211,7 +2211,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2229,7 +2229,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '23',
@@ -2274,7 +2274,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2292,7 +2292,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 80,
                 dayTimes: [
                     {
                         hours: '22',
@@ -2345,7 +2345,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2363,7 +2363,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '23',
@@ -2400,7 +2400,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2418,7 +2418,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -2471,7 +2471,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2489,7 +2489,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '23',
@@ -2526,7 +2526,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2544,7 +2544,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 70,
                 dayTimes: [
                     {
                         hours: '22',
@@ -2589,7 +2589,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2607,7 +2607,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -2660,7 +2660,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2678,7 +2678,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '23',
@@ -2723,7 +2723,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2741,7 +2741,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -2794,7 +2794,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2812,7 +2812,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '23',
@@ -2865,7 +2865,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2883,7 +2883,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 70,
                 dayTimes: [
                     {
                         hours: '23',
@@ -2936,7 +2936,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -2954,7 +2954,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 82.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '23',
@@ -3611,9 +3611,9 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -3637,12 +3637,12 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ],
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -3663,7 +3663,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Κυριακη',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -3681,7 +3681,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 80,
                 dayTimes: [
                     {
                         hours: '22',
@@ -4340,7 +4340,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Τριτη',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -4358,7 +4358,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 81.1,
+                price: 80,
                 dayTimes: [
                     {
                         hours: '22',
@@ -4419,7 +4419,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Παρασκευη',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -4437,7 +4437,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 people: 6,
-                price: 82.1,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '22',
@@ -4490,7 +4490,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα την Παρασκευη',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -4508,7 +4508,165 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 people: 6,
-                price: 82.1,
+                price: 90,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        beverageNum: 5
+  
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+  
+  
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα την Παρασκευη',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικά'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ],
+                people: 6,
+                price: 90,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 30),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        beverageNum: 5
+  
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+  
+  
+                    }
+                ],
+                event: {
+                    eventName: 'Τα σπαμε ολα την Παρασκευη',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικά'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ],
+                people: 6,
+                price: 90,
                 dayTimes: [
                     {
                         hours: '22',
@@ -4564,9 +4722,9 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: 'Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\n\n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -4594,8 +4752,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -4615,7 +4773,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα τρωμε ολα',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics:[
@@ -4664,7 +4822,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Τα τρωμε ολα 2',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
@@ -4725,8 +4883,8 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 event: {
-                    eventName: 'Εντεχνη βραδια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Έντεχνη βραδιά',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
@@ -4782,8 +4940,122 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 event: {
-                    eventName: 'Εντεχνη βραδια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Έντεχνη βραδιά',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [] ,
+                people: 1,
+                price: 10,
+                dayTimes: [
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        discount: '5'
+                    },
+                    {
+                        hours: '18',
+                        minutes: '30',
+                        discount: '20'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 6,
+                        price: 10,
+                        description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
+  
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 6,
+                        price: 10,
+                        description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
+  
+                    }
+                ],
+                event: {
+                    eventName: 'Έντεχνη βραδιά',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [] ,
+                people: 1,
+                price: 10,
+                dayTimes: [
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        discount: '5'
+                    },
+                    {
+                        hours: '18',
+                        minutes: '30',
+                        discount: '20'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        discount: '0'
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                        discount: '0'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 30),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 6,
+                        price: 10,
+                        description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
+  
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 6,
+                        price: 10,
+                        description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
+  
+                    }
+                ],
+                event: {
+                    eventName: 'Έντεχνη βραδιά',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
@@ -5446,9 +5718,9 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -5476,8 +5748,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -5488,8 +5760,8 @@ export let StorePageStoreMock: ListingStore[] = [
                 hasEvent: true,
                 deals: [],
                 event: {
-                    eventName: 'Jazz βραδια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
@@ -6333,6 +6605,142 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '30',
                     },
                 ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 500,
+                        description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
+  
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 8,
+                        price: 250,
+                        description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
+  
+                    }
+                ],
+                musics: [] ,
+                people: 6,
+                price: 190,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 30),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 500,
+                        description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
+  
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 8,
+                        price: 250,
+                        description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
+  
+                    }
+                ],
+                musics: [] ,
+                people: 6,
+                price: 190,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
             }
         ]
     },
@@ -6350,9 +6758,9 @@ export let StorePageStoreMock: ListingStore[] = [
         floorPlanEnabled: false,
         floorPlan: null,
         info: {
-            about: 'Ο Bar υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Ο Bar υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -6501,12 +6909,12 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ],
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -6646,7 +7054,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 31),
+                day: new Date(2022, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -6660,8 +7068,8 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 event: {
-                    eventName: 'Jazz βραδια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -6697,6 +7105,140 @@ export let StorePageStoreMock: ListingStore[] = [
                         hours: '0',
                         minutes: '00'
                     }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 10),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+  
+  
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+  
+  
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
                 ]
             }
         ]
@@ -7328,9 +7870,9 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Το Club with Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club with Plan υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -7354,12 +7896,12 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ],
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -7419,16 +7961,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 isOpen: true,
                 hasEvent: false,
                 event: null,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 12,
-                        price: 240,
-                        description: 'Στο 1 μπουκάλι δώρο 2 ορεκτικά της επιλογής σας',
-  
-  
-                    },
-                ],
+                deals: [],
                 musics: [
                     {
                         id: 1,
@@ -7443,8 +7976,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Τσιφτετέλια'
                     }
                 ] ,
-                people: 5,
-                price: 90,
+                people: 0,
+                price: 0,
                 dayTimes: [
                     {
                         hours: '22',
@@ -7477,27 +8010,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 day: new Date(2022, todayMonth, 18),
                 isOpen: true,
                 hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 12,
-                        price: 240,
-                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
-                    },
-                    {
-                        id: 2,
-                        maxPeople: 12,
-                        price: 320,
-                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
-                    }
-                ],
+                deals: [],
                 event: {
-                    eventName: 'Τα Τσιφτετελια ειναι θρησκεια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Όλοι πάνω στα τραπέζια',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -7506,8 +8022,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                people: 6,
-                price: 82.1,
+                people: 0,
+                price: 0,
                 dayTimes: [
                     {
                         hours: '22',
@@ -7541,27 +8057,10 @@ export let StorePageStoreMock: ListingStore[] = [
                 day: new Date(2022, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 12,
-                        price: 240,
-                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
-                    },
-                    {
-                        id: 2,
-                        maxPeople: 12,
-                        price: 320,
-                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
-                    }
-                ],
+                deals: [],
                 event: {
-                    eventName: 'Τα Τσιφτετελια ειναι θρησκεια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Όλοι πάνω στα τραπέζια',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -7570,8 +8069,102 @@ export let StorePageStoreMock: ListingStore[] = [
                         name: 'Jazz'
                     }
                 ] ,
-                people: 6,
-                price: 82.1,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+  
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: true,
+                deals: [],
+                event: {
+                    eventName: 'Όλοι πάνω στα τραπέζια',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+  
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 30),
+                isOpen: true,
+                hasEvent: true,
+                deals: [],
+                event: {
+                    eventName: 'Όλοι πάνω στα τραπέζια',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
                 dayTimes: [
                     {
                         hours: '22',
@@ -7688,9 +8281,9 @@ export let StorePageStoreMock: ListingStore[] = [
     //         }
     //     },
     //     info: {
-    //         about: 'Ο Bar Plan υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+    //         about: 'Ο Bar Plan υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
     //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-    //         phone: ['2104903456', '2109485302', '2119458305'],
+    //         phone: ['2111111111', '2122222222', '2133333333'],
     //         facebook: 'facebook',
     //         instagram: 'instagram'
     //     },
@@ -7714,12 +8307,12 @@ export let StorePageStoreMock: ListingStore[] = [
     //         }
     //     ],
     //     address: {
-    //         address: 'Κώστα Βάρναλη 67',
-    //         city: 'Πετρούπολη',
-    //         postalCode: '13123',
+    //         address: 'Διονυσίου Αρεοπαγίτου 22',
+    //         city: 'Αθήνα',
+    //         postalCode: '11742',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     weeklySchedule: [
@@ -7806,8 +8399,8 @@ export let StorePageStoreMock: ListingStore[] = [
     //                 }
     //             ],
     //             event: {
-    //                 eventName: 'Jazz Βραδιά',
-    //                 eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+    //                 eventName: 'Private night',
+    //                 eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
     //                 eventImg: LOGO_IMAGE
     //             },
     //             musics: [
@@ -7861,8 +8454,8 @@ export let StorePageStoreMock: ListingStore[] = [
     //                 }
     //             ],
     //             event: {
-    //                 eventName: 'Jazz Βραδιά',
-    //                 eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+    //                 eventName: 'Private night',
+    //                 eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
     //                 eventImg: LOGO_IMAGE
     //             },
     //             musics: [
@@ -7988,9 +8581,9 @@ export let StorePageStoreMock: ListingStore[] = [
     //         }
     //     },
     //     info: {
-    //         about: 'Ο Bar Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+    //         about: 'Ο Bar Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
     //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-    //         phone: ['2104903456', '2109485302', '2119458305'],
+    //         phone: ['2111111111', '2122222222', '2133333333'],
     //         facebook: 'facebook',
     //         instagram: 'instagram'
     //     },
@@ -8139,12 +8732,12 @@ export let StorePageStoreMock: ListingStore[] = [
     //         }
     //     ],
     //     address: {
-    //         address: 'Κώστα Βάρναλη 67',
-    //         city: 'Πετρούπολη',
-    //         postalCode: '13123',
+    //         address: 'Διονυσίου Αρεοπαγίτου 22',
+    //         city: 'Αθήνα',
+    //         postalCode: '11742',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     weeklySchedule: [
@@ -8298,8 +8891,8 @@ export let StorePageStoreMock: ListingStore[] = [
     //                 }
     //             ],
     //             event: {
-    //                 eventName: 'Ξανά Jazz βραδιά',
-    //                 eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+    //                 eventName: 'Ξανά Private night',
+    //                 eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
     //                 eventImg: LOGO_IMAGE
     //             },
     //             musics: [
@@ -8425,9 +9018,9 @@ export let StorePageStoreMock: ListingStore[] = [
     //         }
     //     },
     //     info: {
-    //         about: 'Το Bar Both as Club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+    //         about: 'Το Bar Both as Club υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
     //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-    //         phone: ['2104903456', '2109485302', '2119458305'],
+    //         phone: ['2111111111', '2122222222', '2133333333'],
     //         facebook: 'facebook',
     //         instagram: 'instagram'
     //     },
@@ -8451,12 +9044,12 @@ export let StorePageStoreMock: ListingStore[] = [
     //         }
     //     ],
     //     address: {
-    //         address: 'Κώστα Βάρναλη 67',
-    //         city: 'Πετρούπολη',
-    //         postalCode: '13123',
+    //         address: 'Διονυσίου Αρεοπαγίτου 22',
+    //         city: 'Αθήνα',
+    //         postalCode: '11742',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     weeklySchedule: [
@@ -8611,7 +9204,7 @@ export let StorePageStoreMock: ListingStore[] = [
     //             ],
     //             event: {
     //                 eventName: 'Blues - Jazz βραδιές',
-    //                 eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+    //                 eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
     //                 eventImg: LOGO_IMAGE
     //             },
     //             musics: [
@@ -8669,9 +9262,9 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: 'Το Bar as Club υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Bar as Club υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -8695,12 +9288,12 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ],
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -8787,8 +9380,8 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                 ],
                 event: {
-                    eventName: 'Μεγαλή Jazz βραδιά',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Μεγαλή Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -8842,8 +9435,118 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                 ],
                 event: {
-                    eventName: 'Μεγαλή Jazz βραδιά',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Μεγαλή Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 8,
+                price: 160,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
+                        beverageNum: 3
+  
+                    },
+                ],
+                event: {
+                    eventName: 'Μεγαλή Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 8,
+                price: 160,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 30),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
+                        beverageNum: 3
+  
+                    },
+                ],
+                event: {
+                    eventName: 'Μεγαλή Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -8901,9 +9604,9 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -8931,8 +9634,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -8944,7 +9647,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 deals: [],
                 event: {
                     eventName: 'Ο Κιάμος στο Live της ζωής του',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
@@ -9009,7 +9712,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 ],
                 event: {
                     eventName: 'Ο Κιάμος στο Live της ζωής του',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
@@ -9080,8 +9783,224 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 event: {
-                    eventName: 'Τερζής και χαμός',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Face It Now',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [] ,
+                people: 6,
+                price: 190,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 22),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 500,
+                        description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
+                        beverageNum: 4
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 8,
+                        price: 250,
+                        description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
+                        beverageNum: 2
+                    }
+                ],
+                event: {
+                    eventName: 'Face It Now',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [] ,
+                people: 6,
+                price: 190,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 500,
+                        description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
+                        beverageNum: 4
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 8,
+                        price: 250,
+                        description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
+                        beverageNum: 2
+                    }
+                ],
+                event: {
+                    eventName: 'Face It Now',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [] ,
+                people: 6,
+                price: 190,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 30),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 500,
+                        description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
+                        beverageNum: 4
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 8,
+                        price: 250,
+                        description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
+                        beverageNum: 2
+                    }
+                ],
+                event: {
+                    eventName: 'Face It Now',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
@@ -9150,9 +10069,9 @@ export let StorePageStoreMock: ListingStore[] = [
             seats: null
         },
         info: {
-            about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -9241,12 +10160,12 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ],
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -9400,8 +10319,118 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 event: {
-                    eventName: 'Jazz βραδια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 10),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+  
+  
+                    }
+                ],
+                event: {
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 15),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+  
+  
+                    }
+                ],
+                event: {
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -10167,9 +11196,9 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -10258,12 +11287,12 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ],
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -10337,6 +11366,73 @@ export let StorePageStoreMock: ListingStore[] = [
             {
                 workingHours: '21:00 - 03:00',
                 day: new Date(2022, todayMonth, 10),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+  
+  
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 15),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -10484,8 +11580,8 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ],
                 event: {
-                    eventName: 'Jazz βραδια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [
@@ -11152,9 +12248,9 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         },
         info: {
-            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕιναι ενα στολιδι για την πολη μας και με την καινουργια του ανακαινηση θα σας κανει να περασετε ακομη πιο ομορφα',
+            about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-            phone: ['2104903456', '2109485302', '2119458305'],
+            phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
         },
@@ -11182,8 +12278,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         weeklySchedule: [
@@ -11194,13 +12290,13 @@ export let StorePageStoreMock: ListingStore[] = [
                 hasEvent: true,
                 deals: [],
                 event: {
-                    eventName: 'Jazz βραδια',
-                    eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
                     eventImg: LOGO_IMAGE
                 },
                 musics: [] ,
-                people: 4,
-                price: 100,
+                people: 0,
+                price: 0,
                 dayTimes: [
                     {
                         hours: '21',
@@ -11252,8 +12348,8 @@ export let StorePageStoreMock: ListingStore[] = [
                 event: null,
                 deals: [],
                 musics: [] ,
-                people: 4,
-                price: 100,
+                people: 0,
+                price: 0,
                 dayTimes: [
                     {
                         hours: '21',
@@ -11313,8 +12409,8 @@ export let StorePageStoreMock: ListingStore[] = [
                     },
                 ],
                 musics: [] ,
-                people: 4,
-                price: 100,
+                people: 0,
+                price: 0,
                 dayTimes: [
                     {
                         hours: '21',
@@ -11362,27 +12458,16 @@ export let StorePageStoreMock: ListingStore[] = [
                 workingHours: '21:00 - 03:00',
                 day: new Date(2022, todayMonth, 19),
                 isOpen: true,
-                hasEvent: false,
-                event: null,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 12,
-                        price: 500,
-                        description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
-                    },
-                    {
-                        id: 2,
-                        maxPeople: 8,
-                        price: 250,
-                        description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-  
-                    }
-                ],
+                hasEvent: true,
+                event: {
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                deals: [],
                 musics: [] ,
-                people: 6,
-                price: 190,
+                people: 0,
+                price: 0,
                 dayTimes: [
                     {
                         hours: '21',
@@ -11446,7 +12531,6 @@ export let mockRecentReservations: RecentReservations[] = [
 ]
 
 export let ReservationsValidMock: Reservations[] = [
-
     {
         id: 2,
         reservationNumber: '49fks99dk4',
@@ -11454,12 +12538,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: null,
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: '',
@@ -11470,14 +12554,14 @@ export let ReservationsValidMock: Reservations[] = [
         people: 10,
         phone: '6930434567',
         pointsburned: 0,
-        price: 82.1,
+        price: 80,
         bottles: 2,
         storeName: 'Club Both',
         storeType: StoreTypeIdEnum.CLUBS,
         wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
-        pointswon: 250,
+        pointswon: 150,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
@@ -11495,15 +12579,15 @@ export let ReservationsValidMock: Reservations[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: 'Έχουμε άτομα με αναπηρικό καροτσάκι. Οπότε αν μπορείτε μην μας βάλετε σε σταντ',
         storeId: 3,
         couponcode: '',
         discount: '0',
-        fullname: 'Επαμεινώνδας Θεοδωρόπουλος',
+        fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
         phone: '69123534567',
         pointsburned: 0,
@@ -11514,7 +12598,7 @@ export let ReservationsValidMock: Reservations[] = [
         wishDate: new Date(2022, todayMonth, 25, 21, 30),
         storeAttachmentId: RAKADIKA_IMAGE,
         storeBannerId: BANNER_RAKADIKA,
-        pointswon: 250,
+        pointswon: 100,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
@@ -11528,12 +12612,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: null,
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
             city: 'Γκάζι',
-            postalCode: '13123',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
@@ -11577,15 +12661,15 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: null,
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
-        comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
+        comment: 'Παρακαλω η θέση να μην είναι δίπλα σε ηχειο',
         storeId: 5,
         couponcode: '95jf93',
         discount: '',
@@ -11600,7 +12684,7 @@ export let ReservationsValidMock: Reservations[] = [
         wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: BARS_IMAGE,
         storeBannerId: BANNER_BAR,
-        pointswon: 250,
+        pointswon: 100,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
             selectedBarSeatsInfo: [
@@ -11663,15 +12747,15 @@ export let ReservationsValidMock: Reservations[] = [
     //         city: 'Ζωγράφου',
     //         postalCode: '157 71',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     comment: '',
     //     storeId: 7,
     //     couponcode: '',
     //     discount: '0',
-    //     fullname: 'Επαμεινώνδας Αγονιακ',
+    //     fullname: 'Γιάννης Αγονιακ',
     //     people: 8,
     //     phone: '6903784567',
     //     pointsburned: 0,
@@ -11713,15 +12797,15 @@ export let ReservationsValidMock: Reservations[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: '',
         storeId: 3,
         couponcode: '',
         discount: '10',
-        fullname: 'Επαμεινώνδας Ψηστης',
+        fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
         phone: '69454534567',
         pointsburned: 0,
@@ -11732,7 +12816,7 @@ export let ReservationsValidMock: Reservations[] = [
         wishDate: new Date(2022, todayMonth, 25, 21, 30),
         storeAttachmentId: RAKADIKA_IMAGE,
         storeBannerId: BANNER_RAKADIKA,
-        pointswon: 250,
+        pointswon: 100,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
@@ -11750,26 +12834,26 @@ export let ReservationsValidMock: Reservations[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: '',
         storeId: 3,
         couponcode: '',
         discount: '10',
-        fullname: 'Επαμεινώνδας εκατομμυριούχος',
+        fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
         phone: '6934505567',
         pointsburned: 0,
-        price: 0,
+        price: 10,
         bottles: 0,
         storeName: 'Ρακάδικο',
         storeType: StoreTypeIdEnum.RAKADIKA,
         wishDate: new Date(2022, 0, 25, 21, 30),
         storeAttachmentId: RAKADIKA_IMAGE,
         storeBannerId: BANNER_RAKADIKA,
-        pointswon: 250,
+        pointswon: 100,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
@@ -11783,12 +12867,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: null,
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
             city: 'Γκάζι',
-            postalCode: '13123',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
@@ -11806,7 +12890,7 @@ export let ReservationsValidMock: Reservations[] = [
         wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
-        pointswon: 250,
+        pointswon: 100,
         reservationSeatsInfo: {
             studentPass: false,
             selectedSeatsInfo: [
@@ -11832,12 +12916,12 @@ export let ReservationsValidMock: Reservations[] = [
     //     dealDescription: null,
     //     cancelled: false,
     //     address: {
-    //         address: 'Κώστα Βάρναλη 67',
+    //         address: 'Διονυσίου Αρεοπαγίτου 22',
     //         city: 'Φάληρο',
-    //         postalCode: '13123',
+    //         postalCode: '11742',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
@@ -11881,12 +12965,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: null,
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
             city: 'Φάληρο',
-            postalCode: '13123',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
@@ -11904,7 +12988,7 @@ export let ReservationsValidMock: Reservations[] = [
         wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: BARS_IMAGE,
         storeBannerId: BANNER_BAR,
-        pointswon: 250,
+        pointswon: 100,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
@@ -11918,12 +13002,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: null,
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: '',
@@ -11955,12 +13039,12 @@ export let ReservationsValidMock: Reservations[] = [
     //     dealDescription: null,
     //     cancelled: false,
     //     address: {
-    //         address: 'Κώστα Βάρναλη 67',
+    //         address: 'Διονυσίου Αρεοπαγίτου 22',
     //         city: 'Φάληρο',
-    //         postalCode: '13123',
+    //         postalCode: '11742',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     comment: 'Παρακαλω επειδη εχουμε ανθρωπο με αναπηρικο καροτσακι να μην ειναι σε καποιο σκαλι πανω το τραπεζι',
@@ -11996,15 +13080,15 @@ export let ReservationsValidMock: Reservations[] = [
     //         city: 'Ζωγράφου',
     //         postalCode: '157 71',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     comment: '',
     //     storeId: 8,
     //     couponcode: '',
     //     discount: '0',
-    //     fullname: 'Επαμεινώνδας Τρελός',
+    //     fullname: 'Μήτσος Ρεζερβάκης',
     //     people: 8,
     //     phone: '6932346567',
     //     pointsburned: 0,
@@ -12046,15 +13130,15 @@ export let ReservationsValidMock: Reservations[] = [
     //         city: 'Ζωγράφου',
     //         postalCode: '157 71',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     comment: '',
     //     storeId: 8,
     //     couponcode: '',
     //     discount: '0',
-    //     fullname: 'Επαμεινώνδας Άντε Γειά',
+    //     fullname: 'Δημήτρης Ρεζερβάκης',
     //     people: 8,
     //     phone: '6934102967',
     //     pointsburned: 0,
@@ -12124,12 +13208,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: null,
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
             city: 'Γκάζι',
-            postalCode: '13123',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
@@ -12143,11 +13227,11 @@ export let ReservationsValidMock: Reservations[] = [
         price: 100,
         bottles: 2,
         storeName: 'Club Both',
-        storeType: StoreTypeIdEnum.LIVESTAGES,
+        storeType: StoreTypeIdEnum.CLUBS,
         wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
-        pointswon: 250,
+        pointswon: 150,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
@@ -12165,15 +13249,15 @@ export let ReservationsValidMock: Reservations[] = [
     //         city: 'Ζωγράφου',
     //         postalCode: '157 71',
     //         coordinates: {
-    //             lat: 38.041344903423834,
-    //             lon: 23.688295746809814
+    //             lat: 37.971625,
+    //             lon: 23.726379
     //         }
     //     },
     //     comment: '',
     //     storeId: 8,
     //     couponcode: '',
     //     discount: '0',
-    //     fullname: 'Επαμεινώνδας Και που είσαι',
+    //     fullname: 'Νίκος Ρεζερβάκης',
     //     people: 8,
     //     phone: '6936758567',
     //     pointsburned: 0,
@@ -12215,12 +13299,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχιαΣτα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: '',
@@ -12238,7 +13322,7 @@ export let ReservationsValidMock: Reservations[] = [
         wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
-        pointswon: 250,
+        pointswon: 150,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
@@ -12252,12 +13336,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: null,
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
@@ -12275,7 +13359,7 @@ export let ReservationsValidMock: Reservations[] = [
         wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
-        pointswon: 250,
+        pointswon: 100,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
             selectedBarSeatsInfo: [
@@ -12320,12 +13404,12 @@ export let ReservationsValidMock: Reservations[] = [
         dealDescription: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
         cancelled: false,
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: 'Παρακαλω η θεσεις να εχυν προσβαση για αναπηρικα καροτσακια',
@@ -12343,7 +13427,7 @@ export let ReservationsValidMock: Reservations[] = [
         wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
-        pointswon: 250,
+        pointswon: 100,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
             selectedBarSeatsInfo: [
@@ -12379,12 +13463,12 @@ export let ReservationsCancelMock: Reservations[] = [
         dealDescription: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
         cancelled: true,
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: '',
@@ -12416,12 +13500,12 @@ export let ReservationsCancelMock: Reservations[] = [
         dealDescription: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί',
         cancelled: true,
         address: {
-            address: 'Κώστα Βάρναλη 67',
-            city: 'Πετρούπολη',
-            postalCode: '13123',
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         comment: '',
@@ -12453,8 +13537,8 @@ export let ReservationsCancelMock: Reservations[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 38.041344903423834,
-                lon: 23.688295746809814
+                lat: 37.971625,
+                lon: 23.726379
             }
         },
         reservationNumber: '3453wdfgf534',
@@ -12464,7 +13548,7 @@ export let ReservationsCancelMock: Reservations[] = [
         storeId: 3,
         couponcode: '',
         discount: '10',
-        fullname: 'Επαμεινώνδας Μάστορας',
+        fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
         phone: '6934761567',
         pointsburned: 0,
@@ -12486,9 +13570,9 @@ export let ReservationsCancelMock: Reservations[] = [
   //     {
   //         id: 4,
   //         address: {
-  //             address: 'Κώστα Βάρναλη 67',
-  //             city: 'Πετρούπολη',
-  //             postalCode: '13123'
+  //             address: 'Διονυσίου Αρεοπαγίτου 22',
+  //             city: 'Αθήνα',
+  //             postalCode: '11742'
   //         },
   //         comment: '',
   //         storeId: 4,
@@ -12519,7 +13603,7 @@ export let ExistingReview: ReviewResp[] = [
             comment: 'Πολυ ωραιο μερος και δεν το περιμενα',
             createdate:new Date('2021-11-20') ,
             averageStars: 4.5,
-            firstName: 'Nondas'
+            firstName: 'Αλέξανδρος Ρεζερβάκης'
         },
         detail: [
             {
@@ -12547,7 +13631,7 @@ export let ExistingReview: ReviewResp[] = [
             comment: 'Πολυ ωραιο μερος. Ο Θανος που ειναι ο ιδιοκτητης ηταν παρα πολυ ευγενικος και εξυπηρετικος. Χρειαστικαμε αλλο ενα τραπεζι τελικα γιατι ηρθαν μετα κατι φιλοι μας και μας βοηθησε αμεσως. Το φαγητο εξαιρετικο',
             createdate:new Date('2021-11-20') ,
             averageStars: 4.5,
-            firstName: 'Nondas 1'
+            firstName: 'Γιάννα Ρεζερβάκη'
         },
         detail: [
             {
@@ -12575,10 +13659,10 @@ export let USER_REVIEWS: ReviewResp[] = [
         header: {
             storeId:  4,
             reservationId: 4,
-            comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
+            comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδιά και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
             createdate: new Date('2021-11-20') ,
             averageStars: 4.5,
-            firstName: 'Nondas 2'
+            firstName: 'Ναταλία Ρεζερβάκη'
         },
         detail: [
             {
@@ -12606,7 +13690,7 @@ export let USER_REVIEWS: ReviewResp[] = [
             comment: 'Πολυ ωραιο service',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.6,
-            firstName: 'Nondas 3'
+            firstName: 'Πάνος Ρεζερβάκης'
         },
         detail: [
             {
@@ -12634,7 +13718,7 @@ export let USER_REVIEWS: ReviewResp[] = [
             comment: 'Πολυ καλο ποτό',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
-            firstName: 'Nondas 4'
+            firstName: 'Σωτήρης Ρεζερβάκης'
         },
         detail: [
             {
@@ -12662,10 +13746,10 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 4,
-            comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
+            comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδιά και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
             createdate: new Date('2021-11-20') ,
             averageStars: 4.5,
-            firstName: 'Nondas 5'
+            firstName: 'Κατερίνα Ρεζερβάκη'
         },
         detail: [
             {
@@ -12692,8 +13776,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.6,
-            firstName: 'Nondas 6'
+            averageStars: 4.5,
+            firstName: 'Αθηνά Ρεζερβάκη'
         },
         detail: [
             {
@@ -12718,10 +13802,66 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
         header: {
             storeId:  1,
             reservationId: 2,
-            comment: 'Πολυ ωραιο μερος',
+            comment: 'Πολυ ωραιο μερος για να διασκεδάσεις',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 4.7,
+            firstName: 'Νεκτάριος Ρεζερβάκης'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος για το βράδυ',
+            createdate: new Date('2021-11-20') ,
+            averageStars: 4.0,
+            firstName: 'Πάνος Ρεζερβάκης'
+        },
+        detail: [
+            {
+                stars: 2,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 5,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 4,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 3,
+                type: DetailTypeEnum.quality
+            }
+        ]
+    },
+    {
+        header: {
+            storeId:  1,
+            reservationId: 2,
+            comment: 'Πολυ ωραιο μερος και ο χωρος εκπληκτικός',
             createdate: new Date('2021-11-20') ,
             averageStars: 3.8,
-            firstName: 'Nondas 7'
+            firstName: 'Θωμάς Ρεζερβάκης'
         },
         detail: [
             {
@@ -12748,8 +13888,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 60'
+            averageStars: 3.9,
+            firstName: 'Χρήστος Ρεζερβάκης'
         },
         detail: [
             {
@@ -12776,8 +13916,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 61'
+            averageStars: 3.9,
+            firstName: 'Ναταλία Ρεζερβάκη'
         },
         detail: [
             {
@@ -12804,8 +13944,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 62'
+            averageStars: 5,
+            firstName: 'Μαρία Ρεζερβάκη'
         },
         detail: [
             {
@@ -12832,8 +13972,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 63'
+            averageStars: 4.8,
+            firstName: 'Νώντας Ρεζερβάκης'
         },
         detail: [
             {
@@ -12860,8 +14000,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 64'
+            averageStars: 4.4,
+            firstName: 'Δέσποινα Ρεζερβάκη'
         },
         detail: [
             {
@@ -12888,8 +14028,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 65'
+            averageStars: 4.3,
+            firstName: 'Μάριος Ρεζερβάκης'
         },
         detail: [
             {
@@ -12916,8 +14056,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 66'
+            averageStars: 5,
+            firstName: 'Κώστας Ρεζερβάκης'
         },
         detail: [
             {
@@ -12944,8 +14084,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 67'
+            averageStars: 4.1,
+            firstName: 'Μανώλξς Ρεζερβάκης'
         },
         detail: [
             {
@@ -12972,8 +14112,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 68'
+            averageStars: 4.8,
+            firstName: 'Τάσος Ρεζερβάκης'
         },
         detail: [
             {
@@ -13000,8 +14140,8 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
             createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 69'
+            averageStars: 4.8,
+            firstName: 'Τασούλα Ρεζερβάκη'
         },
         detail: [
             {
@@ -13022,63 +14162,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             }
         ]
     },
-    {
-        header: {
-            storeId:  1,
-            reservationId: 2,
-            comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 7'
-        },
-        detail: [
-            {
-                stars: 2,
-                type: DetailTypeEnum.entairainment
-            },
-            {
-                stars: 5,
-                type: DetailTypeEnum.place
-            },
-            {
-                stars: 4,
-                type: DetailTypeEnum.service
-            },
-            {
-                stars: 3,
-                type: DetailTypeEnum.quality
-            }
-        ]
-    },
-    {
-        header: {
-            storeId:  1,
-            reservationId: 2,
-            comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
-            averageStars: 3.8,
-            firstName: 'Nondas 70'
-        },
-        detail: [
-            {
-                stars: 2,
-                type: DetailTypeEnum.entairainment
-            },
-            {
-                stars: 5,
-                type: DetailTypeEnum.place
-            },
-            {
-                stars: 4,
-                type: DetailTypeEnum.service
-            },
-            {
-                stars: 3,
-                type: DetailTypeEnum.quality
-            }
-        ]
-    },
-  ];
+];
 
 export let UserReviewReservationArray: ReviewReservationResp[] = [
     {
@@ -13086,10 +14170,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             header: {
                 storeId: 4,
                 averageStars: 4.5,
-                comment: 'Πολυ ωραιο μερος 1. Πολυ ωραιο μερος. Ηταν μια ωραια βραδια και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
+                comment: 'Πολυ ωραιο μερος 1. Πολυ ωραιο μερος. Ηταν μια ωραια βραδιά και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
                 createdate: new Date('2021-11-20'),
                 reservationId: 4,
-                firstName: 'Nondas 8'
+                firstName: 'Αλέξανδρος Ρεζερβάκης'
             },
             detail: [
                 {
@@ -13113,12 +14197,12 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
         reservation: {
             // cancelled: false,
             address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123',
+                address: 'Διονυσίου Αρεοπαγίτου 22',
+                city: 'Αθήνα',
+                postalCode: '11742',
                 coordinates: {
-                    lat: 38.041344903423834,
-                    lon: 23.688295746809814
+                    lat: 37.971625,
+                    lon: 23.726379
                 }
             },
             // comment: '',
@@ -13132,10 +14216,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // price: 240,
             // bottles: 2,
             storeName: 'Live stage',
-            storeType: 3,
+            storeType: StoreTypeIdEnum.LIVESTAGES,
             // wishDate: new Date('2021-11-23'),
-            storeAttachmentId: 1,
-            storeBannerId: 1,
+            storeAttachmentId: LIVESTAGES_IMAGE,
+            storeBannerId: BANNER,
             // pointswon: 250,
             id: 4,
             // dealId: 1,
@@ -13169,10 +14253,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             header: {
                 storeId:  1,
                 reservationId: 2,
-                comment: 'Πολυ ωραιο μερος 2',
+                comment: 'Πολύ ωραίο μέρος ενώ δεν το περίμενα',
                 createdate: new Date('2021-11-20') ,
                 averageStars: 3.6,
-                firstName: 'Nondas 9'
+                firstName: 'Αλέξανδρος Ρεζερβάκης'
             },
             detail: [
                 {
@@ -13199,12 +14283,12 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // dealDescription: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
             // cancelled: false,
             address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123',
+                address: 'Διονυσίου Αρεοπαγίτου 22',
+                city: 'Αθήνα',
+                postalCode: '11742',
                 coordinates: {
-                    lat: 38.041344903423834,
-                    lon: 23.688295746809814
+                    lat: 37.971625,
+                    lon: 23.726379
                 }
             },
             // comment: '',
@@ -13218,10 +14302,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // price: 140,
             // bottles: 2,
             storeName: 'Club Both',
-            storeType: 1,
+            storeType: StoreTypeIdEnum.CLUBS,
             // wishDate: new Date('2021-11-21'),
-            storeAttachmentId: 1,
-            storeBannerId: 1,
+            storeAttachmentId: CLUBS_IMAGE,
+            storeBannerId: BANNER,
             // pointswon: 250,
             // reservationSeatsInfo: null,
             // reservationBarSeatsInfo: null
@@ -13232,10 +14316,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             header: {
                 storeId:  2,
                 reservationId: 2,
-                comment: 'Πολυ ωραιο μερος 3',
+                comment: 'Αξιζεί πολύ να το επισκεφτεί κάποιος',
                 createdate: new Date('2021-11-20') ,
                 averageStars: 3.8,
-                firstName: 'Nondas 10'
+                firstName: 'Αλέξανδρος Ρεζερβάκης'
             },
             detail: [
                 {
@@ -13262,12 +14346,12 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // dealDescription: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
             // cancelled: false,
             address: {
-                address: 'Κώστα Βάρναλη 67',
-                city: 'Πετρούπολη',
-                postalCode: '13123',
+                address: 'Διονυσίου Αρεοπαγίτου 22',
+                city: 'Αθήνα',
+                postalCode: '11742',
                 coordinates: {
-                    lat: 38.041344903423834,
-                    lon: 23.688295746809814
+                    lat: 37.971625,
+                    lon: 23.726379
                 }
             },
             // comment: '',
@@ -13281,10 +14365,10 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // price: 140,
             // bottles: 2,
             storeName: 'Club Both',
-            storeType: 1,
+            storeType: StoreTypeIdEnum.CLUBS,
             // wishDate: new Date('2021-11-21'),
-            storeAttachmentId: 1,
-            storeBannerId: 1,
+            storeAttachmentId: CLUBS_IMAGE,
+            storeBannerId: BANNER,
             // pointswon: 250,
             // reservationSeatsInfo: null,
             // reservationBarSeatsInfo: null
@@ -13308,10 +14392,10 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 5,
         hasParties: false,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: CLUBS_IMAGE,
         minimumReservationPrice: 61,
         minimumReservationPersons: 5,
-        storeType: 1,
+        storeType: StoreTypeIdEnum.CLUBS,
         isOpen: true,
         createDate: new Date(),
         online: true
@@ -13324,42 +14408,42 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 7,
         hasParties: true,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: CLUBS_IMAGE,
         minimumReservationPrice: 62,
         minimumReservationPersons: 5,
-        storeType: 1,
+        storeType: StoreTypeIdEnum.CLUBS,
         isOpen: false,
         createDate: new Date(),
         online: true
     },
     {
-        id: 3,
+        id: 4,
         name: 'Live Stage',
         city: 'Αθήνα',
         stars: 3.5,
         starsCount: 34,
         hasParties: true,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: LIVESTAGES_IMAGE,
         minimumReservationPrice: 63,
         minimumReservationPersons: 5,
-        storeType: 1,
+        storeType: StoreTypeIdEnum.LIVESTAGES,
         isOpen: true,
         createDate: new Date(),
         online: true
     },
     {
-        id: 4,
-        name: 'Bar',
+        id: 3,
+        name: 'Ρακάδικο',
         city: 'Αθήνα',
         stars: 5,
         starsCount: 453,
         hasParties: false,
         hasDeals: false,
-        attachmentId: LOGO_IMAGE,
-        minimumReservationPrice: 64,
+        attachmentId: RAKADIKA_IMAGE,
+        minimumReservationPrice: 12,
         minimumReservationPersons: 5,
-        storeType: 1,
+        storeType: StoreTypeIdEnum.RAKADIKA,
         isOpen: true,
         createDate: new Date(),
         online: true
@@ -13372,10 +14456,10 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 6787,
         hasParties: false,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: BARS_IMAGE,
         minimumReservationPrice: 65,
         minimumReservationPersons: 5,
-        storeType: 1,
+        storeType: StoreTypeIdEnum.BARS,
         isOpen: false,
         createDate: new Date(),
         online: true
@@ -13388,10 +14472,10 @@ export let SearchListingStores: ListingStores[] = [
         starsCount: 123,
         hasParties: true,
         hasDeals: true,
-        attachmentId: LOGO_IMAGE,
+        attachmentId: CLUBS_IMAGE,
         minimumReservationPrice: 66,
         minimumReservationPersons: 5,
-        storeType: 1,
+        storeType: StoreTypeIdEnum.CLUBS,
         isOpen: true,
         createDate: new Date(),
         online: true
@@ -13400,7 +14484,7 @@ export let SearchListingStores: ListingStores[] = [
 
 export let POINTS_CONFIGURATION: PointsConfiguration[] = [
     {
-        storeId: 0,
+        storeType: 0,
         text: 'Πρώτη κράτηση',
         value: 300
     },
@@ -13410,32 +14494,32 @@ export let POINTS_CONFIGURATION: PointsConfiguration[] = [
     //     value: 250
     // },
     {
-        storeId: 0,
+        storeType: 0,
         text: 'Κριτική',
         value: 20
     },
     {
-        storeId: 3,
+        storeType: 3,
         text: 'Μπουζούκια',
         value: 250
     },
     {
-        storeId: 1,
+        storeType: 1,
         text: 'Clubs',
         value: 150
     },
     {
-        storeId: 5,
+        storeType: 5,
         text: 'Beach Bars',
         value: 150
     },
     {
-        storeId: 4,
+        storeType: 4,
         text: 'Bars',
         value: 100
     },
     {
-        storeId: 2,
+        storeType: 2,
         text: 'Ρακάδικα',
         value: 100
     },
@@ -13503,62 +14587,62 @@ export let POINTS_CONFIGURATION: PointsConfiguration[] = [
 
 export let POINTS_OFFERS: PointsConfiguration[] = [
     {
-        storeId: 1,
+        storeType: 1,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        storeId: 1,
+        storeType: 1,
         text: 'Κερδίζετε 2 μπουκάλια',
         value: 3000
     },
     {
-        storeId: 1,
+        storeType: 1,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeId: 1,
+        storeType: 1,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeId: 2,
+        storeType: 2,
         text: 'Κερδίζετε 35% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        storeId: 2,
+        storeType: 2,
         text: 'Κερδίζετε 1.5 μπουκάλια',
         value: 3000
     },
     {
-        storeId: 2,
+        storeType: 2,
         text: 'Έχετε έκπτωση 22€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeId: 2,
+        storeType: 2,
         text: 'Έχετε έκπτωση 12€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeId: 3,
+        storeType: 3,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        storeId: 3,
+        storeType: 3,
         text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
         value: 3000
     },
     {
-        storeId: 3,
+        storeType: 3,
         text: 'Έχετε δώρο μία ποικιλία μεγάλη',
         value: 2000
     },
     {
-        storeId: 3,
+        storeType: 3,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
@@ -13573,42 +14657,42 @@ export let POINTS_OFFERS: PointsConfiguration[] = [
     //     value: 3000
     // },
     {
-        storeId: 4,
+        storeType: 4,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeId: 4,
+        storeType: 4,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeId: 5,
+        storeType: 5,
         text: 'Κερδίζετε 30% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        storeId: 5,
+        storeType: 5,
         text: 'Κερδίζετε από 1 coctail ολη η παρέα',
         value: 3000
     },
     {
-        storeId: 5,
+        storeType: 5,
         text: 'Κερδίζετε από 1 ποτό όλη η παρέα',
         value: 2000
     },
     {
-        storeId: 5,
+        storeType: 5,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
     {
-        storeId: 6,
+        storeType: 6,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeId: 6,
+        storeType: 6,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
@@ -13696,18 +14780,18 @@ export let CITIES: CitiesListing = {
             id: 1,
             name: 'Αθήνα'
         },
-        {
-            id: 2,
-            name: 'Θεσσαλονική'
-        },
-        {
-            id: 3,
-            name: 'Πάτρα'
-        },
-        {
-            id: 4,
-            name: 'Ιωάννινα'
-        }
+        // {
+        //     id: 2,
+        //     name: 'Θεσσαλονική'
+        // },
+        // {
+        //     id: 3,
+        //     name: 'Πάτρα'
+        // },
+        // {
+        //     id: 4,
+        //     name: 'Ιωάννινα'
+        // }
     ]
 }
 
@@ -13715,7 +14799,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     {
         id: 1,
         name: 'Club',
-        city: 'Πετρούπολη',
+        city: 'Αθήνα',
         stars: 4.9,
         starsCount: 1345,
         hasParties: true,
@@ -13779,7 +14863,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     {
         id: 5,
         name: 'Bar',
-        city: 'Πετρούπολη',
+        city: 'Αθήνα',
         stars: 5,
         starsCount: 453,
         hasParties: false,
@@ -13795,7 +14879,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
     {
         id: 6,
         name: 'Club Plan',
-        city: 'Πετρούπολη',
+        city: 'Αθήνα',
         stars: 5,
         starsCount: 43,
         hasParties: false,
@@ -13815,42 +14899,42 @@ export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
         id: 1,
         storeType: StoreTypeIdEnum.CLUBS,
         eventName: 'Τα σπαμε ολα την Κυριακη 1',
-        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+        eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 2,
         storeType: StoreTypeIdEnum.CLUBS,
         eventName: 'Τα σπαμε ολα την Κυριακη 2',
-        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+        eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 3,
         storeType: StoreTypeIdEnum.RAKADIKA,
         eventName: 'Τα σπαμε ολα την Κυριακη 3',
-        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+        eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
         eventName: 'Τα σπαμε ολα την Κυριακη 4',
-        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+        eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 5,
         storeType: StoreTypeIdEnum.BARS,
         eventName: 'Τα σπαμε ολα την Κυριακη 5',
-        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+        eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 6,
         storeType: StoreTypeIdEnum.BARS,
         eventName: 'Τα σπαμε ολα την Κυριακη 6',
-        eventText: 'Περιγραφή event Περιγραφή event Περιγραφή event \n\nΠεριγραφή event Περιγραφή event Περιγραφή event',
+        eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
 ];
@@ -13976,7 +15060,7 @@ export let MUSIC: Music[] = [
         id: 26,
         name: 'Chill'
     }
-  ];
+];
 
 // επιστρεφει τις τελευταιες 25 ενημερωσεις. ΘΑ μου ερχονται ηδη μαζι και με general και με user notitifcations. Αν ο χρηστης τις εχει διαβασει ολες ( αυτο θα γινεται στο backeend),
 // θα επιστρεφει αδειο πινακα. Αλλιως αν καποια δεν την εχει διαβασει δεν θα τις εμφανιζει. Θα ερχονται παντα οι 20 πιο προσφατες. Οποτε αν εχει διαβασει απο τις 20 πιο προσφατες τις 10, 

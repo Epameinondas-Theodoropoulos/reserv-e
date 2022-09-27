@@ -2,10 +2,10 @@
 <resources>
     <string name="app_name">Reserve</string>
     <string name="title_activity_main">Reserve</string>
-    <string name="package_name">com.dafeol.reserve.app</string>
-    <string name="custom_url_scheme">com.dafeol.reserve.app</string>
+    <string name="package_name">com.dafeol.reserve.app.official</string>
+    <string name="custom_url_scheme">com.dafeol.reserve.app.official</string>
     <string name="facebook_app_id">283937663456694</string>
-    <string name="fb_login_protocol_scheme">res-e-rve</string>
+    <string name="fb_login_protocol_scheme">fb283937663456694</string>
     <string name="facebook_client_token">5c6f9c829e06a15b1d4daac695fd13c7</string>
-    <string name="server_client_id">602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com</string>
+    <string name="server_client_id">602675641788-5hndbv8cpinh95mo84mjsmmsajb4e0sr.apps.googleusercontent.com</string>
 </resources>

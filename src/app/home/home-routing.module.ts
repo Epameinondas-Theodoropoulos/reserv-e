@@ -39,8 +39,8 @@ const routes: Routes = [
       {
         path: "notifications-tab",
         loadChildren: () => import('../generic-tabs/notifications-tab/notifications-tab.module').then( m => m.NotificationsTabPageModule),
-        // canLoad: [NotificationsTabGuard],
-        // runGuardsAndResolvers: 'always'
+        canLoad: [NotificationsTabGuard],
+        runGuardsAndResolvers: 'always'
       },
       {
         path: '',

@@ -20,7 +20,7 @@
   </ion-segment>
 </ion-header>
 
-<ion-content >
+<ion-content [scrollEvents]="true">
 
   <div [ngSwitch]="selectedSegment" >
     <div *ngSwitchCase="'informations'" class="informations" >
@@ -55,7 +55,7 @@
           <ion-grid>
             <ion-row *ngFor="let schedule of store.weeklySchedule | slice:0:7;">
               <ion-col size="7">
-                <ion-label>{{schedule.day | date: 'EEEE':'el'}}</ion-label>
+                <ion-label>{{schedule.day | localizedOnlyDay}}</ion-label>
               </ion-col>
               <ion-col size="5" class="ion-text-end">
                 {{schedule.workingHours}}
@@ -120,7 +120,7 @@
     </div>
 
     <div *ngSwitchCase="'reviews'" class="reviews">
-      <ion-list lines="none" *ngIf="!isLoadingReviews">
+      <ion-list lines="none" >
         <ion-grid class="general-grid">
           <ion-row>
             <ion-col size="6">
@@ -150,18 +150,18 @@
         </ion-grid>
 
         <ion-item class="item" >
-          <ion-radio-group [value]="classificationValue.value">
+          <ion-radio-group [value]="classificationValue.value" (ionChange)="radioValueGroup($event)">
             <ion-row>
               <ion-col size="6">
                 <ion-item >
                   <ion-label>Αξιολογήσεις με σχόλιο</ion-label>
-                  <ion-checkbox slot="start" color="success" (ionChange)="checkComment()" [(ngModel)]="onlyWithComments"></ion-checkbox>
+                  <ion-checkbox slot="start" color="success" (ionChange)="checkComment()" [(ngModel)]="onlyWithComments.isChecked"></ion-checkbox>
                 </ion-item>
               </ion-col>
               <ion-col size="6">
                 <ion-item class="noBottomBorder">
                   <ion-label> {{classificationValues[0].label}} </ion-label>
-                  <ion-radio #ms slot="start" [value]="classificationValues[0].value" (click)="radioValueGroup(0, classificationValues[0].label)"></ion-radio>
+                  <ion-radio #ms slot="start" [value]="classificationValues[0].value" ></ion-radio>
                 </ion-item>
               </ion-col>
             </ion-row>
@@ -169,13 +169,13 @@
               <ion-col size="6">
                 <ion-item class="noBottomBorder">
                   <ion-label> {{classificationValues[1].label}} </ion-label>
-                  <ion-radio #ms slot="start" [value]="classificationValues[1].value" (click)="radioValueGroup(1, classificationValues[1].label)"></ion-radio>
+                  <ion-radio #ms slot="start" [value]="classificationValues[1].value" ></ion-radio>
                 </ion-item>
               </ion-col>
               <ion-col size="6">
                 <ion-item class="noBottomBorder">
                   <ion-label> {{classificationValues[2].label}} </ion-label>
-                  <ion-radio #ls slot="start" [value]="classificationValues[2].value" (click)="radioValueGroup(2, classificationValues[2].label)"></ion-radio>
+                  <ion-radio #ls slot="start" [value]="classificationValues[2].value" ></ion-radio>
                 </ion-item>
               </ion-col>
             </ion-row>
@@ -194,7 +194,7 @@
 
       </ion-list>
       <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-        <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Loading more data...">
+        <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Φόρτωση αξιολογήσεων...">
         </ion-infinite-scroll-content>
       </ion-infinite-scroll>
     </div>

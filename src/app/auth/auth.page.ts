@@ -11,7 +11,7 @@ import {
   group
 } from "@angular/animations";
 import { LoadingController, AlertController, ModalController, IonRouterOutlet, NavController, Platform, MenuController } from "@ionic/angular";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { AbstractControl, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Observable } from 'rxjs';
 import { StorageService } from "../shared/services/storage.service";
 import { ErrorCodesEnum } from "../shared/models/enums.model";
@@ -19,7 +19,7 @@ import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
 import { Keyboard } from '@ionic-native/keyboard/ngx';
 import { ErrorService } from "../shared/services/error.service";
 import { FacebookLoginPlugin } from '@capacitor-community/facebook-login';
-import { FacebookLogin, FacebookLoginResponse } from '@capacitor-community/facebook-login';
+import { FacebookLogin, FacebookLoginResponse, FacebookCurrentAccessTokenResponse } from '@capacitor-community/facebook-login';
 // import { User } from "@codetrix-studio/capacitor-google-auth/dist/esm/user";
 import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
 import { Capacitor } from '@capacitor/core';
@@ -30,6 +30,15 @@ declare var google: any;
   styleUrls: ["./auth.page.scss"],
 })
 export class AuthPage implements OnInit, AfterViewInit {
+
+  get username(): AbstractControl {
+    return this.credentials.get('username');
+  }
+
+  get password(): AbstractControl {
+    return this.credentials.get('password');
+  }
+
   isLoading: boolean = false;
   isLogin: boolean = true;
   action: any;
@@ -42,7 +51,6 @@ export class AuthPage implements OnInit, AfterViewInit {
   contentimg = '../../assets/img/clubs/auth_club2.jpg';
   keyboardHidden: boolean;
   private fbLogin: FacebookLoginPlugin;
-
 
   constructor(
     private authService: AuthService,
@@ -58,14 +66,15 @@ export class AuthPage implements OnInit, AfterViewInit {
     private platform: Platform,
     private errorService: ErrorService,
     private menuCtrl: MenuController
-  ) { this.setupFbLogin(); }
+  ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
+    this.fbLogin = this.authService.FACEBOOK_LOGIN;
     this.keyboardHidden = false;
     this.isModal = false;
     this.credentials = this.fb.group({
-      username: ['simple', [Validators.required]],
-      password: ['gala!@222S', [Validators.required, Validators.minLength(6)]], //old: gala!@222 - new: gala!@222S
+      username: [null, [Validators.required]], //'simple'
+      password: [null, [Validators.required, Validators.minLength(6)]], //old: gala!@222 - new: gala!@222S
     });
 
     // if(!this.platform.is('desktop')) {
@@ -87,14 +96,15 @@ export class AuthPage implements OnInit, AfterViewInit {
     this.menuCtrl.enable(false, 'm1');
 
     if (!Capacitor.isNativePlatform()) {
-      GoogleAuth.initialize();
+      GoogleAuth.initialize({
+        clientId: '602675641788-5hndbv8cpinh95mo84mjsmmsajb4e0sr.apps.googleusercontent.com',
+        scopes: ["profile", "email"],
+      });
     }
 
   }
 
   ngAfterViewInit(): void {
-    
-
     // google.accounts.id.initialize({
     //   client_id: "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
     //   callback: this.handleCredentialResponse.bind(Response)
@@ -134,74 +144,74 @@ export class AuthPage implements OnInit, AfterViewInit {
       return;
     }
 
-    this.authenticate();
+    // this.authenticate();
   }
 
-  authenticate() {
-    this.isLoading = true;
+  // authenticate() {
+  //   this.isLoading = true;
 
-    //diourgei Ena controller programmatistika
-    //H diafora einai oti dhiourgei ena overlay pou mas empodizei na exoume opoiadhpote diadrash me thn selida .
-    // to theloume se selides typoy login poy o xrhsths PREPEI na perimenei kai den mporei na kanei kati allo
-    this.loadingCtrl
-      .create({ keyboardClose: true, message: "Είσοδος..." })
-      .then(loadingel => {
-        loadingel.present();
-        let authObs: Observable<AuthResponseData>;
-        authObs = this.authService.login(this.credentials.value);
-        this.credentials.reset();
+  //   //diourgei Ena controller programmatistika
+  //   //H diafora einai oti dhiourgei ena overlay pou mas empodizei na exoume opoiadhpote diadrash me thn selida .
+  //   // to theloume se selides typoy login poy o xrhsths PREPEI na perimenei kai den mporei na kanei kati allo
+  //   this.loadingCtrl
+  //     .create({ keyboardClose: true, message: "Είσοδος..." })
+  //     .then(loadingel => {
+  //       loadingel.present();
+  //       let authObs: Observable<AuthResponseData>;
+  //       authObs = this.authService.login(this.credentials.value);
+  //       this.credentials.reset();
 
-        authObs.subscribe(resData => {
-          console.log(resData);
-          this.isLoading = false;
-          loadingel.dismiss();
-          // prepei na to valow na pigainei sthn selida otan pataei to koumpi kratisi twra
-          console.log(this.router.routerState)
-          this.storage.get('redirection').then((redirection: { page: string, url: string }) => {
-            if (redirection && redirection.page === 'step2') {
-              this.navCtrl.navigateForward(redirection.url + '/store-step2');
-              this.storage.remove('redirection');
-            } else if (redirection && redirection.page === 'step-deals') {
-              this.navCtrl.navigateForward(redirection.url + '/store-step-deals');
-              this.storage.remove('redirection');
-            } else if (redirection && redirection.page === 'favourite') {
-              this.navCtrl.navigateForward(redirection.url);
-              this.storage.remove('redirection');
-            }
-            else {
-              const options: NavigationOptions = {
-                animated: true,
-                animationDirection: 'forward'
-              }
-              this.navCtrl.navigateRoot("/home", options);
-            }
-          })
-        }, errRes => {
+  //       authObs.subscribe(resData => {
+  //         console.log(resData);
+  //         this.isLoading = false;
+  //         loadingel.dismiss();
+  //         // prepei na to valow na pigainei sthn selida otan pataei to koumpi kratisi twra
+  //         console.log(this.router.routerState)
+  //         this.storage.get('redirection').then((redirection: { page: string, url: string }) => {
+  //           if (redirection && redirection.page === 'step2') {
+  //             this.navCtrl.navigateForward(redirection.url + '/store-step2');
+  //             this.storage.remove('redirection');
+  //           } else if (redirection && redirection.page === 'step-deals') {
+  //             this.navCtrl.navigateForward(redirection.url + '/store-step-deals');
+  //             this.storage.remove('redirection');
+  //           } else if (redirection && redirection.page === 'favourite') {
+  //             this.navCtrl.navigateForward(redirection.url);
+  //             this.storage.remove('redirection');
+  //           }
+  //           else {
+  //             const options: NavigationOptions = {
+  //               animated: true,
+  //               animationDirection: 'forward'
+  //             }
+  //             this.navCtrl.navigateRoot("/home", options);
+  //           }
+  //         })
+  //       }, errRes => {
 
-          loadingel.dismiss();
-          let message = errRes?.message;
-          if (errRes?.error) {
-            const code = errRes.error.code;
-            message = 'Could not sign you up, please try again.';
-            if (code === 'EMAIL_EXISTS') {
-              message = 'This email address already exists!';
-            }
-            else if (code === 'EMAIL_NOT_FOUND') {
-              message = 'E-mail address could not be found.'
-            }
-            else if (code === 'INVALID_PASSWORD') {
-              message = 'This password is not correct';
-            }
-            else if (code === ErrorCodesEnum.USR_01) {
-              message = 'Wrong Credentials motherfucker';
-            } else if (code === ErrorCodesEnum.NO_CONNECTION_ESTABILISHED) {
-              message = 'Πρόβλημα στην σύνδεση';
-            }
-          }
-          this.errorService.presentFailedAlert('Πρόβλημα σύνδεσης', message)
-        });
-      });
-  }
+  //         loadingel.dismiss();
+  //         let message = errRes?.message;
+  //         if (errRes?.error) {
+  //           const code = errRes.error.code;
+  //           message = 'Could not sign you up, please try again.';
+  //           if (code === 'EMAIL_EXISTS') {
+  //             message = 'This email address already exists!';
+  //           }
+  //           else if (code === 'EMAIL_NOT_FOUND') {
+  //             message = 'E-mail address could not be found.'
+  //           }
+  //           else if (code === 'INVALID_PASSWORD') {
+  //             message = 'This password is not correct';
+  //           }
+  //           else if (code === ErrorCodesEnum.USR_01) {
+  //             message = 'Wrong Credentials motherfucker';
+  //           } else if (code === ErrorCodesEnum.NO_CONNECTION_ESTABILISHED) {
+  //             message = 'Πρόβλημα στην σύνδεση';
+  //           }
+  //         }
+  //         this.errorService.presentFailedAlert('Πρόβλημα σύνδεσης', message)
+  //       });
+  //     });
+  // }
 
   onSwitchAuthMode(): void {
     this.isLogin = !this.isLogin;
@@ -222,26 +232,19 @@ export class AuthPage implements OnInit, AfterViewInit {
           animationDirection: 'back'
         }
         this.navCtrl.navigateRoot("/home", options);
-        this.storage.set('auth-page', true); //we use it to authOld.guard.ts 
+        this.storage.set('auth-page', {page: true, omission: true}); 
+         
       }
     })
     // this.router.navigateByUrl('/home');
   }
 
-  get username() {
-    return this.credentials.get('username');
-  }
-
-  get password() {
-    return this.credentials.get('password');
-  }
-
-  goRegister(): void {
-    const options: NavigationOptions = {
-      relativeTo: this.activatedRoute
-    }
-    this.navCtrl.navigateForward(['register'], options);
-  }
+  // goRegister(): void {
+  //   const options: NavigationOptions = {
+  //     relativeTo: this.activatedRoute
+  //   }
+  //   this.navCtrl.navigateForward(['register'], options);
+  // }
 
   goforgetPassword(): void {
     const options: NavigationOptions = {
@@ -250,14 +253,12 @@ export class AuthPage implements OnInit, AfterViewInit {
     this.navCtrl.navigateForward(['forget-password'], options);
   }
 
-  async setupFbLogin() {
-    this.fbLogin = FacebookLogin;
-  }
-
   // hash key error
-  async loginFacebook() {
+  async loginFacebook(): Promise<void> {
     const FACEBOOK_PERMISSIONS = this.authService.FACEBOOK_PERMISSIONS;
-    const result = await this.fbLogin.login({ permissions: FACEBOOK_PERMISSIONS });
+    const result: FacebookLoginResponse = await this.fbLogin.login({ permissions: FACEBOOK_PERMISSIONS });
+    console.log('FACEBOOK: ', result);
+    
     if (result.accessToken && result.accessToken.userId) {
       const accessToken = result.accessToken;
       this.loadUserData(accessToken);
@@ -270,8 +271,10 @@ export class AuthPage implements OnInit, AfterViewInit {
     }
   }
 
-  private async getCurrentToken() {
-    const result = await this.fbLogin.getCurrentAccessToken();
+  private async getCurrentToken(): Promise<void> {
+    const result: FacebookCurrentAccessTokenResponse = await this.fbLogin.getCurrentAccessToken();
+    console.log('FACEBOOK-2: ', result);
+    
     if (result.accessToken) {
       const accessToken = result.accessToken;
       this.loadUserData(accessToken);
@@ -280,10 +283,10 @@ export class AuthPage implements OnInit, AfterViewInit {
     }
   }
 
-  private async loadUserData(accessToken) {
+  private async loadUserData(accessToken): Promise<void> {
     if (accessToken?.userId && accessToken?.token) {
-      this.authService.loginFacebook(accessToken.userId, accessToken.token).subscribe(user => {
-
+      this.authService.loginFacebook(accessToken.userId, accessToken.token).subscribe(AuthResponseData => {
+         
         this.storage.get('redirection').then((redirection: { page: string, url: string }) => {
           if (redirection && redirection.page === 'step2') {
             this.navCtrl.navigateForward(redirection.url + '/store-step2');
@@ -298,8 +301,9 @@ export class AuthPage implements OnInit, AfterViewInit {
           else {
             const options: NavigationOptions = {
               animated: true,
-              animationDirection: 'forward'
+              animationDirection: 'forward',
             }
+             
             this.navCtrl.navigateRoot("/home", options);
           }
         })
@@ -310,8 +314,9 @@ export class AuthPage implements OnInit, AfterViewInit {
 
   }
 
-  async googleSignIn() {
+  async googleSignIn(): Promise<void> {
     const user = await GoogleAuth.signIn();
+    console.log('GOOGLE: ', user)
     
     if (user?.id && user?.authentication?.idToken) {
       this.authService.loginGoogle(user).subscribe(user => {
@@ -325,8 +330,7 @@ export class AuthPage implements OnInit, AfterViewInit {
           } else if (redirection && redirection.page === 'favourite') {
             this.navCtrl.navigateForward(redirection.url);
             this.storage.remove('redirection');
-          }
-          else {
+          } else {
             const options: NavigationOptions = {
               animated: true,
               animationDirection: 'forward'

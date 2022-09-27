@@ -33,10 +33,10 @@ export class FiltersModalPage implements OnInit, OnDestroy {
   days: Days[] = [];
 
   classificationValues: Classification[] = [
-    {value: ClassificationEnum.default , label: 'Προκαθορισμενο'},
-    {value: ClassificationEnum.minimum, label: 'Ελαχιστη'},
-    {value: ClassificationEnum.distance, label: 'Αποσταση'},
-    {value: ClassificationEnum.rating, label: 'Βαθμολογια'},
+    {value: ClassificationEnum.default , label: 'Προκαθορισμένο'},
+    {value: ClassificationEnum.minimum, label: 'Ελάχιστη'},
+    {value: ClassificationEnum.distance, label: 'Απόσταση'},
+    {value: ClassificationEnum.rating, label: 'Βαθμολογία'},
   ]
   classificationValue: Classification;
   resetFlag: boolean = false;

@@ -39,7 +39,7 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.open = false;
     console.log("Listing on int")
     this.router.events

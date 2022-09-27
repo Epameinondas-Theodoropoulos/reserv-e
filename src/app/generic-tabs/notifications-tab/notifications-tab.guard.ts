@@ -6,18 +6,16 @@ import { Observable, of } from 'rxjs';
 import { take, tap, switchMap } from 'rxjs/operators';
 // import { AuthModalPage } from 'src/app/auth-modal/auth-modal.page';
 import { AuthService } from 'src/app/auth/auth.service';
+import { StorageService } from 'src/app/shared/services/storage.service';
 
 @Injectable({
   providedIn: 'root',
-  
 })
-// to CanLoad trexei prin o kwdikas tou lazi load ginei fetch. To theloume epeidh exoume lazy load 
-/// dioti me to CanActivate tha itan lathos. Kai ayto giati me to lazy load tha katevaine o kwdikas
-// prin ektelestei to Guard
 export class NotificationsTabGuard implements CanLoad {
   constructor(
       private authServiceOld: AuthService, 
       private navCtrl: NavController,
+      private storage: StorageService
       ){}
 
       canLoad(
@@ -30,15 +28,17 @@ export class NotificationsTabGuard implements CanLoad {
     .pipe(
       take(1),
       switchMap(isAuthneticated=> {
-        if(!isAuthneticated)
-        {
+        // if(!isAuthneticated)
+        // {
 
-          return this.authServiceOld.autoLogin();
-        }
-        else {
+        //   return this.authServiceOld.autoLogin();
+        // }
+        // else {
 
-          return of(isAuthneticated);
-        }
+        //   return of(isAuthneticated);
+        // }
+        this.storage.set('auth-page', {page: true, omission: true}); 
+        return of(true);
       }),
       tap(isAuthneticated => {
         if(!isAuthneticated) {

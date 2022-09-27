@@ -14,6 +14,9 @@ public class MainActivity extends BridgeActivity {
     super.onCreate(savedInstanceState);
 
     registerPlugin(GoogleAuth.class);
+    registerPlugin(
+      com.getcapacitor.community.facebooklogin.FacebookLogin.class
+    );
     // // Initializes the Bridge
     // this.init(savedInstanceState, new ArrayList<Class<? extends Plugin>>() {{
     //   // Additional plugins you've installed go here

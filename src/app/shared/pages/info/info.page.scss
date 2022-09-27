@@ -4,35 +4,18 @@ ion-content {
 }
 
 .informations {
-
     ion-item {
         font-size: 1em;
         --padding-start: 0;  //gia android
         --inner-padding-end: 0; //gia ios
     }
     
-    
     .item-label {
         // --border-width: 2px;
         // --border-color: #aa93c1;
     }
 
-
-    
   // Freakjolly 
-
-  #map_canvas {
-    width: 90%;
-    height: 80%;
-    border: 1px solid red;
-  }
-  
-  
-  #address {
-    padding: 10px;
-    font-size: 18px;
-    font-weight: bold;
-  }
   
   #map {
     width: 100%;
@@ -66,6 +49,10 @@ ion-content {
     ion-item {
       --padding-start: 0;  //gia android
       --inner-padding-end: 0; //gia ios
+  }
+
+  ion-radio, ion-checkbox {
+    margin-inline-end: 10px;
   }
 
   .general-grid {

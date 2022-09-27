@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.dafeol.reserve.app">
+    package="com.dafeol.reserve.app.official">
 
     <application
         android:allowBackup="true"

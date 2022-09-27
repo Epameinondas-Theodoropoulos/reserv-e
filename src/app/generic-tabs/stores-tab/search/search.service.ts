@@ -9,31 +9,10 @@ import { ApplicationHttpClient, IRequestOptions } from "src/app/shared/services/
 import { RECENT_SEARCH, SearchListingStores } from "src/app/shared/services/mock-data.service";
 import { StoresService } from "src/app/shared/services/stores.service";
 import { environment } from "src/environments/environment";
+import * as _ from 'lodash';
 
 @Injectable()
 export class SearchService {
-    // recentSearches: RecentSearch[] = [
-    //     {
-    //       id: 1,
-    //       searchtext: 'Mylos'  
-    //     },
-    //     {
-    //         id: 1,
-    //         searchtext: 'Αιγαλερακι'  
-    //       },
-    //       {
-    //         id: 1,
-    //         searchtext: 'Voodoo'  
-    //       },
-    //       {
-    //         id: 1,
-    //         searchtext: 'Δεκαράκι'  
-    //       },
-    //       {
-    //         id: 1,
-    //         searchtext: 'Καφενες'  
-    //       }
-    // ]
     private _recentSearches = new BehaviorSubject<RecentSearch[]>([]);
 
     constructor(private storesService: StoresService, private appHttpClient: ApplicationHttpClient, private authService: AuthService) {}
@@ -135,7 +114,13 @@ export class SearchService {
                 const request = {
                     searchtext: recentSearch
                 }
-                return this.appHttpClient.post(environment.endpoints.search.searchresults, request);
+
+                let RS = _.cloneDeep(RECENT_SEARCH);
+                let length = RS.length;
+                RS.pop()
+                RS.unshift({id: length + 1, searchtext: recentSearch});
+                return of(RS[0]);
+                // return this.appHttpClient.post(environment.endpoints.search.searchresults, request);
             }),
             map((recentSearch: any) => {
                 let search: RecentSearch = {

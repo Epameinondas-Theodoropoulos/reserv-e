@@ -7,36 +7,51 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:602675641788:android:3c7462c09c779b1c723fb9",
+        "mobilesdk_app_id": "1:602675641788:android:d47249c793af0997723fb9",
         "android_client_info": {
-          "package_name": "com.dafeol.reserve.app"
+          "package_name": "com.dafeol.reserve.app.official"
         }
       },
       "oauth_client": [
         {
-          "client_id": "602675641788-t124g9c1abt4qk6a8ei6hlmi8rkppb9r.apps.googleusercontent.com",
+          "client_id": "602675641788-1ncdrimsegiq9786kbqbjig6cqhjhuqa.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.dafeol.reserve.app",
+            "package_name": "com.dafeol.reserve.app.official",
+            "certificate_hash": "aeabfd04f56a418bd3de6bd264c623ea4642b8aa"
+          }
+        },
+        {
+          "client_id": "602675641788-k8mkg7e9vprvqd7gc90taklhqb3jhk7n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dafeol.reserve.app.official",
             "certificate_hash": "45a160b082307a368c470612ff04d8e597f1079a"
           }
         },
         {
-          "client_id": "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
+          "client_id": "602675641788-5hndbv8cpinh95mo84mjsmmsajb4e0sr.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyD4Pt9YRmCelDnBHKWtlSqjNx7IWCLeuko"
+          "current_key": "AIzaSyD4OTRMFKb3oQYjZI6pfledHkEzlPQ9aik"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "602675641788-ksk12f03brsioubourq0gq2n8sbinbmh.apps.googleusercontent.com",
+              "client_id": "602675641788-5hndbv8cpinh95mo84mjsmmsajb4e0sr.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "602675641788-iumcdv5ee6or9j8lfs563jl6cl9akb7d.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.dafeol.reserve.app.official"
+              }
             }
           ]
         }
