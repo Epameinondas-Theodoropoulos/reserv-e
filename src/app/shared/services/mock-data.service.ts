@@ -1270,7 +1270,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, 7, 7),
+                day: new Date(2022, todayMonth, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -2913,7 +2913,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 1),
+                day: new Date(2022, todayMonth, 19),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -7240,6 +7240,170 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '30'
                     },
                 ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 16),
+                isOpen: true,
+                hasEvent: true,
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ],
+                specialBarSeats: {
+                    maxSeats: 4,
+                    barSeatsInfo: [
+                        {
+                            id: 1,
+                            name: 'Εσωτερικός χώρος',
+                            barSeatsInfoDetails: [
+                                {
+                                    infoId: 'b4',
+                                    people: '6-8 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 8,
+                                    minPrice: 0,
+                                    seatName: BarSeatsNameEnum.SOFA
+                                },
+                                {
+                                    infoId: 'b5',
+                                    people: '6-9 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 9,
+                                    minPrice: 0,
+                                    seatName: BarSeatsNameEnum.BARSEAT
+                                },
+                                {
+                                    infoId: 'b6',
+                                    people: '9 άτομα',
+                                    minPeople: 9,
+                                    maxPeople: 9,
+                                    minPrice: 60,
+                                    seatName: BarSeatsNameEnum.TABLE
+                                }
+                            ]
+                        },
+                        {
+                            id: 2,
+                            name: 'Έξωτερικός χώρος',
+                            barSeatsInfoDetails: [
+                                {
+                                    infoId: 'b1',
+                                    people: '6 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 6,
+                                    minPrice: 60,
+                                    seatName: BarSeatsNameEnum.SOFA
+                                },
+                                {
+                                    infoId: 'b2',
+                                    people: '6-8 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 8,
+                                    minPrice: 80,
+                                    seatName: BarSeatsNameEnum.TABLE
+                                },
+                                {
+                                    infoId: 'b3',
+                                    people: '6-8 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 8,
+                                    minPrice: 0,
+                                    seatName: BarSeatsNameEnum.TABLE
+                                }
+                            ]
+                        },
+                        {
+                            id: 3,
+                            name: 'Ταράτσα',
+                            barSeatsInfoDetails: [
+                                {
+                                    infoId: 'b7',
+                                    people: '3 άτομα',
+                                    minPeople: 8,
+                                    maxPeople: 8,
+                                    minPrice: 0,
+                                    seatName: BarSeatsNameEnum.STAND
+                                },
+                                {
+                                    infoId: 'b8',
+                                    people: '2-3 άτομα',
+                                    minPeople: 5,
+                                    maxPeople: 5,
+                                    minPrice: 30,
+                                    seatName: BarSeatsNameEnum.BARSEAT
+                                },
+                                {
+                                    infoId: 'b9',
+                                    people: '10 άτομα',
+                                    minPeople: 10,
+                                    maxPeople: 10,
+                                    minPrice: 100,
+                                    seatName: BarSeatsNameEnum.SOFA
+                                }
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },

@@ -16,6 +16,9 @@ import { DayTimes } from '../../models/DayTimes.model';
 import { BarSeatsInfo, BarSeatsInfoDetails, SelectedSeatsInfo } from '../../models/SeatsInfo.model';
 import { IonContent } from '@ionic/angular';
 import { TabsEnum } from '../../models/enums.model';
+import { ListingStore, BarSeats } from "../../models/ListingStore.model";
+
+
 @Component({
   selector: 'app-store-step2',
   templateUrl: './store-step2.page.html',
@@ -184,6 +187,10 @@ export class StoreStep2Page implements OnInit, OnDestroy {
 
   get _fetchStorePlanInfoSubject() {
     return this.presenter._fetchStorePlanInfoSubject;
+  }
+
+  get storeBarSeats(): BarSeats {
+    return this.presenter.storeBarSeats;
   }
 
   constructor(

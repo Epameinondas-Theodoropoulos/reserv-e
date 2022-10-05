@@ -447,6 +447,13 @@ export class AuthService implements OnDestroy {
       );
   }
 
+//   this is the flow:
+
+// you call facebook's api getting a token and check if everything's fine in your backend (server side)
+// you store that token in your database
+// you send a "ok, this is the token, this token is good," to your client (your app) and you store it in locale storage.
+// when you access the app, you do a "get the token " from your local storage and send it to your backend, if the token is good->access the app, otherwise redirect to login page
+
   loginFacebook(userId: string, token: string): Observable<boolean> {
     this.storage.set('FACEBOOK_CREDENTIALS', {facebookUserId: userId, facebookToken: token, isLogedWithFacebook: true});
     return this.appHttpClient.getFacebook(userId, token)

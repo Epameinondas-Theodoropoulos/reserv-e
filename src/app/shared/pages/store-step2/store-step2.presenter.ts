@@ -30,7 +30,7 @@ import { PickerOptions } from "@ionic/core";
 import { PickerColumnOption, PickerColumn } from "@ionic/core";
 import { StoresService } from "../../services/stores.service";
 import { Reservations } from "../../models/Reservations.model";
-import { ListingStore } from "../../models/ListingStore.model";
+import { ListingStore, BarSeats } from "../../models/ListingStore.model";
 import { MinimumReservation } from "../../models/minimumReservation.model";
 import { ListingSchedule } from "../../models/ListingSchedule.model";
 import { CountersEnum, FloorPlanChoicesEnum, StoreTypeIdEnum, TabsEnum } from "../../models/enums.model";
@@ -202,6 +202,7 @@ export class StoreStep2Presenter {
   isRakadikaTimeReservation: boolean = false;
   isRakadikaTimeReservationNumber: number = 2;
   _fetchStorePlanInfoSubject = new Subject<ListingSchedule>();
+  storeBarSeats: BarSeats;
 
   constructor(
     private navCtrl: NavController,
@@ -397,13 +398,6 @@ export class StoreStep2Presenter {
                     this.selectedSegment = null;
                   }
 
-                  if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
-                    this.store.barSeats?.barSeatsInfo.forEach(p => {
-                      this.barPlacesEnumArr.push(p.name);
-                    })
-                    
-                  }
-
                   if (this.fromTab === TabsEnum.RESERVATIONS) {
                     this.storeSchedule = _.cloneDeep(store.weeklySchedule.find(
                       (storeSchedule) =>{
@@ -432,6 +426,25 @@ export class StoreStep2Presenter {
                       // return scheduleDay;
                     }
                   );
+
+                  if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
+                    this.subs.push(this.fetchBarSeatsSubject$.subscribe(resp => {
+                      this.fetchBarSeatsInfo();
+                    }));
+
+                    if (this.fromTab === TabsEnum.RESERVATIONS && this.storeSchedule && this.storeSchedule?.specialBarSeats) {
+                      this.storeBarSeats = this.storeSchedule?.specialBarSeats;
+                      this.storeBarSeats?.barSeatsInfo.forEach(p => {
+                        this.barPlacesEnumArr.push(p.name);
+                      });
+                    } else {
+                      this.storeBarSeats = this.store.barSeats;
+                      this.storeBarSeats?.barSeatsInfo.forEach(p => {
+                        this.barPlacesEnumArr.push(p.name);
+                      });
+                    }
+
+                  }
 
                   this._floorPlan.next(null);
                   // Take the default Floor Plan because the user has not selected any day yet.
@@ -802,7 +815,7 @@ export class StoreStep2Presenter {
         console.log('ReservationDay(Reservations Tab): ', this.reservationDay)
 
         if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
-          this.fetchBarSeatsInfo();
+          this.fetchBarSeatsSubject$.next(true);
         }
 
         day.cssClass = "selected-day-of-month";
@@ -1284,7 +1297,7 @@ export class StoreStep2Presenter {
           if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
             this.barSelectedSeats = [];
             this.checkAvailability();
-            this.fetchBarSeats();
+            // this.fetchBarSeatsSubject$.next(true);
           } else {
             if (this.bottlesNum === 0) {
               this.bottlesNum = 1;
@@ -1314,18 +1327,13 @@ export class StoreStep2Presenter {
       } else if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
         this.barSelectedSeats = [];
         this.checkAvailability();
-        this.fetchBarSeats();
+        // this.fetchBarSeatsSubject$.next(true);
       }
     }
   }
 
   fetchBarSeats(): void {
-    this.fetchBarSeatsInfoSub?.unsubscribe();
-    this.fetchBarSeatsInfoSub = this.fetchBarSeatsSubject$.subscribe(resp => {
-      // every time that the day changes should unsubscribe and begin a new interval
-      // this.fetchBarSeatsInfoSub?.unsubscribe();
-      this.fetchBarSeatsInfo();
-    });
+
   }
 
   attendanceTimeSelection(attendanceTime: DayTimes, after: boolean): void {
@@ -1360,6 +1368,13 @@ export class StoreStep2Presenter {
         this._floorPlan.next(plan);
       }
     } else if(this.selectedSegment === FloorPlanChoicesEnum.PEOPLE) {
+      if (this.store.barSeats) {
+        this.storeBarSeats = this.storeSchedule?.specialBarSeats ? this.storeSchedule?.specialBarSeats : this.store.barSeats;
+        this.barPlacesEnumArr = [];
+        this.storeBarSeats?.barSeatsInfo.forEach(p => {
+          this.barPlacesEnumArr.push(p.name);
+        });
+      }
       this.selectedSeats = [];
     }
 
@@ -1440,6 +1455,12 @@ export class StoreStep2Presenter {
   }
 
   fetchBarSeatsInfo(): void {
+    this.storeBarSeats = this.storeSchedule?.specialBarSeats ? this.storeSchedule?.specialBarSeats : this.store.barSeats;
+    this.barPlacesEnumArr = [];
+    this.storeBarSeats?.barSeatsInfo.forEach(p => {
+      this.barPlacesEnumArr.push(p.name);
+    });
+    
     if(this.reservationDay?.inMonth) {
       this.subs.push(this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id).subscribe(barSeatsReservedSeats => {
         console.log('---FetchBarInfo---');

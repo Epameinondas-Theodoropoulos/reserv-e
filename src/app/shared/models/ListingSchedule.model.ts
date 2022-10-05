@@ -2,6 +2,7 @@ import { DayTimes } from "./DayTimes.model";
 import { Deals } from "./deals.model";
 import { Seats } from "./ListingStore.model";
 import { Music } from "./Music.model";
+import { BarSeats } from "./ListingStore.model";
 
 export interface ListingSchedule {
     day: Date;
@@ -19,6 +20,7 @@ export interface ListingSchedule {
         plan: string;
         seats: Seats;
     }
+    specialBarSeats?: BarSeats;
 }
 
 export interface ScheduleEvent {
