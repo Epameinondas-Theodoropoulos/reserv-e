@@ -29,52 +29,40 @@ export class RestInterceptor implements HttpInterceptor {
     private errorService: ErrorService
     ) {}
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    if(true) {
-      console.log("REST INTERECEPTOR: ", request.url);
-    // if(request.url.includes(environment.endpoints.store.reservation)) {
+    console.log("REST INTERECEPTOR: ", request.url);
 
-      // this.loadingCtrl.getTop().then(hasLoading => {
-      //   if(!hasLoading) {
-      //     this.loadingCtrl.create({
-      //       spinner: 'circular',
-      //       translucent: true
-      //     }).then(loading => loading.present())
-      //   }
-      // });
-  
-      return next.handle(request)
-      .pipe(
-        retryWhen(err => {
-          let retries = 1;
-          return err.pipe(
-            delay(1000),
-            tap(() => {
-              this.showRetryToast(retries)
-            }),
-            map(error => {
-              if(retries++ === 3) {
-                throw error;
-              }
-              return error;
-            })
-          )
-        }),
-        catchError( err => {
-          // 
-          console.log('Rest Error: ', err)
-          // this.errorService.presentFailedAlert('Οουπς',err.message)//err.error['msg']
-          return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
-        }),
-        finalize(() => {
-          // 
-          // this.loadingCtrl.getTop().then(hasLoading => {
-          //   if(hasLoading) {
-          //     this.loadingCtrl.dismiss();
-          //   }
-          // });
-        })
-      );
-    }
+    return next.handle(request)
+    .pipe(
+      retryWhen(err => {
+        let retries = 1;
+        return err.pipe(
+          delay(1000),
+          tap(() => {
+            // this.showRetryToast(retries)
+          }),
+          map(error => {
+            if(retries++ === 3) {
+              throw error;
+            }
+            return error;
+          })
+        )
+      }),
+      catchError( err => {
+        // 
+        console.log('Rest Error: ', err)
+        // this.errorService.presentFailedAlert('Οουπς',err.message)//err.error['msg']
+        return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
+      }),
+      finalize(() => {
+        // 
+        // this.loadingCtrl.getTop().then(hasLoading => {
+        //   if(hasLoading) {
+        //     this.loadingCtrl.dismiss();
+        //   }
+        // });
+      })
+    );
     // return next.handle(request);
   }
 

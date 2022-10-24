@@ -303,26 +303,36 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return (this.fromTab === TabsEnum.RESERVATIONS && this.reservationDay) || this.fromTab === TabsEnum.PROFILE || this.fromTab === TabsEnum.STORES || this.fromTab === TabsEnum.NOTIFICATIONS;
   }
 
-  updateSelectedSeats(selectedSeats: SelectedSeatsInfo[]) {
+  updateSelectedSeats(selectedSeats: SelectedSeatsInfo[]): void {
     this.presenter.selectedSeats = selectedSeats;
   }
 
-  updateAvailabilityLoading(availabilityLoading: boolean) {
+  updateAvailabilityLoading(availabilityLoading: boolean): void {
     this.presenter.availabilityLoading = availabilityLoading;
   }
 
-  updatePlanLoading(planLoading: boolean) {
+  updatePlanLoading(planLoading: boolean): void {
     this.presenter.planLoading = planLoading;
   }
 
-  updatePlus_Minus_Clicked(plus_minus_clicked: boolean) {
+  updatePlus_Minus_Clicked(plus_minus_clicked: boolean): void {
     this.presenter.plus_minus_clicked = plus_minus_clicked;
     this.presenter.checkSameSelectedDay();
     this.presenter.refreshSelectedDayInCalendar();
   }
 
-  triggerScrollToBottom(event: boolean) {
+  triggerScrollToBottom(event: boolean): void {
     this.presenter.scrollToBottom();
+  }
+
+  turnDaytimesToDate(times: DayTimes): Date {
+    let day = new Date();
+    day.setHours(Number(times.hours), Number(times.minutes));
+    return day;
+  }
+
+  disableDaytimes(times: DayTimes): boolean {
+    return this.presenter.disableDaytimes(times);
   }
 
 }

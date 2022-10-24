@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ModalController, IonRouterOutlet, AnimationController, LoadingController, NavController, MenuController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
@@ -14,7 +14,7 @@ import { ReviewsService } from './reviews.service';
   templateUrl: './reviews.page.html',
   styleUrls: ['./reviews.page.scss'],
 })
-export class ReviewsPage implements OnInit {
+export class ReviewsPage implements OnInit, OnDestroy {
 
   loading: boolean;
   detailsAverage: number;
@@ -37,13 +37,10 @@ export class ReviewsPage implements OnInit {
 
   ngOnInit() {
     this.loading = true;
-
-    this.reviewsService.userReviewsReservarionsArray.subscribe(reviewReservations => {
-
+    this.subs.push(this.reviewsService.userReviewsReservarionsArray.subscribe(reviewReservations => {
       this.reviewReservations = reviewReservations;
-
       this.loading = false;
-    });
+    }));
   }
 
 
@@ -52,7 +49,6 @@ export class ReviewsPage implements OnInit {
     this.loadingCtrl.create({ keyboardClose: true })
     .then(loadingEl => {
       loadingEl.present();
-
       this.subs.push(this.reviewsService.fetchUserReviews().subscribe(resp => {
         loadingEl.dismiss();
       }));
@@ -62,11 +58,9 @@ export class ReviewsPage implements OnInit {
   }
 
   goReviewReservation(reviewReservation: ReviewReservationResp) {
-
     const animations: NavigationOptions = { 
       animation: enter_leavingAnimation,
       relativeTo: this.route
-
     }
        
     this.navCtrl.navigateForward(['../review-detail', reviewReservation.reservation.id], animations);
@@ -108,12 +102,15 @@ export class ReviewsPage implements OnInit {
     // })
   }
 
-    back() {
+    back(): void {
     let animations: NavigationOptions = {
       animation: leavingAnimation
     }
-
     this.navCtrl.navigateBack('/home/tabs/profile-tab', animations);
+  }
+
+  ngOnDestroy(): void {
+      this.subs.forEach(s => s?.unsubscribe());
   }
 
 }

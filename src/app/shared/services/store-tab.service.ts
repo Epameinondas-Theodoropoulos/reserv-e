@@ -177,12 +177,33 @@ export class StoreTabService {
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 } 
-                 
-                if(!favouriteflag) {
-                    return this.appHttpClient.post(environment.endpoints.store.favourite, request);
-                }
+                 return of(true);
+                // if(!favouriteflag) {
+                //     return this.appHttpClient.post(environment.endpoints.storeProfile.setFavourite, request);
+                // }
                 
-                return this.appHttpClient.delete(environment.endpoints.store.favourite + '/' + storeId);
+                // return this.appHttpClient.delete(environment.endpoints.storeProfile.setFavourite + '/' + storeId);
+            })
+        )
+    
+    }
+
+    deleteFavouriteStore(storeId: number, favouriteflag: boolean): Observable<any> {
+        const request = {
+            storeId: storeId
+        }
+
+        return this.authService.userId
+        .pipe(
+            take(1),
+            switchMap((userId: number) => {
+                
+                if(!userId) {
+                    return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
+                } 
+                 return of(false);
+                
+                // return this.appHttpClient.delete(environment.endpoints.storeProfile.setFavourite + '/' + storeId);
             })
         )
     

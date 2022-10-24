@@ -14,7 +14,7 @@
     >
     </app-review-reservation-user-detail>
 
-    <ion-item *ngIf="!existing && !reservation.cancelled" class="rating" [ngClass]="timeDiff > 6 ? null : 'deactivate-rating'" button detail (click)="goRatings()">
+    <ion-item *ngIf="!existing && !reservation.cancelled" class="rating" [ngClass]="disableRatings() ? null : 'deactivate-rating'" button detail (click)="goRatings()">
       <ion-icon slot="start" name="star" class="ratingColor"></ion-icon> 
       <div>
         <ion-text >Η γνώμη σου μετράει</ion-text>

@@ -7,6 +7,8 @@ export interface GoogleData {
     authentication: {
         accessToken: string;
         idToken: string;
+        expires: number;
+        expires_in: number;
     }
     role: string;
 }

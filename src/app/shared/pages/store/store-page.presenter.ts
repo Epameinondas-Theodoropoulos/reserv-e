@@ -204,21 +204,40 @@ export class StorePagePresenter {
 
     favourite(): void {
       console.log('Favourite')
-      this.storeTabService.setFavouriteStore(this.storeListingDetails.id, this.favouriteflag).subscribe(favourite => {
-        this.favouriteflag = !this.favouriteflag;
-      },
-      error => {
-        if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
-          this.storage.set('redirection', {
-            page: 'favourite',
-            url: this.router.url
-          });
-          const options: NavigationOptions = {
-            replaceUrl: true
+      // if (this.favouriteflag) {
+        this.storeTabService.setFavouriteStore(this.storeListingDetails.id, this.favouriteflag).subscribe(favourite => {
+          this.favouriteflag = !this.favouriteflag;
+        },
+        error => {
+          if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
+            this.storage.set('redirection', {
+              page: 'favourite',
+              url: this.router.url
+            });
+            const options: NavigationOptions = {
+              replaceUrl: true
+            }
+            this.navCtrl.navigateForward('/auth', options);
           }
-          this.navCtrl.navigateForward('/auth', options);
-        }
-      })
+        })
+      // } else {
+      //   this.storeTabService.deleteFavouriteStore(this.storeListingDetails.id, false).subscribe(favourite => {
+      //     this.favouriteflag = favourite;
+      //   },
+      //   error => {
+      //     if(error === ErrorCodesEnum.UNAUTHORIZED_USER) {
+      //       this.storage.set('redirection', {
+      //         page: 'favourite',
+      //         url: this.router.url
+      //       });
+      //       const options: NavigationOptions = {
+      //         replaceUrl: true
+      //       }
+      //       this.navCtrl.navigateForward('/auth', options);
+      //     }
+      //   })
+      // }
+
       
     }
 

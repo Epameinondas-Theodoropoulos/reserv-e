@@ -105,5 +105,5 @@ export enum ChargeEnum {
 export enum UserEnum {
     STORE_USER = 'store-user',
     ADMIN_USER = 'admin-user',
-    SIMPLE_USER = 'simpleUser'
+    SIMPLE_USER = 'simple-user'
   }

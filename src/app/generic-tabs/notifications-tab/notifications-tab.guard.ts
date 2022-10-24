@@ -37,7 +37,7 @@ export class NotificationsTabGuard implements CanLoad {
 
         //   return of(isAuthneticated);
         // }
-        this.storage.set('auth-page', {page: true, omission: true}); 
+        this.storage.set('auth-page', {triedAutoLogin: true, omission: true}); 
         return of(true);
       }),
       tap(isAuthneticated => {

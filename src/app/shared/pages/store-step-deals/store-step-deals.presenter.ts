@@ -65,7 +65,6 @@ export class StoreStepDealsPresenter {
       value: null
     }
   };
-  hours: string[] = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23'];
   minutes: string[] = ['00', '30'];
   subs: Subscription[] = [];
   firstModal: boolean;
@@ -407,14 +406,17 @@ export class StoreStepDealsPresenter {
         if(this.reservationDealId) { 
           if(this.storeType !== StoreTypeIdEnum.RAKADIKA) {
             this.attendanceTime = {
-              hours: this.currentReservedDay.getHours().toString() === '0' ? '12' : this.currentReservedDay.getHours().toString(),
+              // hours: this.currentReservedDay.getHours().toString() === '0' ? '12' : this.currentReservedDay.getHours().toString(),
+              hours: this.currentReservedDay.getHours().toString(),
               minutes: this.currentReservedDay.getMinutes().toString(),
+              after: (this.currentReservedDay.getHours() <= 6) && (this.currentReservedDay.getHours() >= 0) ? true : false
             }
           } else {
             this.rakadikaTime = {
               hours: this.currentReservedDay.getHours().toString() === '0' ? '24' : this.currentReservedDay.getHours().toString(),
               minutes: this.currentReservedDay.getMinutes().toString(),
-              discount: this.discount
+              discount: this.discount,
+              after: (this.currentReservedDay.getHours() <= 6) && (this.currentReservedDay.getHours() >= 0) ? true : false
             }
             this.isRakadikaTimeReservation = true;
           }
@@ -605,7 +607,8 @@ export class StoreStepDealsPresenter {
                 this.rakadikaTime = {
                   hours: time.Hours.value,
                   minutes: time.Minutes.value,
-                  discount: null
+                  discount: null,
+                  after: ((parseInt(time.Hours.value) <= 6) && (parseInt(time.Hours.value) >= 0)) || parseInt(time.Hours.value) === 24 ? true : false
                 }
               }
               console.log(this.rakadikaTime);
@@ -727,6 +730,34 @@ export class StoreStepDealsPresenter {
     return options;
   }
 
+  disableDaytimes(times: DayTimes) {
+    const now = new Date();
+    let reservationNow = new Date();
+    let selectedDayTime = new Date();
+    // console.log('|____________________________|')
+    // selectedDayTime.setHours(0, 0); // 12 το πρωι της σημερινης
+    // console.log(selectedDayTime)
+    // selectedDayTime.setHours(24, 0); // 12 το πρωι της επομενης 
+    // console.log(selectedDayTime)
+    
+    if (this.reservationDay?.date.getDate() === now.getDate() &&
+        this.reservationDay?.date.getMonth() === now.getMonth() &&
+        this.reservationDay?.date.getFullYear() === now.getFullYear()
+      ) {
+        reservationNow.setHours(Number(times.hours), Number(times.minutes))
+        if ((now.getTime() > reservationNow.getTime()) && !times.after) {
+          return true;
+        }
+        console.log('times.hours: ', times.hours);
+        console.log('times.minutes: ', times.minutes);
+        console.log('now.getTime(): ', now.getTime());
+        console.log('reservationNow.getTime(): ', reservationNow.getTime());
+        console.log('(now.getTime() > reservationNow.getTime()): ', (now.getTime() > reservationNow.getTime()));
+        return false;
+    }
+    return false;
+  }
+
   fetchBarSeatsInfo() {
       // let timer = interval(5*1000);
       // this.subs.push(timer.pipe(
@@ -844,12 +875,14 @@ export class StoreStepDealsPresenter {
       mapAttendanceTime = {
         hours: this.rakadikaTime.hours === '24' ? '0' : this.rakadikaTime.hours,
         minutes: this.rakadikaTime.minutes,
-        discount: this.rakadikaTime.discount
+        discount: this.rakadikaTime.discount,
+        after: this.rakadikaTime.after
       }
     } else {
       mapAttendanceTime = {
         hours: this.attendanceTime.hours === '12' && this.after ? '0' : this.attendanceTime.hours,
-        minutes: this.attendanceTime.minutes
+        minutes: this.attendanceTime.minutes,
+        after: this.after
       }
     }
 

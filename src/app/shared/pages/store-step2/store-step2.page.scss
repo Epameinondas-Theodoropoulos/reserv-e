@@ -233,6 +233,10 @@ ion-slides {
     color: black;
 }
 
+.select-time-zone {
+    --min-height: auto !important;
+}
+
 .btnDisable {
     color: #00000042 !important;
     --background: #ffffff6c;

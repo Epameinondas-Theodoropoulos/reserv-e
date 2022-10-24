@@ -69,7 +69,7 @@ export class StoreStep2Service {
                 // otan einai apo reservation ara sto edit, tha prepei i imera pou exei kanei tin kratisi na epistrefei diathesimo sthn arxi sigoura mias kai tha kanei 
                 // epexergasia thn kratisi pou exei idi kanei
                 return of([]);
-                return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
+                // return this.appHttpClient.post(environment.endpoints.store.availabilityAll, request);
             }),
             map((availabilityDays: any) => {
 
@@ -199,47 +199,56 @@ export class StoreStep2Service {
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',
-                                        discount: '5'
+                                        discount: '5',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '30',
-                                        discount: '10'
+                                        discount: '10',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',
-                                        discount: '15'
+                                        discount: '15',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',
-                                        discount: '20'
+                                        discount: '20',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '30',
-                                        discount: '25'
+                                        discount: '25',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',
-                                        discount: '30'
+                                        discount: '30',
+                                        after: false
                                     },
                                     {
                                         hours: '0',
                                         minutes: '00',
-                                        discount: '30'
+                                        discount: '30',
+                                        after: false
                                     },
                                     {
                                         hours: '0',
                                         minutes: '30',
-                                        discount: '30'
+                                        discount: '30',
+                                        after: false
                                     },
                                     {
                                         hours: '21',
                                         minutes: '30',
-                                        discount: '30'
+                                        discount: '30',
+                                        after: false
                                     },
                                 ]
                             }
@@ -329,47 +338,56 @@ export class StoreStep2Service {
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',
-                                        discount: '5'
+                                        discount: '5',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '30',
-                                        discount: '10'
+                                        discount: '10',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',
-                                        discount: '15'
+                                        discount: '15',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',
-                                        discount: '20'
+                                        discount: '20',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '30',
-                                        discount: '25'
+                                        discount: '25',
+                                        after: false
                                     },
                                     {
                                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                         minutes: '00',
-                                        discount: '30'
+                                        discount: '30',
+                                        after: false
                                     },
                                     {
                                         hours: '0',
                                         minutes: '00',
-                                        discount: '30'
+                                        discount: '30',
+                                        after: false
                                     },
                                     {
                                         hours: '0',
                                         minutes: '30',
-                                        discount: '30'
+                                        discount: '30',
+                                        after: false
                                     },
                                     {
                                         hours: '21',
                                         minutes: '30',
-                                        discount: '30'
+                                        discount: '30',
+                                        after: false
                                     },
                                 ]
                             }

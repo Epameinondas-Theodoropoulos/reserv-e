@@ -1,12 +1,11 @@
 import { Injectable } from "@angular/core";
-import { EMPTY, forkJoin, Observable, of, Subject, throwError } from "rxjs";
-import { catchError, concatMap, map, mergeMap, switchMap, take, tap } from "rxjs/operators";
+import { Observable, of, Subject, throwError } from "rxjs";
+import { catchError, map, switchMap, take, tap } from "rxjs/operators";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
-import { Review, ReviewReservationDetailResp, ReviewReservationResp, ReviewResp } from "src/app/shared/models/Review.model";
+import { ReviewReservationDetailResp, ReviewReservationResp, ReviewResp } from "src/app/shared/models/Review.model";
 import { ApplicationHttpClient } from "src/app/shared/services/base-data.service";
 import { ErrorService } from "src/app/shared/services/error.service";
-import { environment } from "src/environments/environment";
 import * as moment from 'moment';
 import { Reservations } from "src/app/shared/models/Reservations.model";
 import { ReservationsValidMock, UserReviewReservationArray, USER_REVIEWS } from "src/app/shared/services/mock-data.service";
@@ -23,12 +22,11 @@ export class ReviewsService {
     private _userReviewsReservarionsArray = new Subject<ReviewReservationResp[]>();
     private _userReviewReservarion = new Subject<ReviewReservationResp>();
 
-    get userReviewsReservarionsArray() {
+    get userReviewsReservarionsArray(): Observable<ReviewReservationResp[]> {
         return this._userReviewsReservarionsArray.asObservable();
     }
 
     fetchUserReviews(): Observable<ReviewReservationResp[]> {
-
         return this.authService.userId
         .pipe(
             take(1),
@@ -37,23 +35,6 @@ export class ReviewsService {
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
-
-                const request = {
-                    "sortField": "",
-                    "sortOrder": "",
-                    "totalRows": "0",
-                    "totalPages": "0",
-                    "requestedPage": "0",
-                    "pageIndex": "0",
-                    "pageSize": "0",
-                    "filter": [
-                        {
-                            "key": "userid",
-                            "mark": "=",
-                            "value": userId.toString()
-                        }
-                    ]
-                }
                 return of(USER_REVIEWS)
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(

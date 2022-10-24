@@ -217,7 +217,7 @@ export class AuthPage implements OnInit, AfterViewInit {
     this.isLogin = !this.isLogin;
   }
 
-  close(): void {
+  ingore(): void {
     this.storage.get('redirection').then((redirection: { page: string, url: string }) => {
       if (redirection && redirection.page === 'favourite') {
         this.navCtrl.navigateForward(redirection.url);
@@ -232,8 +232,7 @@ export class AuthPage implements OnInit, AfterViewInit {
           animationDirection: 'back'
         }
         this.navCtrl.navigateRoot("/home", options);
-        this.storage.set('auth-page', {page: true, omission: true}); 
-         
+        this.storage.set('auth-page', {triedAutoLogin: true, omission: true}); 
       }
     })
     // this.router.navigateByUrl('/home');
@@ -286,7 +285,6 @@ export class AuthPage implements OnInit, AfterViewInit {
   private async loadUserData(accessToken): Promise<void> {
     if (accessToken?.userId && accessToken?.token) {
       this.authService.loginFacebook(accessToken.userId, accessToken.token).subscribe(AuthResponseData => {
-         
         this.storage.get('redirection').then((redirection: { page: string, url: string }) => {
           if (redirection && redirection.page === 'step2') {
             this.navCtrl.navigateForward(redirection.url + '/store-step2');

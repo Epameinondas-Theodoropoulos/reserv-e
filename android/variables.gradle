@@ -1,7 +1,7 @@
 ext {
-    minSdkVersion = 29
-    compileSdkVersion = 31
-    targetSdkVersion = 31
+    minSdkVersion = 22
+    compileSdkVersion = 32
+    targetSdkVersion = 32
     androidxAppCompatVersion = '1.1.0'
     androidxCoreVersion =  '1.2.0'
     androidxMaterialVersion =  '1.1.0-rc02'
@@ -14,4 +14,5 @@ ext {
     androidxJunitVersion =  '1.1.1'
     androidxEspressoCoreVersion =  '3.2.0'
     cordovaAndroidVersion =  '11.0.0'
+    coreSplashScreenVersion = '1.0.0-rc01'
 }

@@ -1,12 +1,11 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, LoadingController, ModalController, MenuController } from '@ionic/angular';
+import { NavController, LoadingController, MenuController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { Reservations } from 'src/app/shared/models/Reservations.model';
 import { ReviewResp } from 'src/app/shared/models/Review.model';
-import { StoresService } from 'src/app/shared/services/stores.service';
 import { ReviewsService } from '../reviews.service';
 import { LaunchNavigator, LaunchNavigatorOptions } from '@ionic-native/launch-navigator/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
@@ -48,7 +47,7 @@ export class ReviewDetailPage implements OnInit {
 
   ngOnInit(): void {
     this.loading = true;
-    this.route.paramMap.subscribe(paramMap => {
+    this.subs.push(this.route.paramMap.subscribe(paramMap => {
       
       if(!paramMap.has('id')) {
         this.navCtrl.navigateBack('/home/tabs/profile-tab/reviews');
@@ -62,7 +61,7 @@ export class ReviewDetailPage implements OnInit {
         loadingEl.present();
         this.loading = true;
 
-        this.reviewsService.fetchUserReviewResrvationById(this.reservationId).subscribe(reviewReservarion => {
+        this.subs.push(this.reviewsService.fetchUserReviewResrvationById(this.reservationId).subscribe(reviewReservarion => {
           if(reviewReservarion !== null) {
             this.reservation = reviewReservarion.reservation ? reviewReservarion.reservation : null;
             this.review = reviewReservarion.review ? reviewReservarion.review : null;
@@ -72,9 +71,9 @@ export class ReviewDetailPage implements OnInit {
           }
 
           loadingEl.dismiss();
+        }));
       });
-      });
-    });
+    }));
   }
 
   ionViewWillEnter(): void {

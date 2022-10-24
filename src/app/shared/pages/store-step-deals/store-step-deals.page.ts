@@ -186,6 +186,16 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     this.presenter.selecteBarSeat(barSeatsInfo, infoId, maxPeople);
   }
 
+  turnDaytimesToDate(times: DayTimes): Date {
+    let day = new Date();
+    day.setHours(Number(times.hours), Number(times.minutes));
+    return day;
+  }
+
+  disableDaytimes(times: DayTimes): boolean {
+    return this.presenter.disableDaytimes(times);
+  }
+
   ngOnDestroy() {
     this.presenter.onDestroy();
   }

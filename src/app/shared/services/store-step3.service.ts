@@ -124,8 +124,8 @@ export class StoreStep3Service {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                // return of(true);
-                return this.appHttpClient.post<boolean>(environment.endpoints.store.reservation, reservation);
+                return of(true);
+                // return this.appHttpClient.post<boolean>(environment.endpoints.store.reservation, reservation);
             }),
             catchError(error => {
                 // Prepei na epistrefei error se periptwsi pou egine kratisi alla i thesi i i diathesimotita den einai pleon  diathesimi. Me ayto to 

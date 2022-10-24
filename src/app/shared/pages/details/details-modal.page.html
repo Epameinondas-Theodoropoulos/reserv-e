@@ -163,19 +163,60 @@
     </ion-item-group>
   </ion-item> -->
 
-  <ion-item lines="none"  *ngIf="from === 'about-whatis' && !aboutLoading">
+  <ion-item lines="none"  *ngIf="from === 'about-whatis' && !aboutLoading" style="white-space:pre-wrap;" class="about-text">
     {{text}}
   </ion-item>
-  <ion-item lines="none"  *ngIf="from === 'about-howWorks' && !aboutLoading">
+  <ion-item lines="none"  *ngIf="from === 'about-howWorks' && !aboutLoading" style="white-space:pre-wrap;" class="about-text">
+    <!-- {{text}} -->
+    <div class="row">
+      
+      <div class="col-12">
+        <h5><b>Κάνεις την κράτησή σου</b></h5>
+        {{WorksText1}}
+      </div>
+
+      <div class="col-12">
+        <h5><b>Στέλνουμε την κράτηση σου στο μαγαζί</b></h5>
+        {{WorksText2}}
+      </div>
+
+      <div class="col-12">
+        <h5><b>Η κράτηση έγινε και όλα είναι έτοιμα</b></h5>
+        {{WorksText3}}
+      </div>
+      
+    </div>
+  </ion-item>
+  <ion-item lines="none"  *ngIf="from === 'about-faq' && !aboutLoading" style="white-space:pre-wrap;" class="about-text">
+    <!-- {{text}} -->
+    <div class="row">
+      
+      <div class="col-12">
+        <h5><b>Πώς κάνω την κράτηση μου;</b></h5>
+        {{FaqText1}}
+      </div>
+
+      <div class="col-12">
+        <h5><b>Έχει φτάσει η κράτηση μου στο μαγαζί;</b></h5>
+        {{FaqText2}}
+      </div>
+
+      <div class="col-12">
+        <h5><b>Μπορώ να φέρω παραπάνω άτομα από αυτά που έβαλα στην κράτηση;</b></h5>
+        {{FaqText3}}
+      </div>
+
+      <div class="col-12">
+        <h5><b>Τι κάνω αν δεν μπορώ τελικά να πάω στο μαγαζί;</b></h5>
+        {{FaqText4}}
+      </div>
+
+    </div>
+  </ion-item>
+  <ion-item lines="none"  *ngIf="from === 'about-termsOfUse' && !aboutLoading" style="white-space:pre-wrap;" class="about-text">
     {{text}}
   </ion-item>
-  <ion-item lines="none"  *ngIf="from === 'about-faq' && !aboutLoading">
-    {{text}}
-  </ion-item>
-  <ion-item lines="none"  *ngIf="from === 'about-termsOfUse' && !aboutLoading">
-    {{text}}
-  </ion-item>
-  <ion-item lines="none"  *ngIf="from === 'about-pivacyPolicy' && !aboutLoading">
+  <ion-item lines="none"  *ngIf="from === 'about-pivacyPolicy' && !aboutLoading" style="white-space:pre-wrap;" class="about-text">
     {{text}}
   </ion-item>
 

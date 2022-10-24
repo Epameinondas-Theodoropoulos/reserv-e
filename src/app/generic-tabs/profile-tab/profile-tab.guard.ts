@@ -5,6 +5,8 @@ import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Observable, of } from 'rxjs';
 import { take, tap, switchMap } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
+import { StorageService } from 'src/app/shared/services/storage.service';
+
 
 // to CanLoad trexei prin o kwdikas tou lazi load ginei fetch. To theloume epeidh exoume lazy load 
 /// dioti me to CanActivate tha itan lathos. Kai ayto giati me to lazy load tha katevaine o kwdikas
@@ -18,36 +20,50 @@ export class ProfileTabGuard implements CanActivate, CanLoad {
       private authServiceOld: AuthService, 
       private router: Router, 
       private navCtrl: NavController,
+      private storage: StorageService
       ){}
 
   canActivate(next: ActivatedRouteSnapshot,state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
     console.log('Profile Tab canActivate Guard')
-    return this.authServiceOld.userIsAuthneticated
-    .pipe(
-      take(1),
-      switchMap(isAuthneticated=> {
-        
-        if(!isAuthneticated)
-        {
-
-          return this.authServiceOld.autoLogin();
-        }
-        else {
-
-          return of(isAuthneticated);
-        }
+    return this.authServiceOld.isAuthData.pipe(
+      switchMap(isAuthData=> {
+        return of(isAuthData)
       }),
-      tap(isAuthneticated => {
-        if(!isAuthneticated) {
+      tap(isAuthData => {
+        if(!isAuthData) {
           const options: NavigationOptions = {
             replaceUrl: true
           }
-          this.navCtrl.navigateForward('/auth', options)
-          // this.router.navigateByUrl('/auth', {replaceUrl: true})
+          this.navCtrl.navigateForward('/auth', options);
+          this.authServiceOld.undefinedUser();
         }
 
       })
     )
+    // return this.authServiceOld.userIsAuthneticated
+    // .pipe(
+    //   take(1),
+    //   switchMap(isAuthneticated=> {
+    //     if(!isAuthneticated)
+    //     {
+    //       this.storage.set('auth-page', {triedAutoLogin: true, omission: false});
+    //       return this.authServiceOld.autoLogin();
+    //     }
+    //     else {
+    //       return of(isAuthneticated);
+    //     }
+    //   }),
+    //   tap(isAuthneticated => {
+    //     if(!isAuthneticated) {
+    //       const options: NavigationOptions = {
+    //         replaceUrl: true
+    //       }
+    //       this.navCtrl.navigateForward('/auth', options);
+    //       // this.router.navigateByUrl('/auth', {replaceUrl: true})
+    //     }
+
+    //   })
+    // )
   }
 
   canLoad(): Observable<boolean> | Promise<boolean> | boolean {
@@ -56,13 +72,14 @@ export class ProfileTabGuard implements CanActivate, CanLoad {
     .pipe(
       take(1),
       switchMap(isAuthneticated=> {
-        // if(!isAuthneticated)
-        // {
-        //   return this.authServiceOld.autoLogin();
-        // }
-        // else {
-        //   return of(isAuthneticated);
-        // }
+        if(!isAuthneticated)
+        {
+          this.storage.set('auth-page', {triedAutoLogin: true, omission: false});
+          return this.authServiceOld.autoLogin();
+        }
+        else {
+          return of(isAuthneticated);
+        }
         
         return of(isAuthneticated);
       }),

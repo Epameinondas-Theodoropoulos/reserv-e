@@ -135,6 +135,23 @@ export class InfoPage implements OnInit, OnDestroy {
     this.menuCtrl.enable(false, 'm1'); 
   }
 
+  checkSummerMonths(): boolean {
+    const now = new Date();
+    if (now.getMonth() >= 4 &&  now.getMonth() <= 8) {
+      if (now.getHours() >= 20 || now.getHours() <= 6 ) {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      if (now.getHours() >= 19 || now.getHours() <= 7 ) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
+
   loadMap(): void {
     let position = new google.maps.LatLng(this.store.address.coordinates.lat, this.store.address.coordinates.lon);
     let mapOptions = {
@@ -142,7 +159,8 @@ export class InfoPage implements OnInit, OnDestroy {
       zoom: 15,
       mapTypeId: google.maps.MapTypeId.ROADMAP,
       disableDefaultUI: true,
-      zoomControl: true
+      zoomControl: true,
+      styles: this.checkSummerMonths() ? this.nightModeMapStyle() : null
     }
     this.map = new google.maps.Map(this.mapElement.nativeElement, mapOptions);
     this.addMarker(position);
@@ -153,8 +171,6 @@ export class InfoPage implements OnInit, OnDestroy {
       position: position,
       title: this.store.name ,//tooltip,
       animation: google.maps.Animation.DROP,
-      // longitude: 37.971625,
-      // latitude: 23.726379
     } 
     );
 
@@ -163,23 +179,6 @@ export class InfoPage implements OnInit, OnDestroy {
   }
 
   addInfoWindowToMarker(marker): void {
-
-    // let store: string;
-    // switch(this.storeType){
-    //   case (StoreTypeIdEnum.CLUBS || StoreTypeIdEnum.CLUBS_BARS):
-    //      store = 'Club'
-    //      break;
-    //   case StoreTypeIdEnum.LIVESTAGES: 
-    //      store = 'Μπουζούκια'
-    //      break;
-    //   case StoreTypeIdEnum.RAKADIKA: 
-    //      store = 'Ρακάδικο'
-    //      break;
-    //   case (StoreTypeIdEnum.BARS || StoreTypeIdEnum.BAR_CLUBS): 
-    //     store = 'Bar-Beach Bars'
-    //     break;
-    // }
-
     const infoWindowContent = '<ion-chip id="content" style="--color: #694dcf; --background: black; font-weight: bold;">' + 
                                 '<ion-label>' + 
                                 marker.title +
@@ -267,12 +266,12 @@ export class InfoPage implements OnInit, OnDestroy {
 
 
   doInfinite(event) {
-    debugger;
+    
     this.getReviews(true, event);
   }
 
   checkComment(): void {
-    debugger;
+    
     // this.filteredReviews();
     this.page_number = 1;
     this.reviews = [];
@@ -281,7 +280,7 @@ export class InfoPage implements OnInit, OnDestroy {
   }
 
   radioValueGroup(event: CustomEvent): void {
-    debugger;
+    
     if (!event.detail?.hasOwnProperty('checked')) {
       this.classificationValue = this.classificationValues.find(cv => cv.value === event.detail?.value);
       this.reviews = [];
@@ -320,6 +319,89 @@ export class InfoPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subs.forEach(sub => sub.unsubscribe());
+  }
+
+  private nightModeMapStyle() {
+    return  [
+      { elementType: "geometry", stylers: [{ color: "#242f3e" }] },
+      { elementType: "labels.text.stroke", stylers: [{ color: "#242f3e" }] },
+      { elementType: "labels.text.fill", stylers: [{ color: "#746855" }] },
+      {
+        featureType: "administrative.locality",
+        elementType: "labels.text.fill",
+        stylers: [{ color: "#694dcf" }],
+      },
+      {
+        featureType: "poi",
+        elementType: "labels.text.fill",
+        stylers: [{ color: "#694dcf" }],
+      },
+      {
+        featureType: "poi.park",
+        elementType: "geometry",
+        stylers: [{ color: "#263c3f" }],
+      },
+      {
+        featureType: "poi.park",
+        elementType: "labels.text.fill",
+        stylers: [{ color: "#6b9a76" }],
+      },
+      {
+        featureType: "road",
+        elementType: "geometry",
+        stylers: [{ color: "#38414e" }],
+      },
+      {
+        featureType: "road",
+        elementType: "geometry.stroke",
+        stylers: [{ color: "#212a37" }],
+      },
+      {
+        featureType: "road",
+        elementType: "labels.text.fill",
+        stylers: [{ color: "#9ca5b3" }],
+      },
+      {
+        featureType: "road.highway",
+        elementType: "geometry",
+        stylers: [{ color: "#746855" }],
+      },
+      {
+        featureType: "road.highway",
+        elementType: "geometry.stroke",
+        stylers: [{ color: "#1f2835" }],
+      },
+      {
+        featureType: "road.highway",
+        elementType: "labels.text.fill",
+        stylers: [{ color: "#f3d19c" }],
+      },
+      {
+        featureType: "transit",
+        elementType: "geometry",
+        stylers: [{ color: "#2f3948" }],
+      },
+      {
+        featureType: "transit.station",
+        elementType: "labels.text.fill",
+        stylers: [{ color: "#694dcf" }],
+      },
+      {
+        featureType: "water",
+        elementType: "geometry",
+        stylers: [{ color: "#17263c" }],
+      },
+      {
+        featureType: "water",
+        elementType: "labels.text.fill",
+        stylers: [{ color: "#515c6d" }],
+      },
+      {
+        featureType: "water",
+        elementType: "labels.text.stroke",
+        stylers: [{ color: "#17263c" }],
+      },
+    ]
   }
 
 }

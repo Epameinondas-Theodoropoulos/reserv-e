@@ -43,7 +43,7 @@ export class StoresComponent implements OnInit {
 
   onClickStore(store: ListingStores): void {
     let animations: NavigationOptions;
-    debugger;
+    
     if(this.fromTab) {
       
       animations = { 

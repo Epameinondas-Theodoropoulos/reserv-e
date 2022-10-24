@@ -104,7 +104,7 @@ export let storesTabStores: ListingStores[] = [
         id: 2,
         name: 'Club Both',
         city: 'Αθήνα',
-        stars: 2,
+        stars: 4,
         starsCount: 7,
         hasParties: false,
         hasDeals: false,
@@ -157,8 +157,8 @@ export let storesTabStores: ListingStores[] = [
         hasParties: false,
         hasDeals: true,
         attachmentId: BARS_IMAGE,
-        minimumReservationPrice: 15,
-        minimumReservationPersons: 5,
+        minimumReservationPrice: 0,
+        minimumReservationPersons: 0,
         storeType: StoreTypeIdEnum.BARS,
         isOpen: true,
         createDate: new Date(),
@@ -308,22 +308,22 @@ export let storesTabStores: ListingStores[] = [
         createDate: new Date(),
         online: true
     },
-    // {
-    //     id: 15,
-    //     name: 'Club Both',
-    //     city: 'Αθήνα',
-    //     stars: 2,
-    //     starsCount: 7,
-    //     hasParties: false,
-    //     hasDeals: false,
-    //     attachmentId: CLUBS_IMAGE,
-    //     minimumReservationPrice: 62,
-    //     minimumReservationPersons: 5,
-    //     storeType: StoreTypeIdEnum.CLUBS,
-    //     isOpen: false,
-    //     createDate: new Date(),
-    //     online: true
-    // },
+    {
+        id: 15,
+        name: 'Beach bar',
+        city: 'Αθήνα',
+        stars: 4,
+        starsCount: 100,
+        hasParties: false,
+        hasDeals: false,
+        attachmentId: BARS_IMAGE,
+        minimumReservationPrice: 0,
+        minimumReservationPersons: 0,
+        storeType: StoreTypeIdEnum.BARS,
+        isOpen: true,
+        createDate: new Date(),
+        online: true
+    },
     // {
     //     id: 16,
     //     name: 'Live Stage',
@@ -517,7 +517,7 @@ export let FilteredStores: ListingStores[] = [
         id: 2,
         name: 'Club Both',
         city: 'Αθήνα',
-        stars: 2,
+        stars: 4,
         starsCount: 7,
         hasParties: false,
         hasDeals: false,
@@ -1298,27 +1298,34 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+
+                        after: false
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1360,27 +1367,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1415,27 +1428,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1477,27 +1496,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1532,27 +1557,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1595,27 +1626,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1666,27 +1703,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1721,27 +1764,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1784,27 +1833,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1855,27 +1910,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1910,27 +1971,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -1973,27 +2040,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2044,27 +2117,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2099,27 +2178,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2162,27 +2247,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2233,27 +2324,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2295,28 +2392,44 @@ export let StorePageStoreMock: ListingStore[] = [
                 price: 80,
                 dayTimes: [
                     {
-                        hours: '22',
-                        minutes: '00'
+                        hours: '09',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2366,28 +2479,44 @@ export let StorePageStoreMock: ListingStore[] = [
                 price: 100,
                 dayTimes: [
                     {
-                        hours: '23',
-                        minutes: '00'
+                        hours: '9',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '9',
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2397,6 +2526,22 @@ export let StorePageStoreMock: ListingStore[] = [
                 isOpen: true,
                 hasEvent: true,
                 deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+                        beverageNum: 5
+  
+                    },
+                    {
+                        id: 2,
+                        maxPeople: 12,
+                        price: 320,
+                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
+  
+  
+                    }
                 ],
                 event: {
                     eventName: 'Τα σπαμε ολα',
@@ -2421,28 +2566,44 @@ export let StorePageStoreMock: ListingStore[] = [
                 price: 90,
                 dayTimes: [
                     {
-                        hours: '22',
-                        minutes: '00'
+                        hours: '10',
+                        minutes: '0',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '0',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '0',
+                        after: false,
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2451,24 +2612,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 day: new Date(2022, todayMonth, 24),
                 isOpen: true,
                 hasEvent: true,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 12,
-                        price: 240,
-                        description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
-  
-                    },
-                    {
-                        id: 2,
-                        maxPeople: 12,
-                        price: 320,
-                        description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
-                    }
-                ],
+                deals: [],
                 event: {
                     eventName: 'Τα σπαμε ολα 3',
                     eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
@@ -2493,27 +2637,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2548,27 +2698,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2611,27 +2767,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2682,27 +2844,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2745,27 +2913,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0', //Ειναι 12 το βραδυ
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2816,27 +2990,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2887,27 +3067,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -2958,27 +3144,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             }
@@ -3685,27 +3877,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ],
                 specialFloorPlan: {
@@ -4362,35 +4560,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -4441,27 +4647,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -4512,35 +4724,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -4591,35 +4811,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -4670,35 +4898,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '1',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             }
@@ -4792,16 +5028,19 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '22',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                         discount: '5'
                     },
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                         discount: '50'
                     },
                 ]
@@ -4832,31 +5071,37 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '22',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                         discount: '5'
                     },
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                         discount: '50'
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                         discount: '50'
                     },
                     {
                         hours: '0',
                         minutes: '0',
+                        after: true,
                         discount: '50'
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                         discount: '50'
                     },
                 ]
@@ -4894,26 +5139,31 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '20',
                         minutes: '00',
+                        after: false,
                         discount: '5'
                     },
                     {
                         hours: '18',
                         minutes: '30',
+                        after: false,
                         discount: '20'
                     },
                     {
                         hours: '22',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                         discount: '0'
                     },
                 ]
@@ -4951,26 +5201,31 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '20',
                         minutes: '00',
+                        after: false,
                         discount: '5'
                     },
                     {
                         hours: '18',
                         minutes: '30',
+                        after: false,
                         discount: '20'
                     },
                     {
                         hours: '22',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                         discount: '0'
                     },
                 ]
@@ -5008,26 +5263,31 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '20',
                         minutes: '00',
+                        after: false,
                         discount: '5'
                     },
                     {
                         hours: '18',
                         minutes: '30',
+                        after: false,
                         discount: '20'
                     },
                     {
                         hours: '22',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                         discount: '0'
                     },
                 ]
@@ -5065,26 +5325,31 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '20',
                         minutes: '00',
+                        after: false,
                         discount: '5'
                     },
                     {
                         hours: '18',
                         minutes: '30',
+                        after: false,
                         discount: '20'
                     },
                     {
                         hours: '22',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                         discount: '0'
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                         discount: '0'
                     },
                 ]
@@ -5771,42 +6036,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -5824,42 +6099,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ],
                 specialFloorPlan: {
@@ -6499,42 +6784,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -6567,42 +6862,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -6635,42 +6940,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -6703,42 +7018,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             }
@@ -6834,16 +7159,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         {
                             infoId: 'b7',
                             people: '3 άτομα',
-                            minPeople: 8,
-                            maxPeople: 8,
+                            minPeople: 3,
+                            maxPeople: 3,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.STAND
                         },
                         {
                             infoId: 'b8',
                             people: '2-3 άτομα',
-                            minPeople: 5,
-                            maxPeople: 5,
+                            minPeople: 2,
+                            maxPeople: 3,
                             minPrice: 30,
                             seatName: BarSeatsNameEnum.BARSEAT
                         },
@@ -6952,36 +7277,69 @@ export let StorePageStoreMock: ListingStore[] = [
                 price: 0,
                 dayTimes: [
                     {
-                        hours: '22',
-                        minutes: '00'
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '0',
+                        after: true
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '18',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '19',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                 ]
             },
@@ -7019,36 +7377,69 @@ export let StorePageStoreMock: ListingStore[] = [
                 price: 0,
                 dayTimes: [
                     {
-                        hours: '22',
-                        minutes: '00'
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '0',
+                        after: true
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '18',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '19',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                 ]
             },
@@ -7082,29 +7473,70 @@ export let StorePageStoreMock: ListingStore[] = [
                 price: 0,
                 dayTimes: [
                     {
-                        hours: '22',
-                        minutes: '00'
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '0',
+                        after: true
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '18',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '19',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
-                    },
-                    {
-                        hours: '23',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
-                    }
+                        minutes: '30',
+                        after: false,
+                    },
                 ]
             },
             {
@@ -7142,35 +7574,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ]
             },
@@ -7209,35 +7649,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ]
             },
@@ -7278,35 +7726,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ],
                 specialBarSeats: {
@@ -7379,16 +7835,16 @@ export let StorePageStoreMock: ListingStore[] = [
                                 {
                                     infoId: 'b7',
                                     people: '3 άτομα',
-                                    minPeople: 8,
-                                    maxPeople: 8,
+                                    minPeople: 3,
+                                    maxPeople: 3,
                                     minPrice: 0,
                                     seatName: BarSeatsNameEnum.STAND
                                 },
                                 {
                                     infoId: 'b8',
                                     people: '2-3 άτομα',
-                                    minPeople: 5,
-                                    maxPeople: 5,
+                                    minPeople: 2,
+                                    maxPeople: 3,
                                     minPrice: 30,
                                     seatName: BarSeatsNameEnum.BARSEAT
                                 },
@@ -8095,27 +8551,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -8145,27 +8607,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                 ]
             },
@@ -8191,27 +8659,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
   
                 ]
@@ -8238,27 +8712,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
   
                 ]
@@ -8285,27 +8765,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true,
                     },
   
                 ]
@@ -8332,27 +8818,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true,
                     },
   
                 ]
@@ -8434,8 +8926,8 @@ export let StorePageStoreMock: ListingStore[] = [
     //                         {
     //                             infoId: 'g4_info_1',
     //                             people: '2-3 άτομα',
-    //                             minPeople: 5,
-    //                             maxPeople: 5,
+    //                             minPeople: 2,
+    //                             maxPeople: 3,
     //                             minPrice: 30,
     //                             seatName: BarSeatsNameEnum.POUF
     //                         }
@@ -8734,8 +9226,8 @@ export let StorePageStoreMock: ListingStore[] = [
     //                         {
     //                             infoId: 'g4_info_1',
     //                             people: '2-3 άτομα',
-    //                             minPeople: 5,
-    //                             maxPeople: 5,
+    //                             minPeople: 2,
+    //                             maxPeople: 3,
     //                             minPrice: 30,
     //                             seatName: BarSeatsNameEnum.POUF
     //                         }
@@ -9171,8 +9663,8 @@ export let StorePageStoreMock: ListingStore[] = [
     //                         {
     //                             infoId: 'g4_info_1',
     //                             people: '2-3 άτομα',
-    //                             minPeople: 5,
-    //                             maxPeople: 5,
+    //                             minPeople: 2,
+    //                             maxPeople: 3,
     //                             minPrice: 30,
     //                             seatName: BarSeatsNameEnum.POUF
     //                         }
@@ -9496,35 +9988,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                 ]
             },
@@ -9559,27 +10059,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     }
                 ]
             },
@@ -9614,27 +10120,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true,
                     }
                 ]
             },
@@ -9669,27 +10181,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true,
                     }
                 ]
             },
@@ -9724,27 +10242,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true,
                     }
                 ]
             }
@@ -9821,42 +10345,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -9886,42 +10420,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -9958,42 +10502,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -10030,42 +10584,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -10102,42 +10666,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -10174,42 +10748,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             }
@@ -10368,35 +10952,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ]
             },
@@ -10435,35 +11027,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ]
             },
@@ -10498,27 +11098,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     }
                 ]
             },
@@ -10553,27 +11159,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     }
                 ]
             },
@@ -10608,27 +11220,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     }
                 ]
             }
@@ -10773,8 +11391,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -10837,8 +11455,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -10901,8 +11519,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -10965,8 +11583,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -11029,8 +11647,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -11093,8 +11711,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -11157,8 +11775,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -11221,8 +11839,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -11285,8 +11903,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -11349,8 +11967,8 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g4_info_1',
                                 people: '2-3 άτομα',
-                                minPeople: 5,
-                                maxPeople: 5,
+                                minPeople: 2,
+                                maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
                             }
@@ -11495,35 +12113,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ]
             },
@@ -11562,35 +12188,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ]
             },
@@ -11629,35 +12263,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ]
             },
@@ -11696,35 +12338,43 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     },
                     {
                         hours: '12',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false
                     },
                     {
                         hours: '12',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false
                     },
                 ]
             },
@@ -11759,27 +12409,33 @@ export let StorePageStoreMock: ListingStore[] = [
                 dayTimes: [
                     {
                         hours: '22',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '22',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '00'
+                        minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
-                        minutes: '30'
+                        minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
-                        minutes: '30'
+                        minutes: '30',
+                        after: true
                     },
                     {
                         hours: '0',
-                        minutes: '00'
+                        minutes: '00',
+                        after: true
                     }
                 ]
             }
@@ -12465,42 +13121,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -12518,42 +13184,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -12579,42 +13255,52 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             },
@@ -12636,47 +13322,892 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         hours: '21',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '21',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '00',
+                        after: false,
                     },
                     {
                         hours: '23',
                         minutes: '30',
+                        after: false,
                     },
                     {
                         hours: '0',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '0',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '1',
                         minutes: '30',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '00',
+                        after: true,
                     },
                     {
                         hours: '2',
                         minutes: '30',
+                        after: true,
                     },
                 ]
             }
         ]
     },
+    {
+        id: 15,
+        storeType: StoreTypeIdEnum.BARS,
+        name: 'Beach Bar',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 20,
+        peopleEnabled: true,
+        floorPlanEnabled: false,
+        floorPlan: null,
+        info: {
+            about: 'Ο Bar υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2111111111', '2122222222', '2133333333'],
+            facebook: 'facebook',
+            instagram: 'instagram'
+        },
+        barSeats: {
+            maxSeats: 4,
+            barSeatsInfo: [
+                {
+                    id: 1,
+                    name: '1η ζώνη απο την θάλλασα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b4',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 120,
+                            seatName: BarSeatsNameEnum.BED
+                        },
+                        {
+                            infoId: 'b5',
+                            people: '6-9 άτομα',
+                            minPeople: 6,
+                            maxPeople: 9,
+                            minPrice: 130,
+                            seatName: BarSeatsNameEnum.BED
+                        },
+                        {
+                            infoId: 'b6',
+                            people: '9 άτομα',
+                            minPeople: 9,
+                            maxPeople: 9,
+                            minPrice: 130,
+                            seatName: BarSeatsNameEnum.BED
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: '2η ζώνη απο την θάλλασα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b1',
+                            people: '6 άτομα',
+                            minPeople: 6,
+                            maxPeople: 6,
+                            minPrice: 90,
+                            seatName: BarSeatsNameEnum.POUF
+                        },
+                        {
+                            infoId: 'b2',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 100,
+                            seatName: BarSeatsNameEnum.POUF
+                        },
+                        {
+                            infoId: 'b3',
+                            people: '9 άτομα',
+                            minPeople: 9,
+                            maxPeople: 9,
+                            minPrice: 110,
+                            seatName: BarSeatsNameEnum.POUF
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: '3η ζώνη απο την θάλλασα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b7',
+                            people: '8 άτομα',
+                            minPeople: 8,
+                            maxPeople: 8,
+                            minPrice: 80,
+                            seatName: BarSeatsNameEnum.SUNBEDS
+                        },
+                        {
+                            infoId: 'b8',
+                            people: '4 άτομα',
+                            minPeople: 4,
+                            maxPeople: 4,
+                            minPrice: 40,
+                            seatName: BarSeatsNameEnum.SUNBEDS
+                        },
+                        {
+                            infoId: 'b9',
+                            people: '6 άτομα',
+                            minPeople: 6,
+                            maxPeople: 6,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.SUNBEDS
+                        }
+                    ]
+                }
+            ]
+        },
+        participationPoints: true,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
+            }
+        ],
+        address: {
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
+            coordinates: {
+                lat: 37.971625,
+                lon: 23.726379
+            }
+        },
+        weeklySchedule: [
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 15),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+  
+  
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '8',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '9',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '10',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '11',
+                        minutes: '0',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: false,
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 20),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+  
+  
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '8',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '9',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '10',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '11',
+                        minutes: '0',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: false,
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 30),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+  
+  
+                    }
+                ],
+                event: {
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '8',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '9',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '10',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '11',
+                        minutes: '0',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: false,
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 10),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+  
+  
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '8',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '9',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '10',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '11',
+                        minutes: '0',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: false,
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 21),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+  
+  
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '8',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '9',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '10',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '11',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: false,
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+  
+  
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '8',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '9',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '10',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '11',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: false,
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 16),
+                isOpen: true,
+                hasEvent: true,
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '8',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '9',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '10',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '11',
+                        minutes: '0',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: false,
+                    }
+                ],
+                specialBarSeats: {
+                    maxSeats: 4,
+                    barSeatsInfo: [
+                        {
+                            id: 1,
+                            name: '1η ζώνη απο την θάλλασα',
+                            barSeatsInfoDetails: [
+                                {
+                                    infoId: 'b4',
+                                    people: '6-8 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 8,
+                                    minPrice: 140,
+                                    seatName: BarSeatsNameEnum.BED
+                                },
+                                {
+                                    infoId: 'b5',
+                                    people: '6-9 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 9,
+                                    minPrice: 150,
+                                    seatName: BarSeatsNameEnum.BED
+                                },
+                                {
+                                    infoId: 'b6',
+                                    people: '9 άτομα',
+                                    minPeople: 9,
+                                    maxPeople: 9,
+                                    minPrice: 150,
+                                    seatName: BarSeatsNameEnum.BED
+                                }
+                            ]
+                        },
+                        {
+                            id: 2,
+                            name: '2η ζώνη απο την θάλλασα',
+                            barSeatsInfoDetails: [
+                                {
+                                    infoId: 'b1',
+                                    people: '6 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 6,
+                                    minPrice: 110,
+                                    seatName: BarSeatsNameEnum.POUF
+                                },
+                                {
+                                    infoId: 'b2',
+                                    people: '6-8 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 8,
+                                    minPrice: 120,
+                                    seatName: BarSeatsNameEnum.POUF
+                                },
+                                {
+                                    infoId: 'b3',
+                                    people: '9 άτομα',
+                                    minPeople: 9,
+                                    maxPeople: 9,
+                                    minPrice: 130,
+                                    seatName: BarSeatsNameEnum.POUF
+                                }
+                            ]
+                        },
+                        {
+                            id: 3,
+                            name: '3η ζώνη απο την θάλλασα',
+                            barSeatsInfoDetails: [
+                                {
+                                    infoId: 'b7',
+                                    people: '8 άτομα',
+                                    minPeople: 8,
+                                    maxPeople: 8,
+                                    minPrice: 100,
+                                    seatName: BarSeatsNameEnum.SUNBEDS
+                                },
+                                {
+                                    infoId: 'b8',
+                                    people: '4 άτομα',
+                                    minPeople: 4,
+                                    maxPeople: 4,
+                                    minPrice: 60,
+                                    seatName: BarSeatsNameEnum.SUNBEDS
+                                },
+                                {
+                                    infoId: 'b9',
+                                    people: '6 άτομα',
+                                    minPeople: 6,
+                                    maxPeople: 6,
+                                    minPrice: 80,
+                                    seatName: BarSeatsNameEnum.SUNBEDS
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    
 ];
 
 export let mockRecentReservations: RecentReservations[] = [
@@ -12722,7 +14253,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Club Both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, todayMonth, 22, 1, 30),
+        wishDate: new Date(2022, todayMonth, 23, 13, 11),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -12873,8 +14404,8 @@ export let ReservationsValidMock: Reservations[] = [
                         {
                             infoId: 'b7',
                             people: '3 άτομα',
-                            minPeople: 8,
-                            maxPeople: 8,
+                            minPeople: 3,
+                            maxPeople: 3,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.STAND
                         },
@@ -14895,34 +16426,40 @@ export let StepDealsAvailabilityRakadika: DealsAvailability = {
     availability: true,
     dayTimes: [
         {
-            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            hours: (Math.floor(Math.random() * 5) + 18).toString(),
             minutes: '00',
-            discount: '5'
+            discount: '5',
+            after: false
         },
         {
-            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            hours: '0',
             minutes: '30',
-            discount: '50'
+            discount: '50',
+            after: true
         },
         {
-            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            hours: (Math.floor(Math.random() * 5) + 18).toString(),
             minutes: '00',
-            discount: '5'
+            discount: '5',
+            after: false
         },
         {
-            hours: (Math.floor(Math.random() * 6) + 18).toString(),
+            hours: '1',
             minutes: '00',
-            discount: '5'
+            discount: '5',
+            after: true
         },
         {
             hours: '21',
             minutes: '30',
-            discount: '10'
+            discount: '10',
+            after: false
         },
         {
             hours: (Math.floor(Math.random() * 6) + 18).toString(),
             minutes: '00',
-            discount: '0'
+            discount: '0',
+            after: false
         }
     ]
 }
@@ -15269,15 +16806,15 @@ export let NOTIFICATIONS: Notifications[] = [
         type: NotificationTypeEnum.GENERAL,
         storeId: null
     }
-]
+];
 
 export let ALREADY_RESERVATION: {alreadyReservation: boolean} = {
     alreadyReservation: Math.floor(Math.random() * 5) > 5 ? true : false,
-}
+};
 
 export let USER_FAVOURITE_ALREADY: {isFavourite: boolean} = {
     isFavourite: Math.floor(Math.random() * 10) > 8 ? true : false
-}
+};
 
 // export let EL_LANG = {
 //     "HOME": {
@@ -15328,4 +16865,4 @@ export let RECENT_SEARCH: RecentSearch[] = [
         id: 5,
         searchtext: 'text5'
     }
-]
+];

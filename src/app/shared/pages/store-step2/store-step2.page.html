@@ -367,25 +367,60 @@
       </ion-item>
 
       <ion-item-group>
+
         <ion-slides pager="false" [options]="slideOpts" *ngIf="storeType !== storeTypeIdEnum.RAKADIKA">
           <ion-slide *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'before'" >
             <div class="time">
-              <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && !after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, false)" >
-                <ion-label>{{attendance.hours}}:{{attendance.minutes}} μ.μ.</ion-label>
+              <ion-chip [disabled]="!reservationDay?.inMonth || disableDaytimes(attendance)" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && !after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, false)" >
+                <!-- <ion-label>{{attendance.hours}}:{{attendance.minutes}} μ.μ.</ion-label> -->
+                <ion-label>{{ turnDaytimesToDate(attendance) | localizedShortTime}}</ion-label>
               </ion-chip>
             </div>
           </ion-slide>
         </ion-slides>
 
-        <ion-item *ngIf="storeType !== storeTypeIdEnum.RAKADIKA">
-          <ion-label [ngClass]="!reservationDay?.inMonth ? 'after-midnight' : null" class="note-arrival-time">(Ώρες και μετά τα μεσάνυχτα)</ion-label>
+        <ion-item *ngIf="storeType !== storeTypeIdEnum.RAKADIKA" class="select-time-zone">
+          <ion-label 
+            *ngIf="(storeSchedule?.dayTimes | filterTime:'morning')?.length !== 0"
+            [ngClass]="!reservationDay?.inMonth ? 'after-midnight' : null" class="note-arrival-time">
+            Πρωινές ώρες
+          </ion-label>
+          <ion-label 
+            *ngIf="(storeSchedule?.dayTimes | filterTime:'morning')?.length === 0"
+            [ngClass]="!reservationDay?.inMonth ? 'after-midnight' : null" class="note-arrival-time">
+            Δεν υπάρχουν πρωινές ώρες
+          </ion-label>
+        </ion-item>
+
+        <ion-slides pager="false" [options]="slideOpts" *ngIf="storeType !== storeTypeIdEnum.RAKADIKA">
+          <ion-slide *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'morning'" >
+            <div>
+              <ion-chip [disabled]="!reservationDay?.inMonth || disableDaytimes(attendance)" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && !after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, false)" >
+                <ion-label>{{ turnDaytimesToDate(attendance) | localizedShortTime}}</ion-label>
+              </ion-chip>
+            </div>
+          </ion-slide>
+        </ion-slides>
+
+        <ion-item *ngIf="storeType !== storeTypeIdEnum.RAKADIKA" class="select-time-zone">
+          <ion-label 
+            *ngIf="(storeSchedule?.dayTimes | filterTime:'after')?.length !== 0"
+            [ngClass]="!reservationDay?.inMonth ? 'after-midnight' : null" class="note-arrival-time">
+            Ώρες μετά τα μεσάνυχτα
+          </ion-label>
+          <ion-label 
+            *ngIf="(storeSchedule?.dayTimes | filterTime:'after')?.length === 0"
+            [ngClass]="!reservationDay?.inMonth ? 'after-midnight' : null" class="note-arrival-time">
+            Δεν υπάρχουν ώρες μετά τα μεσάνυχτα
+          </ion-label>
         </ion-item>
 
         <ion-slides pager="false" [options]="slideOpts" *ngIf="storeType !== storeTypeIdEnum.RAKADIKA">
           <ion-slide *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'after'" >
             <div>
-              <ion-chip [disabled]="!reservationDay?.inMonth" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, true)" >
-                <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label>
+              <ion-chip [disabled]="!reservationDay?.inMonth || disableDaytimes(attendance)" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, true)" >
+                <!-- <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label> -->
+                <ion-label>{{ turnDaytimesToDate(attendance) | localizedShortTime}}</ion-label>
               </ion-chip>
             </div>
           </ion-slide>

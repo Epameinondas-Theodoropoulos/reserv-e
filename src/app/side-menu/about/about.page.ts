@@ -29,7 +29,7 @@ export class AboutPage implements OnInit {
   }
 
   whatIs(): void {
-    this.openModal(AboutEnum.WHAT_IS, 'Τι είναι το reserv-e');
+    this.openModal(AboutEnum.WHAT_IS, 'Τι είναι το Reserve');
   }
 
   howWorks(): void {

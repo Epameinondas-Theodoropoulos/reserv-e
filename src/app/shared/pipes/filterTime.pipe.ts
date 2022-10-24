@@ -16,9 +16,12 @@ export class FilterTimePipe implements PipeTransform {
       let temp = _.cloneDeep(dayTimes.filter(d => parseInt(d.hours) <= 23 && parseInt(d.hours) >= 12))
       return temp;
     } else if(when === 'after') {
-      let afterTimes = _.cloneDeep(dayTimes.filter(d => parseInt(d.hours) <= 11 && parseInt(d.hours) >= 0));
-      afterTimes.forEach(a => a.hours === '0' ? a.hours = '12' : a.hours);
+      let afterTimes = _.cloneDeep(dayTimes.filter(d => parseInt(d.hours) <= 6 && parseInt(d.hours) >= 0));
+      // afterTimes.forEach(a => a.hours === '0' ? a.hours = '12' : a.hours);
       return afterTimes;
+    } else if (when === 'morning') {
+      let moringTimes = _.cloneDeep(dayTimes.filter(d => parseInt(d.hours) <= 11 && parseInt(d.hours) >= 7));
+      return moringTimes;
     }
   }
 

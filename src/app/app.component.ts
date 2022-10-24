@@ -78,7 +78,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('reservationDetail'); //prosorina sxolio gia na mhn mpainovgainoyme
     this.storage.remove('reviewed-store-details'); //prosorina sxolio gia na mhn mpainovgainoyme
     this.storage.remove('reservationId'); //prosorina sxolio gia na mhn mpainovgainoyme
-    this.storage.set('auth-page', {page: false, omission: false});
+    this.storage.set('auth-page', {triedAutoLogin: false, omission: false});
     this.renderer.setAttribute(document.body, 'data-theme', 'dark')
     this.connectivity = true;
     

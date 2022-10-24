@@ -34,7 +34,7 @@ export class InfoServiceService {
             }
         }
 
-        debugger;
+        
 
         // this.datasource.slice((page_number * page_limit), (event.first + event.rows));
         let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
@@ -80,76 +80,76 @@ export class InfoServiceService {
         );
     }
 
-    fetchStoreReviewsFiltered(storeId: number, onlyWithcomments: boolean, classificationValue: ClassificationStars, from: string): Observable<ReviewResp[]> {
+    // fetchStoreReviewsFiltered(storeId: number, onlyWithcomments: boolean, classificationValue: ClassificationStars, from: string): Observable<ReviewResp[]> {
 
-        let filters = [
-            {
-                "key": "storeId",
-                "mark": "=",
-                "value": storeId.toString()
-            },
+    //     let filters = [
+    //         {
+    //             "key": "storeId",
+    //             "mark": "=",
+    //             "value": storeId.toString()
+    //         },
 
-        ];
+    //     ];
 
-        if(onlyWithcomments) {
-            filters.push(                
-            {
-                "key": "comments",
-                "mark": "<>",
-                "value": ""
-            });
-        }
+    //     if(onlyWithcomments) {
+    //         filters.push(                
+    //         {
+    //             "key": "comments",
+    //             "mark": "<>",
+    //             "value": ""
+    //         });
+    //     }
 
-        const sortField = classificationValue.value !== StarsClassificationEnum.default ? "star" : "";
-        const sortOrder = classificationValue.value === StarsClassificationEnum.MoreStars ? "DESC" : 
-        classificationValue.value === StarsClassificationEnum.LessStars ? "ASC" : "";
+    //     const sortField = classificationValue.value !== StarsClassificationEnum.default ? "star" : "";
+    //     const sortOrder = classificationValue.value === StarsClassificationEnum.MoreStars ? "DESC" : 
+    //     classificationValue.value === StarsClassificationEnum.LessStars ? "ASC" : "";
 
-        const request = {
-            "sortField": sortField,
-            "sortOrder": sortOrder,
-            "totalRows": "0",
-            "totalPages": "0",
-            "requestedPage": "0",
-            "pageIndex": "0",
-            "pageSize": "0",
-            "filter": filters
-        };
+    //     const request = {
+    //         "sortField": sortField,
+    //         "sortOrder": sortOrder,
+    //         "totalRows": "0",
+    //         "totalPages": "0",
+    //         "requestedPage": "0",
+    //         "pageIndex": "0",
+    //         "pageSize": "0",
+    //         "filter": filters
+    //     };
         
-        return this.appHttpClient.post(environment.endpoints.store.reviews, request)
-        .pipe(
-            map((reviews: any) => {
-                console.log(reviews);
-                let mappedReviews: ReviewResp[] = [];
-                if(reviews) {
-                    reviews.data.forEach((review, index) => {
-                        let mappedReview: ReviewResp = {
-                            header: {
-                                comment: index % 2 === 0 ? review.header.comment : null ,
-                                storeId: review.header.storeId,
-                                createdate: this.getUtcOffset(new Date(review.header.createdate)),
-                                reservationId: review.header.reservationId,
-                                averageStars: review.header.stars,
-                                firstName: review.header.firstName
-                            },
-                            detail: review.detail
-                        }
-                        mappedReviews.push(mappedReview);
-                    });
-                }
+    //     return this.appHttpClient.post(environment.endpoints.store.reviews, request)
+    //     .pipe(
+    //         map((reviews: any) => {
+    //             console.log(reviews);
+    //             let mappedReviews: ReviewResp[] = [];
+    //             if(reviews) {
+    //                 reviews.data.forEach((review, index) => {
+    //                     let mappedReview: ReviewResp = {
+    //                         header: {
+    //                             comment: index % 2 === 0 ? review.header.comment : null ,
+    //                             storeId: review.header.storeId,
+    //                             createdate: this.getUtcOffset(new Date(review.header.createdate)),
+    //                             reservationId: review.header.reservationId,
+    //                             averageStars: review.header.stars,
+    //                             firstName: review.header.firstName
+    //                         },
+    //                         detail: review.detail
+    //                     }
+    //                     mappedReviews.push(mappedReview);
+    //                 });
+    //             }
 
-                return mappedReviews;
-            }),
-            tap((reviews: ReviewResp[]) => {
+    //             return mappedReviews;
+    //         }),
+    //         tap((reviews: ReviewResp[]) => {
             
-            }),
-            catchError(error => {
-                from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
-                this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, storeId);
-                return of(null);
-                // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
-            })
-        );
-    }
+    //         }),
+    //         catchError(error => {
+    //             from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
+    //             this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, storeId);
+    //             return of(null);
+    //             // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
+    //         })
+    //     );
+    // }
 
     getUtcOffset(date: Date): Date {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();

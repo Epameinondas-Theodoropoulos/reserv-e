@@ -12,7 +12,6 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 @Injectable({
   providedIn: 'root'
 })
-
 export class StoreStep2Guard implements CanActivate {
   constructor(
     private authService: AuthService, 
@@ -27,7 +26,6 @@ export class StoreStep2Guard implements CanActivate {
       state: RouterStateSnapshot
     ): Observable<boolean> | Promise<boolean> | boolean
   {
-    // 
     console.log('Store Step2 Guard')
     return this.authService.userIsAuthneticated
     .pipe(

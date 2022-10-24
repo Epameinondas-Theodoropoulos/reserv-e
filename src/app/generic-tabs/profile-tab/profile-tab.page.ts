@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AnimationController, IonNav, IonRefresher, IonRouterOutlet, LoadingController, MenuController, ModalController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
-import { of } from 'rxjs';
+import { of, Subscription } from 'rxjs';
 import { switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -15,6 +15,8 @@ import {enterModalAnimation as enterAnimation}  from '../../shared/animation';
   styleUrls: ['./profile-tab.page.scss'],
 })
 export class ProfileTabPage implements OnInit, OnDestroy {
+
+  subs: Subscription[] = [];
 
   constructor(
     private modalController: ModalController, 
@@ -30,14 +32,10 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     private menuCtrl: MenuController
     ) {}
 
-  ngOnInit() {
-
-
-
-   
+  ngOnInit(): void {
   }
 
-  goLogariasmos() {
+  goLogariasmos(): void {
 
     // enterAnimation.bind(this);
     // leaveAnimation.bind(this.animationCtrl);
@@ -60,39 +58,33 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     }
 
     this.navCtrl.navigateForward(['logariasmos'], animations);
-
   }
 
-  goFavourites() {
-
+  goFavourites(): void {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       relativeTo: this.route
     }
-
     this.navCtrl.navigateForward(['favourites'], animations);
-
   }
 
-  goReviews() {
+  goReviews(): void {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       relativeTo: this.route
     }
-
     this.navCtrl.navigateForward(['reviews'], animations);
   }
 
-  goPoints() {
+  goPoints(): void {
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation,
       relativeTo: this.route
     }
-
     this.navCtrl.navigateForward(['points'], animations);
   }
 
-  ionViewWillEnter() {
+  ionViewWillEnter(): void {
     //arketa mpakalikos tropos// alla den exw vrei kati allo pros to paron/ an to valw na einai to guard me canLoad
     // this.storage.get('authData').then(authData => {
     //   if(!authData) {
@@ -105,21 +97,20 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     this.menuCtrl.enable(true, 'm1'); 
   }
 
-  logout() {
-
+  logout(): void {
     this.loadingCtrl
     .create({ keyboardClose: true, message: "Αποσύνδεση..." })
     .then(loadingel => {
       loadingel.present();
-        this.authServiceOld.logout().subscribe(resp => {
-          
-          loadingel.dismiss();
-        })
+      this.subs.push(this.authServiceOld.logout().subscribe(resp => {
+        loadingel.dismiss();
+      }));
     })
 
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
+    this.subs.forEach(s => s?.unsubscribe());
   }
 
   ionViewWillLeave() {

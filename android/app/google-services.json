@@ -14,7 +14,15 @@
       },
       "oauth_client": [
         {
-          "client_id": "602675641788-1ncdrimsegiq9786kbqbjig6cqhjhuqa.apps.googleusercontent.com",
+          "client_id": "602675641788-k8mkg7e9vprvqd7gc90taklhqb3jhk7n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dafeol.reserve.app.official",
+            "certificate_hash": "45a160b082307a368c470612ff04d8e597f1079a"
+          }
+        },
+        {
+          "client_id": "602675641788-lab3l6d3bj442p3d4i0el6ec2s6vqgak.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.dafeol.reserve.app.official",
@@ -22,11 +30,11 @@
           }
         },
         {
-          "client_id": "602675641788-k8mkg7e9vprvqd7gc90taklhqb3jhk7n.apps.googleusercontent.com",
+          "client_id": "602675641788-po4lq9amdmcip67g8pd5dnbmu5bdvgsa.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.dafeol.reserve.app.official",
-            "certificate_hash": "45a160b082307a368c470612ff04d8e597f1079a"
+            "certificate_hash": "96c40de31f4f138e32abcdfd61a703f7e98d8c01"
           }
         },
         {

@@ -75,9 +75,9 @@ export class ReservationPage implements OnInit, OnDestroy {
 
         if(reviewReservation[0]) {
           this.reservation = reviewReservation[0];
-          let dat = new Date(Date.now());
+          let now = new Date(Date.now());
           this.wishDate = new Date(this.reservation.wishDate);
-          let diff: any = dat.getTime() - this.wishDate.getTime() ;
+          let diff: any = now.getTime() - this.wishDate.getTime() ;
           this.timeDiff = Math.floor(diff / 1000 / 60 / 60);
 
           this.renderer2.setStyle(this.toolbar.el, 'background-image', "url('" + this.reservation?.storeBannerId + "')");
@@ -165,7 +165,7 @@ export class ReservationPage implements OnInit, OnDestroy {
 
   goRatings(): void {
     // mono otan exoyn perasei 6 ores apo thn wra kratisis
-    if(this.timeDiff > 6) {
+    if(this.disableRatings() && !this.existing) {
       this.storage.set('reviewed-store-details',
        { 
          storeName: this.reservation.storeName,
@@ -191,6 +191,48 @@ export class ReservationPage implements OnInit, OnDestroy {
     this.navCtrl.navigateBack(['/', 'home', 'tabs','reservations-tab'], animations);
   }
 
+  disableRatings(): boolean {
+    if(this.reservation) {
+      const now = new Date(Date.now());
+      let after: boolean = false;
+
+      if (this.wishDate?.getDate() === now.getDate() &&
+      this.wishDate?.getMonth() === now.getMonth() &&
+      this.wishDate?.getFullYear() === now.getFullYear()
+    ) {
+      let reservationDate: Date;
+      if ((this.wishDate.getHours() <= 6) && (this.wishDate.getHours() >= 0)) {
+        after = true;
+        reservationDate = new Date(this.wishDate.getTime() + 86400000);
+      }
+
+      if((now.getTime() > this.wishDate.getTime()) && !after) {
+        const hourDiff = (now.getTime() - this.wishDate.getTime()) / (1000 * 60 * 60);
+        if (hourDiff >= 6) {
+          return true;
+        }
+        return false;
+      } else if((now.getTime() <= this.wishDate.getTime()) && !after) {
+        return false;
+      } else if((now.getTime() > this.wishDate.getTime()) && after) {
+        const hourDiff = (now.getTime() - reservationDate.getTime()) / (1000 * 60 * 60);
+        if (hourDiff >= 6) {
+          return true;
+        }
+        return false;
+      }
+      return false;
+    } else if (this.wishDate?.getFullYear() < now.getFullYear()) {
+      return true; // proigoumeni xronia
+    } else if (this.wishDate?.getFullYear() ===  now.getFullYear() && this.wishDate?.getMonth() < now.getMonth()) {
+      return true; // proigoumenonos minas
+    } else if (this.wishDate?.getFullYear() ===  now.getFullYear() && this.wishDate?.getMonth() === now.getMonth() && this.wishDate?.getDate() < now.getDate()) {
+      return true; // proigoumenoni imera
+    }
+      return false; // Einai mellontiki imerominia imerominia opote mporei na kanei axsiologisi
+    }
+    return false; // provlima me tin kratisi
+  }
   /**
    * Giati stis 9 i wra na ginetai disable to cancel ? Giati exoume pei oti to magazi thelei na einai se kapoion vathmo exasfalismeno 
    * kai o xristis tha exei thn pini pou an den emfanistei kapoies fores tha mplokaretai apo thn efarmogi. Efoson tha tou kataxwroume kai 
@@ -199,27 +241,88 @@ export class ReservationPage implements OnInit, OnDestroy {
    */
   disableCancel(): boolean {
     if(this.reservation) {
-      const currentDate = new Date(Date.now());
+      const now = new Date(Date.now());
+      let after: boolean = false;
 
-      const diff = (this.wishDate.getTime() - currentDate.getTime()) / (1000 * 60 * 60);
+      if (this.wishDate?.getDate() === now.getDate() &&
+      this.wishDate?.getMonth() === now.getMonth() &&
+      this.wishDate?.getFullYear() === now.getFullYear()
+    ) {
+      let reservationDate: Date;
+      if ((this.wishDate.getHours() <= 6) && (this.wishDate.getHours() >= 0)) {
+        after = true;
+        reservationDate = new Date(this.wishDate.getTime() + 86400000);
+      }
 
-      // let check = currentDate > endDate;
-
-      // if difference is less than 3 hours then the user cannot cancel the reservation anymore
-      const check = diff < 3 ? true : false;
-      return check;
+      if((now.getTime() > this.wishDate.getTime()) && !after) {
+        return true;
+      } else if((now.getTime() <= this.wishDate.getTime()) && !after) {
+        const hourDiff = (this.wishDate.getTime() - now.getTime()) / (1000 * 60 * 60);
+        if (hourDiff < 3) {
+          return true;
+        }
+        return false;
+      } else if((now.getTime() > this.wishDate.getTime()) && after) {
+        const hourDiff = (reservationDate.getTime() - now.getTime()) / (1000 * 60 * 60);
+        if (hourDiff < 3) {
+          return true;
+        }
+        return false;
+      }
+      return false;
+    } else if (this.wishDate?.getFullYear() < now.getFullYear()) {
+        return true; // proigoumeni xronia
+    } else if (this.wishDate?.getFullYear() ===  now.getFullYear() && this.wishDate?.getMonth() < now.getMonth()) {
+      return true; // proigoumenonos minas
+    } else if (this.wishDate?.getFullYear() ===  now.getFullYear() && this.wishDate?.getMonth() === now.getMonth() && this.wishDate?.getDate() < now.getDate()) {
+      return true; // proigoumenoni imera
     }
+      return false; // Einai mellontiki imerominia imerominia opote mporei na kanei akirosi
+    }
+    return true; // provlima me tin kratisi
   }
 
   disableEdit(): boolean {
     if(this.reservation) {
-      const currentDate = new Date(Date.now());
-      const endDate = new Date(this.wishDate);
+      const now = new Date(Date.now());
+      let after: boolean = false;
 
-      const check = currentDate.getTime() > endDate.getTime();
-      return check;
+      if (this.wishDate?.getDate() === now.getDate() &&
+      this.wishDate?.getMonth() === now.getMonth() &&
+      this.wishDate?.getFullYear() === now.getFullYear()
+    ) {
+      let reservationDate: Date;
+      if ((this.wishDate.getHours() <= 6) && (this.wishDate.getHours() >= 0)) {
+        after = true;
+        reservationDate = new Date(this.wishDate.getTime() + 86400000);
+      }
+
+      if((now.getTime() > this.wishDate.getTime()) && !after) {
+        return true;
+      } else if((now.getTime() <= this.wishDate.getTime()) && !after) {
+        const hourDiff = (this.wishDate.getTime() - now.getTime()) / (1000 * 60 * 60);
+        if (hourDiff < 1) {
+          return true;
+        }
+        return false;
+      } else if((now.getTime() > this.wishDate.getTime()) && after) {
+        const hourDiff = (reservationDate.getTime() - now.getTime()) / (1000 * 60 * 60);
+        if (hourDiff < 1) {
+          return true;
+        }
+        return false;
+      }
+      return false;
+    } else if (this.wishDate?.getFullYear() < now.getFullYear()) {
+        return true; // proigoumeni xronia
+    } else if (this.wishDate?.getFullYear() ===  now.getFullYear() && this.wishDate?.getMonth() < now.getMonth()) {
+      return true; // proigoumenonos minas
+    } else if (this.wishDate?.getFullYear() ===  now.getFullYear() && this.wishDate?.getMonth() === now.getMonth() && this.wishDate?.getDate() < now.getDate()) {
+      return true; // proigoumenoni imera
     }
-
+      return false; // Einai mellontiki imerominia imerominia opote mporei na kanei edit
+    }
+    return true; // provlima me tin kratisi
     // return false; // gia twra gia emas gia na kanoume epexergasia sinexia
   }
 
