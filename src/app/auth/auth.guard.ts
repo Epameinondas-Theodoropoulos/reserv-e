@@ -45,7 +45,6 @@ export class AuthGuard implements CanLoad, CanActivate {
           take(1),
           //ftiaxame to autologin , opote prosthetoume thn swtichMap kai kanoume ton elegxo na doume an mporei na kanei autologin
           switchMap(isAuthneticated => {
-            console.log(route)
             
             if (isAuthneticated) {
               return of(true)
@@ -85,7 +84,6 @@ export class AuthGuard implements CanLoad, CanActivate {
             }
           }),
           tap(isAuthneticated => {
-            console.log(route)
             
             // prwti fora pou den exei xanampei o xristis mpainei edw kai to isAuthenticated einai false profanws
             if(!isAuthneticated) {
@@ -159,7 +157,6 @@ export class AuthGuard implements CanLoad, CanActivate {
             
           }),
           tap(isAuthneticated => {
-            console.log(next)
             // prwti fora pou den exei xanampei o xristis mpainei edw kai to isAuthenticated einai false profanws
             if(!isAuthneticated) {
               

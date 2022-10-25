@@ -73,7 +73,6 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.subs.push(this._fetchStorePlanInfoSubject.subscribe(storeSchedule => {
       this.storeSchedule = storeSchedule;
-      console.log('------> Floor Plan Reservation Day:  ',this.reservationDay);
       this.fetchStorePlanInfo();
     }));
   }
@@ -255,7 +254,6 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
           });
           this.rendered.setAttribute(document.querySelector('#'+tempSeat.id+' image'), 'href', this.userImage);
 
-          console.log('Seat reserved: ', this.selectedSeats);
           this.selectedSeatsEvent.next(this.selectedSeats);
           this.triggerScrollToBottomEvent.next(true);
         }
@@ -267,7 +265,6 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
         icon: 'close',
         role: 'cancel',
         handler: () => {
-          console.log('Cancel clicked');
         }
     }
     actionSheetSeatsInfo.push(closeButton);

@@ -24,7 +24,7 @@ export class CommunicationPage implements OnInit {
 
 
   telephone() {
-    this.callNumber.callNumber("2101234756", false)
+    this.callNumber.callNumber("21234567890", false)
     .then(res => console.log('Launched dialer!', res))
     .catch(err => console.log('Error launching dialer', err));
   }

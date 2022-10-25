@@ -71,10 +71,8 @@ export class StoresComponent implements OnInit {
 
   //   // fortwnei siga siga to infinitive scroll
   loadData(event): void {
-    console.log("loadData");
 
     // this.postsService.fetchPosts(false).subscribe(reguralPosts => {
-      console.log("Done");
 
       event.target.complete();
 

@@ -220,7 +220,6 @@ export class ReservationsService {
             }),
             // take(1),
             map((reservationInfo: Reservations) => {
-                console.log(reservationInfo)
                 let reservation: Reservations;
 
                 if(reservationInfo) {

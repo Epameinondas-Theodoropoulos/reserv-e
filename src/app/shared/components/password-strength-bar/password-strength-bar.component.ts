@@ -70,7 +70,6 @@ export class PassowordStrengthBarComponent implements OnInit {
           atLeastOnFromAll: /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/.test(pass)
 
           };  
-          console.log(variations)
 
           let variationCount = 0;  
           for (let check in variations) {  

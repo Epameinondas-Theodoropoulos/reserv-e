@@ -22,7 +22,9 @@ import { Market } from '@ionic-native/market/ngx';
 import { TranslateConfigService } from './shared/services/translate-config.service';
 import { CITIES } from './shared/services/mock-data.service';
 import { OnlyTestUsersComponent } from './shared/components/only-test-users/only-test-users.component';
-
+import { UniqueDeviceID } from '@ionic-native/unique-device-id/ngx';
+import { Uid } from '@ionic-native/uid/ngx';
+import { AndroidPermissions } from '@ionic-native/android-permissions/ngx';
 
 @Component({
   selector: 'app-root',
@@ -51,18 +53,27 @@ export class AppComponent implements OnInit, OnDestroy {
     private errorService: ErrorService,
     private market: Market,
     private appRate: AppRate,
-    private translateConfigService: TranslateConfigService
+    private translateConfigService: TranslateConfigService,
+    private uniqueDeviceID: UniqueDeviceID,
+    private uid: Uid,
+    private androidPermissions: AndroidPermissions
   ) {
     this.initializeApp();
   }
   
   private authSub: Subscription;
   private previousAuthState = false;
+  private UniqueDeviceID: string;
   userId: number;
   hide: boolean = false;
   darkmode: boolean = true;
   selectedLanguage: string;
   connectivity: boolean;
+  IMEI: string;
+  ICCID: string;
+  IMSI: string;
+  MAC: string;
+  UUID: string;
 
   ngOnInit() {
     this.storage.remove('perioxiData');
@@ -157,6 +168,8 @@ export class AppComponent implements OnInit, OnDestroy {
           this.errorService.connectivityFailderAlert();
           this.locationService.getCurrentCoordinates();
           this.sharedDataService.fetchSharedData();
+          this.sharedDataService.getNotifications();
+          debugger;
         }
       });
       
@@ -165,10 +178,8 @@ export class AppComponent implements OnInit, OnDestroy {
         this.locationService.getPerioxi()
         .subscribe({
           next: (resp) => { 
-            //  
-            console.log(resp)},
+          },
           error: (resp) => {
-            
           }
         });
         /******/
@@ -177,11 +188,100 @@ export class AppComponent implements OnInit, OnDestroy {
         this.locationService.updateCity({id: 1, name: 'Αθήνα'}); // prosorino
         this.storage.set('perioxesList', CITIES.cities);  // prosorino
         this.locationService.getCurrentCoordinates();
+
       }
       this.sharedDataService.fetchSharedData();
       this.sharedDataService.getNotifications();
       this.selectedLanguage = this.translateConfigService.getDefaultLanguage();
       this.translateConfigService.setLanguage(this.selectedLanguage);
+      this.getUniqueDeviceID();
+      this.getPermission();
+    });
+  }
+
+  private getUniqueDeviceID(): void {
+    this.uniqueDeviceID.get()
+      .then((uuid: any) => {
+        console.log('UUID: ', uuid);
+        this.UniqueDeviceID = uuid;
+      })
+      .catch((error: any) => {
+        console.log(error);
+        this.UniqueDeviceID = "Error! ${error}";
+      });
+  }
+
+  private getID_UID(type): string {
+    if(type == "IMEI") {
+      return this.uid.IMEI;
+    } else if(type == "ICCID") {
+      return this.uid.ICCID;
+    } else if(type == "IMSI") {
+      return this.uid.IMSI;
+    } else if(type == "MAC") {
+      return this.uid.MAC;
+    } else if(type == "UUID") {
+      return this.uid.UUID;
+    }
+  }
+
+  private getPermission(): void{
+    this.androidPermissions.checkPermission(
+      this.androidPermissions.PERMISSION.READ_PHONE_STATE
+    ).then(res => {
+      if(res.hasPermission) {
+        this.IMEI = this.getID_UID('IMEI');
+        this.ICCID = this.getID_UID('ICCID');
+        this.IMSI = this.getID_UID('IMSI');
+        this.MAC = this.getID_UID('MAC');
+        this.UUID = this.getID_UID('UUID');
+        console.log('IMEI: ', this.IMEI);
+        console.log('ICCID: ', this.ICCID);
+        console.log('IMSI: ', this.IMSI);
+        console.log('MAC: ', this.MAC);
+        console.log('UUID: ', this.UUID);
+      } else {
+        this.androidPermissions.requestPermission(this.androidPermissions.PERMISSION.READ_PHONE_STATE).then(res => {
+          // this.alertCtrl.create({
+          //   backdropDismiss: false,
+          //   message: 'Η άδεια επιβεβαιώθηκε. Παρακαλούμε ξανα ξεκινήστε από την αρχή την εφαρμογή',
+          //   buttons: [
+          //     {
+          //       text: 'OK',
+          //       role: 'confirm'
+          //     }
+          //   ]
+          // }).then(alertElem => {
+          //   alertElem.present();
+          // });
+        }).catch(error => {
+          // this.alertCtrl.create({
+          //   backdropDismiss: false,
+          //   message: 'Πρόβλημα! ' + error,
+          //   buttons: [
+          //     {
+          //       text: 'OK',
+          //       role: 'cancel'
+          //     }
+          //   ]
+          // }).then(alertElem => {
+          //   alertElem.present();
+          // });
+        });
+      }
+    }).catch(error => {
+      // this.alertCtrl.create({
+      //   backdropDismiss: false,
+      //   message: 'Πρόβλημα! ' + error,
+      //   buttons: [
+      //     {
+      //       text: 'OK',
+      //       role: 'cancel'
+      //     }
+      //   ]
+      // }).then(alertElem => {
+      //   alertElem.present();
+      // });
     });
   }
 

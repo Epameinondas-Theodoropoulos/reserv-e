@@ -1,6 +1,6 @@
-import { Injectable } from "@angular/core";
-import { Network } from "@ionic-native/network/ngx";
-import { BehaviorSubject, Observable, of, Subject } from "rxjs";
+import { Injectable } from '@angular/core';
+import { Network, Connection } from '@ionic-native/network/ngx';
+import { BehaviorSubject, Observable, of, Subject } from 'rxjs';
 
 @Injectable({providedIn: 'root'})
 export class ConnectionService {
@@ -28,10 +28,18 @@ export class ConnectionService {
     connectSub() {
         // watch network for a connection
         let connectSubscription = this.network.onConnect().subscribe(() => {
-            console.log('network connected!');
+            console.log('network connected!: ', this.network.type);
             // 
-            if (this.network.type === 'wifi') {
+            if (this.network.type === Connection.WIFI) {
                 console.log('we got a wifi connection, woohoo!');
+            } else if(this.network.type === Connection.CELL) {
+                console.log('we got a data connection, woohoo!');
+            } else if(this.network.type === Connection.CELL_2G) {
+                console.log('we got a data 2G connection, woohoo!');
+            } else if(this.network.type === Connection.CELL_3G) {
+                console.log('we got a data 3G connection, woohoo!');
+            } else if(this.network.type === Connection.CELL_4G) {
+                console.log('we got a data 4G connection, woohoo!');
             }
 
             this._connectivity.next(true);

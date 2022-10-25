@@ -33,6 +33,9 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 // import { TranslateLoaderService } from './shared/services/translate-loader.service';
 import { environment } from 'src/environments/environment';
 import { TranslateLoaderService } from './shared/services/translate-loader.service';
+import { UniqueDeviceID } from '@ionic-native/unique-device-id/ngx';
+import { Uid } from '@ionic-native/uid/ngx';
+import { AndroidPermissions } from '@ionic-native/android-permissions/ngx';
 
 registerLocaleData(localeEl, 'el');
 @NgModule({
@@ -75,6 +78,10 @@ registerLocaleData(localeEl, 'el');
         LaunchNavigator,
         Market,
         AppRate,
+        UniqueDeviceID,
+        Uid,
+        AndroidPermissions,
+        { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }
     ],
     bootstrap: [AppComponent]
 })

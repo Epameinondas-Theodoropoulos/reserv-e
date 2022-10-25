@@ -51,7 +51,6 @@ export class StoreStep3Service {
             // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options)
             .pipe(
                 catchError(error => {
-                    console.log('getPointsOffers: ', error);
                     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση των Πόντων');
                     return EMPTY;
                     // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
@@ -119,7 +118,6 @@ export class StoreStep3Service {
         .pipe(
             take(1),
             switchMap((userId: number) => {
-                console.log(reservation)
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   

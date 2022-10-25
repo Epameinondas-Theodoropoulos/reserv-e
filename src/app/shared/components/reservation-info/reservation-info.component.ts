@@ -53,8 +53,6 @@ export class ReservationInfoComponent implements OnInit {
   }
 
   loadData(event) {
-    console.log('==================loadData====================')
-    console.log(event)
     // Using settimeout to simulate api call 
     setTimeout(() => {
 

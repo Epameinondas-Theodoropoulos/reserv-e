@@ -98,7 +98,6 @@ export class StoresTabPage implements OnInit {
   ) {
   }
   ngOnInit(): void {
-    console.log("StoreTab on int")
     this.days = this.storesService.days;
     this.listingStores = [];
     this.listingStoresFiltered = [];
@@ -148,8 +147,6 @@ export class StoresTabPage implements OnInit {
       // Isws axizei na ta valw se forkJoin opws to exw kai allou me to combineLatest sto reservations.service.ts
 
       this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, storeType, this.perioxi.id).subscribe(resp => {
-       
-        console.log('fetchListingStores called');
       }));
 
       this.recentReservationsLoading = true;
@@ -227,8 +224,6 @@ export class StoresTabPage implements OnInit {
                 
                 this.storeLoading = true;
                 this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id).subscribe(resp => {
-       
-                  console.log('fetchListingStores called change perioxes');
                 }));
                 //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
               }
@@ -301,7 +296,6 @@ export class StoresTabPage implements OnInit {
   }
 
   showFiltra(): void {
-    console.log('Filtra')
     this.modalCtrl.create({
       component: FiltersModalPage,
       showBackdrop: true,
@@ -312,8 +306,6 @@ export class StoresTabPage implements OnInit {
          return this.filterProcessing(detail);
       })
       .then(listingStoresFiltered => {
-        
-        console.log(listingStoresFiltered)
         if(this.numOfFilters > 0) {
           this.listingStoresFiltered = listingStoresFiltered;
         }
@@ -459,10 +451,6 @@ export class StoresTabPage implements OnInit {
       //     this.filtersNames.push({label: 'optionsFilters.filters', filter: filter});
       //   });
       // }
-
-      // console.log(this.filterStoresScheduling)
-      // console.log(this.storesFiltered)
-      // 
 
       // if(data.classification.value !== classificationEnum.default) {
       //   // let classifiStores:Store[] = [];

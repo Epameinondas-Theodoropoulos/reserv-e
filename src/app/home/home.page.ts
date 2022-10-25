@@ -41,7 +41,6 @@ export class HomePage implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.open = false;
-    console.log("Listing on int")
     this.router.events
     .pipe(
       filter(e => e instanceof NavigationEnd),
@@ -135,7 +134,6 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
   ionViewDidLoad() {
-    console.log("Home Did load")
 
     // Fired only when a view is stored in memory. This event is NOT fired on entering a view that is already cached. It’s a nice place for init related tasks.
   }

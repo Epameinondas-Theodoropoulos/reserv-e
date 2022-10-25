@@ -660,7 +660,6 @@ export class StoreStep2Presenter {
     const now = new Date();
     let reservationNow = new Date();
     let selectedDayTime = new Date();
-    // console.log('|____________________________|')
     // selectedDayTime.setHours(0, 0); // 12 το πρωι της σημερινης
     // console.log(selectedDayTime)
     // selectedDayTime.setHours(24, 0); // 12 το πρωι της επομενης 
@@ -674,11 +673,6 @@ export class StoreStep2Presenter {
         if ((now.getTime() > reservationNow.getTime()) && !times.after) {
           return true;
         }
-        console.log('times.hours: ', times.hours);
-        console.log('times.minutes: ', times.minutes);
-        console.log('now.getTime(): ', now.getTime());
-        console.log('reservationNow.getTime(): ', reservationNow.getTime());
-        console.log('(now.getTime() > reservationNow.getTime()): ', (now.getTime() > reservationNow.getTime()));
         return false;
     }
     return false;
@@ -820,8 +814,6 @@ export class StoreStep2Presenter {
         this.previousReservationDay = day;
         this.reservationDay = day;
         this.reservationDay$.next(this.reservationDay);
-
-        console.log('ReservationDay(Reservations Tab): ', this.reservationDay)
 
         if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
           this.fetchBarSeatsSubject$.next(true);
@@ -1090,8 +1082,6 @@ export class StoreStep2Presenter {
             return monthViewDay;
           });
         }
-
-        console.log('monthViewDays: ', this.monthViewDays)
 
         this.plus_minus_clicked = true;
 
@@ -1472,7 +1462,6 @@ export class StoreStep2Presenter {
     
     if(this.reservationDay?.inMonth) {
       this.subs.push(this.storeStep2Service.fetchBarSeatsInfo(this.reservationDay.date, this.store.id).subscribe(barSeatsReservedSeats => {
-        console.log('---FetchBarInfo---');
         this.barSeatsReservedSeats = barSeatsReservedSeats;
         this.barSeatsReservedSeats.reservedSeatsInfo.forEach(b => {
           if(!b.isAvailable) {
@@ -1607,7 +1596,6 @@ export class StoreStep2Presenter {
   }
 
   onDestroy(): void {
-    console.log("------------------------Destroy Store Step 2--------------------------")
     this.fetchBarSeatsInfoSub?.unsubscribe();
     this.subs.forEach(s => s.unsubscribe());
   }

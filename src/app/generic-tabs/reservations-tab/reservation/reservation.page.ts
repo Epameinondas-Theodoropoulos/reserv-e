@@ -348,7 +348,6 @@ export class ReservationPage implements OnInit, OnDestroy {
 
 
     }).catch((error) => {
-      console.log('Error getting location', error);
     });
   }
 

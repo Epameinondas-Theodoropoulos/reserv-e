@@ -482,7 +482,6 @@ export class StoreStepDealsPresenter {
 
   plusClick(plusName: string): void {
     if(plusName === CountersEnum.PlusPeople) {
-      console.log(this.peopleNum, ' < ', this.dealStoreSchedule.people);
       if((this.storeType === StoreTypeIdEnum.RAKADIKA && this.peopleNum < this.dealStoreSchedule.maxPeople) || (this.storeType !== StoreTypeIdEnum.RAKADIKA && this.peopleNum < this.dealInfo.maxPeople)) {
         this.peopleNum++;
         if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
@@ -579,7 +578,6 @@ export class StoreStepDealsPresenter {
         }
         
       } else if(this.storeType === StoreTypeIdEnum.CLUBS || this.storeType === StoreTypeIdEnum.LIVESTAGES || this.storeType === StoreTypeIdEnum.BAR_CLUBS) {
-        console.log('---Deals Availiability---', availability.availability);
         this.availability = availability.availability;
         if(!this.availability) {
           this.storeStepDealsService.availabilityToast();
@@ -611,7 +609,6 @@ export class StoreStepDealsPresenter {
                   after: ((parseInt(time.Hours.value) <= 6) && (parseInt(time.Hours.value) >= 0)) || parseInt(time.Hours.value) === 24 ? true : false
                 }
               }
-              console.log(this.rakadikaTime);
             }
           }
         ],
@@ -620,7 +617,6 @@ export class StoreStepDealsPresenter {
     
       let picker: HTMLIonPickerElement = await this.pickerController.create(options);
       picker.addEventListener('ionPickerColChange', async (event: any) => {
-        console.log(event)
         const data = event.detail;
         const colSelectedIndex = data.selectedIndex;
         const colOptions = data.options;
@@ -630,13 +626,10 @@ export class StoreStepDealsPresenter {
         changeData[data.name] = {
           value: colOptions[colSelectedIndex].value
         };
-        console.log(changeData);
         if(data.name === 'Hours') {
           this.currentSelectedHours[data.name] = changeData[data.name];
-          console.log(this.currentSelectedHours);
         } else if (data.name === 'Minutes') {
           this.currentSelectedMinutes[data.name] = changeData[data.name];
-          console.log(this.currentSelectedMinutes);
         }
     
         if(data.name !== 'Sorry') {
@@ -734,7 +727,6 @@ export class StoreStepDealsPresenter {
     const now = new Date();
     let reservationNow = new Date();
     let selectedDayTime = new Date();
-    // console.log('|____________________________|')
     // selectedDayTime.setHours(0, 0); // 12 το πρωι της σημερινης
     // console.log(selectedDayTime)
     // selectedDayTime.setHours(24, 0); // 12 το πρωι της επομενης 
@@ -748,11 +740,6 @@ export class StoreStepDealsPresenter {
         if ((now.getTime() > reservationNow.getTime()) && !times.after) {
           return true;
         }
-        console.log('times.hours: ', times.hours);
-        console.log('times.minutes: ', times.minutes);
-        console.log('now.getTime(): ', now.getTime());
-        console.log('reservationNow.getTime(): ', reservationNow.getTime());
-        console.log('(now.getTime() > reservationNow.getTime()): ', (now.getTime() > reservationNow.getTime()));
         return false;
     }
     return false;
@@ -811,7 +798,7 @@ export class StoreStepDealsPresenter {
         const reservedSeatInfo: BarReservedSeatsInfo = this.barSeatsReservedSeats.reservedSeatsInfo.find(b => b.infoId === infoId);
   
         let tempBarSeat: BarSeatsInfoDetails = barSeatsInfo.barSeatsInfoDetails.find(b => b.infoId === infoId);
-     
+
         if(tempBarSeat && reservedSeatInfo.isAvailable) {
           this.barSelectedSeats.push({
             id: barSeatsInfo.id,
@@ -927,7 +914,6 @@ export class StoreStepDealsPresenter {
           dealInfo: {
             id: this.dealInfo.id,
             description: this.dealInfo.description,
-            // eventName: this.dealInfo.eventName,
             hasEvent: this.dealInfo.hasEvent
           },
           liveStagesInfo: {
@@ -1035,7 +1021,7 @@ export class StoreStepDealsPresenter {
       storeType: this.storeType,
       address: this.dealInfo.address,
       reservationDay: this.reservationDay,
-      people: this.peopleNum,
+      people: 0,
       price: this.dealInfo.price, //allagi
       bottles: this.bottlesNum,
       time: mapAttendanceTime,

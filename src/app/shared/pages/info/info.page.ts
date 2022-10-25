@@ -115,7 +115,6 @@ export class InfoPage implements OnInit, OnDestroy {
           if(storeDetails) {
             this.storeType = storeDetails.storeType;
             this.store = storeDetails;
-            console.log('Info page: ', this.store)
             this.isLoading = false;
             if(this.selectedSegment === 'reviews') {
               this.getReviews(false, "");
@@ -125,7 +124,6 @@ export class InfoPage implements OnInit, OnDestroy {
           }
         },
         error => {
-          console.log(error)
         }))
       }
     });
@@ -265,8 +263,7 @@ export class InfoPage implements OnInit, OnDestroy {
 
 
 
-  doInfinite(event) {
-    
+  doInfinite(event): void {
     this.getReviews(true, event);
   }
 

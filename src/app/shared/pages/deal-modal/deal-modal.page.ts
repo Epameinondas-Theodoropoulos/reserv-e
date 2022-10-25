@@ -36,19 +36,18 @@ export class DealModalPage implements OnInit {
     private route: ActivatedRoute,
     ) { }
 
-  ngOnInit() {
-    console.log(this.partiesLives)
+  ngOnInit(): void {
   }
 
-  close() {
+  close(): void {
     this.modalCtrl.dismiss(false);
   }
 
-  ionViewDidEnter() {
+  ionViewDidEnter(): void {
     this.viewEntered = true;
   }
 
-  goDealStep2(deal: Deals) {
+  goDealStep2(deal: Deals): void {
      this.modalCtrl.dismiss({deal: deal, open: this.open});
   }
 

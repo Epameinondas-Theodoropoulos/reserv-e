@@ -144,8 +144,8 @@ export  const enterAnimation2 = (baseEl: HTMLElement, opts?: any): Animation => 
 
   export function enter_leavingAnimationSamePage (baseEl: any): Animation  {
 
-    console.log(baseEl.querySelector('app-store.ion-page'))
-    console.log(baseEl.querySelector('ion-tabs'))
+    // console.log(baseEl.querySelector('app-store.ion-page'))
+    // console.log(baseEl.querySelector('ion-tabs'))
 
     const wrapperAnimation = this.animationCtrl.create()
     .addElement(baseEl.querySelector('app-store.ion-page'))

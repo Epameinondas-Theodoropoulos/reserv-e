@@ -74,7 +74,6 @@ export class ConfirmationPage implements OnInit {
       if (this.router.getCurrentNavigation().extras.state) {
         const currentNavigation = this.router.getCurrentNavigation();
         this.reservation = currentNavigation.extras.state.reservation;
-        console.log(this.reservation)
         this.confirmationService.sendReservation(this.reservation).subscribe(newPoints => {
             this.isLoading = false;
             const options: NavigationOptions = {

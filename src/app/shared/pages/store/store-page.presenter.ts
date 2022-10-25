@@ -74,7 +74,6 @@ export class StorePagePresenter {
           this.storeId = paramMap.get("storeId");
         },
         error: (err: any) => {
-          console.log(err)
         }
       });
     }
@@ -93,8 +92,6 @@ export class StorePagePresenter {
           }
         },
         error => {
-            
-            console.log(error)
         });
 
         this.storesService.fetchAlreadyReservation(Number(this.storeId))
@@ -203,7 +200,6 @@ export class StorePagePresenter {
     }
 
     favourite(): void {
-      console.log('Favourite')
       // if (this.favouriteflag) {
         this.storeTabService.setFavouriteStore(this.storeListingDetails.id, this.favouriteflag).subscribe(favourite => {
           this.favouriteflag = !this.favouriteflag;
@@ -242,7 +238,6 @@ export class StorePagePresenter {
     }
 
     goInfo(route: ActivatedRoute): void {
-      console.log('Go Info')
       let animations: NavigationOptions = {
         relativeTo: route,
         queryParamsHandling: 'preserve'
@@ -251,16 +246,14 @@ export class StorePagePresenter {
         this.navCtrl.navigateForward(['info'], animations);
     }
 
-    goReviews(route: ActivatedRoute): void {
-      console.log('Go Reviews')
-      
+    goReviews(route: ActivatedRoute): void {      
       let animations: NavigationOptions = {
         relativeTo: route,
         fragment: 'reviews',
         queryParamsHandling: 'preserve'
         }
 
-        this.navCtrl.navigateForward(['info'], animations);
+      this.navCtrl.navigateForward(['info'], animations);
     }
 
     showDeal(deals: Deals[], day: Date): void {

@@ -118,7 +118,6 @@ export class InfoServiceService {
     //     return this.appHttpClient.post(environment.endpoints.store.reviews, request)
     //     .pipe(
     //         map((reviews: any) => {
-    //             console.log(reviews);
     //             let mappedReviews: ReviewResp[] = [];
     //             if(reviews) {
     //                 reviews.data.forEach((review, index) => {

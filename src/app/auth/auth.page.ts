@@ -162,11 +162,9 @@ export class AuthPage implements OnInit, AfterViewInit {
   //       this.credentials.reset();
 
   //       authObs.subscribe(resData => {
-  //         console.log(resData);
   //         this.isLoading = false;
   //         loadingel.dismiss();
   //         // prepei na to valow na pigainei sthn selida otan pataei to koumpi kratisi twra
-  //         console.log(this.router.routerState)
   //         this.storage.get('redirection').then((redirection: { page: string, url: string }) => {
   //           if (redirection && redirection.page === 'step2') {
   //             this.navCtrl.navigateForward(redirection.url + '/store-step2');
@@ -256,7 +254,6 @@ export class AuthPage implements OnInit, AfterViewInit {
   async loginFacebook(): Promise<void> {
     const FACEBOOK_PERMISSIONS = this.authService.FACEBOOK_PERMISSIONS;
     const result: FacebookLoginResponse = await this.fbLogin.login({ permissions: FACEBOOK_PERMISSIONS });
-    console.log('FACEBOOK: ', result);
     
     if (result.accessToken && result.accessToken.userId) {
       const accessToken = result.accessToken;
@@ -272,7 +269,6 @@ export class AuthPage implements OnInit, AfterViewInit {
 
   private async getCurrentToken(): Promise<void> {
     const result: FacebookCurrentAccessTokenResponse = await this.fbLogin.getCurrentAccessToken();
-    console.log('FACEBOOK-2: ', result);
     
     if (result.accessToken) {
       const accessToken = result.accessToken;
@@ -314,7 +310,6 @@ export class AuthPage implements OnInit, AfterViewInit {
 
   async googleSignIn(): Promise<void> {
     const user = await GoogleAuth.signIn();
-    console.log('GOOGLE: ', user)
     
     if (user?.id && user?.authentication?.idToken) {
       this.authService.loginGoogle(user).subscribe(user => {

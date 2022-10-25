@@ -204,12 +204,10 @@ export class StoreStep3PagePresenter {
         // selectedSegment: [ChargeEnum.PRENIUM, Validators.required]
     });
 
-    // console.log(ionsegment)
     // ionsegment.value = this.selectedSegment;
 
     // ionsegment.ionChange.subscribe(segme => {
     //   // this.selectedSegment = segme;
-    //   console.log(segme)
     // })
   }
 
@@ -234,6 +232,8 @@ export class StoreStep3PagePresenter {
           }
     
           this.preReservationDetails = preReservationDetails;
+          console.log('preReservationDetails: ', this.preReservationDetails);
+          debugger;
     
           this.subs.push(this.storeStep3Service.getUserPoints()
           .pipe(
@@ -354,7 +354,6 @@ export class StoreStep3PagePresenter {
             this.reservationForm.patchValue({price: totalPrice.toString()});
           }
 
-          console.log(this.reservationForm)
       });
     });
   }
@@ -487,7 +486,7 @@ export class StoreStep3PagePresenter {
       fullname: formValue.fullname,
       phone: formValue.phone,
       couponcode: formValue.couponcode,
-      pointsburned: parseInt(formValue.pointsburned),
+      pointsburned: formValue.pointsburned ? parseInt(formValue.pointsburned) : 0,
       discount: formValue.discount,
       storeId: parseInt(formValue.storeId),
       wishDate: formValue.wishdate,
@@ -502,33 +501,8 @@ export class StoreStep3PagePresenter {
       notReal: true
     }
 
-
-    /***
-     * SOS SOS SOS SOS SOS SOS
-     * Προσωρινό μέχρι να δοκιμαστεί η εφαρμογή
-     */
-
-    // if(environment.testingUsers) {
-    //   this.modalCtrl.create({
-    //     backdropDismiss: false,
-    //     component: ErrorReportPage,
-    //     componentProps: {
-    //       testUserReport: true
-    //     }
-    //   }).then((modalEl: HTMLIonModalElement) => {
-    //     modalEl.present();
-    //     this.storeStep3Service.sendReservation(reservation).subscribe(resp => {
-
-    //       // an den ginei i kratisi gia kapoion logo
-    //       if(!resp) {
-
-    //       }
-    //     });
-    //   });
-    // } else {
-  
-
-    // }
+    console.log('FINAL RESERVATION: ', reservation);
+    debugger;
 
     this.storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
       const finalReservationInfo: FinalReservationInfo = {

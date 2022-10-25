@@ -128,7 +128,6 @@ export class SharedDataService {
                return musicFilters;
             }),
             catchError(error => {
-              // console.log('Error to fetch musics: ' + error);
               
               return EMPTY;
             })
@@ -158,9 +157,7 @@ export class SharedDataService {
       return of(not)
       // return this.appHttpClient.get<Notifications[]>()
       .pipe(
-        catchError(error => {
-          // console.log('Error to fetch musics: ' + error);
-          
+        catchError(error => {          
           return EMPTY;
         })
       );

@@ -32,9 +32,9 @@ export let ValidReservations: Reservation = {
     people: 0,
     phone: {
           dialCode: '+30',
-          internationalNumber: '+306970564560',
+          internationalNumber: '+306988888888',
           isoCode: 'gr',
-          nationalNumber: '6970564560'
+          nationalNumber: '6988888888'
     },
     pointsburned: null,
     price: 0,
@@ -66,7 +66,7 @@ export let ValidReservations: Reservation = {
 //     discount: null,
 //     fullname: 'Kwstas Theofanis',
 //     people: 6,
-//     phone: '+306970665992',
+//     phone: '+306988888888',
 //     pointsburned: 2000,
 //     price: 80,
 //     bottles: 1,
@@ -1116,7 +1116,7 @@ export let BAR_SEATS_INFO_1: BarReservedSeats = {
     reservedSeatsInfo: [
         {
             infoId: 'b1',
-            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
+            isAvailable: true
         },
         {
             infoId: 'b2',
@@ -1128,7 +1128,7 @@ export let BAR_SEATS_INFO_1: BarReservedSeats = {
         },
         {
             infoId: 'b4',
-            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
+            isAvailable: true
         },
         {
             infoId: 'b5',
@@ -1140,11 +1140,11 @@ export let BAR_SEATS_INFO_1: BarReservedSeats = {
         },
         {
             infoId: 'b7',
-            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
+            isAvailable: true
         },
         {
             infoId: 'b8',
-            isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
+            isAvailable: true
         },
         {
             infoId: 'b9',
@@ -1169,7 +1169,7 @@ export let BAR_SEATS_INFO_2: BarReservedSeats = {
     reservedSeatsInfo: [
         {
             infoId: 'b1',
-            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+            isAvailable: true
         },
         {
             infoId: 'b2',
@@ -1181,11 +1181,11 @@ export let BAR_SEATS_INFO_2: BarReservedSeats = {
         },
         {
             infoId: 'b4',
-            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+            isAvailable: true
         },
         {
             infoId: 'b5',
-            isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
+            isAvailable: true
         },
         {
             infoId: 'b6',
@@ -2763,7 +2763,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     }
                 ] ,
                 people: 6,
-                price: 90,
+                price: 100,
                 dayTimes: [
                     {
                         hours: '22',
@@ -3809,7 +3809,7 @@ export let StorePageStoreMock: ListingStore[] = [
             facebook: 'facebook',
             instagram: 'instagram'
         },
-        participationPoints: false,
+        participationPoints: true,
         reviewsDetail: [
             {
                 stars: 5,
@@ -5989,7 +5989,7 @@ export let StorePageStoreMock: ListingStore[] = [
             facebook: 'facebook',
             instagram: 'instagram'
         },
-        participationPoints: false,
+        participationPoints: true,
         reviewsDetail: [
             {
                 stars: 5,
@@ -6774,7 +6774,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-  
+                        beverageNum: 3
                     },
                 ],
                 musics: [] ,
@@ -6845,14 +6845,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-  
+                        beverageNum: 4
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-  
+                        beverageNum: 2
                     }
                 ],
                 musics: [] ,
@@ -6923,14 +6923,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-  
+                        beverageNum: 4
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-  
+                        beverageNum: 2
                     }
                 ],
                 musics: [] ,
@@ -7001,14 +7001,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-  
+                        beverageNum: 4
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-  
+                        beverageNum: 2
                     }
                 ],
                 musics: [] ,
@@ -7188,7 +7188,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b10',
-                            people: '8 άτομα-',
+                            people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
                             minPrice: 80,
@@ -7920,7 +7920,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                 people: '5-8 ατόμα',
                                 minPeople: 5,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 400,
                             }
                         ]
                     },
@@ -8943,7 +8943,7 @@ export let StorePageStoreMock: ListingStore[] = [
     //         facebook: 'facebook',
     //         instagram: 'instagram'
     //     },
-    //     participationPoints: false,
+    //     participationPoints: true,
     //     reviewsDetail: [
     //         {
     //             stars: 5,
@@ -9368,7 +9368,7 @@ export let StorePageStoreMock: ListingStore[] = [
     //             },
     //         ]
     //     },
-    //     participationPoints: false,
+    //     participationPoints: true,
     //     reviewsDetail: [
     //         {
     //             stars: 5,
@@ -9680,7 +9680,7 @@ export let StorePageStoreMock: ListingStore[] = [
     //         facebook: 'facebook',
     //         instagram: 'instagram'
     //     },
-    //     participationPoints: false,
+    //     participationPoints: true,
     //     reviewsDetail: [
     //         {
     //             stars: 5,
@@ -9924,7 +9924,7 @@ export let StorePageStoreMock: ListingStore[] = [
             facebook: 'facebook',
             instagram: 'instagram'
         },
-        participationPoints: false,
+        participationPoints: true,
         reviewsDetail: [
             {
                 stars: 5,
@@ -10298,7 +10298,7 @@ export let StorePageStoreMock: ListingStore[] = [
             facebook: 'facebook',
             instagram: 'instagram'
         },
-        participationPoints: false,
+        participationPoints: true,
         reviewsDetail: [
             {
                 stars: 5,
@@ -10929,8 +10929,6 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
                     },
                 ],
                 musics: [
@@ -11002,7 +11000,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     {
                         id: 1,
                         maxPeople: 9,
-                        price: 100,
+                        price: 130,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
   
@@ -13074,7 +13072,7 @@ export let StorePageStoreMock: ListingStore[] = [
             facebook: 'facebook',
             instagram: 'instagram'
         },
-        participationPoints: false,
+        participationPoints: true,
         reviewsDetail: [
             {
                 stars: 5,
@@ -13239,15 +13237,7 @@ export let StorePageStoreMock: ListingStore[] = [
                 isOpen: true,
                 hasEvent: false,
                 event: null,
-                deals: [
-                    {
-                        id: 1,
-                        maxPeople: 6,
-                        price: 400,
-                        description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        beverageNum: 3
-                    },
-                ],
+                deals: [],
                 musics: [] ,
                 people: 0,
                 price: 0,
@@ -13307,6 +13297,73 @@ export let StorePageStoreMock: ListingStore[] = [
             {
                 workingHours: '21:00 - 03:00',
                 day: new Date(2022, todayMonth, 19),
+                isOpen: true,
+                hasEvent: true,
+                event: {
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                deals: [],
+                musics: [] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '21',
+                        minutes: '30',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                        after: true,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                        after: true,
+                    },
+                    {
+                        hours: '1',
+                        minutes: '00',
+                        after: true,
+                    },
+                    {
+                        hours: '1',
+                        minutes: '30',
+                        after: true,
+                    },
+                    {
+                        hours: '2',
+                        minutes: '00',
+                        after: true,
+                    },
+                    {
+                        hours: '2',
+                        minutes: '30',
+                        after: true,
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 event: {
@@ -14227,6 +14284,43 @@ export let mockRecentReservations: RecentReservations[] = [
 
 export let ReservationsValidMock: Reservations[] = [
     {
+        id: 1,
+        reservationNumber: '49fks99dk4',
+        dealId: 0,
+        dealDescription: null,
+        cancelled: false,
+        address: {
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
+            coordinates: {
+                lat: 37.971625,
+                lon: 23.726379
+            }
+        },
+        comment: '',
+        storeId: 1,
+        couponcode: '',
+        discount: '',
+        fullname: 'Αλέξανδρος Ρεζερβάκης',
+        people: 10,
+        phone: '6988888888',
+        pointsburned: 1000,
+        price: 100,
+        bottles: 2,
+        storeName: 'Club',
+        storeType: StoreTypeIdEnum.CLUBS,
+        wishDate: new Date(2022, todayMonth, 26, 0, 30),
+        storeAttachmentId: CLUBS_IMAGE,
+        storeBannerId: BANNER,
+        pointswon: 150,
+        reservationSeatsInfo: null,
+        reservationBarSeatsInfo: null,
+        confirmed: true,
+        noShow: false
+        // storeOpen: false
+    },
+    {
         id: 2,
         reservationNumber: '49fks99dk4',
         dealId: 0,
@@ -14247,13 +14341,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
-        phone: '6930434567',
+        phone: '6988888888',
         pointsburned: 0,
         price: 80,
         bottles: 2,
         storeName: 'Club Both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, todayMonth, 23, 13, 11),
+        wishDate: new Date(2022, todayMonth, 22, 0, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -14284,13 +14378,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '0',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
-        phone: '69123534567',
+        phone: '6988888888',
         pointsburned: 0,
         price: 100,
         bottles: 0,
         storeName: 'Ρακάδικο',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, todayMonth, 25, 21, 30),
+        wishDate: new Date(2022, todayMonth, 15, 21, 30),
         storeAttachmentId: RAKADIKA_IMAGE,
         storeBannerId: BANNER_RAKADIKA,
         pointswon: 100,
@@ -14321,11 +14415,11 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
-        phone: '69345306367',
+        phone: '6988888888',
         pointsburned: 0,
-        price: 240,
+        price: 0,
         bottles: 0,
-        storeName: 'Club Both',
+        storeName: 'Live stage',
         storeType: StoreTypeIdEnum.LIVESTAGES,
         wishDate: new Date(2022, todayMonth, 22, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
@@ -14370,13 +14464,13 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
-        phone: '6934473567',
+        phone: '6988888888',
         pointsburned: 0,
         price: 240,
         bottles: 2,
         storeName: 'Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, todayMonth, 24, 12, 30),
+        wishDate: new Date(2022, todayMonth, 20, 12, 30),
         storeAttachmentId: BARS_IMAGE,
         storeBannerId: BANNER_BAR,
         pointswon: 100,
@@ -14389,9 +14483,9 @@ export let ReservationsValidMock: Reservations[] = [
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b5',
-                            people: '6-8 άτομα',
+                            people: '6-9 άτομα',
                             minPeople: 6,
-                            maxPeople: 8,
+                            maxPeople: 9,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.BARSEAT
                         }
@@ -14452,7 +14546,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     discount: '0',
     //     fullname: 'Γιάννης Αγονιακ',
     //     people: 8,
-    //     phone: '6903784567',
+    //     phone: '6988888888',
     //     pointsburned: 0,
     //     price: 0,
     //     bottles: 0,
@@ -14502,7 +14596,7 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '10',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
-        phone: '69454534567',
+        phone: '6988888888',
         pointsburned: 0,
         price: 10,
         bottles: 0,
@@ -14534,22 +14628,34 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        storeId: 3,
+        storeId: 6,
         couponcode: '',
-        discount: '10',
+        discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 8,
-        phone: '6934505567',
+        people: 0,
+        phone: '6988888888',
         pointsburned: 0,
-        price: 10,
+        price: 0,
         bottles: 0,
-        storeName: 'Ρακάδικο',
-        storeType: StoreTypeIdEnum.RAKADIKA,
+        storeName: 'Club Plan',
+        storeType: StoreTypeIdEnum.CLUBS,
         wishDate: new Date(2022, 0, 25, 21, 30),
-        storeAttachmentId: RAKADIKA_IMAGE,
-        storeBannerId: BANNER_RAKADIKA,
-        pointswon: 100,
-        reservationSeatsInfo: null,
+        storeAttachmentId: CLUBS_IMAGE,
+        storeBannerId: BANNER,
+        pointswon: 150,
+        reservationSeatsInfo: {
+            studentPass: false,
+            selectedSeatsInfo: [
+                {
+                    id: 'g3',
+                    infoId: 'g3_info_2',
+                    people: '5-8 ατόμα',
+                    minPeople: 5,
+                    maxPeople: 8,
+                    minPrice: 400
+                }
+            ]
+        },
         reservationBarSeatsInfo: null,
         confirmed: true,
         noShow: false
@@ -14576,11 +14682,11 @@ export let ReservationsValidMock: Reservations[] = [
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
-        phone: '6934531237',
+        phone: '6988888888',
         pointsburned: 0,
         price: 240,
         bottles: 0,
-        storeName: 'Club with Plan',
+        storeName: 'Club Plan',
         storeType: StoreTypeIdEnum.CLUBS,
         wishDate: new Date(2022, todayMonth, 25, 0, 30),
         storeAttachmentId: CLUBS_IMAGE,
@@ -14625,7 +14731,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     discount: '',
     //     fullname: 'Αλέξανδρος Ρεζερβάκης',
     //     people: 0,
-    //     phone: '6934534093',
+    //     phone: '6988888888',
     //     pointsburned: 0,
     //     price: 0,
     //     bottles: 0,
@@ -14673,8 +14779,8 @@ export let ReservationsValidMock: Reservations[] = [
         couponcode: '',
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 8,
-        phone: '6912349567',
+        people: 10,
+        phone: '6988888888',
         pointsburned: 0,
         price: 160,
         bottles: 2,
@@ -14692,7 +14798,7 @@ export let ReservationsValidMock: Reservations[] = [
     },
     {
         id: 12,
-        dealId: 0,
+        dealId: 1,
         reservationNumber: '040jfjs9d9',
         dealDescription: null,
         cancelled: false,
@@ -14710,11 +14816,11 @@ export let ReservationsValidMock: Reservations[] = [
         couponcode: '',
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 8,
-        phone: '6934846767',
+        people: 11,
+        phone: '6988888888',
         pointsburned: 0,
-        price: 190,
-        bottles: 2,
+        price: 500,
+        bottles: 4,
         storeName: 'Live stage as Club',
         storeType: StoreTypeIdEnum.LIVESTAGES,
         wishDate: new Date(2022, todayMonth, 15, 0, 30),
@@ -14748,7 +14854,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     discount: '',
     //     fullname: 'Αλέξανδρος Ρεζερβάκης',
     //     people: 12,
-    //     phone: '6933214567',
+    //     phone: '6988888888',
     //     pointsburned: 0,
     //     price: 400,
     //     bottles: 3,
@@ -14785,7 +14891,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     discount: '0',
     //     fullname: 'Μήτσος Ρεζερβάκης',
     //     people: 8,
-    //     phone: '6932346567',
+    //     phone: '6988888888',
     //     pointsburned: 0,
     //     price: 0,
     //     bottles: 0,
@@ -14835,7 +14941,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     discount: '0',
     //     fullname: 'Δημήτρης Ρεζερβάκης',
     //     people: 8,
-    //     phone: '6934102967',
+    //     phone: '6988888888',
     //     pointsburned: 0,
     //     price: 0,
     //     bottles: 0,
@@ -14912,23 +15018,40 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: 'Ηταν πολύ ωραία η βραδιά',
-        storeId: 4,
+        storeId: 13,
         couponcode: '95jf93',
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 6,
-        phone: '6934578967',
+        people: 0,
+        phone: '6988888888',
         pointsburned: 0,
-        price: 100,
-        bottles: 2,
-        storeName: 'Club Both',
+        price: 0,
+        bottles: 0,
+        storeName: 'Club Both as Bar',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, todayMonth, 22, 1, 30),
+        wishDate: new Date(2022, todayMonth, 29, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
         reservationSeatsInfo: null,
-        reservationBarSeatsInfo: null,
+        reservationBarSeatsInfo: {
+            selectedBarSeatsInfo: [
+                {
+                    id: 2,
+                    name: 'Κεντρικό Σαλέ',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b1',
+                            people: '6 άτομα',
+                            minPeople: 6,
+                            maxPeople: 6,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.SOFA
+                        }
+                    ]
+                }
+            ]
+        },
         confirmed: true,
         noShow: false
         // storeOpen: true
@@ -14954,7 +15077,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     discount: '0',
     //     fullname: 'Νίκος Ρεζερβάκης',
     //     people: 8,
-    //     phone: '6936758567',
+    //     phone: '6988888888',
     //     pointsburned: 0,
     //     price: 0,
     //     bottles: 0,
@@ -15003,23 +15126,40 @@ export let ReservationsValidMock: Reservations[] = [
             }
         },
         comment: '',
-        storeId: 2,
+        storeId: 13,
         couponcode: '',
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 10,
-        phone: '6934509127',
+        people: 0,
+        phone: '6988888888',
         pointsburned: 0,
-        price: 240,
-        bottles: 5,
-        storeName: 'Club Both',
-        storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, todayMonth, 22, 1, 30),
+        price: 0,
+        bottles: 0,
+        storeName: 'Club Both as Bar',
+        storeType: StoreTypeIdEnum.CLUBS_BARS,
+        wishDate: new Date(2022, todayMonth, 10, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
         reservationSeatsInfo: null,
-        reservationBarSeatsInfo: null,
+        reservationBarSeatsInfo: {
+            selectedBarSeatsInfo: [
+                {
+                    id: 1,
+                    name: 'VIP',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b6',
+                            people: '9 άτομα',
+                            minPeople: 9,
+                            maxPeople: 9,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.TABLE 
+                        }
+                    ]
+                }
+            ]
+        },
         confirmed: true,
         noShow: true
         // storeOpen: false
@@ -15044,17 +15184,17 @@ export let ReservationsValidMock: Reservations[] = [
         couponcode: '95jf93',
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 10,
-        phone: '6934957462',
+        people: 0,
+        phone: '6988888888',
         pointsburned: 0,
-        price: 240,
-        bottles: 2,
+        price: 0,
+        bottles: 0,
         storeName: 'Club as Bar',
-        storeType: StoreTypeIdEnum.BARS,
+        storeType: StoreTypeIdEnum.CLUBS_BARS,
         wishDate: new Date(2022, todayMonth, 24, 12, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
-        pointswon: 100,
+        pointswon: 150,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
             selectedBarSeatsInfo: [
@@ -15112,17 +15252,17 @@ export let ReservationsValidMock: Reservations[] = [
         couponcode: '95jf93',
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 10,
-        phone: '69172839409',
+        people: 0,
+        phone: '6988888888',
         pointsburned: 0,
-        price: 240,
-        bottles: 2,
+        price: 0,
+        bottles: 0,
         storeName: 'Club as Bar',
-        storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, todayMonth, 24, 12, 30),
+        storeType: StoreTypeIdEnum.CLUBS_BARS,
+        wishDate: new Date(2022, todayMonth, 30, 12, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
-        pointswon: 100,
+        pointswon: 150,
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: {
             selectedBarSeatsInfo: [
@@ -15172,7 +15312,7 @@ export let ReservationsCancelMock: Reservations[] = [
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
-        phone: '6949586767',
+        phone: '6988888888',
         pointsburned: 0,
         price: 140,
         bottles: 2,
@@ -15209,7 +15349,7 @@ export let ReservationsCancelMock: Reservations[] = [
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
-        phone: '6943534567',
+        phone: '6988888888',
         pointsburned: 0,
         price: 140,
         bottles: 2,
@@ -15245,7 +15385,7 @@ export let ReservationsCancelMock: Reservations[] = [
         discount: '10',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
-        phone: '6934761567',
+        phone: '6988888888',
         pointsburned: 0,
         price: 20,
         bottles: 0,
@@ -15275,7 +15415,7 @@ export let ReservationsCancelMock: Reservations[] = [
   //         discount: '',
   //         fullname: 'Αλέξανδρος Ρεζερβάκης',
   //         people: 10,
-  //         phone: '6934534567',
+  //         phone: '6988888888',
   //         pointsburned: 0,
   //         price: 240,
   //         ,
@@ -15906,7 +16046,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // discount: '',
             // fullname: 'Αλέξανδρος Ρεζερβάκης',
             // people: 10,
-            // phone: '6934534567',
+            // phone: '6988888888',
             // pointsburned: 0,
             // price: 240,
             // bottles: 2,
@@ -15992,7 +16132,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // discount: '',
             // fullname: 'Αλέξανδρος Ρεζερβάκης',
             // people: 10,
-            // phone: '6934534567',
+            // phone: '6988888888',
             // pointsburned: 0,
             // price: 140,
             // bottles: 2,
@@ -16055,7 +16195,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // discount: '',
             // fullname: 'Αλέξανδρος Ρεζερβάκης',
             // people: 10,
-            // phone: '6934534567',
+            // phone: '6988888888',
             // pointsburned: 0,
             // price: 140,
             // bottles: 2,
@@ -16391,6 +16531,86 @@ export let POINTS_OFFERS: PointsConfiguration[] = [
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
+    {
+        storeType: 7,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        storeType: 7,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        storeType: 8,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        storeType: 8,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        storeType: 9,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        storeType: 9,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        storeType: 10,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        storeType: 10,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        storeType: 11,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        storeType: 11,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        storeType: 12,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        storeType: 12,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        storeType: 13,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        storeType: 13,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        storeType: 14,
+        text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
+        value: 2000
+    },
+    {
+        storeType: 14,
+        text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
 ];
 
 export let DetailTypes: DetailsType[] = [
@@ -16418,7 +16638,7 @@ export let DetailTypes: DetailsType[] = [
 
 export let StepDealsAvailability: DealsAvailability = {
     
-    availability: ((Math.floor(Math.random() * 10) + 1) > 5) ? true : false,
+    availability: true,
     dayTimes: []
 }
 
@@ -16588,7 +16808,7 @@ export let NEW_ENTRY_STORES: ListingStores[] = [
         attachmentId: LOGO_IMAGE,
         minimumReservationPrice: 64,
         minimumReservationPersons: 5,
-        storeType: StoreTypeIdEnum.BARS,
+        storeType: StoreTypeIdEnum.CLUBS,
         isOpen: true,
         createDate: new Date(),
         online: true
@@ -16599,42 +16819,42 @@ export let NEW_ENTRY_EVENTS: FeaturedEvents[] = [
     {
         id: 1,
         storeType: StoreTypeIdEnum.CLUBS,
-        eventName: 'Τα σπαμε ολα την Κυριακη 1',
+        eventName: 'Τα σπάμε όλα',
         eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 2,
         storeType: StoreTypeIdEnum.CLUBS,
-        eventName: 'Τα σπαμε ολα την Κυριακη 2',
+        eventName: 'Τα σπάμε όλα την Παρασκευή',
         eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 3,
         storeType: StoreTypeIdEnum.RAKADIKA,
-        eventName: 'Τα σπαμε ολα την Κυριακη 3',
+        eventName: 'Έντεχνη βραδιά',
         eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 4,
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        eventName: 'Τα σπαμε ολα την Κυριακη 4',
+        eventName: 'Private night',
         eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 5,
         storeType: StoreTypeIdEnum.BARS,
-        eventName: 'Τα σπαμε ολα την Κυριακη 5',
+        eventName: 'Private night',
         eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },
     {
         id: 6,
-        storeType: StoreTypeIdEnum.BARS,
-        eventName: 'Τα σπαμε ολα την Κυριακη 6',
+        storeType: StoreTypeIdEnum.CLUBS,
+        eventName: 'Όλοι πάνω στα τραπέζια',
         eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
         eventImg: LOGO_IMAGE
     },

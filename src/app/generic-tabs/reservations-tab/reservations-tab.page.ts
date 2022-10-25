@@ -38,7 +38,6 @@ export class ReservationsTabPage implements OnInit {
   }
 
   ionViewWillEnter() {
-    console.log('ionViewWillEnter reservation-info')
     this.getAllReservations();
     this.menuCtrl.enable(true, 'm1');    
   }
@@ -55,7 +54,6 @@ export class ReservationsTabPage implements OnInit {
         getValidReservations, 
         getCancelReservations
       }).subscribe(reservations => {
-        console.log('-----------------------------getAllReservations-------------------------------')
         this.reservations = [];
         this.cancelReservations = [];
         if(reservations.getValidReservations?.reservations) {

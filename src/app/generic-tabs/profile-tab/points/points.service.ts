@@ -86,7 +86,6 @@ export class PointsService {
         return this.http.get<PointsConfiguration[]>(environment.officialDomain + environment.endpoints.profile.pointsEarned)
         .pipe(
             map((allPointsArr: PointsConfiguration[]) => {
-                console.log('POINTS_CONFIGURATION: ', allPointsArr)
                 if( !allPointsArr || allPointsArr.length < 1) {
                     throw new Error(ErrorCodesEnum.NOT_FOUND);
                 }

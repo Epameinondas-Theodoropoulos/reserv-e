@@ -66,7 +66,6 @@ export class SearchPage implements OnInit, OnDestroy {
     this.recentSearchSubscription = this.searchService.recentSearchesObs
     .subscribe(recentSearches => {
       this.recentSearches = recentSearches;
-      console.log('Load Recent Searches')
       this.loading = false;
     })
   }
@@ -120,9 +119,7 @@ export class SearchPage implements OnInit, OnDestroy {
 
   searchAll(): void {
     this.loading = true;
-    this.searchService.setRecentSearch(this.searchValue)
-    .subscribe(resp => {
-      console.log('Load new recent search values')
+    this.searchService.setRecentSearch(this.searchValue).subscribe(resp => {
     });
 
     this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.storeType).subscribe(storeData => {
@@ -132,8 +129,6 @@ export class SearchPage implements OnInit, OnDestroy {
   }
 
   goToStore(store: ListingStores): void {
-    console.log('Go to store')
-
     let animations: NavigationOptions = {
       animation: enter_leavingAnimation
     }

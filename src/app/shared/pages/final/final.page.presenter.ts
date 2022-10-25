@@ -112,7 +112,6 @@ export class FinalPresenter {
             this.calendar.requestReadWritePermission().then((v)=>{
                 this.addToCalendar( );
             },(r)=>{
-                console.log("Rejected");
             })
         }
         else {

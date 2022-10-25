@@ -44,8 +44,6 @@ export class DetailsModalPage implements OnInit {
   }
 
   async modalFunctionality() {
-    console.log(this.from)
-    // console.log(this.pointsOffers)
     if(this.from === 'points') {
       // this.pointsClubs = this.pointsOffers.points.filter(point => point.storetype === 1);
       // this.pointsRakadika = this.pointsOffers.points.filter(point => point.storetype === 2);

@@ -66,7 +66,6 @@ export class CalendarComponent implements OnInit {
   }
 
   selectedDay(selectedDay: any): void {
-    console.log(selectedDay)
     this.selectedDay$.next(selectedDay);
   }
 

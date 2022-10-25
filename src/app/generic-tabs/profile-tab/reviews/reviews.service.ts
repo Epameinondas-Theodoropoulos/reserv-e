@@ -238,7 +238,6 @@ export class ReviewsService {
     //             return this.appHttpClient.get(environment.endpoints.store.reservation + '/' + reservationId); //id = 63 pou paizei
     //         }),
     //         map((reservationInfo: Reservations) => {
-    //             console.log(reservationInfo)
     //             let reservation: Reservations = {
     //                 address: reservationInfo.address,
     //                 comment: reservationInfo.comment,

@@ -38,6 +38,15 @@
     <param name="ios-package" value="CDVConnection"/>
   </feature>
 
+  <feature name="UID">
+    <param name="ios-package" value="CDVUID"/>
+  </feature>
+
+  <feature name="UniqueDeviceID">
+    <param name="ios-package" value="CDVUniqueDeviceID"/>
+    <param name="onload" value="true"/>
+  </feature>
+
   <feature name="LaunchNavigator">
     <param name="ios-package" value="LaunchNavigatorPlugin"/>
   </feature>

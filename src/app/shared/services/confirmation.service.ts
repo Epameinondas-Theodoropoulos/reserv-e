@@ -31,7 +31,6 @@ export class ConfirmationService {
             delay(2000),
             take(1),
             switchMap((userId: number) => {
-                console.log(reservation)
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   

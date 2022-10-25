@@ -127,7 +127,6 @@ export class LocationService {
           }
         }),
         map((cities: any) => {
-          console.log('CITIES: ',cities);
           console.log('Current City: ',cities.currentCity);
           if(cities) { //to vazeis (false) an theleis na elenxeis ti ginetai an den vriskei perioxi
             this.storage.set('map_current_city', cities.currentCity);

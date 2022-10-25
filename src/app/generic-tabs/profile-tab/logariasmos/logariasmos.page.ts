@@ -96,7 +96,6 @@ export class LogariasmosPage implements OnInit {
 
      this.logariasmosService.fetchUserProperties()
     .subscribe(userProperties => {
-      console.log(userProperties)
       this.originalFirstname = userProperties.fullname.firstname;
       this.originalLastname = userProperties.fullname.lastname;
       this.originalEmail = userProperties.email;
@@ -127,7 +126,6 @@ export class LogariasmosPage implements OnInit {
 
     this.logariasmosService.phoneAccount
       .subscribe(phoneAccount => {
-        console.log('-------> Update Phone')
         this.logariasmosForm.patchValue({phone: phoneAccount});
       });
 
@@ -137,7 +135,6 @@ export class LogariasmosPage implements OnInit {
       {
         this.usePicker = true;
       }
-      console.log('usePicker: ', this.usePicker)
   }
 
   ionViewWillEnter(): void {

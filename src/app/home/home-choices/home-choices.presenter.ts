@@ -61,7 +61,7 @@ export class HomeChoicesPresenter {
         // this.locationService.getCurrentCoordinates();
         this.locationService.address.subscribe(perioxi => {
             if(perioxi) {
-            this.perioxi = perioxi;
+                this.perioxi = perioxi;
             }
         });
 

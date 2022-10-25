@@ -173,7 +173,6 @@ export class ModalCitiesPage implements OnInit {
   }
 
   subPerioxesClass2(perioxi,Areas): boolean {
-    console.log(Areas.classList)
     if(perioxi.Areas && !perioxi.open ) {
       
       if(perioxi.name !== this.currentCity.name && this.firstTime) {

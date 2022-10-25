@@ -15,7 +15,7 @@ import { GoogleData } from "../shared/models/GoogleData.model";
 import { UserEnum } from "../shared/models/enums.model";
 import { FacebookData, FacebookOriginData } from "../shared/models/FacebookData.model";
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
-import { LoadingController, ModalController, NavController, ToastController } from '@ionic/angular';
+import { LoadingController, ModalController, NavController, Platform, ToastController } from '@ionic/angular';
 
 declare var FB: any;
 export interface AuthResponseData {
@@ -55,9 +55,9 @@ export class AuthService implements OnDestroy {
 
   private phoneBackEnd: IonIntlTelInputModel = {
     dialCode: '+30',
-    internationalNumber: '+306918888888',
+    internationalNumber: '+306988888888',
     isoCode: 'gr',
-    nationalNumber: '6918888888'
+    nationalNumber: '6988888888'
   };
 
   get FACEBOOK_PERMISSIONS() {
@@ -195,7 +195,8 @@ export class AuthService implements OnDestroy {
     private http: HttpClient,
     private navCtrl: NavController,
     private toastCtrl: ToastController,
-    private loadingCtrl: LoadingController
+    private loadingCtrl: LoadingController,
+    private platform: Platform
     ) {
       this.setupFbLogin();
     }
@@ -305,6 +306,7 @@ export class AuthService implements OnDestroy {
         } else {
 
         }
+
         // return of(authData)
         return this.http.post(environment.officialDomain + environment.endpoints.auth.autoLogin, request)
       }),
@@ -452,7 +454,6 @@ export class AuthService implements OnDestroy {
 
   async getCurrentTokenReauthorizeFacebook() {
     const result: FacebookCurrentAccessTokenResponse = await this.fbLogin.getCurrentAccessToken();
-    console.log('AUTLOGIN-CURRENTACCESS-FACEBOOK: ', result)
     
     return this.loginFacebook(result.accessToken?.userId, result.accessToken?.token)
   }
@@ -460,7 +461,6 @@ export class AuthService implements OnDestroy {
   async reauthorizeLoginFacebook() {
     const FACEBOOK_PERMISSIONS = this.FACEBOOK_PERMISSIONS;
     const result: FacebookLoginResponse = await this.fbLogin.login({ permissions: FACEBOOK_PERMISSIONS });
-    console.log('AUTLOGIN-LOGIN-FACEBOOK: ', result);
     
     return this.getCurrentTokenReauthorizeFacebook();
   }
@@ -528,7 +528,6 @@ export class AuthService implements OnDestroy {
     return this.appHttpClient.getFacebook(userId, token)
     .pipe(
       map((resp: FacebookOriginData) => {
-        console.log('FacebookOriginData: ', resp)
         const parseName: any = this.parseName(resp.name);
         const credentials = {
           email: resp.email,
@@ -544,8 +543,6 @@ export class AuthService implements OnDestroy {
         return this.signupFacebook(credentials);
       }),
       map(r => {
-        
-        console.log(!!r)
         return !!r;
       }),
       catchError(error => {
@@ -577,7 +574,6 @@ export class AuthService implements OnDestroy {
       serverAuthCode: user.serverAuthCode,
       image: user.imageUrl
     }
-    console.log(credentials)
     return this.signupGoogle(credentials);
   }
 
@@ -608,7 +604,6 @@ export class AuthService implements OnDestroy {
         // return of(true)
         .pipe(
           map((userData: AuthResponseData) => {
-            console.log('userData: ', userData);
 
             // const userMappedDataDemo: AuthResponseData = {
             //   id: 389, //userData.id, mexri na ftiaxtei
@@ -676,7 +671,6 @@ export class AuthService implements OnDestroy {
             if (!userData) {
               return null;
             }
-            console.log('userData: ', userData);
     
             // const userMappedDataDemo: AuthResponseData = {
             //   id: 345, //userData.id, mexri na ftiaxtei

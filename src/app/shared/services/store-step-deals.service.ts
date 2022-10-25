@@ -53,13 +53,11 @@ export class StoreStepDealsService {
                     }
                     
                     if(storeType === StoreTypeIdEnum.RAKADIKA) {
-                        console.log('Deal Availiability Rakadika: ', StepDealsAvailabilityRakadika);
                         if(!StepDealsAvailabilityRakadika.availability) {
                             StepDealsAvailabilityRakadika.dayTimes = [];
                         }
                         return of(StepDealsAvailabilityRakadika);
                     } else {
-                        console.log('Deal Availiability: ', StepDealsAvailability);
                         return of(StepDealsAvailability);
                     }
                     
@@ -71,7 +69,6 @@ export class StoreStepDealsService {
                     // return throwError(ErrorCodesEnum.NO_CONNECTION_ESTABILISHED);
                 })
                 // map((availability: any) => {
-                //     console.log('Step-Deals Availability For Spesific Day: ', availability)
 
                 //     // sta rakadika exei sxesi me tin wra gia ta deals. Sta club - mpouzoukia theloume mono tin wra kratisis kai an yparxei xwritikotita
                 //     if(storeType === StoreTypeIdEnum.RAKADIKA) {
@@ -167,7 +164,6 @@ export class StoreStepDealsService {
                 return mapStoreSchedule;
             }),
             tap((storeSchedule: DealStoreSchedule) => {
-                console.log(storeSchedule)
                 this._storeDealsSchedule.next(storeSchedule);
             }),
             catchError(err => {

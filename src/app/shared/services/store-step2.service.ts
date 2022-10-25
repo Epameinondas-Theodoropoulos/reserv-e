@@ -323,7 +323,6 @@ export class StoreStep2Service {
                         mapAvailabilityDays.push(av);
                     } 
                     */
-                    console.log('mapAvailabilityDays: ', mapAvailabilityDays);
                     
 
                     if(reservationId) {
@@ -399,7 +398,6 @@ export class StoreStep2Service {
             }),
             delay(1500),
             catchError(error => {
-                console.log(error)
                 if(this.router.url.includes('reservations-tab')) {
                     this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση διαθεσιμότητας', 'step2-reservations-tab', reservationId);
                 } else if(this.router.url.includes('stores-tab')) {
