@@ -14305,7 +14305,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
         phone: '6988888888',
-        pointsburned: 1000,
+        pointsBurned: {
+            giftDescription: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+            points: 1000
+        },
         price: 100,
         bottles: 2,
         storeName: 'Club',
@@ -14342,7 +14345,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 80,
         bottles: 2,
         storeName: 'Club Both',
@@ -14379,7 +14385,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 100,
         bottles: 0,
         storeName: 'Ρακάδικο',
@@ -14416,7 +14425,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 0,
         bottles: 0,
         storeName: 'Live stage',
@@ -14465,7 +14477,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 240,
         bottles: 2,
         storeName: 'Bar',
@@ -14597,7 +14612,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 10,
         bottles: 0,
         storeName: 'Ρακάδικο',
@@ -14634,7 +14652,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 0,
         bottles: 0,
         storeName: 'Club Plan',
@@ -14683,7 +14704,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 240,
         bottles: 0,
         storeName: 'Club Plan',
@@ -14781,7 +14805,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 160,
         bottles: 2,
         storeName: 'Bar as Club',
@@ -14818,7 +14845,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 11,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 500,
         bottles: 4,
         storeName: 'Live stage as Club',
@@ -15024,7 +15054,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 0,
         bottles: 0,
         storeName: 'Club Both as Bar',
@@ -15132,7 +15165,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 0,
         bottles: 0,
         storeName: 'Club Both as Bar',
@@ -15186,7 +15222,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 0,
         bottles: 0,
         storeName: 'Club as Bar',
@@ -15254,7 +15293,10 @@ export let ReservationsValidMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 0,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 0,
         bottles: 0,
         storeName: 'Club as Bar',
@@ -15313,7 +15355,10 @@ export let ReservationsCancelMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 140,
         bottles: 2,
         storeName: 'Club',
@@ -15350,7 +15395,10 @@ export let ReservationsCancelMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 10,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 140,
         bottles: 2,
         storeName: 'Club',
@@ -15386,7 +15434,10 @@ export let ReservationsCancelMock: Reservations[] = [
         fullname: 'Αλέξανδρος Ρεζερβάκης',
         people: 8,
         phone: '6988888888',
-        pointsburned: 0,
+        pointsBurned: {
+            giftDescription: null,
+            points: 0
+        },
         price: 20,
         bottles: 0,
         storeName: 'Ρακάδικο',

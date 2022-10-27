@@ -1,5 +1,6 @@
 import { Address } from "./address.model";
 import { StoreTypeIdEnum } from "./enums.model";
+import { PointsBurned } from "./PointsBurned.interface";
 import { ReservationBarSeatsInfo } from "./ReservationBarSeatsInfo.model";
 import { ReservationSeatsInfo } from "./ReservationsSeatsInfo.model";
 
@@ -15,7 +16,7 @@ export interface Reservations {
     fullname: string;
     phone: string;
     couponcode: string;
-    pointsburned: number;
+    pointsBurned: PointsBurned;
     discount: string;
     wishDate: Date;
     bottles: number;

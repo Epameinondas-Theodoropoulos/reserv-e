@@ -186,7 +186,7 @@ export class ReviewsService {
                                         id: reservation.id,
                                         people: reservation.people,
                                         phone: reservation.phone,
-                                        pointsburned: reservation.pointsburned,
+                                        pointsBurned: reservation.pointsBurned,
                                         price: reservation.price,
                                         bottles: reservation.bottles,
                                         storeName: reservation.storeName,

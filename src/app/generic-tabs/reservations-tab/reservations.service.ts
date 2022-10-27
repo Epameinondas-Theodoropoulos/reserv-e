@@ -265,7 +265,7 @@ export class ReservationsService {
                         id: reservationInfo.id,
                         people: reservationInfo.people,
                         phone: reservationInfo.phone,
-                        pointsburned: reservationInfo.pointsburned,
+                        pointsBurned: reservationInfo.pointsBurned,
                         price: reservationInfo.price,
                         bottles: reservationInfo.bottles,
                         storeName: reservationInfo.storeName,

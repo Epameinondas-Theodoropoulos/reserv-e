@@ -310,10 +310,21 @@
       <ion-col size="5" class="ion-text-start">
         Εξαργύρωση Πόντων
       </ion-col>
-      <ion-col size="7" *ngIf="reservation.pointsburned>0" class="ion-text-end">
-        {{reservation.pointsburned}}
+      <ion-col size="7" *ngIf="reservation.pointsBurned.points > 0" class="ion-text-end">
+        {{reservation.pointsBurned.points}}
       </ion-col>
-      <ion-col size="7" *ngIf="reservation.pointsburned <= 0" class="ion-text-end">
+      <ion-col size="7" *ngIf="reservation.pointsBurned.points <= 0" class="ion-text-end">
+        -
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="5" class="ion-text-start">
+        Δώρο πόντων
+      </ion-col>
+      <ion-col size="7" *ngIf="reservation.pointsBurned.points > 0" class="ion-text-end">
+        {{reservation.pointsBurned.giftDescription}}
+      </ion-col>
+      <ion-col size="7" *ngIf="reservation.pointsBurned.points <= 0" class="ion-text-end">
         -
       </ion-col>
     </ion-row>
