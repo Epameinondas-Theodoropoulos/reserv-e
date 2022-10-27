@@ -18,7 +18,6 @@
 <ion-content [scrollEvents]="true">
   <div [ngSwitch]="selectedSegment" >
 		<div *ngSwitchCase="reservationSegmentEnum.VALID" >
-      {{reservations.length}}
       <app-reservation-info
         [isLoading]="isLoading"
         [reservations]="reservations"
