@@ -15,15 +15,20 @@
   </ion-segment>
 </ion-header>
 
-<ion-content>
+<ion-content [scrollEvents]="true">
   <div [ngSwitch]="selectedSegment" >
 		<div *ngSwitchCase="reservationSegmentEnum.VALID" >
+      {{reservations.length}}
       <app-reservation-info
         [isLoading]="isLoading"
         [reservations]="reservations"
         [from]="reservationSegmentEnum.VALID"
         [totalNumberOfReservations]="totalNumberOfValidReservations"
       ></app-reservation-info>
+      <ion-infinite-scroll threshold="100px" (ionInfinite)="doInfinite($event, reservationSegmentEnum.VALID)">
+        <ion-infinite-scroll-content loadingSpinner="bubbles">
+        </ion-infinite-scroll-content>
+      </ion-infinite-scroll>
     </div>
     <div *ngSwitchCase="reservationSegmentEnum.CANCEL">
       <app-reservation-info
@@ -32,6 +37,10 @@
         [from]="reservationSegmentEnum.CANCEL"
         [totalNumberOfReservations]="totalNumberOfCancelReservations"
       ></app-reservation-info>
+      <ion-infinite-scroll threshold="100px" (ionInfinite)="doInfinite($event, reservationSegmentEnum.CANCEL)">
+        <ion-infinite-scroll-content loadingSpinner="bubbles">
+        </ion-infinite-scroll-content>
+      </ion-infinite-scroll>
     </div>
   </div>
 </ion-content>

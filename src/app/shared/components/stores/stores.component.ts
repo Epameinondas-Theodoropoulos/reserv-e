@@ -2,11 +2,13 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { NavigationOptions } from "@ionic/angular/providers/nav-controller";
+import { Subscription } from 'rxjs';
 import { enter_leavingAnimation } from '../../animation';
 import { Days } from '../../models/Days.model';
 import { StoreTypeIdEnum } from '../../models/enums.model';
 import { ListingStores } from '../../models/listingStores.model';
 import { Store } from '../../models/store.model';
+import { StoreTabService } from '../../services/store-tab.service';
 import { StoresService } from '../../services/stores.service';
 
 @Component({
@@ -30,15 +32,23 @@ export class StoresComponent implements OnInit {
   refresh: boolean = false;
   parties_lives: string;
   storeTypeIdEnum = StoreTypeIdEnum;
+  subs: Subscription[] = [];
 
   constructor(
     private storesService: StoresService,
     private navCtrl: NavController,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private storeTabService: StoreTabService
   ) { }
 
   ngOnInit(): void {
     this.days = this.storesService.days;
+    console.log('ListingStores: ', this.ListingStores)
+
+    this.subs.push(this.storeTabService.listingStoresObs.subscribe(listingStores => {
+      this.ListingStores = listingStores;
+      this.storeLoading = false;
+    }));
   }
 
   onClickStore(store: ListingStores): void {

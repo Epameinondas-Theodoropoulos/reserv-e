@@ -18,8 +18,8 @@
         Δες όλες τις αξιολογήσεις που έχεις κάνει. Και μην ξεχνάς! Κάθε αξιολόγηση σου, μας βοηθάει να γινόμαστε ακόμα καλύτεροι.
       </ion-text>
     </ion-item>
-    <ion-virtual-scroll [items]="reviewReservations" >
-      <ion-item *virtualItem="let reviewReservation" (click)="goReviewReservation(reviewReservation)" class="virtual">
+    <!-- <ion-virtual-scroll [items]="reviewReservations" > -->
+      <ion-item *ngFor="let reviewReservation of reviewReservations" (click)="goReviewReservation(reviewReservation)" class="virtual">
         <ion-card>
           <ion-item class="card-header">
               <ion-thumbnail slot="start">
@@ -63,7 +63,11 @@
           </ion-card-content>
         </ion-card>
       </ion-item>
-    </ion-virtual-scroll>
+      <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Φόρτωση αξιολογήσεων...">
+        </ion-infinite-scroll-content>
+      </ion-infinite-scroll>
+    <!-- </ion-virtual-scroll> -->
   </ion-list>
 
 </ion-content>

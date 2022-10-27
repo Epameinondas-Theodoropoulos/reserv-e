@@ -275,3 +275,9 @@ swiper {
 .toast-class::part(container) {
     background: #694dcf;
 }
+
+
+cdk-virtual-scroll-viewport {
+    height: 100%;
+    width: 100%;
+}

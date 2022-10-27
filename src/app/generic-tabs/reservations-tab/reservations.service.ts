@@ -10,7 +10,7 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import * as moment from 'moment';
 import { LoadingController } from "@ionic/angular";
 import { ExistingReview, ReservationsCancelMock, ReservationsValidMock, TotalNumberOfCancelReservations, TotalNumberOfValidReservations } from "src/app/shared/services/mock-data.service";
-
+import * as _ from 'lodash';
 @Injectable()
 export class ReservationsService {
 
@@ -38,7 +38,7 @@ export class ReservationsService {
         ]);
     }
     
-    getReservations(loadingCtrl: LoadingController): Observable<any> {
+    getReservations(page_number: number, page_limit: number): Observable<{totalReservations: number, reservations: Reservations[]}> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -48,7 +48,19 @@ export class ReservationsService {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
 
-                return of({totalReservations: TotalNumberOfValidReservations, reservations: ReservationsValidMock.slice(0, 9)});
+                let R = _.cloneDeep({totalReservations: TotalNumberOfValidReservations, reservations: ReservationsValidMock})
+
+                let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
+                let RS;
+                if (R.reservations.length >= page_number * page_limit) {
+                    RS = {totalReservations: TotalNumberOfValidReservations, reservations: R.reservations.slice(start , (page_number * page_limit))} ;
+                } else if(R.reservations.length < page_number * page_limit) {
+                    RS = {totalReservations: TotalNumberOfValidReservations, reservations: R.reservations.slice(start-1 < 0 ? 0 : start-1 , R.reservations.length-1)} ; ;
+                } else {
+                    RS = {totalReservations: 0, reservations: []};
+                }
+
+                return of(RS);
                 // return this.appHttpClient.get(environment.endpoints.store.reservation); 
             }),
             // map((reservations: any) => {
@@ -64,7 +76,11 @@ export class ReservationsService {
             // }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις έγκυρες κρατήσεις');
-                return throwError('');
+                return of({
+                    totalReservations: 0,
+                    reservations: []
+                });
+                // return throwError('');
             })
         )
     }
@@ -73,24 +89,38 @@ export class ReservationsService {
         return moment(date).add(moment(date).utcOffset(),'minutes').toDate();
     }
 
-    getCanceledReservations(loadingCtrl: LoadingController): Observable<any> {
+    getCanceledReservations(page_number: number, page_limit: number): Observable<{totalReservations: number, reservations: Reservations[]}> {
         return this.authService.userId
         .pipe(
             take(1),
             switchMap((userId: number) => {
-                
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
-                return of({totalReservations: TotalNumberOfCancelReservations, reservations: ReservationsCancelMock.slice(0, 9)});
+                let R = _.cloneDeep({totalReservations: TotalNumberOfCancelReservations, reservations: ReservationsCancelMock})
+
+                let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
+                let RS;
+                if (R.reservations.length >= page_number * page_limit) {
+                    RS = {totalReservations: TotalNumberOfCancelReservations, reservations: R.reservations.slice(start , (page_number * page_limit))} ;
+                } else if(R.reservations.length < page_number * page_limit) {
+                    RS = {totalReservations: TotalNumberOfValidReservations, reservations: R.reservations.slice(start-1 < 0 ? 0 : start-1 , R.reservations.length-1)} ; ;
+                } else {
+                    RS = {totalReservations: 0, reservations: []};
+                }
+
+                return of(RS);
                 // return this.appHttpClient.get(environment.endpoints.store.cancelReservation);
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στις ακυρωμένες κρατήσεις');
-                // return EMPTY;
                
                 // return of(null);
-                return throwError('');
+                return of({
+                    totalReservations: 0,
+                    reservations: []
+                });
+                // return throwError('');
             })
         )
     }

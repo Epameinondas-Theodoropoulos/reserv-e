@@ -13,6 +13,7 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import { FilteredStores, mockRecentReservations, StorePageStoreMock, storesTabStores } from "src/app/shared/services/mock-data.service";
 import { SharedDataService } from "src/app/shared/services/shared-data.service";
 import { environment } from "src/environments/environment";
+import * as _ from 'lodash';
 
 @Injectable({ providedIn: "root" })
 export class StoreTabService {
@@ -40,7 +41,11 @@ export class StoreTabService {
         return this._recentReservations.asObservable();
     }
 
-    fetchListingStores(currentDate: string, currentDay: number, type: StoreTypeIdEnum, cityId: number): Observable<ListingStores[]> {
+    updateListingStores(listingStores: ListingStores[]) {
+        this._listingStores.next(listingStores);
+    }
+
+    fetchListingStores(currentDate: string, currentDay: number, type: StoreTypeIdEnum, cityId: number, page_number: number, page_limit: number): Observable<ListingStores[]> {
         const request: ListingReq = {
             currentDate: currentDate,
             storeType: type,
@@ -53,24 +58,39 @@ export class StoreTabService {
             sortBy: 2
         }
 
-        return of(storesTabStores)
+        let S: ListingStores[];
+        if(type === StoreTypeIdEnum.CLUBS || type === StoreTypeIdEnum.CLUBS_BARS) {
+            let s = storesTabStores.filter(s => s.storeType === StoreTypeIdEnum.CLUBS || s.storeType === StoreTypeIdEnum.CLUBS_BARS);
+            S = _.cloneDeep(s);
+            // this._listingStores.next(s);
+        } else if(type === StoreTypeIdEnum.RAKADIKA) {
+            let s = storesTabStores.filter(s => s.storeType === StoreTypeIdEnum.RAKADIKA);
+            S = _.cloneDeep(s);
+            // this._listingStores.next(s);
+        } else if(type === StoreTypeIdEnum.LIVESTAGES) {
+            let s = storesTabStores.filter(s => s.storeType === StoreTypeIdEnum.LIVESTAGES);
+            S = _.cloneDeep(s);
+            // this._listingStores.next(s);
+        } else if(type === StoreTypeIdEnum.BARS) {
+            let s = storesTabStores.filter(s => s.storeType === StoreTypeIdEnum.BARS || s.storeType === StoreTypeIdEnum.BAR_CLUBS);
+            S = _.cloneDeep(s);
+            // this._listingStores.next(s);
+        }
+        
+        let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
+        let STORES;
+        if (S.length >= page_number * page_limit) {
+            STORES = S.slice(start , (page_number * page_limit));
+        } else if(S.length < page_number * page_limit) {
+            STORES = S.slice(start-1 , S.length-1);
+        } else {
+            STORES = [];
+        }
+        return of(STORES)
         // return this.appHttpClient.post(environment.endpoints.listing.storeListing, request)
         // return this.appHttpClient.post2('https://reserve-backend-app.herokuapp.com/api/listing/storeListing', requestTest)
         .pipe (
-            // delay(500),
             tap((stores: ListingStores[]) => {
-                
-                if(type === StoreTypeIdEnum.CLUBS || type === StoreTypeIdEnum.CLUBS_BARS) {
-                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.CLUBS || s.storeType === StoreTypeIdEnum.CLUBS_BARS);
-                    this._listingStores.next(s);
-                } else if(type === StoreTypeIdEnum.RAKADIKA) {
-                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.RAKADIKA));
-                } else if(type === StoreTypeIdEnum.LIVESTAGES) {
-                    this._listingStores.next(stores.filter(s => s.storeType === StoreTypeIdEnum.LIVESTAGES));
-                } else if(type === StoreTypeIdEnum.BARS) {
-                    let s = stores.filter(s => s.storeType === StoreTypeIdEnum.BARS || s.storeType === StoreTypeIdEnum.BAR_CLUBS);
-                    this._listingStores.next(s);
-                }
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην εύρεση μαγαζιών');

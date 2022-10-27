@@ -36,6 +36,7 @@ import { TranslateLoaderService } from './shared/services/translate-loader.servi
 import { UniqueDeviceID } from '@ionic-native/unique-device-id/ngx';
 import { Uid } from '@ionic-native/uid/ngx';
 import { AndroidPermissions } from '@ionic-native/android-permissions/ngx';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 registerLocaleData(localeEl, 'el');
 @NgModule({
@@ -55,7 +56,8 @@ registerLocaleData(localeEl, 'el');
                 deps: [HttpClient]
             },
             defaultLanguage: localStorage.getItem('locale') ?  localStorage.getItem('locale') : environment.defaultLanguage
-        })
+        }),
+        
     ],
     providers: [
         StatusBar,

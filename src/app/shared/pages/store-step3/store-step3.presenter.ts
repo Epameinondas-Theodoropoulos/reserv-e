@@ -233,7 +233,6 @@ export class StoreStep3PagePresenter {
     
           this.preReservationDetails = preReservationDetails;
           console.log('preReservationDetails: ', this.preReservationDetails);
-          debugger;
     
           this.subs.push(this.storeStep3Service.getUserPoints()
           .pipe(
@@ -502,7 +501,6 @@ export class StoreStep3PagePresenter {
     }
 
     console.log('FINAL RESERVATION: ', reservation);
-    debugger;
 
     this.storage.get('preReservationDetails').then((preReservationDetails: ReservationDetails) => {
       const finalReservationInfo: FinalReservationInfo = {

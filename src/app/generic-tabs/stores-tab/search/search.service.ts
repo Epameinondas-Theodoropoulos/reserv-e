@@ -17,11 +17,9 @@ export class SearchService {
 
     constructor(private storesService: StoresService, private appHttpClient: ApplicationHttpClient, private authService: AuthService) {}
 
-
-
     get recentSearchesObs() {
         return this._recentSearches.asObservable();
-      }
+    }
 
       //thelw pliroforia idia me aytun pou einai sto listing.
     searchWithLetters(letters: string, storetype: StoreTypeIdEnum): Observable<ListingStores[]> {
@@ -49,19 +47,31 @@ export class SearchService {
         );
     }
 
-    searchAllStores(value: string, type: StoreTypeIdEnum): Observable<ListingStores[]> {
-        
+    searchAllStores(value: string, type: StoreTypeIdEnum, page_number: number, page_limit: number,): Observable<ListingStores[]> {
         // return this.appHttpClient.get(environment.endpoints.search.searchAllStores);
         return of(SearchListingStores).pipe(
             delay(1000),
             map((stores: ListingStores[]) => {
                 const storeData: ListingStores[] = stores.filter( (store) => {
+                    
                     if(store.name.toLowerCase().includes(value.toLowerCase()) && store.storeType === type) {
                         return true;
                     }
                     return false;
                 });
-                return storeData;
+
+                let S = storeData;
+        
+                let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
+                let Search;
+                if (S.length >= page_number * page_limit) {
+                    Search = S.slice(start , (page_number * page_limit));
+                } else if(S.length < page_number * page_limit) {
+                    Search = S.slice(start-1 < 0 ? 0 : start-1 , S.length-1);
+                } else {
+                    Search = [];
+                }
+                return Search;
             }),
             catchError(error => {
                 return of([]);

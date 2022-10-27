@@ -52,25 +52,4 @@ export class ReservationInfoComponent implements OnInit {
     return sum;
   }
 
-  loadData(event) {
-    // Using settimeout to simulate api call 
-    setTimeout(() => {
-
-      // load more data
-      // this.getEmployees()
-
-      //Hide Infinite List Loader on Complete
-      event.target.complete();
-
-      //Rerender Virtual Scroll List After Adding New Data
-      this.virtualScroll.checkEnd();
-
-      // App logic to determine if all data is loaded
-      // and disable the infinite scroll
-      if (this.reservations.length === this.totalNumberOfReservations) {
-        event.target.disabled = true;
-      }
-    }, 500);
-  }
-
 }

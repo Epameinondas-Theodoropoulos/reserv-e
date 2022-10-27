@@ -28,7 +28,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" [scrollEvents]="true">
   <ion-refresher
     slot="fixed"
     (ionRefresh)="doRefresh($event)"
@@ -141,9 +141,12 @@
         [storeLoading]="storeLoading" 
         [filteredFlag]="getFilteredFlag()" 
         [fromTab]="tabsEnum.STORES"
-        [ListingStores]="getListingStores()"
         [day]="currentDay"
       ></app-stores>
+      <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Φόρτωση μαγαζιών...">
+        </ion-infinite-scroll-content>
+      </ion-infinite-scroll>
     </div>
   </div>
 </ion-content>

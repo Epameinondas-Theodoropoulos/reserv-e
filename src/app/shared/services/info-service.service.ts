@@ -15,12 +15,12 @@ import * as _ from 'lodash';
 @Injectable()
 export class InfoServiceService {
 
-  constructor(
-    private authService: AuthService,
-    private appHttpClient: ApplicationHttpClient,
-    private toastCtrl: ToastController,
-    private errorService: ErrorService
-  ) { }
+    constructor (
+        private authService: AuthService,
+        private appHttpClient: ApplicationHttpClient,
+        private toastCtrl: ToastController,
+        private errorService: ErrorService
+    ) { }
 
 
     fetchStoreReviews(storeId: number, from: string, page_number: number, page_limit: number, classificationValue: ClassificationStars, onlyWithcomments: boolean): Observable<ReviewResp[]> {
@@ -34,8 +34,6 @@ export class InfoServiceService {
             }
         }
 
-        
-
         // this.datasource.slice((page_number * page_limit), (event.first + event.rows));
         let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
         let REVIEWS;
@@ -44,8 +42,6 @@ export class InfoServiceService {
         } else {
             REVIEWS = [];
         }
-
-
 
         return of(REVIEWS).pipe(
         // return this.appHttpClient.post(environment.endpoints.store.reviews, request).pipe(
@@ -74,7 +70,7 @@ export class InfoServiceService {
             catchError(error => {
                 from = from.includes('stores-tab') || from.includes('notifications-tab') ? (from.includes('stores-tab') ? 'stores-tab' : 'notifications-tab') : from;
                 this.errorService.presentFailedAlertInfo('Οουπς', 'Πρόβλημα στην εύρεση των αξιολογήσεων', from, storeId);
-                return of(null);
+                return of([]);
             })
 
         );

@@ -25,7 +25,7 @@ import { OnlyTestUsersComponent } from './components/only-test-users/only-test-u
 import { LocalizedDealDayDetailDatePipe } from './pipes/LocalizedDealDayDetailDate.pipe';
 import { LocalizedOnlyDayPipe } from './pipes/localized-only-day.pipe';
 import { LocalizedShortTimePipe } from './pipes/localized-short-time.pipe';
-
+import { ScrollingModule } from '@angular/cdk/scrolling';
 @NgModule({
   declarations: [
     ModalBaseComponent, 
@@ -52,7 +52,8 @@ import { LocalizedShortTimePipe } from './pipes/localized-short-time.pipe';
     FontAwesomeModule,
     DetailsModalPageModule,
     ConfirmPhoneModalPageModule,
-    EventModalPageModule
+    EventModalPageModule,
+    ScrollingModule
     // InfoPageModule
   ],
   exports: [

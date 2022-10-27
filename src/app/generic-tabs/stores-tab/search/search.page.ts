@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavController, MenuController } from '@ionic/angular';
+import { AnimationBuilder, createAnimation, Animation, IonSearchbar, NavController, MenuController, IonInfiniteScroll } from '@ionic/angular';
 import {  NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { Days } from 'src/app/shared/models/Days.model';
@@ -7,6 +7,7 @@ import { ErrorCodesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.mod
 import { ListingStores } from 'src/app/shared/models/listingStores.model';
 import { RecentSearch } from 'src/app/shared/models/recentSearch.model';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { StoreTabService } from 'src/app/shared/services/store-tab.service';
 import { StoresService } from 'src/app/shared/services/stores.service';
 import { enter_leavingAnimation, leavingAnimation } from '../../../shared/animation';
 import { SearchService } from './search.service';
@@ -35,12 +36,17 @@ export class SearchPage implements OnInit, OnDestroy {
   currentDay: number;
   days: Days[];
   storesTypeText: string;
+  @ViewChild(IonInfiniteScroll) infiniteScroll: IonInfiniteScroll;
+  page_number: number = 1;
+  page_limit: number = 5;
+
   constructor(
     private storesService: StoresService, 
     private searchService: SearchService, 
     private storage: StorageService,
     private navCtrl: NavController,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private storeTabService: StoreTabService
     ) {}
 
   ngOnInit(): void {
@@ -80,6 +86,7 @@ export class SearchPage implements OnInit, OnDestroy {
   setSearch(value: {id: number, searchtext: string}): void {
     this.searchValue = value.searchtext;
     this.searchbar.value = this.searchValue;
+    this.page_number = 1;
     this.searchAll();
   }
 
@@ -87,7 +94,8 @@ export class SearchPage implements OnInit, OnDestroy {
     this.searchValue = null;
     this.protaseis = [];
     this.allStores = [];
-
+    this.page_number = 1;
+    this.storeTabService.updateListingStores(this.allStores);
     this.clear = true;
   }
 
@@ -109,6 +117,7 @@ export class SearchPage implements OnInit, OnDestroy {
             this.loading = false;
           })
         } else {
+          this.page_number = 1;
           this.searchAll();
         }
       }
@@ -122,9 +131,45 @@ export class SearchPage implements OnInit, OnDestroy {
     this.searchService.setRecentSearch(this.searchValue).subscribe(resp => {
     });
 
-    this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.storeType).subscribe(storeData => {
+    // this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.storeType).subscribe(storeData => {
+    //   this.loading = false;
+    //   this.allStores = storeData;
+    // });
+
+    this.getSearchAllList(false, null);
+  }
+
+  doInfinite(event) {
+    this.getSearchAllList(true, event);
+  }
+
+  getSearchAllList(isFirstLoad, event) {
+
+    if (!isFirstLoad) {
+      this.loading = true;
+    }
+    
+    this.searchAllStoresSubscription = this.searchService.searchAllStores(this.searchValue, this.storeType, this.page_number, this.page_limit).subscribe(storeData => {
+      for (let i = 0; i < storeData.length; i++) {
+        this.allStores.push(storeData[i]);
+      }
+
+      if (storeData.length !== 0) {
+        this.infiniteScroll.disabled = false;
+      }
+
+      this.storeTabService.updateListingStores(this.allStores);
+
+      if (isFirstLoad) {
+        event.target.complete();
+      }
+
+      // if (storeData.length === 0) {
+      //   event.target.disabled = true;
+      // }
+
+      this.page_number++;
       this.loading = false;
-      this.allStores = storeData;
     });
   }
 

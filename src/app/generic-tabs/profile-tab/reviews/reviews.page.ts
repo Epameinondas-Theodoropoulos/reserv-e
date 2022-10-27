@@ -22,6 +22,8 @@ export class ReviewsPage implements OnInit, OnDestroy {
   subs: Subscription[] = [];
   fromTab: string;
   fromPage: string;
+  page_number: number = 1;
+  page_limit: number = 5;
 
   constructor(
     private modalCtrl: ModalController, 
@@ -35,26 +37,61 @@ export class ReviewsPage implements OnInit, OnDestroy {
     private menuCtrl: MenuController
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.loading = true;
-    this.subs.push(this.reviewsService.userReviewsReservarionsArray.subscribe(reviewReservations => {
-      this.reviewReservations = reviewReservations;
-      this.loading = false;
-    }));
+    // this.subs.push(this.reviewsService.userReviewsReservarionsArray.subscribe(reviewReservations => {
+    //   this.reviewReservations = reviewReservations;
+    //   this.loading = false;
+    // }));
   }
 
 
-  ionViewWillEnter() {
-    this.loading = true;
-    this.loadingCtrl.create({ keyboardClose: true })
-    .then(loadingEl => {
-      loadingEl.present();
-      this.subs.push(this.reviewsService.fetchUserReviews().subscribe(resp => {
-        loadingEl.dismiss();
-      }));
-    });
+  ionViewWillEnter(): void {
+    // this.loading = true;
+    // this.loadingCtrl.create({ keyboardClose: true })
+    // .then(loadingEl => {
+    //   loadingEl.present();
+    //   this.subs.push(this.reviewsService.fetchUserReviews(this.page_number, this.page_limit).subscribe(resp => {
+    //     loadingEl.dismiss();
+    //   }));
+    // });
     this.menuCtrl.enable(false, 'm1');
+    this.getReviews(false, null);
     
+  }
+
+  getReviews(isFirstLoad, event): void {
+    if (!isFirstLoad) {
+      this.loading = true;
+    }
+    
+    // this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
+    //   loadingEl.present();
+      this.subs.push(this.reviewsService.fetchUserReviews(this.page_number, this.page_limit).subscribe(reviews => {
+        debugger;
+        for (let i = 0; i < reviews.length; i++) {
+          this.reviewReservations.push(reviews[i]);
+        }
+
+        if (isFirstLoad) {
+          event.target.complete();
+        }
+
+        if (reviews.length === 0) {
+          event.target.disabled = true;
+        }
+          
+        this.page_number++;
+
+        this.loading = false;
+        // loadingEl.dismiss();
+      }));
+    // });
+
+  }
+
+  doInfinite(event): void {
+    this.getReviews(true, event);
   }
 
   goReviewReservation(reviewReservation: ReviewReservationResp) {

@@ -1,8 +1,8 @@
 
 <div *ngIf="!storeLoading">
-  <ion-virtual-scroll [items]="ListingStores" >
-    <div *virtualItem="let store;">
-      <ion-card  (click)="onClickStore(store)" button>
+  <!-- <ion-virtual-scroll [items]="ListingStores" >
+    <div *virtualItem="let store"> -->
+      <ion-card *ngFor="let store of ListingStores"  (click)="onClickStore(store)" button>
         <ion-card-header>
           <ion-thumbnail>
             <!-- <img [src]="store.attachmentId"> -->
@@ -95,8 +95,8 @@
     
         </ion-card-content>
       </ion-card>
-    </div>
-  </ion-virtual-scroll>
+    <!-- </div>
+  </ion-virtual-scroll> -->
   
   <br>
   <br>

@@ -6,7 +6,7 @@ import { ErrorCodesEnum } from "src/app/shared/models/enums.model";
 import { ListingStores } from "src/app/shared/models/listingStores.model";
 import { ErrorService } from "src/app/shared/services/error.service";
 import { SearchListingStores, StorePageStoreMock } from "src/app/shared/services/mock-data.service";
-
+import * as _ from 'lodash';
 @Injectable({ providedIn: "root" })
 export class FavouritesService {
     constructor(
@@ -14,7 +14,7 @@ export class FavouritesService {
         private errorService: ErrorService
     ){}
 
-    getFavouritesStores(): Observable<ListingStores[]> {
+    getFavouritesStores(page_number: number, page_limit: number): Observable<ListingStores[]> {
         return this.authService.userId
         .pipe(
             take(1),
@@ -22,9 +22,18 @@ export class FavouritesService {
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
-
+                let S: ListingStores[] = _.cloneDeep(SearchListingStores);
                 // return this.appHttpClient.get(environment.endpoints.store.favourite); 
-                return of(SearchListingStores);
+                let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
+                let STORES;
+                if (S.length >= page_number * page_limit) {
+                    STORES = S.slice(start , (page_number * page_limit));
+                } else if(S.length < page_number * page_limit) {
+                    STORES = S.slice(start-1 < 0 ? 0 : start-1, S.length-1);
+                } else {
+                    STORES = [];
+                }
+                return of(STORES);
             }),
             catchError(error => {
                 this.errorService.presentFailedAlert('Οουπς', 'Προβλημα με την εύρεση των Αγαπημέων σας μαγαζιών','profile-tab/favourites');

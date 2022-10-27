@@ -20,13 +20,51 @@
     </ion-item>
   </ion-list>
 
-  <div *ngIf="!storeLoading">
+  <div >
     <br>
     <app-stores 
     [storeLoading]="storeLoading" 
-    [ListingStores]="listingStores"
     [fromTab]="tabsEnum.PROFILE"
     [fromPage]="'favourites'"
     ></app-stores>
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+      <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Φόρτωση μαγαζιών...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+
+  <div *ngIf="storeLoading">
+    <ion-list>
+      <ion-list-header>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-list-header>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+      <ion-item>
+        <ion-skeleton-text animated class="text"></ion-skeleton-text>
+      </ion-item>
+    </ion-list>
   </div>
 </ion-content>

@@ -9,6 +9,7 @@ import { ErrorService } from "src/app/shared/services/error.service";
 import * as moment from 'moment';
 import { Reservations } from "src/app/shared/models/Reservations.model";
 import { ReservationsValidMock, UserReviewReservationArray, USER_REVIEWS } from "src/app/shared/services/mock-data.service";
+import * as _ from 'lodash';
 
 @Injectable()
 export class ReviewsService {
@@ -26,15 +27,15 @@ export class ReviewsService {
         return this._userReviewsReservarionsArray.asObservable();
     }
 
-    fetchUserReviews(): Observable<ReviewReservationResp[]> {
+    fetchUserReviews(page_number: number, page_limit: number): Observable<ReviewReservationResp[]> {
         return this.authService.userId
         .pipe(
             take(1),
             switchMap((userId: number) => {
-                
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
                 }   
+
                 return of(USER_REVIEWS)
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request)
                 .pipe(
@@ -58,7 +59,22 @@ export class ReviewsService {
                     }),
                     switchMap((reviews: ReviewResp[]) => {
                         let reviewsReservarionsArray: ReviewReservationResp[] = [];
-                        return of(UserReviewReservationArray);
+                        let R: ReviewReservationResp[] = _.cloneDeep(UserReviewReservationArray);
+
+                        let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
+                        let REVIEWS: ReviewReservationResp[];
+                        if (page_number > 1 && page_limit >= R.length) {
+                            REVIEWS = [];
+                        } else if (page_limit >= R.length) {
+                            REVIEWS = UserReviewReservationArray;
+                        } else if (R.length >= page_number * page_limit) {
+                            REVIEWS = R.slice(start , (page_number * page_limit));
+                        } else if(R.length < page_number * page_limit) {
+                            REVIEWS = R.slice(start-1 < 0 ? 0 : start-1 , R.length-1);
+                        } else {
+                            REVIEWS = [];
+                        }
+                        return of(REVIEWS);
                         // if(reviews.length > 0) {
                         //     return forkJoin(reviews.map(review => this.appHttpClient.get(environment.endpoints.store.reservation + '/' + review.header.reservationid)))
                         //     .pipe(
@@ -105,9 +121,9 @@ export class ReviewsService {
                     })
                 )
             }),
-            tap((reviewsReservarionsArray: ReviewReservationResp[]) => {
-                this._userReviewsReservarionsArray.next(reviewsReservarionsArray);
-            }),
+            // tap((reviewsReservarionsArray: ReviewReservationResp[]) => {
+            //     this._userReviewsReservarionsArray.next(reviewsReservarionsArray);
+            // }),
             catchError(err => {
                 this.errorService.presentFailedAlert('Οουπς...', 'Πρόβλημα στην εύρεση της αξιολόγηση σας', 'profile-tab/reviews');
                 return of(null);
@@ -116,7 +132,6 @@ export class ReviewsService {
     }
 
     fetchUserReviewResrvationById(reservationId: number): Observable<ReviewReservationDetailResp> {
-
         return this.authService.userId
         .pipe(
             take(1),
@@ -124,24 +139,7 @@ export class ReviewsService {
                 
                 if(!userId) {
                     return throwError(ErrorCodesEnum.UNAUTHORIZED_USER);
-                }   
-
-                const request = {
-                    "sortField": "",
-                    "sortOrder": "",
-                    "totalRows": "0",
-                    "totalPages": "0",
-                    "requestedPage": "0",
-                    "pageIndex": "0",
-                    "pageSize": "0",
-                    "filter": [
-                        {
-                            "key": "reservationId",
-                            "mark": "=",
-                            "value": reservationId.toString()
-                        }
-                    ]
-                }
+                }  
 
                 return of({data: [USER_REVIEWS.find(u => u.header.reservationId === reservationId)]})
                 // return this.appHttpClient.post(environment.endpoints.store.reviews, request)

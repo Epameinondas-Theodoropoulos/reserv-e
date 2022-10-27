@@ -65,7 +65,6 @@ export class InfoPage implements OnInit, OnDestroy {
   page_number: number = 1;
   page_limit: number = 5;
 
-
   constructor (
     private infoServiceService: InfoServiceService,
     private menuCtrl: MenuController,
@@ -231,14 +230,9 @@ export class InfoPage implements OnInit, OnDestroy {
       this.isLoadingReviews = true;
     }
     
-
-    const params = '?_page=' + this.page_number + '&_limit=' + this.page_limit;
-
     this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
       loadingEl.present();
       this.subs.push(this.infoServiceService.fetchStoreReviews(this.store.id, this.fromTab+'/'+this.fromPage, this.page_number, this.page_limit, this.classificationValue, this.onlyWithComments.isChecked).subscribe(reviews => {
-        // this.reviews = reviews;
-
         for (let i = 0; i < reviews.length; i++) {
           this.reviews.push(reviews[i]);
         }
@@ -251,7 +245,6 @@ export class InfoPage implements OnInit, OnDestroy {
           event.target.disabled = true;
         }
           
-
         this.page_number++;
 
         this.isLoadingReviews = false;
@@ -260,8 +253,6 @@ export class InfoPage implements OnInit, OnDestroy {
     });
 
   }
-
-
 
   doInfinite(event): void {
     this.getReviews(true, event);

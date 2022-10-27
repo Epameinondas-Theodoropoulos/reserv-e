@@ -356,22 +356,22 @@ export let storesTabStores: ListingStores[] = [
     //     createDate: new Date(),
     //     online: true
     // },
-    // {
-    //     id: 18,
-    //     name: 'Club Plan',
-    //     city: 'Αθήνα 2',
-    //     stars: 5,
-    //     starsCount: 436,
-    //     hasParties: true,
-    //     hasDeals: false,
-    //     attachmentId: CLUBS_IMAGE,
-    //     minimumReservationPrice: 64,
-    //     minimumReservationPersons: 5,
-    //     storeType: StoreTypeIdEnum.CLUBS,
-    //     isOpen: true,
-    //     createDate: new Date(),
-    //     online: true
-    // },
+    {
+        id: 18,
+        name: 'Club Plan',
+        city: 'Αθήνα 2',
+        stars: 5,
+        starsCount: 436,
+        hasParties: true,
+        hasDeals: false,
+        attachmentId: CLUBS_IMAGE,
+        minimumReservationPrice: 64,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.CLUBS,
+        isOpen: true,
+        createDate: new Date(),
+        online: true
+    },
     // {
     //     id: 19,
     //     name: 'Bar Plan',
@@ -452,22 +452,22 @@ export let storesTabStores: ListingStores[] = [
     //     createDate: new Date(),
     //     online: true
     // },
-    // {
-    //     id: 24,
-    //     name: 'Club as Bar',
-    //     city: 'Αθήνα',
-    //     stars: 5,
-    //     starsCount: 453,
-    //     hasParties: false,
-    //     hasDeals: true,
-    //     attachmentId: CLUBS_IMAGE,
-    //     minimumReservationPrice: 15,
-    //     minimumReservationPersons: 5,
-    //     storeType: StoreTypeIdEnum.CLUBS_BARS,
-    //     isOpen: true,
-    //     createDate: new Date(),
-    //     online: true
-    // },
+    {
+        id: 24,
+        name: 'Club as Bar',
+        city: 'Αθήνα',
+        stars: 5,
+        starsCount: 453,
+        hasParties: false,
+        hasDeals: true,
+        attachmentId: CLUBS_IMAGE,
+        minimumReservationPrice: 15,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.CLUBS_BARS,
+        isOpen: true,
+        createDate: new Date(),
+        online: true
+    },
 ];
 
 export let FilteredStores: ListingStores[] = [

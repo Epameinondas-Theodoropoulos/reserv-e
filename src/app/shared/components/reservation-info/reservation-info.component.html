@@ -10,9 +10,9 @@
     </ion-text>
   </ion-item>
   
-  <ion-virtual-scroll [items]="reservations" *ngIf="!isLoading">
-    <div *virtualItem="let reservation;">
-      <ion-item class="head-item" lines="none" detail (click)="goToReservation(reservation)">
+  <!-- <ion-virtual-scroll [items]="reservations" *ngIf="!isLoading"> -->
+    <div *ngIf="!isLoading">
+      <ion-item *ngFor="let reservation of reservations" class="head-item" lines="none" detail (click)="goToReservation(reservation)">
 
         <ion-chip color="success" *ngIf="reservation.dealId">
           <ion-label>Deal</ion-label>
@@ -29,10 +29,6 @@
         
       </ion-item>
     </div>
-  </ion-virtual-scroll>
+  <!-- </ion-virtual-scroll> -->
 </ion-list>
 
-  <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)">
-    <ion-infinite-scroll-content loadingSpinner="bubbles">
-    </ion-infinite-scroll-content>
-  </ion-infinite-scroll>

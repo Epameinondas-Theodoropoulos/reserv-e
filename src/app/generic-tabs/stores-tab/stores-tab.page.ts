@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnimationController, IonRouterOutlet, ModalController, NavController, IonSlides, IonTabs, IonTabButton, AlertController, MenuController, LoadingController } from '@ionic/angular';
+import { AnimationController, IonRouterOutlet, ModalController, NavController, IonSlides, IonTabs, IonTabButton, AlertController, MenuController, LoadingController, IonInfiniteScroll } from '@ionic/angular';
 import { StorageService } from '../../shared/services/storage.service';
 import { NativePageTransitions } from '@ionic-native/native-page-transitions/ngx';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
@@ -49,6 +49,7 @@ export class StoresTabPage implements OnInit {
 
   selectedSegment: string = 'clubs';
   @ViewChild('slideWithNav3', { static: false }) slideWithNav3: IonSlides;
+  @ViewChild(IonInfiniteScroll) infiniteScroll: IonInfiniteScroll;
   refresh: boolean = false;
   stores: Store[];
   listingStores: ListingStores[];
@@ -82,6 +83,8 @@ export class StoresTabPage implements OnInit {
   recentReservationsLoadingSkeleton: boolean;
   subs: Subscription[] = [];
   tabsEnum = TabsEnum;
+  page_number: number = 1;
+  page_limit: number = 5;
 
   constructor(
     private modalCtrl: ModalController,
@@ -115,10 +118,10 @@ export class StoresTabPage implements OnInit {
     this.currentDay = itemDay.id;
     this.storage.set('currentDay', this.currentDay);
 
-    this.subs.push(this.storeTabService.listingStoresObs.subscribe(listingStores => {
-      this.listingStores = listingStores;
-      this.storeLoading = false;
-    }));
+    // this.subs.push(this.storeTabService.listingStoresObs.subscribe(listingStores => {
+    //   this.listingStores = listingStores;
+    //   this.storeLoading = false;
+    // }));
 
     this.subs.push(this.storeTabService.recentReservationsObs.subscribe(recentReservations => {
       this.recentReservations = recentReservations;
@@ -131,7 +134,7 @@ export class StoresTabPage implements OnInit {
   ionViewWillEnter(): void {
     this.menuCtrl.enable(false, 'm1');
 
-    this.storeLoading = true;
+    // this.storeLoading = true;
     this.storage.remove('filtersData');
     
     this.subs.push(this.locationService.address.subscribe(perioxi => {
@@ -146,8 +149,10 @@ export class StoresTabPage implements OnInit {
 
       // Isws axizei na ta valw se forkJoin opws to exw kai allou me to combineLatest sto reservations.service.ts
 
-      this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, storeType, this.perioxi.id).subscribe(resp => {
-      }));
+      // this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, storeType, this.perioxi.id, this.page_number, this.page_limit).subscribe(resp => {
+      // }));
+
+      this.getListingStoreList(false, null, null);
 
       this.recentReservationsLoading = true;
       this.recentReservationsLoadingSkeleton = true;
@@ -156,21 +161,9 @@ export class StoresTabPage implements OnInit {
           this.recentReservationsLoading = false;
           this.recentReservationsLoadingSkeleton = false;
         }
-      },
-      // error => {
-      //   if(error === ErrorCodesEnum.OPTIONAL_AUTHORISATION) {
-      //     this.recentReservationsLoading = true;
-      //     this.recentReservationsLoadingSkeleton = false;
-      //   } else if(error?.statusText === ErrorCodesEnum.UNAUTHORIZED) {
-      //     this.recentReservationsLoading = true;
-      //     this.recentReservationsLoadingSkeleton = false;
-      //   }
-      // }
+      }
       ));
     });
-
-
-
   }
 
   storeTypeText(): string {
@@ -222,9 +215,12 @@ export class StoresTabPage implements OnInit {
 
                 this.locationService.updateCity(this.perioxi);
                 
-                this.storeLoading = true;
-                this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id).subscribe(resp => {
-                }));
+                // this.storeLoading = true;
+                this.page_number = 1;
+                this.listingStores = [];
+                this.getListingStoreList(false, null, null);
+                // this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id, this.page_number, this.page_limit).subscribe(resp => {
+                // }));
                 //stelnei meta me rest ta dedomena gia na mas gyrisei ta antistoixa magazia
               }
             } else {
@@ -273,7 +269,7 @@ export class StoresTabPage implements OnInit {
     }
   }
 
-  getTabStores() {
+  getTabStores(): void {
     // let tabStores: Store[] = [];
     
     // if(this.classifiStores.length > 0 ) {
@@ -291,7 +287,6 @@ export class StoresTabPage implements OnInit {
       if(this.listingStoresFiltered.length > 0) {
       return true;
     }
-
     return false;
   }
 
@@ -308,6 +303,11 @@ export class StoresTabPage implements OnInit {
       .then(listingStoresFiltered => {
         if(this.numOfFilters > 0) {
           this.listingStoresFiltered = listingStoresFiltered;
+          this.storeTabService.updateListingStores(this.listingStoresFiltered);
+        } else {
+          this.listingStores = listingStoresFiltered;
+          this.storeTabService.updateListingStores(this.listingStores);
+          this.storeLoading = false;
         }
       })
       .finally(() => {
@@ -485,7 +485,8 @@ export class StoresTabPage implements OnInit {
       let dat = new Date(Date.now())
       let itemDay = this.days.find(day => day.id === dat.getDay());
       this.currentDay = itemDay.id;
-      return this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id).toPromise();
+      this.page_number = 1;
+      return this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id, this.page_number, this.page_limit).toPromise();
     }
   }
 
@@ -523,13 +524,19 @@ export class StoresTabPage implements OnInit {
           this.filterProcessing({data: filtersData})
           .then(listingStoresFiltered => {
             if(this.numOfFilters > 0) {
+              this.infiniteScroll.disabled = true;
               this.listingStoresFiltered = listingStoresFiltered;
+              this.storeTabService.updateListingStores(this.listingStoresFiltered);
             }
             this.storeLoading = false;
           });
         } else {
           this.filterProcessing({data: null})          
-          .then(listingStoresFiltered => {
+          .then(listingStores => {
+            this.infiniteScroll.disabled = false;
+            this.listingStores = listingStores;
+            this.storeTabService.updateListingStores(listingStores);
+            this.page_number++;
             this.storeLoading = false;
           });
         }
@@ -552,13 +559,54 @@ export class StoresTabPage implements OnInit {
   doRefresh(event): void {
     console.log("Begin async operation");
     this.refresh = true;
-    this.storeLoading = true;
-    this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id).subscribe(resp => {
-      this.storeLoading = false;
-      event.target.complete();
+    this.page_number = 1;
+    // this.storeLoading = true;
+    // this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id, this.page_number, this.page_limit).subscribe(listingStores => {
+    //   this.listingStores = listingStores;
+    //   this.storeLoading = false;
+    //   event.target.complete();
+    // }));
+    this.listingStores = [];
+    this.getListingStoreList(false, null, event);
+  }
+
+  doInfinite(event) {
+    this.getListingStoreList(true, event);
+  }
+
+  getListingStoreList(isFirstLoad, event, refreshEvent?): void {
+    if (!isFirstLoad) {
+      this.storeLoading = true;
+    }
+
+    this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id, this.page_number, this.page_limit).subscribe(listingStores => {
+      for (let i = 0; i < listingStores.length; i++) {
+        this.listingStores.push(listingStores[i]);
+      }
+
+      if (listingStores.length !== 0) {
+        this.infiniteScroll.disabled = false;
+      }
+
+      this.storeTabService.updateListingStores(this.listingStores);
+
+      if (isFirstLoad) {
+        event.target.complete();
+      }
+
+      if (refreshEvent) {
+        refreshEvent.target.complete();
+      }
+
+      if (listingStores.length === 0) {
+        event.target.disabled = true;
+      }
+
+      this.page_number++;
       
-      console.log('fetchListingStores called');
+      this.storeLoading = false;
     }));
+
   }
 
   back(): void {

@@ -7,7 +7,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content [scrollEvents]="true">
   <div *ngIf="!searchValue && !loading && allStores.length === 0; else all">
     <ion-list >
       <ion-list-header>
@@ -52,17 +52,20 @@
   </ng-template>
 
 
-  <div *ngIf="allStores.length > 0">
+  <div>
     <app-stores 
     [fromPage]="'search-page'"
-    [storeLoading]="loading" 
-    [ListingStores]="allStores"  
+    [storeLoading]="loading"  
     [filteredFlag]="filteredFlag" 
     ></app-stores>
   
   </div>
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Φόρτωση μαγαζιών...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
 
-  <div *ngIf="loading === true">
+  <div *ngIf="loading">
     <ion-list>
       <ion-list-header>
         <ion-skeleton-text animated class="text"></ion-skeleton-text>
