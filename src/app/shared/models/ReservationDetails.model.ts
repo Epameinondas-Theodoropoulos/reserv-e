@@ -12,7 +12,8 @@ export class ReservationDetails {
     reservationDay: MonthViewDay<any>
     people: number;
     price: number;
-    bottles?: number;
+    beverageNum?: number;
+    beverageType?: string;
     time: DayTimes;
     dealInfo: {
         id: number;

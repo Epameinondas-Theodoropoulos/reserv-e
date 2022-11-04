@@ -76,13 +76,12 @@ export class StoreTabService {
             S = _.cloneDeep(s);
             // this._listingStores.next(s);
         }
-        
         let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
         let STORES;
         if (S.length >= page_number * page_limit) {
             STORES = S.slice(start , (page_number * page_limit));
-        } else if(S.length < page_number * page_limit) {
-            STORES = S.slice(start-1 , S.length-1);
+        } else if((S.length < page_number * page_limit) && page_number === 1) {
+            STORES = S;
         } else {
             STORES = [];
         }

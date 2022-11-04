@@ -10,7 +10,7 @@
 </ion-header>
 
 
-<ion-content>
+<ion-content [scrollEvents]="true">
 
   <ion-list *ngIf="!loading" lines="none">
     <ion-item lines="full" class="text-item">
@@ -63,11 +63,11 @@
           </ion-card-content>
         </ion-card>
       </ion-item>
-      <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-        <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Φόρτωση αξιολογήσεων...">
-        </ion-infinite-scroll-content>
-      </ion-infinite-scroll>
     <!-- </ion-virtual-scroll> -->
   </ion-list>
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Φόρτωση αξιολογήσεων...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
 
 </ion-content>

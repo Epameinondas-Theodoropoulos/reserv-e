@@ -1,6 +1,6 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ModalController, IonRouterOutlet, AnimationController, LoadingController, NavController, MenuController } from '@ionic/angular';
+import { ModalController, IonRouterOutlet, AnimationController, LoadingController, NavController, MenuController, IonInfiniteScroll } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { Subscription } from 'rxjs';
 import { ModalBaseComponent } from 'src/app/shared/components/modal-base/modal-base.component';
@@ -24,6 +24,7 @@ export class ReviewsPage implements OnInit, OnDestroy {
   fromPage: string;
   page_number: number = 1;
   page_limit: number = 5;
+  @ViewChild(IonInfiniteScroll) infiniteScroll: IonInfiniteScroll;
 
   constructor(
     private modalCtrl: ModalController, 
@@ -56,6 +57,7 @@ export class ReviewsPage implements OnInit, OnDestroy {
     //   }));
     // });
     this.menuCtrl.enable(false, 'm1');
+    this.infiniteScroll.disabled = false;
     this.getReviews(false, null);
     
   }
@@ -68,7 +70,6 @@ export class ReviewsPage implements OnInit, OnDestroy {
     // this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
     //   loadingEl.present();
       this.subs.push(this.reviewsService.fetchUserReviews(this.page_number, this.page_limit).subscribe(reviews => {
-        debugger;
         for (let i = 0; i < reviews.length; i++) {
           this.reviewReservations.push(reviews[i]);
         }

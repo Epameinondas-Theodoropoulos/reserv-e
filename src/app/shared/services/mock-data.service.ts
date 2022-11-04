@@ -3,7 +3,7 @@ import { BarReservedSeats } from "../models/BarSeatsInfo.model"
 import { CitiesListing } from "../models/CitiesListing.model"
 import { Details } from "../models/Details.model"
 import { DetailsType } from "../models/DetailsType.model"
-import { BarSeatsNameEnum, DetailTypeEnum, NotificationTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
+import { BarSeatsNameEnum, BeverageTypeEnum, DetailTypeEnum, NotificationTypeEnum, StoreTypeIdEnum } from "../models/enums.model"
 import { Faq } from "../models/Faq.model"
 import { FeaturedEvents } from "../models/FeaturedEvents.model"
 import { FloorPlanInfo } from "../models/FloorPlanInfo.model"
@@ -1340,7 +1340,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                 ],
                 event: {
@@ -1468,8 +1469,9 @@ export let StorePageStoreMock: ListingStore[] = [
                         id: 1,
                         maxPeople: 12,
                         price: 240,
-                        description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
+                        description: 'Στους 3 ναργιλέδες δώρο 1 μπασκέτα υποβρύχια',
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.HOOKAH
                     },
                 ],
                 event: {
@@ -1598,7 +1600,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -1667,7 +1670,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -1805,7 +1809,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -1874,7 +1879,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -1882,7 +1888,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 4
+                        beverageNum: 4,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     }
                 ],
@@ -2012,7 +2019,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -2081,7 +2089,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -2220,7 +2229,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
   
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                 ],
                 event: {
@@ -2288,7 +2298,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -2365,7 +2376,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -2444,7 +2456,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -2531,7 +2544,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -2739,7 +2753,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -2809,7 +2824,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
   
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                     {
                         id: 2,
@@ -2886,7 +2902,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
   
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                 ],
                 event: {
@@ -2954,7 +2971,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -3031,7 +3049,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -3108,7 +3127,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -3849,7 +3869,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -4532,7 +4553,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -4611,7 +4633,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -4688,7 +4711,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -4775,7 +4799,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -4862,7 +4887,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-                        beverageNum: 5
+                        beverageNum: 5,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                     {
@@ -6774,7 +6800,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                 ],
                 musics: [] ,
@@ -6845,14 +6872,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+                        beverageNum: 4,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+                        beverageNum: 2,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     }
                 ],
                 musics: [] ,
@@ -6923,14 +6952,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+                        beverageNum: 4,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+                        beverageNum: 2,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     }
                 ],
                 musics: [] ,
@@ -7001,14 +7032,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+                        beverageNum: 4,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+                        beverageNum: 2,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     }
                 ],
                 musics: [] ,
@@ -9721,7 +9754,8 @@ export let StorePageStoreMock: ListingStore[] = [
     //                     maxPeople: 9,
     //                     price: 100,
     //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-    //                     beverageNum: 1
+    //                     beverageNum: 1,
+                        // beverageType: BeverageTypeEnum.BOTTLE
   
     //                 },
     //             ],
@@ -9965,7 +9999,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-                        beverageNum: 1
+                        beverageNum: 1,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -10040,7 +10075,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
   
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                 ],
                 event: {
@@ -10100,7 +10136,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -10161,7 +10198,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -10222,7 +10260,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
                     },
                 ],
@@ -10405,7 +10444,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 400,
                         description: 'Με 3 μπουκάλια δώρο μία κανάτα',
-                        beverageNum: 3
+                        beverageNum: 3,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                 ],
                 event: {
@@ -10480,14 +10520,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+                        beverageNum: 4,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+                        beverageNum: 2,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     }
                 ],
                 event: {
@@ -10562,14 +10604,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+                        beverageNum: 4,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+                        beverageNum: 2,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     }
                 ],
                 event: {
@@ -10644,14 +10688,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+                        beverageNum: 4,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+                        beverageNum: 2,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     }
                 ],
                 event: {
@@ -10726,14 +10772,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 500,
                         description: 'Με 4 μπουκάλια δώρο 2 κανάτες',
-                        beverageNum: 4
+                        beverageNum: 4,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     },
                     {
                         id: 2,
                         maxPeople: 8,
                         price: 250,
                         description: 'Με 2 μπουκάλια δώρο μία μπασκέτα γαρύφαλλα',
-                        beverageNum: 2
+                        beverageNum: 2,
+                        beverageType: BeverageTypeEnum.BOTTLE
                     }
                 ],
                 event: {
@@ -14475,14 +14523,14 @@ export let ReservationsValidMock: Reservations[] = [
         couponcode: '95jf93',
         discount: '',
         fullname: 'Αλέξανδρος Ρεζερβάκης',
-        people: 10,
+        people: 0,
         phone: '6988888888',
         pointsBurned: {
             giftDescription: null,
             points: 0
         },
-        price: 240,
-        bottles: 2,
+        price: 0,
+        bottles: 0,
         storeName: 'Bar',
         storeType: StoreTypeIdEnum.BARS,
         wishDate: new Date(2022, todayMonth, 20, 12, 30),
@@ -15061,7 +15109,7 @@ export let ReservationsValidMock: Reservations[] = [
         price: 0,
         bottles: 0,
         storeName: 'Club Both as Bar',
-        storeType: StoreTypeIdEnum.CLUBS,
+        storeType: StoreTypeIdEnum.CLUBS_BARS,
         wishDate: new Date(2022, todayMonth, 29, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,

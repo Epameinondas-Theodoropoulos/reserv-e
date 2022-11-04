@@ -4,4 +4,5 @@ export interface Deals {
     description: string;
     maxPeople: number;
     beverageNum?: number;
+    beverageType?: number;
 }

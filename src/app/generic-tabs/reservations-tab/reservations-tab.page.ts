@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { LoadingController, MenuController, NavController } from '@ionic/angular';
+import { IonInfiniteScroll, LoadingController, MenuController, NavController } from '@ionic/angular';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { forkJoin, Subscription } from 'rxjs';
 import { ReservationSegmentEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
@@ -30,6 +30,7 @@ export class ReservationsTabPage implements OnInit {
   page_limit: number = 5;
   page_numberCancel: number = 1;
   page_limitCancel: number = 5;
+  @ViewChild(IonInfiniteScroll) infiniteScroll: IonInfiniteScroll;
 
   constructor(
     private reservationsService: ReservationsService,
@@ -52,6 +53,7 @@ export class ReservationsTabPage implements OnInit {
     .then(loadingel => {
       loadingel.present();
       this.page_number = 1;
+      this.infiniteScroll.disabled = false;
       let getValidReservations = this.reservationsService.getReservations(this.page_number, this.page_limit);
       let getCancelReservations = this.reservationsService.getCanceledReservations(this.page_numberCancel, this.page_limitCancel);
       this.subs.push(forkJoin({

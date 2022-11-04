@@ -2,7 +2,7 @@ import { Injectable, Renderer2 } from '@angular/core';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { AlertController, LoadingController, MenuController, NavController, PickerController } from '@ionic/angular';
 import { ReservationDetails } from 'src/app/shared/models/ReservationDetails.model';
-import { CountersEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/models/enums.model';
+import { BeverageTypeEnum, CountersEnum, StoreTypeIdEnum, TabsEnum } from 'src/app/shared/models/enums.model';
 import { enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { MonthViewDay } from 'calendar-utils';
@@ -30,13 +30,16 @@ import { BarSeatsInfo, BarSeatsInfoDetails, BarSelectedSeatsInfo } from '../../m
 import { BarReservedSeats, BarReservedSeatsInfo } from '../../models/BarSeatsInfo.model';
 import { ReservationInfo } from '../../models/ReservationInfo.model';
 import { Days } from '../../models/Days.model';
+import { Selection } from '../../models/Selection.model';
+import { TranslateService } from '@ngx-translate/core';
+import { Utils } from '../../services/Utils.service';
 
 @Injectable()
 export class StoreStepDealsPresenter {
 
   isLoading: boolean = true;
   peopleNum: number;
-  bottlesNum: number;
+  beverageNum: number;
   discount: string;
   storeType: StoreTypeIdEnum;
   reservationDay: MonthViewDay = null;
@@ -101,6 +104,8 @@ export class StoreStepDealsPresenter {
   after: boolean;
   isRakadikaTimeReservation: boolean = false;
   reservationInfo: ReservationInfo;
+  beverageType: string;
+  beverageTypes: Selection[] = [];
 
   constructor(
     private navCtrl: NavController,
@@ -111,7 +116,8 @@ export class StoreStepDealsPresenter {
     private storeStepDealsService: StoreStepDealsService,
     private router: Router,
     private pickerController: PickerController,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private translate: TranslateService
   ) { }
 
   init(route: ActivatedRoute) {
@@ -123,6 +129,9 @@ export class StoreStepDealsPresenter {
     this.url = this.router.url;
     this.attendanceTime = null;
     this.rakadikaTime = null;
+
+    const beverages = Utils.enumToarrayWithStringValuesTrans(BeverageTypeEnum, this.translate, 'BEVERAGE.');
+    this.beverageTypes = beverages.selection;
 
     if(this.url.includes('profile-tab')) {
       route.queryParams.subscribe(queryParams => {
@@ -235,11 +244,13 @@ export class StoreStepDealsPresenter {
         storeName: this.dealModal.name,
         address: this.dealModal.address,
         date: this.firstModal ? this.dealModal.date : this.dealInfo.date,
-        beverageNum: deal.beverageNum //allagi , to thelw gia na kanw tis praxeis
+        beverageNum: deal.beverageNum, //allagi , to thelw gia na kanw tis praxeis
+        beverageType: deal.beverageType
       };
       
       this.firstModal = false; // it takes the modals info only one time
-      this.bottlesNum = this.dealInfo.beverageNum;
+      this.beverageNum = this.dealInfo.beverageNum;
+      this.beverageType = this.beverageTypes.find(b => b.value === this.dealInfo.beverageType)?.label;
 
       if(this.storeType === StoreTypeIdEnum.RAKADIKA) {
         this.dealQuantity = Math.ceil(
@@ -440,7 +451,7 @@ export class StoreStepDealsPresenter {
     this.dealInfo.price = deals.price;
     this.dealInfo.maxPeople = deals.maxPeople;
     this.dealInfo.beverageNum = deals.beverageNum;
-    this.bottlesNum = this.dealInfo.beverageNum;
+    this.beverageNum = this.dealInfo.beverageNum;
     this.peopleNum = 2;
     this.dealQuantity = 1;
     if(this.storeType !== StoreTypeIdEnum.BARS && this.storeType !== StoreTypeIdEnum.CLUBS_BARS) {
@@ -882,7 +893,8 @@ export class StoreStepDealsPresenter {
         reservationDay: this.reservationDay,
         people: this.peopleNum,
         price:this.dealInfo.price, //allagi
-        bottles: this.bottlesNum,
+        beverageNum: this.beverageNum,
+        beverageType: this.beverageType,
         time: mapAttendanceTime,
         dealInfo: {
           id: this.dealInfo.id,
@@ -898,7 +910,7 @@ export class StoreStepDealsPresenter {
       };
     } else if (this.dealModal.floorPlanEnabled) {
 
-      if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
+      if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS || this.storeType === StoreTypeIdEnum.LIVESTAGES_BARS) {
         preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
       } else {
         preReservationDetails = {
@@ -909,7 +921,7 @@ export class StoreStepDealsPresenter {
           reservationDay: this.reservationDay,
           people: this.peopleNum,
           price: this.dealInfo.price, //allagi
-          bottles: this.bottlesNum,
+          beverageNum: this.beverageNum,
           time: mapAttendanceTime,
           dealInfo: {
             id: this.dealInfo.id,
@@ -949,7 +961,7 @@ export class StoreStepDealsPresenter {
         floorPlanEnabled: this.dealModal.floorPlanEnabled,
         peopleEnabled: this.dealModal.peopleEnabled
       };
-    } else if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS)) {
+    } else if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS || this.storeType === StoreTypeIdEnum.LIVESTAGES_BARS)) {
       preReservationDetails = this.barPreReservation(preReservationDetails, mapAttendanceTime);
     }
 
@@ -1023,7 +1035,8 @@ export class StoreStepDealsPresenter {
       reservationDay: this.reservationDay,
       people: 0,
       price: this.dealInfo.price, //allagi
-      bottles: this.bottlesNum,
+      beverageNum: this.beverageNum,
+      beverageType: this.beverageType,
       time: mapAttendanceTime,
       dealInfo: {
         id: this.dealInfo.id,
@@ -1065,7 +1078,7 @@ export class StoreStepDealsPresenter {
  *   
  plusQuantity() {
     this.dealQuantity++;
-    this.bottlesNum = this.dealInfo.quantity*this.dealQuantity;
+    this.beverageNum = this.dealInfo.quantity*this.dealQuantity;
   }
 
   minusQuantity() {
@@ -1074,6 +1087,6 @@ export class StoreStepDealsPresenter {
     } else {
       this.dealQuantity--;
     }
-    this.bottlesNum = this.dealInfo.quantity*this.dealQuantity;
+    this.beverageNum = this.dealInfo.quantity*this.dealQuantity;
   }
  */

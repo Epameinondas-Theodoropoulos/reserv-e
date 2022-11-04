@@ -107,7 +107,7 @@
             preReservationDetails.storeType === storeTypeIdEnum.BARS || 
             preReservationDetails.storeType === storeTypeIdEnum.CLUBS_BARS ||
             preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES_BARS) && preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.PEOPLE)">
-            {{ preReservationDetails.bottles }} x {{preReservationDetails.price}}€
+            {{ preReservationDetails.beverageNum }} x {{preReservationDetails.price}}€
         </ion-label>
         <ion-label >
           {{wishDate |  localizedShortTime}}

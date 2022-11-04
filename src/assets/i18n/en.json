@@ -12,5 +12,12 @@
             "SATURDAY":"Saturday",
             "SUNDAY":"Sunday"
         }
+    },
+    "BEVERAGE": {
+      "BOTTLE": "Bottle",
+      "COCTAIL": "Coctail",
+      "BEERS": "Beers",
+      "DRINK": "Drink",
+      "HOOKAH":"Hookah"
     }
 }

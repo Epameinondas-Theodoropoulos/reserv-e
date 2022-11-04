@@ -11,7 +11,7 @@
     <ion-segment-button value="informations" (click)="getInformations()">
       <ion-label>Πληροφορίες</ion-label>
     </ion-segment-button>
-    <ion-segment-button value="reviews" (click)="getReviews(false, '')">
+    <ion-segment-button value="reviews" (click)="initReviews()">
       <ion-label>Αξιολογήσεις</ion-label>
     </ion-segment-button>
     <ion-segment-button value="terms">
@@ -155,7 +155,7 @@
               <ion-col size="6">
                 <ion-item >
                   <ion-label>Αξιολογήσεις με σχόλιο</ion-label>
-                  <ion-checkbox slot="start" color="success" (ionChange)="checkComment()" [(ngModel)]="onlyWithComments.isChecked"></ion-checkbox>
+                  <ion-checkbox slot="start" color="success" (ionChange)="initReviews()" [(ngModel)]="onlyWithComments.isChecked"></ion-checkbox>
                 </ion-item>
               </ion-col>
               <ion-col size="6">

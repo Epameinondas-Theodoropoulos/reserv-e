@@ -20,8 +20,12 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return this.presenter.peopleNum;
   }
 
-  get bottlesNum() {
-    return this.presenter.bottlesNum;
+  get beverageNum() {
+    return this.presenter.beverageNum;
+  }
+
+  get beverageType() {
+    return this.presenter.beverageType;
   }
 
   get storeType() {

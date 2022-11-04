@@ -55,7 +55,7 @@ export class ReservationsService {
                 if (R.reservations.length >= page_number * page_limit) {
                     RS = {totalReservations: TotalNumberOfValidReservations, reservations: R.reservations.slice(start , (page_number * page_limit))} ;
                 } else if(R.reservations.length < page_number * page_limit) {
-                    RS = {totalReservations: TotalNumberOfValidReservations, reservations: R.reservations.slice(start-1 < 0 ? 0 : start-1 , R.reservations.length-1)} ; ;
+                    RS = {totalReservations: TotalNumberOfValidReservations, reservations: R.reservations.slice(start-1 < 0 ? 0 : start-1 , R.reservations.length-1)} ;
                 } else {
                     RS = {totalReservations: 0, reservations: []};
                 }

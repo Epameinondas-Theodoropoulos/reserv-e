@@ -107,3 +107,31 @@ export enum UserEnum {
     ADMIN_USER = 'admin-user',
     SIMPLE_USER = 'simple-user'
   }
+
+  export enum TreatTypeEnum {
+    BOTTLE = 1,
+    JUG = 2,
+    SHOTS = 3,
+    SUBMARINES = 4,
+    COCTAIL = 5,
+    BEERS = 6,
+    DRINK = 7,
+    HOOKAH = 8
+  }
+
+  export enum BeverageTypeEnum {
+    BOTTLE = 1,
+    COCTAIL = 5,
+    BEERS = 6,
+    DRINK = 7,
+    HOOKAH = 8
+  }
+
+  export enum MenuEnum {
+    SIDE_DISHES = 1,
+    SAUCE = 2,
+    MAIN_DISH = 3,
+    SALAD = 4,
+    DRINKS = 5,
+    VARIETIES = 6
+  }

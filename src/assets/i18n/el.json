@@ -12,5 +12,12 @@
             "SATURDAY":"Σάββατο",
             "SUNDAY":"Κυριακή"
         }
+    },
+    "BEVERAGE": {
+        "BOTTLE": "Μπουκάλι",
+        "COCTAIL": "Coctail",
+        "BEERS": "Μπύρες",
+        "DRINK": "Ποτό",
+        "HOOKAH":"Ναργιλές"
     }
 }

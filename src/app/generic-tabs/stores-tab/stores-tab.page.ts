@@ -133,6 +133,23 @@ export class StoresTabPage implements OnInit {
 
   ionViewWillEnter(): void {
     this.menuCtrl.enable(false, 'm1');
+    this.days = this.storesService.days;
+    this.listingStores = [];
+    this.listingStoresFiltered = [];
+    this.stores = [];
+    this.storesFiltered = [];
+    this.classifiStores = [];
+    this.open = false;
+    this.filteredFlag = false;
+    this.filterStoresScheduling = [];
+    this.storeLoading = true;
+    this.page_number = 1;
+
+    let dat = new Date(Date.now())
+    this.currentDate = this.datepipe.transform(dat, 'yyyy-MM-dd');
+    let itemDay = this.days.find(day => day.id === dat.getDay());
+    this.currentDay = itemDay.id;
+    this.storage.set('currentDay', this.currentDay);
 
     // this.storeLoading = true;
     this.storage.remove('filtersData');
@@ -151,7 +168,7 @@ export class StoresTabPage implements OnInit {
 
       // this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, storeType, this.perioxi.id, this.page_number, this.page_limit).subscribe(resp => {
       // }));
-
+      debugger;
       this.getListingStoreList(false, null, null);
 
       this.recentReservationsLoading = true;
@@ -578,7 +595,7 @@ export class StoresTabPage implements OnInit {
     if (!isFirstLoad) {
       this.storeLoading = true;
     }
-
+    debugger;
     this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id, this.page_number, this.page_limit).subscribe(listingStores => {
       for (let i = 0; i < listingStores.length; i++) {
         this.listingStores.push(listingStores[i]);

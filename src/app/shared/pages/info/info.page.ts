@@ -116,7 +116,7 @@ export class InfoPage implements OnInit, OnDestroy {
             this.store = storeDetails;
             this.isLoading = false;
             if(this.selectedSegment === 'reviews') {
-              this.getReviews(false, "");
+              this.getReviews(false, null);
             } else {
               this.loadMap();
             }
@@ -258,13 +258,13 @@ export class InfoPage implements OnInit, OnDestroy {
     this.getReviews(true, event);
   }
 
-  checkComment(): void {
+  initReviews(): void {
     
     // this.filteredReviews();
     this.page_number = 1;
     this.reviews = [];
     this.infiniteScroll.disabled = false;
-    this.getReviews(false, '');
+    this.getReviews(false, null);
   }
 
   radioValueGroup(event: CustomEvent): void {
@@ -274,7 +274,7 @@ export class InfoPage implements OnInit, OnDestroy {
       this.reviews = [];
       this.page_number = 1;
       this.infiniteScroll.disabled = false;
-      this.getReviews(false, '');
+      this.getReviews(false, null);
     }
 
     // this.filteredReviews();

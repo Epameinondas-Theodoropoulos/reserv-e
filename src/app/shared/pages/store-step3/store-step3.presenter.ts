@@ -299,8 +299,8 @@ export class StoreStep3PagePresenter {
               this.preReservationDetails.liveStagesInfo?.selectedSeats.length <= 0
             )
           ) {
-            this.reservationForm.patchValue({bottles: this.preReservationDetails.bottles}); 
-            const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.bottles;
+            this.reservationForm.patchValue({bottles: this.preReservationDetails.beverageNum}); 
+            const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.beverageNum;
             this.reservationForm.patchValue({price: totalPrice.toString()});
           }
 
