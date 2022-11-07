@@ -419,7 +419,6 @@
           <ion-slide *ngFor="let attendance of storeSchedule?.dayTimes | filterTime:'after'" >
             <div>
               <ion-chip [disabled]="!reservationDay?.inMonth || disableDaytimes(attendance)" [ngClass]="attendanceTime?.hours ===  attendance.hours && attendanceTime?.minutes ===  attendance.minutes && after ? 'selected-chip' : ''" outline color="dark" (click)="attendanceTimeSelection(attendance, true)" >
-                <!-- <ion-label>{{attendance.hours}}:{{attendance.minutes}} π.μ.</ion-label> -->
                 <ion-label>{{ turnDaytimesToDate(attendance) | localizedShortTime}}</ion-label>
               </ion-chip>
             </div>

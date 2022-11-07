@@ -129,13 +129,6 @@ export class StoreStep2Presenter {
   fromPage: string;
   fromTab: string;
 
-  slideOpts = {
-    initialSlide: 0,
-    slidesPerView: 4,
-    speed: 400,
-    direction: "vertical",
-  };
-
   reservation: Reservations;
   currentReservedDay: Date;
 

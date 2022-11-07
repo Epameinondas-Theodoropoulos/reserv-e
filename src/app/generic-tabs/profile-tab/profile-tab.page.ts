@@ -8,6 +8,7 @@ import { AuthService } from 'src/app/auth/auth.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import {enter_leavingAnimation, leaveModalAnimation as leaveAnimation}  from '../../shared/animation';
 import {enterModalAnimation as enterAnimation}  from '../../shared/animation';
+import { LogariasmosService } from './logariasmos/logariasmos.service';
 
 @Component({
   selector: 'app-profile-tab',
@@ -17,6 +18,7 @@ import {enterModalAnimation as enterAnimation}  from '../../shared/animation';
 export class ProfileTabPage implements OnInit, OnDestroy {
 
   subs: Subscription[] = [];
+  userName: string;
 
   constructor(
     private modalController: ModalController, 
@@ -29,7 +31,8 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     private router: Router,
     private loadingCtrl: LoadingController,
     private storage: StorageService,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private logariasmosService: LogariasmosService
     ) {}
 
   ngOnInit(): void {
@@ -94,6 +97,11 @@ export class ProfileTabPage implements OnInit, OnDestroy {
     //     this.navCtrl.navigateForward('/auth', options);
     //   }
     // })
+    this.subs.push(this.logariasmosService.fetchUserProperties()
+    .subscribe(userProperties => {
+
+      this.userName = userProperties.fullname.firstname + ' ' + userProperties.fullname.lastname;
+    }));
     this.menuCtrl.enable(true, 'm1'); 
   }
 

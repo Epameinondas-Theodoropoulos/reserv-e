@@ -91,7 +91,7 @@ export class StoreStepDealsPresenter {
   slideOptsTimes = {
     initialSlide: 0,
     slidesPerView: 3,
-    speed: 400
+    speed: 400,
   };
 
 

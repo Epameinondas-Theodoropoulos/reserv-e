@@ -198,3 +198,43 @@ ion-accordion-group {
 .select-time-zone {
     --min-height: auto !important;
 }
+
+.deals-slides-times {
+    ion-slides {
+        ion-slide {
+            width: 20vw !important;
+            @media only screen and (min-width: 360px) and(min-height: 640px)  {
+                width: 28vw !important;
+            }
+            
+            @media only screen and (min-width: 360px) and (min-height: 700px)  {
+                width: 28vw !important;
+            }
+            
+            @media only screen and (min-width: 375px) and (min-height: 667px)  {
+                width: 28vw !important;
+            }
+            
+            @media only screen and (min-width: 384px) and (min-height: 640px)  {
+                width: 27vw !important;
+            }
+            
+            @media only screen and (min-width: 411px)  {
+                width: 25vw !important;
+            }
+            
+            @media only screen and (min-width: 414px)  {
+                width: 25vw !important;
+            }
+    
+            @media only screen and (min-width: 768px) {
+                width: 14vw !important;
+            }
+    
+            @media only screen and (min-width: 912px) and (min-height: 1368px)  {
+                width: 17vw !important;
+            }
+        }
+    }
+}
+
