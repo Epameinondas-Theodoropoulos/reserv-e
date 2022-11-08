@@ -148,8 +148,8 @@
     
     <ion-list *ngIf="storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS || storeType === storeTypeIdEnum.LIVESTAGES_BARS" >
       <ion-item class="item-padding" lines="none">
-        <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
-          <ion-accordion class="accordion-item" [disabled]="!barSeatsReservedSeats" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of barSeatsInfo">
+        <ion-accordion-group id="acc" [multiple]="true"  > <!-- [value]="barPlacesEnumArr" -->
+          <ion-accordion class="accordion-item" [disabled]="!barSeatsReservedSeats || checkSelectedBarArea(barSeatsInfo)" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of barSeatsInfo">
             <ion-item slot="header">
               <ion-label>{{barSeatsInfo.name}}</ion-label>
             </ion-item>
@@ -161,7 +161,7 @@
                 *ngIf="barSeatsInfoDetails.maxPeople <= dealInfo.maxPeople"> 
                 <ion-col size="4">
                   <ion-item >
-                    <ion-label>{{barSeatsInfoDetails.seatName}}</ion-label>
+                    <ion-label>{{'BAR_SEATS.' + barSeatsInfoDetails.seatName | translate}}</ion-label>
                   </ion-item>
                 </ion-col>
                 <ion-col size="2">

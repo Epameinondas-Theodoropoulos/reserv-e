@@ -74,197 +74,21 @@ export class StoreStep2Service {
             map((availabilityDays: any) => {
 
                 let mapAvailabilityDays: Availability[] = [];
-
-                // if(availabilityDays && availabilityDays.length > 0 ) {
-                //     availabilityDays.forEach(day => {
-                //         // const dayAvailability = this.getUtcOffset(new Date('2022-2-28'));
-                //         const dayAvailability = new Date('2022-2-28');
-                //         day.date = dayAvailability;
-                //         day.availability = Math.floor(Math.random() * 21) > 5 ? true : false;
-    
-                //         day.dayTimes = [
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '00',
-                //                         discount: '5'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '30',
-                //                         discount: '10'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '00',
-                //                         discount: '15'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '00',
-                //                         discount: '20'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '30',
-                //                         discount: '25'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '00',
-                //                         discount: '30'
-                //                     },
-                //                 ]
-                //         mapAvailabilityDays.push(day);
-                //     });
-                //     if(reservationId) {
-                //         const rDate = reservationDay.date;
-                //         const rMonth = rDate.getMonth();
-                //         const rDay = rDate.getDate();
-                //         const rYear = rDate.getFullYear();
-                //         mapAvailabilityDays.forEach(m => {
-                //             if(m.date.getTime() === reservationDay.date.getTime()) {
-                //                 m.availability = true;
-                //                 m.dayTimes = [
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '00',
-                //                         discount: '5'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '30',
-                //                         discount: '10'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '00',
-                //                         discount: '15'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '00',
-                //                         discount: '20'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '30',
-                //                         discount: '25'
-                //                     },
-                //                     {
-                //                         hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                //                         minutes: '00',
-                //                         discount: '30'
-                //                     },
-                //                     {
-                //                         hours: '0',
-                //                         minutes: '00',
-                //                         discount: '30'
-                //                     },
-                //                     {
-                //                         hours: '0',
-                //                         minutes: '30',
-                //                         discount: '30'
-                //                     },
-                //                 ]
-                //             }
-                //         })
-                //     }
-                //     return mapAvailabilityDays;
-                // } 
-                // else 
-                {
-                    // Oi imeres pou den yparxoun sto weeklyschedule me to mock pou exw edw tha fainontai giati einai karfwto se sygkrkimenes imerominies.
-                    // kanonika tha sou gyrnaei to availability analoga tis imerominies pou einai anoixto to magazi
-                    const store = StorePageStoreMock.find(store => store.id === storeId);
-                      store.weeklySchedule.forEach((schedule) => {
-                        if(schedule.day.getDate() >= dateFrom.getDate() && schedule.day.getMonth() === dateFrom.getMonth() || schedule.day.getMonth() > dateFrom.getMonth()) {
-                            let av: Availability = {
-                                availability: false,
-                                date: new Date(),
-                                dayTimes: [],
-                                // isOpen: true
-                            };
-    
-                            // const dayAvailability = this.getUtcOffset(new Date('2022-2-'+i));
-                            let monthNumber: number = schedule.day.getMonth()+1
-                            const dayAvailability = new Date('2022-'+ monthNumber +'-'+schedule.day.getDate());
-                            av.date = dayAvailability;
-                            const availability = Math.floor(Math.random() * 21) > 5 ? true : false;
-                            av.availability = availability;
-        
-                            if(!availability) {
-                                av.dayTimes = [];
-                            } else {
-                                av.dayTimes = [
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '5',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '30',
-                                        discount: '10',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '15',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '20',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '30',
-                                        discount: '25',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '30',
-                                        after: false
-                                    },
-                                    {
-                                        hours: '0',
-                                        minutes: '00',
-                                        discount: '30',
-                                        after: false
-                                    },
-                                    {
-                                        hours: '0',
-                                        minutes: '30',
-                                        discount: '30',
-                                        after: false
-                                    },
-                                    {
-                                        hours: '21',
-                                        minutes: '30',
-                                        discount: '30',
-                                        after: false
-                                    },
-                                ]
-                            }
-                            mapAvailabilityDays.push(av);
-                        }
-                      })
-                    /*for(let i = 9; i<31; i++) {
+                // Oi imeres pou den yparxoun sto weeklyschedule me to mock pou exw edw tha fainontai giati einai karfwto se sygkrkimenes imerominies.
+                // kanonika tha sou gyrnaei to availability analoga tis imerominies pou einai anoixto to magazi
+                const store = StorePageStoreMock.find(store => store.id === storeId);
+                    store.weeklySchedule.forEach((schedule) => {
+                    if(schedule.day.getDate() >= dateFrom.getDate() && schedule.day.getMonth() === dateFrom.getMonth() || schedule.day.getMonth() > dateFrom.getMonth()) {
                         let av: Availability = {
                             availability: false,
                             date: new Date(),
                             dayTimes: [],
-                            isOpen: true
+                            // isOpen: true
                         };
 
                         // const dayAvailability = this.getUtcOffset(new Date('2022-2-'+i));
-                        const dayAvailability = new Date('2022-3-'+i);
+                        let monthNumber: number = schedule.day.getMonth()+1
+                        const dayAvailability = new Date('2022-'+ monthNumber +'-'+schedule.day.getDate());
                         av.date = dayAvailability;
                         const availability = Math.floor(Math.random() * 21) > 5 ? true : false;
                         av.availability = availability;
@@ -272,129 +96,84 @@ export class StoreStep2Service {
                         if(!availability) {
                             av.dayTimes = [];
                         } else {
-                            av.dayTimes = [
+                            av.dayTimes = schedule.dayTimes;
+                        }
+
+                        mapAvailabilityDays.push(av);
+                    }
+                    })
+                
+
+                if(reservationId) {
+                    const rDate = reservationDay.date;
+                    const rMonth = rDate.getMonth();
+                    const rDay = rDate.getDate();
+                    const rYear = rDate.getFullYear();
+                    mapAvailabilityDays.forEach(m => {
+                        if(m.date.getTime() === reservationDay.date.getTime()) {
+                            m.availability = true;
+                            m.dayTimes = [
                                 {
                                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                     minutes: '00',
-                                    discount: '5'
+                                    discount: '5',
+                                    after: false
                                 },
                                 {
                                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                     minutes: '30',
-                                    discount: '10'
+                                    discount: '10',
+                                    after: false
                                 },
                                 {
                                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                     minutes: '00',
-                                    discount: '15'
+                                    discount: '15',
+                                    after: false
                                 },
                                 {
                                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                     minutes: '00',
-                                    discount: '20'
+                                    discount: '20',
+                                    after: false
                                 },
                                 {
                                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                     minutes: '30',
-                                    discount: '25'
+                                    discount: '25',
+                                    after: false
                                 },
                                 {
                                     hours: (Math.floor(Math.random() * 6) + 18).toString(),
                                     minutes: '00',
-                                    discount: '30'
+                                    discount: '30',
+                                    after: false
                                 },
                                 {
                                     hours: '0',
                                     minutes: '00',
-                                    discount: '30'
+                                    discount: '30',
+                                    after: false
                                 },
                                 {
                                     hours: '0',
                                     minutes: '30',
-                                    discount: '30'
+                                    discount: '30',
+                                    after: false
                                 },
                                 {
                                     hours: '21',
                                     minutes: '30',
-                                    discount: '30'
+                                    discount: '30',
+                                    after: false
                                 },
                             ]
                         }
-                        mapAvailabilityDays.push(av);
-                    } 
-                    */
-                    
-
-                    if(reservationId) {
-                        const rDate = reservationDay.date;
-                        const rMonth = rDate.getMonth();
-                        const rDay = rDate.getDate();
-                        const rYear = rDate.getFullYear();
-                        mapAvailabilityDays.forEach(m => {
-                            if(m.date.getTime() === reservationDay.date.getTime()) {
-                                m.availability = true;
-                                m.dayTimes = [
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '5',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '30',
-                                        discount: '10',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '15',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '20',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '30',
-                                        discount: '25',
-                                        after: false
-                                    },
-                                    {
-                                        hours: (Math.floor(Math.random() * 6) + 18).toString(),
-                                        minutes: '00',
-                                        discount: '30',
-                                        after: false
-                                    },
-                                    {
-                                        hours: '0',
-                                        minutes: '00',
-                                        discount: '30',
-                                        after: false
-                                    },
-                                    {
-                                        hours: '0',
-                                        minutes: '30',
-                                        discount: '30',
-                                        after: false
-                                    },
-                                    {
-                                        hours: '21',
-                                        minutes: '30',
-                                        discount: '30',
-                                        after: false
-                                    },
-                                ]
-                            }
-                        })
-                    }
-                    return mapAvailabilityDays;
-                    // throw new Error(ErrorCodesEnum.NO_AVAILABILITY); prosorina off giati den douleuei to apo panw endpoint
+                    })
                 }
+                return mapAvailabilityDays;
+                // throw new Error(ErrorCodesEnum.NO_AVAILABILITY); prosorina off giati den douleuei to apo panw endpoint
+                
             }),
             delay(1500),
             catchError(error => {

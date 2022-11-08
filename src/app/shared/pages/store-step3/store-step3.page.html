@@ -268,7 +268,7 @@
                 <ion-row>
                   <ion-col>
                     <ion-item >
-                      <ion-label class="seat">{{slcBarSeat.seatName}}</ion-label>
+                      <ion-label class="seat">{{'BAR_SEATS.' + slcBarSeat.seatName | translate}}</ion-label>
                     </ion-item>
                   </ion-col>
                 </ion-row>
@@ -340,7 +340,7 @@
           <ion-row class="grid-bar-inside-row" *ngFor="let slcBarSeat of slcBarSeatInfo.barSeatsInfoDetails">
             <ion-col size="4">
               <ion-item >
-                <ion-label>{{slcBarSeat.seatName}}</ion-label>
+                <ion-label>{{'BAR_SEATS.' + slcBarSeat.seatName | translate}}</ion-label>
               </ion-item>
             </ion-col>
             <ion-col>

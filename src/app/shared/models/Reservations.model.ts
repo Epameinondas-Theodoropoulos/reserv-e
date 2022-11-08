@@ -31,5 +31,6 @@ export interface Reservations {
     reservationBarSeatsInfo: ReservationBarSeatsInfo;
     confirmed: boolean;
     noShow: boolean;
+    completed: boolean;
     // storeOpen: boolean;
 }

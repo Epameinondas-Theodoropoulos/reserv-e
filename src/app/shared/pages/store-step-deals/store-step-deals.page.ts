@@ -96,6 +96,10 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     return Array.from(this.presenter.barSelectedSeats, ({infoId}) => infoId);
   }
 
+  get barSelectedSeatsIds() {
+    return Array.from(this.presenter.barSelectedSeats, ({id}) => id);
+  }
+
   get barSelectedSeats() {
     return this.presenter.barSelectedSeats;
   }
@@ -184,6 +188,17 @@ export class StoreStepDealsPage implements OnInit, OnDestroy {
     } else {
       return '';
     }
+  }
+
+  checkSelectedBarArea(barSeatsInfo: BarSeatsInfo): boolean {
+    if (this.barSelectedSeatsIds.length > 0) {
+      const found = this.barSelectedSeatsIds.find(b => b === barSeatsInfo.id);
+      if (!found) {
+        return true;
+      }
+    }
+    
+    return false;
   }
 
   selecteBarSeat(barSeatsInfo: BarSeatsInfo, infoId: string, maxPeople: number): void {

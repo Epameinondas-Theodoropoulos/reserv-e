@@ -200,7 +200,8 @@ export class ReviewsService {
                                         reservationBarSeatsInfo: reservation.reservationBarSeatsInfo,
                                         confirmed: reservation.confirmed,
                                         reservationNumber: reservation.reservationNumber,
-                                        noShow: reservation.noShow
+                                        noShow: reservation.noShow,
+                                        completed: reservation.completed
                                         // storeOpen: reservation.storeOpen
                                     };
                                 } else {

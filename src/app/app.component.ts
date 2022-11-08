@@ -25,11 +25,13 @@ import { OnlyTestUsersComponent } from './shared/components/only-test-users/only
 import { UniqueDeviceID } from '@ionic-native/unique-device-id/ngx';
 import { Uid } from '@ionic-native/uid/ngx';
 import { AndroidPermissions } from '@ionic-native/android-permissions/ngx';
+import { StoreStep3Service } from './shared/services/store-step3.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  styleUrls: ['app.component.scss']
+  styleUrls: ['app.component.scss'],
+  providers: [StoreStep3Service]
 })
 export class AppComponent implements OnInit, OnDestroy {
   constructor(
@@ -56,7 +58,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private translateConfigService: TranslateConfigService,
     private uniqueDeviceID: UniqueDeviceID,
     private uid: Uid,
-    private androidPermissions: AndroidPermissions
+    private androidPermissions: AndroidPermissions,
+    private storeStep3Service: StoreStep3Service
   ) {
     this.initializeApp();
   }
@@ -83,7 +86,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.storage.remove('perioxesList');
     this.storage.remove('redirection');
     // this.storage.remove('storeType'); //prosorina sxolio gia na mhn mpainovgainoyme
-    // this.storage.remove('preReservationDetails'); // porosorino
+    this.storage.remove('preReservationDetails'); 
     this.storage.remove('storeDetails');
     this.storage.remove('dealModal');
     this.storage.remove('reservationDetail'); //prosorina sxolio gia na mhn mpainovgainoyme
@@ -94,8 +97,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.connectivity = true;
     
     this.authSub = this.authService.userIsAuthneticated.subscribe(isAuth => {
-      if(!isAuth && this.previousAuthState !== isAuth)
-      {
+      if(!isAuth && this.previousAuthState !== isAuth) {
          //opote einai false dhladh dne yparxei user tha kanei navigate. mpainei sto logout
          const options: NavigationOptions = {
           replaceUrl: true
@@ -104,6 +106,18 @@ export class AppComponent implements OnInit, OnDestroy {
          this.navCtrl.navigateRoot('auth', options);
       }
       this.previousAuthState = isAuth;
+    });
+
+    this.storage.get('tempSeats').then(tempSeats => {
+      if(tempSeats) {
+        tempSeats.tempReserved = false;
+        let tempSeatsSubscription: Subscription = this.storeStep3Service.updateTempSeats(tempSeats).subscribe(resp => {
+          this.storage.remove('tempSeats');
+          tempSeatsSubscription?.unsubscribe();
+        }, error => {
+
+        });
+      }
     });
 
           // <!-- ------------------------------------------ -->
@@ -241,6 +255,7 @@ export class AppComponent implements OnInit, OnDestroy {
         console.log('UUID: ', this.UUID);
       } else {
         this.androidPermissions.requestPermission(this.androidPermissions.PERMISSION.READ_PHONE_STATE).then(res => {
+          this.getPermission();
           // this.alertCtrl.create({
           //   backdropDismiss: false,
           //   message: 'Η άδεια επιβεβαιώθηκε. Παρακαλούμε ξανα ξεκινήστε από την αρχή την εφαρμογή',

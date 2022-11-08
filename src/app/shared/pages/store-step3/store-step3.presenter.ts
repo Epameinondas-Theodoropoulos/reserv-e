@@ -444,15 +444,17 @@ export class StoreStep3PagePresenter {
         wishDate: this.wishDate
       };
       this.storeStep3Service.reserveTempSeats(tempSeats);
+      this.storage.remove('tempSeats');
     } else if(this.barSelectedSeats?.length > 0 &&
       (this.preReservationDetails.storeType === StoreTypeIdEnum.BARS || this.preReservationDetails.storeType === StoreTypeIdEnum.CLUBS_BARS)) {   
       const tempSeats: TempSeats = {
         barSeats: this.barSeats,
-        tempReserved: true,
+        tempReserved: false,
         storeId: this.storeId,
         wishDate: this.wishDate
       };
       this.storeStep3Service.reserveTempSeats(tempSeats);
+      this.storage.remove('tempSeats');
     }
   
     const animations: NavigationOptions = { 
@@ -592,6 +594,7 @@ export class StoreStep3PagePresenter {
         storeId: this.storeId,
         wishDate: this.wishDate
       }
+      this.storage.set('tempSeats', tempSeats);
       this.storeStep3Service.reserveTempSeats(tempSeats);
     }
   }

@@ -26,6 +26,8 @@ import { LocalizedDealDayDetailDatePipe } from './pipes/LocalizedDealDayDetailDa
 import { LocalizedOnlyDayPipe } from './pipes/localized-only-day.pipe';
 import { LocalizedShortTimePipe } from './pipes/localized-short-time.pipe';
 import { ScrollingModule } from '@angular/cdk/scrolling';
+import { TranslateModule } from '@ngx-translate/core';
+
 @NgModule({
   declarations: [
     ModalBaseComponent, 
@@ -53,7 +55,8 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
     DetailsModalPageModule,
     ConfirmPhoneModalPageModule,
     EventModalPageModule,
-    ScrollingModule
+    ScrollingModule,
+    TranslateModule
     // InfoPageModule
   ],
   exports: [
@@ -71,7 +74,8 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
     LocalizedMonthDatePipe,
     LocalizedDealDayDetailDatePipe,
     LocalizedOnlyDayPipe,
-    LocalizedShortTimePipe
+    LocalizedShortTimePipe,
+    TranslateModule
   ],
   providers: []
 })

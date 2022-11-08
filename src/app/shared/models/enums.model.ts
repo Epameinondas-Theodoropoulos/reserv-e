@@ -12,7 +12,8 @@ export enum StoreTypeIdEnum {
     BARS = 4,
     BAR_CLUBS = 5,
     CLUBS_BARS = 6,
-    LIVESTAGES_BARS = 7
+    LIVESTAGES_BARS = 7,
+    BEACH_BARS = 8
 }
 
 export enum ErrorCodesEnum {
@@ -74,14 +75,14 @@ export enum ReservationSegmentEnum {
 }
 
 export enum BarSeatsNameEnum {
-    STAND = 'Στάντ',
-    SOFA = 'Καναπές',
-    TABLE = 'Τραπέζι',
-    BARSEAT = 'Πάσο Bar',
-    ROUNDTABLE = 'Στρογγυλό Τραπέζι',
-    SUNBEDS = 'Ξαπλώστρες',
-    POUF = 'Πουφ',
-    BED = 'Κρεβάτι'
+    STAND = 'STAND',
+    SOFA = 'SOFA',
+    TABLE = 'TABLE',
+    BARSEAT = 'BARSEAT',
+    ROUNDTABLE = 'ROUNDTABLE',
+    SUNBEDS = 'SUNBEDS',
+    POUF = 'POUF',
+    BED = 'BED'
 }
 
 export enum AboutEnum {

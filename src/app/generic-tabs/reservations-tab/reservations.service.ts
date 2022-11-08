@@ -279,7 +279,8 @@ export class ReservationsService {
                         reservationBarSeatsInfo: reservationInfo.reservationBarSeatsInfo,
                         confirmed: reservationInfo.confirmed,
                         noShow: reservationInfo.noShow,
-                        reservationNumber: reservationInfo.reservationNumber
+                        reservationNumber: reservationInfo.reservationNumber,
+                        completed: reservationInfo.completed
                         // storeOpen: reservationInfo.storeOpen
                     };
                 } else {

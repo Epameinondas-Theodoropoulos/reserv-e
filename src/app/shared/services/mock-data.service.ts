@@ -7131,9 +7131,9 @@ export let StorePageStoreMock: ListingStore[] = [
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b4',
-                            people: '6-8 άτομα',
+                            people: '6-10 άτομα',
                             minPeople: 6,
-                            maxPeople: 8,
+                            maxPeople: 10,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.SOFA
                         },
@@ -7147,9 +7147,9 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b6',
-                            people: '9 άτομα',
-                            minPeople: 9,
-                            maxPeople: 9,
+                            people: '10 άτομα',
+                            minPeople: 10,
+                            maxPeople: 10,
                             minPrice: 60,
                             seatName: BarSeatsNameEnum.TABLE
                         }
@@ -7177,9 +7177,9 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b3',
-                            people: '6-8 άτομα',
+                            people: '6-10 άτομα',
                             minPeople: 6,
-                            maxPeople: 8,
+                            maxPeople: 10,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.TABLE
                         }
@@ -7229,7 +7229,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b11',
-                            people: '5 άτομα-',
+                            people: '5 άτομα',
                             minPeople: 5,
                             maxPeople: 5,
                             minPrice: 50,
@@ -7237,7 +7237,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b12',
-                            people: '4 άτομα-',
+                            people: '4 άτομα',
                             minPeople: 4,
                             maxPeople: 4,
                             minPrice: 40,
@@ -14368,7 +14368,8 @@ export let ReservationsValidMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: false
     },
     {
@@ -14408,7 +14409,8 @@ export let ReservationsValidMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: false
     },
     {
@@ -14448,7 +14450,8 @@ export let ReservationsValidMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     {
@@ -14500,7 +14503,8 @@ export let ReservationsValidMock: Reservations[] = [
         },
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     {
@@ -14585,7 +14589,8 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     // {
@@ -14675,7 +14680,8 @@ export let ReservationsValidMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: true
         // storeOpen: true
     },
     {
@@ -14727,7 +14733,8 @@ export let ReservationsValidMock: Reservations[] = [
         },
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     {
@@ -14779,7 +14786,8 @@ export let ReservationsValidMock: Reservations[] = [
         },
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     // {
@@ -14868,7 +14876,8 @@ export let ReservationsValidMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     {
@@ -14908,7 +14917,8 @@ export let ReservationsValidMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     // {
@@ -15134,7 +15144,8 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         confirmed: true,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     // {
@@ -15238,14 +15249,15 @@ export let ReservationsValidMock: Reservations[] = [
                             minPeople: 9,
                             maxPeople: 9,
                             minPrice: 60,
-                            seatName: BarSeatsNameEnum.TABLE 
+                            seatName: BarSeatsNameEnum.TABLE
                         }
                     ]
                 }
             ]
         },
         confirmed: true,
-        noShow: true
+        noShow: true,
+        completed: false
         // storeOpen: false
     },
     {
@@ -15316,7 +15328,8 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         confirmed: true,
-        noShow: true
+        noShow: true,
+        completed: false
         // storeOpen: true
     },
     {
@@ -15373,7 +15386,8 @@ export let ReservationsValidMock: Reservations[] = [
             ]
         },
         confirmed: true,
-        noShow: true
+        noShow: true,
+        completed: false
         // storeOpen: true
     },
 ];
@@ -15418,7 +15432,8 @@ export let ReservationsCancelMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: true,
-        noShow: true
+        noShow: true,
+        completed: false
         // storeOpen: true
     },
     {
@@ -15458,7 +15473,8 @@ export let ReservationsCancelMock: Reservations[] = [
         reservationSeatsInfo: null,
         reservationBarSeatsInfo: null,
         confirmed: false,
-        noShow: false
+        noShow: false,
+        completed: false
         // storeOpen: true
     },
     {
@@ -15498,8 +15514,9 @@ export let ReservationsCancelMock: Reservations[] = [
         reservationBarSeatsInfo: null,
         confirmed: false,
         dealId: 0,
-        noShow: false
-
+        noShow: false,
+        completed: false
+  
     },
   //     {
   //         id: 4,
@@ -16747,31 +16764,31 @@ export let StepDealsAvailabilityRakadika: DealsAvailability = {
         {
             hours: (Math.floor(Math.random() * 5) + 18).toString(),
             minutes: '00',
-            discount: '5',
+            discount: '0',
             after: false
         },
         {
             hours: '0',
             minutes: '30',
-            discount: '50',
+            discount: '0',
             after: true
         },
         {
             hours: (Math.floor(Math.random() * 5) + 18).toString(),
             minutes: '00',
-            discount: '5',
+            discount: '0',
             after: false
         },
         {
             hours: '1',
             minutes: '00',
-            discount: '5',
+            discount: '0',
             after: true
         },
         {
             hours: '21',
             minutes: '30',
-            discount: '10',
+            discount: '0',
             after: false
         },
         {

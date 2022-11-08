@@ -13,6 +13,7 @@ import { Reservation } from "../models/Reservation.model";
 import { TempSeats } from "../models/TempSeats.model";
 import { ErrorService } from "./error.service";
 import { DETAILS, POINTS_OFFERS } from "./mock-data.service";
+import { StorageService } from "./storage.service";
 
 @Injectable()
 export class StoreStep3Service {
@@ -21,9 +22,12 @@ export class StoreStep3Service {
 
     get tempSeats(): Observable<boolean> {
         return this._tempSeats.pipe(
-            switchMap((tempSeats: TempSeats) => this.updateTempSeats(tempSeats)),
+            switchMap((tempSeats: TempSeats) => {
+                return this.updateTempSeats(tempSeats)
+            }),
             catchError(error => {
-                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην κράτηση των θέσεων');
+                this.errorService.presentFailedAlert('Οουπς', 'Πρόβλημα στην κράτηση των θέσεων', 'store-step3-seats');
+                this.storage.remove('tempSeats');
                 return EMPTY;
             })
         );
@@ -32,7 +36,8 @@ export class StoreStep3Service {
     constructor(
         private appHttpClient: ApplicationHttpClient,
         private authService: AuthService,
-        private errorService: ErrorService
+        private errorService: ErrorService,
+        private storage: StorageService
     ){}
 
     getPointsOffers(storeId: number, participationPoints: boolean): Observable<PointsConfiguration[]> {

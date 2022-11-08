@@ -149,6 +149,10 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     return Array.from(this.presenter.barSelectedSeats, ({infoId}) => infoId);
   }
 
+  get barSelectedSeatsIds() {
+    return Array.from(this.presenter.barSelectedSeats, ({id}) => id);
+  }
+
   get after() {
     return this.presenter.after;
   }
@@ -297,6 +301,17 @@ export class StoreStep2Page implements OnInit, OnDestroy {
     } else {
       return null;
     }
+  }
+
+  checkSelectedBarArea(barSeatsInfo: BarSeatsInfo): boolean {
+    if (this.barSelectedSeatsIds.length > 0) {
+      const found = this.barSelectedSeatsIds.find(b => b === barSeatsInfo.id);
+      if (!found) {
+        return true;
+      }
+    }
+    
+    return false;
   }
 
   check() {

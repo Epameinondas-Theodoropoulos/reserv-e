@@ -286,8 +286,13 @@
       (storeType === storeTypeIdEnum.BARS && !store.floorPlanEnabled && store.peopleEnabled) ||
       (storeType === storeTypeIdEnum.CLUBS_BARS && !store.floorPlanEnabled && store.peopleEnabled)" >
         <ion-item class="accordion-seats" lines="none">
-          <ion-accordion-group id="acc" multiple="true" [value]="barPlacesEnumArr" >
-            <ion-accordion class="accordion-item" [disabled]="!reservationDay?.inMonth || !barSeatsReservedSeats" [value]="barSeatsInfo.name" *ngFor="let barSeatsInfo of storeBarSeats?.barSeatsInfo">
+          <ion-accordion-group id="acc" [multiple]="true"  > <!-- [value]="barPlacesEnumArr" // an to valw ta anoigei ola mazi-->
+            <ion-accordion
+              class="accordion-item"
+              [disabled]="!reservationDay?.inMonth || !barSeatsReservedSeats || checkSelectedBarArea(barSeatsInfo)"
+              [value]="barSeatsInfo.name"
+              *ngFor="let barSeatsInfo of storeBarSeats?.barSeatsInfo"
+            >
               <ion-item slot="header">
                 <ion-label>{{barSeatsInfo.name}}</ion-label>
               </ion-item>
@@ -298,7 +303,7 @@
                       <ion-row>
                         <ion-col>
                           <ion-item >
-                            <ion-label>{{barSeatsInfoDetails.seatName}}</ion-label>
+                            <ion-label>{{'BAR_SEATS.' + barSeatsInfoDetails.seatName | translate}}</ion-label>
                           </ion-item>
                         </ion-col>
                       </ion-row>

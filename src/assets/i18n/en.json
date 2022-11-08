@@ -19,5 +19,15 @@
       "BEERS": "Beers",
       "DRINK": "Drink",
       "HOOKAH":"Hookah"
+    },
+    "BAR_SEATS":{
+      "STAND":"Stand",
+      "SOFA":"Sofa",
+      "TABLE":"Table",
+      "BARSEAT":"Bar seat",
+      "ROUNDTABLE":"Round Table",
+      "SUNBEDS":"Sunbeds",
+      "POUF":"Pouf",
+      "BED":"Bed"
     }
 }

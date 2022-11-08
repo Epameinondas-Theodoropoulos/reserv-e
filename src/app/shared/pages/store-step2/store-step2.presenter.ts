@@ -1035,7 +1035,7 @@ export class StoreStep2Presenter {
         this.fromPage
       )
       .subscribe((availabilityDays) => {
-        if (this.storeType !== StoreTypeIdEnum.RAKADIKA) {
+        // if (this.storeType !== StoreTypeIdEnum.RAKADIKA) {
           this.monthViewDays.forEach((monthViewDay) => {
             let mDate = monthViewDay.date;
             let mMonth = mDate.getMonth();
@@ -1074,7 +1074,7 @@ export class StoreStep2Presenter {
             }
             return monthViewDay;
           });
-        }
+        // }
 
         this.plus_minus_clicked = true;
 
@@ -1147,7 +1147,7 @@ export class StoreStep2Presenter {
 
             //if has availiable times
             if (this.availiableTimes) {
-              if(!this.isRakadikaTimeReservation) {
+              if(!this.isRakadikaTimeReservation && !this.rakadikaTime) {
                 //Take the first possible time for reservation for this rakomeladiko
                 this.currentSelectedHours = {
                   Hours: {

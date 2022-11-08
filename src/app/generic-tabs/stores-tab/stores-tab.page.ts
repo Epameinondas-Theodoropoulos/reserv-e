@@ -168,7 +168,7 @@ export class StoresTabPage implements OnInit {
 
       // this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, storeType, this.perioxi.id, this.page_number, this.page_limit).subscribe(resp => {
       // }));
-      debugger;
+
       this.getListingStoreList(false, null, null);
 
       this.recentReservationsLoading = true;
@@ -595,7 +595,7 @@ export class StoresTabPage implements OnInit {
     if (!isFirstLoad) {
       this.storeLoading = true;
     }
-    debugger;
+
     this.subs.push(this.storeTabService.fetchListingStores(this.currentDate, this.currentDay, this.storeType, this.perioxi.id, this.page_number, this.page_limit).subscribe(listingStores => {
       for (let i = 0; i < listingStores.length; i++) {
         this.listingStores.push(listingStores[i]);

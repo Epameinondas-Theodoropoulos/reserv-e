@@ -50,6 +50,13 @@ export class ErrorService {
                   this.navCtrl.navigateBack('/home/tabs/notifications-tab/store/' + data, options);
                 } else if(from?.includes('step2-profile-tab')) {
                   this.navCtrl.navigateBack('/home/tabs/profile-tab/favourites/store/' + data, options);
+                } else if(from?.includes('store-step3-seats')) {
+                  const animations: NavigationOptions = { 
+                    animation: leavingAnimation,
+                    queryParamsHandling: 'preserve'
+                  };
+                  const url = this.router.url.replace('store-step3', 'store-step2');
+                  this.navCtrl.navigateBack( url, animations);
                 } else if(from === 'final') {
                   
                   if(this.router.url.includes(TabsEnum.STORES)) {
@@ -72,7 +79,7 @@ export class ErrorService {
                   this.loadingCtrl.create({keyboardClose: true}).then(loadingCtrlEl => {
                     loadingCtrlEl.present();
                   });
-                }  else if(from?.includes('no-user')) {
+                } else if(from?.includes('no-user')) {
                   this.navCtrl.navigateBack(['/home/tabs/home-choices'], options).finally(() => {
                     this.menuCtrl.open('m1');
                   });

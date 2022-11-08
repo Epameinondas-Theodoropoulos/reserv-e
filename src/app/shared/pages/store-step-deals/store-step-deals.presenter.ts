@@ -553,7 +553,7 @@ export class StoreStepDealsPresenter {
 
         //if has availiable times
         if(this.availiableTimes) {
-          if(!this.isRakadikaTimeReservation) { 
+          if(!this.isRakadikaTimeReservation && !this.rakadikaTime) { 
 
             //Take the first possible time for reservation for this rakomeladiko
             this.currentSelectedHours = {
