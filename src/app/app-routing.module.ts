@@ -34,6 +34,10 @@ const routes: Routes = [
     path: 'error-report',
     loadChildren: () => import('./side-menu/error-report/error-report.module').then( m => m.ErrorReportPageModule)
   },
+  {
+    path: 'all-stores-map',
+    loadChildren: () => import('./side-menu/all-stores-map/all-stores-map.module').then( m => m.AllStoresMapModule)
+  },
 
   // {path: '404', component: NotFoundComponent},
   {path: '**', redirectTo: 'home'},

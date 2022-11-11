@@ -28,6 +28,7 @@
           preReservationDetails.storeType === storeTypeIdEnum.BAR_CLUBS ||
           preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES) && !preReservationDetails.floorPlanEnabled && preReservationDetails.peopleEnabled) ||
           preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA ||
+          preReservationDetails.storeType === storeTypeIdEnum.BAR_RAKADIKA ||
           ((preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES ||
             preReservationDetails.storeType === storeTypeIdEnum.CLUBS ||
             preReservationDetails.storeType === storeTypeIdEnum.BAR_CLUBS ||
@@ -43,7 +44,8 @@
                   preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES_BARS ||
                   preReservationDetails.storeType === storeTypeIdEnum.CLUBS || 
                   preReservationDetails.storeType === storeTypeIdEnum.BAR_CLUBS ||
-                  preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES) && preReservationDetails.dealInfo" >
+                  preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES ||
+                  preReservationDetails.storeType === storeTypeIdEnum.BAR_RAKADIKA) && preReservationDetails.dealInfo" >
           Τιμή
         </ion-label>
         <ion-label 
@@ -71,8 +73,8 @@
             ((preReservationDetails.storeType === storeTypeIdEnum.CLUBS || 
             preReservationDetails.storeType === storeTypeIdEnum.BAR_CLUBS ||
             preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES) && !preReservationDetails.floorPlanEnabled && preReservationDetails.peopleEnabled) ||
-            (preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA && preReservationDetails.price <= 0) ||
-            (preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA && preReservationDetails.price > 0 && preReservationDetails.dealInfo) ||
+            ( (preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA || preReservationDetails.storeType === storeTypeIdEnum.BAR_RAKADIKA) && preReservationDetails.price <= 0) ||
+            ( (preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA || preReservationDetails.storeType === storeTypeIdEnum.BAR_RAKADIKA) && preReservationDetails.price > 0 && preReservationDetails.dealInfo) ||
             ((preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES ||
             preReservationDetails.storeType === storeTypeIdEnum.CLUBS || 
             preReservationDetails.storeType === storeTypeIdEnum.BAR_CLUBS || 
@@ -81,12 +83,13 @@
             preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES_BARS) && preReservationDetails.liveStagesInfo?.segment === floorPlanChoicesEnum.PEOPLE)" >
           {{ preReservationDetails.people }}
          </ion-label>
-         <ion-label *ngIf="preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA && preReservationDetails.price > 0 && !preReservationDetails.dealInfo" >
+         <ion-label *ngIf="(preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA || preReservationDetails.storeType === storeTypeIdEnum.BAR_RAKADIKA) && preReservationDetails.price > 0 && !preReservationDetails.dealInfo" >
          {{ preReservationDetails.people }} x {{preReservationDetails.price}}€
         </ion-label>
         <ion-label 
           *ngIf="
-            (preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA ||
+            (preReservationDetails.storeType === storeTypeIdEnum.RAKADIKA  ||
+            preReservationDetails.storeType === storeTypeIdEnum.BAR_RAKADIKA ||
             preReservationDetails.storeType === storeTypeIdEnum.BARS ||
             preReservationDetails.storeType === storeTypeIdEnum.CLUBS_BARS ||
             preReservationDetails.storeType === storeTypeIdEnum.LIVESTAGES_BARS||

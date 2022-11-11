@@ -1,0 +1,30 @@
+.image {
+    height: 150px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    // ion-img {
+    //     height: 100%;
+    //     width: 100%;
+    // }
+}
+
+ion-content {
+    --background: #ffffff;
+}
+
+.icon {
+    display: inline-block;
+    color: #ffC977;
+}
+
+.text{
+    display: inline-block;
+}
+
+ion-button {
+    font-weight: bold;
+    --background: #694dcf;
+    --color: white;
+}

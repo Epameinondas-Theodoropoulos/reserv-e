@@ -27,6 +27,7 @@ import { LocalizedOnlyDayPipe } from './pipes/localized-only-day.pipe';
 import { LocalizedShortTimePipe } from './pipes/localized-short-time.pipe';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { TranslateModule } from '@ngx-translate/core';
+import { StoreMapComponent } from './components/store-map/store-map.component';
 
 @NgModule({
   declarations: [
@@ -45,6 +46,7 @@ import { TranslateModule } from '@ngx-translate/core';
     LocalizedDealDayDetailDatePipe,
     LocalizedOnlyDayPipe,
     LocalizedShortTimePipe,
+    StoreMapComponent
   ],
   imports: [
     CommonModule,
@@ -75,7 +77,8 @@ import { TranslateModule } from '@ngx-translate/core';
     LocalizedDealDayDetailDatePipe,
     LocalizedOnlyDayPipe,
     LocalizedShortTimePipe,
-    TranslateModule
+    TranslateModule,
+    StoreMapComponent
   ],
   providers: []
 })

@@ -140,7 +140,7 @@
             <ion-col size-sm="3" size-md="3" offset-md="1" size-xs="3"> 
               <div>
                 <ion-chip *ngIf="weeklySchedule.price > 0; else nominimum" class="reservation" color="success">
-                  <ion-label class="ion-text-center" *ngIf="storeType === storeTypeIdEnum.RAKADIKA">{{weeklySchedule.price}}€ / άτομο</ion-label>
+                  <ion-label class="ion-text-center" *ngIf="storeType === storeTypeIdEnum.RAKADIKA || storeType === storeTypeIdEnum.BAR_RAKADIKA">{{weeklySchedule.price}}€ / άτομο</ion-label>
                   <ion-label 
                     class="ion-text-center"
                     *ngIf="storeListingDetails.peopleEnabled && (storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.LIVESTAGES || storeType === storeTypeIdEnum.BAR_CLUBS)">
@@ -149,7 +149,15 @@
                 </ion-chip>
 
                 <ng-template #nominimum>
-                  <ion-chip *ngIf="storeType !== storeTypeIdEnum.BARS && storeType !== storeTypeIdEnum.CLUBS_BARS && storeType !== storeTypeIdEnum.LIVESTAGES && storeType !== storeTypeIdEnum.CLUBS" class="reservation" color="medium">
+                  <ion-chip *ngIf="
+                    storeType !== storeTypeIdEnum.BARS &&
+                    storeType !== storeTypeIdEnum.CLUBS_BARS &&
+                    storeType !== storeTypeIdEnum.LIVESTAGES &&
+                    storeType !== storeTypeIdEnum.CLUBS &&
+                    storeType !== storeTypeIdEnum.BAR_CLUBS"
+                    class="reservation"
+                    color="medium"
+                  >
                     <ion-label class="ion-text-wrap">Καμία ελάχιστη κατανάλωση</ion-label>
                   </ion-chip>
                   <ion-chip *ngIf="storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS || storeType === storeTypeIdEnum.LIVESTAGES || storeType === storeTypeIdEnum.CLUBS" class="reservation" color="success">

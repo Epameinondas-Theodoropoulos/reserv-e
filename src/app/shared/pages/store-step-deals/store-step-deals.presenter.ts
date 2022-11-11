@@ -884,30 +884,59 @@ export class StoreStepDealsPresenter {
       }
     }
 
-    if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled && (this.storeType === StoreTypeIdEnum.CLUBS || this.storeType === StoreTypeIdEnum.BAR_CLUBS || this.storeType === StoreTypeIdEnum.LIVESTAGES)) {
-      preReservationDetails = {
-        id: this.storeId,
-        name: this.dealInfo.storeName,
-        storeType: this.storeType,
-        address: this.dealInfo.address,
-        reservationDay: this.reservationDay,
-        people: this.peopleNum,
-        price:this.dealInfo.price, //allagi
-        beverageNum: this.beverageNum,
-        beverageType: this.beverageType,
-        time: mapAttendanceTime,
-        dealInfo: {
-          id: this.dealInfo.id,
-          description: this.dealInfo.description,
-          // eventName: this.dealInfo.eventName,
-          hasEvent: this.dealInfo.hasEvent
-        },
-        liveStagesInfo: null,
-        participationPoints: this.dealModal.participationPoints,
-        barSelectedSeats: null,
-        floorPlanEnabled: this.dealModal.floorPlanEnabled,
-        peopleEnabled: this.dealModal.peopleEnabled
-      };
+    if(!this.dealModal.floorPlanEnabled && this.dealModal.peopleEnabled &&
+        (this.storeType === StoreTypeIdEnum.CLUBS || this.storeType === StoreTypeIdEnum.BAR_CLUBS || this.storeType === StoreTypeIdEnum.LIVESTAGES || this.storeType === StoreTypeIdEnum.BAR_RAKADIKA)) {
+     
+      if (this.storeType === StoreTypeIdEnum.BAR_RAKADIKA) {
+        preReservationDetails = {
+          id: this.storeId,
+          name: this.dealInfo.storeName,
+          storeType: this.storeType,
+          address: this.dealInfo.address,
+          reservationDay: this.reservationDay,
+          people: this.peopleNum,
+          price: this.dealInfo.price*this.dealInfo.maxPeople,
+          beverageNum: this.beverageNum,
+          beverageType: this.beverageType,
+          time: mapAttendanceTime, 
+          dealInfo: {
+            id: this.dealInfo.id,
+            description: this.dealInfo.description,
+            // eventName: this.dealInfo.eventName,
+            hasEvent: this.dealInfo.hasEvent
+          },
+          liveStagesInfo: null,
+          participationPoints: this.dealModal.participationPoints,
+          barSelectedSeats: null,
+          floorPlanEnabled: this.dealModal.floorPlanEnabled,
+          peopleEnabled: this.dealModal.peopleEnabled
+        };
+      } else {
+        preReservationDetails = {
+          id: this.storeId,
+          name: this.dealInfo.storeName,
+          storeType: this.storeType,
+          address: this.dealInfo.address,
+          reservationDay: this.reservationDay,
+          people: this.peopleNum,
+          price:this.dealInfo.price, //allagi
+          beverageNum: this.beverageNum,
+          beverageType: this.beverageType,
+          time: mapAttendanceTime,
+          dealInfo: {
+            id: this.dealInfo.id,
+            description: this.dealInfo.description,
+            // eventName: this.dealInfo.eventName,
+            hasEvent: this.dealInfo.hasEvent
+          },
+          liveStagesInfo: null,
+          participationPoints: this.dealModal.participationPoints,
+          barSelectedSeats: null,
+          floorPlanEnabled: this.dealModal.floorPlanEnabled,
+          peopleEnabled: this.dealModal.peopleEnabled
+        };
+      }
+
     } else if (this.dealModal.floorPlanEnabled) {
 
       if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS || this.storeType === StoreTypeIdEnum.LIVESTAGES_BARS) {
@@ -947,7 +976,7 @@ export class StoreStepDealsPresenter {
         reservationDay: this.reservationDay,
         people: this.peopleNum,
         price: this.dealInfo.price*this.dealInfo.maxPeople*this.dealQuantity, //allagi
-        time: this.rakadikaTime,
+        time: mapAttendanceTime, //this.rakadikaTime,
         dealInfo: {
           id: this.dealInfo.id,
           description: this.dealInfo.description,

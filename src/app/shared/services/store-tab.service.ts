@@ -72,7 +72,7 @@ export class StoreTabService {
             S = _.cloneDeep(s);
             // this._listingStores.next(s);
         } else if(type === StoreTypeIdEnum.BARS) {
-            let s = storesTabStores.filter(s => s.storeType === StoreTypeIdEnum.BARS || s.storeType === StoreTypeIdEnum.BAR_CLUBS);
+            let s = storesTabStores.filter(s => s.storeType === StoreTypeIdEnum.BARS || s.storeType === StoreTypeIdEnum.BAR_CLUBS || s.storeType === StoreTypeIdEnum.BAR_RAKADIKA);
             S = _.cloneDeep(s);
             // this._listingStores.next(s);
         }

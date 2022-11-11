@@ -13,7 +13,8 @@ export enum StoreTypeIdEnum {
     BAR_CLUBS = 5,
     CLUBS_BARS = 6,
     LIVESTAGES_BARS = 7,
-    BEACH_BARS = 8
+    BEACH_BARS = 8,
+    BAR_RAKADIKA = 9
 }
 
 export enum ErrorCodesEnum {

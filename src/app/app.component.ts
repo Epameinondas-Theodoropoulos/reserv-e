@@ -59,7 +59,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private uniqueDeviceID: UniqueDeviceID,
     private uid: Uid,
     private androidPermissions: AndroidPermissions,
-    private storeStep3Service: StoreStep3Service
+    private storeStep3Service: StoreStep3Service,
   ) {
     this.initializeApp();
   }
@@ -131,15 +131,14 @@ export class AppComponent implements OnInit, OnDestroy {
       })
   }
 
-  ngOnDestroy()
-  {
+  ngOnDestroy(): void {
     if(this.authSub)
     {
       this.authSub.unsubscribe();
     }
   }
 
-  menuNavigate() {
+  menuNavigate(): void {
     // let animations: NavigationOptions = {
     //   animation: enter_leavingAnimation,
     // }
@@ -147,7 +146,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.navCtrl.navigateForward(['/auth']);
   }
 
-  initializeApp() {
+  initializeApp(): void {
   //   this.platform // me tis epiloges pou exei mporeis na deis to dimension
     //  this. platform.is('Android') // mporei na deis se ti platforma trexei to app sou
     this.platform.ready().then(() => {
@@ -384,6 +383,14 @@ export class AppComponent implements OnInit, OnDestroy {
       this.market.open('yourappname');
     }
     
+  }
+
+  allStoresMap(): void {
+    // this.modalCtrl.create({
+    //   component: AllStoresMapComponent
+    // }).then(modalEl => {
+    //   modalEl.present();
+    // })
   }
 
 }

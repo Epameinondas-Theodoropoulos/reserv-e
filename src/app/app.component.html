@@ -42,6 +42,11 @@
               <ion-label>Βαθμολόγησέ μας</ion-label>
             </ion-item>
 
+            <ion-item lines="none" routerDirection="root" routerLink="/all-stores-map">
+              <ion-icon name="map-outline" slot="start"></ion-icon>
+              <ion-label>Χάρτης Καταστημάτων</ion-label>
+            </ion-item>
+
             <ion-item lines="none" (click)="logout()" detail *ngIf="!!userId">
               <ion-icon name="arrow-undo-outline" slot="start"></ion-icon>
               <ion-label>Αποσύνδεση</ion-label>

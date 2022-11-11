@@ -126,10 +126,12 @@ export class HomeChoicesPresenter {
             fromTab: TabsEnum.STORES
           },
         };
-        if(store.storeType === StoreTypeIdEnum.BAR_CLUBS) {
+        if(store.storeType === StoreTypeIdEnum.BAR_CLUBS || store.storeType === StoreTypeIdEnum.BEACH_BARS || store.storeType === StoreTypeIdEnum.BAR_RAKADIKA) {
             this.storage.set('storeType', StoreTypeIdEnum.BARS);
         } else if(store.storeType === StoreTypeIdEnum.CLUBS_BARS) {
             this.storage.set('storeType', StoreTypeIdEnum.CLUBS);
+        } else if(store.storeType === StoreTypeIdEnum.LIVESTAGES_BARS) {
+            this.storage.set('storeType', StoreTypeIdEnum.LIVESTAGES);
         } else {
             this.storage.set('storeType', store.storeType);
         }

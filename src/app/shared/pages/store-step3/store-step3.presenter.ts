@@ -5,7 +5,7 @@ import { switchMap } from 'rxjs/operators';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { NavigationOptions } from '@ionic/angular/providers/nav-controller';
 import { enteringAnimation, enter_leavingAnimation, leavingAnimation } from 'src/app/shared/animation';
-import { ChargeEnum, DetailsTextEnum, FloorPlanChoicesEnum, StoreTypeIdEnum } from 'src/app/shared/models/enums.model';
+import { ChargeEnum, DetailsTextEnum, FloorPlanChoicesEnum, StoreTypeIdEnum, BeverageTypeEnum } from 'src/app/shared/models/enums.model';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Reservation, LiveStagesInfoForm, BarsInfoForm } from '../../models/Reservation.model';
 import { ReservationDetails } from '../../models/ReservationDetails.model';
@@ -26,6 +26,9 @@ import { TempSeats } from '../../models/TempSeats.model';
 import { PointsConfiguration } from '../../models/PointsOffers.model';
 import { ErrorReportPage } from 'src/app/side-menu/error-report/error-report.page';
 import { environment } from 'src/environments/environment';
+import { TranslateService } from '@ngx-translate/core';
+import { Selection } from '../../models/Selection.model';
+import { Utils } from '../../services/Utils.service';
 
 @Injectable()
 export class StoreStep3PagePresenter {
@@ -78,6 +81,8 @@ export class StoreStep3PagePresenter {
   private countdown: CountdownComponent;
   timeFinished: boolean = false;
   isBack: boolean = false;
+  beverageType: string;
+  beverageTypes: Selection[] = [];
 
   constructor(
     private router: Router,
@@ -91,7 +96,8 @@ export class StoreStep3PagePresenter {
     private logariasmosService: LogariasmosService,
     private geolocation: Geolocation,
     private launchNavigator: LaunchNavigator,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private translate: TranslateService
   ) {}
 
   init(route: ActivatedRoute): void {
@@ -105,6 +111,9 @@ export class StoreStep3PagePresenter {
       this.enableCountdown = true;
       this.timeFinished = false;
       this.isBack = false;
+
+      const beverages = Utils.enumToarrayWithStringValuesTrans(BeverageTypeEnum, this.translate, 'BEVERAGE.');
+      this.beverageTypes = beverages.selection;
 
       this.subs.push(route.queryParams.subscribe(queryParams => {
         this.fromPage = queryParams.fromPage;
@@ -282,6 +291,10 @@ export class StoreStep3PagePresenter {
     
           this.reservationForm.patchValue({dealInfo: this.preReservationDetails.dealInfo});
 
+          if (this.preReservationDetails.dealInfo) {
+            this.beverageType = this.beverageTypes.find(b => b.value === this.preReservationDetails.beverageType)?.label;
+          }
+
           let wishdate: Date = (new Date(this.preReservationDetails.reservationDay.date));
           wishdate.setHours( parseInt(this.preReservationDetails.time.hours),  parseInt(this.preReservationDetails.time.minutes));
           this.reservationForm.patchValue({wishdate: wishdate});
@@ -346,9 +359,11 @@ export class StoreStep3PagePresenter {
             this.enableCountdown = false;
           }
           
-          if(this.preReservationDetails.storeType === StoreTypeIdEnum.RAKADIKA) {
-            const discount: number = parseInt(this.preReservationDetails.time.discount) ;
-            this.reservationForm.patchValue({discount : discount.toString()})
+          if(this.preReservationDetails.storeType === StoreTypeIdEnum.RAKADIKA || this.preReservationDetails.storeType === StoreTypeIdEnum.BAR_RAKADIKA) {
+            if(this.preReservationDetails.storeType === StoreTypeIdEnum.RAKADIKA) {
+              const discount: number = parseInt(this.preReservationDetails.time.discount);
+              this.reservationForm.patchValue({discount: discount.toString()});
+            }
             const totalPrice: number = this.preReservationDetails.price * this.preReservationDetails.people;
             this.reservationForm.patchValue({price: totalPrice.toString()});
           }

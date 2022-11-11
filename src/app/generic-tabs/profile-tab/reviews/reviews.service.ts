@@ -66,7 +66,7 @@ export class ReviewsService {
                         if (page_number > 1 && page_limit >= R.length) {
                             REVIEWS = [];
                         } else if (page_limit >= R.length) {
-                            REVIEWS = UserReviewReservationArray;
+                            REVIEWS = _.cloneDeep(UserReviewReservationArray);
                         } else if (R.length >= page_number * page_limit) {
                             REVIEWS = R.slice(start , (page_number * page_limit));
                         } else if(R.length < page_number * page_limit) {

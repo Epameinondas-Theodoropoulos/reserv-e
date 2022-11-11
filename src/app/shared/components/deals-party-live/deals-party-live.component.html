@@ -12,7 +12,7 @@
 <ion-item class="depali-item">
   <ion-chip outline color="primary" [disabled]="enableEvents('party')" (click)="eventClicked('party')">
     <ion-label *ngIf="storeType !== storeTypeIdEnum.RAKADIKA">Party</ion-label>
-    <ion-label *ngIf="storeType === storeTypeIdEnum.RAKADIKA">Live</ion-label>
+    <ion-label *ngIf="storeType === storeTypeIdEnum.RAKADIKA || storeType === storeTypeIdEnum.LIVESTAGES">Live</ion-label>
     <div class="party-depali">
     </div>
     <ion-ripple-effect></ion-ripple-effect>

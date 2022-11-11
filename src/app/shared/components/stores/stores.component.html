@@ -24,10 +24,10 @@
                 <span *ngIf="store.isOpen && ( store.storeType === storeTypeIdEnum.BARS || store.storeType === storeTypeIdEnum.CLUBS_BARS)" >
                   Κατανάλωση ανάλογα την θέση
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.RAKADIKA && store.minimumReservationPrice > 0" >
+                <span *ngIf="store.isOpen && (store.storeType === storeTypeIdEnum.RAKADIKA || store.storeType === storeTypeIdEnum.BAR_RAKADIKA) && store.minimumReservationPrice > 0" >
                   Ελάχιστη το άτομο {{store.minimumReservationPrice}}€ σήμερα
                 </span>
-                <span *ngIf="store.isOpen && store.storeType === storeTypeIdEnum.RAKADIKA && store.minimumReservationPrice <= 0" >
+                <span *ngIf="store.isOpen && (store.storeType === storeTypeIdEnum.RAKADIKA || store.storeType === storeTypeIdEnum.BAR_RAKADIKA) && store.minimumReservationPrice <= 0" >
                   Χωρίς ελάχιστη κατανάλωση σήμερα
                 </span>
                 <span *ngIf="!store.isOpen" #noopen>

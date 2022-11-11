@@ -26,13 +26,18 @@ export class FavouritesService {
                 // return this.appHttpClient.get(environment.endpoints.store.favourite); 
                 let start = page_number === 1 ? 0 : ((page_number - 1) * page_limit)
                 let STORES;
-                if (S.length >= page_number * page_limit) {
+                if (page_number > 1 && page_limit >= S.length) {
+                    STORES = [];
+                } else if (page_limit >= S.length) {
+                    STORES = _.cloneDeep(SearchListingStores);
+                } else if (S.length >= page_number * page_limit) {
                     STORES = S.slice(start , (page_number * page_limit));
                 } else if(S.length < page_number * page_limit) {
-                    STORES = S.slice(start-1 < 0 ? 0 : start-1, S.length-1);
+                    STORES = S.slice(start-1 < 0 ? 0 : start , S.length);
                 } else {
                     STORES = [];
                 }
+
                 return of(STORES);
             }),
             catchError(error => {

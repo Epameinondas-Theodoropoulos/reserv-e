@@ -17,6 +17,7 @@ import { RecentSearch } from "../models/recentSearch.model"
 import { Reservation } from "../models/Reservation.model"
 import { Reservations } from "../models/Reservations.model"
 import { ReviewReservationResp, ReviewResp } from "../models/Review.model"
+import { StoresMap } from "../models/StoresMap.model"
 import { BANNER, BANNER_BAR, BANNER_RAKADIKA, BARS_IMAGE, CLUBS_IMAGE, LIVESTAGES_IMAGE, LOGO_IMAGE, RAKADIKA_IMAGE, RECENT_IMAGE_1, RECENT_IMAGE_2, SVGTEST } from './Files.service'
 
 export let todayMonth = (new Date()).getMonth();
@@ -468,6 +469,22 @@ export let storesTabStores: ListingStores[] = [
     //     createDate: new Date(),
     //     online: true
     // },
+    {
+        id: 16,
+        name: 'Bar Single',
+        city: 'Αθήνα',
+        stars: 5,
+        starsCount: 453,
+        hasParties: false,
+        hasDeals: true,
+        attachmentId: BARS_IMAGE,
+        minimumReservationPrice: 0,
+        minimumReservationPersons: 5,
+        storeType: StoreTypeIdEnum.BAR_RAKADIKA,
+        isOpen: true,
+        createDate: new Date(),
+        online: true
+    },
 ];
 
 export let FilteredStores: ListingStores[] = [
@@ -3853,8 +3870,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Αθήνα',
             postalCode: '11742',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.9669677,
+                lon: 23.7212681
             }
         },
         weeklySchedule: [
@@ -4978,11 +4995,7 @@ export let StorePageStoreMock: ListingStore[] = [
         maxPeople: 15,
         peopleEnabled: true,
         floorPlanEnabled: false,
-        floorPlan: {
-            maxSeats: 0,
-            plan: null,
-            seats: null
-        },
+        floorPlan: null,
         info: {
             about: 'Τα Ηλισια Πεδια υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
             terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\n\n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
@@ -5014,8 +5027,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.969626,
+                lon: 23.740207
             }
         },
         weeklySchedule: [
@@ -6039,8 +6052,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.9714206,
+                lon: 23.7371210
             }
         },
         weeklySchedule: [
@@ -7271,8 +7284,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Αθήνα',
             postalCode: '11742',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.978007,
+                lon: 23.713555
             }
         },
         weeklySchedule: [
@@ -8553,8 +8566,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Αθήνα',
             postalCode: '11742',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.973114,
+                lon: 23.673157
             }
         },
         weeklySchedule: [
@@ -8884,1056 +8897,1058 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ]
     },
-    // {
-    //     id: 7,
-    //     storeType: StoreTypeIdEnum.BARS,
-    //     name: 'Bar Plan',
-    //     attachmentId: BARS_IMAGE,
-    //     bannerId: BANNER_BAR,
-    //     stars: 4.5,
-    //     starsCount: 2345,
-    //     storeOpen: true,
-    //     maxPeople: 20,
-    //     peopleEnabled: false,
-    //     floorPlanEnabled: true,
-    //     floorPlan: {
-    //         maxSeats: 4,
-    //         plan: SVGTEST,
-    //         seats: {
-    //             seatsNumber: 44,
-    //             seatsInfo: [
-    //                 {
-    //                     id: 'g1',
-    //                     name: 'Εσωτερικός χώρος',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g1_info_1',
-    //                             people: '6-8 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 8,
-    //                             minPrice: 0,
-    //                             seatName: BarSeatsNameEnum.BED
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g2',
-    //                     name: 'Έξωτερικός χώρος',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g2_info_1',
-    //                             people: '6-9 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 9,
-    //                             minPrice: 0,
-    //                             seatName: BarSeatsNameEnum.SUNBEDS
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g3',
-    //                     name: 'Ταράτσα',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g3_info_1',
-    //                             people: '9 άτομα',
-    //                             minPeople: 9,
-    //                             maxPeople: 9,
-    //                             minPrice: 60,
-    //                             seatName: BarSeatsNameEnum.TABLE
-    //                         },
-    //                         {
-    //                             infoId: 'g3_info_2',
-    //                             people: '6 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 6,
-    //                             minPrice: 60,
-    //                             seatName: BarSeatsNameEnum.SUNBEDS
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g4',
-    //                     name: 'Αυλή',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g4_info_1',
-    //                             people: '2-3 άτομα',
-    //                             minPeople: 2,
-    //                             maxPeople: 3,
-    //                             minPrice: 30,
-    //                             seatName: BarSeatsNameEnum.POUF
-    //                         }
-    //                     ]
-    //                 }
-    //             ]
-    //         }
-    //     },
-    //     info: {
-    //         about: 'Ο Bar Plan υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-    //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-    //         phone: ['2111111111', '2122222222', '2133333333'],
-    //         facebook: 'facebook',
-    //         instagram: 'instagram'
-    //     },
-    //     participationPoints: true,
-    //     reviewsDetail: [
-    //         {
-    //             stars: 5,
-    //             type: DetailTypeEnum.entairainment
-    //         },
-    //         {
-    //             stars: 3.8,
-    //             type: DetailTypeEnum.service
-    //         },
-    //         {
-    //             stars: 4.7,
-    //             type: DetailTypeEnum.place
-    //         },
-    //         {
-    //             stars: 3.2,
-    //             type: DetailTypeEnum.quality
-    //         }
-    //     ],
-    //     address: {
-    //         address: 'Διονυσίου Αρεοπαγίτου 22',
-    //         city: 'Αθήνα',
-    //         postalCode: '11742',
-    //         coordinates: {
-    //             lat: 37.971625,
-    //             lon: 23.726379
-    //         }
-    //     },
-    //     weeklySchedule: [
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 23),
-    //             isOpen: true,
-    //             hasEvent: false,
-    //             event: null,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 9,
-    //                     price: 100,
-    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+    /*
+    {
+        id: 7,
+        storeType: StoreTypeIdEnum.BARS,
+        name: 'Bar Plan',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 20,
+        peopleEnabled: false,
+        floorPlanEnabled: true,
+        floorPlan: {
+            maxSeats: 4,
+            plan: SVGTEST,
+            seats: {
+                seatsNumber: 44,
+                seatsInfo: [
+                    {
+                        id: 'g1',
+                        name: 'Εσωτερικός χώρος',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g2',
+                        name: 'Έξωτερικός χώρος',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g3',
+                        name: 'Ταράτσα',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g4',
+                        name: 'Αυλή',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 2,
+                                maxPeople: 3,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        info: {
+            about: 'Ο Bar Plan υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2111111111', '2122222222', '2133333333'],
+            facebook: 'facebook',
+            instagram: 'instagram'
+        },
+        participationPoints: true,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
+            }
+        ],
+        address: {
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
+            coordinates: {
+                lat: 37.971625,
+                lon: 23.726379
+            }
+        },
+        weeklySchedule: [
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 23),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
   
-    //                 },
-    //             ],
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Mainstream Ελληνικα'
-    //                 },
-    //                 {
-    //                     id: 2,
-    //                     name: 'Λαικα'
-    //                 },
-    //                 {
-    //                     id: 3,
-    //                     name: 'Τσιφτετέλια'
-    //                 }
-    //             ] ,
-    //             people: 0,
-    //             price: 0,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '30'
-    //                 },
-    //             ]
-    //         },
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 24),
-    //             isOpen: true,
-    //             hasEvent: true,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 10,
-    //                     price: 90,
-    //                     description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 24),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
   
   
-    //                 }
-    //             ],
-    //             event: {
-    //                 eventName: 'Private night',
-    //                 eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
-    //                 eventImg: LOGO_IMAGE
-    //             },
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Jazz'
-    //                 }
-    //             ] ,
-    //             people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
-    //             price: 0,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 }
-    //             ]
-    //         },
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 25),
-    //             isOpen: true,
-    //             hasEvent: true,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 10,
-    //                     price: 90,
-    //                     description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+                    }
+                ],
+                event: {
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 25),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
   
   
-    //                 }
-    //             ],
-    //             event: {
-    //                 eventName: 'Private night',
-    //                 eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
-    //                 eventImg: LOGO_IMAGE
-    //             },
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Jazz'
-    //                 }
-    //             ] ,
-    //             people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
-    //             price: 0,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 }
-    //             ]
-    //         }
-    //     ]
-    // },
-    // {
-    //     id: 8,
-    //     storeType: StoreTypeIdEnum.BARS,
-    //     name: 'Bar Both',
-    //     attachmentId: BARS_IMAGE,
-    //     bannerId: BANNER_BAR,
-    //     stars: 4.5,
-    //     starsCount: 2345,
-    //     storeOpen: true,
-    //     maxPeople: 20,
-    //     peopleEnabled: true,
-    //     floorPlanEnabled: true,
-    //     floorPlan: {
-    //         maxSeats: 4,
-    //         plan: SVGTEST,
-    //         seats: {
-    //             seatsNumber: 44,
-    //             seatsInfo: [
-    //                 {
-    //                     id: 'g1',
-    //                     name: 'Εσωτερικός χώρος',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g1_info_1',
-    //                             people: '6-8 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 8,
-    //                             minPrice: 0,
-    //                             seatName: BarSeatsNameEnum.BED
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g2',
-    //                     name: 'Έξωτερικός χώρος',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g2_info_1',
-    //                             people: '6-9 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 9,
-    //                             minPrice: 0,
-    //                             seatName: BarSeatsNameEnum.SUNBEDS
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g3',
-    //                     name: 'Ταράτσα',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g3_info_1',
-    //                             people: '9 άτομα',
-    //                             minPeople: 9,
-    //                             maxPeople: 9,
-    //                             minPrice: 60,
-    //                             seatName: BarSeatsNameEnum.TABLE
-    //                         },
-    //                         {
-    //                             infoId: 'g3_info_2',
-    //                             people: '6 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 6,
-    //                             minPrice: 60,
-    //                             seatName: BarSeatsNameEnum.SUNBEDS
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g4',
-    //                     name: 'Αυλή',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g4_info_1',
-    //                             people: '2-3 άτομα',
-    //                             minPeople: 2,
-    //                             maxPeople: 3,
-    //                             minPrice: 30,
-    //                             seatName: BarSeatsNameEnum.POUF
-    //                         }
-    //                     ]
-    //                 }
-    //             ]
-    //         }
-    //     },
-    //     info: {
-    //         about: 'Ο Bar Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-    //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-    //         phone: ['2111111111', '2122222222', '2133333333'],
-    //         facebook: 'facebook',
-    //         instagram: 'instagram'
-    //     },
-    //     barSeats: {
-    //         maxSeats: 4,
-    //         barSeatsInfo: [
-    //             {
-    //                 id: 1,
-    //                 name: 'Εσωτερικός χώρος',
-    //                 barSeatsInfoDetails: [
-    //                     {
-    //                         infoId: 'b4',
-    //                         people: '6-8 άτομα',
-    //                         minPeople: 6,
-    //                         maxPeople: 8,
-    //                         minPrice: 0,
-    //                         seatName: BarSeatsNameEnum.SOFA
-    //                     },
-    //                     {
-    //                         infoId: 'b5',
-    //                         people: '6-9 άτομα',
-    //                         minPeople: 6,
-    //                         maxPeople: 9,
-    //                         minPrice: 0,
-    //                         seatName: BarSeatsNameEnum.BARSEAT
-    //                     },
-    //                     {
-    //                         infoId: 'b6',
-    //                         people: '9 άτομα',
-    //                         minPeople: 9,
-    //                         maxPeople: 9,
-    //                         minPrice: 60,
-    //                         seatName: BarSeatsNameEnum.TABLE
-    //                     }
-    //                 ]
-    //             },
-    //             {
-    //                 id: 2,
-    //                 name: 'Έξωτερικός χώρος',
-    //                 barSeatsInfoDetails: [
-    //                     {
-    //                         infoId: 'b1',
-    //                         people: '6 άτομα',
-    //                         minPeople: 6,
-    //                         maxPeople: 6,
-    //                         minPrice: 60,
-    //                         seatName: BarSeatsNameEnum.SOFA
-    //                     },
-    //                     {
-    //                         infoId: 'b2',
-    //                         people: '6-8 άτομα',
-    //                         minPeople: 6,
-    //                         maxPeople: 8,
-    //                         minPrice: 80,
-    //                         seatName: BarSeatsNameEnum.TABLE
-    //                     },
-    //                     {
-    //                         infoId: 'b3',
-    //                         people: '6-8 άτομα',
-    //                         minPeople: 6,
-    //                         maxPeople: 8,
-    //                         minPrice: 0,
-    //                         seatName: BarSeatsNameEnum.TABLE
-    //                     }
-    //                 ]
-    //             },
-    //             {
-    //                 id: 3,
-    //                 name: 'Ταράτσα',
-    //                 barSeatsInfoDetails: [
-    //                     {
-    //                         infoId: 'b7',
-    //                         people: '3 άτομα',
-    //                         minPeople: 3,
-    //                         maxPeople: 3,
-    //                         minPrice: 0,
-    //                         seatName: BarSeatsNameEnum.STAND
-    //                     },
-    //                     {
-    //                         infoId: 'b8',
-    //                         people: '2-3 άτομα',
-    //                         minPeople: 2,
-    //                         maxPeople: 3,
-    //                         minPrice: 30,
-    //                         seatName: BarSeatsNameEnum.BARSEAT
-    //                     },
-    //                     {
-    //                         infoId: 'b9',
-    //                         people: '10 άτομα',
-    //                         minPeople: 10,
-    //                         maxPeople: 10,
-    //                         minPrice: 100,
-    //                         seatName: BarSeatsNameEnum.SOFA
-    //                     }
-    //                 ]
-    //             },
-    //             {
-    //                 id: 4,
-    //                 name: 'Αυλή',
-    //                 barSeatsInfoDetails: [
-    //                     {
-    //                         infoId: 'b10',
-    //                         people: '8 άτομα-',
-    //                         minPeople: 8,
-    //                         maxPeople: 8,
-    //                         minPrice: 80,
-    //                         seatName: BarSeatsNameEnum.TABLE
-    //                     },
-    //                     {
-    //                         infoId: 'b11',
-    //                         people: '5 άτομα-',
-    //                         minPeople: 5,
-    //                         maxPeople: 5,
-    //                         minPrice: 50,
-    //                         seatName: BarSeatsNameEnum.STAND
-    //                     },
-    //                     {
-    //                         infoId: 'b12',
-    //                         people: '4 άτομα-',
-    //                         minPeople: 4,
-    //                         maxPeople: 4,
-    //                         minPrice: 40,
-    //                         seatName: BarSeatsNameEnum.STAND
-    //                     }
-    //                 ]
-    //             },
-    //         ]
-    //     },
-    //     participationPoints: true,
-    //     reviewsDetail: [
-    //         {
-    //             stars: 5,
-    //             type: DetailTypeEnum.entairainment
-    //         },
-    //         {
-    //             stars: 3.8,
-    //             type: DetailTypeEnum.service
-    //         },
-    //         {
-    //             stars: 4.7,
-    //             type: DetailTypeEnum.place
-    //         },
-    //         {
-    //             stars: 3.2,
-    //             type: DetailTypeEnum.quality
-    //         }
-    //     ],
-    //     address: {
-    //         address: 'Διονυσίου Αρεοπαγίτου 22',
-    //         city: 'Αθήνα',
-    //         postalCode: '11742',
-    //         coordinates: {
-    //             lat: 37.971625,
-    //             lon: 23.726379
-    //         }
-    //     },
-    //     weeklySchedule: [
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 24),
-    //             isOpen: true,
-    //             hasEvent: false,
-    //             event: null,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 9,
-    //                     price: 100,
-    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                    }
+                ],
+                event: {
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: 8,
+        storeType: StoreTypeIdEnum.BARS,
+        name: 'Bar Both',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 20,
+        peopleEnabled: true,
+        floorPlanEnabled: true,
+        floorPlan: {
+            maxSeats: 4,
+            plan: SVGTEST,
+            seats: {
+                seatsNumber: 44,
+                seatsInfo: [
+                    {
+                        id: 'g1',
+                        name: 'Εσωτερικός χώρος',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g2',
+                        name: 'Έξωτερικός χώρος',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g3',
+                        name: 'Ταράτσα',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g4',
+                        name: 'Αυλή',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 2,
+                                maxPeople: 3,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        info: {
+            about: 'Ο Bar Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2111111111', '2122222222', '2133333333'],
+            facebook: 'facebook',
+            instagram: 'instagram'
+        },
+        barSeats: {
+            maxSeats: 4,
+            barSeatsInfo: [
+                {
+                    id: 1,
+                    name: 'Εσωτερικός χώρος',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b4',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.SOFA
+                        },
+                        {
+                            infoId: 'b5',
+                            people: '6-9 άτομα',
+                            minPeople: 6,
+                            maxPeople: 9,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.BARSEAT
+                        },
+                        {
+                            infoId: 'b6',
+                            people: '9 άτομα',
+                            minPeople: 9,
+                            maxPeople: 9,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: 'Έξωτερικός χώρος',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b1',
+                            people: '6 άτομα',
+                            minPeople: 6,
+                            maxPeople: 6,
+                            minPrice: 60,
+                            seatName: BarSeatsNameEnum.SOFA
+                        },
+                        {
+                            infoId: 'b2',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 80,
+                            seatName: BarSeatsNameEnum.TABLE
+                        },
+                        {
+                            infoId: 'b3',
+                            people: '6-8 άτομα',
+                            minPeople: 6,
+                            maxPeople: 8,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.TABLE
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: 'Ταράτσα',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b7',
+                            people: '3 άτομα',
+                            minPeople: 3,
+                            maxPeople: 3,
+                            minPrice: 0,
+                            seatName: BarSeatsNameEnum.STAND
+                        },
+                        {
+                            infoId: 'b8',
+                            people: '2-3 άτομα',
+                            minPeople: 2,
+                            maxPeople: 3,
+                            minPrice: 30,
+                            seatName: BarSeatsNameEnum.BARSEAT
+                        },
+                        {
+                            infoId: 'b9',
+                            people: '10 άτομα',
+                            minPeople: 10,
+                            maxPeople: 10,
+                            minPrice: 100,
+                            seatName: BarSeatsNameEnum.SOFA
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    name: 'Αυλή',
+                    barSeatsInfoDetails: [
+                        {
+                            infoId: 'b10',
+                            people: '8 άτομα-',
+                            minPeople: 8,
+                            maxPeople: 8,
+                            minPrice: 80,
+                            seatName: BarSeatsNameEnum.TABLE
+                        },
+                        {
+                            infoId: 'b11',
+                            people: '5 άτομα-',
+                            minPeople: 5,
+                            maxPeople: 5,
+                            minPrice: 50,
+                            seatName: BarSeatsNameEnum.STAND
+                        },
+                        {
+                            infoId: 'b12',
+                            people: '4 άτομα-',
+                            minPeople: 4,
+                            maxPeople: 4,
+                            minPrice: 40,
+                            seatName: BarSeatsNameEnum.STAND
+                        }
+                    ]
+                },
+            ]
+        },
+        participationPoints: true,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
+            }
+        ],
+        address: {
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
+            coordinates: {
+                lat: 37.971625,
+                lon: 23.726379
+            }
+        },
+        weeklySchedule: [
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 24),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
   
-    //                 },
-    //             ],
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Mainstream Ελληνικα'
-    //                 },
-    //                 {
-    //                     id: 2,
-    //                     name: 'Λαικα'
-    //                 },
-    //                 {
-    //                     id: 3,
-    //                     name: 'Τσιφτετέλια'
-    //                 }
-    //             ] ,
-    //             people: 0,
-    //             price: 0,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '30'
-    //                 },
-    //             ]
-    //         },
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 25),
-    //             isOpen: true,
-    //             hasEvent: false,
-    //             event: null,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 9,
-    //                     price: 100,
-    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 25),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
   
-    //                 },
-    //             ],
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Mainstream Ελληνικα'
-    //                 },
-    //                 {
-    //                     id: 2,
-    //                     name: 'Λαικα'
-    //                 },
-    //                 {
-    //                     id: 3,
-    //                     name: 'Τσιφτετέλια'
-    //                 }
-    //             ] ,
-    //             people: 0,
-    //             price: 0,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '30'
-    //                 },
-    //             ]
-    //         },
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 26),
-    //             isOpen: true,
-    //             hasEvent: true,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 10,
-    //                     price: 90,
-    //                     description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 26),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
   
   
-    //                 }
-    //             ],
-    //             event: {
-    //                 eventName: 'Ξανά Private night',
-    //                 eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
-    //                 eventImg: LOGO_IMAGE
-    //             },
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Jazz'
-    //                 }
-    //             ] ,
-    //             people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
-    //             price: 0,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 }
-    //             ]
-    //         }
-    //     ]
-    // },
-    // {
-    //     id: 9,
-    //     storeType: StoreTypeIdEnum.BAR_CLUBS,
-    //     name: 'Bar Both as Club',
-    //     attachmentId: BARS_IMAGE,
-    //     bannerId: BANNER_BAR,
-    //     stars: 4.5,
-    //     starsCount: 2345,
-    //     storeOpen: true,
-    //     maxPeople: 20,
-    //     peopleEnabled: true,
-    //     floorPlanEnabled: true,
-    //     floorPlan: {
-    //         maxSeats: 4,
-    //         plan: SVGTEST,
-    //         seats: {
-    //             seatsNumber: 44,
-    //             seatsInfo: [
-    //                 {
-    //                     id: 'g1',
-    //                     name: 'Εσωτερικός χώρος',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g1_info_1',
-    //                             people: '6-8 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 8,
-    //                             minPrice: 0,
-    //                             seatName: BarSeatsNameEnum.BED
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g2',
-    //                     name: 'Έξωτερικός χώρος',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g2_info_1',
-    //                             people: '6-9 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 9,
-    //                             minPrice: 0,
-    //                             seatName: BarSeatsNameEnum.SUNBEDS
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g3',
-    //                     name: 'Ταράτσα',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g3_info_1',
-    //                             people: '9 άτομα',
-    //                             minPeople: 9,
-    //                             maxPeople: 9,
-    //                             minPrice: 60,
-    //                             seatName: BarSeatsNameEnum.TABLE
-    //                         },
-    //                         {
-    //                             infoId: 'g3_info_2',
-    //                             people: '6 άτομα',
-    //                             minPeople: 6,
-    //                             maxPeople: 6,
-    //                             minPrice: 60,
-    //                             seatName: BarSeatsNameEnum.SUNBEDS
-    //                         }
-    //                     ]
-    //                 },
-    //                 {
-    //                     id: 'g4',
-    //                     name: 'Αυλή',
-    //                     seatInfoDetails: [
-    //                         {
-    //                             infoId: 'g4_info_1',
-    //                             people: '2-3 άτομα',
-    //                             minPeople: 2,
-    //                             maxPeople: 3,
-    //                             minPrice: 30,
-    //                             seatName: BarSeatsNameEnum.POUF
-    //                         }
-    //                     ]
-    //                 }
-    //             ]
-    //         }
-    //     },
-    //     info: {
-    //         about: 'Το Bar Both as Club υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-    //         terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
-    //         phone: ['2111111111', '2122222222', '2133333333'],
-    //         facebook: 'facebook',
-    //         instagram: 'instagram'
-    //     },
-    //     participationPoints: true,
-    //     reviewsDetail: [
-    //         {
-    //             stars: 5,
-    //             type: DetailTypeEnum.entairainment
-    //         },
-    //         {
-    //             stars: 3.8,
-    //             type: DetailTypeEnum.service
-    //         },
-    //         {
-    //             stars: 4.7,
-    //             type: DetailTypeEnum.place
-    //         },
-    //         {
-    //             stars: 3.2,
-    //             type: DetailTypeEnum.quality
-    //         }
-    //     ],
-    //     address: {
-    //         address: 'Διονυσίου Αρεοπαγίτου 22',
-    //         city: 'Αθήνα',
-    //         postalCode: '11742',
-    //         coordinates: {
-    //             lat: 37.971625,
-    //             lon: 23.726379
-    //         }
-    //     },
-    //     weeklySchedule: [
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 25),
-    //             isOpen: true,
-    //             hasEvent: false,
-    //             event: null,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 9,
-    //                     price: 100,
-    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-    //                     beverageNum: 1,
-                        // beverageType: BeverageTypeEnum.BOTTLE
+                    }
+                ],
+                event: {
+                    eventName: 'Ξανά Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 0, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: 9,
+        storeType: StoreTypeIdEnum.BAR_CLUBS,
+        name: 'Bar Both as Club',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 20,
+        peopleEnabled: true,
+        floorPlanEnabled: true,
+        floorPlan: {
+            maxSeats: 4,
+            plan: SVGTEST,
+            seats: {
+                seatsNumber: 44,
+                seatsInfo: [
+                    {
+                        id: 'g1',
+                        name: 'Εσωτερικός χώρος',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g1_info_1',
+                                people: '6-8 άτομα',
+                                minPeople: 6,
+                                maxPeople: 8,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.BED
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g2',
+                        name: 'Έξωτερικός χώρος',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g2_info_1',
+                                people: '6-9 άτομα',
+                                minPeople: 6,
+                                maxPeople: 9,
+                                minPrice: 0,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g3',
+                        name: 'Ταράτσα',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g3_info_1',
+                                people: '9 άτομα',
+                                minPeople: 9,
+                                maxPeople: 9,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.TABLE
+                            },
+                            {
+                                infoId: 'g3_info_2',
+                                people: '6 άτομα',
+                                minPeople: 6,
+                                maxPeople: 6,
+                                minPrice: 60,
+                                seatName: BarSeatsNameEnum.SUNBEDS
+                            }
+                        ]
+                    },
+                    {
+                        id: 'g4',
+                        name: 'Αυλή',
+                        seatInfoDetails: [
+                            {
+                                infoId: 'g4_info_1',
+                                people: '2-3 άτομα',
+                                minPeople: 2,
+                                maxPeople: 3,
+                                minPrice: 30,
+                                seatName: BarSeatsNameEnum.POUF
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        info: {
+            about: 'Το Bar Both as Club υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2111111111', '2122222222', '2133333333'],
+            facebook: 'facebook',
+            instagram: 'instagram'
+        },
+        participationPoints: true,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
+            }
+        ],
+        address: {
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
+            coordinates: {
+                lat: 37.971625,
+                lon: 23.726379
+            }
+        },
+        weeklySchedule: [
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 25),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                        beverageNum: 1,
+                        beverageType: BeverageTypeEnum.BOTTLE
   
-    //                 },
-    //             ],
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Mainstream Ελληνικα'
-    //                 },
-    //                 {
-    //                     id: 2,
-    //                     name: 'Λαικα'
-    //                 },
-    //                 {
-    //                     id: 3,
-    //                     name: 'Τσιφτετέλια'
-    //                 }
-    //             ] ,
-    //             people: 4,
-    //             price: 400,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '30'
-    //                 },
-    //             ]
-    //         },
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 27),
-    //             isOpen: true,
-    //             hasEvent: false,
-    //             event: null,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 9,
-    //                     price: 100,
-    //                     description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 4,
+                price: 400,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 27),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
   
-    //                     beverageNum: 1
-    //                 },
-    //             ],
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Mainstream Ελληνικα'
-    //                 },
-    //                 {
-    //                     id: 2,
-    //                     name: 'Λαικα'
-    //                 },
-    //                 {
-    //                     id: 3,
-    //                     name: 'Τσιφτετέλια'
-    //                 }
-    //             ] ,
-    //             people: 6,
-    //             price: 80,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '12',
-    //                     minutes: '30'
-    //                 },
-    //             ]
-    //         },
-    //         {
-    //             workingHours: '21:00 - 03:00',
-    //             day: new Date(2022, todayMonth, 28),
-    //             isOpen: true,
-    //             hasEvent: true,
-    //             deals: [
-    //                 {
-    //                     id: 1,
-    //                     maxPeople: 12,
-    //                     price: 240,
-    //                     description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-    //                     beverageNum: 3
+                        beverageNum: 1
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 6,
+                price: 80,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30'
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 12,
+                        price: 240,
+                        description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
+                        beverageNum: 3
   
-    //                 },
-    //             ],
-    //             event: {
-    //                 eventName: 'Blues - Jazz βραδιές',
-    //                 eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
-    //                 eventImg: LOGO_IMAGE
-    //             },
-    //             musics: [
-    //                 {
-    //                     id: 1,
-    //                     name: 'Jazz'
-    //                 }
-    //             ] ,
-    //             people: 8,
-    //             price: 100,
-    //             dayTimes: [
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '22',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '00'
-    //                 },
-    //                 {
-    //                     hours: '23',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '30'
-    //                 },
-    //                 {
-    //                     hours: '0',
-    //                     minutes: '00'
-    //                 }
-    //             ]
-    //         }
-    //     ]
-    // },
+                    },
+                ],
+                event: {
+                    eventName: 'Blues - Jazz βραδιές',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 8,
+                price: 100,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00'
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30'
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00'
+                    }
+                ]
+            }
+        ]
+    },
+    */
     {
         id: 10,
         storeType: StoreTypeIdEnum.BAR_CLUBS,
@@ -9982,8 +9997,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Αθήνα',
             postalCode: '11742',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.940675,
+                lon: 23.692693
             }
         },
         weeklySchedule: [
@@ -10361,8 +10376,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.932655,
+                lon: 23.685720
             }
         },
         weeklySchedule: [
@@ -10960,8 +10975,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Αθήνα',
             postalCode: '11742',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 38.017048,
+                lon: 23.691266
             }
         },
         weeklySchedule: [
@@ -12119,8 +12134,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Αθήνα',
             postalCode: '11742',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 38.027699,
+                lon: 23.697750
             }
         },
         weeklySchedule: [
@@ -13144,8 +13159,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Ζωγράφου',
             postalCode: '157 71',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.982247,
+                lon: 23.745196
             }
         },
         weeklySchedule: [
@@ -13617,8 +13632,8 @@ export let StorePageStoreMock: ListingStore[] = [
             city: 'Αθήνα',
             postalCode: '11742',
             coordinates: {
-                lat: 37.971625,
-                lon: 23.726379
+                lat: 37.968158,
+                lon: 23.766643
             }
         },
         weeklySchedule: [
@@ -14309,6 +14324,580 @@ export let StorePageStoreMock: ListingStore[] = [
                         }
                     ]
                 }
+            }
+        ]
+    },
+    {
+        id: 16,
+        storeType: StoreTypeIdEnum.BAR_RAKADIKA,
+        name: 'Bar Single',
+        attachmentId: BARS_IMAGE,
+        bannerId: BANNER_BAR,
+        stars: 4.5,
+        starsCount: 2345,
+        storeOpen: true,
+        maxPeople: 15,
+        peopleEnabled: true,
+        floorPlanEnabled: false,
+        floorPlan: null,
+        info: {
+            about: 'Το Bar Single υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
+            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            phone: ['2111111111', '2122222222', '2133333333'],
+            facebook: 'facebook',
+            instagram: 'instagram'
+        },
+        participationPoints: true,
+        reviewsDetail: [
+            {
+                stars: 5,
+                type: DetailTypeEnum.entairainment
+            },
+            {
+                stars: 3.8,
+                type: DetailTypeEnum.service
+            },
+            {
+                stars: 4.7,
+                type: DetailTypeEnum.place
+            },
+            {
+                stars: 3.2,
+                type: DetailTypeEnum.quality
+            }
+        ],
+        address: {
+            address: 'Διονυσίου Αρεοπαγίτου 22',
+            city: 'Αθήνα',
+            postalCode: '11742',
+            coordinates: {
+                lat: 37.891353,
+                lon: 23.732494
+            }
+        },
+        weeklySchedule: [
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 15),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 1,
+                price: 10,
+                dayTimes: [
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '0',
+                        after: true
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '18',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '19',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                        after: false,
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 20),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '0',
+                        after: true
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '18',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '19',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                        after: false,
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 30),
+                isOpen: true,
+                hasEvent: true,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 10,
+                        price: 90,
+                        description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
+
+
+                    }
+                ],
+                event: {
+                    eventName: 'Private night',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Jazz'
+                    }
+                ] ,
+                people: 1, //st bar epeidi einai ana thesi den tha fainetai kapou i timi ana atomo
+                price: 12,
+                dayTimes: [
+                    {
+                        hours: '13',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '14',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '15',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '16',
+                        minutes: '0',
+                        after: true
+                    },
+                    {
+                        hours: '17',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '18',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '19',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '20',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '21',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                        after: false,
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 10),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 1,
+                price: 12,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                        after: true
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        after: false
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 28),
+                isOpen: true,
+                hasEvent: false,
+                event: null,
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+
+
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 1,
+                price: 10,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                        after: true
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        after: false
+                    },
+                ]
+            },
+            {
+                workingHours: '21:00 - 03:00',
+                day: new Date(2022, todayMonth, 16),
+                isOpen: true,
+                hasEvent: true,
+                event: {
+                    eventName: 'Τα σπαμε ολα',
+                    eventText: 'Το καλύτερο event της πόλης μαζί με τρομερές μουσικές και σίγουρα πολύ χόρό. \n\nΣας περιμένουμε για να περάσουμε μαζί μία από τις καλύτερες βραδιές της ζωή σας',
+                    eventImg: LOGO_IMAGE
+                },
+                deals: [
+                    {
+                        id: 1,
+                        maxPeople: 9,
+                        price: 100,
+                        description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
+                    },
+                ],
+                musics: [
+                    {
+                        id: 1,
+                        name: 'Mainstream Ελληνικα'
+                    },
+                    {
+                        id: 2,
+                        name: 'Λαικα'
+                    },
+                    {
+                        id: 3,
+                        name: 'Τσιφτετέλια'
+                    }
+                ] ,
+                people: 0,
+                price: 0,
+                dayTimes: [
+                    {
+                        hours: '22',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '22',
+                        minutes: '30',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '00',
+                        after: false,
+                    },
+                    {
+                        hours: '23',
+                        minutes: '30',
+                        after: false,
+                    },
+                    {
+                        hours: '0',
+                        minutes: '30',
+                        after: true
+                    },
+                    {
+                        hours: '0',
+                        minutes: '00',
+                        after: true
+                    },
+                    {
+                        hours: '12',
+                        minutes: '00',
+                        after: false
+                    },
+                    {
+                        hours: '12',
+                        minutes: '30',
+                        after: false
+                    },
+                ]
             }
         ]
     },
@@ -16357,8 +16946,8 @@ export let SearchListingStores: ListingStores[] = [
         city: 'Αθήνα',
         stars: 2,
         starsCount: 7,
-        hasParties: true,
-        hasDeals: true,
+        hasParties: false,
+        hasDeals: false,
         attachmentId: CLUBS_IMAGE,
         minimumReservationPrice: 62,
         minimumReservationPersons: 5,
@@ -16411,7 +17000,7 @@ export let SearchListingStores: ListingStores[] = [
         minimumReservationPrice: 65,
         minimumReservationPersons: 5,
         storeType: StoreTypeIdEnum.BARS,
-        isOpen: false,
+        isOpen: true,
         createDate: new Date(),
         online: true
     },
@@ -16435,7 +17024,7 @@ export let SearchListingStores: ListingStores[] = [
 
 export let POINTS_CONFIGURATION: PointsConfiguration[] = [
     {
-        storeType: 0,
+        storeId: 0,
         text: 'Πρώτη κράτηση',
         value: 300
     },
@@ -16445,32 +17034,32 @@ export let POINTS_CONFIGURATION: PointsConfiguration[] = [
     //     value: 250
     // },
     {
-        storeType: 0,
+        storeId: 0,
         text: 'Κριτική',
         value: 20
     },
     {
-        storeType: 3,
+        storeId: StoreTypeIdEnum.LIVESTAGES,
         text: 'Μπουζούκια',
         value: 250
     },
     {
-        storeType: 1,
+        storeId: StoreTypeIdEnum.CLUBS,
         text: 'Clubs',
         value: 150
     },
     {
-        storeType: 5,
+        storeId: StoreTypeIdEnum.BEACH_BARS,
         text: 'Beach Bars',
         value: 150
     },
     {
-        storeType: 4,
+        storeId: StoreTypeIdEnum.BARS,
         text: 'Bars',
         value: 100
     },
     {
-        storeType: 2,
+        storeId: StoreTypeIdEnum.RAKADIKA,
         text: 'Ρακάδικα',
         value: 100
     },
@@ -16538,62 +17127,62 @@ export let POINTS_CONFIGURATION: PointsConfiguration[] = [
 
 export let POINTS_OFFERS: PointsConfiguration[] = [
     {
-        storeType: 1,
+        storeId: 1,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        storeType: 1,
+        storeId: 1,
         text: 'Κερδίζετε 2 μπουκάλια',
         value: 3000
     },
     {
-        storeType: 1,
+        storeId: 1,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 1,
+        storeId: 1,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 2,
+        storeId: 2,
         text: 'Κερδίζετε 35% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        storeType: 2,
+        storeId: 2,
         text: 'Κερδίζετε 1.5 μπουκάλια',
         value: 3000
     },
     {
-        storeType: 2,
+        storeId: 2,
         text: 'Έχετε έκπτωση 22€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 2,
+        storeId: 2,
         text: 'Έχετε έκπτωση 12€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 3,
+        storeId: 3,
         text: 'Κερδίζετε 40% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        storeType: 3,
+        storeId: 3,
         text: 'Κερδίζετε 4 λίτρα κρασί της επιλογής σας',
         value: 3000
     },
     {
-        storeType: 3,
+        storeId: 3,
         text: 'Έχετε δώρο μία ποικιλία μεγάλη',
         value: 2000
     },
     {
-        storeType: 3,
+        storeId: 3,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
@@ -16608,123 +17197,138 @@ export let POINTS_OFFERS: PointsConfiguration[] = [
     //     value: 3000
     // },
     {
-        storeType: 4,
+        storeId: 4,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 4,
+        storeId: 4,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 5,
+        storeId: 5,
         text: 'Κερδίζετε 30% έκπτωση στον λογαριασμό σας',
         value: 4000
     },
     {
-        storeType: 5,
+        storeId: 5,
         text: 'Κερδίζετε από 1 coctail ολη η παρέα',
         value: 3000
     },
     {
-        storeType: 5,
+        storeId: 5,
         text: 'Κερδίζετε από 1 ποτό όλη η παρέα',
         value: 2000
     },
     {
-        storeType: 5,
+        storeId: 5,
         text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
     {
-        storeType: 6,
+        storeId: 6,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 6,
+        storeId: 6,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 7,
+        storeId: 7,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 7,
+        storeId: 7,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 8,
+        storeId: 8,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 8,
+        storeId: 8,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 9,
+        storeId: 9,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 9,
+        storeId: 9,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 10,
+        storeId: 10,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 10,
+        storeId: 10,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 11,
+        storeId: 11,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 11,
+        storeId: 11,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 12,
+        storeId: 12,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 12,
+        storeId: 12,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 13,
+        storeId: 13,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 13,
+        storeId: 13,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
         value: 1000
     },
     {
-        storeType: 14,
+        storeId: 14,
         text: 'Έχετε έκπτωση 20€ στο μπουκάλι σας',
         value: 2000
     },
     {
-        storeType: 14,
+        storeId: 14,
         text: 'Έχετε έκπτωση 10€ στο μπουκάλι σας',
+        value: 1000
+    },
+    {
+        storeId: 16,
+        text: 'Κερδίζετε από 1 coctail ολη η παρέα',
+        value: 3000
+    },
+    {
+        storeId: 16,
+        text: 'Κερδίζετε από 1 ποτό όλη η παρέα',
+        value: 2000
+    },
+    {
+        storeId: 16,
+        text: 'Έχετε έκπτωση 10€ στον λογαριασμό σας',
         value: 1000
     },
 ];
@@ -17202,3 +17806,16 @@ export let RECENT_SEARCH: RecentSearch[] = [
         searchtext: 'text5'
     }
 ];
+
+export let STORES_COORDINATIONS: StoresMap[] = StorePageStoreMock.map(s => {
+    return {
+        id: s.id,
+        name: s.name,
+        attachmentId: s.attachmentId,
+        address: s.address,
+        stars: s.stars,
+        starsCount: s.starsCount,
+        storeType: s.storeType,
+        info: s.info
+    }
+});

@@ -51,7 +51,7 @@ export class StoreStep3Service {
         }
 
         if(participationPoints) {
-            let points = POINTS_OFFERS.filter(p => p.storeType === storeId);
+            let points = POINTS_OFFERS.filter(p => p.storeId === storeId);
             return of(points)
             // return this.appHttpClient.get(environment.endpoints.store.pointsConfiguration + '/' + storeType, options)
             .pipe(

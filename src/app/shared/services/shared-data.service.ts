@@ -4,7 +4,7 @@ import { catchError, delay, map, switchMap, take, tap } from "rxjs/operators";
 import { MusicFilters } from "../models/music-filters.model";
 import { Music } from "../models/Music.model";
 import * as moment from 'moment';
-import { HOME_PAGE_IMAGES, MUSIC, NEW_ENTRY_EVENTS, NEW_ENTRY_STORES, NOTIFICATIONS } from "./mock-data.service";
+import { HOME_PAGE_IMAGES, MUSIC, NEW_ENTRY_EVENTS, NEW_ENTRY_STORES, NOTIFICATIONS, STORES_COORDINATIONS } from "./mock-data.service";
 import { ListingStores } from "../models/listingStores.model";
 import { AuthService } from "src/app/auth/auth.service";
 import { ErrorCodesEnum } from "../models/enums.model";
@@ -13,6 +13,7 @@ import { environment } from "src/environments/environment";
 import { Notifications } from "../models/Notifications.model";
 import * as _ from 'lodash';
 import { FeaturedEvents } from "../models/FeaturedEvents.model";
+import { StoresMap } from "../models/StoresMap.model";
 
 
 @Injectable({ providedIn: "root" })
@@ -161,5 +162,9 @@ export class SharedDataService {
           return EMPTY;
         })
       );
+    }
+
+    fetchStoreCoordinations(): Observable<StoresMap[]> {
+      return of(STORES_COORDINATIONS).pipe(delay(1500));
     }
 }

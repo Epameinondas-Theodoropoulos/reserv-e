@@ -143,6 +143,7 @@
       <ion-item-group 
       *ngIf="
         storeType === storeTypeIdEnum.RAKADIKA ||
+        storeType === storeTypeIdEnum.BAR_RAKADIKA ||
         (storeType === storeTypeIdEnum.LIVESTAGES && !store.floorPlanEnabled && store.peopleEnabled) ||
         (storeType === storeTypeIdEnum.CLUBS && !store.floorPlanEnabled && store.peopleEnabled) ||
         (storeType === storeTypeIdEnum.BAR_CLUBS && !store.floorPlanEnabled && store.peopleEnabled)"
@@ -176,7 +177,7 @@
               </div>
             </ion-col>
           </ion-row>
-          <ion-row *ngIf="storeType !== storeTypeIdEnum.RAKADIKA">
+          <ion-row *ngIf="storeType !== storeTypeIdEnum.RAKADIKA && storeType !== storeTypeIdEnum.BAR_RAKADIKA">
             <ion-col size="7">
               <ion-item class="item-margin-start labels" lines="none">
                 <fa-icon size="1x" class="wine-icon" slot="start" [icon]="['fas', 'wine-bottle']"></fa-icon>
@@ -195,7 +196,7 @@
       <div *ngIf="
 
         storeType === storeTypeIdEnum.RAKADIKA ||
-
+        storeType === storeTypeIdEnum.BAR_RAKADIKA ||
         (storeType === storeTypeIdEnum.LIVESTAGES && selectedSegment === floorPlanChoicesEnum.PEOPLE) ||
         (storeType === storeTypeIdEnum.CLUBS && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
         (storeType === storeTypeIdEnum.BAR_CLUBS && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
@@ -221,11 +222,11 @@
               1 <fa-icon size="1x" class="wine-icon-result" [icon]="['fas', 'wine-bottle']"></fa-icon> ανά {{storeSchedule?.people}} άτομα 
             </ion-label>
 
-            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.RAKADIKA && storeSchedule?.price > 0"> 
+            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.RAKADIKA || storeType === storeTypeIdEnum.BAR_RAKADIKA) && storeSchedule?.price > 0"> 
               {{ peopleNum }} άτομο x {{storeSchedule?.price}}€
             </ion-label>
             
-            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && storeType === storeTypeIdEnum.RAKADIKA && storeSchedule?.price <= 0"> 
+            <ion-label class="consum-text ion-text-right" slot="end" *ngIf="storeSchedule && (storeType === storeTypeIdEnum.RAKADIKA || storeType === storeTypeIdEnum.BAR_RAKADIKA) && storeSchedule?.price <= 0"> 
               Καμία ελάχιστη κατανάλωση
             </ion-label>
           </div>
@@ -245,6 +246,7 @@
       <app-deals-party-live
         *ngIf="
         storeType === storeTypeIdEnum.RAKADIKA || 
+        storeType === storeTypeIdEnum.BAR_RAKADIKA ||
         (storeType === storeTypeIdEnum.LIVESTAGES && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
         (storeType === storeTypeIdEnum.CLUBS && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
         (storeType === storeTypeIdEnum.BAR_CLUBS && selectedSegment === floorPlanChoicesEnum.PEOPLE) || 
@@ -474,26 +476,10 @@
 
 
 <ion-footer>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.CLUBS || storeType === storeTypeIdEnum.BAR_CLUBS" expand="full" (click)="continueStep3()"
-  [disabled]="continueDisabled()" > 
-  <!-- C BC -->
+  <ion-button expand="full" (click)="continueStep3()" [disabled]="continueDisabled()" > 
     Συνέχεια 
   </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.RAKADIKA" expand="full" (click)="continueStep3()"
-  [disabled]="continueDisabled()" > 
-  <!-- R -->
-    Συνέχεια 
-  </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.LIVESTAGES" expand="full" (click)="continueStep3()"
-  [disabled]="continueDisabled()" > 
-  <!-- L -->
-    Συνέχεια 
-  </ion-button>
-  <ion-button *ngIf="storeType === storeTypeIdEnum.BARS || storeType === storeTypeIdEnum.CLUBS_BARS" expand="full" (click)="continueStep3()"
-  [disabled]="continueDisabled()" > 
-  <!-- B CB -->
-    Συνέχεια 
-  </ion-button>
+
 </ion-footer>
 
 

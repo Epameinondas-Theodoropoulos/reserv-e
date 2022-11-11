@@ -17,6 +17,7 @@ import { ReviewResp } from '../../models/Review.model';
 import { ClassificationStars } from '../../models/Classification.model';
 import { StorageService } from '../../services/storage.service';
 import { Days } from '../../models/Days.model';
+import { MARKER_ARROW } from '../../services/Files.service';
 
 declare var google;
 @Component({
@@ -168,6 +169,7 @@ export class InfoPage implements OnInit, OnDestroy {
       position: position,
       title: this.store.name ,//tooltip,
       animation: google.maps.Animation.DROP,
+      icon: MARKER_ARROW
     } 
     );
 
@@ -177,9 +179,7 @@ export class InfoPage implements OnInit, OnDestroy {
 
   addInfoWindowToMarker(marker): void {
     const infoWindowContent = '<ion-chip id="content" style="--color: #694dcf; --background: black; font-weight: bold;">' + 
-                                '<ion-label>' + 
                                 marker.title +
-                                '</ion-label>' +
                               '</ion-chip>';
    
     this.infoWindow = new google.maps.InfoWindow({
