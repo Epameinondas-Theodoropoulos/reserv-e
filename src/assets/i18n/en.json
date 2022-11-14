@@ -20,7 +20,7 @@
       "DRINK": "Drink",
       "HOOKAH":"Hookah"
     },
-    "BAR_SEATS":{
+    "SEATS":{
       "STAND":"Stand",
       "SOFA":"Sofa",
       "TABLE":"Table",

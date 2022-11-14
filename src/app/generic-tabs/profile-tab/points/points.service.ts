@@ -41,7 +41,7 @@ export class PointsService {
     // }
 
     fetchPoints(): Observable<number> {
-        return this.authService.points;
+        return of(300); //this.authService.points;
     }
 
     fetchReservations(): Observable<Reservations[]> {
@@ -82,8 +82,8 @@ export class PointsService {
     }
 
     fetchAllPointsOffersOneEndPoint(): Observable<PointsOffers> {
-        // return of(POINTS_CONFIGURATION)
-        return this.http.get<PointsConfiguration[]>(environment.officialDomain + environment.endpoints.profile.pointsEarned)
+        return of(POINTS_CONFIGURATION)
+        // return this.http.get<PointsConfiguration[]>(environment.officialDomain + environment.endpoints.profile.pointsEarned)
         .pipe(
             map((allPointsArr: PointsConfiguration[]) => {
                 if( !allPointsArr || allPointsArr.length < 1) {
@@ -95,6 +95,7 @@ export class PointsService {
                     points: allPoints,
                     pointsInfo: pointsInfo
                 }
+                debugger;
                 return pointsOffers;
             }),
             catchError(error => {

@@ -65,6 +65,7 @@ export class InfoPage implements OnInit, OnDestroy {
   terms: string;
   page_number: number = 1;
   page_limit: number = 5;
+  reviewsLoadingCtrl;
 
   constructor (
     private infoServiceService: InfoServiceService,
@@ -80,6 +81,7 @@ export class InfoPage implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
+    // this.loadingControl();
     this.days = this.storesService.days;
     this.isLoading = true;
     this.isLoadingReviews = true;
@@ -228,6 +230,7 @@ export class InfoPage implements OnInit, OnDestroy {
   getReviews(isFirstLoad, event): void {
     if (!isFirstLoad) {
       this.isLoadingReviews = true;
+      // this.loadingPresent();
     }
     
     this.loadingCtrl.create({keyboardClose: true}).then(loadingEl => {
@@ -249,10 +252,28 @@ export class InfoPage implements OnInit, OnDestroy {
 
         this.isLoadingReviews = false;
         loadingEl.dismiss();
+        // if (!isFirstLoad) {
+        //   this.loadingDismiss();
+        // }
+        
       }));
     });
 
   }
+
+  // async loadingControl() {
+  //   this.reviewsLoadingCtrl = await this.loadingCtrl.create({keyboardClose: true});
+  //   return this.reviewsLoadingCtrl;
+  //   // await this.reviewsLoadingCtrl.present();
+  // }
+
+  // async loadingPresent() {
+  //   await this.reviewsLoadingCtrl.present();
+  // }
+
+  // async loadingDismiss() {
+  //   await this.reviewsLoadingCtrl.dismiss();
+  // }
 
   doInfinite(event): void {
     this.getReviews(true, event);

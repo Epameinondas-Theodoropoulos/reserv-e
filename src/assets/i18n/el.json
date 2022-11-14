@@ -20,7 +20,7 @@
         "DRINK": "Ποτό",
         "HOOKAH":"Ναργιλές"
     },
-    "BAR_SEATS":{
+    "SEATS":{
         "STAND":"Στάντ",
         "SOFA":"Καναπές",
         "TABLE":"Τραπέζι",

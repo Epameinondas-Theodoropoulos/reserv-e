@@ -21,6 +21,7 @@ import { StoresMap } from "../models/StoresMap.model"
 import { BANNER, BANNER_BAR, BANNER_RAKADIKA, BARS_IMAGE, CLUBS_IMAGE, LIVESTAGES_IMAGE, LOGO_IMAGE, RAKADIKA_IMAGE, RECENT_IMAGE_1, RECENT_IMAGE_2, SVGTEST } from './Files.service'
 
 export let todayMonth = (new Date()).getMonth();
+export let todayYear = (new Date()).getFullYear();
 
 export let ValidReservations: Reservation = {
     id: 1,
@@ -302,8 +303,8 @@ export let storesTabStores: ListingStores[] = [
         hasParties: true,
         hasDeals: true,
         attachmentId: LIVESTAGES_IMAGE,
-        minimumReservationPrice: 120,
-        minimumReservationPersons: 5,
+        minimumReservationPrice: 520,
+        minimumReservationPersons: 8,
         storeType: StoreTypeIdEnum.LIVESTAGES,
         isOpen: true,
         createDate: new Date(),
@@ -1251,7 +1252,7 @@ export let StorePageStoreMock: ListingStore[] = [
         floorPlan: null,
         info: {
             about: 'Το Club υπάρχει εδω και 15 χρόνια. \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'https://www.facebook.com/',
             instagram: 'https://www.instagram.com/'
@@ -1287,7 +1288,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 1),
+                day: new Date(todayYear, todayMonth, 1),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -1348,7 +1349,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 2),
+                day: new Date(todayYear, todayMonth, 2),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1417,7 +1418,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 4),
+                day: new Date(todayYear, todayMonth, 4),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1478,7 +1479,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 5),
+                day: new Date(todayYear, todayMonth, 5),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1547,7 +1548,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 7),
+                day: new Date(todayYear, todayMonth, 7),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1608,7 +1609,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 8),
+                day: new Date(todayYear, todayMonth, 8),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1678,7 +1679,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 9),
+                day: new Date(todayYear, todayMonth, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1756,7 +1757,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1817,7 +1818,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 11),
+                day: new Date(todayYear, todayMonth, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1887,7 +1888,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 12),
+                day: new Date(todayYear, todayMonth, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -1966,7 +1967,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 13),
+                day: new Date(todayYear, todayMonth, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2027,7 +2028,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 14),
+                day: new Date(todayYear, todayMonth, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2097,7 +2098,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 15),
+                day: new Date(todayYear, todayMonth, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2175,7 +2176,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 16),
+                day: new Date(todayYear, todayMonth, 16),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2236,7 +2237,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 17),
+                day: new Date(todayYear, todayMonth, 17),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2306,7 +2307,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 18),
+                day: new Date(todayYear, todayMonth, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2384,7 +2385,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 20),
+                day: new Date(todayYear, todayMonth, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2464,7 +2465,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 21),
+                day: new Date(todayYear, todayMonth, 21),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2552,7 +2553,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 22),
+                day: new Date(todayYear, todayMonth, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2640,7 +2641,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 24),
+                day: new Date(todayYear, todayMonth, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -2700,7 +2701,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
+                day: new Date(todayYear, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2761,7 +2762,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 26),
+                day: new Date(todayYear, todayMonth, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2831,7 +2832,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 27),
+                day: new Date(todayYear, todayMonth, 27),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2909,7 +2910,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 29),
+                day: new Date(todayYear, todayMonth, 29),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -2979,7 +2980,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3057,7 +3058,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 31),
+                day: new Date(todayYear, todayMonth, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3135,7 +3136,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 19),
+                day: new Date(todayYear, todayMonth, 19),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -3841,7 +3842,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -3877,7 +3878,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4561,7 +4562,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 11),
+                day: new Date(todayYear, todayMonth, 11),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4641,7 +4642,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 12),
+                day: new Date(todayYear, todayMonth, 12),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4719,7 +4720,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 22),
+                day: new Date(todayYear, todayMonth, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4807,7 +4808,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -4895,7 +4896,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5034,7 +5035,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5086,7 +5087,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 15),
+                day: new Date(todayYear, todayMonth, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5147,7 +5148,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
+                day: new Date(todayYear, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5209,7 +5210,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 20),
+                day: new Date(todayYear, todayMonth, 20),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5271,7 +5272,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5333,7 +5334,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -5418,8 +5419,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5430,8 +5431,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5442,15 +5443,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5461,8 +5462,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5473,8 +5474,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5485,8 +5486,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5497,15 +5498,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5516,8 +5517,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5528,8 +5529,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5540,8 +5541,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5552,15 +5553,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5571,8 +5572,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5583,8 +5584,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5596,7 +5597,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g2_info_1',
                                 people: '5-6 ατόμα',
-                                minPeople: 5,
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5607,15 +5608,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5626,8 +5627,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5638,8 +5639,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5650,8 +5651,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5662,15 +5663,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5681,8 +5682,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5693,8 +5694,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5705,8 +5706,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5717,15 +5718,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5736,8 +5737,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5748,8 +5749,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5760,8 +5761,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5772,15 +5773,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5791,8 +5792,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5803,8 +5804,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5815,8 +5816,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5827,15 +5828,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5846,8 +5847,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5858,8 +5859,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5870,8 +5871,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5882,15 +5883,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5901,8 +5902,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5913,8 +5914,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5925,8 +5926,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 56,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5937,15 +5938,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -5956,8 +5957,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -5968,8 +5969,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -5980,8 +5981,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -5992,15 +5993,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -6011,8 +6012,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -6023,7 +6024,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -6059,7 +6060,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 9),
+                day: new Date(todayYear, todayMonth, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -6126,7 +6127,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6803,7 +6804,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 22),
+                day: new Date(todayYear, todayMonth, 22),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6875,7 +6876,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 19),
+                day: new Date(todayYear, todayMonth, 19),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -6955,7 +6956,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -7035,7 +7036,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -7130,7 +7131,7 @@ export let StorePageStoreMock: ListingStore[] = [
         floorPlan: null,
         info: {
             about: 'Ο Bar υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -7144,17 +7145,17 @@ export let StorePageStoreMock: ListingStore[] = [
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b4',
-                            people: '6-10 άτομα',
-                            minPeople: 6,
+                            people: '10 άτομα',
+                            minPeople: 10,
                             maxPeople: 10,
-                            minPrice: 0,
+                            minPrice: 1000,
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
                             infoId: 'b5',
-                            people: '6-9 άτομα',
+                            people: '6 άτομα',
                             minPeople: 6,
-                            maxPeople: 9,
+                            maxPeople: 6,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.BARSEAT
                         },
@@ -7163,7 +7164,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             people: '10 άτομα',
                             minPeople: 10,
                             maxPeople: 10,
-                            minPrice: 60,
+                            minPrice: 120,
                             seatName: BarSeatsNameEnum.TABLE
                         }
                     ]
@@ -7182,18 +7183,18 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b2',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 80,
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
                             infoId: 'b3',
-                            people: '6-10 άτομα',
-                            minPeople: 6,
+                            people: '10 άτομα',
+                            minPeople: 10,
                             maxPeople: 10,
-                            minPrice: 0,
+                            minPrice: 100,
                             seatName: BarSeatsNameEnum.TABLE
                         }
                     ]
@@ -7212,8 +7213,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b8',
-                            people: '2-3 άτομα',
-                            minPeople: 2,
+                            people: '3 άτομα',
+                            minPeople: 3,
                             maxPeople: 3,
                             minPrice: 30,
                             seatName: BarSeatsNameEnum.BARSEAT
@@ -7291,7 +7292,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 15),
+                day: new Date(todayYear, todayMonth, 15),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -7391,7 +7392,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 20),
+                day: new Date(todayYear, todayMonth, 20),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -7491,7 +7492,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -7587,7 +7588,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -7662,7 +7663,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -7737,7 +7738,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 16),
+                day: new Date(todayYear, todayMonth, 16),
                 isOpen: true,
                 hasEvent: true,
                 event: {
@@ -7820,16 +7821,16 @@ export let StorePageStoreMock: ListingStore[] = [
                             barSeatsInfoDetails: [
                                 {
                                     infoId: 'b4',
-                                    people: '6-8 άτομα',
-                                    minPeople: 6,
+                                    people: '8 άτομα',
+                                    minPeople: 8,
                                     maxPeople: 8,
                                     minPrice: 0,
                                     seatName: BarSeatsNameEnum.SOFA
                                 },
                                 {
                                     infoId: 'b5',
-                                    people: '6-9 άτομα',
-                                    minPeople: 6,
+                                    people: '9 άτομα',
+                                    minPeople: 9,
                                     maxPeople: 9,
                                     minPrice: 0,
                                     seatName: BarSeatsNameEnum.BARSEAT
@@ -7858,16 +7859,16 @@ export let StorePageStoreMock: ListingStore[] = [
                                 },
                                 {
                                     infoId: 'b2',
-                                    people: '6-8 άτομα',
-                                    minPeople: 6,
+                                    people: '8 άτομα',
+                                    minPeople: 8,
                                     maxPeople: 8,
                                     minPrice: 80,
                                     seatName: BarSeatsNameEnum.TABLE
                                 },
                                 {
                                     infoId: 'b3',
-                                    people: '6-8 άτομα',
-                                    minPeople: 6,
+                                    people: '8 άτομα',
+                                    minPeople: 8,
                                     maxPeople: 8,
                                     minPrice: 0,
                                     seatName: BarSeatsNameEnum.TABLE
@@ -7888,8 +7889,8 @@ export let StorePageStoreMock: ListingStore[] = [
                                 },
                                 {
                                     infoId: 'b8',
-                                    people: '2-3 άτομα',
-                                    minPeople: 2,
+                                    people: '3 άτομα',
+                                    minPeople: 3,
                                     maxPeople: 3,
                                     minPrice: 30,
                                     seatName: BarSeatsNameEnum.BARSEAT
@@ -7932,10 +7933,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 80
                             }
                         ]
                     },
@@ -7944,10 +7945,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 80
                             }
                         ]
                     },
@@ -7956,17 +7957,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 90,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 400,
+                                minPrice: 90,
                             }
                         ]
                     },
@@ -7975,10 +7976,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 100
                             }
                         ]
                     },
@@ -7987,10 +7988,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 120
                             }
                         ]
                     },
@@ -7999,10 +8000,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8011,17 +8012,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 100,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 90,
                             }
                         ]
                     },
@@ -8030,10 +8031,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 80
                             }
                         ]
                     },
@@ -8042,10 +8043,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8054,10 +8055,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8066,17 +8067,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 100,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 90,
                             }
                         ]
                     },
@@ -8085,10 +8086,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 80
                             }
                         ]
                     },
@@ -8097,10 +8098,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8110,9 +8111,9 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g2_info_1',
                                 people: '5-6 ατόμα',
-                                minPeople: 5,
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 120
                             }
                         ]
                     },
@@ -8121,17 +8122,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 120,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 100,
                             }
                         ]
                     },
@@ -8140,10 +8141,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8152,10 +8153,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8164,10 +8165,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8176,17 +8177,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 90,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 80,
                             }
                         ]
                     },
@@ -8195,10 +8196,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8207,10 +8208,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8219,10 +8220,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8231,17 +8232,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 100,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 80,
                             }
                         ]
                     },
@@ -8250,10 +8251,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8262,10 +8263,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8274,10 +8275,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8286,17 +8287,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 90,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 100,
                             }
                         ]
                     },
@@ -8305,10 +8306,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 80
                             }
                         ]
                     },
@@ -8317,10 +8318,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8329,10 +8330,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8341,17 +8342,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 120,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 100,
                             }
                         ]
                     },
@@ -8360,10 +8361,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8372,10 +8373,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8384,10 +8385,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 80
                             }
                         ]
                     },
@@ -8396,17 +8397,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 90,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 80,
                             }
                         ]
                     },
@@ -8415,10 +8416,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8427,10 +8428,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 80
                             }
                         ]
                     },
@@ -8439,10 +8440,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 56,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8451,17 +8452,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 90,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 100,
                             }
                         ]
                     },
@@ -8470,10 +8471,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8482,10 +8483,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 300
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8494,10 +8495,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 350
+                                minPrice: 100
                             }
                         ]
                     },
@@ -8506,17 +8507,17 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
-                                minPrice: 520,
+                                minPrice: 90,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 550,
+                                minPrice: 80,
                             }
                         ]
                     },
@@ -8525,10 +8526,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
-                                minPrice: 551
+                                minPrice: 90
                             }
                         ]
                     },
@@ -8537,7 +8538,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Το Club with Plan υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -8573,7 +8574,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 9),
+                day: new Date(todayYear, todayMonth, 9),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -8629,7 +8630,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -8685,7 +8686,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 18),
+                day: new Date(todayYear, todayMonth, 18),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -8738,7 +8739,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
+                day: new Date(todayYear, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -8791,7 +8792,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -8844,7 +8845,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -8985,7 +8986,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Ο Bar Plan υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -9021,7 +9022,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 23),
+                day: new Date(todayYear, todayMonth, 23),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -9088,7 +9089,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 24),
+                day: new Date(todayYear, todayMonth, 24),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -9143,7 +9144,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
+                day: new Date(todayYear, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -9285,7 +9286,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Ο Bar Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -9446,7 +9447,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 24),
+                day: new Date(todayYear, todayMonth, 24),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -9513,7 +9514,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
+                day: new Date(todayYear, todayMonth, 25),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -9580,7 +9581,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 26),
+                day: new Date(todayYear, todayMonth, 26),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -9722,7 +9723,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Το Bar Both as Club υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -9758,7 +9759,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
+                day: new Date(todayYear, todayMonth, 25),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -9826,7 +9827,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 27),
+                day: new Date(todayYear, todayMonth, 27),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -9893,7 +9894,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -9961,14 +9962,10 @@ export let StorePageStoreMock: ListingStore[] = [
         maxPeople: 20,
         peopleEnabled: true,
         floorPlanEnabled: false,
-        floorPlan: {
-            maxSeats: 0,
-            plan: SVGTEST,
-            seats: null
-        },
+        floorPlan: null,
         info: {
             about: 'Το Bar as Club υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -10004,7 +10001,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 12),
+                day: new Date(todayYear, todayMonth, 12),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -10080,7 +10077,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 13),
+                day: new Date(todayYear, todayMonth, 13),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10142,7 +10139,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 25),
+                day: new Date(todayYear, todayMonth, 25),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10204,7 +10201,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10266,7 +10263,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10340,14 +10337,10 @@ export let StorePageStoreMock: ListingStore[] = [
         maxPeople: 18,
         peopleEnabled: true,
         floorPlanEnabled: false,
-        floorPlan: {
-            maxSeats: 0,
-            plan: SVGTEST,
-            seats: null
-        },
+        floorPlan: null,
         info: {
             about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -10383,7 +10376,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -10450,7 +10443,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 14),
+                day: new Date(todayYear, todayMonth, 14),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10526,7 +10519,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 15),
+                day: new Date(todayYear, todayMonth, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10610,7 +10603,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 22),
+                day: new Date(todayYear, todayMonth, 22),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10694,7 +10687,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10778,7 +10771,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -10874,14 +10867,10 @@ export let StorePageStoreMock: ListingStore[] = [
         maxPeople: 20,
         peopleEnabled: true,
         floorPlanEnabled: false,
-        floorPlan: {
-            maxSeats: 0,
-            plan: null,
-            seats: null
-        },
+        floorPlan: null,
         info: {
             about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -10895,16 +10884,16 @@ export let StorePageStoreMock: ListingStore[] = [
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b4',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
-                            minPrice: 0,
+                            minPrice: 80,
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
                             infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
+                            people: '9 άτομα',
+                            minPeople: 9,
                             maxPeople: 9,
                             minPrice: 120,
                             seatName: BarSeatsNameEnum.TABLE
@@ -10933,16 +10922,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b2',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 80,
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
                             infoId: 'b3',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 90,
                             seatName: BarSeatsNameEnum.TABLE
@@ -10982,7 +10971,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 24),
+                day: new Date(todayYear, todayMonth, 24),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -11055,7 +11044,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -11130,7 +11119,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 31),
+                day: new Date(todayYear, todayMonth, 31),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -11191,7 +11180,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -11252,7 +11241,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 15),
+                day: new Date(todayYear, todayMonth, 15),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -11337,8 +11326,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11351,11 +11340,11 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
-                                minPrice: 0,
-                                seatName: BarSeatsNameEnum.SUNBEDS
+                                minPrice: 100,
+                                seatName: BarSeatsNameEnum.BED
                             }
                         ]
                     },
@@ -11387,10 +11376,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
+                                people: '5 άτομα',
                                 minPeople: 5,
                                 maxPeople: 5,
-                                minPrice: 30,
+                                minPrice: 80,
                                 seatName: BarSeatsNameEnum.POUF
                             }
                         ]
@@ -11401,8 +11390,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11415,10 +11404,10 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
-                                minPrice: 0,
+                                minPrice: 100,
                                 seatName: BarSeatsNameEnum.SUNBEDS
                             }
                         ]
@@ -11451,8 +11440,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11465,8 +11454,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11479,8 +11468,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -11515,8 +11504,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11529,8 +11518,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11543,8 +11532,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -11579,8 +11568,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11593,8 +11582,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11607,8 +11596,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -11643,8 +11632,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11657,8 +11646,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11671,8 +11660,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -11707,8 +11696,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11721,8 +11710,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11735,8 +11724,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -11771,8 +11760,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11785,8 +11774,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11799,8 +11788,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -11835,8 +11824,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11849,8 +11838,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11863,8 +11852,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -11899,8 +11888,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11913,8 +11902,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11927,8 +11916,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -11963,8 +11952,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -11977,8 +11966,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -11991,8 +11980,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -12027,8 +12016,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '2-3 άτομα',
-                                minPeople: 2,
+                                people: '3 άτομα',
+                                minPeople: 3,
                                 maxPeople: 3,
                                 minPrice: 30,
                                 seatName: BarSeatsNameEnum.POUF
@@ -12040,7 +12029,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Ο μύλος υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -12054,16 +12043,16 @@ export let StorePageStoreMock: ListingStore[] = [
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b4',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
                             infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
+                            people: '9 άτομα',
+                            minPeople: 9,
                             maxPeople: 9,
                             minPrice: 120,
                             seatName: BarSeatsNameEnum.TABLE
@@ -12092,16 +12081,16 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b2',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 80,
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
                             infoId: 'b3',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 90,
                             seatName: BarSeatsNameEnum.TABLE
@@ -12141,7 +12130,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 1),
+                day: new Date(todayYear, todayMonth, 1),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -12216,7 +12205,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -12291,7 +12280,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 15),
+                day: new Date(todayYear, todayMonth, 15),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -12366,7 +12355,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 29),
+                day: new Date(todayYear, todayMonth, 29),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -12441,7 +12430,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -12525,8 +12514,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12537,8 +12526,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12549,15 +12538,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -12568,8 +12557,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -12580,8 +12569,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12592,8 +12581,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12604,15 +12593,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -12623,8 +12612,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -12635,8 +12624,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12647,8 +12636,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12659,15 +12648,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -12678,8 +12667,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -12690,8 +12679,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12703,7 +12692,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             {
                                 infoId: 'g2_info_1',
                                 people: '5-6 ατόμα',
-                                minPeople: 5,
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12714,15 +12703,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -12733,8 +12722,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -12745,8 +12734,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12757,8 +12746,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12769,15 +12758,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -12788,8 +12777,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -12800,8 +12789,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12812,8 +12801,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12824,15 +12813,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -12843,8 +12832,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -12855,8 +12844,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12867,8 +12856,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12879,15 +12868,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -12898,8 +12887,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -12910,8 +12899,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12922,8 +12911,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12934,15 +12923,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -12953,8 +12942,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -12965,8 +12954,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -12977,8 +12966,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -12989,15 +12978,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -13008,8 +12997,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -13020,8 +13009,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -13032,8 +13021,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 56,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -13044,15 +13033,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -13063,8 +13052,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -13075,8 +13064,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '4-6 ατόμα',
-                                minPeople: 4,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 300
                             }
@@ -13087,8 +13076,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '5-6 ατόμα',
-                                minPeople: 5,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 350
                             }
@@ -13099,15 +13088,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g3_info_1',
-                                people: '3-6 ατόμα',
-                                minPeople: 3,
+                                people: '6 ατόμα',
+                                minPeople: 6,
                                 maxPeople: 6,
                                 minPrice: 520,
                             },
                             {
                                 infoId: 'g3_info_2',
-                                people: '5-8 ατόμα',
-                                minPeople: 5,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 550,
                             }
@@ -13118,8 +13107,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g4_info_1',
-                                people: '6-8 ατόμα',
-                                minPeople: 6,
+                                people: '8 ατόμα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 551
                             }
@@ -13130,7 +13119,7 @@ export let StorePageStoreMock: ListingStore[] = [
         },
         info: {
             about: 'Το Club Both υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -13166,7 +13155,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 9),
+                day: new Date(todayYear, todayMonth, 9),
                 isOpen: true,
                 hasEvent: true,
                 deals: [],
@@ -13233,7 +13222,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -13296,7 +13285,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 22),
+                day: new Date(todayYear, todayMonth, 22),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -13359,7 +13348,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 19),
+                day: new Date(todayYear, todayMonth, 19),
                 isOpen: true,
                 hasEvent: true,
                 event: {
@@ -13426,7 +13415,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: true,
                 event: {
@@ -13508,7 +13497,7 @@ export let StorePageStoreMock: ListingStore[] = [
         floorPlan: null,
         info: {
             about: 'Ο Bar υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -13522,16 +13511,16 @@ export let StorePageStoreMock: ListingStore[] = [
                     barSeatsInfoDetails: [
                         {
                             infoId: 'b4',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 120,
                             seatName: BarSeatsNameEnum.BED
                         },
                         {
                             infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
+                            people: '9 άτομα',
+                            minPeople: 9,
                             maxPeople: 9,
                             minPrice: 130,
                             seatName: BarSeatsNameEnum.BED
@@ -13560,8 +13549,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         },
                         {
                             infoId: 'b2',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 100,
                             seatName: BarSeatsNameEnum.POUF
@@ -13639,7 +13628,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 15),
+                day: new Date(todayYear, todayMonth, 15),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -13724,7 +13713,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 20),
+                day: new Date(todayYear, todayMonth, 20),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -13809,7 +13798,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -13890,7 +13879,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -13975,7 +13964,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 21),
+                day: new Date(todayYear, todayMonth, 21),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -14060,7 +14049,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -14145,7 +14134,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 16),
+                day: new Date(todayYear, todayMonth, 16),
                 isOpen: true,
                 hasEvent: true,
                 event: {
@@ -14342,7 +14331,7 @@ export let StorePageStoreMock: ListingStore[] = [
         floorPlan: null,
         info: {
             about: 'Το Bar Single υπάρχει εδω και 15 χρόνια \n\nΕίναι ένα στολίδι για την πόλη μας και με την καινούργια του ανακαίνηση θα σας κάνει να περάσετε ακόμη πιο όμορφα',
-            terms: 'Το μαγαζί έχει ενδυματολογικούς περιορισμούς. \n\nΑπαγορευονται οι παντοφλες, οι φορμες, τα σορτσακια και οτι δεν συναυδει με βραδινη ενδυμασία. \n\nΤο μαγαζί εχει δικαιωμα αν δεν παρευρεθειτε μεσα στα επομενα 30 λεπτα απο την ωρα της κρατησης σας, να την απελευθερωσει και να δωσει την θεση αλλου.',
+            terms: 'Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού.',
             phone: ['2111111111', '2122222222', '2133333333'],
             facebook: 'facebook',
             instagram: 'instagram'
@@ -14378,7 +14367,7 @@ export let StorePageStoreMock: ListingStore[] = [
         weeklySchedule: [
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 15),
+                day: new Date(todayYear, todayMonth, 15),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -14478,7 +14467,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 20),
+                day: new Date(todayYear, todayMonth, 20),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -14578,7 +14567,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 30),
+                day: new Date(todayYear, todayMonth, 30),
                 isOpen: true,
                 hasEvent: true,
                 deals: [
@@ -14674,7 +14663,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 10),
+                day: new Date(todayYear, todayMonth, 10),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -14749,7 +14738,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 28),
+                day: new Date(todayYear, todayMonth, 28),
                 isOpen: true,
                 hasEvent: false,
                 event: null,
@@ -14824,7 +14813,7 @@ export let StorePageStoreMock: ListingStore[] = [
             },
             {
                 workingHours: '21:00 - 03:00',
-                day: new Date(2022, todayMonth, 16),
+                day: new Date(todayYear, todayMonth, 16),
                 isOpen: true,
                 hasEvent: true,
                 event: {
@@ -14950,7 +14939,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Club',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, todayMonth, 26, 0, 30),
+        wishDate: new Date(todayYear, todayMonth, 26, 0, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -14991,7 +14980,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Club Both',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, todayMonth, 22, 0, 30),
+        wishDate: new Date(todayYear, todayMonth, 22, 0, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -15032,7 +15021,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ρακάδικο',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, todayMonth, 15, 21, 30),
+        wishDate: new Date(todayYear, todayMonth, 15, 21, 30),
         storeAttachmentId: RAKADIKA_IMAGE,
         storeBannerId: BANNER_RAKADIKA,
         pointswon: 100,
@@ -15073,7 +15062,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Live stage',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, todayMonth, 22, 1, 30),
+        wishDate: new Date(todayYear, todayMonth, 22, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 250,
@@ -15126,7 +15115,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Bar',
         storeType: StoreTypeIdEnum.BARS,
-        wishDate: new Date(2022, todayMonth, 20, 12, 30),
+        wishDate: new Date(todayYear, todayMonth, 20, 12, 30),
         storeAttachmentId: BARS_IMAGE,
         storeBannerId: BANNER_BAR,
         pointswon: 100,
@@ -15209,7 +15198,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     bottles: 0,
     //     storeName: 'Bar Plan',
     //     storeType: StoreTypeIdEnum.BARS,
-    //     wishDate: new Date(2022, todayMonth, 24, 22, 30),
+    //     wishDate: new Date(todayYear, todayMonth, 24, 22, 30),
     //     storeAttachmentId: BARS_IMAGE,
     //     storeBannerId: BANNER_BAR,
     //     pointswon: 250,
@@ -15262,7 +15251,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ρακάδικο',
         storeType: StoreTypeIdEnum.RAKADIKA,
-        wishDate: new Date(2022, todayMonth, 25, 21, 30),
+        wishDate: new Date(todayYear, todayMonth, 25, 21, 30),
         storeAttachmentId: RAKADIKA_IMAGE,
         storeBannerId: BANNER_RAKADIKA,
         pointswon: 100,
@@ -15303,7 +15292,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club Plan',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, 0, 25, 21, 30),
+        wishDate: new Date(todayYear, 0, 25, 21, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -15356,7 +15345,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club Plan',
         storeType: StoreTypeIdEnum.CLUBS,
-        wishDate: new Date(2022, todayMonth, 25, 0, 30),
+        wishDate: new Date(todayYear, todayMonth, 25, 0, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 100,
@@ -15406,7 +15395,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     bottles: 0,
     //     storeName: 'Bar Both as Club',
     //     storeType: StoreTypeIdEnum.BAR_CLUBS,
-    //     wishDate: new Date(2022, todayMonth, 25, 0, 30),
+    //     wishDate: new Date(todayYear, todayMonth, 25, 0, 30),
     //     storeAttachmentId: BARS_IMAGE,
     //     storeBannerId: BANNER_BAR,
     //     pointswon: 250,
@@ -15458,7 +15447,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 2,
         storeName: 'Bar as Club',
         storeType: StoreTypeIdEnum.BAR_CLUBS,
-        wishDate: new Date(2022, todayMonth, 25, 0, 30),
+        wishDate: new Date(todayYear, todayMonth, 25, 0, 30),
         storeAttachmentId: BARS_IMAGE,
         storeBannerId: BANNER_BAR,
         pointswon: 100,
@@ -15499,7 +15488,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 4,
         storeName: 'Live stage as Club',
         storeType: StoreTypeIdEnum.LIVESTAGES,
-        wishDate: new Date(2022, todayMonth, 15, 0, 30),
+        wishDate: new Date(todayYear, todayMonth, 15, 0, 30),
         storeAttachmentId: LIVESTAGES_IMAGE,
         storeBannerId: BANNER,
         pointswon: 250,
@@ -15537,7 +15526,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     bottles: 3,
     //     storeName: 'Bar Both as Club',
     //     storeType: StoreTypeIdEnum.BAR_CLUBS,
-    //     wishDate: new Date(2022, todayMonth, 25, 0, 30),
+    //     wishDate: new Date(todayYear, todayMonth, 25, 0, 30),
     //     storeAttachmentId: BARS_IMAGE,
     //     storeBannerId: BANNER_BAR,
     //     pointswon: 250,
@@ -15574,7 +15563,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     bottles: 0,
     //     storeName: 'Bar Both',
     //     storeType: StoreTypeIdEnum.BARS,
-    //     wishDate: new Date(2022, todayMonth, 24, 22, 30),
+    //     wishDate: new Date(todayYear, todayMonth, 24, 22, 30),
     //     storeAttachmentId: BARS_IMAGE,
     //     storeBannerId: BANNER_BAR,
     //     pointswon: 250,
@@ -15624,7 +15613,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     bottles: 0,
     //     storeName: 'Bar Both',
     //     storeType: StoreTypeIdEnum.BARS,
-    //     wishDate: new Date(2022, todayMonth, 24, 22, 30),
+    //     wishDate: new Date(todayYear, todayMonth, 24, 22, 30),
     //     storeAttachmentId: BARS_IMAGE,
     //     storeBannerId: BANNER_BAR,
     //     pointswon: 250,
@@ -15709,7 +15698,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club Both as Bar',
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        wishDate: new Date(2022, todayMonth, 29, 1, 30),
+        wishDate: new Date(todayYear, todayMonth, 29, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -15764,7 +15753,7 @@ export let ReservationsValidMock: Reservations[] = [
     //     bottles: 0,
     //     storeName: 'Bar Both',
     //     storeType: StoreTypeIdEnum.BARS,
-    //     wishDate: new Date(2022, todayMonth, 24, 22, 30),
+    //     wishDate: new Date(todayYear, todayMonth, 24, 22, 30),
     //     storeAttachmentId: BARS_IMAGE,
     //     storeBannerId: BANNER_BAR,
     //     pointswon: 250,
@@ -15821,7 +15810,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club Both as Bar',
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        wishDate: new Date(2022, todayMonth, 10, 1, 30),
+        wishDate: new Date(todayYear, todayMonth, 10, 1, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -15879,7 +15868,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club as Bar',
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        wishDate: new Date(2022, todayMonth, 24, 12, 30),
+        wishDate: new Date(todayYear, todayMonth, 24, 12, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -15951,7 +15940,7 @@ export let ReservationsValidMock: Reservations[] = [
         bottles: 0,
         storeName: 'Club as Bar',
         storeType: StoreTypeIdEnum.CLUBS_BARS,
-        wishDate: new Date(2022, todayMonth, 30, 12, 30),
+        wishDate: new Date(todayYear, todayMonth, 30, 12, 30),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 150,
@@ -16014,7 +16003,7 @@ export let ReservationsCancelMock: Reservations[] = [
         bottles: 2,
         storeName: 'Club',
         storeType: 1,
-        wishDate: new Date('2021-06-28T23:30:00'),
+        wishDate: new Date(todayYear + '-06-28T23:30:00'),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 0,
@@ -16055,7 +16044,7 @@ export let ReservationsCancelMock: Reservations[] = [
         bottles: 2,
         storeName: 'Club',
         storeType: 1,
-        wishDate: new Date('2021-06-21'),
+        wishDate: new Date(todayYear + '-06-21'),
         storeAttachmentId: CLUBS_IMAGE,
         storeBannerId: BANNER,
         pointswon: 0,
@@ -16095,7 +16084,7 @@ export let ReservationsCancelMock: Reservations[] = [
         bottles: 0,
         storeName: 'Ρακάδικο',
         storeType: 2,
-        wishDate: new Date('2021-06-20T19:30:00'),
+        wishDate: new Date(todayYear + '-06-20T19:30:00'),
         storeAttachmentId: RAKADIKA_IMAGE,
         storeBannerId: BANNER_RAKADIKA,
         pointswon: 0,
@@ -16126,7 +16115,7 @@ export let ReservationsCancelMock: Reservations[] = [
   //         ,
   //         storeName: 'Mpouzoukia-4 - Canceled',
   //         storeType: 3,
-  //         wishDate: new Date('2021-06-20'),
+  //         wishDate: new Date(todayYear + '-06-20'),
   //         storeAttachmentId: 1,
   //         storeBannerId: 1,
         // pointswon: 0
@@ -16141,7 +16130,7 @@ export let ExistingReview: ReviewResp[] = [
             storeId:  4,
             reservationId: 4,
             comment: 'Πολυ ωραιο μερος και δεν το περιμενα',
-            createdate:new Date('2021-11-20') ,
+            createdate:new Date(todayYear + '-11-20') ,
             averageStars: 4.5,
             firstName: 'Αλέξανδρος Ρεζερβάκης'
         },
@@ -16169,7 +16158,7 @@ export let ExistingReview: ReviewResp[] = [
             storeId:  3,
             reservationId: 3,
             comment: 'Πολυ ωραιο μερος. Ο Θανος που ειναι ο ιδιοκτητης ηταν παρα πολυ ευγενικος και εξυπηρετικος. Χρειαστικαμε αλλο ενα τραπεζι τελικα γιατι ηρθαν μετα κατι φιλοι μας και μας βοηθησε αμεσως. Το φαγητο εξαιρετικο',
-            createdate:new Date('2021-11-20') ,
+            createdate:new Date(todayYear + '-11-20') ,
             averageStars: 4.5,
             firstName: 'Γιάννα Ρεζερβάκη'
         },
@@ -16200,7 +16189,7 @@ export let USER_REVIEWS: ReviewResp[] = [
             storeId:  4,
             reservationId: 4,
             comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδιά και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.5,
             firstName: 'Ναταλία Ρεζερβάκη'
         },
@@ -16228,7 +16217,7 @@ export let USER_REVIEWS: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο service',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 3.6,
             firstName: 'Πάνος Ρεζερβάκης'
         },
@@ -16256,7 +16245,7 @@ export let USER_REVIEWS: ReviewResp[] = [
             storeId:  2,
             reservationId: 2,
             comment: 'Πολυ καλο ποτό',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 3.8,
             firstName: 'Σωτήρης Ρεζερβάκης'
         },
@@ -16287,7 +16276,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 4,
             comment: 'Πολυ ωραιο μερος. Ηταν μια ωραια βραδιά και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.5,
             firstName: 'Κατερίνα Ρεζερβάκη'
         },
@@ -16315,7 +16304,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.5,
             firstName: 'Αθηνά Ρεζερβάκη'
         },
@@ -16343,7 +16332,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος για να διασκεδάσεις',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.7,
             firstName: 'Νεκτάριος Ρεζερβάκης'
         },
@@ -16371,7 +16360,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος για το βράδυ',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.0,
             firstName: 'Πάνος Ρεζερβάκης'
         },
@@ -16399,7 +16388,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος και ο χωρος εκπληκτικός',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 3.8,
             firstName: 'Θωμάς Ρεζερβάκης'
         },
@@ -16427,7 +16416,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 3.9,
             firstName: 'Χρήστος Ρεζερβάκης'
         },
@@ -16455,7 +16444,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 3.9,
             firstName: 'Ναταλία Ρεζερβάκη'
         },
@@ -16483,7 +16472,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 5,
             firstName: 'Μαρία Ρεζερβάκη'
         },
@@ -16511,7 +16500,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.8,
             firstName: 'Νώντας Ρεζερβάκης'
         },
@@ -16539,7 +16528,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.4,
             firstName: 'Δέσποινα Ρεζερβάκη'
         },
@@ -16567,7 +16556,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.3,
             firstName: 'Μάριος Ρεζερβάκης'
         },
@@ -16595,7 +16584,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 5,
             firstName: 'Κώστας Ρεζερβάκης'
         },
@@ -16623,7 +16612,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.1,
             firstName: 'Μανώλξς Ρεζερβάκης'
         },
@@ -16651,7 +16640,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.8,
             firstName: 'Τάσος Ρεζερβάκης'
         },
@@ -16679,7 +16668,7 @@ export let USER_REVIEWS_SPESIFIC_STORE: ReviewResp[] = [
             storeId:  1,
             reservationId: 2,
             comment: 'Πολυ ωραιο μερος',
-            createdate: new Date('2021-11-20') ,
+            createdate: new Date(todayYear + '-11-20') ,
             averageStars: 4.8,
             firstName: 'Τασούλα Ρεζερβάκη'
         },
@@ -16711,7 +16700,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 storeId: 4,
                 averageStars: 4.5,
                 comment: 'Πολυ ωραιο μερος 1. Πολυ ωραιο μερος. Ηταν μια ωραια βραδιά και ευχαριστηθηκαμε παρα πολυ την μουσικη αλλα και τα κερασματα απο το μαγαζι.',
-                createdate: new Date('2021-11-20'),
+                createdate: new Date(todayYear + '-11-20'),
                 reservationId: 4,
                 firstName: 'Αλέξανδρος Ρεζερβάκης'
             },
@@ -16757,7 +16746,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // bottles: 2,
             storeName: 'Live stage',
             storeType: StoreTypeIdEnum.LIVESTAGES,
-            // wishDate: new Date('2021-11-23'),
+            // wishDate: new Date(todayYear + '-11-23'),
             storeAttachmentId: LIVESTAGES_IMAGE,
             storeBannerId: BANNER,
             // pointswon: 250,
@@ -16794,7 +16783,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 storeId:  1,
                 reservationId: 2,
                 comment: 'Πολύ ωραίο μέρος ενώ δεν το περίμενα',
-                createdate: new Date('2021-11-20') ,
+                createdate: new Date(todayYear + '-11-20') ,
                 averageStars: 3.6,
                 firstName: 'Αλέξανδρος Ρεζερβάκης'
             },
@@ -16843,7 +16832,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // bottles: 2,
             storeName: 'Club Both',
             storeType: StoreTypeIdEnum.CLUBS,
-            // wishDate: new Date('2021-11-21'),
+            // wishDate: new Date(todayYear + '-11-21'),
             storeAttachmentId: CLUBS_IMAGE,
             storeBannerId: BANNER,
             // pointswon: 250,
@@ -16857,7 +16846,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
                 storeId:  2,
                 reservationId: 2,
                 comment: 'Αξιζεί πολύ να το επισκεφτεί κάποιος',
-                createdate: new Date('2021-11-20') ,
+                createdate: new Date(todayYear + '-11-20') ,
                 averageStars: 3.8,
                 firstName: 'Αλέξανδρος Ρεζερβάκης'
             },
@@ -16906,7 +16895,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
             // bottles: 2,
             storeName: 'Club Both',
             storeType: StoreTypeIdEnum.CLUBS,
-            // wishDate: new Date('2021-11-21'),
+            // wishDate: new Date(todayYear + '-11-21'),
             storeAttachmentId: CLUBS_IMAGE,
             storeBannerId: BANNER,
             // pointswon: 250,
@@ -17407,8 +17396,8 @@ export let StepDealsAvailabilityRakadika: DealsAvailability = {
 //prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp), 
 
 export let DETAILS: Details = {
-    cancelationChangeReservation: "Το reserve  σου δίνει την δυνατότητα να επεξεργαστείς και να ακυρώσεις την κράτηση σου. Σε περίπτωση που δεν μπορείς να παρεβρεθείς στο μαγαζί \n σε παρακαλούμε ακύρωσε την κράτηση ώστε το μαγαζί να γνωρίζει την διαθεσιμότητα του. Την κράτηση σου μπορείς να την επεξεργαστείς μέχρι την ώρα που έχεις δηλώσει",
-    rulesOfStore: "Το κάθε μαγαζί έχει τους δικούς του όρους λειτουργίας και δεν έχουν σχέση με την εφαρμογή του Reserve. Με την κράτηση σας αποδέχεστε αυτούς τους όρους και συμφωνείτε μαζί τους.\n Παρακάτω μπορείς να διαβάσεις τους Ορους για το μαγαζί '   ': Στο μαγαζί επιτρέπονται άτομα μόνο με ευπρεπές ντύσιμο. Αυτό σημαίνει ότι άτομα που φοράνε φόρμες, παντόφλες αμάνικες δεν επιτρέπονται στο μαγαζί ακόμη και σε περίπτωση που έχουν κάνει κράτηση"
+    cancelationChangeReservation: "Το reserve  σου δίνει την δυνατότητα να επεξεργαστείς και να ακυρώσεις την κράτηση σου. Σε περίπτωση που δεν μπορείς να παρεβρεθείς στο μαγαζί \n σε παρακαλούμε ακύρωσε την κράτηση ώστε το μαγαζί να γνωρίζει την διαθεσιμότητα του. Την κράτηση σου μπορείς να την επεξεργαστείς μέχρι την ώρα που έχεις δηλώσει.",
+    rulesOfStore: "Το μαγαζί απαγορεύει την είσοδο σε ανήλικους. \n\nΤο μαγαζί έχει δικαίωμα αν δεν παρευρεθείτε μέσα στα επόμενα 30 λεπτά από την ώρα της κράτησης σας, να την απελευθερώσει και να δώσει την θέση αλλού."
 }
 
 export let CITIES: CitiesListing = {

@@ -9,6 +9,7 @@ import { GREY_COLOR, LOGO_ANAVAILABLE, LOGO_IMAGE } from 'src/app/shared/service
 import { FloorPlanInfo, ReservedSeatsInfo } from 'src/app/shared/models/FloorPlanInfo.model';
 import { ListingStore, Seats } from 'src/app/shared/models/ListingStore.model';
 import { ListingSchedule } from 'src/app/shared/models/ListingSchedule.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-floor-plan',
@@ -50,7 +51,8 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private rendered: Renderer2,
     private actionSheetController: ActionSheetController,
-    private storeStep2Service: StoreStep2Service
+    private storeStep2Service: StoreStep2Service,
+    private translate: TranslateService
   ) { }
 
   ngOnInit() {
@@ -237,7 +239,7 @@ export class FloorPlanComponent implements OnInit, OnDestroy, AfterViewInit {
       
       let barText: string;
       if(this.storeType === StoreTypeIdEnum.BARS || this.storeType === StoreTypeIdEnum.CLUBS_BARS) {
-        barText = s.seatName + ': ';
+        barText = this.translate.instant('SEATS.' + s.seatName) + ': ';
       }
 
       actionText = barText ? barText + text : text;

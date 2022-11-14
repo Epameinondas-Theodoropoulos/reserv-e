@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ToastController } from '@ionic/angular';
 import { Observable, of } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import { catchError, delay, map, tap } from 'rxjs/operators';
 import { AuthService } from 'src/app/auth/auth.service';
 import { environment } from 'src/environments/environment';
 import { StarsClassificationEnum } from '../models/enums.model';
@@ -44,6 +44,7 @@ export class InfoServiceService {
         }
 
         return of(REVIEWS).pipe(
+            delay(2000),
         // return this.appHttpClient.post(environment.endpoints.store.reviews, request).pipe(
             map((reviews: ReviewResp[]) => {
                 let mappedReviews: ReviewResp[] = [];
