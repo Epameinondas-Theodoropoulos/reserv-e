@@ -384,13 +384,4 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     
   }
-
-  allStoresMap(): void {
-    // this.modalCtrl.create({
-    //   component: AllStoresMapComponent
-    // }).then(modalEl => {
-    //   modalEl.present();
-    // })
-  }
-
 }
