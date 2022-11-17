@@ -604,7 +604,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g3',
             isAvailable: true,
@@ -628,7 +628,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g7',
             isAvailable: true,
@@ -652,7 +652,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g11',
             isAvailable: true,
@@ -676,7 +676,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g15',
             isAvailable: true,
@@ -700,7 +700,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g19',
             isAvailable: true,
@@ -724,7 +724,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g23',
             isAvailable: true,
@@ -748,7 +748,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g27',
             isAvailable: true,
@@ -772,7 +772,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g31',
             isAvailable: true,
@@ -796,7 +796,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g35',
             isAvailable: true,
@@ -820,7 +820,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g39',
             isAvailable: true,
@@ -844,7 +844,7 @@ export let FLOOR_PLAN_INFO_1: FloorPlanInfo = {
             isAvailable: false,
             image: null,
             userId: 0
-        },  
+        },
         {
             id: 'g43',
             isAvailable: true,
@@ -1133,51 +1133,51 @@ export let FLOOR_PLAN_INFO_2: FloorPlanInfo = {
 export let BAR_SEATS_INFO_1: BarReservedSeats = {
     reservedSeatsInfo: [
         {
-            infoId: 'b1',
+            infoId: 'a1',
             isAvailable: true
         },
         {
-            infoId: 'b2',
+            infoId: 'a2',
             isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
-            infoId: 'b3',
+            infoId: 'a3',
             isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false //gemisan oles oi theseis apo auto kai den exei alles
         },
         {
-            infoId: 'b4',
+            infoId: 'a4',
             isAvailable: true
         },
         {
-            infoId: 'b5',
+            infoId: 'a5',
             isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
-            infoId: 'b6',
+            infoId: 'a6',
             isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
-            infoId: 'b7',
+            infoId: 'a7',
             isAvailable: true
         },
         {
-            infoId: 'b8',
+            infoId: 'a8',
             isAvailable: true
         },
         {
-            infoId: 'b9',
+            infoId: 'a9',
             isAvailable: Math.floor(Math.random() * 10) > 5 ? true : false
         },
         {
-            infoId: 'b10',
+            infoId: 'a10',
             isAvailable: true
         },
         {
-            infoId: 'b11',
+            infoId: 'a11',
             isAvailable: false
         },
         {
-            infoId: 'b12',
+            infoId: 'a12',
             isAvailable: false
         },
     ]
@@ -1186,51 +1186,51 @@ export let BAR_SEATS_INFO_1: BarReservedSeats = {
 export let BAR_SEATS_INFO_2: BarReservedSeats = {
     reservedSeatsInfo: [
         {
-            infoId: 'b1',
+            infoId: 'a1',
             isAvailable: true
         },
         {
-            infoId: 'b2',
+            infoId: 'a2',
             isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
         },
         {
-            infoId: 'b3',
+            infoId: 'a3',
             isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false //gemisan oles oi theseis apo auto kai den exei alles
         },
         {
-            infoId: 'b4',
+            infoId: 'a4',
             isAvailable: true
         },
         {
-            infoId: 'b5',
+            infoId: 'a5',
             isAvailable: true
         },
         {
-            infoId: 'b6',
+            infoId: 'a6',
             isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
         },
         {
-            infoId: 'b7',
+            infoId: 'a7',
             isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
         },
         {
-            infoId: 'b8',
+            infoId: 'a8',
             isAvailable: true
         },
         {
-            infoId: 'b9',
+            infoId: 'a9',
             isAvailable: Math.floor(Math.random() * 10) > 6 ? true : false
         },
         {
-            infoId: 'b10',
+            infoId: 'a10',
             isAvailable: false
         },
         {
-            infoId: 'b11',
+            infoId: 'a11',
             isAvailable: true
         },
         {
-            infoId: 'b12',
+            infoId: 'a12',
             isAvailable: true
         },
     ]
@@ -1620,7 +1620,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -1690,15 +1690,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -1829,7 +1829,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -1899,7 +1899,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
@@ -1908,7 +1908,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 4,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     }
                 ],
                 event: {
@@ -2039,7 +2039,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -2109,15 +2109,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -2246,7 +2246,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
                     },
@@ -2318,15 +2318,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -2396,7 +2396,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -2476,15 +2476,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -2564,15 +2564,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -2773,7 +2773,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -2841,7 +2841,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
+
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
                     },
@@ -2850,8 +2850,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -2919,7 +2919,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
-  
+
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
                     },
@@ -2991,15 +2991,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -3069,15 +3069,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -3147,15 +3147,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -3889,7 +3889,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -4573,7 +4573,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 1 μπασκέτα υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -4653,15 +4653,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -4731,15 +4731,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -4819,15 +4819,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -4907,15 +4907,15 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 5 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
                         beverageNum: 5,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 12,
                         price: 320,
                         description: 'Στα 4 μπουκάλια δώρο 2 μπασκέτες υποβρύχια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -5044,7 +5044,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 8,
                         price: 10,
                         description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
-  
+
                     },
                 ],
                 event: {
@@ -5096,7 +5096,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 4,
                         price: 8,
                         description: 'Μενού με 1 μεγάλη ποικιλία και 2 λιτρά κρασί'
-  
+
                     },
                 ],
                 event: {
@@ -5157,14 +5157,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
-  
+
                     }
                 ],
                 event: {
@@ -5219,14 +5219,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
-  
+
                     }
                 ],
                 event: {
@@ -5281,14 +5281,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
-  
+
                     }
                 ],
                 event: {
@@ -5343,14 +5343,14 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία 1 ορεκτικό και 2 λίτρα κρασί'
-  
+
                     },
                     {
                         id: 2,
                         maxPeople: 6,
                         price: 10,
                         description: '1 μεγαλη ποικιλία και 3 λίτρα κρασί'
-  
+
                     }
                 ],
                 event: {
@@ -7144,7 +7144,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Εσωτερικός χώρος',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b4',
+                            infoId: 'a4',
                             people: '10 άτομα',
                             minPeople: 10,
                             maxPeople: 10,
@@ -7152,7 +7152,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
-                            infoId: 'b5',
+                            infoId: 'a5',
                             people: '6 άτομα',
                             minPeople: 6,
                             maxPeople: 6,
@@ -7160,7 +7160,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.BARSEAT
                         },
                         {
-                            infoId: 'b6',
+                            infoId: 'a6',
                             people: '10 άτομα',
                             minPeople: 10,
                             maxPeople: 10,
@@ -7174,7 +7174,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Έξωτερικός χώρος',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b1',
+                            infoId: 'a1',
                             people: '6 άτομα',
                             minPeople: 6,
                             maxPeople: 6,
@@ -7182,7 +7182,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
-                            infoId: 'b2',
+                            infoId: 'a2',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -7190,7 +7190,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
-                            infoId: 'b3',
+                            infoId: 'a3',
                             people: '10 άτομα',
                             minPeople: 10,
                             maxPeople: 10,
@@ -7204,7 +7204,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Ταράτσα',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b7',
+                            infoId: 'a7',
                             people: '3 άτομα',
                             minPeople: 3,
                             maxPeople: 3,
@@ -7212,7 +7212,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.STAND
                         },
                         {
-                            infoId: 'b8',
+                            infoId: 'a8',
                             people: '3 άτομα',
                             minPeople: 3,
                             maxPeople: 3,
@@ -7220,7 +7220,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.BARSEAT
                         },
                         {
-                            infoId: 'b9',
+                            infoId: 'a9',
                             people: '10 άτομα',
                             minPeople: 10,
                             maxPeople: 10,
@@ -7234,7 +7234,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Αυλή',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b10',
+                            infoId: 'a10',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -7242,7 +7242,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
-                            infoId: 'b11',
+                            infoId: 'a11',
                             people: '5 άτομα',
                             minPeople: 5,
                             maxPeople: 5,
@@ -7250,7 +7250,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.STAND
                         },
                         {
-                            infoId: 'b12',
+                            infoId: 'a12',
                             people: '4 άτομα',
                             minPeople: 4,
                             maxPeople: 4,
@@ -7302,8 +7302,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -7402,8 +7402,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -7501,8 +7501,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -7598,8 +7598,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -7673,8 +7673,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -7820,7 +7820,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             name: 'Εσωτερικός χώρος',
                             barSeatsInfoDetails: [
                                 {
-                                    infoId: 'b4',
+                                    infoId: 'a4',
                                     people: '8 άτομα',
                                     minPeople: 8,
                                     maxPeople: 8,
@@ -7828,7 +7828,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.SOFA
                                 },
                                 {
-                                    infoId: 'b5',
+                                    infoId: 'a5',
                                     people: '9 άτομα',
                                     minPeople: 9,
                                     maxPeople: 9,
@@ -7836,7 +7836,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.BARSEAT
                                 },
                                 {
-                                    infoId: 'b6',
+                                    infoId: 'a6',
                                     people: '9 άτομα',
                                     minPeople: 9,
                                     maxPeople: 9,
@@ -7850,7 +7850,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             name: 'Έξωτερικός χώρος',
                             barSeatsInfoDetails: [
                                 {
-                                    infoId: 'b1',
+                                    infoId: 'a1',
                                     people: '6 άτομα',
                                     minPeople: 6,
                                     maxPeople: 6,
@@ -7858,7 +7858,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.SOFA
                                 },
                                 {
-                                    infoId: 'b2',
+                                    infoId: 'a2',
                                     people: '8 άτομα',
                                     minPeople: 8,
                                     maxPeople: 8,
@@ -7866,7 +7866,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.TABLE
                                 },
                                 {
-                                    infoId: 'b3',
+                                    infoId: 'a3',
                                     people: '8 άτομα',
                                     minPeople: 8,
                                     maxPeople: 8,
@@ -7880,7 +7880,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             name: 'Ταράτσα',
                             barSeatsInfoDetails: [
                                 {
-                                    infoId: 'b7',
+                                    infoId: 'a7',
                                     people: '3 άτομα',
                                     minPeople: 3,
                                     maxPeople: 3,
@@ -7888,7 +7888,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.STAND
                                 },
                                 {
-                                    infoId: 'b8',
+                                    infoId: 'a8',
                                     people: '3 άτομα',
                                     minPeople: 3,
                                     maxPeople: 3,
@@ -7896,7 +7896,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.BARSEAT
                                 },
                                 {
-                                    infoId: 'b9',
+                                    infoId: 'a9',
                                     people: '10 άτομα',
                                     minPeople: 10,
                                     maxPeople: 10,
@@ -8734,7 +8734,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '00',
                         after: true
                     },
-  
+
                 ]
             },
             {
@@ -8787,7 +8787,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '00',
                         after: true
                     },
-  
+
                 ]
             },
             {
@@ -8840,7 +8840,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '00',
                         after: true,
                     },
-  
+
                 ]
             },
             {
@@ -8893,7 +8893,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         minutes: '00',
                         after: true,
                     },
-  
+
                 ]
             }
         ]
@@ -8923,8 +8923,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -8937,8 +8937,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -9032,8 +9032,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -9098,8 +9098,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -9153,8 +9153,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -9223,8 +9223,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -9237,8 +9237,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -9299,23 +9299,23 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Εσωτερικός χώρος',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b4',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            infoId: 'a4',
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
-                            infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
+                            infoId: 'a5',
+                            people: '9 άτομα',
+                            minPeople: 9,
                             maxPeople: 9,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.BARSEAT
                         },
                         {
-                            infoId: 'b6',
+                            infoId: 'a6',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -9329,7 +9329,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Έξωτερικός χώρος',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b1',
+                            infoId: 'a1',
                             people: '6 άτομα',
                             minPeople: 6,
                             maxPeople: 6,
@@ -9337,17 +9337,17 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
-                            infoId: 'b2',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            infoId: 'a2',
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 80,
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
-                            infoId: 'b3',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            infoId: 'a3',
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.TABLE
@@ -9359,7 +9359,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Ταράτσα',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b7',
+                            infoId: 'a7',
                             people: '3 άτομα',
                             minPeople: 3,
                             maxPeople: 3,
@@ -9367,7 +9367,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.STAND
                         },
                         {
-                            infoId: 'b8',
+                            infoId: 'a8',
                             people: '2-3 άτομα',
                             minPeople: 2,
                             maxPeople: 3,
@@ -9375,7 +9375,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.BARSEAT
                         },
                         {
-                            infoId: 'b9',
+                            infoId: 'a9',
                             people: '10 άτομα',
                             minPeople: 10,
                             maxPeople: 10,
@@ -9389,7 +9389,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Αυλή',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b10',
+                            infoId: 'a10',
                             people: '8 άτομα-',
                             minPeople: 8,
                             maxPeople: 8,
@@ -9397,7 +9397,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
-                            infoId: 'b11',
+                            infoId: 'a11',
                             people: '5 άτομα-',
                             minPeople: 5,
                             maxPeople: 5,
@@ -9405,7 +9405,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.STAND
                         },
                         {
-                            infoId: 'b12',
+                            infoId: 'a12',
                             people: '4 άτομα-',
                             minPeople: 4,
                             maxPeople: 4,
@@ -9457,8 +9457,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -9524,8 +9524,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -9590,8 +9590,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -9660,8 +9660,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g1_info_1',
-                                people: '6-8 άτομα',
-                                minPeople: 6,
+                                people: '8 άτομα',
+                                minPeople: 8,
                                 maxPeople: 8,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.BED
@@ -9674,8 +9674,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         seatInfoDetails: [
                             {
                                 infoId: 'g2_info_1',
-                                people: '6-9 άτομα',
-                                minPeople: 6,
+                                people: '9 άτομα',
+                                minPeople: 9,
                                 maxPeople: 9,
                                 minPrice: 0,
                                 seatName: BarSeatsNameEnum.SUNBEDS
@@ -9771,7 +9771,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
                         beverageNum: 1,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 musics: [
@@ -9837,7 +9837,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
+
                         beverageNum: 1
                     },
                 ],
@@ -9904,7 +9904,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
                         beverageNum: 3
-  
+
                     },
                 ],
                 event: {
@@ -10013,7 +10013,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
                         beverageNum: 1,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 musics: [
@@ -10086,7 +10086,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 12,
                         price: 240,
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
-  
+
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
                     },
@@ -10150,7 +10150,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -10212,7 +10212,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -10274,7 +10274,7 @@ export let StorePageStoreMock: ListingStore[] = [
                         description: 'Στα 3 μπουκάλια δώρο 2 γυρες σφηνακια',
                         beverageNum: 3,
                         beverageType: BeverageTypeEnum.BOTTLE
-  
+
                     },
                 ],
                 event: {
@@ -10883,7 +10883,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'VIP',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b4',
+                            infoId: 'a4',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -10891,7 +10891,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
-                            infoId: 'b5',
+                            infoId: 'a5',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -10899,7 +10899,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
-                            infoId: 'b6',
+                            infoId: 'a6',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -10913,7 +10913,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Κεντρικό Σαλέ',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b1',
+                            infoId: 'a1',
                             people: '6 άτομα',
                             minPeople: 6,
                             maxPeople: 6,
@@ -10921,7 +10921,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
-                            infoId: 'b2',
+                            infoId: 'a2',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -10929,7 +10929,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
-                            infoId: 'b3',
+                            infoId: 'a3',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -11054,8 +11054,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 130,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -11128,8 +11128,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -11189,8 +11189,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -11250,8 +11250,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -12042,7 +12042,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'VIP',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b4',
+                            infoId: 'a4',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -12050,7 +12050,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
-                            infoId: 'b5',
+                            infoId: 'a5',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -12058,7 +12058,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
-                            infoId: 'b6',
+                            infoId: 'a6',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -12072,7 +12072,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: 'Κεντρικό Σαλέ',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b1',
+                            infoId: 'a1',
                             people: '6 άτομα',
                             minPeople: 6,
                             maxPeople: 6,
@@ -12080,7 +12080,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SOFA
                         },
                         {
-                            infoId: 'b2',
+                            infoId: 'a2',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -12088,7 +12088,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.TABLE
                         },
                         {
-                            infoId: 'b3',
+                            infoId: 'a3',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -12140,8 +12140,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -12215,8 +12215,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -12290,8 +12290,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -12365,8 +12365,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -12439,8 +12439,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -13510,7 +13510,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: '1η ζώνη απο την θάλλασα',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b4',
+                            infoId: 'a4',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -13518,7 +13518,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.BED
                         },
                         {
-                            infoId: 'b5',
+                            infoId: 'a5',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -13526,7 +13526,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.BED
                         },
                         {
-                            infoId: 'b6',
+                            infoId: 'a6',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -13540,7 +13540,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: '2η ζώνη απο την θάλλασα',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b1',
+                            infoId: 'a1',
                             people: '6 άτομα',
                             minPeople: 6,
                             maxPeople: 6,
@@ -13548,7 +13548,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.POUF
                         },
                         {
-                            infoId: 'b2',
+                            infoId: 'a2',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -13556,7 +13556,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.POUF
                         },
                         {
-                            infoId: 'b3',
+                            infoId: 'a3',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -13570,7 +13570,7 @@ export let StorePageStoreMock: ListingStore[] = [
                     name: '3η ζώνη απο την θάλλασα',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b7',
+                            infoId: 'a7',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -13578,7 +13578,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SUNBEDS
                         },
                         {
-                            infoId: 'b8',
+                            infoId: 'a8',
                             people: '4 άτομα',
                             minPeople: 4,
                             maxPeople: 4,
@@ -13586,7 +13586,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             seatName: BarSeatsNameEnum.SUNBEDS
                         },
                         {
-                            infoId: 'b9',
+                            infoId: 'a9',
                             people: '6 άτομα',
                             minPeople: 6,
                             maxPeople: 6,
@@ -13638,8 +13638,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -13723,8 +13723,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -13807,8 +13807,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 10,
                         price: 90,
                         description: 'Στα 10 coctail δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     }
                 ],
                 event: {
@@ -13889,8 +13889,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -13974,8 +13974,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -14059,8 +14059,8 @@ export let StorePageStoreMock: ListingStore[] = [
                         maxPeople: 9,
                         price: 100,
                         description: 'Στο 1 μπουκάλι δώρο μία γύρα σφηνάκια',
-  
-  
+
+
                     },
                 ],
                 musics: [
@@ -14226,23 +14226,23 @@ export let StorePageStoreMock: ListingStore[] = [
                             name: '1η ζώνη απο την θάλλασα',
                             barSeatsInfoDetails: [
                                 {
-                                    infoId: 'b4',
-                                    people: '6-8 άτομα',
-                                    minPeople: 6,
+                                    infoId: 'a4',
+                                    people: '8 άτομα',
+                                    minPeople: 8,
                                     maxPeople: 8,
                                     minPrice: 140,
                                     seatName: BarSeatsNameEnum.BED
                                 },
                                 {
-                                    infoId: 'b5',
-                                    people: '6-9 άτομα',
-                                    minPeople: 6,
+                                    infoId: 'a5',
+                                    people: '9 άτομα',
+                                    minPeople: 9,
                                     maxPeople: 9,
                                     minPrice: 150,
                                     seatName: BarSeatsNameEnum.BED
                                 },
                                 {
-                                    infoId: 'b6',
+                                    infoId: 'a6',
                                     people: '9 άτομα',
                                     minPeople: 9,
                                     maxPeople: 9,
@@ -14256,7 +14256,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             name: '2η ζώνη απο την θάλλασα',
                             barSeatsInfoDetails: [
                                 {
-                                    infoId: 'b1',
+                                    infoId: 'a1',
                                     people: '6 άτομα',
                                     minPeople: 6,
                                     maxPeople: 6,
@@ -14264,15 +14264,15 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.POUF
                                 },
                                 {
-                                    infoId: 'b2',
-                                    people: '6-8 άτομα',
-                                    minPeople: 6,
+                                    infoId: 'a2',
+                                    people: '8 άτομα',
+                                    minPeople: 8,
                                     maxPeople: 8,
                                     minPrice: 120,
                                     seatName: BarSeatsNameEnum.POUF
                                 },
                                 {
-                                    infoId: 'b3',
+                                    infoId: 'a3',
                                     people: '9 άτομα',
                                     minPeople: 9,
                                     maxPeople: 9,
@@ -14286,7 +14286,7 @@ export let StorePageStoreMock: ListingStore[] = [
                             name: '3η ζώνη απο την θάλλασα',
                             barSeatsInfoDetails: [
                                 {
-                                    infoId: 'b7',
+                                    infoId: 'a7',
                                     people: '8 άτομα',
                                     minPeople: 8,
                                     maxPeople: 8,
@@ -14294,7 +14294,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.SUNBEDS
                                 },
                                 {
-                                    infoId: 'b8',
+                                    infoId: 'a8',
                                     people: '4 άτομα',
                                     minPeople: 4,
                                     maxPeople: 4,
@@ -14302,7 +14302,7 @@ export let StorePageStoreMock: ListingStore[] = [
                                     seatName: BarSeatsNameEnum.SUNBEDS
                                 },
                                 {
-                                    infoId: 'b9',
+                                    infoId: 'a9',
                                     people: '6 άτομα',
                                     minPeople: 6,
                                     maxPeople: 6,
@@ -14890,7 +14890,7 @@ export let StorePageStoreMock: ListingStore[] = [
             }
         ]
     },
-    
+
 ];
 
 export let mockRecentReservations: RecentReservations[] = [
@@ -15072,8 +15072,8 @@ export let ReservationsValidMock: Reservations[] = [
                 {
                     id: 'g1',
                     infoId: 'g1_info_1',
-                    people: '4-6 ατόμα',
-                    minPeople: 4,
+                    people: '6 ατόμα',
+                    minPeople: 6,
                     maxPeople: 6,
                     minPrice: 300
                 }
@@ -15127,9 +15127,9 @@ export let ReservationsValidMock: Reservations[] = [
                     name: 'Εσωτερικός χώρος',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
+                            infoId: 'a5',
+                            people: '9 άτομα',
+                            minPeople: 9,
                             maxPeople: 9,
                             minPrice: 0,
                             seatName: BarSeatsNameEnum.BARSEAT
@@ -15141,7 +15141,7 @@ export let ReservationsValidMock: Reservations[] = [
                     name: 'Ταράτσα',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b7',
+                            infoId: 'a7',
                             people: '3 άτομα',
                             minPeople: 3,
                             maxPeople: 3,
@@ -15155,7 +15155,7 @@ export let ReservationsValidMock: Reservations[] = [
                     name: 'Αυλή',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b10',
+                            infoId: 'a10',
                             people: '8 άτομα',
                             minPeople: 8,
                             maxPeople: 8,
@@ -15302,8 +15302,8 @@ export let ReservationsValidMock: Reservations[] = [
                 {
                     id: 'g3',
                     infoId: 'g3_info_2',
-                    people: '5-8 ατόμα',
-                    minPeople: 5,
+                    people: '8 ατόμα',
+                    minPeople: 8,
                     maxPeople: 8,
                     minPrice: 400
                 }
@@ -15355,8 +15355,8 @@ export let ReservationsValidMock: Reservations[] = [
                 {
                     id: 'g2',
                     infoId: 'g2_info_1',
-                    people: '5-6 ατόμα',
-                    minPeople: 5,
+                    people: '6 ατόμα',
+                    minPeople: 6,
                     maxPeople: 6,
                     minPrice: 350
                 }
@@ -15625,9 +15625,9 @@ export let ReservationsValidMock: Reservations[] = [
     //                 name: 'Εσωτερικός χώρος',
     //                 barSeatsInfoDetails: [
     //                     {
-    //                         infoId: 'b5',
-    //                         people: '6-9 άτομα',
-    //                         minPeople: 6,
+    //                         infoId: 'a5',
+    //                         people: '9 άτομα',
+    //                         minPeople: 9,
     //                         maxPeople: 9,
     //                         minPrice: 0,
     //                         seatName: BarSeatsNameEnum.BARSEAT
@@ -15639,7 +15639,7 @@ export let ReservationsValidMock: Reservations[] = [
     //                 name: 'Ταράτσα',
     //                 barSeatsInfoDetails: [
     //                     {
-    //                         infoId: 'b7',
+    //                         infoId: 'a7',
     //                         people: '3 άτομα',
     //                         minPeople: 3,
     //                         maxPeople: 3,
@@ -15653,7 +15653,7 @@ export let ReservationsValidMock: Reservations[] = [
     //                 name: 'Αυλή',
     //                 barSeatsInfoDetails: [
     //                     {
-    //                         infoId: 'b10',
+    //                         infoId: 'a10',
     //                         people: '8 άτομα',
     //                         minPeople: 8,
     //                         maxPeople: 8,
@@ -15710,7 +15710,7 @@ export let ReservationsValidMock: Reservations[] = [
                     name: 'Κεντρικό Σαλέ',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b1',
+                            infoId: 'a1',
                             people: '6 άτομα',
                             minPeople: 6,
                             maxPeople: 6,
@@ -15765,9 +15765,9 @@ export let ReservationsValidMock: Reservations[] = [
     //                 name: 'Εσωτερικός χώρος',
     //                 barSeatsInfoDetails: [
     //                     {
-    //                         infoId: 'b5',
-    //                         people: '6-9 άτομα',
-    //                         minPeople: 6,
+    //                         infoId: 'a5',
+    //                         people: '9 άτομα',
+    //                         minPeople: 9,
     //                         maxPeople: 9,
     //                         minPrice: 0,
     //                         seatName: BarSeatsNameEnum.BARSEAT
@@ -15822,7 +15822,7 @@ export let ReservationsValidMock: Reservations[] = [
                     name: 'VIP',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b6',
+                            infoId: 'a6',
                             people: '9 άτομα',
                             minPeople: 9,
                             maxPeople: 9,
@@ -15880,9 +15880,9 @@ export let ReservationsValidMock: Reservations[] = [
                     name: 'VIP',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
+                            infoId: 'a5',
+                            people: '9 άτομα',
+                            minPeople: 9,
                             maxPeople: 9,
                             minPrice: 120,
                             seatName: BarSeatsNameEnum.TABLE
@@ -15894,9 +15894,9 @@ export let ReservationsValidMock: Reservations[] = [
                     name: 'Κεντρική Αίθουσα',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b3',
-                            people: '6-8 άτομα',
-                            minPeople: 6,
+                            infoId: 'a3',
+                            people: '8 άτομα',
+                            minPeople: 8,
                             maxPeople: 8,
                             minPrice: 90,
                             seatName: BarSeatsNameEnum.TABLE
@@ -15952,9 +15952,9 @@ export let ReservationsValidMock: Reservations[] = [
                     name: 'VIP',
                     barSeatsInfoDetails: [
                         {
-                            infoId: 'b5',
-                            people: '6-9 άτομα',
-                            minPeople: 6,
+                            infoId: 'a5',
+                            people: '9 άτομα',
+                            minPeople: 9,
                             maxPeople: 9,
                             minPrice: 100,
                             seatName: BarSeatsNameEnum.TABLE
@@ -15971,7 +15971,7 @@ export let ReservationsValidMock: Reservations[] = [
 ];
 
 export let TotalNumberOfValidReservations: number = ReservationsValidMock.length;
-  
+
 export let ReservationsCancelMock: Reservations[] = [
     {
         id: 220,
@@ -16094,7 +16094,7 @@ export let ReservationsCancelMock: Reservations[] = [
         dealId: 0,
         noShow: false,
         completed: false
-  
+
     },
   //     {
   //         id: 4,
@@ -16908,7 +16908,7 @@ export let UserReviewReservationArray: ReviewReservationResp[] = [
 // export let AvailabilityRakadikaStep2: Availability[] = [
 //     {
 //         availability: true,
-//         date: 
+//         date:
 //     }
 // ]
 
@@ -17326,12 +17326,12 @@ export let DetailTypes: DetailsType[] = [
     {
         code: DetailTypeEnum.entairainment,
         name:"Διασκέδαση",
-        description:"Πώς πέρασες στο μαγαζί;", 
+        description:"Πώς πέρασες στο μαγαζί;",
     },
     {
-        code: DetailTypeEnum.service, 
-        name:"Εξυπηρέτηση", 
-        description:"Πώς ήταν η εξυπηρέτηση που είχες;", 
+        code: DetailTypeEnum.service,
+        name:"Εξυπηρέτηση",
+        description:"Πώς ήταν η εξυπηρέτηση που είχες;",
     },
     {
         code: DetailTypeEnum.place,
@@ -17346,7 +17346,7 @@ export let DetailTypes: DetailsType[] = [
 ];
 
 export let StepDealsAvailability: DealsAvailability = {
-    
+
     availability: true,
     dayTimes: []
 }
@@ -17393,7 +17393,7 @@ export let StepDealsAvailabilityRakadika: DealsAvailability = {
     ]
 }
 
-//prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp), 
+//prepei na valoume stripe gia na ginete propliromi enos posou gia tis imeres typou (prwtoxronia, pasxa ktlp),
 
 export let DETAILS: Details = {
     cancelationChangeReservation: "Το reserve  σου δίνει την δυνατότητα να επεξεργαστείς και να ακυρώσεις την κράτηση σου. Σε περίπτωση που δεν μπορείς να παρεβρεθείς στο μαγαζί \n σε παρακαλούμε ακύρωσε την κράτηση ώστε το μαγαζί να γνωρίζει την διαθεσιμότητα του. Την κράτηση σου μπορείς να την επεξεργαστείς μέχρι την ώρα που έχεις δηλώσει.",
@@ -17693,9 +17693,9 @@ export let MUSIC: Music[] = [
 ];
 
 // επιστρεφει τις τελευταιες 25 ενημερωσεις. ΘΑ μου ερχονται ηδη μαζι και με general και με user notitifcations. Αν ο χρηστης τις εχει διαβασει ολες ( αυτο θα γινεται στο backeend),
-// θα επιστρεφει αδειο πινακα. Αλλιως αν καποια δεν την εχει διαβασει δεν θα τις εμφανιζει. Θα ερχονται παντα οι 20 πιο προσφατες. Οποτε αν εχει διαβασει απο τις 20 πιο προσφατες τις 10, 
+// θα επιστρεφει αδειο πινακα. Αλλιως αν καποια δεν την εχει διαβασει δεν θα τις εμφανιζει. Θα ερχονται παντα οι 20 πιο προσφατες. Οποτε αν εχει διαβασει απο τις 20 πιο προσφατες τις 10,
 // θα μου ερθουν μετα οι 10. Δηλαδη δεν θα συμπληρωθουν με πιο παλιες. Ειναι σαν stack. μπαινουν απο πανω και διατηρουμε παντα τον ιδιο αριθμο .
-// ΜΕ το token θα αναγνωριζει αν θα πρεπει να στειλει του χρηστη τις ενημερωσεις που τον αφοορουν ή οχι. 
+// ΜΕ το token θα αναγνωριζει αν θα πρεπει να στειλει του χρηστη τις ενημερωσεις που τον αφοορουν ή οχι.
 export let NOTIFICATIONS: Notifications[] = [
     {
         id: 1,
